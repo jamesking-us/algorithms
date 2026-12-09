@@ -1,0 +1,94 @@
+{"trace": 1, "topic": "recursion/sudoku-solver", "input": "four-by-four"}
+{"op": "grid.new", "id": "grid", "rows": 4, "cols": 4, "walls": [], "values": [[0, 4, 0, 0], [3, 0, 2, 0], [0, 0, 0, 0], [1, 2, 4, 0]], "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 2, "state": "done"}
+{"op": "call", "name": "solve", "args": {"r": 0, "c": 0}}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 0, "value": 2}
+{"op": "call", "name": "solve", "args": {"r": 0, "c": 2}}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 2, "value": 1}
+{"op": "call", "name": "solve", "args": {"r": 0, "c": 3}}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 3, "value": 3}
+{"op": "call", "name": "solve", "args": {"r": 1, "c": 1}}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 1, "c": 1, "value": 1}
+{"op": "call", "name": "solve", "args": {"r": 1, "c": 3}}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 1, "c": 3, "value": 4}
+{"op": "call", "name": "solve", "args": {"r": 2, "c": 0}}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 0, "value": 4}
+{"op": "call", "name": "solve", "args": {"r": 2, "c": 1}}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 1, "value": 3}
+{"op": "call", "name": "solve", "args": {"r": 2, "c": 2}}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 1, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 0, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "grid", "r": 1, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 3, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "grid", "r": 1, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 3, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 2, "value": 3}
+{"op": "call", "name": "solve", "args": {"r": 0, "c": 3}}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 3, "value": 1}
+{"op": "call", "name": "solve", "args": {"r": 1, "c": 1}}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 1, "c": 1, "value": 1}
+{"op": "call", "name": "solve", "args": {"r": 1, "c": 3}}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 1, "c": 3, "value": 4}
+{"op": "call", "name": "solve", "args": {"r": 2, "c": 0}}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 0, "value": 4}
+{"op": "call", "name": "solve", "args": {"r": 2, "c": 1}}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 1, "value": 3}
+{"op": "call", "name": "solve", "args": {"r": 2, "c": 2}}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 2, "value": 1}
+{"op": "call", "name": "solve", "args": {"r": 2, "c": 3}}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 3, "value": 2}
+{"op": "call", "name": "solve", "args": {"r": 3, "c": 3}}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "grid", "r": 3, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 3, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 3, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 2, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 1, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 0, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 3, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 3, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 2, "state": "done"}
+{"op": "return"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 0, "state": "done"}
+{"op": "return"}
