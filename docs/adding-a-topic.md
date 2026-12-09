@@ -114,6 +114,8 @@ worked on". Create a second array (for example a merge buffer) with another call
 ### Graph
 
 Built from the standard input shape (see the trace specification). Nodes are numbered from 0.
+An edge may join a node to itself, as in an automaton that stays in a state on some letter: it
+is drawn as a small ring on the side of the node away from the middle of the graph.
 
 | Method | Records | Returns |
 |---|---|---|

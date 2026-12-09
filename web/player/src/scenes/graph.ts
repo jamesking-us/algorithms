@@ -13,6 +13,8 @@ import { label, removeLabel, setText } from './labels';
 const WIDTH = 19;
 const HEIGHT = 10;
 const RADIUS = 0.62;
+/** The radius of the ring drawn for an edge from a node to itself. */
+const LOOP = 0.4;
 
 interface NodeVisual {
   position: THREE.Vector3;
@@ -28,7 +30,9 @@ interface NodeVisual {
 }
 
 interface EdgeVisual {
-  line: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  line: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  /** Whether the edge goes from a node back to itself, drawn as a fixed ring beside the node. */
+  loop: boolean;
   arrow: THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial> | null;
   weight: CSS2DObject;
   from: THREE.Vector3;
@@ -83,6 +87,7 @@ export class GraphView implements SceneView {
   private readonly ringGeometry = new THREE.RingGeometry(RADIUS * 0.9, RADIUS * 1.06, 64);
   private readonly quad = new THREE.PlaneGeometry(1, 1);
   private readonly triangle = new THREE.CircleGeometry(0.26, 3);
+  private readonly loopRing = new THREE.RingGeometry(LOOP - 0.045, LOOP + 0.045, 40);
   private readonly nodes: NodeVisual[] = [];
   private readonly edges: EdgeVisual[] = [];
   private readonly pulse: THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial>;
@@ -123,7 +128,16 @@ export class GraphView implements SceneView {
       });
     });
 
+    // A self-loop leans away from the middle of the graph, where there is most room.
+    const middle = new THREE.Vector3();
+    for (const node of this.nodes) middle.add(node.position);
+    middle.divideScalar(Math.max(1, this.nodes.length));
+
     final.edges.forEach((edge) => {
+      if (edge.u === edge.v) {
+        this.edges.push(this.selfLoop(this.nodes[edge.u].position, middle, final.directed, edge.weight));
+        return;
+      }
       const a = this.nodes[edge.u].position;
       const b = this.nodes[edge.v].position;
       const direction = new THREE.Vector3().subVectors(b, a).normalize();
@@ -150,7 +164,7 @@ export class GraphView implements SceneView {
       this.group.add(weight);
       this.group.add(line);
       this.edges.push({
-        line, arrow, weight, from, to,
+        line, loop: false, arrow, weight, from, to,
         color: new THREE.Color(), thickness: 0.07, targetThickness: 0.07,
       });
     });
@@ -162,6 +176,42 @@ export class GraphView implements SceneView {
 
   size(): { width: number; height: number } {
     return { width: WIDTH + 2.6, height: HEIGHT + 2.6 + this.top };
+  }
+
+  /** A ring that leaves node `at` on the side away from `middle` and comes back to it. */
+  private selfLoop(at: THREE.Vector3, middle: THREE.Vector3, directed: boolean, weight: number): EdgeVisual {
+    const out = new THREE.Vector3().subVectors(at, middle).setZ(0);
+    if (out.lengthSq() < 1e-6) out.set(0, 1, 0);
+    out.normalize();
+    const reach = RADIUS + 0.24;
+    const centre = at.clone().addScaledVector(out, reach);
+    // The ring passes behind the node's disc, which hides the part of it inside the node.
+    const line = new THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>(this.loopRing, new THREE.MeshBasicMaterial());
+    line.position.copy(centre).setZ(-0.05);
+    this.group.add(line);
+
+    // Where the ring comes back into the node: the angle at the ring's centre between the way
+    // back to the node and that point, by the law of cosines.
+    const back = Math.atan2(-out.y, -out.x);
+    const turn = Math.acos((LOOP * LOOP + reach * reach - RADIUS * RADIUS) / (2 * LOOP * reach));
+    const angle = back + turn;
+    const enter = centre.clone().add(new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0).multiplyScalar(LOOP));
+    let arrow: EdgeVisual['arrow'] = null;
+    if (directed) {
+      // The tangent there that heads into the node, in the ring's clockwise direction.
+      const tangent = new THREE.Vector3(Math.sin(angle), -Math.cos(angle), 0);
+      arrow = new THREE.Mesh(this.triangle, new THREE.MeshBasicMaterial());
+      arrow.position.copy(enter).addScaledVector(tangent, -0.16).setZ(-0.04);
+      arrow.rotation.z = Math.atan2(tangent.y, tangent.x);
+      this.group.add(arrow);
+    }
+    const text = label('ap-weight', formatNumber(weight));
+    text.position.copy(centre).addScaledVector(out, LOOP + 0.32).setZ(0);
+    this.group.add(text);
+    return {
+      line, loop: true, arrow, weight: text, from: enter.clone(), to: enter,
+      color: new THREE.Color(), thickness: 0.07, targetThickness: 0.07,
+    };
   }
 
   setTheme(theme: Theme): void {
@@ -240,7 +290,9 @@ export class GraphView implements SceneView {
     for (const edge of this.edges) {
       dampColor(edge.line.material.color, edge.color, lambda, dt);
       edge.thickness = damp(edge.thickness, edge.targetThickness, lambda, dt);
-      edge.line.scale.set(edge.from.distanceTo(edge.to), edge.thickness, 1);
+      // A loop's ring keeps its shape; a thicker edge shows as a slightly larger ring.
+      if (edge.loop) edge.line.scale.setScalar(1 + (edge.thickness - 0.07) * 0.6);
+      else edge.line.scale.set(edge.from.distanceTo(edge.to), edge.thickness, 1);
       if (edge.arrow) {
         edge.arrow.material.color.copy(edge.line.material.color);
         edge.arrow.scale.setScalar(0.8 + edge.thickness * 2.2);
@@ -275,5 +327,6 @@ export class GraphView implements SceneView {
     this.ringGeometry.dispose();
     this.quad.dispose();
     this.triangle.dispose();
+    this.loopRing.dispose();
   }
 }
