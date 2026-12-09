@@ -1,0 +1,218 @@
+{"trace": 1, "topic": "systems/arc-cache", "input": "scan"}
+{"op": "legend", "state": "target", "name": "Hit"}
+{"op": "legend", "state": "frontier", "name": "Miss"}
+{"op": "legend", "state": "pivot", "name": "Ghost hit"}
+{"op": "grid.new", "id": "hits", "rows": 2, "cols": 18, "walls": [], "values": null, "row_labels": ["ARC", "LRU"], "col_labels": ["1", "2", "3", "1", "2", "3", "1", "2", "5", "6", "7", "8", "9", "1", "2", "3", "1", "2"]}
+{"op": "plot.new", "id": "target", "series": ["p", "T1 size"], "x_label": "reference", "y_label": "pages"}
+{"op": "nodes.new", "id": "T1", "layout": "list"}
+{"op": "nodes.add", "id": "T1", "node": 0, "value": 0, "label": "T1"}
+{"op": "nodes.pointer", "id": "T1", "name": "head", "node": 0}
+{"op": "nodes.new", "id": "T2", "layout": "list"}
+{"op": "nodes.add", "id": "T2", "node": 0, "value": 0, "label": "T2"}
+{"op": "nodes.pointer", "id": "T2", "name": "head", "node": 0}
+{"op": "nodes.new", "id": "B1", "layout": "list"}
+{"op": "nodes.add", "id": "B1", "node": 0, "value": 0, "label": "B1"}
+{"op": "nodes.pointer", "id": "B1", "name": "head", "node": 0}
+{"op": "nodes.new", "id": "B2", "layout": "list"}
+{"op": "nodes.add", "id": "B2", "node": 0, "value": 0, "label": "B2"}
+{"op": "nodes.pointer", "id": "B2", "name": "head", "node": 0}
+{"op": "var", "name": "p", "value": 0}
+{"op": "nodes.add", "id": "T1", "node": 1, "value": 1, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 1}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 0, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 0, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 0, "y": 1}
+{"op": "nodes.add", "id": "T1", "node": 2, "value": 2, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 1, "field": "next", "to": 2}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 1, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 1, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 1, "y": 2}
+{"op": "nodes.add", "id": "T1", "node": 3, "value": 3, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 2, "field": "next", "to": 3}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 2, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 2, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 2, "y": 3}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 2}
+{"op": "nodes.free", "id": "T1", "node": 1}
+{"op": "nodes.add", "id": "T2", "node": 1, "value": 1, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 0, "field": "next", "to": 1}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 3, "value": 1}
+{"op": "var", "name": "ARC hits", "value": 1}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 3, "value": 1}
+{"op": "var", "name": "LRU hits", "value": 1}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 3, "state": "target"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 3, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 3, "y": 2}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 3}
+{"op": "nodes.free", "id": "T1", "node": 2}
+{"op": "nodes.add", "id": "T2", "node": 2, "value": 2, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 1, "field": "next", "to": 2}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 4, "value": 2}
+{"op": "var", "name": "ARC hits", "value": 2}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 4, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 4, "value": 2}
+{"op": "var", "name": "LRU hits", "value": 2}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 4, "state": "target"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 4, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 4, "y": 1}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": null}
+{"op": "nodes.free", "id": "T1", "node": 3}
+{"op": "nodes.add", "id": "T2", "node": 3, "value": 3, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 2, "field": "next", "to": 3}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 5, "value": 3}
+{"op": "var", "name": "ARC hits", "value": 3}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 5, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 5, "value": 3}
+{"op": "var", "name": "LRU hits", "value": 3}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 5, "state": "target"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 5, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 5, "y": 0}
+{"op": "nodes.link", "id": "T2", "node": 0, "field": "next", "to": 2}
+{"op": "nodes.free", "id": "T2", "node": 1}
+{"op": "nodes.add", "id": "T2", "node": 4, "value": 1, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 3, "field": "next", "to": 4}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 6, "value": 1}
+{"op": "var", "name": "ARC hits", "value": 4}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 6, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 6, "value": 1}
+{"op": "var", "name": "LRU hits", "value": 4}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 6, "state": "target"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 6, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 6, "y": 0}
+{"op": "nodes.link", "id": "T2", "node": 0, "field": "next", "to": 3}
+{"op": "nodes.free", "id": "T2", "node": 2}
+{"op": "nodes.add", "id": "T2", "node": 5, "value": 2, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 4, "field": "next", "to": 5}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 7, "value": 2}
+{"op": "var", "name": "ARC hits", "value": 5}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 7, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 7, "value": 2}
+{"op": "var", "name": "LRU hits", "value": 5}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 7, "state": "target"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 7, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 7, "y": 0}
+{"op": "nodes.add", "id": "T1", "node": 4, "value": 5, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 4}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 8, "value": 5}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 8, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 8, "value": 5}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 8, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 8, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 8, "y": 1}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": null}
+{"op": "nodes.free", "id": "T1", "node": 4}
+{"op": "nodes.add", "id": "B1", "node": 1, "value": 5, "label": null}
+{"op": "nodes.link", "id": "B1", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.add", "id": "T1", "node": 5, "value": 6, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 5}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 9, "value": 6}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 9, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 9, "value": 6}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 9, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 9, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 9, "y": 1}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": null}
+{"op": "nodes.free", "id": "T1", "node": 5}
+{"op": "nodes.add", "id": "B1", "node": 2, "value": 6, "label": null}
+{"op": "nodes.link", "id": "B1", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.add", "id": "T1", "node": 6, "value": 7, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 6}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 10, "value": 7}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 10, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 10, "value": 7}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 10, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 10, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 10, "y": 1}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": null}
+{"op": "nodes.free", "id": "T1", "node": 6}
+{"op": "nodes.add", "id": "B1", "node": 3, "value": 7, "label": null}
+{"op": "nodes.link", "id": "B1", "node": 2, "field": "next", "to": 3}
+{"op": "nodes.add", "id": "T1", "node": 7, "value": 8, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 7}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 11, "value": 8}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 11, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 11, "value": 8}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 11, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 11, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 11, "y": 1}
+{"op": "nodes.link", "id": "B1", "node": 0, "field": "next", "to": 2}
+{"op": "nodes.free", "id": "B1", "node": 1}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": null}
+{"op": "nodes.free", "id": "T1", "node": 7}
+{"op": "nodes.add", "id": "B1", "node": 4, "value": 8, "label": null}
+{"op": "nodes.link", "id": "B1", "node": 3, "field": "next", "to": 4}
+{"op": "nodes.add", "id": "T1", "node": 8, "value": 9, "label": null}
+{"op": "nodes.link", "id": "T1", "node": 0, "field": "next", "to": 8}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 12, "value": 9}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 12, "state": "frontier"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 12, "value": 9}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 12, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 12, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 12, "y": 1}
+{"op": "nodes.link", "id": "T2", "node": 3, "field": "next", "to": 5}
+{"op": "nodes.free", "id": "T2", "node": 4}
+{"op": "nodes.add", "id": "T2", "node": 6, "value": 1, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 5, "field": "next", "to": 6}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 13, "value": 1}
+{"op": "var", "name": "ARC hits", "value": 6}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 13, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 13, "value": 1}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 13, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 13, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 13, "y": 1}
+{"op": "nodes.link", "id": "T2", "node": 3, "field": "next", "to": 6}
+{"op": "nodes.free", "id": "T2", "node": 5}
+{"op": "nodes.add", "id": "T2", "node": 7, "value": 2, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 6, "field": "next", "to": 7}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 14, "value": 2}
+{"op": "var", "name": "ARC hits", "value": 7}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 14, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 14, "value": 2}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 14, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 14, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 14, "y": 1}
+{"op": "nodes.link", "id": "T2", "node": 0, "field": "next", "to": 6}
+{"op": "nodes.free", "id": "T2", "node": 3}
+{"op": "nodes.add", "id": "T2", "node": 8, "value": 3, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 7, "field": "next", "to": 8}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 15, "value": 3}
+{"op": "var", "name": "ARC hits", "value": 8}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 15, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 15, "value": 3}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 15, "state": "frontier"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 15, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 15, "y": 1}
+{"op": "nodes.link", "id": "T2", "node": 0, "field": "next", "to": 7}
+{"op": "nodes.free", "id": "T2", "node": 6}
+{"op": "nodes.add", "id": "T2", "node": 9, "value": 1, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 8, "field": "next", "to": 9}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 16, "value": 1}
+{"op": "var", "name": "ARC hits", "value": 9}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 16, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 16, "value": 1}
+{"op": "var", "name": "LRU hits", "value": 6}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 16, "state": "target"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 16, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 16, "y": 1}
+{"op": "nodes.link", "id": "T2", "node": 0, "field": "next", "to": 8}
+{"op": "nodes.free", "id": "T2", "node": 7}
+{"op": "nodes.add", "id": "T2", "node": 10, "value": 2, "label": null}
+{"op": "nodes.link", "id": "T2", "node": 9, "field": "next", "to": 10}
+{"op": "grid.set", "id": "hits", "r": 0, "c": 17, "value": 2}
+{"op": "var", "name": "ARC hits", "value": 10}
+{"op": "grid.mark", "id": "hits", "r": 0, "c": 17, "state": "target"}
+{"op": "grid.set", "id": "hits", "r": 1, "c": 17, "value": 2}
+{"op": "var", "name": "LRU hits", "value": 7}
+{"op": "grid.mark", "id": "hits", "r": 1, "c": 17, "state": "target"}
+{"op": "plot.add", "id": "target", "series": "p", "x": 17, "y": 0}
+{"op": "plot.add", "id": "target", "series": "T1 size", "x": 17, "y": 1}

@@ -1,0 +1,33 @@
+{
+  "id": "systems/bakery-algorithm",
+  "title": "Bakery algorithm",
+  "module": "O",
+  "tier": 3,
+  "summary": "Mutual exclusion from plain reads and writes: each thread takes a ticket one larger than any it sees and waits for every thread with a smaller ticket, ties going to the lower thread.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "unbounded wait per check",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "three-threads",
+      "title": "Three threads, two entries each, with a tie on ticket 4"
+    },
+    {
+      "id": "four-threads",
+      "title": "Four threads, two ties: the lower thread goes first"
+    },
+    {
+      "id": "without-choosing",
+      "title": "Without the choosing flag, two threads end up in the critical section together"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/bakery_algorithm.py",
+    "cpp": "impl/cpp/topics/systems/bakery_algorithm.cpp",
+    "csharp": "impl/csharp/Topics/Systems/BakeryAlgorithm.cs",
+    "java": "impl/java/src/main/java/topics/systems/BakeryAlgorithm.java"
+  }
+}

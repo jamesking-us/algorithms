@@ -1,0 +1,37 @@
+{
+  "id": "systems/token-bucket",
+  "title": "Token bucket rate limiting",
+  "module": "O",
+  "tier": 2,
+  "summary": "Rate-limit requests with a bucket of tokens that refills at a steady rate: each request spends a token, a request that finds the bucket empty is dropped, and saved tokens allow bursts up to the bucket's size.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(1)",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "steady",
+      "title": "Requests at about the refill rate: nothing is dropped"
+    },
+    {
+      "id": "burst",
+      "title": "Quiet ticks fill a bucket of 6, so a burst of 9 loses only 3"
+    },
+    {
+      "id": "small-bucket",
+      "title": "The same traffic with a bucket of 2: bursts are cut down hard"
+    },
+    {
+      "id": "overload",
+      "title": "3 requests a tick against a refill of 2: the bucket drains, then a third is dropped"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/token_bucket.py",
+    "cpp": "impl/cpp/topics/systems/token_bucket.cpp",
+    "csharp": "impl/csharp/Topics/Systems/TokenBucket.cs",
+    "java": "impl/java/src/main/java/topics/systems/TokenBucket.java"
+  }
+}

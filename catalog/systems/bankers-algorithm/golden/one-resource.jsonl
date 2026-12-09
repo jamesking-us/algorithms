@@ -1,0 +1,103 @@
+{"trace": 1, "topic": "systems/bankers-algorithm", "input": "one-resource"}
+{"op": "legend", "state": "done", "name": "Can finish"}
+{"op": "legend", "state": "frontier", "name": "Short"}
+{"op": "legend", "state": "target", "name": "Granted"}
+{"op": "legend", "state": "rejected", "name": "Refused"}
+{"op": "grid.new", "id": "allocation", "rows": 3, "cols": 1, "walls": [], "values": [[3], [2], [2]], "row_labels": ["P0", "P1", "P2"], "col_labels": ["units"]}
+{"op": "grid.new", "id": "max", "rows": 3, "cols": 1, "walls": [], "values": [[9], [4], [7]], "row_labels": ["P0", "P1", "P2"], "col_labels": ["units"]}
+{"op": "grid.new", "id": "need", "rows": 3, "cols": 1, "walls": [], "values": null, "row_labels": ["P0", "P1", "P2"], "col_labels": ["units"]}
+{"op": "grid.new", "id": "available", "rows": 2, "cols": 1, "walls": [], "values": null, "row_labels": ["available", "work"], "col_labels": ["units"]}
+{"op": "seq.new", "id": "safe sequence", "kind": "queue", "of": null}
+{"op": "grid.get", "id": "max", "r": 0, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 0, "c": 0}
+{"op": "grid.set", "id": "need", "r": 0, "c": 0, "value": 6}
+{"op": "grid.get", "id": "max", "r": 1, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 1, "c": 0}
+{"op": "grid.set", "id": "need", "r": 1, "c": 0, "value": 2}
+{"op": "grid.get", "id": "max", "r": 2, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 2, "c": 0}
+{"op": "grid.set", "id": "need", "r": 2, "c": 0, "value": 5}
+{"op": "grid.set", "id": "available", "r": 0, "c": 0, "value": 3}
+{"op": "grid.new", "id": "requests", "rows": 3, "cols": 1, "walls": [], "values": null, "row_labels": ["P0", "P1", "P2"], "col_labels": ["units"]}
+{"op": "grid.set", "id": "requests", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "requests", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "requests", "r": 2, "c": 0, "value": 6}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 3}
+{"op": "grid.get", "id": "need", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "need", "r": 1, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 1, "c": 0}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 5}
+{"op": "grid.mark", "id": "need", "r": 1, "c": 0, "state": "done"}
+{"op": "seq.push_back", "id": "safe sequence", "value": 1}
+{"op": "grid.get", "id": "need", "r": 2, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 2, "c": 0}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 7}
+{"op": "grid.mark", "id": "need", "r": 2, "c": 0, "state": "done"}
+{"op": "seq.push_back", "id": "safe sequence", "value": 2}
+{"op": "grid.get", "id": "need", "r": 0, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 0, "c": 0}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 10}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "done"}
+{"op": "seq.push_back", "id": "safe sequence", "value": 0}
+{"op": "note", "text": "The starting state is safe"}
+{"op": "grid.mark", "id": "requests", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "available", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "allocation", "r": 0, "c": 0, "value": 4}
+{"op": "grid.set", "id": "need", "r": 0, "c": 0, "value": 5}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "need", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "need", "r": 2, "c": 0, "state": "idle"}
+{"op": "seq.pop_front", "id": "safe sequence"}
+{"op": "seq.pop_front", "id": "safe sequence"}
+{"op": "seq.pop_front", "id": "safe sequence"}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 2}
+{"op": "grid.get", "id": "need", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "need", "r": 1, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 1, "c": 0}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 4}
+{"op": "grid.mark", "id": "need", "r": 1, "c": 0, "state": "done"}
+{"op": "seq.push_back", "id": "safe sequence", "value": 1}
+{"op": "grid.get", "id": "need", "r": 2, "c": 0}
+{"op": "grid.mark", "id": "need", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "need", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "need", "r": 2, "c": 0}
+{"op": "grid.mark", "id": "need", "r": 2, "c": 0, "state": "frontier"}
+{"op": "note", "text": "No safe order would remain: P0 must wait, and the request is rolled back"}
+{"op": "grid.set", "id": "available", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "allocation", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "need", "r": 0, "c": 0, "value": 6}
+{"op": "grid.mark", "id": "requests", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "requests", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "available", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "allocation", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "need", "r": 1, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "need", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "need", "r": 2, "c": 0, "state": "idle"}
+{"op": "seq.pop_front", "id": "safe sequence"}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 1}
+{"op": "grid.get", "id": "need", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "need", "r": 1, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 1, "c": 0}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 5}
+{"op": "grid.mark", "id": "need", "r": 1, "c": 0, "state": "done"}
+{"op": "seq.push_back", "id": "safe sequence", "value": 1}
+{"op": "grid.get", "id": "need", "r": 2, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 2, "c": 0}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 7}
+{"op": "grid.mark", "id": "need", "r": 2, "c": 0, "state": "done"}
+{"op": "seq.push_back", "id": "safe sequence", "value": 2}
+{"op": "grid.get", "id": "need", "r": 0, "c": 0}
+{"op": "grid.get", "id": "allocation", "r": 0, "c": 0}
+{"op": "grid.set", "id": "available", "r": 1, "c": 0, "value": 10}
+{"op": "grid.mark", "id": "need", "r": 0, "c": 0, "state": "done"}
+{"op": "seq.push_back", "id": "safe sequence", "value": 0}
+{"op": "note", "text": "Still safe: P1's request is granted"}
+{"op": "grid.mark", "id": "requests", "r": 1, "c": 0, "state": "target"}
+{"op": "grid.mark", "id": "requests", "r": 2, "c": 0, "state": "active"}
+{"op": "note", "text": "P2 asks for more than its maximum claim: an error, refused"}
+{"op": "grid.mark", "id": "requests", "r": 2, "c": 0, "state": "rejected"}

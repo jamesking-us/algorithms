@@ -1,0 +1,38 @@
+{"trace": 1, "topic": "systems/deadlock-detection", "input": "no-deadlock"}
+{"op": "legend", "state": "path", "name": "Deadlocked"}
+{"op": "graph.new", "id": "resources", "directed": true, "nodes": [{"label": "P1", "x": 0.18, "y": 0.22}, {"label": "P2", "x": 0.82, "y": 0.22}, {"label": "P3", "x": 0.5, "y": 0.86}, {"label": "P4", "x": 0.94, "y": 0.9}, {"label": "R1", "x": 0.5, "y": 0.08}, {"label": "R2", "x": 0.28, "y": 0.58}, {"label": "R3", "x": 0.74, "y": 0.58}, {"label": "R4", "x": 0.8, "y": 0.96}], "edges": [[0, 4, 1], [4, 1, 1], [1, 6, 1], [6, 2, 1], [5, 0, 1], [2, 7, 1], [7, 3, 1], [0, 6, 1]]}
+{"op": "graph.inspect", "id": "resources", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "resources", "u": 4, "v": 1}
+{"op": "graph.inspect", "id": "resources", "u": 0, "v": 6}
+{"op": "graph.inspect", "id": "resources", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "resources", "u": 1, "v": 6}
+{"op": "graph.inspect", "id": "resources", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "resources", "u": 2, "v": 7}
+{"op": "graph.inspect", "id": "resources", "u": 7, "v": 3}
+{"op": "graph.new", "id": "wait-for", "directed": true, "nodes": [{"label": "P1", "x": 0.18, "y": 0.22}, {"label": "P2", "x": 0.82, "y": 0.22}, {"label": "P3", "x": 0.5, "y": 0.86}, {"label": "P4", "x": 0.94, "y": 0.9}], "edges": [[0, 1, 1], [0, 2, 1], [1, 2, 1], [2, 3, 1]]}
+{"op": "seq.new", "id": "deadlocked", "kind": "list", "of": "wait-for"}
+{"op": "call", "name": "visit", "args": {"process": "P1"}}
+{"op": "graph.node", "id": "wait-for", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "wait-for", "u": 0, "v": 1}
+{"op": "graph.edge", "id": "wait-for", "u": 0, "v": 1, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"process": "P2"}}
+{"op": "graph.node", "id": "wait-for", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "wait-for", "u": 1, "v": 2}
+{"op": "graph.edge", "id": "wait-for", "u": 1, "v": 2, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"process": "P3"}}
+{"op": "graph.node", "id": "wait-for", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "wait-for", "u": 2, "v": 3}
+{"op": "graph.edge", "id": "wait-for", "u": 2, "v": 3, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"process": "P4"}}
+{"op": "graph.node", "id": "wait-for", "node": 3, "state": "active"}
+{"op": "graph.node", "id": "wait-for", "node": 3, "state": "visited"}
+{"op": "return"}
+{"op": "graph.node", "id": "wait-for", "node": 2, "state": "visited"}
+{"op": "return"}
+{"op": "graph.node", "id": "wait-for", "node": 1, "state": "visited"}
+{"op": "return"}
+{"op": "graph.inspect", "id": "wait-for", "u": 0, "v": 2}
+{"op": "graph.edge", "id": "wait-for", "u": 0, "v": 2, "state": "rejected"}
+{"op": "graph.node", "id": "wait-for", "node": 0, "state": "visited"}
+{"op": "return"}
+{"op": "note", "text": "Every process finished without waiting, through others, for itself: no deadlock"}

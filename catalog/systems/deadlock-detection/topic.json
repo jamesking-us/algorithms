@@ -1,0 +1,33 @@
+{
+  "id": "systems/deadlock-detection",
+  "title": "Deadlock detection",
+  "module": "O",
+  "tier": 2,
+  "summary": "With single-instance resources, processes are deadlocked exactly when the wait-for graph, built from who requests what and who holds it, has a cycle; depth-first search finds it.",
+  "complexity": {
+    "best": "O(P + R)",
+    "average": "O(P + E)",
+    "worst": "O(P + E)",
+    "space": "O(P)"
+  },
+  "inputs": [
+    {
+      "id": "deadlock",
+      "title": "Three processes each hold what the next one needs: deadlock"
+    },
+    {
+      "id": "no-deadlock",
+      "title": "A chain of waiting that ends at a process able to run: no deadlock"
+    },
+    {
+      "id": "second-start",
+      "title": "A deadlock the first search cannot reach"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/deadlock_detection.py",
+    "cpp": "impl/cpp/topics/systems/deadlock_detection.cpp",
+    "csharp": "impl/csharp/Topics/Systems/DeadlockDetection.cs",
+    "java": "impl/java/src/main/java/topics/systems/DeadlockDetection.java"
+  }
+}
