@@ -12,10 +12,14 @@ what has to be true before each phase is called done.
 | Phase | State |
 |---|---|
 | 0. Foundations and vertical slice | **Done.** Trace format, four tracer libraries, conformance and fuzz tooling, player, site, CI. |
-| 1. Platform and classic core | **In progress.** See the coverage matrix: `python3 tools/algoviz.py coverage`. |
-| 2. AI and optimization showcase | Not started |
-| 3. The full standard curriculum | Not started |
-| 4. Advanced topics and the long tail | Not started |
+| 1. Platform and classic core | **Done, bar a few topics.** Every Tier 1 topic of modules A to J is in the catalog except the dynamic array, the binary heap, the priority queue and graph representations, which are in progress. Scenes: bars, heap tree, graph, grid and table, linked nodes, buckets, text, pegs. |
+| 2. AI and optimization showcase | **In progress.** Plane, chart and network scenes are in. Done: genetic algorithm, hill climbing, gradient descent, simulated annealing, particle swarm, perceptron, multilayer perceptron, k-means, linear and logistic regression, k-nearest neighbours. Game search is being written. |
+| 3. The full standard curriculum | **In progress.** Tier 2 topics are being added module by module (strings, geometry, graphs, trees). |
+| 4. Advanced topics and the long tail | Not started, apart from the Tier 3 topics that arrive with their module's batch. Live execution in the browser (section 2.3) is not started. |
+
+The catalog is the source of truth for what exists: `python3 tools/algoviz.py coverage` lists
+every topic and the languages it is implemented in, and `python3 tools/algoviz.py check`
+proves that the four implementations of each produce the same trace.
 
 Decisions taken (section 11): Three.js; a shared trace format with one web player;
 open source on GitHub Pages. How to add a topic: [docs/adding-a-topic.md](docs/adding-a-topic.md).
