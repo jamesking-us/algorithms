@@ -1,0 +1,37 @@
+{
+  "id": "trees/treap",
+  "title": "Treap",
+  "module": "C",
+  "tier": 3,
+  "summary": "A binary search tree in which every node also carries a random priority and the priorities form a heap, so the shape is that of a tree built from keys in random order.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n) expected",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "sorted-keys",
+      "title": "Sorted keys, random priorities: four levels, not a chain of nine"
+    },
+    {
+      "id": "mixed",
+      "title": "A mixed build: each new leaf rotates up past lower priorities"
+    },
+    {
+      "id": "delete",
+      "title": "Delete: rotate the node down to a leaf, then cut it off"
+    },
+    {
+      "id": "unlucky",
+      "title": "An unlucky seed: priorities that rise with the keys make a chain"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/treap.py",
+    "cpp": "impl/cpp/topics/trees/treap.cpp",
+    "csharp": "impl/csharp/Topics/Trees/Treap.cs",
+    "java": "impl/java/src/main/java/topics/trees/Treap.java"
+  }
+}

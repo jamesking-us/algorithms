@@ -1,0 +1,79 @@
+{"trace": 1, "topic": "trees/interval-tree", "input": "find-all"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "keys": [15, 21]}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "max 21"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "keys": [5, 12]}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "max 12"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 2, "keys": [24, 27]}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "max 27"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 2}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "max 27"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 3, "keys": [2, 6]}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "max 6"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 4, "keys": [9, 28]}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "max 28"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 4}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "max 28"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "max 28"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 5, "keys": [18, 20]}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "max 20"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 5}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 6, "keys": [33, 40]}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "max 40"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 6}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "max 40"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "max 40"}
+{"op": "var", "name": "query", "value": "[19, 22]"}
+{"op": "note", "text": "The subtree under [2, 6] reaches only 6: every interval in it ends before 19, so it is skipped"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "rejected"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 1}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "path"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 1}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "path"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 1}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "path"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 1}
+{"op": "note", "text": "[24, 27] starts after 22, and everything to its right starts later still: the right subtree is skipped"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "rejected"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "overlaps", "value": 3}

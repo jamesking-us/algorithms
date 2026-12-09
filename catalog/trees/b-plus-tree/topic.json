@@ -1,0 +1,37 @@
+{
+  "id": "trees/b-plus-tree",
+  "title": "B+ tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "A B-tree variant that keeps every key in the leaves and links the leaves in order: the nodes above hold only separators, so a range of keys is read by walking down once and then along the leaves.",
+  "complexity": {
+    "best": "O(log n)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "leaf-split",
+      "title": "Order 4: a full leaf splits and its first key is copied up"
+    },
+    {
+      "id": "internal-split",
+      "title": "Order 3, rising keys: an internal node splits and its middle separator moves up"
+    },
+    {
+      "id": "lookup",
+      "title": "Point lookups: a key that is also a separator, a key that is not, a miss"
+    },
+    {
+      "id": "range-scan",
+      "title": "Range scan: down once, then along the linked leaves"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/b_plus_tree.py",
+    "cpp": "impl/cpp/topics/trees/b_plus_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/BPlusTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/BPlusTree.java"
+  }
+}

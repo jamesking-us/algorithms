@@ -1,0 +1,37 @@
+{
+  "id": "trees/interval-tree",
+  "title": "Interval tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "A binary search tree of intervals ordered by where they start, in which every node also records the largest end point in its subtree, so that a query can rule out whole subtrees that cannot overlap it.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "find-one",
+      "title": "Find one overlap: whole subtrees are ruled out by their max"
+    },
+    {
+      "id": "miss",
+      "title": "A miss: the query falls in a gap and the walk runs off the tree"
+    },
+    {
+      "id": "find-all",
+      "title": "Find every overlap: both ends of the tree are pruned"
+    },
+    {
+      "id": "insert",
+      "title": "Insert: the new end point raises max on the way back up"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/interval_tree.py",
+    "cpp": "impl/cpp/topics/trees/interval_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/IntervalTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/IntervalTree.java"
+  }
+}

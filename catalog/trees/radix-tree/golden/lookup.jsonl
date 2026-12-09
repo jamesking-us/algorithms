@@ -1,0 +1,77 @@
+{"trace": 1, "topic": "trees/radix-tree", "input": "lookup"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 0, "label": "·"}
+{"op": "note", "text": "Insert \"car\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|car"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "car", "to": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "var", "name": "matched", "value": "car|"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"card\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|card"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "var", "name": "matched", "value": "car|d"}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "d", "to": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "var", "name": "matched", "value": "card|"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"cat\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|cat"}
+{"op": "note", "text": "The link \"car\" and \"cat\" part after \"ca\": split it into \"ca\" and \"r\""}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "r", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "car", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "ca", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "var", "name": "matched", "value": "ca|t"}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "t", "to": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "var", "name": "matched", "value": "cat|"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"do\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|do"}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "do", "to": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "var", "name": "matched", "value": "do|"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Search for the word \"card\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|card"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "var", "name": "matched", "value": "ca|rd"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "var", "name": "matched", "value": "car|d"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "var", "name": "matched", "value": "card|"}
+{"op": "note", "text": "A word ends here: \"card\" is stored"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Search for the word \"cord\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|cord"}
+{"op": "note", "text": "The link \"ca\" and \"cord\" part after \"c\": nothing stored starts with \"cord\""}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Search for the word \"ca\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|ca"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "var", "name": "matched", "value": "ca|"}
+{"op": "note", "text": "No word ends here: \"ca\" is only the start of longer words"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Search for the word \"d\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|d"}
+{"op": "var", "name": "matched", "value": "d|"}
+{"op": "note", "text": "\"d\" ends inside the link \"do\", where there is no node: it is not stored"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}

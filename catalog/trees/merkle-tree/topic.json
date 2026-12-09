@@ -1,0 +1,37 @@
+{
+  "id": "trees/merkle-tree",
+  "title": "Merkle tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "A tree of hashes over a list of data blocks: every leaf is the hash of a block and every other node the hash of its two children, so the root alone stands for all the data and a few hashes prove that one block belongs to it.",
+  "complexity": {
+    "best": "O(log n)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "proof",
+      "title": "Eight blocks: prove one with three hashes, then verify it"
+    },
+    {
+      "id": "odd",
+      "title": "Five blocks: the odd one out moves up unpaired"
+    },
+    {
+      "id": "tamper",
+      "title": "A changed block: the recomputed root does not match"
+    },
+    {
+      "id": "difference",
+      "title": "Two trees, one different block: descend only where the hashes differ"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/merkle_tree.py",
+    "cpp": "impl/cpp/topics/trees/merkle_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/MerkleTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/MerkleTree.java"
+  }
+}
