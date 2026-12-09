@@ -1,0 +1,37 @@
+{
+  "id": "simulation/boids",
+  "title": "Boids",
+  "module": "P",
+  "tier": 2,
+  "summary": "Simulate a flock in which every boid steers by three local rules, separation, alignment and cohesion, using only the neighbours it can see.",
+  "complexity": {
+    "best": "O(b²) per frame",
+    "average": "O(b²) per frame",
+    "worst": "O(b²) per frame",
+    "space": "O(b)"
+  },
+  "inputs": [
+    {
+      "id": "flocking",
+      "title": "All three rules: a flock forms"
+    },
+    {
+      "id": "cohesion-only",
+      "title": "Cohesion only: clumps"
+    },
+    {
+      "id": "separation-only",
+      "title": "Separation only: spread out, no flock"
+    },
+    {
+      "id": "predator",
+      "title": "A predator scatters the flock"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/boids.py",
+    "cpp": "impl/cpp/topics/simulation/boids.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/Boids.cs",
+    "java": "impl/java/src/main/java/topics/simulation/Boids.java"
+  }
+}
