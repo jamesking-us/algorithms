@@ -1,0 +1,155 @@
+{"trace": 1, "topic": "systems/distance-vector-routing", "input": "count-to-infinity"}
+{"op": "legend", "state": "frontier", "name": "Changed"}
+{"op": "legend", "state": "rejected", "name": "Unreachable"}
+{"op": "legend", "state": "tree", "name": "Route"}
+{"op": "legend", "state": "path", "name": "Routing loop"}
+{"op": "legend", "state": "target", "name": "Destination"}
+{"op": "graph.new", "id": "network", "directed": false, "nodes": [{"label": "A", "x": 0.1, "y": 0.5}, {"label": "B", "x": 0.5, "y": 0.5}, {"label": "C", "x": 0.9, "y": 0.5}], "edges": [[0, 1, 1], [1, 2, 1]]}
+{"op": "grid.new", "id": "distances", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["A", "B", "C"], "col_labels": ["A", "B", "C"]}
+{"op": "grid.set", "id": "distances", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 2, "value": 0}
+{"op": "graph.node", "id": "network", "node": 0, "state": "target"}
+{"op": "graph.value", "id": "network", "node": 0, "value": 0}
+{"op": "var", "name": "round", "value": 1}
+{"op": "graph.inspect", "id": "network", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.set", "id": "distances", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 1}
+{"op": "graph.edge", "id": "network", "u": 1, "v": 0, "state": "tree"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 1, "state": "frontier"}
+{"op": "var", "name": "round", "value": 2}
+{"op": "graph.inspect", "id": "network", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 0, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 2}
+{"op": "graph.edge", "id": "network", "u": 2, "v": 1, "state": "tree"}
+{"op": "var", "name": "round", "value": 3}
+{"op": "graph.inspect", "id": "network", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "idle"}
+{"op": "note", "text": "No vector changed in round 3: the tables have converged, until a link changes"}
+{"op": "var", "name": "round", "value": 4}
+{"op": "graph.weight", "id": "network", "u": 0, "v": 1, "weight": 16}
+{"op": "graph.label", "id": "network", "u": 0, "v": 1, "text": "down"}
+{"op": "note", "text": "The link A-B goes down"}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.set", "id": "distances", "r": 0, "c": 1, "value": 16}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.set", "id": "distances", "r": 0, "c": 2, "value": 16}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 3}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 3}
+{"op": "graph.edge", "id": "network", "u": 1, "v": 0, "state": "idle"}
+{"op": "graph.edge", "id": "network", "u": 1, "v": 2, "state": "path"}
+{"op": "var", "name": "round", "value": 5}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "distances", "r": 0, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 4}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 4}
+{"op": "var", "name": "round", "value": 6}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 5}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 5}
+{"op": "var", "name": "round", "value": 7}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 6}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 6}
+{"op": "var", "name": "round", "value": 8}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 7}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 7}
+{"op": "var", "name": "round", "value": 9}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 8}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 8}
+{"op": "var", "name": "round", "value": 10}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 9}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 9}
+{"op": "var", "name": "round", "value": 11}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 10}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 10}
+{"op": "var", "name": "round", "value": 12}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 11}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 11}
+{"op": "var", "name": "round", "value": 13}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 12}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 12}
+{"op": "var", "name": "round", "value": 14}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 13}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 13}
+{"op": "var", "name": "round", "value": 15}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 14}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 14}
+{"op": "var", "name": "round", "value": 16}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 15}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 15}
+{"op": "var", "name": "round", "value": 17}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "distances", "r": 2, "c": 0, "value": 16}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 2, "value": 16}
+{"op": "graph.edge", "id": "network", "u": 2, "v": 1, "state": "tree"}
+{"op": "var", "name": "round", "value": 18}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 1}
+{"op": "grid.mark", "id": "distances", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "distances", "r": 1, "c": 0, "value": 16}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.value", "id": "network", "node": 1, "value": 16}
+{"op": "graph.edge", "id": "network", "u": 1, "v": 2, "state": "idle"}
+{"op": "var", "name": "round", "value": 19}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "distances", "r": 1, "c": 0, "state": "rejected"}
+{"op": "note", "text": "No vector changed in round 19: the tables have converged"}

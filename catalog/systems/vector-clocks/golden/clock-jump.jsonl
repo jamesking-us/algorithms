@@ -1,0 +1,157 @@
+{"trace": 1, "topic": "systems/vector-clocks", "input": "clock-jump"}
+{"op": "legend", "state": "frontier", "name": "In flight"}
+{"op": "legend", "state": "done", "name": "Delivered"}
+{"op": "legend", "state": "path", "name": "Message"}
+{"op": "legend", "state": "active", "name": "Compared"}
+{"op": "legend", "state": "target", "name": "Smaller"}
+{"op": "legend", "state": "rejected", "name": "Larger"}
+{"op": "legend", "state": "pivot", "name": "Equal"}
+{"op": "plane.new", "id": "timeline", "x_min": 0.0, "x_max": 12.0, "y_min": 0.0, "y_max": 3.0, "x_label": "time", "y_label": null}
+{"op": "grid.new", "id": "clocks", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["A", "B"], "col_labels": ["A", "B"]}
+{"op": "grid.new", "id": "messages", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["m1 B to A", "m2 A to B"], "col_labels": ["A", "B"]}
+{"op": "grid.new", "id": "vectors", "rows": 11, "cols": 2, "walls": [], "values": null, "row_labels": ["a at A", "b at B", "c at B", "d at B", "e at B", "f at B", "g at A", "h at A", "i at A", "j at B", "k at B"], "col_labels": ["A", "B"]}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 1, "value": 0}
+{"op": "plane.add", "id": "timeline", "point": 0, "x": 0, "y": 2, "label": "A", "shape": "diamond"}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 0, "y": 2}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 0}
+{"op": "plane.add", "id": "timeline", "point": 1, "x": 0, "y": 1, "label": "B", "shape": "diamond"}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 0, "y": 1}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "vectors", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "vectors", "r": 0, "c": 1, "value": 0}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 1, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 2, "x": 1, "y": 2, "label": "a", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "vectors", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "vectors", "r": 1, "c": 1, "value": 1}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 2, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 3, "x": 2, "y": 1, "label": "b", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "vectors", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "vectors", "r": 2, "c": 1, "value": 2}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 3, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 4, "x": 3, "y": 1, "label": "c", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "vectors", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "vectors", "r": 3, "c": 1, "value": 3}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 4, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 5, "x": 4, "y": 1, "label": "d", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "vectors", "r": 4, "c": 0, "value": 0}
+{"op": "grid.set", "id": "vectors", "r": 4, "c": 1, "value": 4}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 5, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 6, "x": 5, "y": 1, "label": "e", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 5}
+{"op": "grid.set", "id": "vectors", "r": 5, "c": 0, "value": 0}
+{"op": "grid.set", "id": "vectors", "r": 5, "c": 1, "value": 5}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 6, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 7, "x": 6, "y": 1, "label": "f", "shape": "dot"}
+{"op": "grid.set", "id": "messages", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "messages", "r": 0, "c": 1, "value": 5}
+{"op": "grid.mark", "id": "messages", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "messages", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "vectors", "r": 6, "c": 0, "value": 2}
+{"op": "grid.set", "id": "vectors", "r": 6, "c": 1, "value": 0}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 7, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 8, "x": 7, "y": 2, "label": "g", "shape": "dot"}
+{"op": "grid.get", "id": "messages", "r": 0, "c": 0}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.get", "id": "messages", "r": 0, "c": 1}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 1, "value": 5}
+{"op": "grid.mark", "id": "messages", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "messages", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "vectors", "r": 7, "c": 0, "value": 3}
+{"op": "grid.set", "id": "vectors", "r": 7, "c": 1, "value": 5}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 8, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 9, "x": 8, "y": 2, "label": "h", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "m1", "points": [[6, 1], [8, 2]], "closed": false, "state": "path"}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 4}
+{"op": "grid.set", "id": "vectors", "r": 8, "c": 0, "value": 4}
+{"op": "grid.set", "id": "vectors", "r": 8, "c": 1, "value": 5}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 9, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 10, "x": 9, "y": 2, "label": "i", "shape": "dot"}
+{"op": "grid.set", "id": "messages", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "messages", "r": 1, "c": 1, "value": 5}
+{"op": "grid.mark", "id": "messages", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "messages", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 6}
+{"op": "grid.set", "id": "vectors", "r": 9, "c": 0, "value": 0}
+{"op": "grid.set", "id": "vectors", "r": 9, "c": 1, "value": 6}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 10, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 11, "x": 10, "y": 1, "label": "j", "shape": "dot"}
+{"op": "grid.get", "id": "messages", "r": 1, "c": 0}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 4}
+{"op": "grid.get", "id": "messages", "r": 1, "c": 1}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.mark", "id": "messages", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "messages", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 1}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 1, "value": 7}
+{"op": "grid.set", "id": "vectors", "r": 10, "c": 0, "value": 4}
+{"op": "grid.set", "id": "vectors", "r": 10, "c": 1, "value": 7}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 11, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 12, "x": 11, "y": 1, "label": "k", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "m2", "points": [[9, 2], [11, 1]], "closed": false, "state": "path"}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 12, "y": 2}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 12, "y": 1}
+{"op": "plane.mark", "id": "timeline", "points": [3, 9], "state": "active"}
+{"op": "grid.get", "id": "vectors", "r": 1, "c": 0}
+{"op": "grid.get", "id": "vectors", "r": 7, "c": 0}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "vectors", "r": 1, "c": 0, "state": "target"}
+{"op": "grid.get", "id": "vectors", "r": 1, "c": 1}
+{"op": "grid.get", "id": "vectors", "r": 7, "c": 1}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "vectors", "r": 1, "c": 1, "state": "target"}
+{"op": "note", "text": "No entry of b is larger and at least one is smaller: b happened before h"}
+{"op": "grid.mark", "id": "vectors", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 1, "state": "idle"}
+{"op": "plane.mark", "id": "timeline", "points": [3, 9], "state": "idle"}
+{"op": "plane.mark", "id": "timeline", "points": [9, 11], "state": "active"}
+{"op": "grid.get", "id": "vectors", "r": 7, "c": 0}
+{"op": "grid.get", "id": "vectors", "r": 9, "c": 0}
+{"op": "grid.mark", "id": "vectors", "r": 9, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 0, "state": "rejected"}
+{"op": "grid.get", "id": "vectors", "r": 7, "c": 1}
+{"op": "grid.get", "id": "vectors", "r": 9, "c": 1}
+{"op": "grid.mark", "id": "vectors", "r": 9, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 1, "state": "target"}
+{"op": "note", "text": "h is smaller in one entry and larger in another: h and j are concurrent"}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 9, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 7, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 9, "c": 1, "state": "idle"}
+{"op": "plane.mark", "id": "timeline", "points": [9, 11], "state": "idle"}
+{"op": "plane.mark", "id": "timeline", "points": [12, 8], "state": "active"}
+{"op": "grid.get", "id": "vectors", "r": 10, "c": 0}
+{"op": "grid.get", "id": "vectors", "r": 6, "c": 0}
+{"op": "grid.mark", "id": "vectors", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "vectors", "r": 10, "c": 0, "state": "rejected"}
+{"op": "grid.get", "id": "vectors", "r": 10, "c": 1}
+{"op": "grid.get", "id": "vectors", "r": 6, "c": 1}
+{"op": "grid.mark", "id": "vectors", "r": 6, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "vectors", "r": 10, "c": 1, "state": "rejected"}
+{"op": "note", "text": "No entry of k is smaller and at least one is larger: g happened before k"}
+{"op": "grid.mark", "id": "vectors", "r": 10, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 6, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 10, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "vectors", "r": 6, "c": 1, "state": "idle"}
+{"op": "plane.mark", "id": "timeline", "points": [12, 8], "state": "idle"}

@@ -1,0 +1,25 @@
+{
+  "id": "systems/tcp-congestion-control",
+  "title": "TCP congestion control",
+  "module": "O",
+  "tier": 3,
+  "summary": "Find out how fast a network path can go without being told: grow the congestion window exponentially, then linearly, and cut it back when a segment is lost.",
+  "complexity": {
+    "best": "O(log w) round trips to reach a window of w",
+    "average": "O(w) round trips per sawtooth cycle",
+    "worst": "O(w) round trips per sawtooth cycle",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {"id": "slow-start", "title": "No loss: slow start doubles the window up to ssthresh, then it grows by one a round trip"},
+    {"id": "reno-sawtooth", "title": "Reno on a path that holds 20 segments: halve on loss, add one a round trip, the sawtooth"},
+    {"id": "tahoe", "title": "Tahoe on the same path: every loss restarts slow start from one segment"},
+    {"id": "timeout", "title": "A timeout: the window falls to one and slow start climbs back to half the old window"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/tcp_congestion_control.py",
+    "cpp": "impl/cpp/topics/systems/tcp_congestion_control.cpp",
+    "csharp": "impl/csharp/Topics/Systems/TcpCongestionControl.cs",
+    "java": "impl/java/src/main/java/topics/systems/TcpCongestionControl.java"
+  }
+}

@@ -1,0 +1,87 @@
+{"trace": 1, "topic": "systems/lamport-clocks", "input": "clock-jump"}
+{"op": "legend", "state": "frontier", "name": "In flight"}
+{"op": "legend", "state": "done", "name": "Delivered"}
+{"op": "legend", "state": "path", "name": "Message"}
+{"op": "legend", "state": "visited", "name": "Happened before"}
+{"op": "legend", "state": "pivot", "name": "First event"}
+{"op": "legend", "state": "target", "name": "Second event"}
+{"op": "plane.new", "id": "timeline", "x_min": 0.0, "x_max": 12.0, "y_min": 0.0, "y_max": 3.0, "x_label": "time", "y_label": null}
+{"op": "grid.new", "id": "clocks", "rows": 2, "cols": 1, "walls": [], "values": null, "row_labels": ["A", "B"], "col_labels": ["clock"]}
+{"op": "grid.new", "id": "messages", "rows": 2, "cols": 1, "walls": [], "values": null, "row_labels": ["m1 B to A", "m2 A to B"], "col_labels": ["stamp"]}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 0}
+{"op": "plane.add", "id": "timeline", "point": 0, "x": 0, "y": 2, "label": "A", "shape": "diamond"}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 0, "y": 2}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 0}
+{"op": "plane.add", "id": "timeline", "point": 1, "x": 0, "y": 1, "label": "B", "shape": "diamond"}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 0, "y": 1}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 1}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 1, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 2, "x": 1, "y": 2, "label": "a:1", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 1}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 2, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 3, "x": 2, "y": 1, "label": "b:1", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 2}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 3, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 4, "x": 3, "y": 1, "label": "c:2", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 3}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 4, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 5, "x": 4, "y": 1, "label": "d:3", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 4}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 5, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 6, "x": 5, "y": 1, "label": "e:4", "shape": "dot"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 5}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 6, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 7, "x": 6, "y": 1, "label": "f:5", "shape": "dot"}
+{"op": "grid.set", "id": "messages", "r": 0, "c": 0, "value": 5}
+{"op": "grid.mark", "id": "messages", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 2}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 7, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 8, "x": 7, "y": 2, "label": "g:2", "shape": "dot"}
+{"op": "grid.get", "id": "messages", "r": 0, "c": 0}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 6}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 8, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 9, "x": 8, "y": 2, "label": "h:6", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "m1", "points": [[6, 1], [8, 2]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "messages", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "clocks", "r": 0, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 0, "c": 0, "value": 7}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 9, "y": 2}
+{"op": "plane.add", "id": "timeline", "point": 10, "x": 9, "y": 2, "label": "i:7", "shape": "dot"}
+{"op": "grid.set", "id": "messages", "r": 1, "c": 0, "value": 7}
+{"op": "grid.mark", "id": "messages", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 6}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 10, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 11, "x": 10, "y": 1, "label": "j:6", "shape": "dot"}
+{"op": "grid.get", "id": "messages", "r": 1, "c": 0}
+{"op": "grid.get", "id": "clocks", "r": 1, "c": 0}
+{"op": "grid.set", "id": "clocks", "r": 1, "c": 0, "value": 8}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 11, "y": 1}
+{"op": "plane.add", "id": "timeline", "point": 12, "x": 11, "y": 1, "label": "k:8", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "m2", "points": [[9, 2], [11, 1]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "messages", "r": 1, "c": 0, "state": "done"}
+{"op": "plane.extend", "id": "timeline", "name": "A", "x": 12, "y": 2}
+{"op": "plane.extend", "id": "timeline", "name": "B", "x": 12, "y": 1}
+{"op": "plane.mark", "id": "timeline", "points": [2, 3, 4, 5, 6, 7, 8], "state": "visited"}
+{"op": "plane.mark", "id": "timeline", "points": [9], "state": "target"}
+{"op": "plane.mark", "id": "timeline", "points": [3], "state": "pivot"}
+{"op": "note", "text": "b happened before h, so its clock is smaller: 1 < 6"}
+{"op": "plane.mark", "id": "timeline", "points": [2, 3, 4, 5, 6, 7, 8, 9], "state": "idle"}
+{"op": "plane.mark", "id": "timeline", "points": [3, 4, 5, 6, 7], "state": "visited"}
+{"op": "plane.mark", "id": "timeline", "points": [11], "state": "target"}
+{"op": "plane.mark", "id": "timeline", "points": [8], "state": "pivot"}
+{"op": "note", "text": "g and j are concurrent: no chain of messages joins them, yet 2 < 6. A smaller clock does not mean happened before"}
+{"op": "plane.mark", "id": "timeline", "points": [3, 4, 5, 6, 7, 8, 11], "state": "idle"}
+{"op": "plane.mark", "id": "timeline", "points": [3, 4, 5, 6, 7], "state": "visited"}
+{"op": "plane.mark", "id": "timeline", "points": [11], "state": "target"}
+{"op": "plane.mark", "id": "timeline", "points": [9], "state": "pivot"}
+{"op": "note", "text": "h and j are concurrent, and 6 >= 6 alone proves that h did not happen before j"}
+{"op": "plane.mark", "id": "timeline", "points": [3, 4, 5, 6, 7, 9, 11], "state": "idle"}

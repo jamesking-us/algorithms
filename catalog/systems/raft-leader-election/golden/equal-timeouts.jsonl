@@ -1,0 +1,160 @@
+{"trace": 1, "topic": "systems/raft-leader-election", "input": "equal-timeouts"}
+{"op": "legend", "state": "frontier", "name": "Candidate"}
+{"op": "legend", "state": "done", "name": "Leader"}
+{"op": "legend", "state": "rejected", "name": "Down"}
+{"op": "legend", "state": "tree", "name": "Vote"}
+{"op": "graph.new", "id": "cluster", "directed": false, "nodes": [{"label": "S1", "x": 0.5, "y": 0.08}, {"label": "S2", "x": 0.93, "y": 0.4}, {"label": "S3", "x": 0.77, "y": 0.92}, {"label": "S4", "x": 0.23, "y": 0.92}, {"label": "S5", "x": 0.07, "y": 0.4}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [1, 2, 1], [1, 3, 1], [1, 4, 1], [2, 3, 1], [2, 4, 1], [3, 4, 1]]}
+{"op": "grid.new", "id": "servers", "rows": 5, "cols": 3, "walls": [], "values": null, "row_labels": ["S1", "S2", "S3", "S4", "S5"], "col_labels": ["voted for", "votes", "timeout"]}
+{"op": "graph.value", "id": "cluster", "node": 0, "value": 0}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 2, "value": 6}
+{"op": "graph.value", "id": "cluster", "node": 1, "value": 0}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 2, "value": 6}
+{"op": "graph.value", "id": "cluster", "node": 2, "value": 0}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 2, "value": 6}
+{"op": "graph.value", "id": "cluster", "node": 3, "value": 0}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 2, "value": 6}
+{"op": "graph.value", "id": "cluster", "node": 4, "value": 0}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 2, "value": 6}
+{"op": "var", "name": "time", "value": 6}
+{"op": "note", "text": "S1, S2, S3, S4, S5 hear from no leader before their timeouts and stand for election"}
+{"op": "graph.value", "id": "cluster", "node": 0, "value": 1}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 2, "value": 12}
+{"op": "graph.value", "id": "cluster", "node": 1, "value": 1}
+{"op": "graph.node", "id": "cluster", "node": 1, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 2, "value": 12}
+{"op": "graph.value", "id": "cluster", "node": 2, "value": 1}
+{"op": "graph.node", "id": "cluster", "node": 2, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 2, "value": 12}
+{"op": "graph.value", "id": "cluster", "node": 3, "value": 1}
+{"op": "graph.node", "id": "cluster", "node": 3, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 0, "value": 4}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 2, "value": 12}
+{"op": "graph.value", "id": "cluster", "node": 4, "value": 1}
+{"op": "graph.node", "id": "cluster", "node": 4, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 0, "value": 5}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 2, "value": 12}
+{"op": "var", "name": "time", "value": 7}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 3}
+{"op": "var", "name": "time", "value": 8}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 4}
+{"op": "var", "name": "time", "value": 12}
+{"op": "note", "text": "Split vote: S1, S2, S3, S4, S5 won no majority in time and stand again in a new term"}
+{"op": "graph.value", "id": "cluster", "node": 0, "value": 2}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 0, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 0, "c": 2, "value": 18}
+{"op": "graph.value", "id": "cluster", "node": 1, "value": 2}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 0, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 1, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 1, "c": 2, "value": 18}
+{"op": "graph.value", "id": "cluster", "node": 2, "value": 2}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 0, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 2, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 2, "c": 2, "value": 18}
+{"op": "graph.value", "id": "cluster", "node": 3, "value": 2}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 0, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 3, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 0, "value": 4}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 3, "c": 2, "value": 18}
+{"op": "graph.value", "id": "cluster", "node": 4, "value": 2}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 0, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 4, "state": "frontier"}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 0, "value": 5}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 1, "value": 1}
+{"op": "grid.set", "id": "servers", "r": 4, "c": 2, "value": 18}
+{"op": "var", "name": "time", "value": 13}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 3}
+{"op": "var", "name": "time", "value": 14}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 1}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 2}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 3}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 4}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 4}

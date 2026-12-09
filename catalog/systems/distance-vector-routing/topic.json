@@ -1,0 +1,25 @@
+{
+  "id": "systems/distance-vector-routing",
+  "title": "Distance-vector routing",
+  "module": "O",
+  "tier": 3,
+  "summary": "Let routers find shortest paths with no map of the network: each tells its neighbours its distance to every destination, and each takes the cheapest link plus neighbour's distance, round after round.",
+  "complexity": {
+    "best": "O(diameter) rounds",
+    "average": "O(n) rounds",
+    "worst": "O(infinity) rounds after a failure (count to infinity)",
+    "space": "O(n) per router per neighbour"
+  },
+  "inputs": [
+    {"id": "converge", "title": "Five routers learn the network from nothing; then a link gets cheaper and the good news spreads fast"},
+    {"id": "count-to-infinity", "title": "A link fails: B and C each route through the other and count up to the cap of 16"},
+    {"id": "poisoned-reverse", "title": "The same failure with poisoned reverse: C tells B it cannot reach A, so the loop never forms"},
+    {"id": "slow-detour", "title": "A link gets dearer: the routers count up step by step until the detour is cheaper"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/distance_vector_routing.py",
+    "cpp": "impl/cpp/topics/systems/distance_vector_routing.cpp",
+    "csharp": "impl/csharp/Topics/Systems/DistanceVectorRouting.cs",
+    "java": "impl/java/src/main/java/topics/systems/DistanceVectorRouting.java"
+  }
+}
