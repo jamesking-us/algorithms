@@ -4,7 +4,9 @@
   "type": "module",
   "version": "0.1.0",
   "scripts": {
+    "predev": "node scripts/copy-pyodide.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/copy-pyodide.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit",
@@ -17,6 +19,7 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/three": "^0.187.0",
+    "pyodide": "^314.0.8",
     "typescript": "^6.0.0",
     "vitest": "^5.0.0"
   }

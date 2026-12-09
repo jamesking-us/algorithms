@@ -39,5 +39,96 @@ const complexity = Object.entries(topic.complexity ?? {});
     The address bar always links to the exact step on screen.
   </p>
 
+  {
+    topic.sources.python && (
+      <details class="try" data-topic={topic.id} data-base={base()}>
+        <summary>Try your own input</summary>
+        <p>
+          Edit the input below and run it. The Python implementation is run in your browser and recorded, exactly as
+          the inputs above were; nothing is sent anywhere. The first run takes a few seconds while Python loads. A
+          run of your own highlights the Python source only.
+        </p>
+        <textarea class="try-data" spellcheck="false" rows="6" aria-label="Input, as JSON" />
+        <div class="try-bar">
+          <button type="button" class="try-run">Run it</button>
+          <button type="button" class="try-reset">Start again from the input on screen</button>
+          <span class="try-status" role="status" />
+        </div>
+      </details>
+    )
+  }
+
   {Lesson && <article class="lesson"><Lesson /></article>}
+
+  <script>
+    import type { AlgoPlayer } from '../../../../player/src/player';
+
+    const panel = document.querySelector<HTMLDetailsElement>('details.try');
+    const player = document.querySelector<AlgoPlayer>('algo-player');
+    if (panel && player) {
+      const text = panel.querySelector<HTMLTextAreaElement>('.try-data')!;
+      const status = panel.querySelector<HTMLElement>('.try-status')!;
+      const run = panel.querySelector<HTMLButtonElement>('.try-run')!;
+      const base = new URL(panel.dataset.base!, location.href).href;
+      let worker: Worker | null = null;
+      let timer = 0;
+
+      /** One line for each top-level field, which keeps a long list on one line and the whole input easy to edit. */
+      const pretty = (value: unknown): string =>
+        value && typeof value === 'object' && !Array.isArray(value)
+          ? `{\n${Object.entries(value).map(([key, field]) => `  ${JSON.stringify(key)}: ${JSON.stringify(field)}`).join(',\n')}\n}`
+          : JSON.stringify(value);
+      const fill = () => {
+        if (player.data !== undefined) text.value = pretty(player.data);
+      };
+      const finish = (message: string, failed = false) => {
+        window.clearTimeout(timer);
+        run.disabled = false;
+        status.textContent = message;
+        status.classList.toggle('failed', failed);
+      };
+
+      panel.addEventListener('toggle', () => panel.open && text.value === '' && fill());
+      panel.querySelector('.try-reset')!.addEventListener('click', fill);
+      run.addEventListener('click', () => {
+        let data: unknown;
+        try {
+          data = JSON.parse(text.value);
+        } catch (error) {
+          finish(`That is not valid JSON: ${(error as Error).message}`, true);
+          return;
+        }
+        run.disabled = true;
+        status.classList.remove('failed');
+        status.textContent = worker ? 'Running…' : 'Loading Python, then running…';
+        worker ??= new Worker(`${base}py-worker.js`, { type: 'module' });
+        worker.onmessage = (event: MessageEvent<{ bundle?: any; error?: string }>) => {
+          if (event.data.bundle) {
+            const steps = event.data.bundle.events.length;
+            if (steps === 0) {
+              finish('The run recorded no steps for that input.', true);
+              return;
+            }
+            try {
+              player.showCustom(event.data.bundle);
+              finish(`Recorded ${steps} steps. Press play.`);
+              player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (error) {
+              finish(`The recording could not be shown: ${(error as Error).message}`, true);
+            }
+          } else {
+            finish(event.data.error ?? 'The run failed.', true);
+          }
+        };
+        worker.onerror = () => finish('Python could not be started in this browser.', true);
+        // A run that never ends is stopped by discarding the worker; the next run starts a new one.
+        timer = window.setTimeout(() => {
+          worker?.terminate();
+          worker = null;
+          finish('Stopped after 30 seconds: that input makes the run too long, or it never ends.', true);
+        }, 30000);
+        worker.postMessage({ base, topic: panel.dataset.topic, data });
+      });
+    }
+  </script>
 </Base>

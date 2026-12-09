@@ -15,7 +15,7 @@ what has to be true before each phase is called done.
 | 1. Platform and classic core | **Done.** Every Tier 1 topic of modules A to J is in the catalog. Scenes: bars, heap tree, graph, grid and table, linked nodes (lists, binary trees, coloured nodes, nodes of several keys, express lanes), buckets, text, pegs. |
 | 2. AI and optimization showcase | **Done bar game search, which is being written.** Plane, chart and network scenes are in. Genetic algorithm, hill climbing, gradient descent, simulated annealing, particle swarm, two-opt, perceptron, multilayer perceptron, k-means, linear and logistic regression, k-nearest neighbours. |
 | 3. The full standard curriculum | **Mostly done.** Tier 2 is complete for linear structures, trees, sorting, searching, graphs, strings, geometry and mathematics; the remaining Tier 2 topics (a handful in dynamic programming, optimization, game search and machine learning, and the ordered set) are being written. |
-| 4. Advanced topics and the long tail | **In progress.** About a third of the Tier 3 topics are in (red-black tree, B-tree, skip list, Robin Hood hashing, segment and Fenwick trees, max flow, bridges, Eulerian paths, PageRank, Manacher, LZ77 and others). Live execution in the browser (section 2.3) is not started. |
+| 4. Advanced topics and the long tail | **In progress.** About a third of the Tier 3 topics are in (red-black tree, B-tree, skip list, Robin Hood hashing, segment and Fenwick trees, max flow, bridges, Eulerian paths, PageRank, Manacher, LZ77 and others). Live execution in the browser (section 2.3) works for the Python implementations: every topic page can re-record a run from an edited input. C++, C# and Java are not yet run in the browser. |
 
 The catalog is the source of truth for what exists: `python3 tools/algoviz.py coverage` lists
 every topic and the languages it is implemented in, and `python3 tools/algoviz.py check`
@@ -223,7 +223,7 @@ reduced-motion mode; every scene readable from the back of a lecture hall.
 | Input presets per topic: random, sorted, reversed, adversarial worst case | 1 |
 | Lecture mode: full screen, large type, clicker and keyboard control | 1 |
 | Deep links to topic + input + step | 1 |
-| Custom inputs and live parameter controls (via in-browser execution) | 2 |
+| Custom inputs and live parameters via in-browser execution (done for the Python implementations: "Try your own input") | 2 |
 | Compare mode: two algorithms side by side on the same input (done: `/compare/`) | 3 |
 | Complexity lab: measured operation counts against *n* with fitted curves | 3 |
 | "Predict the next step" prompts for active learning | 3 |

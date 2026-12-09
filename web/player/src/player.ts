@@ -39,6 +39,8 @@ const DURATIONS: Record<string, number> = {
 };
 const DEFAULT_DURATION = 420;
 const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
+/** The id the input list gives to a run of the reader's own input. */
+const CUSTOM = 'custom';
 
 /** Events that only annotate the picture. Lines that emit nothing else are instrumentation. */
 const ANNOTATIONS = new Set([
@@ -86,6 +88,8 @@ export class AlgoPlayer extends HTMLElement {
   private sources = new Map<Lang, HTMLElement>();
   private currentLine: HTMLElement | null = null;
   private frameHandle = 0;
+  /** The last recording made in the browser from the reader's own input, if any. */
+  private custom: Bundle | null = null;
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   private themeObserver: MutationObserver | null = null;
 
@@ -209,6 +213,10 @@ export class AlgoPlayer extends HTMLElement {
     this.pause();
     this.input = input;
     this.el.input.value = input;
+    if (input === CUSTOM && this.custom) {
+      this.show(this.custom, step);
+      return;
+    }
     this.el.message.textContent = 'Loading…';
     this.el.message.hidden = false;
     try {
@@ -295,6 +303,24 @@ export class AlgoPlayer extends HTMLElement {
   /** True for a player without a code panel that is driven by its page, as in compare mode. */
   private get compact(): boolean {
     return this.hasAttribute('compact');
+  }
+
+  /** The input of the run on screen, as data, so that a page can offer it for editing. */
+  get data(): unknown {
+    return this.bundle?.data;
+  }
+
+  /** Show a recording made in the browser from the reader's own input. It joins the list of inputs. */
+  showCustom(bundle: Bundle): void {
+    this.pause();
+    this.custom = bundle;
+    if (!Array.from(this.el.input.options).some((option) => option.value === CUSTOM)) {
+      this.el.input.add(new Option('Your own input', CUSTOM));
+    }
+    this.input = CUSTOM;
+    this.el.input.value = CUSTOM;
+    this.el.message.hidden = true;
+    this.show(bundle, 0);
   }
 
   /** Where the player is: for a page that shows several players and drives them together. */

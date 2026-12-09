@@ -17,6 +17,7 @@ import json
 import math
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -278,12 +279,28 @@ def cmd_export(args) -> None:
             for lang in langs:
                 _, lang_events = read_trace(outputs[lang][key])
                 lines[lang] = [e.get("line", 0) for e in lang_events]
-            bundle = {"topic": topic["id"], "input": entry["id"], "events": events, "lines": lines}
+            data = json.loads((topic["dir"] / "inputs" / f"{entry['id']}.json").read_text(encoding="utf-8"))
+            bundle = {"topic": topic["id"], "input": entry["id"], "data": data, "events": events, "lines": lines}
             path = out_dir / topic["id"] / f"{entry['id']}.json"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(bundle, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
         index.append({k: v for k, v in topic.items() if k != "dir"})
+    if args.filter is None:
+        write_python_archive(out_dir / "_python.zip")
     print(f"exported {len(index)} topic(s) to {out_dir}")
+
+
+def write_python_archive(path: Path) -> None:
+    """The Python tracer and every Python topic in one archive, for running a topic in the browser."""
+    root = ROOT / "impl" / "python"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for package in ("algoviz", "topics"):
+            for source in sorted((root / package).rglob("*.py")):
+                # A fixed timestamp, so the archive is the same whenever it is built.
+                info = zipfile.ZipInfo(source.relative_to(root).as_posix(), date_time=(2020, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                archive.writestr(info, source.read_bytes())
 
 
 def cmd_coverage(args) -> None:

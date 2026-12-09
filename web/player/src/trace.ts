@@ -21,6 +21,8 @@ export interface TraceEvent {
 export interface Bundle {
   topic: string;
   input: string;
+  /** The input the run was given, as the topic's `run` function received it. */
+  data?: unknown;
   events: TraceEvent[];
   lines: Partial<Record<Lang, number[]>>;
 }
