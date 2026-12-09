@@ -1,0 +1,116 @@
+{"trace": 1, "topic": "sorting/bucket-sort", "input": "clustered-10"}
+{"op": "array.new", "id": "a", "values": [71, 66, 74, 63, 69, 72, 64, 70, 67, 73]}
+{"op": "buckets.new", "id": "buckets", "count": 8}
+{"op": "note", "text": "Scatter: each value goes into the bucket that covers its part of the range"}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "var", "name": "bucket", "value": "floor(71 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 71, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "var", "name": "bucket", "value": "floor(66 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 66, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "var", "name": "bucket", "value": "floor(74 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 74, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "var", "name": "bucket", "value": "floor(63 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 63, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "var", "name": "bucket", "value": "floor(69 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 69, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "var", "name": "bucket", "value": "floor(72 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 72, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 6}
+{"op": "var", "name": "bucket", "value": "floor(64 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 64, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "var", "name": "bucket", "value": "floor(70 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 70, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 8}
+{"op": "var", "name": "bucket", "value": "floor(67 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 67, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 9}
+{"op": "var", "name": "bucket", "value": "floor(73 * 8 / 100) = 5"}
+{"op": "buckets.put", "id": "buckets", "bucket": 5, "key": 73, "value": null, "label": null}
+{"op": "note", "text": "Gather: empty the buckets in order into the array, and sort each one's stretch by insertion"}
+{"op": "array.range", "id": "a", "name": "bucket", "lo": 0, "hi": 9}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 0, "value": 71}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 1, "value": 66}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 2, "value": 74}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 3, "value": 63}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 4, "value": 69}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 5, "value": 72}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 6, "value": 64}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 7, "value": 70}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 8, "value": 67}
+{"op": "buckets.remove", "id": "buckets", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 9, "value": 73}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 1, "j": 0}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.swap", "id": "a", "i": 3, "j": 2}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.swap", "id": "a", "i": 2, "j": 1}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 1, "j": 0}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.swap", "id": "a", "i": 4, "j": 3}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.swap", "id": "a", "i": 3, "j": 2}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.swap", "id": "a", "i": 5, "j": 4}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.swap", "id": "a", "i": 6, "j": 5}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.swap", "id": "a", "i": 5, "j": 4}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.swap", "id": "a", "i": 4, "j": 3}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.swap", "id": "a", "i": 3, "j": 2}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.swap", "id": "a", "i": 2, "j": 1}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.compare", "id": "a", "i": 7, "j": 6}
+{"op": "array.swap", "id": "a", "i": 7, "j": 6}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.swap", "id": "a", "i": 6, "j": 5}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.swap", "id": "a", "i": 5, "j": 4}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.compare", "id": "a", "i": 8, "j": 7}
+{"op": "array.swap", "id": "a", "i": 8, "j": 7}
+{"op": "array.compare", "id": "a", "i": 7, "j": 6}
+{"op": "array.swap", "id": "a", "i": 7, "j": 6}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.swap", "id": "a", "i": 6, "j": 5}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.swap", "id": "a", "i": 5, "j": 4}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.swap", "id": "a", "i": 4, "j": 3}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.compare", "id": "a", "i": 9, "j": 8}
+{"op": "array.swap", "id": "a", "i": 9, "j": 8}
+{"op": "array.compare", "id": "a", "i": 8, "j": 7}
+{"op": "array.mark", "id": "a", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 4, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 5, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 6, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 7, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 8, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 9, "state": "done"}
+{"op": "array.range", "id": "a", "name": "bucket", "lo": 0, "hi": -1}

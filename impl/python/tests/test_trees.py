@@ -181,3 +181,156 @@ def test_trie_matches_a_set_of_words(operations):
         else:
             assert trie.starts_with(word) == any(stored.startswith(word) for stored in model)
         assert trie.words() == sorted(model)
+
+
+# -- binary heap -----------------------------------------------------------------------
+
+import heapq
+
+from topics.trees.binary_heap import BinaryHeap
+
+
+def is_min_heap(values: list[int]) -> bool:
+    """No value is smaller than its parent."""
+    return all(values[(i - 1) // 2] <= values[i] for i in range(1, len(values)))
+
+
+heap_operations = st.lists(
+    st.one_of(st.tuples(st.just("insert"), st.integers(-50, 50)), st.tuples(st.sampled_from(["extract_min", "peek"]))),
+    max_size=60,
+)
+
+
+@given(st.lists(st.integers(-50, 50), max_size=12), st.integers(0, 6), heap_operations)
+def test_binary_heap_matches_heapq(values, spare, operations):
+    capacity = len(values) + spare
+    heap = BinaryHeap(Tracer.none(), capacity, values)
+    model = list(values)
+    heapq.heapify(model)
+    assert is_min_heap(heap.to_list())
+    for name, *args in operations:
+        if name == "insert":
+            fits = len(model) < capacity
+            assert heap.insert(args[0]) == fits  # an insert into a full heap is refused
+            if fits:
+                heapq.heappush(model, args[0])
+        elif name == "peek":
+            assert heap.peek() == (model[0] if model else None)
+        else:
+            assert heap.extract_min() == (heapq.heappop(model) if model else None)
+        assert heap.size == len(model)
+        assert sorted(heap.to_list()) == sorted(model)
+        assert is_min_heap(heap.to_list())
+        assert heap.items.to_list()[heap.size :] == [0] * (capacity - heap.size)  # unused slots hold 0
+
+
+# -- priority queue --------------------------------------------------------------------
+
+from topics.trees.priority_queue import PriorityQueue, merge_sorted
+
+queue_operations = st.lists(
+    st.one_of(
+        st.tuples(st.just("push"), st.integers(0, 20)),
+        st.tuples(st.sampled_from(["pop", "peek"])),
+        st.tuples(st.just("change_priority"), st.integers(0, 12), st.integers(0, 20)),
+    ),
+    max_size=60,
+)
+
+
+@given(st.integers(0, 8), st.booleans(), queue_operations)
+def test_priority_queue_matches_a_search_through_a_dictionary(capacity, highest_first, operations):
+    pushes = sum(1 for operation in operations if operation[0] == "push")
+    queue = PriorityQueue(Tracer.none(), capacity, highest_first, item_limit=pushes)
+    model: dict[int, int] = {}  # item -> priority, for the items that are waiting
+    best = max if highest_first else min
+    next_item = 0
+    for name, *args in operations:
+        if name == "push":
+            fits = len(model) < capacity
+            assert queue.push(next_item, args[0]) == fits  # a push into a full queue is refused
+            if fits:
+                model[next_item] = args[0]
+            next_item += 1
+        elif name == "peek":
+            entry = queue.peek()
+            if not model:
+                assert entry is None
+            else:
+                assert entry[1] == best(model.values()) and model[entry[0]] == entry[1]
+        elif name == "pop":
+            entry = queue.pop()
+            if not model:
+                assert entry is None
+            else:
+                # Among equal priorities any item may come first, so only the priority is fixed.
+                assert entry[1] == best(model.values()) and model.pop(entry[0]) == entry[1]
+        else:
+            item, priority = args
+            assert queue.change_priority(item, priority) == (item in model)
+            if item in model:
+                model[item] = priority
+        assert dict(queue.to_list()) == model
+        slots = queue.position.to_list()
+        assert all(slots[item] == slot for slot, (item, _) in enumerate(queue.to_list()))
+        assert all(slots[item] == -1 for item in range(pushes) if item not in model)
+        assert queue.priority.to_list()[queue.size :] == [0] * (capacity - queue.size)
+
+
+@given(st.lists(st.lists(st.integers(0, 99), max_size=8).map(sorted), max_size=5))
+def test_merge_sorted_matches_heapq_merge(lists):
+    assert merge_sorted(lists, Tracer.none()) == list(heapq.merge(*lists))
+
+
+# -- segment tree ----------------------------------------------------------------------
+
+from topics.trees.segment_tree import SegmentTree
+
+
+@given(st.lists(st.integers(-50, 50), min_size=1, max_size=20), st.data())
+def test_segment_tree_matches_summing_the_slice(values, data):
+    tree = SegmentTree(Tracer.none(), values)
+    model = list(values)
+    index = st.integers(0, len(values) - 1)
+    for _ in range(data.draw(st.integers(0, 30))):
+        if data.draw(st.booleans()):
+            lo = data.draw(index)
+            hi = data.draw(st.integers(lo, len(values) - 1))
+            assert tree.range_sum(lo, hi) == sum(model[lo : hi + 1])
+        else:
+            i, value = data.draw(index), data.draw(st.integers(-50, 50))
+            tree.update(i, value)
+            model[i] = value
+        assert tree.to_list() == model
+    cells = tree.tree.to_list()
+    assert cells[0] == sum(model)
+    assert all(cells[i] == cells[2 * i + 1] + cells[2 * i + 2] for i in range(tree.leaves - 1))
+
+
+# -- Fenwick tree ----------------------------------------------------------------------
+
+from topics.trees.fenwick_tree import FenwickTree
+
+
+@given(st.lists(st.integers(-50, 50), max_size=20), st.data())
+def test_fenwick_tree_matches_summing_the_slice(values, data):
+    tree = FenwickTree(Tracer.none(), values)
+    model = [0] + values  # 1-based, like the tree
+    n = len(values)
+    for _ in range(data.draw(st.integers(0, 30))):
+        kind = data.draw(st.sampled_from(["prefix_sum", "range_sum", "add"])) if n else "prefix_sum"
+        if kind == "prefix_sum":
+            i = data.draw(st.integers(0, n))
+            assert tree.prefix_sum(i) == sum(model[1 : i + 1])
+        elif kind == "range_sum":
+            lo = data.draw(st.integers(1, n))
+            hi = data.draw(st.integers(lo, n))
+            assert tree.range_sum(lo, hi) == sum(model[lo : hi + 1])
+        else:
+            i, delta = data.draw(st.integers(1, n)), data.draw(st.integers(-50, 50))
+            tree.add(i, delta)
+            model[i] += delta
+        assert tree.to_list() == model[1:]
+    # Each cell holds the sum of the block that ends at it and is as long as its lowest set bit.
+    cells = tree.tree.to_list()
+    assert all(cells[i] == sum(model[i - (i & -i) + 1 : i + 1]) for i in range(1, n + 1))
