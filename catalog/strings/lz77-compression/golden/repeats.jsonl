@@ -1,0 +1,65 @@
+{"trace": 1, "topic": "strings/lz77-compression", "input": "repeats"}
+{"op": "text.new", "id": "input", "text": "ABABCABABD"}
+{"op": "text.new", "id": "output", "text": ""}
+{"op": "text.get", "id": "input", "i": 0}
+{"op": "text.append", "id": "output", "text": "(0,0,A)"}
+{"op": "text.mark", "id": "input", "i": 0, "state": "done"}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": 0}
+{"op": "text.compare", "id": "input", "i": 0, "other": "input", "j": 1}
+{"op": "text.get", "id": "input", "i": 1}
+{"op": "text.append", "id": "output", "text": "(0,0,B)"}
+{"op": "text.mark", "id": "input", "i": 1, "state": "done"}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": 1}
+{"op": "text.compare", "id": "input", "i": 1, "other": "input", "j": 2}
+{"op": "text.compare", "id": "input", "i": 0, "other": "input", "j": 2}
+{"op": "text.compare", "id": "input", "i": 1, "other": "input", "j": 3}
+{"op": "text.compare", "id": "input", "i": 2, "other": "input", "j": 4}
+{"op": "text.range", "id": "input", "name": "match", "lo": 0, "hi": 1}
+{"op": "text.get", "id": "input", "i": 4}
+{"op": "text.append", "id": "output", "text": "(2,2,C)"}
+{"op": "text.mark", "id": "input", "i": 2, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 3, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 4, "state": "done"}
+{"op": "text.range", "id": "input", "name": "match", "lo": 0, "hi": -1}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": 4}
+{"op": "text.compare", "id": "input", "i": 4, "other": "input", "j": 5}
+{"op": "text.compare", "id": "input", "i": 3, "other": "input", "j": 5}
+{"op": "text.compare", "id": "input", "i": 2, "other": "input", "j": 5}
+{"op": "text.compare", "id": "input", "i": 3, "other": "input", "j": 6}
+{"op": "text.compare", "id": "input", "i": 4, "other": "input", "j": 7}
+{"op": "text.compare", "id": "input", "i": 1, "other": "input", "j": 5}
+{"op": "text.compare", "id": "input", "i": 0, "other": "input", "j": 5}
+{"op": "text.compare", "id": "input", "i": 1, "other": "input", "j": 6}
+{"op": "text.compare", "id": "input", "i": 2, "other": "input", "j": 7}
+{"op": "text.compare", "id": "input", "i": 3, "other": "input", "j": 8}
+{"op": "text.range", "id": "input", "name": "match", "lo": 0, "hi": 3}
+{"op": "text.get", "id": "input", "i": 9}
+{"op": "text.append", "id": "output", "text": "(5,4,D)"}
+{"op": "text.mark", "id": "input", "i": 5, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 6, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 7, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 8, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 9, "state": "done"}
+{"op": "text.range", "id": "input", "name": "match", "lo": 0, "hi": -1}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": -1}
+{"op": "text.new", "id": "decoded", "text": ""}
+{"op": "text.range", "id": "output", "name": "token", "lo": 0, "hi": 6}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "text.range", "id": "output", "name": "token", "lo": 7, "hi": 13}
+{"op": "text.append", "id": "decoded", "text": "B"}
+{"op": "text.range", "id": "output", "name": "token", "lo": 14, "hi": 20}
+{"op": "text.get", "id": "decoded", "i": 0}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "text.get", "id": "decoded", "i": 1}
+{"op": "text.append", "id": "decoded", "text": "B"}
+{"op": "text.append", "id": "decoded", "text": "C"}
+{"op": "text.range", "id": "output", "name": "token", "lo": 21, "hi": 27}
+{"op": "text.get", "id": "decoded", "i": 0}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "text.get", "id": "decoded", "i": 1}
+{"op": "text.append", "id": "decoded", "text": "B"}
+{"op": "text.get", "id": "decoded", "i": 2}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "text.get", "id": "decoded", "i": 3}
+{"op": "text.append", "id": "decoded", "text": "B"}
+{"op": "text.append", "id": "decoded", "text": "D"}

@@ -1,0 +1,31 @@
+{"trace": 1, "topic": "strings/lz77-compression", "input": "no-repeats"}
+{"op": "text.new", "id": "input", "text": "ABCD"}
+{"op": "text.new", "id": "output", "text": ""}
+{"op": "text.get", "id": "input", "i": 0}
+{"op": "text.append", "id": "output", "text": "(0,0,A)"}
+{"op": "text.mark", "id": "input", "i": 0, "state": "done"}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": 0}
+{"op": "text.compare", "id": "input", "i": 0, "other": "input", "j": 1}
+{"op": "text.get", "id": "input", "i": 1}
+{"op": "text.append", "id": "output", "text": "(0,0,B)"}
+{"op": "text.mark", "id": "input", "i": 1, "state": "done"}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": 1}
+{"op": "text.compare", "id": "input", "i": 1, "other": "input", "j": 2}
+{"op": "text.compare", "id": "input", "i": 0, "other": "input", "j": 2}
+{"op": "text.get", "id": "input", "i": 2}
+{"op": "text.append", "id": "output", "text": "(0,0,C)"}
+{"op": "text.mark", "id": "input", "i": 2, "state": "done"}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": 2}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "text.append", "id": "output", "text": "(0,0,D)"}
+{"op": "text.mark", "id": "input", "i": 3, "state": "done"}
+{"op": "text.range", "id": "input", "name": "window", "lo": 0, "hi": -1}
+{"op": "text.new", "id": "decoded", "text": ""}
+{"op": "text.range", "id": "output", "name": "token", "lo": 0, "hi": 6}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "text.range", "id": "output", "name": "token", "lo": 7, "hi": 13}
+{"op": "text.append", "id": "decoded", "text": "B"}
+{"op": "text.range", "id": "output", "name": "token", "lo": 14, "hi": 20}
+{"op": "text.append", "id": "decoded", "text": "C"}
+{"op": "text.range", "id": "output", "name": "token", "lo": 21, "hi": 27}
+{"op": "text.append", "id": "decoded", "text": "D"}

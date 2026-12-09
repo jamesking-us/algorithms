@@ -1,0 +1,56 @@
+{"trace": 1, "topic": "strings/boyer-moore-horspool", "input": "needle"}
+{"op": "text.new", "id": "text", "text": "FINDINAHAYSTACKNEEDLEINA"}
+{"op": "text.new", "id": "pattern", "text": "NEEDLE"}
+{"op": "grid.new", "id": "shift", "rows": 1, "cols": 5, "walls": [], "values": null, "row_labels": ["shift"], "col_labels": ["N", "E", "D", "L", "other"]}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 0, "value": 6}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 1, "value": 6}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 2, "value": 6}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 3, "value": 6}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 4, "value": 6}
+{"op": "text.get", "id": "pattern", "i": 0}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 0, "value": 5}
+{"op": "text.get", "id": "pattern", "i": 1}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 1, "value": 4}
+{"op": "text.get", "id": "pattern", "i": 2}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 1, "value": 3}
+{"op": "text.get", "id": "pattern", "i": 3}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 2, "value": 2}
+{"op": "text.get", "id": "pattern", "i": 4}
+{"op": "grid.set", "id": "shift", "r": 0, "c": 3, "value": 1}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 0}
+{"op": "text.compare", "id": "text", "i": 5, "other": "pattern", "j": 5}
+{"op": "text.get", "id": "text", "i": 5}
+{"op": "grid.get", "id": "shift", "r": 0, "c": 0}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 5}
+{"op": "text.compare", "id": "text", "i": 10, "other": "pattern", "j": 5}
+{"op": "text.get", "id": "text", "i": 10}
+{"op": "grid.get", "id": "shift", "r": 0, "c": 4}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 11}
+{"op": "text.compare", "id": "text", "i": 16, "other": "pattern", "j": 5}
+{"op": "text.compare", "id": "text", "i": 15, "other": "pattern", "j": 4}
+{"op": "text.get", "id": "text", "i": 16}
+{"op": "grid.get", "id": "shift", "r": 0, "c": 1}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 14}
+{"op": "text.compare", "id": "text", "i": 19, "other": "pattern", "j": 5}
+{"op": "text.get", "id": "text", "i": 19}
+{"op": "grid.get", "id": "shift", "r": 0, "c": 3}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 15}
+{"op": "text.compare", "id": "text", "i": 20, "other": "pattern", "j": 5}
+{"op": "text.compare", "id": "text", "i": 19, "other": "pattern", "j": 4}
+{"op": "text.compare", "id": "text", "i": 18, "other": "pattern", "j": 3}
+{"op": "text.compare", "id": "text", "i": 17, "other": "pattern", "j": 2}
+{"op": "text.compare", "id": "text", "i": 16, "other": "pattern", "j": 1}
+{"op": "text.compare", "id": "text", "i": 15, "other": "pattern", "j": 0}
+{"op": "text.mark", "id": "text", "i": 15, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 16, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 17, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 18, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 19, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 20, "state": "done"}
+{"op": "var", "name": "matches", "value": "15"}
+{"op": "text.get", "id": "text", "i": 20}
+{"op": "grid.get", "id": "shift", "r": 0, "c": 1}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 18}
+{"op": "text.compare", "id": "text", "i": 23, "other": "pattern", "j": 5}
+{"op": "text.get", "id": "text", "i": 23}
+{"op": "grid.get", "id": "shift", "r": 0, "c": 4}
