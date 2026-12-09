@@ -1,0 +1,115 @@
+{"trace": 1, "topic": "trees/two-three-tree", "input": "rising"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "keys": [10]}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "var", "name": "height", "value": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [10, 20]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 1}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [10, 20, 30]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "[10, 20, 30] is a 4-node: push 20 up, keep 10 and 30 as two 2-nodes"}
+{"op": "nodes.add", "id": "tree", "node": 1, "keys": [30]}
+{"op": "nodes.add", "id": "tree", "node": 2, "keys": [20]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1]}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 2}
+{"op": "var", "name": "height", "value": 2}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [10]}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 1, "keys": [30, 40]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 1}
+{"op": "nodes.keys", "id": "tree", "node": 1, "keys": [30, 40, 50]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "[30, 40, 50] is a 4-node: push 40 up, keep 30 and 50 as two 2-nodes"}
+{"op": "nodes.add", "id": "tree", "node": 3, "keys": [50]}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [20, 40]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1, 3]}
+{"op": "nodes.keys", "id": "tree", "node": 1, "keys": [30]}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 3, "keys": [50, 60]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 3, "i": 1}
+{"op": "nodes.keys", "id": "tree", "node": 3, "keys": [50, 60, 70]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "[50, 60, 70] is a 4-node: push 60 up, keep 50 and 70 as two 2-nodes"}
+{"op": "nodes.add", "id": "tree", "node": 4, "keys": [70]}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [20, 40, 60]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1, 3, 4]}
+{"op": "nodes.keys", "id": "tree", "node": 3, "keys": [50]}
+{"op": "note", "text": "[20, 40, 60] is a 4-node: push 40 up, keep 20 and 60 as two 2-nodes"}
+{"op": "nodes.add", "id": "tree", "node": 5, "keys": [60]}
+{"op": "nodes.add", "id": "tree", "node": 6, "keys": [40]}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [2, 5]}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 6}
+{"op": "var", "name": "height", "value": 3}
+{"op": "nodes.children", "id": "tree", "node": 5, "children": [3, 4]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1]}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [20]}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 4, "keys": [70, 80]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 1}
+{"op": "nodes.keys", "id": "tree", "node": 4, "keys": [70, 80, 90]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "[70, 80, 90] is a 4-node: push 80 up, keep 70 and 90 as two 2-nodes"}
+{"op": "nodes.add", "id": "tree", "node": 7, "keys": [90]}
+{"op": "nodes.keys", "id": "tree", "node": 5, "keys": [60, 80]}
+{"op": "nodes.children", "id": "tree", "node": 5, "children": [3, 4, 7]}
+{"op": "nodes.keys", "id": "tree", "node": 4, "keys": [70]}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "nodes.read", "id": "tree", "node": 7, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 7, "keys": [90, 100]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}

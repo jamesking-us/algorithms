@@ -1,0 +1,33 @@
+{
+  "id": "trees/scapegoat-tree",
+  "title": "Scapegoat tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "A binary search tree with no balance data in its nodes: when a key lands too deep, the subtree of an unbalanced ancestor is rebuilt perfectly balanced.",
+  "complexity": {
+    "best": "O(log n)",
+    "average": "O(log n) amortized",
+    "worst": "O(n) for one insert",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "rising",
+      "title": "Ten keys in rising order: four small rebuilds keep the tree shallow"
+    },
+    {
+      "id": "one-big-rebuild",
+      "title": "Eleven keys; the last lands too deep and ten of them are rebuilt"
+    },
+    {
+      "id": "mixed",
+      "title": "Keys in mixed order stay shallow: no rebuild is needed"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/scapegoat_tree.py",
+    "cpp": "impl/cpp/topics/trees/scapegoat_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/ScapegoatTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/ScapegoatTree.java"
+  }
+}

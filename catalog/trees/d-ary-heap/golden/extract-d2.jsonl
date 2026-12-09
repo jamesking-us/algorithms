@@ -1,0 +1,223 @@
+{"trace": 1, "topic": "trees/d-ary-heap", "input": "extract-d2"}
+{"op": "var", "name": "d", "value": 2}
+{"op": "array.new", "id": "items", "values": [41, 77, 12, 58, 93, 26, 64, 35, 81, 9, 70, 47, 18, 55, 88, 30]}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "array.extent", "id": "items", "size": 16, "capacity": 16}
+{"op": "array.range", "id": "items", "name": "heap", "lo": 0, "hi": 15}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 41, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "[0]"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 77, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "[1]"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1]}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 12, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "[2]"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1, 2]}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 58, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "[3]"}
+{"op": "nodes.children", "id": "tree", "node": 1, "children": [3]}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 93, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "[4]"}
+{"op": "nodes.children", "id": "tree", "node": 1, "children": [3, 4]}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 26, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "[5]"}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [5]}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 64, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "[6]"}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [5, 6]}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 35, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "[7]"}
+{"op": "nodes.children", "id": "tree", "node": 3, "children": [7]}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 81, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "[8]"}
+{"op": "nodes.children", "id": "tree", "node": 3, "children": [7, 8]}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 9, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "[9]"}
+{"op": "nodes.children", "id": "tree", "node": 4, "children": [9]}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 70, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 10, "text": "[10]"}
+{"op": "nodes.children", "id": "tree", "node": 4, "children": [9, 10]}
+{"op": "nodes.add", "id": "tree", "node": 11, "value": 47, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 11, "text": "[11]"}
+{"op": "nodes.children", "id": "tree", "node": 5, "children": [11]}
+{"op": "nodes.add", "id": "tree", "node": 12, "value": 18, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 12, "text": "[12]"}
+{"op": "nodes.children", "id": "tree", "node": 5, "children": [11, 12]}
+{"op": "nodes.add", "id": "tree", "node": 13, "value": 55, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 13, "text": "[13]"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [13]}
+{"op": "nodes.add", "id": "tree", "node": 14, "value": 88, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 14, "text": "[14]"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [13, 14]}
+{"op": "nodes.add", "id": "tree", "node": 15, "value": 30, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 15, "text": "[15]"}
+{"op": "nodes.children", "id": "tree", "node": 7, "children": [15]}
+{"op": "var", "name": "size", "value": 16}
+{"op": "var", "name": "levels", "value": 5}
+{"op": "note", "text": "Heapify: sift down every parent, from the last one back to the root"}
+{"op": "array.range", "id": "items", "name": "children", "lo": 15, "hi": 15}
+{"op": "array.compare", "id": "items", "i": 15, "j": 7}
+{"op": "array.swap", "id": "items", "i": 7, "j": 15}
+{"op": "nodes.value", "id": "tree", "node": 7, "value": 30}
+{"op": "nodes.value", "id": "tree", "node": 15, "value": 35}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.range", "id": "items", "name": "children", "lo": 13, "hi": 14}
+{"op": "array.compare", "id": "items", "i": 14, "j": 13}
+{"op": "array.compare", "id": "items", "i": 13, "j": 6}
+{"op": "array.swap", "id": "items", "i": 6, "j": 13}
+{"op": "nodes.value", "id": "tree", "node": 6, "value": 55}
+{"op": "nodes.value", "id": "tree", "node": 13, "value": 64}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.range", "id": "items", "name": "children", "lo": 11, "hi": 12}
+{"op": "array.compare", "id": "items", "i": 12, "j": 11}
+{"op": "array.compare", "id": "items", "i": 12, "j": 5}
+{"op": "array.swap", "id": "items", "i": 5, "j": 12}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 18}
+{"op": "nodes.value", "id": "tree", "node": 12, "value": 26}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.range", "id": "items", "name": "children", "lo": 9, "hi": 10}
+{"op": "array.compare", "id": "items", "i": 10, "j": 9}
+{"op": "array.compare", "id": "items", "i": 9, "j": 4}
+{"op": "array.swap", "id": "items", "i": 4, "j": 9}
+{"op": "nodes.value", "id": "tree", "node": 4, "value": 9}
+{"op": "nodes.value", "id": "tree", "node": 9, "value": 93}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.range", "id": "items", "name": "children", "lo": 7, "hi": 8}
+{"op": "array.compare", "id": "items", "i": 8, "j": 7}
+{"op": "array.compare", "id": "items", "i": 7, "j": 3}
+{"op": "array.swap", "id": "items", "i": 3, "j": 7}
+{"op": "nodes.value", "id": "tree", "node": 3, "value": 30}
+{"op": "nodes.value", "id": "tree", "node": 7, "value": 58}
+{"op": "array.range", "id": "items", "name": "children", "lo": 15, "hi": 15}
+{"op": "array.compare", "id": "items", "i": 15, "j": 7}
+{"op": "array.swap", "id": "items", "i": 7, "j": 15}
+{"op": "nodes.value", "id": "tree", "node": 7, "value": 35}
+{"op": "nodes.value", "id": "tree", "node": 15, "value": 58}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.range", "id": "items", "name": "children", "lo": 5, "hi": 6}
+{"op": "array.compare", "id": "items", "i": 6, "j": 5}
+{"op": "array.compare", "id": "items", "i": 5, "j": 2}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.range", "id": "items", "name": "children", "lo": 3, "hi": 4}
+{"op": "array.compare", "id": "items", "i": 4, "j": 3}
+{"op": "array.compare", "id": "items", "i": 4, "j": 1}
+{"op": "array.swap", "id": "items", "i": 1, "j": 4}
+{"op": "nodes.value", "id": "tree", "node": 1, "value": 9}
+{"op": "nodes.value", "id": "tree", "node": 4, "value": 77}
+{"op": "array.range", "id": "items", "name": "children", "lo": 9, "hi": 10}
+{"op": "array.compare", "id": "items", "i": 10, "j": 9}
+{"op": "array.compare", "id": "items", "i": 10, "j": 4}
+{"op": "array.swap", "id": "items", "i": 4, "j": 10}
+{"op": "nodes.value", "id": "tree", "node": 4, "value": 70}
+{"op": "nodes.value", "id": "tree", "node": 10, "value": 77}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 2}
+{"op": "array.compare", "id": "items", "i": 2, "j": 1}
+{"op": "array.compare", "id": "items", "i": 1, "j": 0}
+{"op": "array.swap", "id": "items", "i": 0, "j": 1}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 9}
+{"op": "nodes.value", "id": "tree", "node": 1, "value": 41}
+{"op": "array.range", "id": "items", "name": "children", "lo": 3, "hi": 4}
+{"op": "array.compare", "id": "items", "i": 4, "j": 3}
+{"op": "array.compare", "id": "items", "i": 3, "j": 1}
+{"op": "array.swap", "id": "items", "i": 1, "j": 3}
+{"op": "nodes.value", "id": "tree", "node": 1, "value": 30}
+{"op": "nodes.value", "id": "tree", "node": 3, "value": 41}
+{"op": "array.range", "id": "items", "name": "children", "lo": 7, "hi": 8}
+{"op": "array.compare", "id": "items", "i": 8, "j": 7}
+{"op": "array.compare", "id": "items", "i": 7, "j": 3}
+{"op": "array.swap", "id": "items", "i": 3, "j": 7}
+{"op": "nodes.value", "id": "tree", "node": 3, "value": 35}
+{"op": "nodes.value", "id": "tree", "node": 7, "value": 41}
+{"op": "array.range", "id": "items", "name": "children", "lo": 15, "hi": 15}
+{"op": "array.compare", "id": "items", "i": 15, "j": 7}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.get", "id": "items", "i": 0}
+{"op": "var", "name": "extracted", "value": 9}
+{"op": "array.swap", "id": "items", "i": 0, "j": 15}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 58}
+{"op": "nodes.value", "id": "tree", "node": 15, "value": 9}
+{"op": "array.extent", "id": "items", "size": 15, "capacity": 16}
+{"op": "array.range", "id": "items", "name": "heap", "lo": 0, "hi": 14}
+{"op": "nodes.children", "id": "tree", "node": 7, "children": []}
+{"op": "nodes.free", "id": "tree", "node": 15}
+{"op": "var", "name": "size", "value": 15}
+{"op": "var", "name": "levels", "value": 4}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 2}
+{"op": "array.compare", "id": "items", "i": 2, "j": 1}
+{"op": "array.compare", "id": "items", "i": 2, "j": 0}
+{"op": "array.swap", "id": "items", "i": 0, "j": 2}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 12}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 58}
+{"op": "array.range", "id": "items", "name": "children", "lo": 5, "hi": 6}
+{"op": "array.compare", "id": "items", "i": 6, "j": 5}
+{"op": "array.compare", "id": "items", "i": 5, "j": 2}
+{"op": "array.swap", "id": "items", "i": 2, "j": 5}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 18}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 58}
+{"op": "array.range", "id": "items", "name": "children", "lo": 11, "hi": 12}
+{"op": "array.compare", "id": "items", "i": 12, "j": 11}
+{"op": "array.compare", "id": "items", "i": 12, "j": 5}
+{"op": "array.swap", "id": "items", "i": 5, "j": 12}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 26}
+{"op": "nodes.value", "id": "tree", "node": 12, "value": 58}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.get", "id": "items", "i": 0}
+{"op": "var", "name": "extracted", "value": 12}
+{"op": "array.swap", "id": "items", "i": 0, "j": 14}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 88}
+{"op": "nodes.value", "id": "tree", "node": 14, "value": 12}
+{"op": "array.extent", "id": "items", "size": 14, "capacity": 16}
+{"op": "array.range", "id": "items", "name": "heap", "lo": 0, "hi": 13}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [13]}
+{"op": "nodes.free", "id": "tree", "node": 14}
+{"op": "var", "name": "size", "value": 14}
+{"op": "var", "name": "levels", "value": 4}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 2}
+{"op": "array.compare", "id": "items", "i": 2, "j": 1}
+{"op": "array.compare", "id": "items", "i": 2, "j": 0}
+{"op": "array.swap", "id": "items", "i": 0, "j": 2}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 18}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 88}
+{"op": "array.range", "id": "items", "name": "children", "lo": 5, "hi": 6}
+{"op": "array.compare", "id": "items", "i": 6, "j": 5}
+{"op": "array.compare", "id": "items", "i": 5, "j": 2}
+{"op": "array.swap", "id": "items", "i": 2, "j": 5}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 26}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 88}
+{"op": "array.range", "id": "items", "name": "children", "lo": 11, "hi": 12}
+{"op": "array.compare", "id": "items", "i": 12, "j": 11}
+{"op": "array.compare", "id": "items", "i": 11, "j": 5}
+{"op": "array.swap", "id": "items", "i": 5, "j": 11}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 47}
+{"op": "nodes.value", "id": "tree", "node": 11, "value": 88}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}
+{"op": "array.get", "id": "items", "i": 0}
+{"op": "var", "name": "extracted", "value": 18}
+{"op": "array.swap", "id": "items", "i": 0, "j": 13}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 64}
+{"op": "nodes.value", "id": "tree", "node": 13, "value": 18}
+{"op": "array.extent", "id": "items", "size": 13, "capacity": 16}
+{"op": "array.range", "id": "items", "name": "heap", "lo": 0, "hi": 12}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": []}
+{"op": "nodes.free", "id": "tree", "node": 13}
+{"op": "var", "name": "size", "value": 13}
+{"op": "var", "name": "levels", "value": 4}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 2}
+{"op": "array.compare", "id": "items", "i": 2, "j": 1}
+{"op": "array.compare", "id": "items", "i": 2, "j": 0}
+{"op": "array.swap", "id": "items", "i": 0, "j": 2}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 26}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 64}
+{"op": "array.range", "id": "items", "name": "children", "lo": 5, "hi": 6}
+{"op": "array.compare", "id": "items", "i": 6, "j": 5}
+{"op": "array.compare", "id": "items", "i": 5, "j": 2}
+{"op": "array.swap", "id": "items", "i": 2, "j": 5}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 47}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 64}
+{"op": "array.range", "id": "items", "name": "children", "lo": 11, "hi": 12}
+{"op": "array.compare", "id": "items", "i": 12, "j": 11}
+{"op": "array.compare", "id": "items", "i": 12, "j": 5}
+{"op": "array.swap", "id": "items", "i": 5, "j": 12}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 58}
+{"op": "nodes.value", "id": "tree", "node": 12, "value": 64}
+{"op": "array.range", "id": "items", "name": "children", "lo": 1, "hi": 0}

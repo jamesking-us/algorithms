@@ -1,0 +1,33 @@
+{
+  "id": "trees/pairing-heap",
+  "title": "Pairing heap",
+  "module": "C",
+  "tier": 3,
+  "summary": "A heap as one multiway tree: insert and decrease-key are a single meld, and delete-min melds the root's children in pairs, then into one tree.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n) amortized for delete-min",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "two-pass",
+      "title": "Twelve inserts, then two delete-mins: pair the subtrees, then combine them from the right"
+    },
+    {
+      "id": "decrease-key",
+      "title": "Decrease-key cuts a subtree out and melds it with the root"
+    },
+    {
+      "id": "rising-keys",
+      "title": "Keys in rising order all become children of the root: one delete-min tidies them"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/pairing_heap.py",
+    "cpp": "impl/cpp/topics/trees/pairing_heap.cpp",
+    "csharp": "impl/csharp/Topics/Trees/PairingHeap.cs",
+    "java": "impl/java/src/main/java/topics/trees/PairingHeap.java"
+  }
+}

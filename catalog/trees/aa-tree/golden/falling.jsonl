@@ -1,0 +1,203 @@
+{"trace": 1, "topic": "trees/aa-tree", "input": "falling"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 100, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "red"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "black"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 90, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 1, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "note", "text": "Skew: 90 is a left child on the level of 100: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 0}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 1}
+{"op": "nodes.colour", "id": "tree", "node": 1, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "red"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 80, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "note", "text": "Skew: 80 is a left child on the level of 90: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 1}
+{"op": "note", "text": "Split: 80, 90 and 100 are on one level: rotate left and lift 90"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 2}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "L2"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "black"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 70, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 3, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "note", "text": "Skew: 70 is a left child on the level of 80: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "right", "to": 2}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.colour", "id": "tree", "node": 3, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "red"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 60, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 4, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "note", "text": "Skew: 60 is a left child on the level of 70: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "right", "to": 3}
+{"op": "note", "text": "Split: 60, 70 and 80 are on one level: rotate left and lift 70"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 4}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "L2"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "note", "text": "Skew: 70 is a left child on the level of 90: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 2}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "right", "to": 1}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 3}
+{"op": "nodes.colour", "id": "tree", "node": 4, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 1, "colour": "red"}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "black"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 50, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 5, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "note", "text": "Skew: 50 is a left child on the level of 60: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "right", "to": 4}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.colour", "id": "tree", "node": 5, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 4, "colour": "red"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 40, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 6, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 6}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "note", "text": "Skew: 40 is a left child on the level of 50: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "right", "to": 5}
+{"op": "note", "text": "Split: 40, 50 and 60 are on one level: rotate left and lift 50"}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 6}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "L2"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "note", "text": "Skew: 50 is a left child on the level of 70: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 4}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "right", "to": 3}
+{"op": "note", "text": "Split: 50, 70 and 90 are on one level: rotate left and lift 70"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "right", "to": 4}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 5}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "L3"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.colour", "id": "tree", "node": 6, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 4, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 1, "colour": "black"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 30, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 7, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "left", "to": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "note", "text": "Skew: 30 is a left child on the level of 40: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "right", "to": 6}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.colour", "id": "tree", "node": 7, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 6, "colour": "red"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 20, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 8, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": 8}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "note", "text": "Skew: 20 is a left child on the level of 30: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "right", "to": 7}
+{"op": "note", "text": "Split: 20, 30 and 40 are on one level: rotate left and lift 30"}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": 8}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "L2"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "note", "text": "Skew: 30 is a left child on the level of 50: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 6}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "right", "to": 5}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.colour", "id": "tree", "node": 8, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 5, "colour": "red"}
+{"op": "nodes.colour", "id": "tree", "node": 6, "colour": "black"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 8}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 10, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "L1"}
+{"op": "nodes.colour", "id": "tree", "node": 9, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "left", "to": 9}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 8}
+{"op": "note", "text": "Skew: 10 is a left child on the level of 20: rotate right"}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "right", "to": 8}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": 9}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.colour", "id": "tree", "node": 9, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 8, "colour": "red"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
