@@ -53,3 +53,15 @@ def map_with_scattered_walls(prng: Prng) -> dict:
     start = open_cell(prng, cells)
     goal = open_cell(prng, cells)
     return {"grid": {"cells": cells}, "start": start, "goal": goal}
+
+
+@generator("recursion/strassen-multiplication")
+def two_square_matrices(prng: Prng) -> dict:
+    """Two matrices of the same size, which is 1, 2, 4 or 8, with entries from -9 to 9."""
+    n = 1 << prng.next_int(4)
+    labels = [str(k + 1) for k in range(n)]
+    tables = []
+    for _ in range(2):
+        values = [[prng.next_int(19) - 9 for _ in range(n)] for _ in range(n)]
+        tables.append({"row_labels": labels, "col_labels": labels, "values": values})
+    return {"a": tables[0], "b": tables[1]}

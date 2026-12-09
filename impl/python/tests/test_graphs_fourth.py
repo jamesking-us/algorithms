@@ -8,7 +8,13 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Prng, Tracer
-from fuzzing.graphs_fourth import graph_with_negative_edges, layered_network, map_with_scattered_walls, two_sided_graph
+from fuzzing.graphs_fourth import (
+    graph_with_negative_edges,
+    layered_network,
+    map_with_scattered_walls,
+    two_sided_graph,
+    two_square_matrices,
+)
 from topics.graphs import (
     dinic_max_flow,
     edmonds_karp_max_flow,
@@ -16,6 +22,7 @@ from topics.graphs import (
     johnson_all_pairs,
     jump_point_search,
 )
+from topics.recursion import strassen_multiplication
 
 CATALOG = Path(__file__).resolve().parents[3] / "catalog"
 
@@ -308,3 +315,56 @@ def test_jump_point_search_presets():
         counts = [int(word) for word in t.notes[-1].replace(".", " ").split() if word.isdigit()]
         assert (counts[0], counts[2]) == (took, plain) and t.vars["expanded"] == took
         assert t.vars.get("path cost") == cost
+
+
+# -- Strassen --------------------------------------------------------------------------
+
+
+def triple_loop(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
+    """The product by the definition: row i of a times column j of b."""
+    n = len(a)
+    return [[sum(a[i][k] * b[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+
+
+def as_table(values: list[list[int]]) -> dict:
+    labels = [str(k + 1) for k in range(len(values))]
+    return {"row_labels": labels, "col_labels": labels, "values": values}
+
+
+def check_strassen(input: dict) -> Watching:
+    a, b = input["a"]["values"], input["b"]["values"]
+    n = len(a)
+    t = Watching()
+    assert strassen_multiplication.strassen(input["a"], input["b"], t) == triple_loop(a, b)
+    assert t.vars["schoolbook multiplications"] == n**3
+    assert t.vars["multiplications"] == 7 ** (n.bit_length() - 1)  # seven for every halving, whatever the numbers
+    return t
+
+
+@given(seed=st.integers(0, 2**32))
+def test_strassen_agrees_with_the_triple_loop(seed):
+    check_strassen(two_square_matrices(Prng(seed)))
+
+
+@given(data=st.data(), power=st.integers(0, 3))
+def test_strassen_with_larger_and_negative_entries(data, power):
+    n = 1 << power
+    matrix = st.lists(st.lists(st.integers(-1000, 1000), min_size=n, max_size=n), min_size=n, max_size=n)
+    check_strassen({"a": as_table(data.draw(matrix)), "b": as_table(data.draw(matrix))})
+
+
+def test_strassen_generator_makes_every_size():
+    sizes = {len(two_square_matrices(Prng(seed))["a"]["values"]) for seed in range(100)}
+    assert sizes == {1, 2, 4, 8}
+
+
+def test_strassen_presets():
+    expected = {"two-by-two": 7, "four-by-four": 49, "identity": 49, "eight-by-eight": 343}
+    for name, count in expected.items():
+        t = check_strassen(preset("recursion/strassen-multiplication", name))
+        assert t.vars["multiplications"] == count
+        assert len(t.notes) == (0 if name == "two-by-two" else 1)  # the note about products drawn as one node
+    two = preset("recursion/strassen-multiplication", "two-by-two")
+    assert triple_loop(two["a"]["values"], two["b"]["values"]) == [[19, 22], [43, 50]]
+    identity = preset("recursion/strassen-multiplication", "identity")
+    assert triple_loop(identity["a"]["values"], identity["b"]["values"]) == identity["a"]["values"]

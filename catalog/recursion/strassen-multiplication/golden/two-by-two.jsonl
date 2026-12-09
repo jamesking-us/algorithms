@@ -1,0 +1,82 @@
+{"trace": 1, "topic": "recursion/strassen-multiplication", "input": "two-by-two"}
+{"op": "grid.new", "id": "A", "rows": 2, "cols": 2, "walls": [], "values": [[1, 2], [3, 4]], "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "grid.new", "id": "B", "rows": 2, "cols": 2, "walls": [], "values": [[5, 6], [7, 8]], "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "grid.new", "id": "C", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "var", "name": "schoolbook multiplications", "value": 8}
+{"op": "nodes.new", "id": "calls", "layout": "tree"}
+{"op": "nodes.add", "id": "calls", "node": 0, "value": 2, "label": "A×B"}
+{"op": "call", "name": "multiply", "args": {"n": 2}}
+{"op": "nodes.mark", "id": "calls", "node": 0, "state": "active"}
+{"op": "var", "name": "M1", "value": "(A11 + A22) × (B11 + B22)"}
+{"op": "nodes.add", "id": "calls", "node": 1, "value": 1, "label": "M1"}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "1", "to": 1}
+{"op": "call", "name": "multiply", "args": {"a": 5, "b": 13}}
+{"op": "nodes.mark", "id": "calls", "node": 1, "state": "active"}
+{"op": "nodes.note", "id": "calls", "node": 1, "text": "65"}
+{"op": "nodes.mark", "id": "calls", "node": 1, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 1}
+{"op": "return"}
+{"op": "var", "name": "M2", "value": "(A21 + A22) × B11"}
+{"op": "nodes.add", "id": "calls", "node": 2, "value": 1, "label": "M2"}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "2", "to": 2}
+{"op": "call", "name": "multiply", "args": {"a": 7, "b": 5}}
+{"op": "nodes.mark", "id": "calls", "node": 2, "state": "active"}
+{"op": "nodes.note", "id": "calls", "node": 2, "text": "35"}
+{"op": "nodes.mark", "id": "calls", "node": 2, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 2}
+{"op": "return"}
+{"op": "var", "name": "M3", "value": "A11 × (B12 − B22)"}
+{"op": "nodes.add", "id": "calls", "node": 3, "value": 1, "label": "M3"}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "3", "to": 3}
+{"op": "call", "name": "multiply", "args": {"a": 1, "b": -2}}
+{"op": "nodes.mark", "id": "calls", "node": 3, "state": "active"}
+{"op": "nodes.note", "id": "calls", "node": 3, "text": "-2"}
+{"op": "nodes.mark", "id": "calls", "node": 3, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 3}
+{"op": "return"}
+{"op": "var", "name": "M4", "value": "A22 × (B21 − B11)"}
+{"op": "nodes.add", "id": "calls", "node": 4, "value": 1, "label": "M4"}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "4", "to": 4}
+{"op": "call", "name": "multiply", "args": {"a": 4, "b": 2}}
+{"op": "nodes.mark", "id": "calls", "node": 4, "state": "active"}
+{"op": "nodes.note", "id": "calls", "node": 4, "text": "8"}
+{"op": "nodes.mark", "id": "calls", "node": 4, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 4}
+{"op": "return"}
+{"op": "var", "name": "M5", "value": "(A11 + A12) × B22"}
+{"op": "nodes.add", "id": "calls", "node": 5, "value": 1, "label": "M5"}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "5", "to": 5}
+{"op": "call", "name": "multiply", "args": {"a": 3, "b": 8}}
+{"op": "nodes.mark", "id": "calls", "node": 5, "state": "active"}
+{"op": "nodes.note", "id": "calls", "node": 5, "text": "24"}
+{"op": "nodes.mark", "id": "calls", "node": 5, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 5}
+{"op": "return"}
+{"op": "var", "name": "M6", "value": "(A21 − A11) × (B11 + B12)"}
+{"op": "nodes.add", "id": "calls", "node": 6, "value": 1, "label": "M6"}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "6", "to": 6}
+{"op": "call", "name": "multiply", "args": {"a": 2, "b": 11}}
+{"op": "nodes.mark", "id": "calls", "node": 6, "state": "active"}
+{"op": "nodes.note", "id": "calls", "node": 6, "text": "22"}
+{"op": "nodes.mark", "id": "calls", "node": 6, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 6}
+{"op": "return"}
+{"op": "var", "name": "M7", "value": "(A12 − A22) × (B21 + B22)"}
+{"op": "nodes.add", "id": "calls", "node": 7, "value": 1, "label": "M7"}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "7", "to": 7}
+{"op": "call", "name": "multiply", "args": {"a": -2, "b": 15}}
+{"op": "nodes.mark", "id": "calls", "node": 7, "state": "active"}
+{"op": "nodes.note", "id": "calls", "node": 7, "text": "-30"}
+{"op": "nodes.mark", "id": "calls", "node": 7, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 7}
+{"op": "return"}
+{"op": "nodes.mark", "id": "calls", "node": 0, "state": "done"}
+{"op": "return"}
+{"op": "var", "name": "C11", "value": "M1 + M4 − M5 + M7"}
+{"op": "grid.set", "id": "C", "r": 0, "c": 0, "value": 19}
+{"op": "var", "name": "C12", "value": "M3 + M5"}
+{"op": "grid.set", "id": "C", "r": 0, "c": 1, "value": 22}
+{"op": "var", "name": "C21", "value": "M2 + M4"}
+{"op": "grid.set", "id": "C", "r": 1, "c": 0, "value": 43}
+{"op": "var", "name": "C22", "value": "M1 − M2 + M3 + M6"}
+{"op": "grid.set", "id": "C", "r": 1, "c": 1, "value": 50}

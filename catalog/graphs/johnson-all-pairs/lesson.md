@@ -18,7 +18,7 @@ all. It has three steps, and the screen shows them in order.
    done its work and turns grey.
 2. **Reweight every edge.** The edge u → v gets the new weight
    w′ = w + h(u) − h(v). The `weights` table has a column for each edge, with the old
-   weight in row `w` and the new one in row `w′`. The second graph, `reweighted`, is the
+   weight in row `w` and the new one in row `w'`. The second graph, `reweighted`, is the
    same graph drawn with the new weights. None of them is negative.
 3. **Run Dijkstra's algorithm from each node** on the second graph, and turn each result
    back into a real distance: the distance from u to v is the reweighted distance
@@ -37,7 +37,7 @@ then finds C at 4, through B, and not at 5 along the direct edge. The real dista
 **The new weights are never negative.** h(v) is a shortest distance from q, and one way
 to reach v is to reach u first and then take the edge, so h(v) ≤ h(u) + w. Move h(v) to
 the other side: w + h(u) − h(v) ≥ 0. That is exactly w′. An edge that lies on a shortest
-path from q gets the new weight 0, which is why the `w′` row has so many zeros.
+path from q gets the new weight 0, which is why the `w'` row has so many zeros.
 
 **The shortest paths stay the same.** Add up the new weights along any path from u to v.
 Each node in the middle of the path appears twice, once added as the start of an edge and
