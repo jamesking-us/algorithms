@@ -437,3 +437,41 @@ def test_josephus_matches_the_recurrence(people, step):
     assert survivor == expected + 1
     assert sorted(out.to_list() + [survivor]) == list(range(1, people + 1))
     assert ring.to_list() == [survivor]
+
+
+# -- Skip list -------------------------------------------------------------------------
+
+from algoviz import Prng  # noqa: E402
+from topics.linear.skip_list import LINKS, SkipList  # noqa: E402
+
+skip_operations = st.lists(st.tuples(st.sampled_from(["insert", "contains", "remove"]), st.integers(0, 30)), max_size=60)
+
+
+@given(st.integers(0, 10_000), st.integers(1, 4), skip_operations)
+def test_skip_list_matches_a_sorted_set(seed, max_height, operations):
+    items = SkipList(Tracer.none(), max_height, Prng(seed))
+    model: set[int] = set()
+    for name, key in operations:
+        if name == "insert":
+            assert items.insert(key) == (key not in model)
+            model.add(key)
+        elif name == "remove":
+            assert items.remove(key) == (key in model)
+            model.discard(key)
+        else:
+            assert items.contains(key) == (key in model)
+        assert items.to_list() == sorted(model)
+        assert 1 <= items.height <= max_height
+        # Every lane is sorted and is a subsequence of the lane below it; lanes above the height are empty.
+        below = items.to_list()
+        for level in range(1, len(LINKS)):
+            lane = []
+            node = items.head.child(LINKS[level])
+            while node is not None:
+                lane.append(node.peek())
+                node = node.child(LINKS[level])
+            assert lane == sorted(lane)
+            assert set(lane) <= set(below)
+            if level >= items.height:
+                assert lane == []
+            below = lane

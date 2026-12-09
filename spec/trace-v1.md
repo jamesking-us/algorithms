@@ -195,7 +195,10 @@ from 0 in the order they are created, and a number is never reused.
 | `nodes.free` | `id`, `node` | The node was released. Its links and any links to it disappear. |
 
 Link fields with a fixed meaning are `next` and `prev` (lists), `left` and `right` (binary
-trees) and `parent`. Any other field name is a child, and children are ordered by name.
+trees) and `parent`. In a list, links named `L1`, `L2`… are express lanes over the row, as
+in a skip list: all links of one level arch to the same height, higher levels higher. A
+list known by a pointer named `tail` whose last node links back to its first is drawn
+from the head round to the tail. Any other field name is a child, and children are ordered by name.
 Reading a link is not recorded; an algorithm shows where it is by reading values or moving
 a named pointer.
 

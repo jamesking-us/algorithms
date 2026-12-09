@@ -142,3 +142,11 @@ def ring_operations(prng: Prng) -> dict:
     if prng.next_int(2) == 0:
         operations.append(["josephus", 1 + prng.next_int(4)])
     return {"values": values, "operations": operations}
+
+
+@generator("linear/skip-list")
+def skip_list_operations(prng: Prng) -> dict:
+    """Inserts, searches and removals of small keys, so repeats and misses are common, with any seed."""
+    names = ["insert", "insert", "insert", "contains", "remove"]
+    operations = [[names[prng.next_int(len(names))], prng.next_int(24)] for _ in range(prng.next_int(18))]
+    return {"seed": prng.next_int(1_000_000), "max_height": 1 + prng.next_int(4), "operations": operations}

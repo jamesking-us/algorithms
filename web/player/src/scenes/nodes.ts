@@ -30,6 +30,8 @@ const boxWidth = (keys: number): number => Math.max(1, keys) * BOX.cell + BOX.pa
 /** Stands for the list's terminating null as the target of a link. */
 const TO_NULL = -1;
 const STANDARD_FIELDS = new Set(['next', 'prev', 'left', 'right', 'parent']);
+/** A list link named L1, L2… is an express lane over the row, as in a skip list: its number, or 0. */
+const lane = (field: string): number => Number(/^L(\d+)$/.exec(field)?.[1] ?? 0);
 
 interface NodeVisual {
   id: number;
@@ -236,7 +238,7 @@ export class NodesView implements SceneView {
       this.group.add(arrow);
     }
     let keyLabel: CSS2DObject | null = null;
-    if (!STANDARD_FIELDS.has(field) && !/^\d+$/.test(field)) {
+    if (!STANDARD_FIELDS.has(field) && !/^\d+$/.test(field) && !(this.isList && lane(field) > 0)) {
       keyLabel = label('ap-weight', field);
       this.group.add(keyLabel);
     }
@@ -461,6 +463,13 @@ export class NodesView implements SceneView {
       a.set(p.x + LIST.width / 2 + 0.06, p.y);
       b.set(Math.max(a.x + 0.1, q.x - 0.62), p.y);
       c.copy(a).add(b).multiplyScalar(0.5);
+    } else if (this.isList && lane(edge.field) > 0) {
+      // An express lane: every link of one level arches to the same height, higher levels higher.
+      const level = lane(edge.field);
+      const top = LIST.height / 2 + 0.06;
+      a.set(p.x + 0.34 - 0.12 * level, p.y + top);
+      b.set(q.x - 0.34 + 0.12 * level, q.y + top + 0.06);
+      c.set((a.x + b.x) / 2, Math.max(a.y, b.y) + 0.35 + 1.05 * level);
     } else if (this.isList && !edge.floating && Math.abs(edge.span) === 1) {
       // Neighbours: a straight arrow. `next` runs just above the centre line and `prev` just below.
       const side = Math.sign(edge.span);
