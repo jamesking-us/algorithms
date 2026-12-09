@@ -157,9 +157,11 @@ label; cells show nothing until they are set.
 | `g.set_cell(cell, value)`, `g.mark_cell(cell, state)` | as `set` and `mark` | |
 | `g.get_real(r, c)`, `g.real_value(r, c)`, `g.set_real(r, c, value)` | as `get`, `value`, `set` | for cells that hold real numbers; a cell shows two or three significant figures and the caption the full value |
 | `g.clear(r, c)` | a write that leaves the cell empty | the value then reads as 0 |
+| `g.set_text(r, c, text)` | a write that shows a short text in the cell, such as `∞`, `T`, `F` or an arrow | the value then reads as 0; keep the topic's own record of what the text means |
 
-C# uses properties `Rows`, `Cols`, `Size` and `GetReal`, `RealValue`, `SetReal`; Java uses `isWall`,
-`setCell`, `markCell`, `getReal`, `realValue`, `setReal`. A table's initial `values` may hold real
+C# uses properties `Rows`, `Cols`, `Size` and `GetReal`, `RealValue`, `SetReal`, `SetText`; Java uses `isWall`,
+`setCell`, `markCell`, `getReal`, `realValue`, `setReal`, `setText`. Floyd-Warshall fills the cells
+it has no route for yet with `∞`. A table's initial `values` may hold real
 numbers; read them with `get_real`. Pass
 `of="grid"` to a queue or priority queue of cell numbers and its panel shows `(r, c)`.
 

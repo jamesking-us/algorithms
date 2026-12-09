@@ -154,6 +154,13 @@ public final class TracedGrid {
     }
 
     /** Write a real number into a cell. */
+    /** Show a short text in a cell, such as "∞", "T" or an arrow. Its value reads as 0. */
+    public void setText(int r, int c, String text) {
+        v[r][c] = 0;
+        real[r][c] = 0;
+        t.emit("grid.text", "id", id, "r", r, "c", c, "text", text);
+    }
+
     public void setReal(int r, int c, double value) {
         real[r][c] = value;
         v[r][c] = (int) value;

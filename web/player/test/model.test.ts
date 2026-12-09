@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe as suite, expect, test } from 'vitest';
 
-import { apply, emptyState, Model, type ArrayState, type GraphState } from '../src/model';
+import { apply, emptyState, Model, type ArrayState, type GraphState, type GridState } from '../src/model';
 import { describe } from '../src/narrate';
 import type { TraceEvent } from '../src/trace';
 
@@ -154,5 +154,24 @@ suite('bucket labels', () => {
     expect(describe(put as unknown as TraceEvent, state, state)).toBe('Put 1 in bucket 1');
     step({ op: 'buckets.resize', id: 'holes', count: 2 });
     expect(describe({ op: 'buckets.probe', id: 'holes', bucket: 1 } as unknown as TraceEvent, state, state)).toBe('Go to bucket 1');
+  });
+});
+
+suite('table cells that hold text', () => {
+  test('show the text and count a write', () => {
+    const state = emptyState();
+    const events = [
+      { op: 'grid.new', id: 'd', rows: 1, cols: 2, walls: [], values: [[0, null]], row_labels: ['A'], col_labels: ['A', 'B'] },
+      { op: 'grid.text', id: 'd', r: 0, c: 1, text: '∞' },
+    ] as unknown as TraceEvent[];
+    let before = structuredClone(state);
+    for (const e of events) {
+      before = structuredClone(state);
+      apply(state, e);
+    }
+    const g = state.structures.d as GridState;
+    expect(g.values).toEqual([0, '∞']);
+    expect(state.counters.writes).toBe(1);
+    expect(describe(events[1], before, state)).toBe('Set d[B] to ∞');
   });
 });

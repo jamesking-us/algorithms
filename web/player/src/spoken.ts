@@ -49,7 +49,7 @@ function graph(s: GraphState): string {
 
 function grid(s: GridState): string {
   const head = `Grid ${s.id}, ${s.rows} rows by ${s.cols} columns.`;
-  const cell = (k: number): string => (s.walls[k] ? 'wall' : marked(s.values[k] === null ? '·' : formatNumber(s.values[k]!), s.marks[k]));
+  const cell = (k: number): string => (s.walls[k] ? 'wall' : marked(s.values[k] === null ? '·' : typeof s.values[k] === 'string' ? (s.values[k] as string) : formatNumber(s.values[k] as number), s.marks[k]));
   if (s.rows * s.cols <= 64) {
     const rows = Array.from({ length: s.rows }, (_, r) => {
       const name = s.rowLabels?.[r]?.trim() ? `Row ${s.rowLabels[r]}` : `Row ${r}`;

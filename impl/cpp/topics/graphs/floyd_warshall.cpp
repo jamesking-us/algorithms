@@ -30,8 +30,14 @@ std::vector<std::vector<std::optional<int>>> floyd_warshall(TracedGraph& g, Trac
   Known known(n, std::vector<bool>(n, false));  // known[i][j]: some route from i to j has been found
 
   for (int u = 0; u < n; u++) {
-    known[u][u] = true;
-    dist.set(u, u, 0);
+    for (int v = 0; v < n; v++) {
+      if (u == v) {
+        known[u][u] = true;
+        dist.set(u, u, 0);
+      } else {
+        dist.set_text(u, v, "∞");  // no route known yet
+      }
+    }
   }
   for (const Edge& edge : g.edges()) {
     shorten(dist, known, edge.u, edge.v, static_cast<int>(edge.weight));

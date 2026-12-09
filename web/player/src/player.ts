@@ -32,7 +32,7 @@ const DURATIONS: Record<string, number> = {
   'array.compare': 520, 'array.swap': 640, 'array.set': 520, 'array.get': 400,
   'array.mark': 340, 'array.range': 300, 'array.pointer': 340, 'array.extent': 420,
   'graph.inspect': 560, 'graph.node': 440, 'graph.edge': 400, 'graph.value': 340, 'graph.weight': 520, 'graph.label': 420,
-  'grid.inspect': 300, 'grid.get': 420, 'grid.set': 460, 'grid.mark': 300,
+  'grid.inspect': 300, 'grid.get': 420, 'grid.set': 460, 'grid.text': 460, 'grid.mark': 300,
   'plane.field': 1400, 'plane.add': 420, 'plane.move': 520, 'plane.remove': 520, 'plane.mark': 300,
   'plane.probe': 340, 'plane.pair': 480, 'plane.group': 320, 'plane.path': 520, 'plane.extend': 380, 'plot.add': 300,
   'net.weights': 700, 'net.activate': 800, 'net.error': 800, 'net.clear': 300,

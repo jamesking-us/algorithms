@@ -76,7 +76,8 @@ export interface GridState {
   cols: number;
   /** Row-major, one entry per cell. */
   walls: boolean[];
-  values: (number | null)[];
+  /** A number, a short text such as "∞" or "T" set with `grid.text`, or null for an empty cell. */
+  values: (number | string | null)[];
   marks: (string | null)[];
   rowLabels: string[] | null;
   colLabels: string[] | null;
@@ -313,6 +314,12 @@ export function apply(state: State, e: TraceEvent): void {
     case 'grid.set':
       if (s?.kind === 'grid') {
         s.values[e.r * s.cols + e.c] = e.value;
+        count(state, 'writes');
+      }
+      break;
+    case 'grid.text':
+      if (s?.kind === 'grid') {
+        s.values[e.r * s.cols + e.c] = String(e.text);
         count(state, 'writes');
       }
       break;

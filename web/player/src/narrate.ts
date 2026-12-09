@@ -293,6 +293,8 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'grid.set':
       if (e.value === null) return `Clear ${cellName(s as GridState, e.r, e.c)}`;
       return `Set ${cellName(s as GridState, e.r, e.c)} to ${formatNumber(e.value)}`;
+    case 'grid.text':
+      return `Set ${cellName(s as GridState, e.r, e.c)} to ${e.text}`;
     case 'grid.mark': {
       const name = cellName(s as GridState, e.r, e.c);
       const phrase = renamed(after, e.state) ?? CELL_PHRASES[e.state];

@@ -172,6 +172,7 @@ numbers, rows and columns have labels).
 | `grid.inspect` | `id`, `r`, `c` | The cell is being examined as a neighbour. Transient highlight. |
 | `grid.get` | `id`, `r`, `c` | The cell's value was read. Transient highlight. |
 | `grid.set` | `id`, `r`, `c`, `value` | The cell now holds this number. |
+| `grid.text` | `id`, `r`, `c`, `text` | The cell now shows this short text, such as `∞` or `T`, in place of a number. Counts as a write. |
 | `grid.mark` | `id`, `r`, `c`, `state` | The cell has this state until marked again. |
 
 A cell can also be named by a single number, `r * cols + c`, so that cells fit in queues.

@@ -448,6 +448,14 @@ public sealed class TracedGrid
     public double RealValue(int r, int c) => _real[r, c];
 
     /// <summary>Write a real number into a cell.</summary>
+    /// <summary>Show a short text in a cell, such as "∞", "T" or an arrow. Its value reads as 0.</summary>
+    public void SetText(int r, int c, string text, [CallerLineNumber] int line = 0)
+    {
+        _v[r, c] = 0;
+        _real[r, c] = 0;
+        _t.Emit("grid.text", line, ("id", _id), ("r", r), ("c", c), ("text", text));
+    }
+
     public void SetReal(int r, int c, double value, [CallerLineNumber] int line = 0)
     {
         _real[r, c] = value;

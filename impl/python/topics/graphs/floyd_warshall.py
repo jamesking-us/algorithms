@@ -11,8 +11,12 @@ def floyd_warshall(g: TracedGraph, t: Tracer) -> list[list[int | None]]:
     known = [[False] * n for _ in range(n)]  # known[i][j]: some route from i to j has been found
 
     for u in range(n):
-        known[u][u] = True
-        dist.set(u, u, 0)
+        for v in range(n):
+            if u == v:
+                known[u][u] = True
+                dist.set(u, u, 0)
+            else:
+                dist.set_text(u, v, "∞")  # no route known yet
     for u, v, weight in g.edges():
         shorten(dist, known, u, v, int(weight))
         if not g.directed:

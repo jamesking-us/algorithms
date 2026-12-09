@@ -360,6 +360,11 @@ class TracedGrid:
         self._v[r][c] = 0
         self._t.emit("grid.set", id=self._id, r=r, c=c, value=None)
 
+    def set_text(self, r: int, c: int, text: str) -> None:
+        """Show a short text in a cell, such as "∞", "T" or an arrow. Its value reads as 0."""
+        self._v[r][c] = 0
+        self._t.emit("grid.text", id=self._id, r=r, c=c, text=text)
+
     def get_real(self, r: int, c: int) -> float:
         """Read a cell that holds a real number."""
         self._t.emit("grid.get", id=self._id, r=r, c=c)

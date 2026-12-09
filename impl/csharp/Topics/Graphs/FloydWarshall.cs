@@ -20,8 +20,18 @@ public static class FloydWarshall
 
         for (int u = 0; u < n; u++)
         {
-            known[u, u] = true;
-            dist.Set(u, u, 0);
+            for (int v = 0; v < n; v++)
+            {
+                if (u == v)
+                {
+                    known[u, u] = true;
+                    dist.Set(u, u, 0);
+                }
+                else
+                {
+                    dist.SetText(u, v, "∞"); // no route known yet
+                }
+            }
         }
         foreach (var (u, v, weight) in g.Edges)
         {

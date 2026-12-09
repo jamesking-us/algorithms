@@ -166,7 +166,7 @@ export class GridView implements SceneView {
         this.group.add(cell.value);
       }
       if (cell.value) {
-        const text = value === null ? '' : cellNumber(value);
+        const text = value === null ? '' : typeof value === 'string' ? value : cellNumber(value);
         setText(cell.value, text);
         // A number of four or more characters is set smaller so that it stays inside its tile.
         cell.value.element.style.setProperty('--fit', String(Math.min(1, 3.1 / text.length)));

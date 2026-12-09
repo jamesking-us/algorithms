@@ -468,6 +468,13 @@ class TracedGrid {
   // The cell's real value, untraced.
   double real_value(int r, int c) const { return real_[index(r, c)]; }
 
+  // Show a short text in a cell, such as "inf", "T" or an arrow. Its value reads as 0.
+  void set_text(int r, int c, std::string_view text, Where at = Where::current()) {
+    v_[index(r, c)] = 0;
+    real_[index(r, c)] = 0;
+    t_->emit("grid.text", {{"id", id_}, {"r", r}, {"c", c}, {"text", text}}, at);
+  }
+
   // Write a real number into a cell.
   void set_real(int r, int c, double value, Where at = Where::current()) {
     real_[index(r, c)] = value;

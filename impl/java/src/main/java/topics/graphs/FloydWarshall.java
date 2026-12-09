@@ -22,8 +22,14 @@ public final class FloydWarshall {
         boolean[][] known = new boolean[n][n]; // known[i][j]: some route from i to j has been found
 
         for (int u = 0; u < n; u++) {
-            known[u][u] = true;
-            dist.set(u, u, 0);
+            for (int v = 0; v < n; v++) {
+                if (u == v) {
+                    known[u][u] = true;
+                    dist.set(u, u, 0);
+                } else {
+                    dist.setText(u, v, "∞"); // no route known yet
+                }
+            }
         }
         for (TracedGraph.Edge edge : g.edges()) {
             shorten(dist, known, edge.u(), edge.v(), (int) edge.weight());
