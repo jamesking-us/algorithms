@@ -530,6 +530,16 @@ algo-player .ap-header {
   font-family: var(--font-code);
   color: var(--accent);
 }
+/* A long column heading leans up and to the right from the middle of its column. */
+algo-player .ap-header.ap-slanted { width: 0; height: 0; overflow: visible; }
+algo-player .ap-header.ap-slanted > span {
+  position: absolute;
+  left: 0;
+  bottom: 0.1em;
+  white-space: nowrap;
+  transform: rotate(-40deg);
+  transform-origin: 0 100%;
+}
 
 algo-player .ap-null {
   font-size: calc(var(--u) * 0.36px);

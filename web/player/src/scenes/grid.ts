@@ -15,6 +15,8 @@ const WALL_DEPTH = 0.75;
 const HEADER = 0.9;
 /** Room above the table for its name, when it shares the stage with other structures. */
 const TITLE = 0.9;
+/** Column headings longer than this are slanted rather than shrunk. */
+const SLANT_AFTER = 5;
 
 interface Cell {
   mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
@@ -36,6 +38,8 @@ export class GridView implements SceneView {
   private readonly labelled: boolean;
   /** Room to the left of the cells for the row headings, as wide as the longest of them needs. */
   private readonly left: number;
+  /** Room to the right of the table for slanted column headings. */
+  private readonly right: number;
   private readonly top: number;
   private theme!: Theme;
   private last: { g: GridState; focus: TraceEvent | null } | null = null;
@@ -50,10 +54,16 @@ export class GridView implements SceneView {
     this.labelled = !!(final.rowLabels || final.colLabels);
     const longest = Math.max(0, ...(final.rowLabels ?? []).map((text) => text.length));
     this.left = this.labelled ? Math.max(HEADER, 0.27 * longest + 0.3) : 0;
-    this.top = options.titled ? TITLE : 0;
+    // Column headings longer than a few characters are slanted, so they keep their size and need
+    // room above the table (and to its right, where the last ones lean) instead.
+    const widest = Math.max(1, ...(final.colLabels ?? []).map((text) => text.length));
+    const slanted = widest > SLANT_AFTER;
+    const rise = slanted ? 0.16 * widest : 0;
+    this.right = slanted ? Math.max(0, 0.19 * widest - 0.5) : 0;
+    this.top = (options.titled ? TITLE : 0) + rise;
     if (options.titled) {
       const title = label('ap-title', final.id);
-      title.position.set(this.x((this.cols - 1) / 2), this.y(final.colLabels ? -1 : 0) + 0.85, 0);
+      title.position.set(this.x((this.cols - 1) / 2), this.y(final.colLabels ? -1 : 0) + 0.85 + rise, 0);
       this.group.add(title);
       this.headers.push(title);
     }
@@ -67,9 +77,19 @@ export class GridView implements SceneView {
       }
     }
     final.rowLabels?.forEach((text, r) => this.header(text, -1, r));
-    // Column headings are all set at the size the longest of them needs to stay over its own column.
-    const widest = Math.max(1, ...(final.colLabels ?? []).map((text) => text.length));
-    final.colLabels?.forEach((text, c) => this.header(text, c, -1).element.style.setProperty('--fit', String(Math.min(1, 3.2 / widest))));
+    // Short column headings are all set at the size the longest of them needs to stay over its own column.
+    final.colLabels?.forEach((text, c) => {
+      const element = this.header(text, c, -1).element;
+      if (!slanted) {
+        element.style.setProperty('--fit', String(Math.min(1, 3.2 / widest)));
+        return;
+      }
+      const span = document.createElement('span');
+      span.textContent = text;
+      element.textContent = '';
+      element.classList.add('ap-slanted');
+      element.append(span);
+    });
   }
 
   private header(text: string, c: number, r: number): CSS2DObject {
@@ -86,11 +106,11 @@ export class GridView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: this.cols + this.left + 0.6, height: this.rows + this.margin + this.top + 1.5 };
+    return { width: this.cols + this.left + this.right + 0.6, height: this.rows + this.margin + this.top + 1.5 };
   }
 
   private x(c: number): number {
-    return c - (this.cols - 1) / 2 + this.left / 2;
+    return c - (this.cols - 1) / 2 + (this.left - this.right) / 2;
   }
 
   private y(r: number): number {
