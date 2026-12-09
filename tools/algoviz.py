@@ -287,7 +287,23 @@ def cmd_export(args) -> None:
         index.append({k: v for k, v in topic.items() if k != "dir"})
     if args.filter is None:
         write_python_archive(out_dir / "_python.zip")
+        write_lab(out_dir / "_lab.json")
     print(f"exported {len(index)} topic(s) to {out_dir}")
+
+
+def write_lab(path: Path) -> None:
+    """Measured operation counts against input size, for the site's complexity lab."""
+    import lab
+
+    titles = {topic["id"]: topic["title"] for topic in topics(None)}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"labs": lab.build(titles)}, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+
+
+def cmd_lab(args) -> None:
+    out = Path(args.out).resolve()
+    write_lab(out)
+    print(f"wrote {out}")
 
 
 def write_python_archive(path: Path) -> None:
@@ -339,6 +355,10 @@ def main() -> None:
     p.add_argument("dir")
     p.add_argument("filter", nargs="?")
     p.set_defaults(func=cmd_export)
+
+    p = sub.add_parser("lab")
+    p.add_argument("out", help="file to write the measurements to")
+    p.set_defaults(func=cmd_lab)
 
     p = sub.add_parser("coverage")
     p.set_defaults(func=cmd_coverage)

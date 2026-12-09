@@ -225,7 +225,7 @@ reduced-motion mode; every scene readable from the back of a lecture hall.
 | Deep links to topic + input + step | 1 |
 | Custom inputs and live parameters via in-browser execution (done for the Python implementations: "Try your own input") | 2 |
 | Compare mode: two algorithms side by side on the same input (done: `/compare/`) | 3 |
-| Complexity lab: measured operation counts against *n* with fitted curves | 3 |
+| Complexity lab: measured operation counts against *n* with fitted curves (done: `/lab/`, from `catalog/lab.json` and `tools/lab.py`) | 3 |
 | "Predict the next step" prompts for active learning (done: the player's quiz button, key `Q`) | 3 |
 | Embeds (iframe, Reveal.js, LMS) and PNG / GIF / video export for slides | 3 |
 | Course packs: playlists following common textbook orderings, with instructor notes (done: `/courses/`, from `catalog/courses.json`) | 3 |
