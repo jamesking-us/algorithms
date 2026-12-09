@@ -79,7 +79,8 @@ The same operations exist in every language, named in that language's style.
 `legend` gives a mark state a name of the topic's own: the legend then says "Alive" where it
 would say "Final", and captions read "Cell (2, 3): alive". Call it at the start of `run`, once
 per state, when the standard names (Being examined, Discovered, Processed, Final, Answer, In
-the tree, Pivot, Target, Ruled out) would mislead, as in a simulation or a cache.
+the tree, Pivot, Target, Ruled out) would mislead, as in a simulation or a cache. A state used
+only to colour plane paths appears in the legend once it has been named this way.
 `of` names the graph whose node labels a queue's values refer to, so the panel shows `B`
 rather than `1`. `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
 
