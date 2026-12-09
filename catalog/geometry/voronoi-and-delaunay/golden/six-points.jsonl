@@ -1,0 +1,123 @@
+{"trace": 1, "topic": "geometry/voronoi-and-delaunay", "input": "six-points"}
+{"op": "plane.new", "id": "plane", "x_min": -5.0, "x_max": 65.0, "y_min": -5.0, "y_max": 65.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 10, "y": 12, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 48, "y": 9, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 30, "y": 50, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 27, "y": 24, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 52, "y": 40, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 8, "y": 38, "label": "F", "shape": "dot"}
+{"op": "note", "text": "Start with one huge triangle around every point; its corners are far outside the picture"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "active"}
+{"op": "var", "name": "in-circle tests", "value": 1}
+{"op": "var", "name": "cavity triangles", "value": 1}
+{"op": "plane.path", "id": "plane", "name": "edge 0 6", "points": [[10, 12], [-9973, -10007]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 0 7", "points": [[10, 12], [10039, -9967]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 0 8", "points": [[10, 12], [31, 10009]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "visited"}
+{"op": "var", "name": "triangles", "value": 3}
+{"op": "plane.path", "id": "plane", "name": "edge 0 6", "points": [[10, 12], [-9973, -10007]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 0 7", "points": [[10, 12], [10039, -9967]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 0 8", "points": [[10, 12], [31, 10009]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "active"}
+{"op": "var", "name": "in-circle tests", "value": 4}
+{"op": "var", "name": "cavity triangles", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "edge 0 7", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 6", "points": [[48, 9], [-9973, -10007]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 0 1", "points": [[10, 12], [48, 9]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 1 7", "points": [[48, 9], [10039, -9967]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 1 8", "points": [[48, 9], [31, 10009]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "visited"}
+{"op": "var", "name": "triangles", "value": 5}
+{"op": "plane.path", "id": "plane", "name": "edge 1 6", "points": [[48, 9], [-9973, -10007]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 0 1", "points": [[10, 12], [48, 9]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 7", "points": [[48, 9], [10039, -9967]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 8", "points": [[48, 9], [31, 10009]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "active"}
+{"op": "var", "name": "in-circle tests", "value": 9}
+{"op": "var", "name": "cavity triangles", "value": 1}
+{"op": "plane.path", "id": "plane", "name": "edge 2 8", "points": [[30, 50], [31, 10009]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 0 2", "points": [[10, 12], [30, 50]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 1 2", "points": [[48, 9], [30, 50]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "visited"}
+{"op": "var", "name": "triangles", "value": 7}
+{"op": "plane.path", "id": "plane", "name": "edge 2 8", "points": [[30, 50], [31, 10009]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 0 2", "points": [[10, 12], [30, 50]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 2", "points": [[48, 9], [30, 50]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "active"}
+{"op": "var", "name": "in-circle tests", "value": 16}
+{"op": "var", "name": "cavity triangles", "value": 1}
+{"op": "plane.path", "id": "plane", "name": "circle 0", "points": [[10.0, 12.0], [11.952403805290981, 9.480691247585781], [14.216940303852672, 7.237775365171213], [16.754862648346556, 5.3096292653581685], [19.522746283813326, 3.7292440624975427], [22.47323195384783, 2.52366058557584], [25.555836030606606, 1.7135067021340795], [28.717814303676988, 1.312644369735036], [31.905064448140756, 1.3279324540260973], [35.063051730353436, 1.7591093716463817], [38.13774211235689, 2.598797565990587], [41.07652678924982, 3.8326297392479276], [43.82912234042553, 5.439494680851066], [46.348431092839746, 7.39189848614204], [48.59134697525431, 9.656434984703736], [50.51949307506736, 12.194357329197615], [52.099878277927985, 14.962240964664385], [53.30546175484969, 17.912726634698892], [54.11561563829145, 20.995330711457672], [54.5164779706905, 24.15730898452805], [54.50118988639944, 27.34455912899181], [54.07001296877915, 30.502546411204502], [53.23032477443495, 33.57723679320795], [51.99649260117761, 36.51602147010088], [50.389627659574465, 39.2686170212766], [48.43722385428349, 41.787925773690816], [46.172687355721806, 44.03084165610538], [43.63476501122792, 45.95898775591842], [40.866881375761146, 47.539372958779055], [37.91639570572664, 48.74495643570076], [34.83379162896787, 49.55511031914252], [31.67181335589748, 49.955972651541565], [28.48456321143372, 49.9406845672505], [25.32657592922104, 49.50950764963022], [22.251885547217586, 48.66981945528602], [19.313100870324668, 47.43598728202868], [16.560505319148938, 45.829122340425535], [14.041196566734722, 43.87671853513456], [11.798280684320154, 41.61218203657287], [9.87013458450711, 39.07425969207899], [8.289749381646484, 36.30637605661222], [7.084165904724781, 33.35589038657772], [6.27401202128301, 30.27328630981893], [5.8731496888839665, 27.111308036748547], [5.888437773175028, 23.924057892284786], [6.319614690795312, 20.766070610072106], [7.159302885139514, 17.691380228068653], [8.393135058396851, 14.752595551175734]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "edge 0 3", "points": [[10, 12], [27, 24]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 1 3", "points": [[48, 9], [27, 24]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 2 3", "points": [[30, 50], [27, 24]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "circle 0", "points": [], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "visited"}
+{"op": "var", "name": "triangles", "value": 9}
+{"op": "plane.path", "id": "plane", "name": "edge 0 3", "points": [[10, 12], [27, 24]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 3", "points": [[48, 9], [27, 24]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 2 3", "points": [[30, 50], [27, 24]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "active"}
+{"op": "var", "name": "in-circle tests", "value": 25}
+{"op": "var", "name": "cavity triangles", "value": 3}
+{"op": "plane.path", "id": "plane", "name": "circle 0", "points": [[48.0, 9.0], [51.34580923007378, 8.912206500632514], [54.674453949541615, 9.261879825518825], [57.928980124378725, 10.043036967122372], [61.05370190940853, 11.24231211017264], [63.995154448552626, 12.839185324470154], [66.70300867334154, 14.806333666581388], [69.1309324472301, 17.11009868297625], [71.23738332129943, 19.711062315499902], [72.98631933707571, 22.56472135527651], [74.3478157144323, 25.622248904951732], [75.29857687287455, 28.83132982044384], [75.82233502538071, 32.13705583756345], [75.9101285247482, 35.48286506763723], [75.56045519986188, 38.81150978710506], [74.77929805825835, 42.06603596194217], [73.58002291520808, 45.19075774697198], [71.98314970091056, 48.13221028611608], [70.01600135879931, 50.84006451090499], [67.71223634240447, 53.267988284793546], [65.11127270988081, 55.374439158862884], [62.2576136701042, 57.123375174639165], [59.20008612042898, 58.48487155199576], [55.991005204936876, 59.435632710438], [52.68527918781726, 59.95939086294416], [49.33946995774348, 60.047184362311654], [46.01082523827566, 59.69751103742534], [42.75629906343855, 58.9163538958218], [39.63157727840873, 57.71707875277153], [36.69012473926463, 56.12020553847401], [33.98227051447573, 54.15305719636278], [31.55434674058716, 51.84929217996792], [29.447895866517825, 49.24832854744427], [27.698959850741556, 46.39466950766766], [26.337463473384954, 43.33714195799244], [25.38670231494271, 40.12806104250034], [24.86294416243655, 36.82233502538072], [24.77515066306906, 33.476525795306934], [25.12482398795537, 30.14788107583911], [25.905981129558914, 26.893354901002], [27.105256272609182, 23.768633115972193], [28.70212948690669, 20.8271805768281], [30.669277829017933, 18.119326352039174], [32.97304284541279, 15.691402578150612], [35.57400647793644, 13.584951704081277], [38.427665517713045, 11.836015688305007], [41.485193067388266, 10.47451931094841], [44.69427398288037, 9.523758152506161]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "edge 1 8", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 4 7", "points": [[52, 40], [10039, -9967]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 1 4", "points": [[48, 9], [52, 40]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 4 8", "points": [[52, 40], [31, 10009]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 2 4", "points": [[30, 50], [52, 40]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 3 4", "points": [[27, 24], [52, 40]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "circle 0", "points": [], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "visited"}
+{"op": "var", "name": "triangles", "value": 11}
+{"op": "plane.path", "id": "plane", "name": "edge 4 7", "points": [[52, 40], [10039, -9967]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 4", "points": [[48, 9], [52, 40]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 4 8", "points": [[52, 40], [31, 10009]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 2 4", "points": [[30, 50], [52, 40]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 3 4", "points": [[27, 24], [52, 40]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "active"}
+{"op": "var", "name": "in-circle tests", "value": 36}
+{"op": "var", "name": "cavity triangles", "value": 3}
+{"op": "plane.path", "id": "plane", "name": "circle 0", "points": [[30.0, 50.0], [28.45613885971958, 53.436542615777704], [26.476926843474452, 56.642170817125304], [24.096228817603798, 59.562035416749715], [21.35477918538447, 62.14617672181194], [18.299484910097163, 64.35037935812304], [14.982622923879656, 66.13692880745532], [11.46094565492401, 67.47525671340561], [7.794709977695453, 68.3424639144485], [4.0466462011039255, 68.7237122549389], [0.2808847355265196, 68.61247847006901], [-3.438141196294423, 68.01066580073777], [-7.0467980295566495, 66.92857142857143], [-10.483340645334348, 65.38471028829102], [-13.688968846681956, 63.405498272045875], [-16.60883344630636, 61.02480024617523], [-19.192974751368585, 58.2833506139559], [-21.39717738767969, 55.2280563386686], [-23.18372683701197, 51.91119435245108], [-24.52205474296226, 48.38951708349544], [-25.389261944005156, 44.723281406266885], [-25.770510284495554, 40.975217629675356], [-25.659276499625655, 37.20945616409795], [-25.057463830294413, 33.49043023227701], [-23.97536945812808, 29.88177339901478], [-22.431508317847666, 26.44523078323708], [-20.452296301602537, 23.23960258188948], [-18.071598275731887, 20.319737982265075], [-15.330148643512555, 17.735596677202842], [-12.27485436822525, 15.531394040891737], [-8.957992382007749, 13.744844591559456], [-5.436315113052094, 12.406516685609166], [-1.770079435823542, 11.539309484566271], [1.9779843407679798, 11.158061144075873], [5.743745806345386, 11.269294928945772], [9.462771738166321, 11.87110759827701], [13.071428571428568, 12.953201970443345], [16.507971187206266, 14.497063110723762], [19.71359938855387, 16.47627512696889], [22.633463988178274, 18.856973152839537], [25.217605293240496, 21.59842278505886], [27.421807929551605, 24.653717060346164], [29.208357378883893, 27.97057904656369], [30.546685284834183, 31.492256315519334], [31.413892485877078, 35.158491992747884], [31.795140826367476, 38.906555769339406], [31.68390704149758, 42.67231723491681], [31.08209437216634, 46.39134316673775]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "edge 0 8", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 0 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 5 8", "points": [[8, 38], [31, 10009]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 5 6", "points": [[8, 38], [-9973, -10007]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 2 5", "points": [[30, 50], [8, 38]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 0 5", "points": [[10, 12], [8, 38]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "edge 3 5", "points": [[27, 24], [8, 38]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "circle 0", "points": [], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "visited"}
+{"op": "var", "name": "triangles", "value": 13}
+{"op": "plane.path", "id": "plane", "name": "edge 5 8", "points": [[8, 38], [31, 10009]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 5 6", "points": [[8, 38], [-9973, -10007]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 2 5", "points": [[30, 50], [8, 38]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 0 5", "points": [[10, 12], [8, 38]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 3 5", "points": [[27, 24], [8, 38]], "closed": false, "state": null}
+{"op": "note", "text": "Drop every triangle that uses a corner of the huge triangle"}
+{"op": "plane.path", "id": "plane", "name": "edge 1 7", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 1 6", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 0 6", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 4 8", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 4 7", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 2 8", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 5 6", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "edge 5 8", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "triangles", "value": 5}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3, 4, 5], "state": "done"}
+{"op": "note", "text": "The Voronoi diagram: join the circumcentres of every two triangles that share an edge"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 28.476331360946745, "y": 3.866863905325444, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 36.92192691029901, "y": 36.02823920265781, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 43.78691983122363, "y": 25.30168776371308, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 13.32403433476395, "y": 25.332618025751074, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 22.436567164179106, "y": 37.69962686567164, "label": null, "shape": "diamond"}
+{"op": "plane.path", "id": "plane", "name": "ray 0", "points": [[28.476331360946745, 3.866863905325444], [-271.52366863905326, -3796.1331360946747]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "voronoi 0 2", "points": [[28.476331360946745, 3.866863905325444], [43.78691983122363, 25.30168776371308]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "voronoi 0 3", "points": [[28.476331360946745, 3.866863905325444], [13.32403433476395, 25.332618025751074]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "voronoi 1 4", "points": [[36.92192691029901, 36.02823920265781], [22.436567164179106, 37.69962686567164]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "voronoi 1 2", "points": [[36.92192691029901, 36.02823920265781], [43.78691983122363, 25.30168776371308]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "ray 1", "points": [[36.92192691029901, 36.02823920265781], [1036.921926910299, 2236.028239202658]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "ray 2", "points": [[43.78691983122363, 25.30168776371308], [3143.7869198312237, -374.69831223628694]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "voronoi 3 4", "points": [[13.32403433476395, 25.332618025751074], [22.436567164179106, 37.69962686567164]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "ray 3", "points": [[13.32403433476395, 25.332618025751074], [-2586.675965665236, -174.66738197424894]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "ray 4", "points": [[22.436567164179106, 37.69962686567164], [-1177.563432835821, 2237.6996268656717]], "closed": false, "state": "path"}
