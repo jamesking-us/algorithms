@@ -1,0 +1,112 @@
+{"trace": 1, "topic": "graphs/hungarian-algorithm", "input": "four-workers"}
+{"op": "grid.new", "id": "costs", "rows": 4, "cols": 4, "walls": [], "values": [[82, 83, 69, 92], [77, 37, 49, 92], [11, 69, 5, 86], [8, 9, 98, 23]], "row_labels": ["Ana", "Ben", "Cy", "Dee"], "col_labels": ["dig", "paint", "wire", "pipe"]}
+{"op": "grid.new", "id": "reduced", "rows": 4, "cols": 4, "walls": [], "values": [[82, 83, 69, 92], [77, 37, 49, 92], [11, 69, 5, 86], [8, 9, 98, 23]], "row_labels": ["Ana", "Ben", "Cy", "Dee"], "col_labels": ["dig", "paint", "wire", "pipe"]}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 3}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 0, "value": 13}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 1, "value": 14}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 3, "value": 23}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 3}
+{"op": "grid.set", "id": "reduced", "r": 1, "c": 0, "value": 40}
+{"op": "grid.set", "id": "reduced", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "reduced", "r": 1, "c": 2, "value": 12}
+{"op": "grid.set", "id": "reduced", "r": 1, "c": 3, "value": 55}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 3}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 0, "value": 6}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 1, "value": 64}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 2, "value": 0}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 3, "value": 81}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 3}
+{"op": "grid.set", "id": "reduced", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "reduced", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "reduced", "r": 3, "c": 2, "value": 90}
+{"op": "grid.set", "id": "reduced", "r": 3, "c": 3, "value": 15}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 2}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 3}
+{"op": "grid.get", "id": "reduced", "r": 1, "c": 3}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 3}
+{"op": "grid.get", "id": "reduced", "r": 3, "c": 3}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 3, "value": 8}
+{"op": "grid.set", "id": "reduced", "r": 1, "c": 3, "value": 40}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 3, "value": 66}
+{"op": "grid.set", "id": "reduced", "r": 3, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "reduced", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 0, "state": "frontier"}
+{"op": "var", "name": "independent zeros", "value": 3}
+{"op": "note", "text": "3 lines cover every zero, fewer than 4: the zeros cannot yet give everyone a job"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "reduced", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 3, "state": "rejected"}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 0, "c": 3}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 0}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 1}
+{"op": "grid.get", "id": "reduced", "r": 2, "c": 3}
+{"op": "grid.mark", "id": "reduced", "r": 2, "c": 0, "state": "pivot"}
+{"op": "var", "name": "smallest uncovered", "value": 6}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 0, "value": 7}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 1, "value": 8}
+{"op": "grid.set", "id": "reduced", "r": 0, "c": 3, "value": 2}
+{"op": "grid.set", "id": "reduced", "r": 1, "c": 2, "value": 18}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 1, "value": 58}
+{"op": "grid.set", "id": "reduced", "r": 2, "c": 3, "value": 60}
+{"op": "grid.set", "id": "reduced", "r": 3, "c": 2, "value": 96}
+{"op": "grid.mark", "id": "reduced", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "reduced", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "reduced", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 3, "state": "frontier"}
+{"op": "var", "name": "independent zeros", "value": 4}
+{"op": "grid.mark", "id": "reduced", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "costs", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.get", "id": "costs", "r": 0, "c": 2}
+{"op": "grid.mark", "id": "reduced", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "costs", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.get", "id": "costs", "r": 1, "c": 1}
+{"op": "grid.mark", "id": "reduced", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "costs", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "costs", "r": 2, "c": 0}
+{"op": "grid.mark", "id": "reduced", "r": 3, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "costs", "r": 3, "c": 3, "state": "done"}
+{"op": "grid.get", "id": "costs", "r": 3, "c": 3}
+{"op": "var", "name": "total cost", "value": 140}

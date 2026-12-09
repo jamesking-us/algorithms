@@ -1,0 +1,52 @@
+{"trace": 1, "topic": "graphs/chu-liu-edmonds", "input": "unreachable"}
+{"op": "graph.new", "id": "g", "directed": true, "nodes": [{"label": "R", "x": 0.06, "y": 0.5}, {"label": "A", "x": 0.35, "y": 0.15}, {"label": "B", "x": 0.35, "y": 0.85}, {"label": "C", "x": 0.65, "y": 0.15}, {"label": "D", "x": 0.65, "y": 0.85}, {"label": "E", "x": 0.94, "y": 0.5}], "edges": [[0, 1, 2], [0, 2, 3], [1, 2, 1], [2, 1, 2], [3, 4, 1], [4, 3, 2], [3, 5, 1], [5, 4, 3], [4, 2, 2]]}
+{"op": "graph.node", "id": "g", "node": 0, "state": "pivot"}
+{"op": "call", "name": "solve", "args": {"depth": 0, "nodes": 6}}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 2}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 3, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 5, "state": "frontier"}
+{"op": "note", "text": "The cheapest edges into C and D form a cycle: contract it into one node"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 3, "state": "active"}
+{"op": "graph.weight", "id": "g", "u": 5, "v": 4, "weight": 2}
+{"op": "graph.value", "id": "g", "node": 4, "value": 1}
+{"op": "graph.value", "id": "g", "node": 3, "value": 2}
+{"op": "call", "name": "solve", "args": {"depth": 1, "nodes": 5}}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 2}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 4, "state": "frontier"}
+{"op": "note", "text": "The cheapest edges into C, D and E form a cycle: contract it into one node"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 4, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 5, "state": "active"}
+{"op": "graph.value", "id": "g", "node": 4, "value": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 4}
+{"op": "graph.value", "id": "g", "node": 5, "value": 1}
+{"op": "call", "name": "solve", "args": {"depth": 2, "nodes": 4}}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 2}
+{"op": "note", "text": "No edge leads into C, D and E from anywhere else, so the root cannot reach it"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "rejected"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}

@@ -1,0 +1,107 @@
+{"trace": 1, "topic": "graphs/chu-liu-edmonds", "input": "two-cycles"}
+{"op": "graph.new", "id": "g", "directed": true, "nodes": [{"label": "R", "x": 0.5, "y": 0.08}, {"label": "A", "x": 0.15, "y": 0.4}, {"label": "B", "x": 0.35, "y": 0.9}, {"label": "C", "x": 0.05, "y": 0.9}, {"label": "D", "x": 0.85, "y": 0.4}, {"label": "E", "x": 0.65, "y": 0.9}, {"label": "F", "x": 0.95, "y": 0.9}], "edges": [[0, 1, 7], [0, 4, 6], [1, 2, 2], [2, 3, 1], [3, 1, 1], [4, 5, 3], [5, 6, 2], [6, 4, 1], [0, 2, 9], [2, 5, 3], [5, 2, 4], [0, 6, 8]]}
+{"op": "graph.node", "id": "g", "node": 0, "state": "pivot"}
+{"op": "call", "name": "solve", "args": {"depth": 0, "nodes": 7}}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 1, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 4, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "frontier"}
+{"op": "note", "text": "The cheapest edges into A, B and C form a cycle: contract it into one node"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 1, "state": "active"}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 1, "weight": 6}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 2, "weight": 7}
+{"op": "graph.weight", "id": "g", "u": 5, "v": 2, "weight": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 2}
+{"op": "graph.value", "id": "g", "node": 3, "value": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 1}
+{"op": "call", "name": "solve", "args": {"depth": 1, "nodes": 5}}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 2, "state": "frontier"}
+{"op": "note", "text": "The cheapest edges into D, E and F form a cycle: contract it into one node"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 4, "state": "active"}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 4, "weight": 5}
+{"op": "graph.weight", "id": "g", "u": 2, "v": 5, "weight": 0}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 6, "weight": 6}
+{"op": "graph.value", "id": "g", "node": 5, "value": 3}
+{"op": "graph.value", "id": "g", "node": 6, "value": 2}
+{"op": "graph.value", "id": "g", "node": 4, "value": 1}
+{"op": "call", "name": "solve", "args": {"depth": 2, "nodes": 3}}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 5, "state": "frontier"}
+{"op": "note", "text": "The cheapest edges into A, B, C, D, E and F form a cycle: contract it into one node"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 5, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 2, "state": "active"}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 1, "weight": 4}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 2, "weight": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 3}
+{"op": "graph.value", "id": "g", "node": 6, "value": 2}
+{"op": "graph.value", "id": "g", "node": 4, "value": 1}
+{"op": "graph.value", "id": "g", "node": 2, "value": 4}
+{"op": "graph.value", "id": "g", "node": 3, "value": 3}
+{"op": "graph.value", "id": "g", "node": 1, "value": 3}
+{"op": "call", "name": "solve", "args": {"depth": 3, "nodes": 2}}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "frontier"}
+{"op": "return"}
+{"op": "note", "text": "Expand A, B, C, D, E and F: R → A enters it, so E → B leaves the cycle"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 2, "state": "rejected"}
+{"op": "return"}
+{"op": "note", "text": "Expand D, E and F: B → E enters it, so D → E leaves the cycle"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "rejected"}
+{"op": "return"}
+{"op": "note", "text": "Expand A, B and C: R → A enters it, so C → A leaves the cycle"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 1, "state": "rejected"}
+{"op": "return"}
+{"op": "graph.value", "id": "g", "node": 1, "value": null}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.value", "id": "g", "node": 4, "value": null}
+{"op": "graph.value", "id": "g", "node": 5, "value": null}
+{"op": "graph.value", "id": "g", "node": 6, "value": null}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 1, "weight": 7}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 4, "weight": 6}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 2, "weight": 9}
+{"op": "graph.weight", "id": "g", "u": 2, "v": 5, "weight": 3}
+{"op": "graph.weight", "id": "g", "u": 5, "v": 2, "weight": 4}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 6, "weight": 8}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 4, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 5, "state": "tree"}
+{"op": "var", "name": "total weight", "value": 16}

@@ -1,0 +1,19 @@
+{
+  "id": "graphs/push-relabel-max-flow",
+  "title": "Push-relabel max flow",
+  "module": "F",
+  "tier": 3,
+  "summary": "Find a maximum flow by flooding: raise the source, fill every edge out of it, then let each node with surplus push it to a neighbour exactly one step lower, raising the node when nothing lower has room.",
+  "complexity": {"best": "O(V + E)", "average": "O(V³)", "worst": "O(V³)", "space": "O(V + E)"},
+  "inputs": [
+    {"id": "textbook", "title": "The textbook network"},
+    {"id": "bottleneck", "title": "One narrow edge: most of the flood goes back"},
+    {"id": "nothing-returns", "title": "A network where nothing goes back"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/push_relabel_max_flow.py",
+    "cpp": "impl/cpp/topics/graphs/push_relabel_max_flow.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/PushRelabelMaxFlow.cs",
+    "java": "impl/java/src/main/java/topics/graphs/PushRelabelMaxFlow.java"
+  }
+}
