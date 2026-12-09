@@ -1,0 +1,239 @@
+{"trace": 1, "topic": "graphs/stoer-wagner-min-cut", "input": "one-node"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "A", "x": 0.1, "y": 0.2}, {"label": "B", "x": 0.5, "y": 0.1}, {"label": "C", "x": 0.9, "y": 0.2}, {"label": "D", "x": 0.8, "y": 0.75}, {"label": "E", "x": 0.45, "y": 0.9}, {"label": "F", "x": 0.15, "y": 0.7}, {"label": "G", "x": 0.5, "y": 0.5}], "edges": [[0, 1, 4], [1, 2, 3], [2, 3, 5], [3, 4, 4], [4, 5, 3], [5, 0, 4], [6, 0, 3], [6, 1, 1], [6, 2, 3], [6, 3, 2], [6, 4, 1], [6, 5, 2], [0, 2, 1]]}
+{"op": "var", "name": "phase", "value": 1}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 0}
+{"op": "graph.value", "id": "g", "node": 5, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 0}
+{"op": "graph.value", "id": "g", "node": 6, "value": 3}
+{"op": "graph.node", "id": "g", "node": 1, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 1}
+{"op": "graph.value", "id": "g", "node": 6, "value": 4}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.value", "id": "g", "node": 6, "value": 7}
+{"op": "graph.node", "id": "g", "node": 6, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 4}
+{"op": "graph.value", "id": "g", "node": 4, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 6}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.value", "id": "g", "node": 4, "value": 5}
+{"op": "graph.node", "id": "g", "node": 5, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.value", "id": "g", "node": 4, "value": 8}
+{"op": "graph.node", "id": "g", "node": 4, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "target"}
+{"op": "var", "name": "cut of the phase", "value": 8}
+{"op": "note", "text": "Cut of the phase: E against the rest, weight 8"}
+{"op": "var", "name": "best cut", "value": 8}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "rejected"}
+{"op": "graph.weight", "id": "g", "u": 6, "v": 5, "weight": 3}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 4, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "rejected"}
+{"op": "var", "name": "phase", "value": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 1, "value": null}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.node", "id": "g", "node": 5, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 5, "value": null}
+{"op": "graph.node", "id": "g", "node": 6, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 6, "value": null}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 0}
+{"op": "graph.value", "id": "g", "node": 5, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 0}
+{"op": "graph.value", "id": "g", "node": 6, "value": 3}
+{"op": "graph.node", "id": "g", "node": 1, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 1}
+{"op": "graph.value", "id": "g", "node": 6, "value": 4}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.value", "id": "g", "node": 6, "value": 7}
+{"op": "graph.node", "id": "g", "node": 6, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 7}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.value", "id": "g", "node": 5, "value": 11}
+{"op": "graph.node", "id": "g", "node": 5, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "target"}
+{"op": "var", "name": "cut of the phase", "value": 11}
+{"op": "note", "text": "Cut of the phase: E and F against the rest, weight 11"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "rejected"}
+{"op": "graph.weight", "id": "g", "u": 6, "v": 3, "weight": 5}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 5, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "rejected"}
+{"op": "var", "name": "phase", "value": 3}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 1, "value": null}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.node", "id": "g", "node": 6, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 6, "value": null}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 0}
+{"op": "graph.value", "id": "g", "node": 3, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 0}
+{"op": "graph.value", "id": "g", "node": 6, "value": 3}
+{"op": "graph.node", "id": "g", "node": 1, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 1}
+{"op": "graph.value", "id": "g", "node": 6, "value": 4}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 9}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.value", "id": "g", "node": 6, "value": 7}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 3}
+{"op": "graph.value", "id": "g", "node": 6, "value": 12}
+{"op": "graph.node", "id": "g", "node": 6, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "target"}
+{"op": "var", "name": "cut of the phase", "value": 12}
+{"op": "note", "text": "Cut of the phase: G against the rest, weight 12"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 3, "state": "rejected"}
+{"op": "graph.weight", "id": "g", "u": 5, "v": 0, "weight": 7}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 0, "state": "rejected"}
+{"op": "graph.weight", "id": "g", "u": 2, "v": 3, "weight": 8}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 2, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "rejected"}
+{"op": "var", "name": "phase", "value": 4}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 1, "value": null}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 0}
+{"op": "graph.value", "id": "g", "node": 3, "value": 7}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 5}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.value", "id": "g", "node": 2, "value": 9}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.value", "id": "g", "node": 1, "value": 8}
+{"op": "graph.node", "id": "g", "node": 1, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "target"}
+{"op": "var", "name": "cut of the phase", "value": 8}
+{"op": "note", "text": "Cut of the phase: B against the rest, weight 8"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "rejected"}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 2, "weight": 5}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "rejected"}
+{"op": "graph.weight", "id": "g", "u": 2, "v": 3, "weight": 9}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 1, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "rejected"}
+{"op": "var", "name": "phase", "value": 5}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 0}
+{"op": "graph.value", "id": "g", "node": 3, "value": 7}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.value", "id": "g", "node": 2, "value": 14}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "target"}
+{"op": "var", "name": "cut of the phase", "value": 14}
+{"op": "note", "text": "Cut of the phase: B and C against the rest, weight 14"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "rejected"}
+{"op": "graph.weight", "id": "g", "u": 5, "v": 0, "weight": 12}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 2, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "rejected"}
+{"op": "var", "name": "phase", "value": 6}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 0}
+{"op": "graph.value", "id": "g", "node": 3, "value": 12}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "target"}
+{"op": "var", "name": "cut of the phase", "value": 12}
+{"op": "note", "text": "Cut of the phase: B, C, D, E, F and G against the rest, weight 12"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 0, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "rejected"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 1, "value": null}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 4, "value": null}
+{"op": "graph.node", "id": "g", "node": 4, "state": "visited"}
+{"op": "graph.value", "id": "g", "node": 5, "value": null}
+{"op": "graph.node", "id": "g", "node": 5, "state": "idle"}
+{"op": "graph.value", "id": "g", "node": 6, "value": null}
+{"op": "graph.node", "id": "g", "node": 6, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "idle"}
+{"op": "graph.weight", "id": "g", "u": 2, "v": 3, "weight": 5}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "target"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "target"}
+{"op": "graph.weight", "id": "g", "u": 5, "v": 0, "weight": 4}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 2, "state": "idle"}
+{"op": "graph.weight", "id": "g", "u": 6, "v": 3, "weight": 2}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 4, "state": "target"}
+{"op": "graph.weight", "id": "g", "u": 6, "v": 5, "weight": 2}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 5, "state": "idle"}
+{"op": "graph.weight", "id": "g", "u": 0, "v": 2, "weight": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 2, "state": "idle"}
+{"op": "note", "text": "The lightest cut of any phase is a minimum cut: E against the rest, weight 8"}
