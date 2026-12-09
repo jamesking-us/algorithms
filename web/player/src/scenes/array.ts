@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-import type { ArrayState, Structure } from '../model';
+import type { ArrayState, State, Structure } from '../model';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
@@ -54,6 +54,8 @@ interface RangeBar {
   name: CSS2DObject;
   lo: number;
   hi: number;
+  /** Which line of labels this range's name sits on, so neighbouring names do not collide. */
+  row: number;
   target: { lo: number; hi: number };
 }
 
@@ -67,6 +69,7 @@ export class ArrayView implements SceneView {
   private readonly ranges = new Map<string, RangeBar>();
   private readonly pointers = new Map<string, { object: CSS2DObject; x: number; row: number; targetX: number; targetRow: number }>();
   private readonly floor: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
+  private readonly title: CSS2DObject;
   private theme!: Theme;
   private readonly n: number;
   private readonly tallest: number;
@@ -81,6 +84,9 @@ export class ArrayView implements SceneView {
     this.floor.scale.set(this.n * PITCH + 0.6, 0.03, 0.03);
     this.floor.position.set(0, this.floorY, BAR / 2);
     this.group.add(this.floor);
+    this.title = label('ap-title', final.id);
+    this.title.position.set(this.slotX(0) - PITCH * 0.5 - 0.55, this.floorY + 0.45, BAR / 2);
+    this.group.add(this.title);
     for (let i = 0; i < this.n; i++) {
       const index = label('ap-index', String(i));
       index.position.set(this.slotX(i), this.floorY - 0.5, BAR / 2);
@@ -113,9 +119,14 @@ export class ArrayView implements SceneView {
     if (this.last) this.sync(this.last.a, this.last.focus);
   }
 
-  sync(structure: Structure, focus: TraceEvent | null): void {
+  sync(structure: Structure, focus: TraceEvent | null, state?: State): void {
     const a = structure as ArrayState;
     this.last = { a, focus };
+    // With several arrays on stage, each one is labelled with its name.
+    if (state) {
+      const arrays = state.order.filter((id) => state.structures[id].kind === 'array').length;
+      this.title.element.classList.toggle('ap-hidden', arrays < 2);
+    }
     const mine = focus && focus.id === a.id ? focus : null;
     const theme = this.theme;
 
@@ -224,12 +235,25 @@ export class ArrayView implements SceneView {
         const text = label('ap-range', name);
         text.element.style.color = RANGE_COLORS[k % RANGE_COLORS.length];
         this.group.add(mesh, text);
-        range = { mesh, name: text, lo, hi, target: { lo, hi } };
+        range = { mesh, name: text, lo, hi, row: 0, target: { lo, hi } };
         this.ranges.set(name, range);
       }
       range.target.lo = lo;
       range.target.hi = hi;
     });
+
+    // Give each name the first line on which it does not run into a name already placed.
+    const taken: { left: number; right: number }[][] = [];
+    for (const name of [...names].sort((x, y) => a.ranges[x].lo - a.ranges[y].lo)) {
+      const range = this.ranges.get(name)!;
+      const centre = (this.slotX(range.target.lo) + this.slotX(range.target.hi)) / 2;
+      const half = name.length * 0.12 + 0.15;
+      const [left, right] = [centre - half, centre + half];
+      let row = 0;
+      while (taken[row]?.some((other) => left < other.right && right > other.left)) row++;
+      (taken[row] ??= []).push({ left, right });
+      range.row = row;
+    }
   }
 
   private syncPointers(a: ArrayState): void {
@@ -303,7 +327,7 @@ export class ArrayView implements SceneView {
       const right = this.slotX(range.hi) + PITCH / 2 - 0.08;
       range.mesh.scale.set(Math.max(0.05, right - left), 0.08, 0.08);
       range.mesh.position.set((left + right) / 2, floorY - 0.14, BAR / 2);
-      range.name.position.set((left + right) / 2, floorY - 1.0 - this.pointerRows * 0.48, BAR / 2);
+      range.name.position.set((left + right) / 2, floorY - 1.0 - (this.pointerRows + range.row) * 0.48, BAR / 2);
     }
 
     for (const pointer of this.pointers.values()) {
@@ -325,6 +349,7 @@ export class ArrayView implements SceneView {
     }
     for (const pointer of this.pointers.values()) removeLabel(pointer.object);
     for (const index of this.indices) removeLabel(index);
+    removeLabel(this.title);
     this.floor.material.dispose();
     this.box.dispose();
   }
