@@ -1,0 +1,33 @@
+{
+  "id": "systems/buddy-allocator",
+  "title": "Buddy allocator",
+  "module": "O",
+  "tier": 2,
+  "summary": "Hand out memory in power-of-two blocks: split a larger free block in halves until one fits, and when a block is freed, merge it with its buddy for as long as the buddy is free.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n + f)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "split-and-merge",
+      "title": "Splits down to 4 units, a request that fails with 16 units free, then merges back to one block"
+    },
+    {
+      "id": "rounding-up",
+      "title": "Requests just above a power of two: 27 units wasted inside blocks, and a 1-unit request fails"
+    },
+    {
+      "id": "not-buddies",
+      "title": "Two adjacent free blocks that are not buddies cannot merge"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/buddy_allocator.py",
+    "cpp": "impl/cpp/topics/systems/buddy_allocator.cpp",
+    "csharp": "impl/csharp/Topics/Systems/BuddyAllocator.cs",
+    "java": "impl/java/src/main/java/topics/systems/BuddyAllocator.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "systems/bankers-algorithm",
+  "title": "Banker's algorithm",
+  "module": "O",
+  "tier": 2,
+  "summary": "Grant a request for resources only if the state afterwards is safe: some order still lets every process get the rest of its maximum claim, finish, and release what it holds.",
+  "complexity": {
+    "best": "O(nm)",
+    "average": "O(n²m)",
+    "worst": "O(n²m)",
+    "space": "O(nm)"
+  },
+  "inputs": [
+    {
+      "id": "textbook",
+      "title": "The textbook state: P1's request is granted, P4 must wait, P0's would be unsafe"
+    },
+    {
+      "id": "one-resource",
+      "title": "One kind of resource: a request of 1 unit refused, one of 2 granted, one over the claim"
+    },
+    {
+      "id": "reverse-order",
+      "title": "Processes can finish only last to first; a small request breaks that, a bigger one does not"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/bankers_algorithm.py",
+    "cpp": "impl/cpp/topics/systems/bankers_algorithm.cpp",
+    "csharp": "impl/csharp/Topics/Systems/BankersAlgorithm.cs",
+    "java": "impl/java/src/main/java/topics/systems/BankersAlgorithm.java"
+  }
+}

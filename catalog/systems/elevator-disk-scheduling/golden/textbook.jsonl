@@ -1,0 +1,237 @@
+{"trace": 1, "topic": "systems/elevator-disk-scheduling", "input": "textbook"}
+{"op": "legend", "state": "done", "name": "Served"}
+{"op": "array.new", "id": "requests", "values": [98, 183, 37, 122, 14, 124, 65, 67]}
+{"op": "plot.new", "id": "head", "series": ["FCFS", "SSTF", "SCAN", "C-SCAN"], "x_label": "distance travelled", "y_label": "cylinder"}
+{"op": "note", "text": "First come, first served: the requests in the order they came"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 0, "y": 53}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.mark", "id": "requests", "i": 0, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 45, "y": 98}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.mark", "id": "requests", "i": 1, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 130, "y": 183}
+{"op": "array.get", "id": "requests", "i": 2}
+{"op": "array.mark", "id": "requests", "i": 2, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 276, "y": 37}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.mark", "id": "requests", "i": 3, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 361, "y": 122}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.mark", "id": "requests", "i": 4, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 469, "y": 14}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 5, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 579, "y": 124}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.mark", "id": "requests", "i": 6, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 638, "y": 65}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 7, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "FCFS", "x": 640, "y": 67}
+{"op": "var", "name": "FCFS seek", "value": 640}
+{"op": "array.mark", "id": "requests", "i": 0, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 3, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 4, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 5, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 6, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 7, "state": "idle"}
+{"op": "note", "text": "Shortest seek time first: always the nearest request, in either direction"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 0, "y": 53}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 2}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 6, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 12, "y": 65}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 2}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 7, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 14, "y": 67}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 2}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 2, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 44, "y": 37}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 4, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 67, "y": 14}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 0, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 151, "y": 98}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 3, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 175, "y": 122}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 5, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 177, "y": 124}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.mark", "id": "requests", "i": 1, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SSTF", "x": 236, "y": 183}
+{"op": "var", "name": "SSTF seek", "value": 236}
+{"op": "array.mark", "id": "requests", "i": 0, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 3, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 4, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 5, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 6, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 7, "state": "idle"}
+{"op": "note", "text": "SCAN: keep moving one way, serving what is passed, to the end of the disk; then turn"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 0, "y": 53}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 2}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 2, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 16, "y": 37}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 4, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 39, "y": 14}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 53, "y": 0}
+{"op": "note", "text": "SCAN: no request left ahead, so the head runs on to cylinder 0 and turns round"}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 6, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 118, "y": 65}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 7, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 120, "y": 67}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 0, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 151, "y": 98}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 3, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 175, "y": 122}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.mark", "id": "requests", "i": 5, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 177, "y": 124}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.mark", "id": "requests", "i": 1, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "SCAN", "x": 236, "y": 183}
+{"op": "var", "name": "SCAN seek", "value": 236}
+{"op": "array.mark", "id": "requests", "i": 0, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 3, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 4, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 5, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 6, "state": "idle"}
+{"op": "array.mark", "id": "requests", "i": 7, "state": "idle"}
+{"op": "note", "text": "C-SCAN: serve in one direction only; from the end, return to the other end without serving"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 0, "y": 53}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 2}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 2, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 16, "y": 37}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 4}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 4, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 39, "y": 14}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 53, "y": 0}
+{"op": "note", "text": "C-SCAN: the head runs on to cylinder 0 and returns to cylinder 199 without serving"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 252, "y": 199}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 1}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 1, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 268, "y": 183}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 5}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 5, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 327, "y": 124}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 3}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 3, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 329, "y": 122}
+{"op": "array.get", "id": "requests", "i": 0}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 0, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 353, "y": 98}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.get", "id": "requests", "i": 7}
+{"op": "array.mark", "id": "requests", "i": 7, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 384, "y": 67}
+{"op": "array.get", "id": "requests", "i": 6}
+{"op": "array.mark", "id": "requests", "i": 6, "state": "done"}
+{"op": "plot.add", "id": "head", "series": "C-SCAN", "x": 386, "y": 65}
+{"op": "var", "name": "C-SCAN seek", "value": 386}

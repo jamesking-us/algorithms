@@ -1,0 +1,33 @@
+{
+  "id": "systems/elevator-disk-scheduling",
+  "title": "Disk scheduling (SCAN)",
+  "module": "O",
+  "tier": 2,
+  "summary": "Order the requests a disk head serves: first come first served, shortest seek first, SCAN sweeping like an elevator, or C-SCAN sweeping one way only; compare the distance the head travels.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n²)",
+    "worst": "O(n²)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "textbook",
+      "title": "The textbook queue, head at 53 moving down: SSTF and SCAN both travel 236"
+    },
+    {
+      "id": "sweeping-up",
+      "title": "The same queue with the head moving up: SCAN pays for the run to cylinder 199"
+    },
+    {
+      "id": "greedy-trap",
+      "title": "Nearby requests lure SSTF down, so it must cross the disk at the end: SCAN wins"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/elevator_disk_scheduling.py",
+    "cpp": "impl/cpp/topics/systems/elevator_disk_scheduling.cpp",
+    "csharp": "impl/csharp/Topics/Systems/ElevatorDiskScheduling.cs",
+    "java": "impl/java/src/main/java/topics/systems/ElevatorDiskScheduling.java"
+  }
+}

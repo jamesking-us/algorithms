@@ -1,0 +1,172 @@
+{"trace": 1, "topic": "systems/bakery-algorithm", "input": "four-threads"}
+{"op": "legend", "state": "active", "name": "Choosing"}
+{"op": "legend", "state": "frontier", "name": "Waiting"}
+{"op": "legend", "state": "path", "name": "In critical section"}
+{"op": "legend", "state": "done", "name": "Finished"}
+{"op": "grid.new", "id": "shared", "rows": 4, "cols": 2, "walls": [], "values": null, "row_labels": ["T0", "T1", "T2", "T3"], "col_labels": ["choosing", "number"]}
+{"op": "plot.new", "id": "critical section", "series": ["threads inside"], "x_label": "step", "y_label": "threads"}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 2, "c": 1, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 3, "c": 1, "value": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 0, "y": 0}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 0, "value": 1}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "shared", "r": 3, "c": 0, "value": 1}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "shared", "r": 2, "c": 0, "value": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 0, "value": 1}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 1}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 1}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 1}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 1}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.set", "id": "shared", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "shared", "r": 2, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 1, "state": "frontier"}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 1}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 0}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 1}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 1, "value": 1}
+{"op": "note", "text": "T1 takes number 1, the same as T2: a tie goes to the lower thread"}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 1}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 1, "value": 2}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 0}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 0}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 1, "state": "frontier"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 0}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.set", "id": "shared", "r": 3, "c": 1, "value": 2}
+{"op": "note", "text": "T3 takes number 2, the same as T0: a tie goes to the lower thread"}
+{"op": "grid.set", "id": "shared", "r": 3, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 1, "state": "frontier"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 0}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 0}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 0}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 1}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 0}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 1}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 1, "state": "path"}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 37, "y": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 37, "y": 1}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 1, "value": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 38, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 38, "y": 0}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "shared", "r": 1, "c": 1, "state": "done"}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 0}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 0}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T2"}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 1}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 1, "state": "path"}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 43, "y": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 43, "y": 1}
+{"op": "grid.set", "id": "shared", "r": 2, "c": 1, "value": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 44, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 44, "y": 0}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "shared", "r": 2, "c": 1, "state": "done"}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 0}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 1}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 0}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 0}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.get", "id": "shared", "r": 3, "c": 1}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 1, "state": "path"}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 58, "y": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 58, "y": 1}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 1, "value": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 59, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 59, "y": 0}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "shared", "r": 0, "c": 1, "state": "done"}
+{"op": "var", "name": "running", "value": "T3"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 0}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 1}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 0}
+{"op": "grid.get", "id": "shared", "r": 2, "c": 1}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 1, "state": "path"}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 64, "y": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 64, "y": 1}
+{"op": "grid.set", "id": "shared", "r": 3, "c": 1, "value": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 65, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 65, "y": 0}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "shared", "r": 3, "c": 1, "state": "done"}
+{"op": "var", "name": "most inside at once", "value": 1}

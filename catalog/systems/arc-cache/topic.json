@@ -1,0 +1,33 @@
+{
+  "id": "systems/arc-cache",
+  "title": "Adaptive replacement cache",
+  "module": "O",
+  "tier": 3,
+  "summary": "A page cache that splits itself between pages seen once and pages seen twice, remembers recent evictions from each side in ghost lists, and moves the split towards whichever side a returning ghost says was evicted too soon.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(1)",
+    "space": "O(c)"
+  },
+  "inputs": [
+    {
+      "id": "scan",
+      "title": "Hot pages, a one-time scan, then the hot pages again: ARC keeps them, LRU does not"
+    },
+    {
+      "id": "adapting",
+      "title": "Two working sets and a scan: ghost hits push p up, then back down"
+    },
+    {
+      "id": "new-working-set",
+      "title": "A new working set: ARC pays a few misses while p moves, and LRU wins here"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/arc_cache.py",
+    "cpp": "impl/cpp/topics/systems/arc_cache.cpp",
+    "csharp": "impl/csharp/Topics/Systems/ArcCache.cs",
+    "java": "impl/java/src/main/java/topics/systems/ArcCache.java"
+  }
+}

@@ -1,0 +1,63 @@
+{"trace": 1, "topic": "systems/deadlock-detection", "input": "second-start"}
+{"op": "legend", "state": "path", "name": "Deadlocked"}
+{"op": "graph.new", "id": "resources", "directed": true, "nodes": [{"label": "P1", "x": 0.08, "y": 0.2}, {"label": "P2", "x": 0.08, "y": 0.8}, {"label": "P3", "x": 0.55, "y": 0.2}, {"label": "P4", "x": 0.92, "y": 0.5}, {"label": "P5", "x": 0.55, "y": 0.8}, {"label": "R1", "x": 0.08, "y": 0.5}, {"label": "R2", "x": 0.3, "y": 0.5}, {"label": "R3", "x": 0.78, "y": 0.18}, {"label": "R4", "x": 0.78, "y": 0.82}, {"label": "R5", "x": 0.55, "y": 0.5}], "edges": [[0, 5, 1], [5, 1, 1], [6, 0, 1], [2, 5, 1], [2, 7, 1], [7, 3, 1], [3, 8, 1], [8, 4, 1], [4, 9, 1], [9, 2, 1]]}
+{"op": "graph.inspect", "id": "resources", "u": 0, "v": 5}
+{"op": "graph.inspect", "id": "resources", "u": 5, "v": 1}
+{"op": "graph.inspect", "id": "resources", "u": 2, "v": 5}
+{"op": "graph.inspect", "id": "resources", "u": 5, "v": 1}
+{"op": "graph.inspect", "id": "resources", "u": 2, "v": 7}
+{"op": "graph.inspect", "id": "resources", "u": 7, "v": 3}
+{"op": "graph.inspect", "id": "resources", "u": 3, "v": 8}
+{"op": "graph.inspect", "id": "resources", "u": 8, "v": 4}
+{"op": "graph.inspect", "id": "resources", "u": 4, "v": 9}
+{"op": "graph.inspect", "id": "resources", "u": 9, "v": 2}
+{"op": "graph.new", "id": "wait-for", "directed": true, "nodes": [{"label": "P1", "x": 0.08, "y": 0.2}, {"label": "P2", "x": 0.08, "y": 0.8}, {"label": "P3", "x": 0.55, "y": 0.2}, {"label": "P4", "x": 0.92, "y": 0.5}, {"label": "P5", "x": 0.55, "y": 0.8}], "edges": [[0, 1, 1], [2, 1, 1], [2, 3, 1], [3, 4, 1], [4, 2, 1]]}
+{"op": "seq.new", "id": "deadlocked", "kind": "list", "of": "wait-for"}
+{"op": "call", "name": "visit", "args": {"process": "P1"}}
+{"op": "graph.node", "id": "wait-for", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "wait-for", "u": 0, "v": 1}
+{"op": "graph.edge", "id": "wait-for", "u": 0, "v": 1, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"process": "P2"}}
+{"op": "graph.node", "id": "wait-for", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "wait-for", "node": 1, "state": "visited"}
+{"op": "return"}
+{"op": "graph.node", "id": "wait-for", "node": 0, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "visit", "args": {"process": "P3"}}
+{"op": "graph.node", "id": "wait-for", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "wait-for", "u": 2, "v": 1}
+{"op": "graph.edge", "id": "wait-for", "u": 2, "v": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "wait-for", "u": 2, "v": 3}
+{"op": "graph.edge", "id": "wait-for", "u": 2, "v": 3, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"process": "P4"}}
+{"op": "graph.node", "id": "wait-for", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "wait-for", "u": 3, "v": 4}
+{"op": "graph.edge", "id": "wait-for", "u": 3, "v": 4, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"process": "P5"}}
+{"op": "graph.node", "id": "wait-for", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "wait-for", "u": 4, "v": 2}
+{"op": "seq.push_back", "id": "deadlocked", "value": 2}
+{"op": "graph.node", "id": "wait-for", "node": 2, "state": "path"}
+{"op": "graph.edge", "id": "wait-for", "u": 2, "v": 3, "state": "path"}
+{"op": "seq.push_back", "id": "deadlocked", "value": 3}
+{"op": "graph.node", "id": "wait-for", "node": 3, "state": "path"}
+{"op": "graph.edge", "id": "wait-for", "u": 3, "v": 4, "state": "path"}
+{"op": "seq.push_back", "id": "deadlocked", "value": 4}
+{"op": "graph.node", "id": "wait-for", "node": 4, "state": "path"}
+{"op": "graph.edge", "id": "wait-for", "u": 4, "v": 2, "state": "path"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "note", "text": "P3, P4, P5 wait for one another in a circle: they are deadlocked"}
+{"op": "graph.node", "id": "resources", "node": 2, "state": "path"}
+{"op": "graph.node", "id": "resources", "node": 7, "state": "path"}
+{"op": "graph.edge", "id": "resources", "u": 2, "v": 7, "state": "path"}
+{"op": "graph.edge", "id": "resources", "u": 7, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "resources", "node": 3, "state": "path"}
+{"op": "graph.node", "id": "resources", "node": 8, "state": "path"}
+{"op": "graph.edge", "id": "resources", "u": 3, "v": 8, "state": "path"}
+{"op": "graph.edge", "id": "resources", "u": 8, "v": 4, "state": "path"}
+{"op": "graph.node", "id": "resources", "node": 4, "state": "path"}
+{"op": "graph.node", "id": "resources", "node": 9, "state": "path"}
+{"op": "graph.edge", "id": "resources", "u": 4, "v": 9, "state": "path"}
+{"op": "graph.edge", "id": "resources", "u": 9, "v": 2, "state": "path"}

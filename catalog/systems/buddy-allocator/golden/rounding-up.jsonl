@@ -1,0 +1,92 @@
+{"trace": 1, "topic": "systems/buddy-allocator", "input": "rounding-up"}
+{"op": "legend", "state": "done", "name": "Allocated"}
+{"op": "legend", "state": "visited", "name": "Split"}
+{"op": "array.new", "id": "memory", "values": [64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "nodes.new", "id": "blocks", "layout": "tree"}
+{"op": "buckets.new", "id": "free lists", "count": 7}
+{"op": "nodes.add", "id": "blocks", "node": 0, "value": 64, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 0, "text": "@0"}
+{"op": "nodes.pointer", "id": "blocks", "name": "root", "node": 0}
+{"op": "buckets.put", "id": "free lists", "bucket": 6, "key": 0, "value": null, "label": "@0"}
+{"op": "buckets.probe", "id": "free lists", "bucket": 4}
+{"op": "buckets.probe", "id": "free lists", "bucket": 5}
+{"op": "buckets.probe", "id": "free lists", "bucket": 6}
+{"op": "buckets.read", "id": "free lists", "bucket": 6, "i": 0}
+{"op": "buckets.remove", "id": "free lists", "bucket": 6, "i": 0}
+{"op": "nodes.mark", "id": "blocks", "node": 0, "state": "visited"}
+{"op": "nodes.add", "id": "blocks", "node": 1, "value": 32, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 1, "text": "@0"}
+{"op": "nodes.link", "id": "blocks", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.add", "id": "blocks", "node": 2, "value": 32, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 2, "text": "@32"}
+{"op": "nodes.link", "id": "blocks", "node": 0, "field": "right", "to": 2}
+{"op": "array.set", "id": "memory", "i": 0, "value": 32}
+{"op": "array.set", "id": "memory", "i": 32, "value": 32}
+{"op": "buckets.put", "id": "free lists", "bucket": 5, "key": 32, "value": null, "label": "@32"}
+{"op": "nodes.mark", "id": "blocks", "node": 1, "state": "visited"}
+{"op": "nodes.add", "id": "blocks", "node": 3, "value": 16, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 3, "text": "@0"}
+{"op": "nodes.link", "id": "blocks", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.add", "id": "blocks", "node": 4, "value": 16, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 4, "text": "@16"}
+{"op": "nodes.link", "id": "blocks", "node": 1, "field": "right", "to": 4}
+{"op": "array.set", "id": "memory", "i": 0, "value": 16}
+{"op": "array.set", "id": "memory", "i": 16, "value": 16}
+{"op": "buckets.put", "id": "free lists", "bucket": 4, "key": 16, "value": null, "label": "@16"}
+{"op": "nodes.mark", "id": "blocks", "node": 3, "state": "done"}
+{"op": "array.range", "id": "memory", "name": "A", "lo": 0, "hi": 15}
+{"op": "var", "name": "wasted inside blocks", "value": 7}
+{"op": "buckets.probe", "id": "free lists", "bucket": 5}
+{"op": "buckets.read", "id": "free lists", "bucket": 5, "i": 0}
+{"op": "buckets.remove", "id": "free lists", "bucket": 5, "i": 0}
+{"op": "nodes.mark", "id": "blocks", "node": 2, "state": "done"}
+{"op": "array.range", "id": "memory", "name": "B", "lo": 32, "hi": 63}
+{"op": "var", "name": "wasted inside blocks", "value": 22}
+{"op": "buckets.probe", "id": "free lists", "bucket": 3}
+{"op": "buckets.probe", "id": "free lists", "bucket": 4}
+{"op": "buckets.read", "id": "free lists", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "free lists", "bucket": 4, "i": 0}
+{"op": "nodes.mark", "id": "blocks", "node": 4, "state": "visited"}
+{"op": "nodes.add", "id": "blocks", "node": 5, "value": 8, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 5, "text": "@16"}
+{"op": "nodes.link", "id": "blocks", "node": 4, "field": "left", "to": 5}
+{"op": "nodes.add", "id": "blocks", "node": 6, "value": 8, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 6, "text": "@24"}
+{"op": "nodes.link", "id": "blocks", "node": 4, "field": "right", "to": 6}
+{"op": "array.set", "id": "memory", "i": 16, "value": 8}
+{"op": "array.set", "id": "memory", "i": 24, "value": 8}
+{"op": "buckets.put", "id": "free lists", "bucket": 3, "key": 24, "value": null, "label": "@24"}
+{"op": "nodes.mark", "id": "blocks", "node": 5, "state": "done"}
+{"op": "array.range", "id": "memory", "name": "C", "lo": 16, "hi": 23}
+{"op": "var", "name": "wasted inside blocks", "value": 25}
+{"op": "buckets.probe", "id": "free lists", "bucket": 2}
+{"op": "buckets.probe", "id": "free lists", "bucket": 3}
+{"op": "buckets.read", "id": "free lists", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "free lists", "bucket": 3, "i": 0}
+{"op": "nodes.mark", "id": "blocks", "node": 6, "state": "visited"}
+{"op": "nodes.add", "id": "blocks", "node": 7, "value": 4, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 7, "text": "@24"}
+{"op": "nodes.link", "id": "blocks", "node": 6, "field": "left", "to": 7}
+{"op": "nodes.add", "id": "blocks", "node": 8, "value": 4, "label": null}
+{"op": "nodes.note", "id": "blocks", "node": 8, "text": "@28"}
+{"op": "nodes.link", "id": "blocks", "node": 6, "field": "right", "to": 8}
+{"op": "array.set", "id": "memory", "i": 24, "value": 4}
+{"op": "array.set", "id": "memory", "i": 28, "value": 4}
+{"op": "buckets.put", "id": "free lists", "bucket": 2, "key": 28, "value": null, "label": "@28"}
+{"op": "nodes.mark", "id": "blocks", "node": 7, "state": "done"}
+{"op": "array.range", "id": "memory", "name": "D", "lo": 24, "hi": 27}
+{"op": "var", "name": "wasted inside blocks", "value": 26}
+{"op": "buckets.probe", "id": "free lists", "bucket": 2}
+{"op": "buckets.read", "id": "free lists", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "free lists", "bucket": 2, "i": 0}
+{"op": "nodes.mark", "id": "blocks", "node": 8, "state": "done"}
+{"op": "array.range", "id": "memory", "name": "E", "lo": 28, "hi": 31}
+{"op": "var", "name": "wasted inside blocks", "value": 27}
+{"op": "buckets.probe", "id": "free lists", "bucket": 0}
+{"op": "buckets.probe", "id": "free lists", "bucket": 1}
+{"op": "buckets.probe", "id": "free lists", "bucket": 2}
+{"op": "buckets.probe", "id": "free lists", "bucket": 3}
+{"op": "buckets.probe", "id": "free lists", "bucket": 4}
+{"op": "buckets.probe", "id": "free lists", "bucket": 5}
+{"op": "buckets.probe", "id": "free lists", "bucket": 6}
+{"op": "note", "text": "No free block has 1 or more units: F fails"}
