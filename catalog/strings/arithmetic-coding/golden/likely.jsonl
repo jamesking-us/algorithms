@@ -1,0 +1,298 @@
+{"trace": 1, "topic": "strings/arithmetic-coding", "input": "likely"}
+{"op": "legend", "state": "done", "name": "Encoded"}
+{"op": "legend", "state": "path", "name": "Chosen symbol"}
+{"op": "grid.new", "id": "model", "rows": 2, "cols": 3, "walls": [], "values": null, "row_labels": ["from", "to"], "col_labels": ["A", "B", "!"]}
+{"op": "grid.set", "id": "model", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "model", "r": 1, "c": 0, "value": 6}
+{"op": "grid.set", "id": "model", "r": 0, "c": 1, "value": 6}
+{"op": "grid.set", "id": "model", "r": 1, "c": 1, "value": 7}
+{"op": "grid.set", "id": "model", "r": 0, "c": 2, "value": 7}
+{"op": "grid.set", "id": "model", "r": 1, "c": 2, "value": 8}
+{"op": "text.new", "id": "message", "text": "AAAAAAB!"}
+{"op": "text.new", "id": "bits", "text": ""}
+{"op": "plane.new", "id": "number line", "x_min": 0.0, "x_max": 256.0, "y_min": 0.0, "y_max": 4.0, "x_label": "code value", "y_label": null}
+{"op": "plane.path", "id": "number line", "name": "quarter", "points": [[64, 0.0], [64, 4.0]], "closed": false, "state": "rejected"}
+{"op": "plane.add", "id": "number line", "point": 0, "x": 64, "y": 0.4, "label": "64", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "half", "points": [[128, 0.0], [128, 4.0]], "closed": false, "state": "rejected"}
+{"op": "plane.add", "id": "number line", "point": 1, "x": 128, "y": 0.4, "label": "128", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "three quarters", "points": [[192, 0.0], [192, 4.0]], "closed": false, "state": "rejected"}
+{"op": "plane.add", "id": "number line", "point": 2, "x": 192, "y": 0.4, "label": "192", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [256, 2.8], [256, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..255"}
+{"op": "text.get", "id": "message", "i": 0}
+{"op": "plane.add", "id": "number line", "point": 3, "x": 96.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 4, "x": 208.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 5, "x": 240.0, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [192, 2.0], [192, 2.4], [192, 2.0], [192, 2.0], [224, 2.0], [224, 2.4], [224, 2.0], [224, 2.0], [256, 2.0], [256, 2.4], [256, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [3], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [192, 2.8], [192, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..191"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [3, 4, 5]}
+{"op": "text.mark", "id": "message", "i": 0, "state": "done"}
+{"op": "text.get", "id": "message", "i": 1}
+{"op": "plane.add", "id": "number line", "point": 6, "x": 72.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 7, "x": 156.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 8, "x": 180.0, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [144, 2.0], [144, 2.4], [144, 2.0], [144, 2.0], [168, 2.0], [168, 2.4], [168, 2.0], [168, 2.0], [192, 2.0], [192, 2.4], [192, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [6], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [144, 2.8], [144, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..143"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [6, 7, 8]}
+{"op": "text.mark", "id": "message", "i": 1, "state": "done"}
+{"op": "text.get", "id": "message", "i": 2}
+{"op": "plane.add", "id": "number line", "point": 9, "x": 54.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 10, "x": 117.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 11, "x": 135.0, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [108, 2.0], [108, 2.4], [108, 2.0], [108, 2.0], [126, 2.0], [126, 2.4], [126, 2.0], [126, 2.0], [144, 2.0], [144, 2.4], [144, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [9], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [108, 2.8], [108, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..107"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [9, 10, 11]}
+{"op": "text.mark", "id": "message", "i": 2, "state": "done"}
+{"op": "text.append", "id": "bits", "text": "0"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [216, 2.8], [216, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..215"}
+{"op": "text.get", "id": "message", "i": 3}
+{"op": "plane.add", "id": "number line", "point": 12, "x": 81.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 13, "x": 175.5, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 14, "x": 202.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [162, 2.0], [162, 2.4], [162, 2.0], [162, 2.0], [189, 2.0], [189, 2.4], [189, 2.0], [189, 2.0], [216, 2.0], [216, 2.4], [216, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [12], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [162, 2.8], [162, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..161"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [12, 13, 14]}
+{"op": "text.mark", "id": "message", "i": 3, "state": "done"}
+{"op": "text.get", "id": "message", "i": 4}
+{"op": "plane.add", "id": "number line", "point": 15, "x": 60.5, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 16, "x": 131.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 17, "x": 151.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [121, 2.0], [121, 2.4], [121, 2.0], [121, 2.0], [141, 2.0], [141, 2.4], [141, 2.0], [141, 2.0], [162, 2.0], [162, 2.4], [162, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [15], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [121, 2.8], [121, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..120"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [15, 16, 17]}
+{"op": "text.mark", "id": "message", "i": 4, "state": "done"}
+{"op": "text.append", "id": "bits", "text": "0"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [242, 2.8], [242, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..241"}
+{"op": "text.get", "id": "message", "i": 5}
+{"op": "plane.add", "id": "number line", "point": 18, "x": 90.5, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 19, "x": 196.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 20, "x": 226.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [181, 2.0], [181, 2.4], [181, 2.0], [181, 2.0], [211, 2.0], [211, 2.4], [211, 2.0], [211, 2.0], [242, 2.0], [242, 2.4], [242, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [18], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [181, 2.8], [181, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..180"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [18, 19, 20]}
+{"op": "text.mark", "id": "message", "i": 5, "state": "done"}
+{"op": "text.get", "id": "message", "i": 6}
+{"op": "plane.add", "id": "number line", "point": 21, "x": 67.5, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 22, "x": 146.5, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 23, "x": 169.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [135, 2.0], [135, 2.4], [135, 2.0], [135, 2.0], [158, 2.0], [158, 2.4], [158, 2.0], [158, 2.0], [181, 2.0], [181, 2.4], [181, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [22], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 1}
+{"op": "grid.get", "id": "model", "r": 1, "c": 1}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[135, 2.8], [158, 2.8], [158, 3.2], [135, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "135..157"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [21, 22, 23]}
+{"op": "text.mark", "id": "message", "i": 6, "state": "done"}
+{"op": "text.append", "id": "bits", "text": "1"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[14, 2.8], [60, 2.8], [60, 3.2], [14, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "14..59"}
+{"op": "text.append", "id": "bits", "text": "0"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[28, 2.8], [120, 2.8], [120, 3.2], [28, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "28..119"}
+{"op": "text.append", "id": "bits", "text": "0"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[56, 2.8], [240, 2.8], [240, 3.2], [56, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "56..239"}
+{"op": "text.get", "id": "message", "i": 7}
+{"op": "plane.add", "id": "number line", "point": 24, "x": 125.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 25, "x": 205.5, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 26, "x": 228.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[56, 2.4], [56, 2.0], [194, 2.0], [194, 2.4], [194, 2.0], [194, 2.0], [217, 2.0], [217, 2.4], [217, 2.0], [217, 2.0], [240, 2.0], [240, 2.4], [240, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [26], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 2}
+{"op": "grid.get", "id": "model", "r": 1, "c": 2}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[217, 2.8], [240, 2.8], [240, 3.2], [217, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "217..239"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [24, 25, 26]}
+{"op": "text.mark", "id": "message", "i": 7, "state": "done"}
+{"op": "text.append", "id": "bits", "text": "1"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[178, 2.8], [224, 2.8], [224, 3.2], [178, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "178..223"}
+{"op": "text.append", "id": "bits", "text": "1"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[100, 2.8], [192, 2.8], [192, 3.2], [100, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "100..191"}
+{"op": "var", "name": "pending", "value": 1}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[72, 2.8], [256, 2.8], [256, 3.2], [72, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "72..255"}
+{"op": "text.append", "id": "bits", "text": "100"}
+{"op": "var", "name": "pending", "value": 0}
+{"op": "note", "text": "8 symbols became 10 bits"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [256, 2.8], [256, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..255"}
+{"op": "text.new", "id": "decoded", "text": ""}
+{"op": "text.get", "id": "bits", "i": 0}
+{"op": "text.get", "id": "bits", "i": 1}
+{"op": "text.get", "id": "bits", "i": 2}
+{"op": "text.get", "id": "bits", "i": 3}
+{"op": "text.get", "id": "bits", "i": 4}
+{"op": "text.get", "id": "bits", "i": 5}
+{"op": "text.get", "id": "bits", "i": 6}
+{"op": "text.get", "id": "bits", "i": 7}
+{"op": "plane.add", "id": "number line", "point": 27, "x": 39, "y": 3.0, "label": "value", "shape": "diamond"}
+{"op": "var", "name": "scaled", "value": 1}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.add", "id": "number line", "point": 28, "x": 96.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 29, "x": 208.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 30, "x": 240.0, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [192, 2.0], [192, 2.4], [192, 2.0], [192, 2.0], [224, 2.0], [224, 2.4], [224, 2.0], [224, 2.0], [256, 2.0], [256, 2.4], [256, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [28], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [192, 2.8], [192, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..191"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [28, 29, 30]}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "var", "name": "scaled", "value": 1}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.add", "id": "number line", "point": 31, "x": 72.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 32, "x": 156.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 33, "x": 180.0, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [144, 2.0], [144, 2.4], [144, 2.0], [144, 2.0], [168, 2.0], [168, 2.4], [168, 2.0], [168, 2.0], [192, 2.0], [192, 2.4], [192, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [31], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [144, 2.8], [144, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..143"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [31, 32, 33]}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "var", "name": "scaled", "value": 2}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.add", "id": "number line", "point": 34, "x": 54.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 35, "x": 117.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 36, "x": 135.0, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [108, 2.0], [108, 2.4], [108, 2.0], [108, 2.0], [126, 2.0], [126, 2.4], [126, 2.0], [126, 2.0], [144, 2.0], [144, 2.4], [144, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [34], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [108, 2.8], [108, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..107"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [34, 35, 36]}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "text.get", "id": "bits", "i": 8}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [216, 2.8], [216, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..215"}
+{"op": "plane.move", "id": "number line", "point": 27, "x": 78, "y": 3.0}
+{"op": "var", "name": "scaled", "value": 2}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.add", "id": "number line", "point": 37, "x": 81.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 38, "x": 175.5, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 39, "x": 202.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [162, 2.0], [162, 2.4], [162, 2.0], [162, 2.0], [189, 2.0], [189, 2.4], [189, 2.0], [189, 2.0], [216, 2.0], [216, 2.4], [216, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [37], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [162, 2.8], [162, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..161"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [37, 38, 39]}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "var", "name": "scaled", "value": 3}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.add", "id": "number line", "point": 40, "x": 60.5, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 41, "x": 131.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 42, "x": 151.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [121, 2.0], [121, 2.4], [121, 2.0], [121, 2.0], [141, 2.0], [141, 2.4], [141, 2.0], [141, 2.0], [162, 2.0], [162, 2.4], [162, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [40], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [121, 2.8], [121, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..120"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [40, 41, 42]}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "text.get", "id": "bits", "i": 9}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [242, 2.8], [242, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..241"}
+{"op": "plane.move", "id": "number line", "point": 27, "x": 156, "y": 3.0}
+{"op": "var", "name": "scaled", "value": 5}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.add", "id": "number line", "point": 43, "x": 90.5, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 44, "x": 196.0, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 45, "x": 226.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [181, 2.0], [181, 2.4], [181, 2.0], [181, 2.0], [211, 2.0], [211, 2.4], [211, 2.0], [211, 2.0], [242, 2.0], [242, 2.4], [242, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [43], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[0, 2.8], [181, 2.8], [181, 3.2], [0, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "0..180"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [43, 44, 45]}
+{"op": "text.append", "id": "decoded", "text": "A"}
+{"op": "var", "name": "scaled", "value": 6}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 1}
+{"op": "plane.add", "id": "number line", "point": 46, "x": 67.5, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 47, "x": 146.5, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 48, "x": 169.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[0, 2.4], [0, 2.0], [135, 2.0], [135, 2.4], [135, 2.0], [135, 2.0], [158, 2.0], [158, 2.4], [158, 2.0], [158, 2.0], [181, 2.0], [181, 2.4], [181, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [47], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 1}
+{"op": "grid.get", "id": "model", "r": 1, "c": 1}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[135, 2.8], [158, 2.8], [158, 3.2], [135, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "135..157"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [46, 47, 48]}
+{"op": "text.append", "id": "decoded", "text": "B"}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[14, 2.8], [60, 2.8], [60, 3.2], [14, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "14..59"}
+{"op": "plane.move", "id": "number line", "point": 27, "x": 56, "y": 3.0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[28, 2.8], [120, 2.8], [120, 3.2], [28, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "28..119"}
+{"op": "plane.move", "id": "number line", "point": 27, "x": 112, "y": 3.0}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[56, 2.8], [240, 2.8], [240, 3.2], [56, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "56..239"}
+{"op": "plane.move", "id": "number line", "point": 27, "x": 224, "y": 3.0}
+{"op": "var", "name": "scaled", "value": 7}
+{"op": "grid.get", "id": "model", "r": 1, "c": 0}
+{"op": "grid.get", "id": "model", "r": 1, "c": 1}
+{"op": "grid.get", "id": "model", "r": 1, "c": 2}
+{"op": "plane.add", "id": "number line", "point": 49, "x": 125.0, "y": 1.3, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 50, "x": 205.5, "y": 1.3, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "number line", "point": 51, "x": 228.5, "y": 1.3, "label": "!", "shape": "dot"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [[56, 2.4], [56, 2.0], [194, 2.0], [194, 2.4], [194, 2.0], [194, 2.0], [217, 2.0], [217, 2.4], [217, 2.0], [217, 2.0], [240, 2.0], [240, 2.4], [240, 2.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "number line", "points": [51], "state": "path"}
+{"op": "grid.get", "id": "model", "r": 0, "c": 2}
+{"op": "grid.get", "id": "model", "r": 1, "c": 2}
+{"op": "plane.path", "id": "number line", "name": "interval", "points": [[217, 2.8], [240, 2.8], [240, 3.2], [217, 3.2]], "closed": true, "state": "active"}
+{"op": "var", "name": "interval", "value": "217..239"}
+{"op": "plane.path", "id": "number line", "name": "split", "points": [], "closed": false, "state": null}
+{"op": "plane.remove", "id": "number line", "points": [49, 50, 51]}
+{"op": "text.append", "id": "decoded", "text": "!"}
+{"op": "var", "name": "scaled", "value": null}
+{"op": "note", "text": "! marks the end of the message: the decoder stops"}
