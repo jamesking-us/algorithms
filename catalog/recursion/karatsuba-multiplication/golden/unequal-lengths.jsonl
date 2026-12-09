@@ -1,0 +1,150 @@
+{"trace": 1, "topic": "recursion/karatsuba-multiplication", "input": "unequal-lengths"}
+{"op": "var", "name": "schoolbook multiplications", "value": 18}
+{"op": "nodes.new", "id": "calls", "layout": "tree"}
+{"op": "call", "name": "multiply", "args": {"x": 123456, "y": 789}}
+{"op": "nodes.add", "id": "calls", "node": 0, "value": 6, "label": null}
+{"op": "nodes.note", "id": "calls", "node": 0, "text": "123|456 × 0|789"}
+{"op": "nodes.mark", "id": "calls", "node": 0, "state": "active"}
+{"op": "call", "name": "multiply", "args": {"x": 456, "y": 789}}
+{"op": "nodes.add", "id": "calls", "node": 1, "value": 3, "label": null}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "2", "to": 1}
+{"op": "nodes.note", "id": "calls", "node": 1, "text": "45|6 × 78|9"}
+{"op": "nodes.mark", "id": "calls", "node": 1, "state": "active"}
+{"op": "call", "name": "multiply", "args": {"x": 45, "y": 78}}
+{"op": "nodes.add", "id": "calls", "node": 2, "value": 2, "label": null}
+{"op": "nodes.link", "id": "calls", "node": 1, "field": "1", "to": 2}
+{"op": "nodes.note", "id": "calls", "node": 2, "text": "4|5 × 7|8"}
+{"op": "nodes.mark", "id": "calls", "node": 2, "state": "active"}
+{"op": "call", "name": "multiply", "args": {"x": 4, "y": 7}}
+{"op": "nodes.add", "id": "calls", "node": 3, "value": 1, "label": "4×7"}
+{"op": "nodes.link", "id": "calls", "node": 2, "field": "1", "to": 3}
+{"op": "nodes.note", "id": "calls", "node": 3, "text": "28"}
+{"op": "nodes.mark", "id": "calls", "node": 3, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 1}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 5, "y": 8}}
+{"op": "nodes.add", "id": "calls", "node": 4, "value": 1, "label": "5×8"}
+{"op": "nodes.link", "id": "calls", "node": 2, "field": "2", "to": 4}
+{"op": "nodes.note", "id": "calls", "node": 4, "text": "40"}
+{"op": "nodes.mark", "id": "calls", "node": 4, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 2}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 1, "y": 1}}
+{"op": "nodes.add", "id": "calls", "node": 5, "value": 1, "label": "1×1"}
+{"op": "nodes.link", "id": "calls", "node": 2, "field": "3", "to": 5}
+{"op": "nodes.note", "id": "calls", "node": 5, "text": "1"}
+{"op": "nodes.mark", "id": "calls", "node": 5, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 3}
+{"op": "return"}
+{"op": "note", "text": "45 × 78 = 28 × 100 + (28 + 40 − 1) × 10 + 40"}
+{"op": "nodes.note", "id": "calls", "node": 2, "text": "3510"}
+{"op": "nodes.mark", "id": "calls", "node": 2, "state": "done"}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 6, "y": 9}}
+{"op": "nodes.add", "id": "calls", "node": 6, "value": 1, "label": "6×9"}
+{"op": "nodes.link", "id": "calls", "node": 1, "field": "2", "to": 6}
+{"op": "nodes.note", "id": "calls", "node": 6, "text": "54"}
+{"op": "nodes.mark", "id": "calls", "node": 6, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 4}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 39, "y": 69}}
+{"op": "nodes.add", "id": "calls", "node": 7, "value": 2, "label": null}
+{"op": "nodes.link", "id": "calls", "node": 1, "field": "3", "to": 7}
+{"op": "nodes.note", "id": "calls", "node": 7, "text": "3|9 × 6|9"}
+{"op": "nodes.mark", "id": "calls", "node": 7, "state": "active"}
+{"op": "call", "name": "multiply", "args": {"x": 3, "y": 6}}
+{"op": "nodes.add", "id": "calls", "node": 8, "value": 1, "label": "3×6"}
+{"op": "nodes.link", "id": "calls", "node": 7, "field": "1", "to": 8}
+{"op": "nodes.note", "id": "calls", "node": 8, "text": "18"}
+{"op": "nodes.mark", "id": "calls", "node": 8, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 5}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 9, "y": 9}}
+{"op": "nodes.add", "id": "calls", "node": 9, "value": 1, "label": "9×9"}
+{"op": "nodes.link", "id": "calls", "node": 7, "field": "2", "to": 9}
+{"op": "nodes.note", "id": "calls", "node": 9, "text": "81"}
+{"op": "nodes.mark", "id": "calls", "node": 9, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 6}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 6, "y": 3}}
+{"op": "nodes.add", "id": "calls", "node": 10, "value": 1, "label": "6×3"}
+{"op": "nodes.link", "id": "calls", "node": 7, "field": "3", "to": 10}
+{"op": "nodes.note", "id": "calls", "node": 10, "text": "18"}
+{"op": "nodes.mark", "id": "calls", "node": 10, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 7}
+{"op": "return"}
+{"op": "note", "text": "39 × 69 = 18 × 100 + (18 + 81 − 18) × 10 + 81"}
+{"op": "nodes.note", "id": "calls", "node": 7, "text": "2691"}
+{"op": "nodes.mark", "id": "calls", "node": 7, "state": "done"}
+{"op": "return"}
+{"op": "note", "text": "456 × 789 = 3510 × 100 + (3510 + 54 − 2691) × 10 + 54"}
+{"op": "nodes.note", "id": "calls", "node": 1, "text": "359784"}
+{"op": "nodes.mark", "id": "calls", "node": 1, "state": "done"}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 333, "y": 789}}
+{"op": "nodes.add", "id": "calls", "node": 11, "value": 3, "label": null}
+{"op": "nodes.link", "id": "calls", "node": 0, "field": "3", "to": 11}
+{"op": "nodes.note", "id": "calls", "node": 11, "text": "33|3 × 78|9"}
+{"op": "nodes.mark", "id": "calls", "node": 11, "state": "active"}
+{"op": "call", "name": "multiply", "args": {"x": 33, "y": 78}}
+{"op": "nodes.add", "id": "calls", "node": 12, "value": 2, "label": null}
+{"op": "nodes.link", "id": "calls", "node": 11, "field": "1", "to": 12}
+{"op": "nodes.note", "id": "calls", "node": 12, "text": "3|3 × 7|8"}
+{"op": "nodes.mark", "id": "calls", "node": 12, "state": "active"}
+{"op": "call", "name": "multiply", "args": {"x": 3, "y": 7}}
+{"op": "nodes.add", "id": "calls", "node": 13, "value": 1, "label": "3×7"}
+{"op": "nodes.link", "id": "calls", "node": 12, "field": "1", "to": 13}
+{"op": "nodes.note", "id": "calls", "node": 13, "text": "21"}
+{"op": "nodes.mark", "id": "calls", "node": 13, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 8}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 3, "y": 8}}
+{"op": "nodes.add", "id": "calls", "node": 14, "value": 1, "label": "3×8"}
+{"op": "nodes.link", "id": "calls", "node": 12, "field": "2", "to": 14}
+{"op": "nodes.note", "id": "calls", "node": 14, "text": "24"}
+{"op": "nodes.mark", "id": "calls", "node": 14, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 9}
+{"op": "return"}
+{"op": "note", "text": "33 × 78 = 21 × 100 + (21 + 24 − 0) × 10 + 24"}
+{"op": "nodes.note", "id": "calls", "node": 12, "text": "2574"}
+{"op": "nodes.mark", "id": "calls", "node": 12, "state": "done"}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 3, "y": 9}}
+{"op": "nodes.add", "id": "calls", "node": 15, "value": 1, "label": "3×9"}
+{"op": "nodes.link", "id": "calls", "node": 11, "field": "2", "to": 15}
+{"op": "nodes.note", "id": "calls", "node": 15, "text": "27"}
+{"op": "nodes.mark", "id": "calls", "node": 15, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 10}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 30, "y": 69}}
+{"op": "nodes.add", "id": "calls", "node": 16, "value": 2, "label": null}
+{"op": "nodes.link", "id": "calls", "node": 11, "field": "3", "to": 16}
+{"op": "nodes.note", "id": "calls", "node": 16, "text": "3|0 × 6|9"}
+{"op": "nodes.mark", "id": "calls", "node": 16, "state": "active"}
+{"op": "call", "name": "multiply", "args": {"x": 3, "y": 6}}
+{"op": "nodes.add", "id": "calls", "node": 17, "value": 1, "label": "3×6"}
+{"op": "nodes.link", "id": "calls", "node": 16, "field": "1", "to": 17}
+{"op": "nodes.note", "id": "calls", "node": 17, "text": "18"}
+{"op": "nodes.mark", "id": "calls", "node": 17, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 11}
+{"op": "return"}
+{"op": "call", "name": "multiply", "args": {"x": 3, "y": 3}}
+{"op": "nodes.add", "id": "calls", "node": 18, "value": 1, "label": "3×3"}
+{"op": "nodes.link", "id": "calls", "node": 16, "field": "3", "to": 18}
+{"op": "nodes.note", "id": "calls", "node": 18, "text": "9"}
+{"op": "nodes.mark", "id": "calls", "node": 18, "state": "done"}
+{"op": "var", "name": "multiplications", "value": 12}
+{"op": "return"}
+{"op": "note", "text": "30 × 69 = 18 × 100 + (18 + 0 + 9) × 10 + 0"}
+{"op": "nodes.note", "id": "calls", "node": 16, "text": "2070"}
+{"op": "nodes.mark", "id": "calls", "node": 16, "state": "done"}
+{"op": "return"}
+{"op": "note", "text": "333 × 789 = 2574 × 100 + (2574 + 27 − 2070) × 10 + 27"}
+{"op": "nodes.note", "id": "calls", "node": 11, "text": "262737"}
+{"op": "nodes.mark", "id": "calls", "node": 11, "state": "done"}
+{"op": "return"}
+{"op": "note", "text": "123456 × 789 = 0 × 1000000 + (0 + 359784 − 262737) × 1000 + 359784"}
+{"op": "nodes.note", "id": "calls", "node": 0, "text": "97406784"}
+{"op": "nodes.mark", "id": "calls", "node": 0, "state": "done"}
+{"op": "return"}
+{"op": "var", "name": "product", "value": "97406784"}
