@@ -8,6 +8,7 @@ import './player.css';
 
 import { Model, type State, type TextState } from './model';
 import { describe } from './narrate';
+import { GAP, question, type Question } from './quiz';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
 import { HeapView } from './scenes/heap';
@@ -58,6 +59,7 @@ const ICONS = {
   pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>',
   forward: '<path d="M9 5l8 7-8 7z"/>',
   end: '<rect x="16.4" y="5" width="2.6" height="14" rx="0.6"/><path d="M5 5l9 7-9 7z"/>',
+  quiz: '<path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>',
   theme: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 };
@@ -97,7 +99,15 @@ export class AlgoPlayer extends HTMLElement {
     stage: HTMLElement; legend: HTMLElement; message: HTMLElement; stepNo: HTMLElement; caption: HTMLElement;
     tray: HTMLElement; scrub: HTMLInputElement; play: HTMLButtonElement; input: HTMLSelectElement;
     speed: HTMLSelectElement; tabs: HTMLElement; code: HTMLElement; dim: HTMLInputElement;
+    quiz: HTMLElement; quizChoices: HTMLElement; quizScore: HTMLElement; quizToggle: HTMLButtonElement;
   };
+
+  // "Predict the next step": the question on screen, the next step a question may be asked at, and the score.
+  private quizzing = false;
+  private asking: Question | null = null;
+  private askFrom = 0;
+  private score = { right: 0, asked: 0 };
+  private resumeAfterAnswer = false;
 
   connectedCallback(): void {
     if (this.el) return;
@@ -109,6 +119,12 @@ export class AlgoPlayer extends HTMLElement {
         <div class="ap-stage">
           <div class="ap-legend"></div>
           <div class="ap-message" role="status">Loading…</div>
+          <div class="ap-quiz" hidden>
+            <div class="ap-quiz-card" role="group" aria-label="Predict the next step">
+              <div class="ap-quiz-head"><strong>What happens next?</strong><span class="ap-quiz-score"></span></div>
+              <div class="ap-quiz-choices"></div>
+            </div>
+          </div>
         </div>
         <div class="ap-caption" aria-live="polite"><span class="ap-stepno"></span><span class="ap-text"></span></div>
         <div class="ap-transport">
@@ -126,6 +142,7 @@ export class AlgoPlayer extends HTMLElement {
           <label class="ap-field">Input
             <select class="ap-input">${inputs.map((i) => `<option value="${i.id}">${i.title}</option>`).join('')}</select>
           </label>
+          <button type="button" data-do="quiz" class="ap-quiz-toggle" aria-pressed="false" title="Predict the next step: stop every few steps and ask what happens next (Q)">${icon('quiz')}</button>
           <button type="button" data-do="theme" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
           <button type="button" data-do="full" title="Lecture mode: full screen (F)">${icon('full')}</button>
         </div>
@@ -147,6 +164,8 @@ export class AlgoPlayer extends HTMLElement {
       play: q<HTMLButtonElement>('.ap-play'), input: q<HTMLSelectElement>('.ap-input'),
       speed: q<HTMLSelectElement>('.ap-speed'), tabs: q('.ap-tabs'), code: q('.ap-sources'),
       dim: q<HTMLInputElement>('.ap-dim input'),
+      quiz: q('.ap-quiz'), quizChoices: q('.ap-quiz-choices'), quizScore: q('.ap-quiz-score'),
+      quizToggle: q<HTMLButtonElement>('.ap-quiz-toggle'),
     };
 
     for (const source of adopted) {
@@ -347,7 +366,8 @@ export class AlgoPlayer extends HTMLElement {
       case 'pause': this.pause(); break;
       case 'start': this.pause(); this.goTo(0, true); break;
       case 'back': this.pause(); this.goTo(this.step - 1); break;
-      case 'forward': this.pause(); this.goTo(this.step + 1); break;
+      case 'forward': this.pause(); this.advance(); break;
+      case 'quiz': this.setQuiz(!this.quizzing); break;
       case 'end': this.pause(); this.goTo(this.model.length, true); break;
       case 'play': this.playing ? this.pause() : this.play(); break;
       case 'theme': {
@@ -381,9 +401,83 @@ export class AlgoPlayer extends HTMLElement {
     this.announce();
   }
 
+  // -- predict the next step -----------------------------------------------------------
+
+  private setQuiz(on: boolean): void {
+    this.quizzing = on;
+    this.el.quizToggle.setAttribute('aria-pressed', String(on));
+    this.askFrom = this.step + 1;
+    this.score = { right: 0, asked: 0 };
+    if (!on) this.dismiss();
+  }
+
+  private dismiss(): void {
+    this.asking = null;
+    this.el.quiz.hidden = true;
+  }
+
+  /** Go one step forward, unless a prediction is due first. Returns false if it stopped to ask. */
+  private advance(): boolean {
+    if (!this.model) return false;
+    if (this.asking) return false;
+    if (this.quizzing && this.step >= this.askFrom && this.step < this.model.length) {
+      const asked = question(this.model, this.step);
+      if (asked) {
+        this.ask(asked);
+        return false;
+      }
+    }
+    this.goTo(this.step + 1);
+    return true;
+  }
+
+  private ask(asked: Question): void {
+    this.resumeAfterAnswer = this.playing;
+    this.pause();
+    this.asking = asked;
+    this.el.quizScore.textContent = this.score.asked ? `${this.score.right} of ${this.score.asked} right so far` : '';
+    this.el.quizChoices.replaceChildren(
+      ...asked.choices.map((text, k) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = text;
+        button.addEventListener('click', (event) => {
+          event.stopPropagation();
+          this.answer(k);
+        });
+        return button;
+      }),
+    );
+    this.el.quiz.hidden = false;
+    (this.el.quizChoices.firstElementChild as HTMLElement | null)?.focus({ preventScroll: true });
+  }
+
+  private answer(choice: number): void {
+    const asked = this.asking;
+    if (!asked || this.el.quiz.classList.contains('ap-answered')) return;
+    const right = choice === asked.answer;
+    this.score.asked++;
+    if (right) this.score.right++;
+    const buttons = Array.from(this.el.quizChoices.children) as HTMLElement[];
+    buttons[asked.answer].classList.add('ap-right');
+    if (!right) buttons[choice].classList.add('ap-wrong');
+    this.el.quiz.classList.add('ap-answered');
+    this.el.quizScore.textContent = `${right ? 'Right' : 'Not this time'} · ${this.score.right} of ${this.score.asked}`;
+    // Leave the answer on screen for a moment, then show the step itself.
+    window.setTimeout(() => {
+      this.el.quiz.classList.remove('ap-answered');
+      if (this.asking !== asked) return;
+      this.dismiss();
+      this.askFrom = asked.step + GAP;
+      this.goTo(asked.step + 1);
+      if (this.resumeAfterAnswer) this.play();
+    }, right ? 700 : 1600);
+  }
+
   private goTo(step: number, snap = false): void {
     const model = this.model;
     if (!model) return;
+    if (this.asking && step !== this.asking.step + 1) this.dismiss();
     step = Math.max(0, Math.min(model.length, Math.round(step)));
     if (step === this.step) return;
     const adjacent = Math.abs(step - this.step) === 1;
@@ -427,7 +521,7 @@ export class AlgoPlayer extends HTMLElement {
         const duration = DURATIONS[next.op] ?? DEFAULT_DURATION;
         if (this.elapsed < duration) break;
         this.elapsed -= duration;
-        this.goTo(this.step + 1);
+        if (!this.advance()) break;
       }
     }
 
@@ -503,7 +597,12 @@ export class AlgoPlayer extends HTMLElement {
     const jump = event.shiftKey ? 10 : 1;
     switch (event.key) {
       case ' ': this.command('play'); break;
-      case 'ArrowRight': this.pause(); this.goTo(this.step + jump, jump > 1); break;
+      case 'ArrowRight':
+        this.pause();
+        if (jump > 1) this.goTo(this.step + jump, true);
+        else this.advance();
+        break;
+      case 'q': case 'Q': this.command('quiz'); break;
       case 'ArrowLeft': this.pause(); this.goTo(this.step - jump, jump > 1); break;
       case 'Home': this.command('start'); break;
       case 'End': this.command('end'); break;

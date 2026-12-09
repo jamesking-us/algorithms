@@ -47,6 +47,8 @@ algo-player .ap-stage canvas {
 algo-player .ap-labels {
   position: absolute;
   inset: 0;
+  /* The renderer gives every label its own z-index: keep those inside this layer. */
+  isolation: isolate;
   pointer-events: none;
   overflow: hidden;
 }
@@ -176,6 +178,51 @@ algo-player .ap-message {
 }
 
 algo-player .ap-message[hidden] { display: none; }
+
+/* Predict the next step: a card over the lower part of the stage, so the picture stays in view. */
+algo-player .ap-quiz {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--stage-bg) 92%, transparent) 55%, transparent);
+}
+algo-player .ap-quiz[hidden] { display: none; }
+algo-player .ap-quiz-card {
+  width: min(640px, 100%);
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+algo-player .ap-quiz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 0.95rem; }
+algo-player .ap-quiz-score { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+algo-player .ap-quiz-choices { display: grid; gap: 6px; }
+algo-player .ap-quiz-choices button {
+  display: block;
+  height: auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--chip);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+}
+algo-player .ap-quiz-choices button:hover { border-color: var(--accent); background: var(--panel-hover); }
+algo-player .ap-quiz-choices button:active { transform: none; }
+algo-player .ap-quiz.ap-answered button { cursor: default; }
+algo-player .ap-quiz-choices button.ap-right { border-color: #009e73; background: color-mix(in srgb, #009e73 28%, var(--chip)); }
+algo-player .ap-quiz-choices button.ap-wrong { border-color: #d55e00; background: color-mix(in srgb, #d55e00 24%, var(--chip)); }
+algo-player .ap-quiz-toggle[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+algo-player[compact] .ap-quiz-toggle { display: none; }
 
 /* -- caption and transport --------------------------------------------------------- */
 
