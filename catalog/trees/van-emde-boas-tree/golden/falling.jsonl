@@ -1,0 +1,107 @@
+{"trace": 1, "topic": "trees/van-emde-boas-tree", "input": "falling"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "keys": []}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "u=16"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "note", "text": "Insert 13"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [13]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "note", "text": "Insert 9"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "note", "text": "9 is the new minimum here; the old minimum, 13, goes down instead"}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [9, 13]}
+{"op": "nodes.add", "id": "tree", "node": 1, "keys": []}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "u=4"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "c3", "to": 1}
+{"op": "note", "text": "13 goes to cluster 3 as 1. The cluster is empty: record 3 in the summary"}
+{"op": "nodes.add", "id": "tree", "node": 2, "keys": []}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "u=4"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "summary", "to": 2}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "active"}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [3]}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "active"}
+{"op": "nodes.keys", "id": "tree", "node": 1, "keys": [1]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "note", "text": "Insert 6"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 1}
+{"op": "note", "text": "6 is the new minimum here; the old minimum, 9, goes down instead"}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [6, 13]}
+{"op": "nodes.add", "id": "tree", "node": 3, "keys": []}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "u=4"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "c2", "to": 3}
+{"op": "note", "text": "9 goes to cluster 2 as 1. The cluster is empty: record 2 in the summary"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "note", "text": "2 is the new minimum here; the old minimum, 3, goes down instead"}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [2, 3]}
+{"op": "nodes.add", "id": "tree", "node": 4, "keys": []}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "u=2"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "c1", "to": 4}
+{"op": "note", "text": "3 goes to cluster 1 as 1. The cluster is empty: record 1 in the summary"}
+{"op": "nodes.add", "id": "tree", "node": 5, "keys": []}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "u=2"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "summary", "to": 5}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "active"}
+{"op": "nodes.keys", "id": "tree", "node": 5, "keys": [1]}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "active"}
+{"op": "nodes.keys", "id": "tree", "node": 4, "keys": [1]}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "active"}
+{"op": "nodes.keys", "id": "tree", "node": 3, "keys": [1]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "idle"}
+{"op": "note", "text": "Insert 1"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 1}
+{"op": "note", "text": "1 is the new minimum here; the old minimum, 6, goes down instead"}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [1, 13]}
+{"op": "nodes.add", "id": "tree", "node": 6, "keys": []}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "u=4"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "c1", "to": 6}
+{"op": "note", "text": "6 goes to cluster 1 as 2. The cluster is empty: record 1 in the summary"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 1}
+{"op": "note", "text": "1 is the new minimum here; the old minimum, 2, goes down instead"}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [1, 3]}
+{"op": "note", "text": "2 goes to cluster 1 as 0"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "note", "text": "0 is the new minimum here; the old minimum, 1, goes down instead"}
+{"op": "nodes.keys", "id": "tree", "node": 4, "keys": [0, 1]}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "nodes.keys", "id": "tree", "node": 6, "keys": [2]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "idle"}
+{"op": "note", "text": "Successor of 6"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 6, "i": 0}
+{"op": "note", "text": "Nothing after 6 in cluster 1: ask the summary for the next cluster in use"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "note", "text": "Nothing after 1 in cluster 0: ask the summary for the next cluster in use"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "active"}
+{"op": "note", "text": "The answer is the minimum of cluster 1"}
+{"op": "nodes.read", "id": "tree", "node": 4, "i": 0}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "active"}
+{"op": "note", "text": "The answer is the minimum of cluster 2"}
+{"op": "nodes.read", "id": "tree", "node": 3, "i": 0}
+{"op": "var", "name": "successor", "value": 9}
