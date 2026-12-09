@@ -1,0 +1,37 @@
+{
+  "id": "hashing/minhash",
+  "title": "MinHash",
+  "module": "B",
+  "tier": 3,
+  "summary": "Estimate how alike two documents are from short signatures: for each hash function keep the smallest hash of the document's shingles, and count the rows where two signatures agree.",
+  "complexity": {
+    "best": "O(k m)",
+    "average": "O(k m)",
+    "worst": "O(k m)",
+    "space": "O(k) per document"
+  },
+  "inputs": [
+    {
+      "id": "three-sentences",
+      "title": "Three short sentences, four hash functions"
+    },
+    {
+      "id": "two-hashes",
+      "title": "Two hash functions: the estimate is far off"
+    },
+    {
+      "id": "eight-hashes",
+      "title": "The same pair with eight hash functions"
+    },
+    {
+      "id": "repeated-shingles",
+      "title": "banana and bandana: a shingle that repeats counts once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/minhash.py",
+    "cpp": "impl/cpp/topics/hashing/minhash.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/Minhash.cs",
+    "java": "impl/java/src/main/java/topics/hashing/Minhash.java"
+  }
+}

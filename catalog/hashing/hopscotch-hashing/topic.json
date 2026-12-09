@@ -1,0 +1,33 @@
+{
+  "id": "hashing/hopscotch-hashing",
+  "title": "Hopscotch hashing",
+  "module": "B",
+  "tier": 3,
+  "summary": "Open addressing in which every key sits within H buckets of its home, so a lookup reads at most H neighbouring buckets; an insert hops a far free bucket back into range.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) expected",
+    "worst": "O(H) lookup, O(n) insert",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "hop-back",
+      "title": "The free bucket is 5 from home: two hops bring it within reach"
+    },
+    {
+      "id": "stuck-then-remove",
+      "title": "No key can hop, so the insert fails; after a removal it fits"
+    },
+    {
+      "id": "wrap-around",
+      "title": "Neighbourhoods that wrap past the last bucket"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/hopscotch_hashing.py",
+    "cpp": "impl/cpp/topics/hashing/hopscotch_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/HopscotchHashing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/HopscotchHashing.java"
+  }
+}

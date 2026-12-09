@@ -1,0 +1,33 @@
+{
+  "id": "hashing/linear-hashing",
+  "title": "Linear hashing",
+  "module": "B",
+  "tier": 3,
+  "summary": "A hash table that grows one bucket at a time: every overflow splits the bucket at a pointer that sweeps the table in order, so no directory and no full rehash are needed.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) expected",
+    "worst": "O(n) along an overflow chain",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "split-at-the-pointer",
+      "title": "Bucket 1 overflows but bucket 0 splits: the pointer decides"
+    },
+    {
+      "id": "two-hash-functions",
+      "title": "A split bucket is addressed by the next round's hash; an overflow chain stays"
+    },
+    {
+      "id": "growing-round-by-round",
+      "title": "Thirteen keys: from 2 buckets to 7, one split at a time"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/linear_hashing.py",
+    "cpp": "impl/cpp/topics/hashing/linear_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/LinearHashing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/LinearHashing.java"
+  }
+}

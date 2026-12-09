@@ -1,0 +1,74 @@
+{"trace": 1, "topic": "hashing/hopscotch-hashing", "input": "stuck-then-remove"}
+{"op": "buckets.new", "id": "table", "count": 10}
+{"op": "var", "name": "hash", "value": "4 mod 10 = 4: neighbourhood 4 to 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.put", "id": "table", "bucket": 4, "key": 4, "value": 0, "label": null}
+{"op": "var", "name": "hash", "value": "14 mod 10 = 4: neighbourhood 4 to 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 14, "value": 1, "label": null}
+{"op": "var", "name": "hash", "value": "24 mod 10 = 4: neighbourhood 4 to 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.put", "id": "table", "bucket": 6, "key": 24, "value": 2, "label": null}
+{"op": "var", "name": "hash", "value": "5 mod 10 = 5: neighbourhood 5 to 7"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 7}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.probe", "id": "table", "bucket": 7}
+{"op": "buckets.put", "id": "table", "bucket": 7, "key": 5, "value": 2, "label": null}
+{"op": "var", "name": "hash", "value": "34 mod 10 = 4: neighbourhood 4 to 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.probe", "id": "table", "bucket": 7}
+{"op": "buckets.probe", "id": "table", "bucket": 8}
+{"op": "note", "text": "Bucket 8 is free but 4 from home: bring it nearer"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 7}
+{"op": "buckets.read", "id": "table", "bucket": 7, "i": 0}
+{"op": "note", "text": "No key before bucket 8 may move into it: the table would have to grow"}
+{"op": "var", "name": "hash", "value": "14 mod 10 = 4: neighbourhood 4 to 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.remove", "id": "table", "bucket": 5, "i": 0}
+{"op": "var", "name": "hash", "value": "34 mod 10 = 4: neighbourhood 4 to 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 34, "value": 1, "label": null}
+{"op": "var", "name": "hash", "value": "34 mod 10 = 4: neighbourhood 4 to 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}

@@ -1,0 +1,39 @@
+{"trace": 1, "topic": "hashing/cuckoo-filter", "input": "remove"}
+{"op": "buckets.new", "id": "filter", "count": 8}
+{"op": "var", "name": "fingerprint", "value": "dog: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 3 = 7"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.put", "id": "filter", "bucket": 4, "key": 6, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "owl: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 3 = 7"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.put", "id": "filter", "bucket": 4, "key": 6, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 6, i2 = 6 xor 3 = 5"}
+{"op": "buckets.probe", "id": "filter", "bucket": 6}
+{"op": "buckets.put", "id": "filter", "bucket": 6, "key": 7, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "dog: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 3 = 7"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.read", "id": "filter", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "filter", "bucket": 4, "i": 0}
+{"op": "var", "name": "fingerprint", "value": "owl: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 3 = 7"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.read", "id": "filter", "bucket": 4, "i": 0}
+{"op": "note", "text": "owl: probably added, because fingerprint 6 is in one of its buckets"}
+{"op": "var", "name": "fingerprint", "value": "dog: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 3 = 7"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.read", "id": "filter", "bucket": 4, "i": 0}
+{"op": "note", "text": "dog: probably added, because fingerprint 6 is in one of its buckets"}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 6, i2 = 6 xor 3 = 5"}
+{"op": "buckets.probe", "id": "filter", "bucket": 6}
+{"op": "buckets.read", "id": "filter", "bucket": 6, "i": 0}
+{"op": "buckets.remove", "id": "filter", "bucket": 6, "i": 0}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 6, i2 = 6 xor 3 = 5"}
+{"op": "buckets.probe", "id": "filter", "bucket": 6}
+{"op": "buckets.probe", "id": "filter", "bucket": 5}
+{"op": "note", "text": "cat: definitely not added, because neither bucket holds fingerprint 7"}

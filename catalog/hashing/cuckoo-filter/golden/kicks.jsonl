@@ -1,0 +1,66 @@
+{"trace": 1, "topic": "hashing/cuckoo-filter", "input": "kicks"}
+{"op": "buckets.new", "id": "filter", "count": 4}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 3 = 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.put", "id": "filter", "bucket": 2, "key": 7, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "ram: 15"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 2 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.put", "id": "filter", "bucket": 2, "key": 15, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "pig: 12"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 2 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 12, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "gnu: 10"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 2 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 10, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "ape: 14"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 2 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 14, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 10 is pushed out and goes to its other bucket, 2"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 2, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 2, "key": 10, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 15 is pushed out and goes to its other bucket, 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 15, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 14 is pushed out and goes to its other bucket, 2"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "filter", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 2, "key": 14, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 7 is pushed out and goes to its other bucket, 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 7, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 3 = 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 1}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.read", "id": "filter", "bucket": 1, "i": 0}
+{"op": "note", "text": "cat: probably added, because fingerprint 7 is in one of its buckets"}
+{"op": "var", "name": "fingerprint", "value": "ape: 14"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 2 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 1}
+{"op": "note", "text": "ape: probably added, because fingerprint 14 is in one of its buckets"}
+{"op": "var", "name": "fingerprint", "value": "fox: 1"}
+{"op": "var", "name": "buckets", "value": "i1 = 3, i2 = 3 xor 1 = 2"}
+{"op": "buckets.probe", "id": "filter", "bucket": 3}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 2, "i": 1}
+{"op": "note", "text": "fox: definitely not added, because neither bucket holds fingerprint 1"}
