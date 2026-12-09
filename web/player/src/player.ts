@@ -281,7 +281,10 @@ export class AlgoPlayer extends HTMLElement {
         const titled = final.order.filter((other) => other !== id && final.structures[other].kind !== 'seq').length > 0;
         this.views.push({ id, view: new GridView(structure, { titled }) });
       }
-      else if (structure.kind === 'buckets') this.views.push({ id, view: new BucketsView(structure) });
+      else if (structure.kind === 'buckets') {
+        const titled = final.order.filter((other) => final.structures[other].kind === 'buckets').length > 1;
+        this.views.push({ id, view: new BucketsView(structure, { titled }) });
+      }
       else if (structure.kind === 'nodes') {
         const titled = final.order.filter((other) => final.structures[other].kind === 'nodes').length > 1;
         this.views.push({ id, view: new NodesView(structure, { titled }) });
@@ -323,7 +326,8 @@ export class AlgoPlayer extends HTMLElement {
     }
     const theme = currentTheme();
     this.el.legend.replaceChildren(
-      ...Object.keys(STATE_NAMES).filter((s) => used.has(s)).map((s) => {
+      // States the topic named come first, in the order it named them; the rest follow in the usual order.
+      ...[...renamed, ...Object.keys(STATE_NAMES).filter((s) => !renamed.has(s))].filter((s) => used.has(s)).map((s) => {
         const chip = document.createElement('span');
         chip.className = 'ap-legend-item';
         chip.style.setProperty('--c', theme.states[s]);

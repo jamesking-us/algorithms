@@ -58,6 +58,7 @@ export class TextView implements SceneView {
   private readonly box = new THREE.BoxGeometry(1, 1, 1);
   private readonly rows: Row[] = [];
   private readonly columns: number;
+  private readonly margin: number;
   private readonly height: number;
   private theme!: Theme;
   private last: { state: State; focus: TraceEvent | null } | null = null;
@@ -69,6 +70,8 @@ export class TextView implements SceneView {
   constructor(final: TextState, guests: TextState[]) {
     this.columns = Math.max(1, final.extent.length, ...guests.map((guest) => guest.extent.length));
     const texts = [final, ...guests];
+    // Names sit left of the tiles, so a long one needs more room than the usual margin.
+    this.margin = Math.max(1.7, 0.27 * Math.max(...texts.map((text) => text.id.length)) + 0.45);
     // Each row is as tall as the most it ever has to show underneath.
     const under = texts.map((text) => INDICES + text.extent.ranges * RANGE + text.extent.pointers * POINTER);
     this.height = texts.length * TILE.height + under.reduce((sum, u) => sum + u, 0) + (texts.length - 1) * GAP;
@@ -87,7 +90,7 @@ export class TextView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: this.columns * PITCH + 3.4, height: this.height + 0.6 };
+    return { width: this.columns * PITCH + 2 * this.margin, height: this.height + 0.6 };
   }
 
   private slotX(i: number): number {

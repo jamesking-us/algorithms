@@ -6,6 +6,7 @@ import { layerName, type NetState } from './net';
 import { findPoint, formatNumber, type PlaneState } from './plane';
 import type { PegsState } from './pegs';
 import { quote, type TextState } from './text';
+import { STATE_NAMES } from './theme';
 import type { TraceEvent } from './trace';
 
 function cell(a: ArrayState, i: number): string {
@@ -26,8 +27,11 @@ function distinct(labels: string[]): boolean {
   return labels.every((text) => text.trim() !== '') && new Set(labels).size === labels.length;
 }
 
+/** Whether the stage has more than one table, so a cell needs its table's name. Set by `describe`. */
+let severalGrids = false;
+
 function cellName(g: GridState, r: number, c: number): string {
-  if (!g.rowLabels || !g.colLabels) return `cell (${r}, ${c})`;
+  if (!g.rowLabels || !g.colLabels) return severalGrids ? `${g.id} cell (${r}, ${c})` : `cell (${r}, ${c})`;
   const row = distinct(g.rowLabels) ? g.rowLabels[r] : r;
   const col = distinct(g.colLabels) ? g.colLabels[c] : c;
   if (g.rows === 1) return `${g.id}[${col}]`;
@@ -132,6 +136,7 @@ function bucketName(s: Structure | undefined, k: number): string {
 export function describe(e: TraceEvent, before: State, after: State): string {
   const s = e.id !== undefined ? after.structures[e.id] : undefined;
   const sBefore = e.id !== undefined ? before.structures[e.id] : undefined;
+  severalGrids = after.order.filter((id) => after.structures[id].kind === 'grid').length > 1;
   switch (e.op) {
     case 'note':
       return e.text;
@@ -300,10 +305,14 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return `Bucket ${bucketName(s, e.bucket)}: the value becomes ${e.value}`;
     case 'buckets.remove':
       return `Remove ${entryText((sBefore as BucketsState).buckets[e.bucket].entries[e.i])} from bucket ${bucketName(s, e.bucket)}`;
-    case 'buckets.mark':
-      return e.state === 'rejected'
-        ? `Leave a tombstone in bucket ${bucketName(s, e.bucket)}`
-        : e.state === 'idle' ? `Clear bucket ${bucketName(s, e.bucket)}` : `Mark bucket ${bucketName(s, e.bucket)} as ${e.state}`;
+    case 'buckets.mark': {
+      const name = `bucket ${bucketName(s, e.bucket)}`;
+      const phrase = renamed(after, e.state);
+      if (phrase) return phrase(name.charAt(0).toUpperCase() + name.slice(1));
+      if (e.state === 'rejected') return `Leave a tombstone in ${name}`;
+      if (e.state === 'idle') return `Clear ${name}`;
+      return `Bucket ${bucketName(s, e.bucket)}: ${(STATE_NAMES[e.state] ?? e.state).toLowerCase()}`;
+    }
     case 'buckets.resize':
       return `Replace the table with ${e.count} empty buckets`;
 

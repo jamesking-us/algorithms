@@ -43,15 +43,24 @@ export class BucketsView implements SceneView {
   private theme!: Theme;
   private last: { s: BucketsState; focus: TraceEvent | null } | null = null;
 
+  /** Room above the headers for the table's name, when it shares the stage with another table. */
+  private readonly titleRoom: number;
+
   /** `final` is the table at the end of the trace; its largest extent fixes the frame. */
-  constructor(final: BucketsState) {
+  constructor(final: BucketsState, options: { titled?: boolean } = {}) {
     this.extent = { ...final.extent };
+    this.titleRoom = options.titled ? 0.7 : 0;
+    if (options.titled) {
+      const title = label('ap-title', final.id);
+      title.position.set(0, this.size().height / 2 - 0.45, 0);
+      this.group.add(title);
+    }
   }
 
   size(): { width: number; height: number } {
     return {
       width: Math.max(6, this.extent.count) * PITCH + 0.8,
-      height: HEAD.height + Math.max(2, this.extent.depth) * ENTRY.step + 2.2,
+      height: HEAD.height + Math.max(2, this.extent.depth) * ENTRY.step + 2.2 + this.titleRoom,
     };
   }
 
