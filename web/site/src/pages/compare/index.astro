@@ -1,0 +1,209 @@
+---
+// Two players side by side, driven together, so that two algorithms can be watched on the same input.
+import Base from '../../layouts/Base.astro';
+import { base, modules, topics } from '../../lib/catalog';
+
+const ready = topics();
+const byId = new Map(ready.map((topic) => [topic.id, topic]));
+const groups = modules()
+  .map((module) => ({ name: module.name, topics: ready.filter((topic) => topic.module === module.letter) }))
+  .filter((group) => group.topics.length > 0);
+
+// Matchups worth watching. Both sides are given the same data unless the title says otherwise.
+const wanted: { title: string; a: string; ai: string; b: string; bi: string }[] = [
+  { title: 'Quicksort against merge sort on sorted input: quicksort at its worst', a: 'sorting/quicksort', ai: 'sorted-12', b: 'sorting/merge-sort', bi: 'sorted-12' },
+  { title: 'A* against greedy best-first search through a maze', a: 'graphs/a-star', ai: 'maze', b: 'graphs/greedy-best-first-search', bi: 'maze' },
+  { title: 'Minimax against alpha-beta pruning on the same game tree', a: 'game-search/minimax', ai: 'textbook', b: 'game-search/alpha-beta-pruning', bi: 'textbook' },
+  { title: 'Insertion sort against merge sort: on twelve values the simple one is quicker', a: 'sorting/insertion-sort', ai: 'random-12', b: 'sorting/merge-sort', bi: 'random-12' },
+  { title: 'Selection sort against insertion sort on sorted input', a: 'sorting/selection-sort', ai: 'sorted-12', b: 'sorting/insertion-sort', bi: 'sorted-12' },
+  { title: 'Bubble sort against insertion sort, twelve random values', a: 'sorting/bubble-sort', ai: 'random-12', b: 'sorting/insertion-sort', bi: 'random-12' },
+  { title: 'Quicksort against heapsort, sixteen random values', a: 'sorting/quicksort', ai: 'random-16', b: 'sorting/heapsort', bi: 'random-16' },
+  { title: 'Breadth-first against depth-first search on one network', a: 'graphs/breadth-first-search', ai: 'network-10', b: 'graphs/depth-first-search', bi: 'network-10' },
+  { title: 'A* against greedy best-first search round a wall', a: 'graphs/a-star', ai: 'wall-with-gap', b: 'graphs/greedy-best-first-search', bi: 'wall-with-gap' },
+  { title: 'A* against jump point search on an open field', a: 'graphs/a-star', ai: 'open-field', b: 'graphs/jump-point-search', bi: 'open-field' },
+  { title: 'Kruskal against Prim: two ways to one spanning tree', a: 'graphs/kruskal', ai: 'network-10', b: 'graphs/prim', bi: 'network-10' },
+  { title: 'Edmonds-Karp against Dinic on the textbook network', a: 'graphs/edmonds-karp-max-flow', ai: 'textbook', b: 'graphs/dinic-max-flow', bi: 'textbook' },
+  { title: 'Naive matching against Knuth-Morris-Pratt on the worst case', a: 'strings/naive-pattern-matching', ai: 'worst-case', b: 'strings/knuth-morris-pratt', bi: 'worst-case' },
+  { title: 'Naive matching against Rabin-Karp, two matches', a: 'strings/naive-pattern-matching', ai: 'two-matches', b: 'strings/rabin-karp', bi: 'two-matches' },
+  { title: 'Graham scan against Jarvis march round a cloud of points', a: 'geometry/graham-scan', ai: 'cloud', b: 'geometry/jarvis-march', bi: 'cloud' },
+  { title: 'Graham scan against Jarvis march when every point is a corner', a: 'geometry/graham-scan', ai: 'ring', b: 'geometry/jarvis-march', bi: 'ring' },
+  { title: 'Hill climbing against simulated annealing', a: 'optimization/hill-climbing', ai: 'stuck', b: 'optimization/simulated-annealing', bi: 'escape' },
+  { title: 'Value iteration against Q-learning on one grid world', a: 'game-search/value-iteration', ai: 'classic', b: 'game-search/q-learning', bi: 'classic' },
+];
+const has = (id: string, input: string) => byId.get(id)?.inputs.some((i) => i.id === input) ?? false;
+const presets = wanted.filter((p) => has(p.a, p.ai) && has(p.b, p.bi));
+
+const data = {
+  traces: `${base()}traces`,
+  topics: `${base()}topics/`,
+  all: Object.fromEntries(ready.map((topic) => [topic.id, { title: topic.title, inputs: topic.inputs }])),
+  presets,
+};
+const speeds = [0.25, 0.5, 1, 2, 4, 8];
+---
+
+<Base title="Side by side · Algorithms, visible" description="Run two algorithms on the same input and watch which does less work.">
+  <section class="compare-head">
+    <h1>Side by side</h1>
+    <p>
+      Run two algorithms on the same input and watch how differently they go about it. Both are played at the
+      same pace, one recorded step at a time. A recording includes bookkeeping steps as well as real work, so
+      for the cost that matters read the operation counts under each picture.
+    </p>
+    <div class="compare-bar">
+      <label class="compare-field wide">Matchup
+        <select id="preset">
+          {presets.map((preset, k) => <option value={k}>{preset.title}</option>)}
+          <option value="custom">Your own choice</option>
+        </select>
+      </label>
+      <div class="compare-buttons" role="group" aria-label="Both players">
+        <button type="button" data-both="start" title="Both back to the start (Home)">⏮</button>
+        <button type="button" data-both="back" title="Both one step back (←)">◀</button>
+        <button type="button" data-both="play" class="primary" title="Play or pause both (Space)">Play both</button>
+        <button type="button" data-both="forward" title="Both one step forward (→)">▶</button>
+        <button type="button" data-both="end" title="Both to the end (End)">⏭</button>
+      </div>
+      <label class="compare-field">Speed
+        <select id="speed">{speeds.map((s) => <option value={s} selected={s === 1}>{s}×</option>)}</select>
+      </label>
+    </div>
+  </section>
+
+  <div class="compare-panes">
+    {
+      ['a', 'b'].map((side) => (
+        <section class="pane" data-side={side}>
+          <header>
+            <select class="pane-topic" aria-label={side === 'a' ? 'Left algorithm' : 'Right algorithm'}>
+              {groups.map((group) => (
+                <optgroup label={group.name}>
+                  {group.topics.map((topic) => <option value={topic.id}>{topic.title}</option>)}
+                </optgroup>
+              ))}
+            </select>
+            <span class="pane-status"></span>
+            <a class="pane-open" href="#">Open the lesson</a>
+          </header>
+          <div class="pane-slot"></div>
+        </section>
+      ))
+    }
+  </div>
+
+  <script type="application/json" id="compare-data" set:html={JSON.stringify(data)} />
+  <script>
+    import '../../../../player/src/player';
+    import type { AlgoPlayer } from '../../../../player/src/player';
+
+    interface Entry { title: string; inputs: { id: string; title: string }[] }
+    interface Preset { title: string; a: string; ai: string; b: string; bi: string }
+    type Side = 'a' | 'b';
+
+    const data: { traces: string; topics: string; all: Record<string, Entry>; presets: Preset[] } =
+      JSON.parse(document.getElementById('compare-data')!.textContent!);
+    const preset = document.getElementById('preset') as HTMLSelectElement;
+    const speed = document.getElementById('speed') as HTMLSelectElement;
+    const playButton = document.querySelector<HTMLButtonElement>('[data-both="play"]')!;
+    const players: Partial<Record<Side, AlgoPlayer>> = {};
+    const chosen: Record<Side, string> = { a: '', b: '' };
+
+    const pane = (side: Side) => document.querySelector<HTMLElement>(`.pane[data-side="${side}"]`)!;
+    const both = () => (['a', 'b'] as Side[]).map((side) => players[side]).filter((p): p is AlgoPlayer => !!p);
+
+    function mount(side: Side, topic: string, input?: string): void {
+      const entry = data.all[topic];
+      if (!entry) return;
+      chosen[side] = topic;
+      const player = document.createElement('algo-player') as AlgoPlayer;
+      player.setAttribute('compact', '');
+      player.setAttribute('topic', topic);
+      player.setAttribute('traces', data.traces);
+      player.setAttribute('inputs', JSON.stringify(entry.inputs));
+      if (input && entry.inputs.some((i) => i.id === input)) player.setAttribute('input', input);
+      const root = pane(side);
+      root.querySelector('.pane-slot')!.replaceChildren(player);
+      root.querySelector<HTMLSelectElement>('.pane-topic')!.value = topic;
+      root.querySelector<HTMLAnchorElement>('.pane-open')!.href = `${data.topics}${topic}/`;
+      players[side] = player;
+      player.setSpeed(Number(speed.value));
+    }
+
+    function report(): void {
+      let playing = false;
+      for (const side of ['a', 'b'] as Side[]) {
+        const player = players[side];
+        if (!player) continue;
+        const { step, length } = player.progress;
+        playing ||= player.progress.playing;
+        pane(side).querySelector('.pane-status')!.textContent =
+          length === 0 ? '' : step >= length ? 'finished' : `step ${step} of ${length}`;
+        pane(side).classList.toggle('finished', length > 0 && step >= length);
+      }
+      playButton.textContent = playing ? 'Pause both' : 'Play both';
+      const params = new URLSearchParams();
+      for (const side of ['a', 'b'] as Side[]) {
+        if (!chosen[side]) continue;
+        params.set(side, chosen[side]);
+        const input = players[side]?.progress.input;
+        if (input) params.set(`${side}i`, input);
+      }
+      history.replaceState(null, '', `?${params}`);
+    }
+
+    function drive(name: string): void {
+      const list = both();
+      if (name === 'play') {
+        if (list.some((p) => p.progress.playing)) list.forEach((p) => p.command('pause'));
+        else {
+          // With both at the end, Play starts the race again; otherwise it carries on with whoever has steps left.
+          if (list.every((p) => p.progress.step >= p.progress.length)) list.forEach((p) => p.command('start'));
+          list.forEach((p) => p.command('resume'));
+        }
+      } else {
+        list.forEach((p) => p.command(name));
+      }
+    }
+
+    function usePreset(k: number): void {
+      const p = data.presets[k];
+      if (!p) return;
+      mount('a', p.a, p.ai);
+      mount('b', p.b, p.bi);
+    }
+
+    document.addEventListener('ap-progress', report);
+    document.querySelectorAll<HTMLButtonElement>('[data-both]').forEach((button) =>
+      button.addEventListener('click', () => drive(button.dataset.both!)));
+    speed.addEventListener('change', () => both().forEach((p) => p.setSpeed(Number(speed.value))));
+    preset.addEventListener('change', () => preset.value !== 'custom' && usePreset(Number(preset.value)));
+    for (const side of ['a', 'b'] as Side[]) {
+      pane(side).querySelector<HTMLSelectElement>('.pane-topic')!.addEventListener('change', (event) => {
+        const other = players[side === 'a' ? 'b' : 'a']?.progress.input;
+        mount(side, (event.target as HTMLSelectElement).value, other);
+        preset.value = 'custom';
+      });
+    }
+    document.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if ((event.target as HTMLElement).closest('input:not([type=range]), textarea, select')) return;
+      const name = { ' ': 'play', ArrowRight: 'forward', ArrowLeft: 'back', Home: 'start', End: 'end' }[event.key];
+      if (!name) return;
+      event.preventDefault();
+      drive(name);
+    });
+
+    // The address names both sides, so a matchup can be linked to.
+    const query = new URLSearchParams(location.search);
+    const a = query.get('a');
+    const b = query.get('b');
+    if (a && b && data.all[a] && data.all[b]) {
+      mount('a', a, query.get('ai') ?? undefined);
+      mount('b', b, query.get('bi') ?? undefined);
+      const k = data.presets.findIndex((p) => p.a === a && p.b === b && p.ai === query.get('ai') && p.bi === query.get('bi'));
+      preset.value = k >= 0 ? String(k) : 'custom';
+    } else {
+      usePreset(0);
+    }
+  </script>
+</Base>

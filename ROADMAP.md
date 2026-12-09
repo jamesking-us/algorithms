@@ -224,7 +224,7 @@ reduced-motion mode; every scene readable from the back of a lecture hall.
 | Lecture mode: full screen, large type, clicker and keyboard control | 1 |
 | Deep links to topic + input + step | 1 |
 | Custom inputs and live parameter controls (via in-browser execution) | 2 |
-| Compare mode: two algorithms racing on the same input | 3 |
+| Compare mode: two algorithms side by side on the same input (done: `/compare/`) | 3 |
 | Complexity lab: measured operation counts against *n* with fitted curves | 3 |
 | "Predict the next step" prompts for active learning | 3 |
 | Embeds (iframe, Reveal.js, LMS) and PNG / GIF / video export for slides | 3 |

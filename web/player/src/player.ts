@@ -176,10 +176,13 @@ export class AlgoPlayer extends HTMLElement {
     });
     this.el.input.addEventListener('change', () => void this.load(this.el.input.value, 0));
     this.el.dim.addEventListener('change', () => this.el.code.classList.toggle('ap-dimmed', this.el.dim.checked));
-    document.addEventListener('keydown', this.onKey);
-    window.addEventListener('hashchange', this.onHash);
+    // A compact player is one of several on a page: the page drives it, and the address belongs to the page.
+    if (!this.compact) {
+      document.addEventListener('keydown', this.onKey);
+      window.addEventListener('hashchange', this.onHash);
+    }
 
-    const hash = this.readHash();
+    const hash = this.compact ? { input: this.getAttribute('input') ?? undefined } as ReturnType<AlgoPlayer['readHash']> : this.readHash();
     const stored = localStorage.getItem('algoviz.lang') as Lang | null;
     this.setLang(hash.lang ?? (stored && this.sources.has(stored) ? stored : (this.sources.keys().next().value ?? 'python')));
     if (hash.speed && SPEEDS.includes(hash.speed)) {
@@ -289,9 +292,33 @@ export class AlgoPlayer extends HTMLElement {
 
   // -- playback -----------------------------------------------------------------------
 
-  private command(name: string): void {
+  /** True for a player without a code panel that is driven by its page, as in compare mode. */
+  private get compact(): boolean {
+    return this.hasAttribute('compact');
+  }
+
+  /** Where the player is: for a page that shows several players and drives them together. */
+  get progress(): { input: string; step: number; length: number; playing: boolean } {
+    return { input: this.input, step: Math.max(0, this.step), length: this.model?.length ?? 0, playing: this.playing };
+  }
+
+  setSpeed(speed: number): void {
+    if (!SPEEDS.includes(speed)) return;
+    this.speed = speed;
+    this.el.speed.value = String(speed);
+    this.writeHash();
+  }
+
+  private announce(): void {
+    this.dispatchEvent(new CustomEvent('ap-progress', { detail: this.progress, bubbles: true }));
+  }
+
+  /** Carry out a transport command by name: start, back, forward, end, play (toggle), resume, pause, theme, full. */
+  command(name: string): void {
     if (!this.model) return;
     switch (name) {
+      case 'resume': if (!this.playing && this.step < this.model.length) this.play(); break;
+      case 'pause': this.pause(); break;
       case 'start': this.pause(); this.goTo(0, true); break;
       case 'back': this.pause(); this.goTo(this.step - 1); break;
       case 'forward': this.pause(); this.goTo(this.step + 1); break;
@@ -317,6 +344,7 @@ export class AlgoPlayer extends HTMLElement {
     this.playing = true;
     this.elapsed = 0;
     this.el.play.innerHTML = icon('pause');
+    this.announce();
   }
 
   private pause(): void {
@@ -324,6 +352,7 @@ export class AlgoPlayer extends HTMLElement {
     this.playing = false;
     this.el.play.innerHTML = icon('play');
     this.writeHash();
+    this.announce();
   }
 
   private goTo(step: number, snap = false): void {
@@ -353,6 +382,7 @@ export class AlgoPlayer extends HTMLElement {
       : 'Press play, or step forward with the → key.';
     this.highlightLine();
     if (!this.playing) this.writeHash();
+    this.announce();
   }
 
   private readonly frame = (now: number): void => {
@@ -427,6 +457,7 @@ export class AlgoPlayer extends HTMLElement {
   }
 
   private writeHash(): void {
+    if (this.compact) return;
     const params = new URLSearchParams({ input: this.input, step: String(this.step), lang: this.language });
     if (this.speed !== 1) params.set('speed', String(this.speed));
     history.replaceState(null, '', `#${params}`);

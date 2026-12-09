@@ -10,6 +10,14 @@ algo-player {
   font-family: var(--font-ui);
 }
 
+/* One of several players on a page: no code panel, and only the controls that belong to this player alone. */
+algo-player[compact] { grid-template-columns: minmax(0, 1fr); }
+algo-player[compact] .ap-code,
+algo-player[compact] [data-do='theme'],
+algo-player[compact] [data-do='full'],
+algo-player[compact] .ap-field:has(.ap-speed) { display: none; }
+algo-player[compact] .ap-field { margin-left: auto; }
+
 algo-player .ap-main {
   display: flex;
   flex-direction: column;
