@@ -1,0 +1,138 @@
+# Trace format, version 1
+
+A trace records what one run of one implementation did. Every implementation, in every
+language, emits the same format, and the web player renders it. The machine-readable
+schema is [`trace-v1.schema.json`](trace-v1.schema.json).
+
+## File layout
+
+A trace is a [JSON Lines](https://jsonlines.org) file: one JSON object per line, UTF-8.
+
+1. The first line is the **header**: `{"trace": 1, "topic": "...", "input": "...", "lang": "..."}`.
+2. Every following line is an **event**: `{"op": "...", ..., "line": N}`.
+
+`line` is the 1-based source line of the call that produced the event, in the topic's own
+source file. It is captured automatically by the tracer library.
+
+## Conformance
+
+Two traces are **equivalent** when, after removing `lang` from the header and `line` from
+every event, they have the same number of events and each pair of events is equal as JSON
+values, with two relaxations:
+
+- object key order is irrelevant;
+- numbers compare equal when they differ by at most `1e-9` relative or absolute. `1` and
+  `1.0` are the same number.
+
+For a given topic and input, the implementations in all four languages must produce
+equivalent traces. The reference trace is stored in `catalog/<topic>/golden/<input>.jsonl`.
+
+## Determinism rules
+
+- **Randomness** comes only from the tracer library's `Prng` (SplitMix64, below). Never
+  from a language's own random number generator.
+- **Ordering** must be explicit. Do not iterate over hash-based containers in traced code.
+  Graph neighbours are visited in the order the edges appear in the input.
+- **Integers** in events are signed and fit in 53 bits.
+- **Floats** must be finite. Use `null` for "no value".
+
+### Prng
+
+SplitMix64 over unsigned 64-bit arithmetic:
+
+```
+state  = seed
+next_u64():
+    state = state + 0x9E3779B97F4A7C15
+    z = state
+    z = (z xor (z >> 30)) * 0xBF58476D1CE4E5B9
+    z = (z xor (z >> 27)) * 0x94D049BB133111EB
+    return z xor (z >> 31)
+next_int(bound):   next_u64() mod bound            (unsigned; bound >= 1)
+next_double():     (next_u64() >> 11) * 2^-53      (in [0, 1))
+shuffle(list):     for i = n-1 down to 1: j = next_int(i + 1); swap(list[i], list[j])
+```
+
+Test vectors are in [`prng-vectors.json`](prng-vectors.json).
+
+## States
+
+Persistent marks use a fixed vocabulary so that a colour means the same thing everywhere.
+
+| State | Meaning |
+|---|---|
+| `idle` | No mark (clears any previous mark). |
+| `active` | Being examined right now. |
+| `frontier` | Discovered and waiting to be processed. |
+| `visited` | Processed. |
+| `done` | Final: in its sorted position, settled, finished. |
+| `path` | Part of the answer. |
+| `tree` | Part of the search tree or spanning tree. |
+| `pivot` | The reference element for the current step. |
+| `rejected` | Ruled out. |
+
+## Events
+
+Every structure has an `id`, unique within the trace. The player creates one visual for
+each structure the first time it appears.
+
+### General
+
+| op | Fields | Meaning |
+|---|---|---|
+| `note` | `text` | A caption written by the implementation. |
+| `var` | `name`, `value` | A named variable now has this value. `null` removes it. |
+| `call` | `name`, `args` (object) | A function was entered. Pushes a frame on the call stack. |
+| `return` | — | The current function returned. Pops a frame. |
+
+### Array (`array.*`)
+
+An array of integers.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `array.new` | `id`, `values` | The array exists with these values. |
+| `array.get` | `id`, `i` | Element `i` was read. Transient highlight. |
+| `array.set` | `id`, `i`, `value` | Element `i` was overwritten. |
+| `array.compare` | `id`, `i`, `j` | Elements `i` and `j` were compared. Transient highlight. |
+| `array.swap` | `id`, `i`, `j` | Elements `i` and `j` were exchanged. |
+| `array.mark` | `id`, `i`, `state` | Element `i` has this state until marked again. |
+| `array.range` | `id`, `name`, `lo`, `hi` | The named inclusive range is now `lo..hi`. `lo > hi` removes it. |
+| `array.pointer` | `id`, `name`, `i` | The named index pointer is at `i`. `-1` removes it. |
+
+### Graph (`graph.*`)
+
+Nodes are numbered from 0. An undirected edge `(u, v)` is the same edge as `(v, u)`.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `graph.new` | `id`, `directed`, `nodes`, `edges` | `nodes` is a list of `{label, x, y}` (`x`, `y` in 0..1, optional layout hints). `edges` is a list of `[u, v, weight]`. |
+| `graph.inspect` | `id`, `u`, `v` | Edge `u → v` is being examined. Transient highlight. |
+| `graph.node` | `id`, `node`, `state` | Node has this state until marked again. |
+| `graph.edge` | `id`, `u`, `v`, `state` | Edge has this state until marked again. |
+| `graph.value` | `id`, `node`, `value` | The number shown beside the node (a distance, a cost). `null` clears it. |
+
+### Sequence (`seq.*`)
+
+A queue, stack or list of integers, drawn as a side panel.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `seq.new` | `id`, `kind`, `of` | `kind` is `queue`, `stack` or `list`. `of` is the id of a graph whose node labels the values refer to, or `null`. |
+| `seq.push_back` | `id`, `value` | Appended at the back. |
+| `seq.push_front` | `id`, `value` | Inserted at the front. |
+| `seq.pop_back` | `id` | Removed from the back. |
+| `seq.pop_front` | `id` | Removed from the front. |
+
+## Standard input shapes
+
+Inputs live in `catalog/<topic>/inputs/<name>.json`. Topics define their own fields, but
+structures are always given in these shapes so every tracer library can build them directly.
+
+- **Array:** `[5, 2, 9, 1]`
+- **Graph:** `{"directed": false, "nodes": [{"label": "A", "x": 0.1, "y": 0.5}], "edges": [[0, 1, 1]]}`
+
+## Versioning
+
+The header's `trace` number changes only for incompatible changes. New `op` values may be
+added within a version; a player must ignore events it does not understand.

@@ -1,0 +1,127 @@
+package algoviz;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Writes trace events (spec/trace-v1.md) to a stream. Algorithms never build events by
+ * hand: they use the traced structures created by {@link #array}, {@link #graph},
+ * {@link #queue} and {@link #stack}, which behave like ordinary containers and record what
+ * is done to them. {@link #none()} records nothing.
+ */
+public final class Tracer {
+    private static final StackWalker WALKER = StackWalker.getInstance();
+    private final Appendable out;
+
+    public Tracer(Appendable out) {
+        this.out = out;
+    }
+
+    public static Tracer none() {
+        return new Tracer(null);
+    }
+
+    public boolean enabled() {
+        return out != null;
+    }
+
+    /** Show a caption. */
+    public void note(String text) {
+        emit("note", "text", text);
+    }
+
+    /** Show a named variable. A null value removes it. */
+    public void set(String name, Object value) {
+        emit("var", "name", name, "value", value);
+    }
+
+    /** Push a frame on the displayed call stack. Arguments alternate name, value. */
+    public void enter(String name, Object... args) {
+        if (out == null) {
+            return;
+        }
+        emit("call", "name", name, "args", pairs(args));
+    }
+
+    /** Pop the top frame of the displayed call stack. */
+    public void exit() {
+        emit("return");
+    }
+
+    public TracedArray array(String id, Json values) {
+        return new TracedArray(this, id, values.asIntArray());
+    }
+
+    public TracedArray array(String id, int[] values) {
+        return new TracedArray(this, id, values.clone());
+    }
+
+    public TracedGraph graph(String id, Json spec) {
+        return new TracedGraph(this, id, spec);
+    }
+
+    public TracedQueue queue(String id) {
+        return new TracedQueue(this, id, null);
+    }
+
+    /** A queue whose values are node numbers of the graph with id {@code of}. */
+    public TracedQueue queue(String id, String of) {
+        return new TracedQueue(this, id, of);
+    }
+
+    public TracedStack stack(String id) {
+        return new TracedStack(this, id, null);
+    }
+
+    /** A stack whose values are node numbers of the graph with id {@code of}. */
+    public TracedStack stack(String id, String of) {
+        return new TracedStack(this, id, of);
+    }
+
+    public void header(String topic, String input) {
+        if (out != null) {
+            write(pairs("trace", 1, "topic", topic, "input", input, "lang", "java"));
+        }
+    }
+
+    /** Record an event. Fields alternate name, value. */
+    public void emit(String op, Object... fields) {
+        if (out == null) {
+            return;
+        }
+        Map<String, Object> event = new LinkedHashMap<>();
+        event.put("op", op);
+        event.putAll(pairs(fields));
+        event.put("line", callerLine());
+        write(event);
+    }
+
+    private static Map<String, Object> pairs(Object... keyValues) {
+        Map<String, Object> map = new LinkedHashMap<>();
+        for (int k = 0; k < keyValues.length; k += 2) {
+            map.put((String) keyValues[k], keyValues[k + 1]);
+        }
+        return map;
+    }
+
+    private void write(Map<String, Object> object) {
+        StringBuilder json = new StringBuilder();
+        Json.write(json, object);
+        try {
+            out.append(json.append('\n'));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Line number of the nearest caller outside this library. */
+    private static int callerLine() {
+        return WALKER.walk(frames -> frames
+                .filter(frame -> !frame.getClassName().startsWith("algoviz."))
+                .findFirst()
+                .map(StackWalker.StackFrame::getLineNumber)
+                .orElse(0));
+    }
+}

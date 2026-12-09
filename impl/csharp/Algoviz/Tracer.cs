@@ -1,0 +1,294 @@
+using System.Collections;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.Json;
+
+namespace Algoviz;
+
+/// <summary>
+/// Writes trace events (spec/trace-v1.md) to a stream. Algorithms never build events by
+/// hand: they use the traced structures created by <see cref="Array"/>, <see cref="Graph"/>,
+/// <see cref="Queue"/> and <see cref="Stack"/>, which behave like ordinary containers and
+/// record what is done to them. <see cref="None"/> records nothing.
+/// </summary>
+public sealed class Tracer(TextWriter? output)
+{
+    public static Tracer None() => new(null);
+
+    public bool Enabled => output is not null;
+
+    /// <summary>Show a caption.</summary>
+    public void Note(string text, [CallerLineNumber] int line = 0) => Emit("note", line, ("text", text));
+
+    /// <summary>Show a named variable. A null value removes it.</summary>
+    public void Set(string name, object? value, [CallerLineNumber] int line = 0) =>
+        Emit("var", line, ("name", name), ("value", value));
+
+    /// <summary>Push a frame on the displayed call stack.</summary>
+    public void Enter(string name, (string Key, object? Value)[]? args = null, [CallerLineNumber] int line = 0) =>
+        Emit("call", line, ("name", name), ("args", args ?? []));
+
+    /// <summary>Pop the top frame of the displayed call stack.</summary>
+    public void Exit([CallerLineNumber] int line = 0) => Emit("return", line);
+
+    public TracedArray Array(string id, JsonElement values, [CallerLineNumber] int line = 0) =>
+        new(this, id, values.EnumerateArray().Select(v => v.GetInt32()).ToArray(), line);
+
+    public TracedArray Array(string id, IEnumerable<int> values, [CallerLineNumber] int line = 0) =>
+        new(this, id, values.ToArray(), line);
+
+    public TracedGraph Graph(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
+
+    public TracedQueue Queue(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
+
+    public TracedStack Stack(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
+
+    public void Header(string topic, string input)
+    {
+        if (output is null) return;
+        var json = new StringBuilder();
+        WriteValue(json, new (string, object?)[] { ("trace", 1), ("topic", topic), ("input", input), ("lang", "csharp") });
+        output.WriteLine(json.ToString());
+    }
+
+    public void Emit(string op, int line, params (string Key, object? Value)[] fields)
+    {
+        if (output is null) return;
+        var json = new StringBuilder();
+        (string, object?)[] members = [("op", op), .. fields, ("line", line)];
+        WriteValue(json, members);
+        output.Write(json.Append('\n').ToString());
+    }
+
+    private static void WriteValue(StringBuilder json, object? value)
+    {
+        switch (value)
+        {
+            case null: json.Append("null"); break;
+            case bool b: json.Append(b ? "true" : "false"); break;
+            case int i: json.Append(i.ToString(CultureInfo.InvariantCulture)); break;
+            case long l: json.Append(l.ToString(CultureInfo.InvariantCulture)); break;
+            case double d: json.Append(d.ToString("R", CultureInfo.InvariantCulture)); break;
+            case string s: json.Append(JsonSerializer.Serialize(s)); break;
+            case JsonElement element: json.Append(element.GetRawText()); break;
+            case ValueTuple<string, object?>[] members:
+                json.Append('{');
+                for (int k = 0; k < members.Length; k++)
+                {
+                    if (k > 0) json.Append(',');
+                    json.Append(JsonSerializer.Serialize(members[k].Item1)).Append(':');
+                    WriteValue(json, members[k].Item2);
+                }
+                json.Append('}');
+                break;
+            case IEnumerable items:
+                json.Append('[');
+                bool first = true;
+                foreach (object? item in items)
+                {
+                    if (!first) json.Append(',');
+                    first = false;
+                    WriteValue(json, item);
+                }
+                json.Append(']');
+                break;
+            default: throw new ArgumentException($"cannot trace a value of type {value.GetType()}");
+        }
+    }
+}
+
+/// <summary>A fixed-length array of integers.</summary>
+public sealed class TracedArray
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly int[] _a;
+
+    internal TracedArray(Tracer t, string id, int[] values, int line)
+    {
+        (_t, _id, _a) = (t, id, values);
+        _t.Emit("array.new", line, ("id", id), ("values", (int[])values.Clone()));
+    }
+
+    public int Length => _a.Length;
+
+    public int Get(int i, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("array.get", line, ("id", _id), ("i", i));
+        return _a[i];
+    }
+
+    public void Set(int i, int value, [CallerLineNumber] int line = 0)
+    {
+        _a[i] = value;
+        _t.Emit("array.set", line, ("id", _id), ("i", i), ("value", value));
+    }
+
+    /// <summary>Is a[i] &lt; a[j]?</summary>
+    public bool Less(int i, int j, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("array.compare", line, ("id", _id), ("i", i), ("j", j));
+        return _a[i] < _a[j];
+    }
+
+    public void Swap(int i, int j, [CallerLineNumber] int line = 0)
+    {
+        (_a[i], _a[j]) = (_a[j], _a[i]);
+        _t.Emit("array.swap", line, ("id", _id), ("i", i), ("j", j));
+    }
+
+    public void Mark(int i, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("array.mark", line, ("id", _id), ("i", i), ("state", state));
+
+    /// <summary>Highlight the inclusive range lo..hi. lo &gt; hi removes it.</summary>
+    public void Range(string name, int lo, int hi, [CallerLineNumber] int line = 0) =>
+        _t.Emit("array.range", line, ("id", _id), ("name", name), ("lo", lo), ("hi", hi));
+
+    /// <summary>Show a named index pointer. -1 removes it.</summary>
+    public void Pointer(string name, int i, [CallerLineNumber] int line = 0) =>
+        _t.Emit("array.pointer", line, ("id", _id), ("name", name), ("i", i));
+
+    /// <summary>The current contents, untraced.</summary>
+    public int[] ToArray() => (int[])_a.Clone();
+}
+
+/// <summary>A graph with nodes numbered from 0, built from the standard graph input shape.</summary>
+public sealed class TracedGraph
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly List<string> _labels = [];
+    private readonly List<List<int>> _adj = [];
+    private readonly Dictionary<(int, int), double> _weight = [];
+    private readonly List<(int U, int V, double Weight)> _edges = [];
+
+    internal TracedGraph(Tracer t, string id, JsonElement spec, int line)
+    {
+        (_t, _id) = (t, id);
+        Directed = spec.TryGetProperty("directed", out var directed) && directed.GetBoolean();
+        var nodes = new List<object?>();
+        foreach (var node in spec.GetProperty("nodes").EnumerateArray())
+        {
+            _labels.Add(node.GetProperty("label").GetString()!);
+            _adj.Add([]);
+            nodes.Add(new (string, object?)[] { ("label", _labels[^1]), ("x", Optional(node, "x")), ("y", Optional(node, "y")) });
+        }
+        var edges = new List<object?>();
+        foreach (var edge in spec.GetProperty("edges").EnumerateArray())
+        {
+            int u = edge[0].GetInt32(), v = edge[1].GetInt32();
+            double w = edge.GetArrayLength() > 2 ? edge[2].GetDouble() : 1;
+            _edges.Add((u, v, w));
+            _adj[u].Add(v);
+            _weight[(u, v)] = w;
+            if (!Directed)
+            {
+                _adj[v].Add(u);
+                _weight[(v, u)] = w;
+            }
+            edges.Add(new object?[] { u, v, w });
+        }
+        _t.Emit("graph.new", line, ("id", id), ("directed", Directed), ("nodes", nodes), ("edges", edges));
+    }
+
+    private static object? Optional(JsonElement node, string key) =>
+        node.TryGetProperty(key, out var value) && value.ValueKind != JsonValueKind.Null ? value : null;
+
+    public bool Directed { get; }
+
+    public int Size => _labels.Count;
+
+    public string Label(int node) => _labels[node];
+
+    public double Weight(int u, int v) => _weight[(u, v)];
+
+    /// <summary>All edges in input order, untraced.</summary>
+    public IReadOnlyList<(int U, int V, double Weight)> Edges => _edges;
+
+    /// <summary>Each neighbour of u in input order, recording the edge inspection as it goes.</summary>
+    public IEnumerable<int> Neighbors(int u, [CallerLineNumber] int line = 0)
+    {
+        foreach (int v in _adj[u])
+        {
+            _t.Emit("graph.inspect", line, ("id", _id), ("u", u), ("v", v));
+            yield return v;
+        }
+    }
+
+    public void MarkNode(int node, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("graph.node", line, ("id", _id), ("node", node), ("state", state));
+
+    public void MarkEdge(int u, int v, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("graph.edge", line, ("id", _id), ("u", u), ("v", v), ("state", state));
+
+    /// <summary>Show a number beside a node. Null clears it.</summary>
+    public void SetValue(int node, double? value, [CallerLineNumber] int line = 0) =>
+        _t.Emit("graph.value", line, ("id", _id), ("node", node), ("value", value));
+}
+
+/// <summary>A first-in, first-out queue of integers.</summary>
+public sealed class TracedQueue
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly Queue<int> _items = new();
+
+    internal TracedQueue(Tracer t, string id, string? of, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "queue"), ("of", of));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public int Front => _items.Peek();
+
+    public void Push(int value, [CallerLineNumber] int line = 0)
+    {
+        _items.Enqueue(value);
+        _t.Emit("seq.push_back", line, ("id", _id), ("value", value));
+    }
+
+    public int Pop([CallerLineNumber] int line = 0)
+    {
+        int value = _items.Dequeue();
+        _t.Emit("seq.pop_front", line, ("id", _id));
+        return value;
+    }
+}
+
+/// <summary>A last-in, first-out stack of integers.</summary>
+public sealed class TracedStack
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly Stack<int> _items = new();
+
+    internal TracedStack(Tracer t, string id, string? of, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "stack"), ("of", of));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public int Top => _items.Peek();
+
+    public void Push(int value, [CallerLineNumber] int line = 0)
+    {
+        _items.Push(value);
+        _t.Emit("seq.push_back", line, ("id", _id), ("value", value));
+    }
+
+    public int Pop([CallerLineNumber] int line = 0)
+    {
+        int value = _items.Pop();
+        _t.Emit("seq.pop_back", line, ("id", _id));
+        return value;
+    }
+}

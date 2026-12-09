@@ -1,0 +1,43 @@
+"""Tests for the tracer library itself: the PRNG against the shared vectors, and events."""
+
+import io
+import json
+from pathlib import Path
+
+from algoviz import Prng, Tracer
+
+SPEC = Path(__file__).resolve().parents[3] / "spec"
+
+
+def test_prng_matches_shared_vectors():
+    vectors = json.loads((SPEC / "prng-vectors.json").read_text())["vectors"]
+    assert vectors
+    for vector in vectors:
+        seed = int(vector["seed"])
+        a = Prng(seed)
+        assert [str(a.next_u64()) for _ in vector["next_u64"]] == vector["next_u64"]
+        b = Prng(seed)
+        assert [b.next_int(100) for _ in vector["next_int_100"]] == vector["next_int_100"]
+        c = Prng(seed)
+        assert [c.next_double() for _ in vector["next_double"]] == vector["next_double"]
+        items = list(range(10))
+        Prng(seed).shuffle(items)
+        assert items == vector["shuffle_0_to_9"]
+
+
+def test_events_carry_line_numbers():
+    out = io.StringIO()
+    t = Tracer(out)
+    a = t.array("a", [3, 1, 2])
+    assert a.less(1, 0)
+    a.swap(0, 1)
+    assert a.to_list() == [1, 3, 2]
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+    assert [e["op"] for e in events] == ["array.new", "array.compare", "array.swap"]
+    assert all(e["line"] > 0 for e in events)
+
+
+def test_disabled_tracer_still_works():
+    a = Tracer.none().array("a", [2, 1])
+    a.swap(0, 1)
+    assert a.to_list() == [1, 2]
