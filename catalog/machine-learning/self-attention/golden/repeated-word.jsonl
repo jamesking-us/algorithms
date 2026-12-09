@@ -1,0 +1,180 @@
+{"trace": 1, "topic": "machine-learning/self-attention", "input": "repeated-word"}
+{"op": "grid.new", "id": "queries", "rows": 5, "cols": 4, "walls": [], "values": [[2, 0, 0, 1], [0, 2, 0, 0], [2, 0, 0, 2], [2, 0, 0, 1], [0, 2, 0, 0]], "row_labels": ["the", "dog", "saw", "the", "cat"], "col_labels": ["1", "2", "3", "4"]}
+{"op": "grid.new", "id": "keys", "rows": 5, "cols": 4, "walls": [], "values": [[0, 0, 2, 0], [3, 0, 0, 0], [0, 3, 0, 0], [0, 0, 2, 0], [2, 0, 0, 2]], "row_labels": ["the", "dog", "saw", "the", "cat"], "col_labels": ["1", "2", "3", "4"]}
+{"op": "grid.new", "id": "values", "rows": 5, "cols": 4, "walls": [], "values": [[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], "row_labels": ["the", "dog", "saw", "the", "cat"], "col_labels": ["1", "2", "3", "4"]}
+{"op": "grid.new", "id": "scores", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": ["the", "dog", "saw", "the", "cat"], "col_labels": ["the", "dog", "saw", "the", "cat"]}
+{"op": "grid.new", "id": "weights", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": ["the", "dog", "saw", "the", "cat"], "col_labels": ["the", "dog", "saw", "the", "cat"]}
+{"op": "grid.new", "id": "output", "rows": 5, "cols": 4, "walls": [], "values": null, "row_labels": ["the", "dog", "saw", "the", "cat"], "col_labels": ["1", "2", "3", "4"]}
+{"op": "var", "name": "causal", "value": false}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 3.0}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 4, "value": 3.0}
+{"op": "var", "name": "largest score", "value": 3.0}
+{"op": "grid.get", "id": "scores", "r": 0, "c": 0}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 0, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 0, "c": 1}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 1, "value": 1.0}
+{"op": "grid.get", "id": "scores", "r": 0, "c": 2}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 2, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 0, "c": 3}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 3, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 0, "c": 4}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 4, "value": 1.0}
+{"op": "var", "name": "row sum", "value": 2.1493612051035917}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 0, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 1, "value": 0.4652545126549837}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 2, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 3, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 4, "value": 0.4652545126549837}
+{"op": "grid.set", "id": "output", "r": 0, "c": 0, "value": 0.4652545126549837}
+{"op": "grid.set", "id": "output", "r": 0, "c": 1, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "output", "r": 0, "c": 2, "value": 0.046327316460021785}
+{"op": "grid.set", "id": "output", "r": 0, "c": 3, "value": 0.4652545126549837}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 3.0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 4, "value": 0.0}
+{"op": "var", "name": "largest score", "value": 3.0}
+{"op": "grid.get", "id": "scores", "r": 1, "c": 0}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 0, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 1, "c": 1}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 1, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 1, "c": 2}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 2, "value": 1.0}
+{"op": "grid.get", "id": "scores", "r": 1, "c": 3}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 3, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 1, "c": 4}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 4, "value": 0.049787068367863944}
+{"op": "var", "name": "row sum", "value": 1.1991482734714556}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 0, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 1, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 2, "value": 0.833925230201154}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 3, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 4, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "output", "r": 1, "c": 0, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "output", "r": 1, "c": 1, "value": 0.833925230201154}
+{"op": "grid.set", "id": "output", "r": 1, "c": 2, "value": 0.08303738489942307}
+{"op": "grid.set", "id": "output", "r": 1, "c": 3, "value": 0.041518692449711535}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 3.0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 4, "value": 4.0}
+{"op": "var", "name": "largest score", "value": 4.0}
+{"op": "grid.get", "id": "scores", "r": 2, "c": 0}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 0, "value": 0.01831563888873418}
+{"op": "grid.get", "id": "scores", "r": 2, "c": 1}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 1, "value": 0.36787944117144233}
+{"op": "grid.get", "id": "scores", "r": 2, "c": 2}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 2, "value": 0.01831563888873418}
+{"op": "grid.get", "id": "scores", "r": 2, "c": 3}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 3, "value": 0.01831563888873418}
+{"op": "grid.get", "id": "scores", "r": 2, "c": 4}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 4, "value": 1.0}
+{"op": "var", "name": "row sum", "value": 1.4228263578376448}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 0, "value": 0.012872715484811205}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 1, "value": 0.2585554021718651}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 2, "value": 0.012872715484811205}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 3, "value": 0.012872715484811205}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 4, "value": 0.7028264513737014}
+{"op": "grid.set", "id": "output", "r": 2, "c": 0, "value": 0.2585554021718651}
+{"op": "grid.set", "id": "output", "r": 2, "c": 1, "value": 0.012872715484811205}
+{"op": "grid.set", "id": "output", "r": 2, "c": 2, "value": 0.02574543096962241}
+{"op": "grid.set", "id": "output", "r": 2, "c": 3, "value": 0.7028264513737014}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 2, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 3.0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 4, "value": 3.0}
+{"op": "var", "name": "largest score", "value": 3.0}
+{"op": "grid.get", "id": "scores", "r": 3, "c": 0}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 0, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 3, "c": 1}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 1, "value": 1.0}
+{"op": "grid.get", "id": "scores", "r": 3, "c": 2}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 2, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 3, "c": 3}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 3, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 3, "c": 4}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 4, "value": 1.0}
+{"op": "var", "name": "row sum", "value": 2.1493612051035917}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 0, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 1, "value": 0.4652545126549837}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 2, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 3, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 4, "value": 0.4652545126549837}
+{"op": "grid.set", "id": "output", "r": 3, "c": 0, "value": 0.4652545126549837}
+{"op": "grid.set", "id": "output", "r": 3, "c": 1, "value": 0.023163658230010892}
+{"op": "grid.set", "id": "output", "r": 3, "c": 2, "value": 0.046327316460021785}
+{"op": "grid.set", "id": "output", "r": 3, "c": 3, "value": 0.4652545126549837}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 3, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 2, "value": 3.0}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 4, "value": 0.0}
+{"op": "var", "name": "largest score", "value": 3.0}
+{"op": "grid.get", "id": "scores", "r": 4, "c": 0}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 0, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 4, "c": 1}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 1, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 4, "c": 2}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 2, "value": 1.0}
+{"op": "grid.get", "id": "scores", "r": 4, "c": 3}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 3, "value": 0.049787068367863944}
+{"op": "grid.get", "id": "scores", "r": 4, "c": 4}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 4, "value": 0.049787068367863944}
+{"op": "var", "name": "row sum", "value": 1.1991482734714556}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 0, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 1, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 2, "value": 0.833925230201154}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 3, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 4, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "output", "r": 4, "c": 0, "value": 0.041518692449711535}
+{"op": "grid.set", "id": "output", "r": 4, "c": 1, "value": 0.833925230201154}
+{"op": "grid.set", "id": "output", "r": 4, "c": 2, "value": 0.08303738489942307}
+{"op": "grid.set", "id": "output", "r": 4, "c": 3, "value": 0.041518692449711535}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "queries", "r": 4, "c": 3, "state": "idle"}
+{"op": "var", "name": "largest score", "value": null}
+{"op": "var", "name": "row sum", "value": null}

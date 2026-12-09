@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/random-forest",
+  "title": "Random forest",
+  "module": "N",
+  "tier": 3,
+  "summary": "Grow several shallow decision trees, each on a bootstrap resample of the points and with one feature drawn at random per split, and classify by majority vote.",
+  "complexity": {
+    "best": "O(T · d · n log n)",
+    "average": "O(T · n²) as written",
+    "worst": "O(T · n² · depth)",
+    "space": "O(T · 2^depth)"
+  },
+  "inputs": [
+    {
+      "id": "diagonal",
+      "title": "A diagonal boundary: five trees vote"
+    },
+    {
+      "id": "one-tree",
+      "title": "The same data, one tree: a staircase"
+    },
+    {
+      "id": "noisy",
+      "title": "Noisy data: the majority outvotes the stray point"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/random_forest.py",
+    "cpp": "impl/cpp/topics/machine_learning/random_forest.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/RandomForest.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/RandomForest.java"
+  }
+}

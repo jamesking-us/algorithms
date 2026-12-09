@@ -1,0 +1,37 @@
+{
+  "id": "optimization/simplex-method",
+  "title": "Simplex method",
+  "module": "L",
+  "tier": 3,
+  "summary": "Solve a linear program by walking along the edges of the feasible region from corner to corner, one tableau pivot per step, until no neighbouring corner is better.",
+  "complexity": {
+    "best": "O(m · n) per pivot",
+    "average": "a few times m pivots",
+    "worst": "exponentially many pivots",
+    "space": "O(m · n)"
+  },
+  "inputs": [
+    {
+      "id": "optimum",
+      "title": "Two pivots to the optimum"
+    },
+    {
+      "id": "long-way-round",
+      "title": "The steepest coefficient goes the long way round"
+    },
+    {
+      "id": "degenerate",
+      "title": "A degenerate pivot: a step that goes nowhere"
+    },
+    {
+      "id": "unbounded",
+      "title": "Unbounded: nothing stops the walk"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/simplex_method.py",
+    "cpp": "impl/cpp/topics/optimization/simplex_method.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/SimplexMethod.cs",
+    "java": "impl/java/src/main/java/topics/optimization/SimplexMethod.java"
+  }
+}

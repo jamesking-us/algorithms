@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/recurrent-network",
+  "title": "Recurrent network",
+  "module": "N",
+  "tier": 3,
+  "summary": "Feed a small layer of tanh neurons its own previous state at every step of a sequence, and train it by backpropagation through time.",
+  "complexity": {
+    "best": "O(T · h²) per pass",
+    "average": "O(T · h²) per epoch",
+    "worst": "O(T · h²) per epoch",
+    "space": "O(T · h)"
+  },
+  "inputs": [
+    {
+      "id": "echo",
+      "title": "Repeat the previous input"
+    },
+    {
+      "id": "two-back",
+      "title": "Repeat the input from two steps back"
+    },
+    {
+      "id": "two-back-truncated",
+      "title": "Two steps back, blame cut every two steps: it cannot learn"
+    },
+    {
+      "id": "no-memory",
+      "title": "Blame never passed back in time: no memory is learnt"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/recurrent_network.py",
+    "cpp": "impl/cpp/topics/machine_learning/recurrent_network.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/RecurrentNetwork.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/RecurrentNetwork.java"
+  }
+}

@@ -1,0 +1,257 @@
+{"trace": 1, "topic": "machine-learning/recurrent-network", "input": "no-memory"}
+{"op": "grid.new", "id": "sequence", "rows": 4, "cols": 8, "walls": [], "values": [[1, -1, -1, 1, 1, -1, 1, -1], [0, 1, -1, -1, 1, 1, -1, 1], [null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null]], "row_labels": ["input", "target", "output", "error"], "col_labels": ["1", "2", "3", "4", "5", "6", "7", "8"]}
+{"op": "grid.new", "id": "hidden state", "rows": 2, "cols": 9, "walls": [], "values": null, "row_labels": ["h1", "h2"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8"]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 0, "value": 0.0}
+{"op": "net.new", "id": "network", "layers": [3, 2, 1], "inputs": ["x", "h1 before", "h2 before"], "outputs": ["y"]}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.1331231503445618, 0.49156351452540226, 0.9420055071735924], [-0.1114705983472839, 0.525788783823522, 0.754697373528346]], "biases": [-0.11128156588845584, 0.04613435970196278]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-0.4289826312060667, 0.5879932113246111]], "biases": [-0.19171566189954858]}
+{"op": "plot.new", "id": "loss", "series": ["loss"], "x_label": "epoch", "y_label": "loss"}
+{"op": "var", "name": "chunk", "value": 1}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 0, "y": 0.42508535183208007}
+{"op": "var", "name": "epoch", "value": 1}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 0}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, 0.0, 0.0]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [0.021838111907757238, -0.06524342748362684]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 1, "value": 0.021838111907757238}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 1, "value": -0.06524342748362684}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.23944652505023295]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 0, "value": -0.23944652505023295}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 1}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, 0.021838111907757238, -0.06524342748362684]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.28684920005397224, 0.11927761064197288]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 2, "value": -0.28684920005397224}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 2, "value": 0.11927761064197288}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [0.0014720880194600966]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 1, "value": 0.0014720880194600966}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 2}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, -0.28684920005397224, 0.11927761064197288]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.2664597888399402, 0.0965001352997323]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 3, "value": -0.2664597888399402}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 3, "value": 0.0965001352997323}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.020667616124229043]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 2, "value": -0.020667616124229043}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 3}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, -0.2664597888399402, 0.0965001352997323]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.01823464550661104, -0.13183751400283095]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 4, "value": -0.01823464550661104}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 4, "value": -0.13183751400283095}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.26141287892259063]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 3, "value": -0.26141287892259063}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 4}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, -0.01823464550661104, -0.13183751400283095]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.11085608213175273, -0.1726737068274225]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 5, "value": -0.11085608213175273}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 5, "value": -0.1726737068274225}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.24569129549025404]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 4, "value": -0.24569129549025404}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 5}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, -0.11085608213175273, -0.1726737068274225]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.43135244403385553, -0.03098839467047762]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 6, "value": -0.43135244403385553}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 6, "value": -0.03098839467047762}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.0248939211768262]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 5, "value": -0.0248939211768262}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 6}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, -0.43135244403385553, -0.03098839467047762]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.21593350924383625, -0.3054535439524219]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 7, "value": -0.21593350924383625}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 7, "value": -0.3054535439524219}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.278688547157636]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 6, "value": -0.278688547157636}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 7}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, -0.21593350924383625, -0.3054535439524219]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.5637332025735672, -0.18432433022173456]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 8, "value": -0.5637332025735672}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 8, "value": -0.18432433022173456}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.05826536421365289]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 7, "value": -0.05826536421365289}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 7, "value": -1.0582653642136528}
+{"op": "net.error", "id": "network", "layer": 2, "values": [-1.0582653642136528]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [0.3097056372597632, -0.6011115239263081]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [0.10823525135700299, 0.0, 0.0]}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 6, "value": 0.721311452842364}
+{"op": "net.error", "id": "network", "layer": 2, "values": [0.721311452842364]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [-0.29500220161934804, 0.38455446749989747]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [-0.0821381390274839, 0.0, 0.0]}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 5, "value": -1.0248939211768262}
+{"op": "net.error", "id": "network", "layer": 2, "values": [-1.0248939211768262]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [0.3578560688232006, -0.6020519734378457]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [0.11475002096694452, 0.0, 0.0]}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 4, "value": -1.245691295490254}
+{"op": "net.error", "id": "network", "layer": 2, "values": [-1.245691295490254]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [0.5278128967430212, -0.7106189035710737]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [0.1494772299848783, 0.0, 0.0]}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 3, "value": 0.7385871210774093}
+{"op": "net.error", "id": "network", "layer": 2, "values": [0.7385871210774093]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [-0.3167356961990095, 0.4267358627565776]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [-0.08973335566231032, 0.0, 0.0]}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 2, "value": 0.9793323838757709}
+{"op": "net.error", "id": "network", "layer": 2, "values": [0.9793323838757709]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [-0.3902879613729419, 0.5704784048845805]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [-0.11554793209621095, 0.0, 0.0]}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 1, "value": -0.9985279119805399}
+{"op": "net.error", "id": "network", "layer": 2, "values": [-0.9985279119805399]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [0.3931053446805879, -0.57877448158999]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [0.11684775967213992, 0.0, 0.0]}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 0, "value": -0.23944652505023295}
+{"op": "net.error", "id": "network", "layer": 2, "values": [-0.23944652505023295]}
+{"op": "net.error", "id": "network", "layer": 1, "values": [0.10266941362238899, -0.14019361725454263]}
+{"op": "net.error", "id": "network", "layer": 0, "values": [0.02929514218527526, 0.0, 0.0]}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.1738503176472841, 0.47806258405655894, 0.9619806388605716], [-0.1847166848160603, 0.541186780427775, 0.7224269800434098]], "biases": [-0.15435178475955974, 0.12432071999188182]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-0.49321914759622476, 0.5807902505812261]], "biases": [-0.058741033142300975]}
+{"op": "note", "text": "Later epochs repeat exactly these steps. From here on only the loss and the weights are shown"}
+{"op": "net.clear", "id": "network"}
+{"op": "var", "name": "epoch", "value": 10}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.16849566519913048, 0.05770157362021361, 1.2908854152737386], [-0.23882301225764957, 0.9860665278288595, 0.36849312018642316]], "biases": [-0.12841088953820567, 0.1030646458809225]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-0.895219134285744, 0.8096691666262812]], "biases": [-0.024246757554422422]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 10, "y": 0.20282617764908548}
+{"op": "var", "name": "epoch", "value": 20}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.06257340533969219, -0.06841636658107492, 1.4714764792452066], [-0.16861453274233795, 1.0956022068589821, 0.21283874746063594]], "biases": [-0.10157473156777688, 0.08276420718324762]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.138308580482547, 0.8765282608832281]], "biases": [-0.036085996877904744]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 20, "y": 0.2402067167918022}
+{"op": "var", "name": "epoch", "value": 30}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.033069864527658394, -0.04754914991693829, 1.582137735104173], [-0.16507166496300796, 1.071767294061401, 0.14071440491208673]], "biases": [-0.09254516731694314, 0.06296572091626623]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.2650074884785971, 0.8283191058525984]], "biases": [-0.06126661701770971]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 30, "y": 0.24493777070802045}
+{"op": "var", "name": "epoch", "value": 40}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.01394244124592744, 0.03139610208198085, 1.6747145686455456], [-0.20563913119579014, 0.9988509118369479, 0.10551020781300911]], "biases": [-0.049839809434511405, 0.0003584115619824791]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.3570004892437941, 0.7397583211488477]], "biases": [-0.1174831538145659]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 40, "y": 0.2453065142450486}
+{"op": "var", "name": "epoch", "value": 50}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.01319641031401358, 0.14173794593380715, 1.703403930084092], [-0.32806623990055456, 0.8828197200600338, 0.1038497629392352]], "biases": [0.022797724232830493, -0.08652187369451561]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.404176637942824, 0.6444680245520262]], "biases": [-0.17628583721602153]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 50, "y": 0.21225803028091464}
+{"op": "var", "name": "epoch", "value": 60}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[-0.011642843011178274, 0.2031137865537872, 1.7392836229354458], [-0.3586450149775132, 0.7785391957932852, 0.10113513233478649]], "biases": [0.04991993913235458, -0.11233365568267292]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.4695757472388293, 0.5496178912349189]], "biases": [-0.16531602343456941]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 60, "y": 0.18650399795965691}
+{"op": "var", "name": "epoch", "value": 70}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[-0.08436908683838423, 0.19405443303074138, 1.7710857656438157], [-0.3687956141285498, 0.7202855615558835, 0.08071702438186948]], "biases": [-0.01710468429821385, -0.07300213878503525]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.4119267656458554, 0.5167764460827967]], "biases": [-0.12591106235045174]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 70, "y": 0.19798319307731632}
+{"op": "var", "name": "epoch", "value": 80}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[-0.09949752483411677, 0.19786509996599583, 1.8528931961828492], [-0.36786296541633073, 0.6639711841593751, 0.04989425298560662]], "biases": [-0.02961315035984008, -0.04796584104349157]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.4167688963147247, 0.4624395003819506]], "biases": [-0.10220522577210556]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 80, "y": 0.17439245300506953}
+{"op": "var", "name": "epoch", "value": 90}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[-0.09233538257837726, 0.19620175237233387, 1.9534705242779205], [-0.34809450370913037, 0.6211646914752182, 0.026527156110381672]], "biases": [-0.046845107846702844, -0.021857066073471564]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.421467653988992, 0.3957155496214505]], "biases": [-0.07229412278052463]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 90, "y": 0.16240882925055586}
+{"op": "var", "name": "epoch", "value": 100}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[-0.06744183730212391, 0.18716323064576182, 2.061168921313674], [-0.32077773760555467, 0.5918282488248398, 0.00998290575947295]], "biases": [-0.0669429378700194, 0.002201937083617031]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.425910267556046, 0.32775448282131225]], "biases": [-0.03846229218064616]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 100, "y": 0.1574276453547034}
+{"op": "var", "name": "epoch", "value": 110}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[-0.03358106940415928, 0.17218426273927048, 2.1641711713124527], [-0.2915484739742236, 0.5739802436736947, -0.00031798850423279696]], "biases": [-0.08603327662312008, 0.020301239867403523]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.4259433828728187, 0.2657518876511523]], "biases": [-0.006633896949425316]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 110, "y": 0.1598775933483441}
+{"op": "var", "name": "epoch", "value": 120}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.001492846387143934, 0.15492821277220511, 2.25488162130871], [-0.26393357063222644, 0.5640774772036518, -0.006012047179387116]], "biases": [-0.09957980654988799, 0.03151272709054616]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.4195584475703156, 0.21265378798228932]], "biases": [0.019706749488837647]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 120, "y": 0.1669911263534854}
+{"op": "var", "name": "epoch", "value": 130}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.03258781748464489, 0.1390628103951978, 2.3313519392377478], [-0.2399310198181516, 0.5588582719804011, -0.008925387240669203]], "biases": [-0.10651157514671661, 0.037259323570063764]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.4082953504397984, 0.16858066201916144]], "biases": [0.0407327308248691]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 130, "y": 0.1760546672310227}
+{"op": "var", "name": "epoch", "value": 140}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.05791220669184235, 0.12670957594592797, 2.394705532491718], [-0.22031502290447916, 0.5561683340933977, -0.010361486404758345]], "biases": [-0.1079363019825978, 0.03937852349744114]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.3943189516186865, 0.13253555985241763]], "biases": [0.05780851173484661]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 140, "y": 0.1852309304174383}
+{"op": "var", "name": "epoch", "value": 150}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.07785482013251471, 0.11869823121018207, 2.44695684646039], [-0.20497116123802597, 0.5547921203942006, -0.011070109481123738]], "biases": [-0.10543015932781222, 0.03928580901442514]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.3791961642266872, 0.10315975687640136]], "biases": [0.07223420325931493]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 150, "y": 0.19356073539320556}
+{"op": "var", "name": "epoch", "value": 160}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.09360048520550797, 0.11506349629808323, 2.4900740659206955], [-0.19333954068243284, 0.5540958874460804, -0.011440980115535784]], "biases": [-0.1002938359649978, 0.03789902966227099]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.363887288282406, 0.07915935852337434]], "biases": [0.0850272863397851]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 160, "y": 0.20069382379042064}
+{"op": "var", "name": "epoch", "value": 170}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.10635003371842072, 0.11540329088698661, 2.5257079815703496], [-0.18474930777164741, 0.5537528498496344, -0.011665481708858498]], "biases": [-0.09341510483263389, 0.035769026458998834]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.348958966316726, 0.05948236725868668]], "biases": [0.09694527579126443]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 170, "y": 0.206609025647291}
+{"op": "var", "name": "epoch", "value": 180}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.11705499921647228, 0.1191127617373651, 2.5551659242114204], [-0.17858888124280278, 0.5535823417343555, -0.01183172405796414]], "biases": [-0.08534642300634354, 0.03321459351378357]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.33474177088846, 0.04332791969269587]], "biases": [0.10853485257180506]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 180, "y": 0.2114224460070113}
+{"op": "var", "name": "epoch", "value": 190}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.12639993429903523, 0.1255241513663347, 2.579458396725743], [-0.17436322474710894, 0.5534698311258848, -0.01197453436014196]], "biases": [-0.07641316349094139, 0.03041847844958638]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.321421567729039, 0.030090291536821502]], "biases": [0.12018405866859246]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 190, "y": 0.21528628215375176}
+{"op": "var", "name": "epoch", "value": 200}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[0.13486226096721748, 0.13398026800687113, 2.59935710855234], [-0.17169617570882145, 0.5533315346825324, -0.012101089350137088]], "biases": [-0.06679504196217642, 0.027487482806247212]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[-1.3090898500620627, 0.019297598290132147]], "biases": [0.1321730832027337]}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 200, "y": 0.2183461995897304}
+{"op": "net.clear", "id": "network"}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 0}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, 0.0, 0.0]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [0.0679622916635434, -0.14321727740499218]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 1, "value": 0.0679622916635434}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 1, "value": -0.14321727740499218}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [0.04044058751146353]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 0, "value": 0.04044058751146353}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 1}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, 0.0679622916635434, -0.14321727740499218]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.5115482681437004, 0.23409963133559952]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 2, "value": -0.5115482681437004}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 2, "value": 0.23409963133559952}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [0.8063532894918607]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 1, "value": 0.8063532894918607}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 2}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, -0.5115482681437004, 0.23409963133559952]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [0.32597125209299477, -0.08648836606980609]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 3, "value": 0.32597125209299477}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 3, "value": -0.08648836606980609}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.2962215920694127]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 2, "value": -0.2962215920694127}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 3}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, 0.32597125209299477, -0.08648836606980609]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.11259376514036867, 0.03719092242443739]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 4, "value": -0.11259376514036867}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 4, "value": 0.03719092242443739}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [0.2802861338092483]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 3, "value": 0.2802861338092483}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 4}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, -0.11259376514036867, 0.03719092242443739]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [0.1485470426082255, -0.20405530234798375]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 5, "value": 0.1485470426082255}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 5, "value": -0.20405530234798375}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.0662261197861139]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 4, "value": -0.0662261197861139}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 5}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, 0.1485470426082255, -0.20405530234798375]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.612034235891363, 0.2764633972913789]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 6, "value": -0.612034235891363}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 6, "value": 0.2764633972913789}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [0.9387159688814615]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 5, "value": 0.9387159688814615}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 6}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [1.0, -0.612034235891363, 0.2764633972913789]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [0.607338671408132, -0.45120481252495104]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 7, "value": 0.607338671408132}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 7, "value": -0.45120481252495104}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [-0.6715949763065111]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 6, "value": -0.6715949763065111}
+{"op": "grid.get", "id": "sequence", "r": 0, "c": 7}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [-1.0, 0.607338671408132, -0.45120481252495104]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [-0.8599436571251657, 0.4935202050267132]}
+{"op": "grid.set", "id": "hidden state", "r": 0, "c": 8, "value": -0.8599436571251657}
+{"op": "grid.set", "id": "hidden state", "r": 1, "c": 8, "value": 0.4935202050267132}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [1.267440351035208]}
+{"op": "grid.set", "id": "sequence", "r": 2, "c": 7, "value": 1.267440351035208}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 0, "value": 0.04044058751146353}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 1, "value": -0.1936467105081393}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 2, "value": 0.7037784079305873}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 3, "value": 1.2802861338092484}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 4, "value": -1.0662261197861138}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 4, "state": "rejected"}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 5, "value": -0.06128403111853853}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 5, "state": "done"}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 6, "value": 0.3284050236934889}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 6, "state": "rejected"}
+{"op": "grid.set", "id": "sequence", "r": 3, "c": 7, "value": 0.2674403510352079}
+{"op": "grid.mark", "id": "sequence", "r": 2, "c": 7, "state": "rejected"}
