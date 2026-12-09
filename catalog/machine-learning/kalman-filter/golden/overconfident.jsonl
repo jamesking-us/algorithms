@@ -1,0 +1,190 @@
+{"trace": 1, "topic": "machine-learning/kalman-filter", "input": "overconfident"}
+{"op": "legend", "state": "rejected", "name": "No reading"}
+{"op": "grid.new", "id": "filter", "rows": 7, "cols": 16, "walls": [], "values": [[null, 0.6, 2.8, 2.7, 3.5, 3.6, 5.7, 8.7, 8.6, 10.6, 10.4, 11.6, 12.3, 10.5, 15.3, 15.8], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]], "row_labels": ["reading z", "predicted p", "predicted var", "gain K", "estimate p", "estimate v", "variance"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]}
+{"op": "plot.new", "id": "track", "series": ["truth", "reading", "estimate"], "x_label": "time", "y_label": "position"}
+{"op": "plot.new", "id": "uncertainty", "series": ["variance"], "x_label": "time", "y_label": "position variance"}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 0, "value": 10.0}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 0, "y": 0.0}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 0, "y": 10.0}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 1, "y": 1.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 1, "value": 20.01}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 0.5, "y": 20.01}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 1}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 1, "y": 0.6}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 1, "value": 0.9975074775672981}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 1, "value": 0.5985044865403788}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 1, "value": 0.2991026919242273}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 1, "value": 0.04987537387836556}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 1, "y": 0.5985044865403788}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 1, "y": 0.04987537387836556}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 2, "y": 2.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 2, "value": 0.897607178464606}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 2, "value": 5.134680957128616}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 1.5, "y": 5.134680957128616}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 2}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 2, "y": 2.8}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 2, "value": 0.9903562050561177}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 2, "value": 2.781653713726399}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 2, "value": 2.1520337061690475}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 2, "value": 0.049517810252805904}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 2, "y": 2.781653713726399}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 2, "y": 0.049517810252805904}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 3, "y": 3.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 3, "value": 4.933687419895446}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 3, "value": 0.27328841869646436}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 2.5, "y": 0.27328841869646436}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 3}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 3, "y": 2.7}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 3, "value": 0.845339340637052}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 3, "value": 3.045463569171752}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 3, "value": 1.0115161487429203}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 3, "value": 0.04226696703185259}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 3, "y": 3.045463569171752}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 3, "y": 0.04226696703185259}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 4, "y": 4.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 4, "value": 4.056979717914673}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 4, "value": 0.1454126012702724}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 3.5, "y": 0.1454126012702724}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 4}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 4, "y": 3.5}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 4, "value": 0.7441311375265626}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 4, "value": 3.6425137668436034}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 4, "value": 0.8187927674204457}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 4, "value": 0.037206556876328116}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 4, "y": 3.6425137668436034}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 4, "y": 0.037206556876328116}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 5, "y": 5.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 5, "value": 4.461306534264049}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 5, "value": 0.11049778993126098}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 4.5, "y": 0.11049778993126098}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 5}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 5, "y": 3.6}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 5, "value": 0.6884692305020877}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 5, "value": 3.8683234873928596}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 5, "value": 0.5719862527236409}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 5, "value": 0.03442346152510439}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 5, "y": 3.8683234873928596}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 5, "y": 0.03442346152510439}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 6, "y": 6.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 6, "value": 4.440309740116501}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 6, "value": 0.09858956013387891}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 5.5, "y": 0.09858956013387891}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 6}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 6, "y": 5.7}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 6, "value": 0.663502604389231}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 6, "value": 5.27611750827295}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 6, "value": 0.9097243711156301}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 6, "value": 0.03317513021946155}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 6, "y": 5.27611750827295}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 6, "y": 0.03317513021946155}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 7, "y": 7.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 7, "value": 6.1858418793885805}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 7, "value": 0.094816312291938}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 6.5, "y": 0.094816312291938}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 7}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 7, "y": 8.7}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 7, "value": 0.6547350280595183}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 7, "value": 7.831949267033163}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 7, "value": 1.5735328420537873}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 7, "value": 0.03273675140297592}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 7, "y": 7.831949267033163}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 7, "y": 0.03273675140297592}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 8, "y": 8.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 8, "value": 9.40548210908695}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 8, "value": 0.09387427434264146}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 7.5, "y": 0.09387427434264146}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 8}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 8, "y": 8.6}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 8, "value": 0.652474354929337}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 8, "value": 8.879925689553321}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 8, "value": 1.3611469714131172}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 8, "value": 0.032623717746466864}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 8, "y": 8.879925689553321}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 8, "y": 0.032623717746466864}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 9, "y": 9.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 9, "value": 10.241072660966438}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 9, "value": 0.09372315098675284}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 8.5, "y": 0.09372315098675284}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 9}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 9, "y": 10.6}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 9, "value": 0.6521089354309483}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 9, "value": 10.475132385920677}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 9, "value": 1.4558357312461043}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 9, "value": 0.03260544677154741}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 9, "y": 10.475132385920677}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 9, "y": 0.03260544677154741}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 10, "y": 10.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 10, "value": 11.930968117166781}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 10, "value": 0.09371582710490109}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 9.5, "y": 0.09371582710490109}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 10}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 10, "y": 10.4}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 10, "value": 0.652091206603821}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 10, "value": 10.932637270371515}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 10, "value": 1.051885105737912}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 10, "value": 0.03260456033019106}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 10, "y": 10.932637270371515}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 10, "y": 0.03260456033019106}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 11, "y": 11.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 11, "value": 11.984522376109426}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 11, "value": 0.09371393682369923}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 10.5, "y": 0.09371393682369923}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 11}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 11, "y": 11.6}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 11, "value": 0.6520866305309179}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 11, "value": 11.733780475508489}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 11, "value": 0.9504347600290878}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 11, "value": 0.03260433152654589}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 11, "y": 11.733780475508489}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 11, "y": 0.03260433152654589}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 12, "y": 12.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 12, "value": 12.684215235537577}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 12, "value": 0.09370812447458368}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 11.5, "y": 0.09370812447458368}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 12}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 12, "y": 12.3}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 12, "value": 0.6520725589954864}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 12, "value": 12.433679023695536}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 12, "value": 0.8490738221611729}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 12, "value": 0.032603627949774325}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 12, "y": 12.433679023695536}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 12, "y": 0.032603627949774325}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 13, "y": 13.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 13, "value": 13.28275284585671}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 13, "value": 0.09370355133435318}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 12.5, "y": 0.09370355133435318}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 13}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 13, "y": 10.5}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 13, "value": 0.6520614867501384}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 13, "value": 11.468226887929205}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 13, "value": 0.11497817542088828}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 13, "value": 0.03260307433750693}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 13, "y": 11.468226887929205}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 13, "y": 0.03260307433750693}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 14, "y": 14.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 14, "value": 11.583205063350093}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 14, "value": 0.09370136106681215}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 13.5, "y": 0.09370136106681215}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 14}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 14, "y": 15.3}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 14, "value": 0.6520561835405781}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 14, "value": 14.006764184744977}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 14, "value": 1.095462726351801}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 14, "value": 0.0326028091770289}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 14, "y": 14.006764184744977}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 14, "y": 0.0326028091770289}
+{"op": "plot.add", "id": "track", "series": "truth", "x": 15, "y": 15.0}
+{"op": "grid.set", "id": "filter", "r": 1, "c": 15, "value": 15.102226911096778}
+{"op": "grid.set", "id": "filter", "r": 2, "c": 15, "value": 0.09370062051986616}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 14.5, "y": 0.09370062051986616}
+{"op": "grid.get", "id": "filter", "r": 0, "c": 15}
+{"op": "plot.add", "id": "track", "series": "reading", "x": 15, "y": 15.8}
+{"op": "grid.set", "id": "filter", "r": 3, "c": 15, "value": 0.6520543904465071}
+{"op": "grid.set", "id": "filter", "r": 4, "c": 15, "value": 15.557212917251546}
+{"op": "grid.set", "id": "filter", "r": 5, "c": 15, "value": 1.279533653820898}
+{"op": "grid.set", "id": "filter", "r": 6, "c": 15, "value": 0.03260271952232535}
+{"op": "plot.add", "id": "track", "series": "estimate", "x": 15, "y": 15.557212917251546}
+{"op": "plot.add", "id": "uncertainty", "series": "variance", "x": 15, "y": 0.03260271952232535}

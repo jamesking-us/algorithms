@@ -1,0 +1,137 @@
+{"trace": 1, "topic": "machine-learning/hopfield-network", "input": "three-letters"}
+{"op": "legend", "state": "frontier", "name": "On (+1)"}
+{"op": "legend", "state": "visited", "name": "Off (-1)"}
+{"op": "grid.new", "id": "pattern 1", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "pattern 1", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 0, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 0, "c": 4, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 1, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 3, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 1", "r": 4, "c": 2, "state": "frontier"}
+{"op": "grid.new", "id": "pattern 2", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "pattern 2", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 4, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 4, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 4, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 4, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 2", "r": 4, "c": 4, "state": "frontier"}
+{"op": "grid.new", "id": "pattern 3", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "pattern 3", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 0, "c": 4, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 1, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 3, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 3, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 4, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "pattern 3", "r": 4, "c": 4, "state": "frontier"}
+{"op": "note", "text": "Stored 3 patterns: each weight is the sum of x_i * x_j over them"}
+{"op": "grid.new", "id": "state", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 4, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 2, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 2, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 2, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 2, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 2, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 3, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 3, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 3, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 3, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 3, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 4, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 4, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "state", "r": 4, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 4, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "state", "r": 4, "c": 4, "state": "frontier"}
+{"op": "plot.new", "id": "energy", "series": ["energy"], "x_label": "update", "y_label": "energy"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 0, "y": -8}
+{"op": "var", "name": "sweep", "value": 1}
+{"op": "grid.get", "id": "state", "r": 0, "c": 4}
+{"op": "grid.get", "id": "state", "r": 2, "c": 3}
+{"op": "grid.get", "id": "state", "r": 3, "c": 2}
+{"op": "grid.mark", "id": "state", "r": 3, "c": 2, "state": "visited"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 3, "y": -40}
+{"op": "grid.get", "id": "state", "r": 1, "c": 0}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 0, "state": "visited"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 4, "y": -52}
+{"op": "grid.get", "id": "state", "r": 4, "c": 1}
+{"op": "grid.get", "id": "state", "r": 3, "c": 4}
+{"op": "grid.get", "id": "state", "r": 4, "c": 4}
+{"op": "grid.get", "id": "state", "r": 0, "c": 1}
+{"op": "grid.get", "id": "state", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 0, "state": "frontier"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 9, "y": -80}
+{"op": "grid.get", "id": "state", "r": 1, "c": 4}
+{"op": "grid.get", "id": "state", "r": 2, "c": 4}
+{"op": "grid.get", "id": "state", "r": 2, "c": 0}
+{"op": "grid.get", "id": "state", "r": 2, "c": 1}
+{"op": "grid.mark", "id": "state", "r": 2, "c": 1, "state": "visited"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 13, "y": -120}
+{"op": "grid.get", "id": "state", "r": 3, "c": 1}
+{"op": "grid.get", "id": "state", "r": 4, "c": 0}
+{"op": "grid.get", "id": "state", "r": 1, "c": 1}
+{"op": "grid.get", "id": "state", "r": 3, "c": 3}
+{"op": "grid.get", "id": "state", "r": 0, "c": 3}
+{"op": "grid.get", "id": "state", "r": 0, "c": 2}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 2, "state": "visited"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 19, "y": -168}
+{"op": "grid.get", "id": "state", "r": 1, "c": 3}
+{"op": "grid.get", "id": "state", "r": 2, "c": 2}
+{"op": "grid.mark", "id": "state", "r": 2, "c": 2, "state": "frontier"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 21, "y": -196}
+{"op": "grid.get", "id": "state", "r": 4, "c": 3}
+{"op": "grid.mark", "id": "state", "r": 4, "c": 3, "state": "visited"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 22, "y": -236}
+{"op": "grid.get", "id": "state", "r": 4, "c": 2}
+{"op": "grid.mark", "id": "state", "r": 4, "c": 2, "state": "visited"}
+{"op": "plot.add", "id": "energy", "series": "energy", "x": 23, "y": -276}
+{"op": "grid.get", "id": "state", "r": 1, "c": 2}
+{"op": "grid.get", "id": "state", "r": 3, "c": 0}
+{"op": "var", "name": "flips", "value": 8}
+{"op": "var", "name": "sweep", "value": 2}
+{"op": "grid.get", "id": "state", "r": 2, "c": 1}
+{"op": "grid.get", "id": "state", "r": 1, "c": 0}
+{"op": "grid.get", "id": "state", "r": 3, "c": 1}
+{"op": "grid.get", "id": "state", "r": 1, "c": 1}
+{"op": "grid.get", "id": "state", "r": 0, "c": 1}
+{"op": "grid.get", "id": "state", "r": 0, "c": 2}
+{"op": "grid.get", "id": "state", "r": 3, "c": 0}
+{"op": "grid.get", "id": "state", "r": 4, "c": 3}
+{"op": "grid.get", "id": "state", "r": 1, "c": 3}
+{"op": "grid.get", "id": "state", "r": 2, "c": 3}
+{"op": "grid.get", "id": "state", "r": 4, "c": 2}
+{"op": "grid.get", "id": "state", "r": 1, "c": 4}
+{"op": "grid.get", "id": "state", "r": 2, "c": 0}
+{"op": "grid.get", "id": "state", "r": 0, "c": 4}
+{"op": "grid.get", "id": "state", "r": 3, "c": 2}
+{"op": "grid.get", "id": "state", "r": 4, "c": 4}
+{"op": "grid.get", "id": "state", "r": 0, "c": 3}
+{"op": "grid.get", "id": "state", "r": 0, "c": 0}
+{"op": "grid.get", "id": "state", "r": 2, "c": 2}
+{"op": "grid.get", "id": "state", "r": 2, "c": 4}
+{"op": "grid.get", "id": "state", "r": 4, "c": 1}
+{"op": "grid.get", "id": "state", "r": 3, "c": 4}
+{"op": "grid.get", "id": "state", "r": 4, "c": 0}
+{"op": "grid.get", "id": "state", "r": 1, "c": 2}
+{"op": "grid.get", "id": "state", "r": 3, "c": 3}
+{"op": "var", "name": "flips", "value": 0}
+{"op": "note", "text": "A whole sweep changed nothing: the state is a minimum of the energy"}
+{"op": "var", "name": "overlap 1", "value": 1}
+{"op": "var", "name": "overlap 2", "value": 1}
+{"op": "var", "name": "overlap 3", "value": 25}
+{"op": "note", "text": "Recalled pattern 3 exactly"}

@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/lstm",
+  "title": "LSTM",
+  "module": "N",
+  "tier": 3,
+  "summary": "Step one LSTM cell along a sequence: forget, input and output gates decide what the cell state keeps, writes and shows.",
+  "complexity": {
+    "best": "O(T) for one cell",
+    "average": "O(T · h²) for h cells",
+    "worst": "O(T · h²) for h cells",
+    "space": "O(T · h)"
+  },
+  "inputs": [
+    {
+      "id": "remember-a-pulse",
+      "title": "Remember a pulse: the forget gate holds the cell state"
+    },
+    {
+      "id": "write-then-erase",
+      "title": "Write, then erase: a -1 closes the forget gate"
+    },
+    {
+      "id": "leaky-memory",
+      "title": "A half-open forget gate: the memory halves every step"
+    },
+    {
+      "id": "counter",
+      "title": "A counter: the cell state grows while the output saturates"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/lstm.py",
+    "cpp": "impl/cpp/topics/machine_learning/lstm.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Lstm.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Lstm.java"
+  }
+}

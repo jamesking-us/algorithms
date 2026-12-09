@@ -1,0 +1,343 @@
+{"trace": 1, "topic": "machine-learning/particle-filter", "input": "three-doors"}
+{"op": "legend", "state": "target", "name": "Robot"}
+{"op": "legend", "state": "path", "name": "Door"}
+{"op": "plane.new", "id": "corridor", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 1.0, "x_label": "position", "y_label": "weight"}
+{"op": "plane.path", "id": "corridor", "name": "door 1", "points": [[3.0, 0.0], [3.0, 1.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "corridor", "name": "door 2", "points": [[7.0, 0.0], [7.0, 1.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "corridor", "name": "door 3", "points": [[15.0, 0.0], [15.0, 1.0]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "corridor", "point": 0, "x": 0.625, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 1, "x": 1.875, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 2, "x": 3.125, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 3, "x": 4.375, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 4, "x": 5.625, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 5, "x": 6.875, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 6, "x": 8.125, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 7, "x": 9.375, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 8, "x": 10.625, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 9, "x": 11.875, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 10, "x": 13.125, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 11, "x": 14.375, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 12, "x": 15.625, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 13, "x": 16.875, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 14, "x": 18.125, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 15, "x": 19.375, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "corridor", "point": 16, "x": 2, "y": 0.0, "label": "robot", "shape": "diamond"}
+{"op": "plane.mark", "id": "corridor", "points": [16], "state": "target"}
+{"op": "var", "name": "step", "value": 1}
+{"op": "plane.move", "id": "corridor", "point": 16, "x": 3, "y": 0.0}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 2.0523044271546955, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 2.6893287220364295, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 3.94776997285898, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 5.804890848659059, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 6.800138674853917, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.459368971993971, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 9.508755932000453, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 10.473205278921856, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 11.806157795731508, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 12.947668076208332, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 13.857291247676937, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 15.035886045382385, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.597458112586523, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 17.837226787756336, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 18.7465447218759, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 20.0, "y": 1.0}
+{"op": "var", "name": "reading", "value": 0.0}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 2.0523044271546955, "y": 0.16634718795068557}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 2.6893287220364295, "y": 0.8265807466502124}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 3.94776997285898, "y": 0.16630027711979103}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 5.804890848659059, "y": 0.057613627499419534}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 6.800138674853917, "y": 0.9255996492261259}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.459368971993971, "y": 0.6573990332261643}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 9.508755932000453, "y": 3.4225076787133923e-06}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 10.473205278921856, "y": 3.335764272834759e-11}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 11.806157795731508, "y": 1.3834569484668004e-09}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 12.947668076208332, "y": 0.000220071726693685}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 13.857291247676937, "y": 0.07360877986153132}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 15.035886045382385, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.597458112586523, "y": 0.006089622254068704}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 17.837226787756336, "y": 1.021180771756266e-07}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 18.7465447218759, "y": 6.442953927818927e-13}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 20.0, "y": 1.933723970875759e-22}
+{"op": "var", "name": "estimate", "value": 7.967793548736098}
+{"op": "var", "name": "effective particles", "value": 4.957621400397645}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 2.0523044271546955, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 2.6893287220364295, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 2.6893287220364295, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 2.6893287220364295, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 2.6893287220364295, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 6.800138674853917, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 6.800138674853917, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 6.800138674853917, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 6.800138674853917, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 7.459368971993971, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 7.459368971993971, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 7.459368971993971, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 15.035886045382385, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 15.035886045382385, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 15.035886045382385, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 15.035886045382385, "y": 1.0}
+{"op": "var", "name": "step", "value": 2}
+{"op": "plane.move", "id": "corridor", "point": 16, "x": 4, "y": 0.0}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 2.8654578500580348, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 3.5050793862173086, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 3.4072176407264085, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 4.041110528309375, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 3.5178957707500973, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.284979277544786, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 7.646990597600102, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 7.725281900606541, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 7.972600608480149, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 8.60850006532824, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 8.579515308109539, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 8.339974392539226, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.355977007649333, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 16.084816890938956, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 16.18349865284959, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 15.840819098556194, "y": 1.0}
+{"op": "var", "name": "reading", "value": 0.9974596643331028}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 2.8654578500580348, "y": 0.22581993886141186}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 3.5050793862173086, "y": 0.6165346637725272}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 3.4072176407264085, "y": 0.49880734120756987}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 4.041110528309375, "y": 0.9974284615483746}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 3.5178957707500973, "y": 0.6320877113133567}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.284979277544786, "y": 0.3627575196741667}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 7.646990597600102, "y": 0.7831577080350715}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 7.725281900606541, "y": 0.8633582737861155}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 7.972600608480149, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 8.60850006532824, "y": 0.47449471549984684}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 8.579515308109539, "y": 0.5084737945711242}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 8.339974392539226, "y": 0.7918393625834151}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.355977007649333, "y": 0.7742709317659102}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 16.084816890938956, "y": 0.9860712899972511}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 16.18349865284959, "y": 0.9342744266927828}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 15.840819098556194, "y": 0.9532895529422452}
+{"op": "var", "name": "estimate", "value": 9.45675771467868}
+{"op": "var", "name": "effective particles", "value": 14.400678928020874}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 3.5050793862173086, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 4.041110528309375, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 4.041110528309375, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 3.5178957707500973, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 7.646990597600102, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.725281900606541, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 7.725281900606541, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 7.972600608480149, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 8.60850006532824, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 8.339974392539226, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 16.355977007649333, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 16.355977007649333, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.084816890938956, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 16.18349865284959, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 15.840819098556194, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 15.840819098556194, "y": 1.0}
+{"op": "var", "name": "step", "value": 3}
+{"op": "plane.move", "id": "corridor", "point": 16, "x": 5, "y": 0.0}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 4.243298152188309, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 4.675460726111624, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 5.348935246710662, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 4.201036150912827, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 8.666231380532125, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 8.227862477290671, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 8.56531515412966, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 9.52911975958461, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 9.485677377047914, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 9.425817903038167, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 17.17151567969135, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 16.96505384833391, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.774753823244705, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 17.280081135682366, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 16.785792474744923, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 16.959249197086645, "y": 1.0}
+{"op": "var", "name": "reading", "value": 1.6754259426298224}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 4.243298152188309, "y": 0.6883424263670128}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 4.675460726111624, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 5.348935246710662, "y": 0.998813771453589}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 4.201036150912827, "y": 0.6375699091495904}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 8.666231380532125, "y": 0.9998309367682435}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 8.227862477290671, "y": 0.6699004842540819}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 8.56531515412966, "y": 0.9760428702780567}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 9.52911975958461, "y": 0.2327975088975773}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 9.485677377047914, "y": 0.2690078355049394}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 9.425817903038167, "y": 0.32427084012458374}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 17.17151567969135, "y": 0.6112739530201765}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 16.96505384833391, "y": 0.845549434057639}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.774753823244705, "y": 0.9804613494818375}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 17.280081135682366, "y": 0.48132343993949595}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 16.785792474744923, "y": 0.975932806827679}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 16.959249197086645, "y": 0.851197347046634}
+{"op": "var", "name": "estimate", "value": 10.951333801554467}
+{"op": "var", "name": "effective particles", "value": 14.06914214363765}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 4.243298152188309, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 4.675460726111624, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 4.675460726111624, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 5.348935246710662, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 4.201036150912827, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 8.666231380532125, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 8.227862477290671, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 8.56531515412966, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 8.56531515412966, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 9.425817903038167, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 17.17151567969135, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 16.96505384833391, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 16.774753823244705, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 17.280081135682366, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 16.785792474744923, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 16.959249197086645, "y": 1.0}
+{"op": "var", "name": "step", "value": 4}
+{"op": "plane.move", "id": "corridor", "point": 16, "x": 6, "y": 0.0}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 5.230552385830355, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 5.766501994721857, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 5.3007318072261125, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 6.845428985900685, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 4.972442710444383, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 9.474212785043749, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 9.142012862738635, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 9.621309465839216, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 9.289998052477387, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 10.555458981919147, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 18.189358395420566, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 17.78887254617046, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 17.747049956901606, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 17.85928711472272, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 17.8107689780621, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 18.115599094663366, "y": 1.0}
+{"op": "var", "name": "reading", "value": 1.3125028558572165}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 5.230552385830355, "y": 0.6669011189761175}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 5.766501994721857, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 5.3007318072261125, "y": 0.7507434334198257}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 6.845428985900685, "y": 0.06931258639031546}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 4.972442710444383, "y": 0.42377285335731196}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 9.474212785043749, "y": 0.06810828687917099}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 9.142012862738635, "y": 0.25571540037525325}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 9.621309465839216, "y": 0.03292687939675686}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 9.289998052477387, "y": 0.14979161471502642}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 10.555458981919147, "y": 4.321941103807544e-05}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 18.189358395420566, "y": 0.0008825546012647602}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 17.78887254617046, "y": 0.012947515116798083}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 17.747049956901606, "y": 0.016516965116851415}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 17.85928711472272, "y": 0.008458363581826502}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 17.8107689780621, "y": 0.011366109376039048}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 18.115599094663366, "y": 0.0015188093704825447}
+{"op": "var", "name": "estimate", "value": 6.177065323435364}
+{"op": "var", "name": "effective particles", "value": 5.26201771151525}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 5.230552385830355, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 5.230552385830355, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 5.230552385830355, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 5.766501994721857, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 5.766501994721857, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 5.766501994721857, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 5.766501994721857, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 5.766501994721857, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 5.3007318072261125, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 5.3007318072261125, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 5.3007318072261125, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 6.845428985900685, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 4.972442710444383, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 9.474212785043749, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 9.142012862738635, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 9.289998052477387, "y": 1.0}
+{"op": "var", "name": "step", "value": 5}
+{"op": "plane.move", "id": "corridor", "point": 16, "x": 7, "y": 0.0}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 6.14595714893872, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 6.1790900577496535, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 6.113479564098247, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 6.337403204960088, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 6.098847479874186, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 6.5080020267061665, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 6.815454608535257, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 6.6414981017992645, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 6.0296750763130085, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 5.940785198287839, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 6.220075241764871, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 7.7926909378131315, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 5.854266101003585, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 10.65884995625161, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 10.598421930291417, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 9.691116346960467, "y": 1.0}
+{"op": "var", "name": "reading", "value": 0.4830697339864427}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 6.14595714893872, "y": 0.7595093241927541}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 6.1790900577496535, "y": 0.7960346326536681}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 6.113479564098247, "y": 0.7222488652003478}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 6.337403204960088, "y": 0.9377231672616314}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 6.098847479874186, "y": 0.7050919880219186}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 6.5080020267061665, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 6.815454608535257, "y": 0.8368803755122124}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 6.6414981017992645, "y": 0.9695968964672813}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 6.0296750763130085, "y": 0.6220866962819193}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 5.940785198287839, "y": 0.5149286913954757}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 6.220075241764871, "y": 0.8385455433495161}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 7.7926909378131315, "y": 0.8256608749300528}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 5.854266101003585, "y": 0.41557666699857065}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 10.65884995625161, "y": 1.7371836737338033e-09}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 10.598421930291417, "y": 3.7157726950132556e-09}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 9.691116346960467, "y": 5.8249196289555035e-05}
+{"op": "var", "name": "estimate", "value": 6.414947964820112}
+{"op": "var", "name": "effective particles", "value": 12.424143227612914}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 6.14595714893872, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 6.1790900577496535, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 6.1790900577496535, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 6.113479564098247, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 6.337403204960088, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 6.098847479874186, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 6.5080020267061665, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 6.5080020267061665, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 6.815454608535257, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 6.6414981017992645, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 6.6414981017992645, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 6.0296750763130085, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 5.940785198287839, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 6.220075241764871, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 7.7926909378131315, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 5.854266101003585, "y": 1.0}
+{"op": "var", "name": "step", "value": 6}
+{"op": "plane.move", "id": "corridor", "point": 16, "x": 8, "y": 0.0}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 6.936802588502178, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 7.019649356918238, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 7.140360007837378, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 7.114349050643741, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 6.951106048818139, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.2501895902648235, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 7.24403481760991, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 7.985594668876731, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 7.4372893464775265, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 7.6732462470518294, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 7.518822856167119, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 7.184305388685901, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 7.032176248422197, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 7.312002277205933, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 8.713441839606078, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 7.4736200046226475, "y": 1.0}
+{"op": "var", "name": "reading", "value": 1.3566176540684074}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 6.936802588502178, "y": 0.04544625549899699}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 7.019649356918238, "y": 0.03614121206261307}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 7.140360007837378, "y": 0.06694269492056941}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 7.114349050643741, "y": 0.058905809062429856}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 6.951106048818139, "y": 0.04218732040549613}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.2501895902648235, "y": 0.1115012896283788}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 7.24403481760991, "y": 0.10849685016125923}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 7.985594668876731, "y": 0.9795430296804678}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 7.4372893464775265, "y": 0.23795300673340858}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 7.6732462470518294, "y": 0.50694844797351}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 7.518822856167119, "y": 0.3169049957376758}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 7.184305388685901, "y": 0.08258021984154065}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 7.032176248422197, "y": 0.03863320746975318}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 7.312002277205933, "y": 0.14546852011371708}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 8.713441839606078, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 7.4736200046226475, "y": 0.2712477418648778}
+{"op": "var", "name": "estimate", "value": 7.875607044184811}
+{"op": "var", "name": "effective particles", "value": 6.52116309711614}
+{"op": "plane.move", "id": "corridor", "point": 0, "x": 7.140360007837378, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 1, "x": 7.24403481760991, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 2, "x": 7.985594668876731, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 3, "x": 7.985594668876731, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 4, "x": 7.985594668876731, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 5, "x": 7.985594668876731, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 6, "x": 7.4372893464775265, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 7, "x": 7.6732462470518294, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 8, "x": 7.6732462470518294, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 9, "x": 7.518822856167119, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 10, "x": 7.312002277205933, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 11, "x": 8.713441839606078, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 12, "x": 8.713441839606078, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 13, "x": 8.713441839606078, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 14, "x": 8.713441839606078, "y": 1.0}
+{"op": "plane.move", "id": "corridor", "point": 15, "x": 7.4736200046226475, "y": 1.0}
