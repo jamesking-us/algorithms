@@ -1,0 +1,37 @@
+{
+  "id": "linear/piece-table",
+  "title": "Piece table",
+  "module": "A",
+  "tier": 3,
+  "summary": "A document as a list of pieces, each a span of the unchanged original text or of an append-only add buffer: an edit splits pieces and links in new ones, and no text is ever moved.",
+  "complexity": {
+    "best": "O(1) for an edit at the start",
+    "average": "O(p) to find the piece, for p pieces",
+    "worst": "O(p)",
+    "space": "O(n + p)"
+  },
+  "inputs": [
+    {
+      "id": "insert",
+      "title": "Insert in the middle splits a piece; at the end it does not"
+    },
+    {
+      "id": "typing",
+      "title": "Several edits: the add buffer only grows"
+    },
+    {
+      "id": "delete",
+      "title": "Delete across pieces: cut where needed, unlink between"
+    },
+    {
+      "id": "delete-inside",
+      "title": "Delete inside one piece: it splits, and the middle goes"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/piece_table.py",
+    "cpp": "impl/cpp/topics/linear/piece_table.cpp",
+    "csharp": "impl/csharp/Topics/Linear/PieceTable.cs",
+    "java": "impl/java/src/main/java/topics/linear/PieceTable.java"
+  }
+}

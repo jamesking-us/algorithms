@@ -1,0 +1,53 @@
+{"trace": 1, "topic": "linear/piece-table", "input": "delete-inside"}
+{"op": "text.new", "id": "original", "text": "abcdefghij"}
+{"op": "text.new", "id": "add buffer", "text": ""}
+{"op": "nodes.new", "id": "pieces", "layout": "list"}
+{"op": "nodes.add", "id": "pieces", "node": 0, "value": 10, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 0, "text": "orig 0"}
+{"op": "nodes.pointer", "id": "pieces", "name": "head", "node": 0}
+{"op": "var", "name": "document", "value": "abcdefghij"}
+{"op": "note", "text": "Delete 4 characters from character 3"}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 0}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": 9}
+{"op": "nodes.read", "id": "pieces", "node": 0}
+{"op": "nodes.drop", "id": "pieces", "name": "cur"}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": -1}
+{"op": "nodes.add", "id": "pieces", "node": 1, "value": 7, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 1, "text": "orig 0"}
+{"op": "nodes.add", "id": "pieces", "node": 2, "value": 3, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 2, "text": "orig 7"}
+{"op": "nodes.link", "id": "pieces", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.link", "id": "pieces", "node": 2, "field": "next", "to": null}
+{"op": "nodes.pointer", "id": "pieces", "name": "head", "node": 1}
+{"op": "nodes.free", "id": "pieces", "node": 0}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 1}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": 6}
+{"op": "nodes.read", "id": "pieces", "node": 1}
+{"op": "nodes.drop", "id": "pieces", "name": "cur"}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": -1}
+{"op": "nodes.add", "id": "pieces", "node": 3, "value": 3, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 3, "text": "orig 0"}
+{"op": "nodes.add", "id": "pieces", "node": 4, "value": 4, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 4, "text": "orig 3"}
+{"op": "nodes.link", "id": "pieces", "node": 3, "field": "next", "to": 4}
+{"op": "nodes.link", "id": "pieces", "node": 4, "field": "next", "to": 2}
+{"op": "nodes.pointer", "id": "pieces", "name": "head", "node": 3}
+{"op": "nodes.free", "id": "pieces", "node": 1}
+{"op": "nodes.link", "id": "pieces", "node": 3, "field": "next", "to": 2}
+{"op": "nodes.free", "id": "pieces", "node": 4}
+{"op": "var", "name": "document", "value": "abchij"}
+{"op": "note", "text": "Insert \"XY\" before character 3"}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 3}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": 2}
+{"op": "nodes.read", "id": "pieces", "node": 3}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 2}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 7, "hi": 9}
+{"op": "nodes.read", "id": "pieces", "node": 2}
+{"op": "nodes.drop", "id": "pieces", "name": "cur"}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": -1}
+{"op": "text.append", "id": "add buffer", "text": "XY"}
+{"op": "nodes.add", "id": "pieces", "node": 5, "value": 2, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 5, "text": "add 0"}
+{"op": "nodes.link", "id": "pieces", "node": 5, "field": "next", "to": 2}
+{"op": "nodes.link", "id": "pieces", "node": 3, "field": "next", "to": 5}
+{"op": "var", "name": "document", "value": "abcXYhij"}

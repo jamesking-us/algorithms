@@ -1,0 +1,63 @@
+{"trace": 1, "topic": "linear/piece-table", "input": "delete"}
+{"op": "text.new", "id": "original", "text": "one_two_three"}
+{"op": "text.new", "id": "add buffer", "text": ""}
+{"op": "nodes.new", "id": "pieces", "layout": "list"}
+{"op": "nodes.add", "id": "pieces", "node": 0, "value": 13, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 0, "text": "orig 0"}
+{"op": "nodes.pointer", "id": "pieces", "name": "head", "node": 0}
+{"op": "var", "name": "document", "value": "one_two_three"}
+{"op": "note", "text": "Insert \"and_\" before character 4"}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 0}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": 12}
+{"op": "nodes.read", "id": "pieces", "node": 0}
+{"op": "nodes.drop", "id": "pieces", "name": "cur"}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": -1}
+{"op": "nodes.add", "id": "pieces", "node": 1, "value": 4, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 1, "text": "orig 0"}
+{"op": "nodes.add", "id": "pieces", "node": 2, "value": 9, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 2, "text": "orig 4"}
+{"op": "nodes.link", "id": "pieces", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.link", "id": "pieces", "node": 2, "field": "next", "to": null}
+{"op": "nodes.pointer", "id": "pieces", "name": "head", "node": 1}
+{"op": "nodes.free", "id": "pieces", "node": 0}
+{"op": "text.append", "id": "add buffer", "text": "and_"}
+{"op": "nodes.add", "id": "pieces", "node": 3, "value": 4, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 3, "text": "add 0"}
+{"op": "nodes.link", "id": "pieces", "node": 3, "field": "next", "to": 2}
+{"op": "nodes.link", "id": "pieces", "node": 1, "field": "next", "to": 3}
+{"op": "var", "name": "document", "value": "one_and_two_three"}
+{"op": "note", "text": "Delete 8 characters from character 4"}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 1}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": 3}
+{"op": "nodes.read", "id": "pieces", "node": 1}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 3}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": -1}
+{"op": "text.range", "id": "add buffer", "name": "piece", "lo": 0, "hi": 3}
+{"op": "nodes.read", "id": "pieces", "node": 3}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 2}
+{"op": "text.range", "id": "add buffer", "name": "piece", "lo": 0, "hi": -1}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 4, "hi": 12}
+{"op": "nodes.read", "id": "pieces", "node": 2}
+{"op": "nodes.drop", "id": "pieces", "name": "cur"}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": -1}
+{"op": "nodes.add", "id": "pieces", "node": 4, "value": 4, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 4, "text": "orig 4"}
+{"op": "nodes.add", "id": "pieces", "node": 5, "value": 5, "label": null}
+{"op": "nodes.note", "id": "pieces", "node": 5, "text": "orig 8"}
+{"op": "nodes.link", "id": "pieces", "node": 4, "field": "next", "to": 5}
+{"op": "nodes.link", "id": "pieces", "node": 5, "field": "next", "to": null}
+{"op": "nodes.link", "id": "pieces", "node": 3, "field": "next", "to": 4}
+{"op": "nodes.free", "id": "pieces", "node": 2}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 1}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": 3}
+{"op": "nodes.read", "id": "pieces", "node": 1}
+{"op": "nodes.pointer", "id": "pieces", "name": "cur", "node": 3}
+{"op": "text.range", "id": "original", "name": "piece", "lo": 0, "hi": -1}
+{"op": "text.range", "id": "add buffer", "name": "piece", "lo": 0, "hi": 3}
+{"op": "nodes.read", "id": "pieces", "node": 3}
+{"op": "nodes.drop", "id": "pieces", "name": "cur"}
+{"op": "text.range", "id": "add buffer", "name": "piece", "lo": 0, "hi": -1}
+{"op": "nodes.link", "id": "pieces", "node": 1, "field": "next", "to": 5}
+{"op": "nodes.free", "id": "pieces", "node": 3}
+{"op": "nodes.free", "id": "pieces", "node": 4}
+{"op": "var", "name": "document", "value": "one_three"}

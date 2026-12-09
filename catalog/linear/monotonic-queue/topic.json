@@ -1,0 +1,37 @@
+{
+  "id": "linear/monotonic-queue",
+  "title": "Monotonic queue (sliding-window maximum)",
+  "module": "A",
+  "tier": 2,
+  "summary": "A deque of positions whose values fall from front to back: new values push out the ones they beat, the front leaves when the window passes it, and the front is always the window's maximum.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n) for the pass; O(k) pops in one step",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "slide",
+      "title": "Sliding a window of 3: the front is always the maximum"
+    },
+    {
+      "id": "falling",
+      "title": "Falling values: nothing is beaten, the front expires"
+    },
+    {
+      "id": "rising",
+      "title": "Rising values: each new value empties the deque"
+    },
+    {
+      "id": "ties",
+      "title": "Equal values: the older one leaves first"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/monotonic_queue.py",
+    "cpp": "impl/cpp/topics/linear/monotonic_queue.cpp",
+    "csharp": "impl/csharp/Topics/Linear/MonotonicQueue.cs",
+    "java": "impl/java/src/main/java/topics/linear/MonotonicQueue.java"
+  }
+}

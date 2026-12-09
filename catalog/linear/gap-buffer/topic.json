@@ -1,0 +1,37 @@
+{
+  "id": "linear/gap-buffer",
+  "title": "Gap buffer",
+  "module": "A",
+  "tier": 3,
+  "summary": "An editor's text in one array with a block of free slots at the cursor: typing and deleting there cost one slot each, and moving the cursor carries characters across the gap.",
+  "complexity": {
+    "best": "O(1) to type or delete at the cursor",
+    "average": "O(1) amortised while editing in one place",
+    "worst": "O(n) to move the cursor far, or to grow",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "typing",
+      "title": "Typing fills the gap, backspace widens it"
+    },
+    {
+      "id": "move-cursor",
+      "title": "Moving the cursor carries characters across the gap"
+    },
+    {
+      "id": "grow",
+      "title": "The gap runs out: copy into twice the slots"
+    },
+    {
+      "id": "far-jump",
+      "title": "A long jump moves every character in between"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/gap_buffer.py",
+    "cpp": "impl/cpp/topics/linear/gap_buffer.cpp",
+    "csharp": "impl/csharp/Topics/Linear/GapBuffer.cs",
+    "java": "impl/java/src/main/java/topics/linear/GapBuffer.java"
+  }
+}
