@@ -1,0 +1,339 @@
+{"trace": 1, "topic": "machine-learning/perceptron", "input": "nearly-separable"}
+{"op": "plane.new", "id": "data", "x_min": -5.0, "x_max": 5.0, "y_min": -5.0, "y_max": 5.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "data", "point": 0, "x": -3.3, "y": 1.8, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 0, "group": 0}
+{"op": "plane.add", "id": "data", "point": 1, "x": -2.4, "y": 4.1, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 1, "group": 1}
+{"op": "plane.add", "id": "data", "point": 2, "x": 4.4, "y": -2.6, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 2, "group": 0}
+{"op": "plane.add", "id": "data", "point": 3, "x": -0.8, "y": 3.5, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 3, "group": 1}
+{"op": "plane.add", "id": "data", "point": 4, "x": 1.2, "y": -0.4, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 4, "group": 0}
+{"op": "plane.add", "id": "data", "point": 5, "x": 1.8, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 5, "group": 1}
+{"op": "plane.add", "id": "data", "point": 6, "x": -0.4, "y": 0.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 6, "group": 0}
+{"op": "plane.add", "id": "data", "point": 7, "x": 4.1, "y": 2.3, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 7, "group": 1}
+{"op": "plane.add", "id": "data", "point": 8, "x": 3.4, "y": -1.9, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 8, "group": 0}
+{"op": "plane.add", "id": "data", "point": 9, "x": 4.3, "y": 0.7, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 9, "group": 1}
+{"op": "plane.add", "id": "data", "point": 10, "x": -2.1, "y": -0.7, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 10, "group": 0}
+{"op": "plane.add", "id": "data", "point": 11, "x": 2.0, "y": 1.8, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 11, "group": 1}
+{"op": "plane.add", "id": "data", "point": 12, "x": 3.4, "y": -2.9, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 12, "group": 0}
+{"op": "plane.add", "id": "data", "point": 13, "x": 0.4, "y": 4.2, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 13, "group": 1}
+{"op": "plane.add", "id": "data", "point": 14, "x": 2.6, "y": 2.4, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 14, "group": 0}
+{"op": "plane.add", "id": "data", "point": 15, "x": -1.8, "y": 0.4, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 15, "group": 1}
+{"op": "plot.new", "id": "mistakes", "series": ["mistakes"], "x_label": "epoch", "y_label": "mistakes"}
+{"op": "var", "name": "epoch", "value": 1}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -3.1707317073170733], [5.0, 2.682926829268293]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.mark", "id": "data", "points": [6], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -2.439024390243903], [5.0, 2.439024390243903]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [6], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.mark", "id": "data", "points": [9], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 2.1875], [5.0, -2.604166666666667]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [9], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -0.6250000000000006], [5.0, 0.6250000000000006]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 1, "y": 4}
+{"op": "var", "name": "epoch", "value": 2}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[1.3333333333333333, -5.0], [-0.6666666666666665, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 0.6382978723404252], [5.0, -0.6382978723404252]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -3.9130434782608714], [5.0, 4.782608695652176]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 2, "y": 3}
+{"op": "var", "name": "epoch", "value": 3}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[3.4615384615384603, -5.0], [-0.3846153846153821, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -0.9782608695652182], [5.0, 1.4130434782608705]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.mark", "id": "data", "points": [9], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 3.0188679245283017], [5.0, -3.0188679245283017]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [9], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 1.3793103448275852], [5.0, -0.6896551724137919]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -1.8181818181818201], [5.0, 1.8181818181818201]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "idle"}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 3, "y": 5}
+{"op": "var", "name": "epoch", "value": 4}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[4.0476190476190474, -5.0], [-3.0952380952380945, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.mark", "id": "data", "points": [2], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -2.31707317073171], [5.0, 3.292682926829271]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [2], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 1.5624999999999987], [5.0, -1.2499999999999987]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -0.5000000000000029], [5.0, 1.500000000000003]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 4, "y": 4}
+{"op": "var", "name": "epoch", "value": 5}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[5.600000000000002, -5.0], [-3.2, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.mark", "id": "data", "points": [2], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -1.1458333333333361], [5.0, 2.812500000000003]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [2], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 1.9718309859154912], [5.0, -1.12676056338028]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 0.42553191489361386], [5.0, 1.2765957446808545]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -1.568627450980395], [5.0, 2.7450980392156894]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "idle"}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 5, "y": 5}
+{"op": "var", "name": "epoch", "value": 6}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 2.8787878787878745], [5.0, -0.45454545454545]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-6.333333333333321, -5.0], [-0.33333333333333265, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-3.1818181818181785, -5.0], [0.7575757575757566, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "idle"}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 6, "y": 3}
+{"op": "var", "name": "epoch", "value": 7}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -9.999999999999961], [5.0, -10.00000000000003]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -2.222222222222227], [5.0, 4.44444444444445]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 1.9491525423728782], [5.0, -0.9322033898305052]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -0.14285714285714846], [5.0, 2.4285714285714346]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -2.6923076923076974], [5.0, 4.230769230769236]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "idle"}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 7, "y": 5}
+{"op": "var", "name": "epoch", "value": 8}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 3.3333333333333246], [5.0, 0.4761904761904856]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-1.7499999999999958, -5.0], [-3.2499999999999942, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-1.1842105263157878, -5.0], [-0.9210526315789467, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "idle"}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 8, "y": 3}
+{"op": "var", "name": "epoch", "value": 9}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -1.4705882352941044], [5.0, -4.411764705882366]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.517241379310335, -5.0], [2.7586206896551673, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 1.914893617021272], [5.0, -0.6382978723404207]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -1.3043478260869672], [5.0, 4.782608695652186]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.156249999999991, -5.0], [3.2812499999999942, 5.0]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [15], "state": "idle"}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 9, "y": 5}
+{"op": "var", "name": "epoch", "value": 10}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 4.999999999999978], [5.0, 3.8888888888889186]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [0], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -1.7000000000000048], [5.0, 2.9000000000000052]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [1], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, 1.50684931506849], [5.0, -0.9589041095890378]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [7], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "plane.probe", "id": "data", "point": 13}
+{"op": "plane.probe", "id": "data", "point": 14}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "active"}
+{"op": "plane.path", "id": "data", "name": "boundary", "points": [[-5.0, -0.20408163265306653], [5.0, 1.4285714285714342]], "closed": false, "state": null}
+{"op": "plane.mark", "id": "data", "points": [14], "state": "idle"}
+{"op": "plane.probe", "id": "data", "point": 15}
+{"op": "plot.add", "id": "mistakes", "series": "mistakes", "x": 10, "y": 4}
+{"op": "note", "text": "Stopped at the limit of 10 epochs: the last one still made mistakes"}

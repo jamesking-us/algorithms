@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/k-means",
+  "title": "k-means",
+  "module": "N",
+  "tier": 1,
+  "summary": "Split points into k groups by repeating two steps: give each point to its nearest centroid, then move each centroid to the mean of its points.",
+  "complexity": {
+    "best": "O(n \u00b7 k) per round",
+    "average": "O(n \u00b7 k \u00b7 rounds)",
+    "worst": "exponential in n",
+    "space": "O(n + k)"
+  },
+  "inputs": [
+    {
+      "id": "three-blobs",
+      "title": "Three blobs, three centroids"
+    },
+    {
+      "id": "bad-start",
+      "title": "A bad start: two centroids share one blob"
+    },
+    {
+      "id": "too-few",
+      "title": "k = 2: two blobs have to share"
+    },
+    {
+      "id": "too-many",
+      "title": "k = 5: more centroids than blobs"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/k_means.py",
+    "cpp": "impl/cpp/topics/machine_learning/k_means.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/KMeans.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/KMeans.java"
+  }
+}

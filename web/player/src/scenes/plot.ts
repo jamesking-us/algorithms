@@ -54,14 +54,16 @@ export class PlotView implements SceneView {
     this.axes = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial());
     this.group.add(this.axes);
 
-    const text = (content: string, x: number, y: number, className: string) => {
+    const text = (content: string, x: number, y: number, className: string, alignRight = false) => {
       const object = label(className, content);
       object.position.set(x, y, 0);
+      // The numbers beside the vertical axis end at the same place, so a long one cannot run into it.
+      if (alignRight) object.center.set(1, 0.5);
       this.group.add(object);
       this.labels.push(object);
     };
-    text(formatNumber(this.box.yMin), left - 0.4, bottom, 'ap-tick');
-    text(formatNumber(this.box.yMax), left - 0.4, bottom + HEIGHT, 'ap-tick');
+    text(formatNumber(this.box.yMin), left - 0.2, bottom, 'ap-tick', true);
+    text(formatNumber(this.box.yMax), left - 0.2, bottom + HEIGHT, 'ap-tick', true);
     text(formatNumber(this.box.xMin), left, bottom - 0.35, 'ap-tick');
     text(formatNumber(this.box.xMax), left + WIDTH, bottom - 0.35, 'ap-tick');
     if (final.xLabel) text(final.xLabel, 0, bottom - 0.4, 'ap-axis');
