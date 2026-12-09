@@ -1,0 +1,70 @@
+{"trace": 1, "topic": "geometry/shoelace-area", "input": "clockwise"}
+{"op": "legend", "state": "done", "name": "Adds area"}
+{"op": "legend", "state": "rejected", "name": "Takes area away"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 3, "y": 10, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 8, "y": 18, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 15, "y": 16, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 18, "y": 8, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 14, "y": 2, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 6, "y": 2, "label": "F", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 0, "y": 0, "label": "O", "shape": "diamond"}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[3, 10], [8, 18], [15, 16], [18, 8], [14, 2], [6, 2]], "closed": true, "state": null}
+{"op": "grid.new", "id": "terms", "rows": 6, "cols": 6, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D", "E", "F"], "col_labels": ["x", "y", "x × next y", "next x × y", "term", "sum"]}
+{"op": "grid.set", "id": "terms", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "terms", "r": 0, "c": 1, "value": 10}
+{"op": "grid.set", "id": "terms", "r": 1, "c": 0, "value": 8}
+{"op": "grid.set", "id": "terms", "r": 1, "c": 1, "value": 18}
+{"op": "grid.set", "id": "terms", "r": 2, "c": 0, "value": 15}
+{"op": "grid.set", "id": "terms", "r": 2, "c": 1, "value": 16}
+{"op": "grid.set", "id": "terms", "r": 3, "c": 0, "value": 18}
+{"op": "grid.set", "id": "terms", "r": 3, "c": 1, "value": 8}
+{"op": "grid.set", "id": "terms", "r": 4, "c": 0, "value": 14}
+{"op": "grid.set", "id": "terms", "r": 4, "c": 1, "value": 2}
+{"op": "grid.set", "id": "terms", "r": 5, "c": 0, "value": 6}
+{"op": "grid.set", "id": "terms", "r": 5, "c": 1, "value": 2}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[0, 0], [3, 10], [8, 18]], "closed": true, "state": "rejected"}
+{"op": "grid.set", "id": "terms", "r": 0, "c": 2, "value": 54}
+{"op": "grid.set", "id": "terms", "r": 0, "c": 3, "value": 80}
+{"op": "grid.set", "id": "terms", "r": 0, "c": 4, "value": -26}
+{"op": "grid.set", "id": "terms", "r": 0, "c": 5, "value": -26}
+{"op": "var", "name": "twice the area", "value": -26}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[0, 0], [8, 18], [15, 16]], "closed": true, "state": "rejected"}
+{"op": "grid.set", "id": "terms", "r": 1, "c": 2, "value": 128}
+{"op": "grid.set", "id": "terms", "r": 1, "c": 3, "value": 270}
+{"op": "grid.set", "id": "terms", "r": 1, "c": 4, "value": -142}
+{"op": "grid.set", "id": "terms", "r": 1, "c": 5, "value": -168}
+{"op": "var", "name": "twice the area", "value": -168}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[0, 0], [15, 16], [18, 8]], "closed": true, "state": "rejected"}
+{"op": "grid.set", "id": "terms", "r": 2, "c": 2, "value": 120}
+{"op": "grid.set", "id": "terms", "r": 2, "c": 3, "value": 288}
+{"op": "grid.set", "id": "terms", "r": 2, "c": 4, "value": -168}
+{"op": "grid.set", "id": "terms", "r": 2, "c": 5, "value": -336}
+{"op": "var", "name": "twice the area", "value": -336}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[0, 0], [18, 8], [14, 2]], "closed": true, "state": "rejected"}
+{"op": "grid.set", "id": "terms", "r": 3, "c": 2, "value": 36}
+{"op": "grid.set", "id": "terms", "r": 3, "c": 3, "value": 112}
+{"op": "grid.set", "id": "terms", "r": 3, "c": 4, "value": -76}
+{"op": "grid.set", "id": "terms", "r": 3, "c": 5, "value": -412}
+{"op": "var", "name": "twice the area", "value": -412}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 5}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[0, 0], [14, 2], [6, 2]], "closed": true, "state": "done"}
+{"op": "grid.set", "id": "terms", "r": 4, "c": 2, "value": 28}
+{"op": "grid.set", "id": "terms", "r": 4, "c": 3, "value": 12}
+{"op": "grid.set", "id": "terms", "r": 4, "c": 4, "value": 16}
+{"op": "grid.set", "id": "terms", "r": 4, "c": 5, "value": -396}
+{"op": "var", "name": "twice the area", "value": -396}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 0}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[0, 0], [6, 2], [3, 10]], "closed": true, "state": "done"}
+{"op": "grid.set", "id": "terms", "r": 5, "c": 2, "value": 60}
+{"op": "grid.set", "id": "terms", "r": 5, "c": 3, "value": 6}
+{"op": "grid.set", "id": "terms", "r": 5, "c": 4, "value": 54}
+{"op": "grid.set", "id": "terms", "r": 5, "c": 5, "value": -342}
+{"op": "var", "name": "twice the area", "value": -342}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "area", "value": 171.0}
+{"op": "var", "name": "orientation", "value": "clockwise"}
