@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/convolution",
+  "title": "Convolution",
+  "module": "N",
+  "tier": 2,
+  "summary": "Slide a small grid of weights over an image and write, for each position, the sum of weight times pixel.",
+  "complexity": {
+    "best": "O(H · W · k²)",
+    "average": "O(H · W · k²)",
+    "worst": "O(H · W · k²)",
+    "space": "O(H · W) for the output"
+  },
+  "inputs": [
+    {
+      "id": "vertical-edge",
+      "title": "A vertical edge detector on a jagged edge"
+    },
+    {
+      "id": "blur",
+      "title": "A box blur: each pixel is smeared over nine outputs"
+    },
+    {
+      "id": "stride-two",
+      "title": "Stride 2: half the stops, a smaller output"
+    },
+    {
+      "id": "padded",
+      "title": "Padding 1: the output keeps the image's size"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/convolution.py",
+    "cpp": "impl/cpp/topics/machine_learning/convolution.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Convolution.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Convolution.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/naive-bayes",
+  "title": "Naive Bayes",
+  "module": "N",
+  "tier": 2,
+  "summary": "Count how often each feature value occurs with each class, then score a new example by multiplying those frequencies as if the features were independent.",
+  "complexity": {
+    "best": "O(n · d) to train, O(c · d) per query",
+    "average": "O(n · d) to train, O(c · d) per query",
+    "worst": "O(n · d) to train, O(c · d) per query",
+    "space": "O(c · v) counts"
+  },
+  "inputs": [
+    {
+      "id": "weather",
+      "title": "Fourteen days of weather: play or not?"
+    },
+    {
+      "id": "zero-count",
+      "title": "No smoothing: one zero rules a class out"
+    },
+    {
+      "id": "smoothed",
+      "title": "The same mail with smoothing: the answer flips"
+    },
+    {
+      "id": "prior-decides",
+      "title": "The evidence says flu, the prior says cold"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/naive_bayes.py",
+    "cpp": "impl/cpp/topics/machine_learning/naive_bayes.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/NaiveBayes.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/NaiveBayes.java"
+  }
+}

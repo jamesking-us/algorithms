@@ -1,0 +1,156 @@
+{"trace": 1, "topic": "machine-learning/naive-bayes", "input": "weather"}
+{"op": "grid.new", "id": "counts", "rows": 11, "cols": 2, "walls": [], "values": null, "row_labels": ["all", "sunny", "dull", "rainy", "hot", "mild", "cool", "humid", "dry", "calm", "windy"], "col_labels": ["yes", "no"]}
+{"op": "var", "name": "smoothing", "value": 1}
+{"op": "note", "text": "Count the examples: how often does each value occur with each class?"}
+{"op": "note", "text": "Example 1 (no): sunny, hot, humid, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 1, "value": 1}
+{"op": "note", "text": "Example 2 (no): sunny, hot, humid, windy"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 10, "c": 1, "value": 1}
+{"op": "note", "text": "Example 3 (yes): dull, hot, humid, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 0, "value": 1}
+{"op": "note", "text": "Example 4 (yes): rainy, mild, humid, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 0, "value": 2}
+{"op": "note", "text": "Example 5 (yes): rainy, cool, dry, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 0, "value": 3}
+{"op": "note", "text": "Example 6 (no): rainy, cool, dry, windy"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 10, "c": 1, "value": 2}
+{"op": "note", "text": "Example 7 (yes): dull, cool, dry, windy"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 10, "c": 0, "value": 1}
+{"op": "note", "text": "Example 8 (no): sunny, mild, humid, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 1, "value": 2}
+{"op": "note", "text": "Example 9 (yes): sunny, cool, dry, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 0, "value": 4}
+{"op": "note", "text": "Example 10 (yes): rainy, mild, dry, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 0, "value": 5}
+{"op": "note", "text": "Example 11 (yes): sunny, mild, dry, windy"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 7}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 0, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 10, "c": 0, "value": 2}
+{"op": "note", "text": "Example 12 (yes): dull, mild, humid, windy"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 8}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 10, "c": 0, "value": 3}
+{"op": "note", "text": "Example 13 (yes): dull, hot, dry, calm"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 9}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 0, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 9, "c": 0, "value": 6}
+{"op": "note", "text": "Example 14 (no): rainy, mild, humid, windy"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 1, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 10, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 1, "value": 0}
+{"op": "note", "text": "Classify: sunny, cool, humid, windy"}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "log score for yes", "value": -0.4418327522790391}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.25}
+{"op": "var", "name": "log score for yes", "value": -1.8281271133989296}
+{"op": "grid.get", "id": "counts", "r": 6, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.3333333333333333}
+{"op": "var", "name": "log score for yes", "value": -2.9267394020670396}
+{"op": "grid.get", "id": "counts", "r": 7, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.36363636363636365}
+{"op": "var", "name": "log score for yes", "value": -3.9383403137455195}
+{"op": "grid.get", "id": "counts", "r": 10, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.36363636363636365}
+{"op": "var", "name": "log score for yes", "value": -4.949941225423999}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 1}
+{"op": "var", "name": "log score for no", "value": -1.0296194171811583}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.5}
+{"op": "var", "name": "log score for no", "value": -1.7227665977411037}
+{"op": "grid.get", "id": "counts", "r": 6, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.25}
+{"op": "var", "name": "log score for no", "value": -3.1090609588609945}
+{"op": "grid.get", "id": "counts", "r": 7, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.7142857142857143}
+{"op": "var", "name": "log score for no", "value": -3.4455331954822075}
+{"op": "grid.get", "id": "counts", "r": 10, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.5714285714285714}
+{"op": "var", "name": "log score for no", "value": -4.00514898341763}
+{"op": "var", "name": "P(yes)", "value": 0.2799333492025709}
+{"op": "var", "name": "P(no)", "value": 0.7200666507974292}
+{"op": "var", "name": "answer", "value": "no"}
+{"op": "grid.mark", "id": "counts", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "counts", "r": 0, "c": 1, "state": "idle"}
+{"op": "note", "text": "Classify: dull, mild, dry, calm"}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "log score for yes", "value": -0.4418327522790391}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.4166666666666667}
+{"op": "var", "name": "log score for yes", "value": -1.317301489632939}
+{"op": "grid.get", "id": "counts", "r": 5, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.4166666666666667}
+{"op": "var", "name": "log score for yes", "value": -2.1927702269868385}
+{"op": "grid.get", "id": "counts", "r": 8, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.6363636363636364}
+{"op": "var", "name": "log score for yes", "value": -2.6447553507298958}
+{"op": "grid.get", "id": "counts", "r": 9, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.6363636363636364}
+{"op": "var", "name": "log score for yes", "value": -3.096740474472953}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 1}
+{"op": "var", "name": "log score for no", "value": -1.0296194171811583}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.125}
+{"op": "var", "name": "log score for no", "value": -3.109060958860994}
+{"op": "grid.get", "id": "counts", "r": 5, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.375}
+{"op": "var", "name": "log score for no", "value": -4.089890211872721}
+{"op": "grid.get", "id": "counts", "r": 8, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.2857142857142857}
+{"op": "var", "name": "log score for no", "value": -5.342653180368089}
+{"op": "grid.get", "id": "counts", "r": 9, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.42857142857142855}
+{"op": "var", "name": "log score for no", "value": -6.189951040755292}
+{"op": "var", "name": "P(yes)", "value": 0.9566118172038727}
+{"op": "var", "name": "P(no)", "value": 0.0433881827961273}
+{"op": "var", "name": "answer", "value": "yes"}
+{"op": "grid.mark", "id": "counts", "r": 0, "c": 0, "state": "done"}

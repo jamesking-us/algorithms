@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/dbscan",
+  "title": "DBSCAN",
+  "module": "N",
+  "tier": 3,
+  "summary": "Call a point a core point if enough others lie within a fixed distance, grow each cluster from core point to core point, and leave what no cluster reaches as noise.",
+  "complexity": {
+    "best": "O(n log n) with a spatial index",
+    "average": "O(n log n) with a spatial index",
+    "worst": "O(n²)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "two-blobs",
+      "title": "Two blobs, their fringes and three stray points"
+    },
+    {
+      "id": "ring",
+      "title": "A ring around a blob: two clusters no centroid could separate"
+    },
+    {
+      "id": "eps-too-small",
+      "title": "A radius too small: everything is noise"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/dbscan.py",
+    "cpp": "impl/cpp/topics/machine_learning/dbscan.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Dbscan.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Dbscan.java"
+  }
+}
