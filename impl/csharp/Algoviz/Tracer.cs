@@ -195,6 +195,13 @@ public sealed class TracedArray
     public void Pointer(string name, int i, [CallerLineNumber] int line = 0) =>
         _t.Emit("array.pointer", line, ("id", _id), ("name", name), ("i", i));
 
+    /// <summary>Say how much of the array is in use: slots from size on are empty, and slots from capacity on do not exist.</summary>
+    public void Extent(int size, int capacity, [CallerLineNumber] int line = 0) =>
+        _t.Emit("array.extent", line, ("id", _id), ("size", size), ("capacity", capacity));
+
+    /// <summary>Element <paramref name="i"/>, untraced.</summary>
+    public int Peek(int i) => _a[i];
+
     /// <summary>The current contents, untraced.</summary>
     public int[] ToArray() => (int[])_a.Clone();
 }

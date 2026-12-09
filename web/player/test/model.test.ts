@@ -90,3 +90,17 @@ suite('heap layout', () => {
     expect((state.structures.a as ArrayState).layout).toBe('bars');
   });
 });
+
+suite('array extent', () => {
+  test('starts as the whole array and follows the trace', () => {
+    const state = emptyState();
+    const step = (event: Record<string, unknown>) => apply(state, event as unknown as TraceEvent);
+    step({ op: 'array.new', id: 'a', values: [0, 0, 0, 0] });
+    const a = state.structures.a as ArrayState;
+    expect([a.size, a.capacity]).toEqual([4, 4]);
+    step({ op: 'array.extent', id: 'a', size: 1, capacity: 2 });
+    expect([a.size, a.capacity]).toEqual([1, 2]);
+    expect(describe({ op: 'array.extent', id: 'a', size: 1, capacity: 2 }, state, state)).toBe('A uses 1 of its 2 slots');
+    expect(describe({ op: 'array.extent', id: 'a', size: 0, capacity: 0 }, state, state)).toBe('A has no storage');
+  });
+});

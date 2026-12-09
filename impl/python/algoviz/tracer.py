@@ -178,6 +178,14 @@ class TracedArray:
         """Show a named index pointer. -1 removes it."""
         self._t.emit("array.pointer", id=self._id, name=name, i=i)
 
+    def extent(self, size: int, capacity: int) -> None:
+        """Say how much of the array is in use: slots from `size` on are empty, and slots from `capacity` on do not exist."""
+        self._t.emit("array.extent", id=self._id, size=size, capacity=capacity)
+
+    def peek(self, i: int) -> int:
+        """Element `i`, untraced."""
+        return self._a[i]
+
     def to_list(self) -> list[int]:
         """The current contents, untraced."""
         return list(self._a)

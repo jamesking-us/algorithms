@@ -171,6 +171,15 @@ class TracedArray {
     t_->emit("array.pointer", {{"id", id_}, {"name", name}, {"i", i}}, at);
   }
 
+  // Say how much of the array is in use: slots from `size` on are empty, and slots from
+  // `capacity` on do not exist.
+  void extent(int size, int capacity, Where at = Where::current()) {
+    t_->emit("array.extent", {{"id", id_}, {"size", size}, {"capacity", capacity}}, at);
+  }
+
+  // Element i, untraced.
+  int peek(int i) const { return a_[static_cast<std::size_t>(i)]; }
+
   // The current contents, untraced.
   const std::vector<int>& to_vector() const { return a_; }
 

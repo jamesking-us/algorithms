@@ -311,3 +311,65 @@ def test_lru_cache_matches_an_ordered_dict(capacity, buckets, operations):
             for i in range(cache.table.size(bucket)):
                 assert cache.node_at[bucket][i].peek() == cache.table.peek_key(bucket, i)
                 assert cache.table.peek_key(bucket, i) % cache.table.count() == bucket
+
+
+# -- Dynamic array ---------------------------------------------------------------------
+
+from topics.linear.dynamic_array import DynamicArray, largest_capacity  # noqa: E402
+
+growth = st.one_of(
+    st.tuples(st.integers(2, 3), st.just(0)),  # multiply the capacity
+    st.tuples(st.just(0), st.integers(1, 3)),  # add a fixed number of slots
+)
+dynamic_operations = st.lists(
+    st.one_of(
+        st.tuples(st.just("append"), st.integers(0, 99)),
+        st.tuples(st.just("pop")),
+        st.tuples(st.just("get"), st.integers(0, 40)),
+    ),
+    max_size=60,
+)
+
+
+@given(st.integers(1, 4), growth, st.sampled_from([0, 2, 4]), dynamic_operations)
+def test_dynamic_array_matches_a_python_list(capacity, growth, shrink_at, operations):
+    factor, add = growth
+    operations = [list(operation) for operation in operations]
+    largest = largest_capacity(operations, capacity, factor, add, shrink_at)
+    items = DynamicArray(Tracer.none(), capacity, factor, add, shrink_at, largest)
+    model: list[int] = []
+    for name, *args in operations:
+        if name == "append":
+            items.append(args[0])
+            model.append(args[0])
+        elif name == "pop":
+            if model:
+                assert items.pop() == model.pop()
+        elif args[0] < len(model):
+            assert items.get(args[0]) == model[args[0]]
+        assert items.to_list() == model
+        assert items.size == len(model) <= items.capacity <= largest
+        assert items.capacity >= 1
+
+
+@given(st.integers(1, 200))
+def test_doubling_copies_fewer_than_twice_the_appends(count):
+    operations = [["append", i] for i in range(count)]
+    items = DynamicArray(Tracer.none(), 1, 2, 0, 0, largest_capacity(operations, 1, 2, 0, 0))
+    for _, value in operations:
+        items.append(value)
+    assert items.copies < 2 * count
+
+
+@given(st.integers(2, 60), st.integers(0, 200))
+def test_shrinking_at_a_quarter_never_thrashes(count, extra):
+    # Fill, then alternate pop and append at the boundary: no further move may happen.
+    operations = [["append", i] for i in range(count)] + [["pop"], ["append", 0]] * extra
+    items = DynamicArray(Tracer.none(), 1, 2, 0, 4, largest_capacity(operations, 1, 2, 0, 4))
+    for i in range(count):
+        items.append(i)
+    before = items.copies
+    for _ in range(extra):
+        items.pop()
+        items.append(0)
+    assert items.copies - before <= count

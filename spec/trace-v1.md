@@ -110,6 +110,7 @@ An array of integers.
 | `array.mark` | `id`, `i`, `state` | Element `i` has this state until marked again. |
 | `array.range` | `id`, `name`, `lo`, `hi` | The named inclusive range is now `lo..hi`. `lo > hi` removes it. |
 | `array.pointer` | `id`, `name`, `i` | The named index pointer is at `i`. `-1` removes it. |
+| `array.extent` | `id`, `size`, `capacity` | Elements from `size` on hold nothing and are drawn as empty slots. Elements from `capacity` on do not exist and are not drawn. Until this event, both are the array's length. An `array.set` to slot `size` fills it: `size` grows by one. |
 
 An array with `layout: "heap"` is also drawn as a complete binary tree, in which element
 `i` sits over elements `2i+1` and `2i+2`. A range named `heap` says which elements are in

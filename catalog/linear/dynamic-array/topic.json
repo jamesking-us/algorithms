@@ -1,0 +1,37 @@
+{
+  "id": "linear/dynamic-array",
+  "title": "Dynamic array",
+  "module": "A",
+  "tier": 1,
+  "summary": "An array that grows: when its block of memory is full it moves to a block twice the size, which keeps the average cost of an append constant.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) amortised",
+    "worst": "O(n) for one append",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "doubling",
+      "title": "Doubling: 12 appends, 15 copies"
+    },
+    {
+      "id": "add-two",
+      "title": "Adding 2 slots each time: 12 appends, 30 copies"
+    },
+    {
+      "id": "shrink",
+      "title": "Shrinking when a quarter full"
+    },
+    {
+      "id": "thrash",
+      "title": "Shrinking when half full: thrashing"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/dynamic_array.py",
+    "cpp": "impl/cpp/topics/linear/dynamic_array.cpp",
+    "csharp": "impl/csharp/Topics/Linear/DynamicArray.cs",
+    "java": "impl/java/src/main/java/topics/linear/DynamicArray.java"
+  }
+}

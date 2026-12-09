@@ -153,6 +153,11 @@ export function describe(e: TraceEvent, before: State, after: State): string {
         : `The ${e.name} is positions ${e.lo} to ${e.hi}`;
     case 'array.pointer':
       return e.i < 0 ? `Drop pointer ${e.name}` : `Move ${e.name} to position ${e.i}`;
+    case 'array.extent': {
+      if (e.capacity === 0) return `${capital(e.id)} has no storage`;
+      const slots = `${e.capacity} slot${e.capacity === 1 ? '' : 's'}`;
+      return e.size === 0 ? `${capital(e.id)} has ${slots}, all empty` : `${capital(e.id)} uses ${e.size} of its ${slots}`;
+    }
 
     case 'pegs.new':
       return `Start with ${e.discs} disc${e.discs === 1 ? '' : 's'} on peg ${e.pegs[0]}`;

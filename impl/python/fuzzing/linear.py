@@ -105,3 +105,26 @@ def cache_operations(prng: Prng) -> dict:
         else:
             operations.append(["put", prng.next_int(8), prng.next_int(100)])
     return {"capacity": 1 + prng.next_int(4), "buckets": 1 + prng.next_int(6), "operations": operations}
+
+
+@generator("linear/dynamic-array")
+def dynamic_array_operations(prng: Prng) -> dict:
+    """Appends, pops and reads on a small block that grows by a factor or by a fixed step, and may shrink."""
+    by_factor = prng.next_int(3) > 0
+    names = ["append", "append", "append", "pop", "pop", "get"]
+    operations = []
+    for _ in range(prng.next_int(24)):
+        name = names[prng.next_int(len(names))]
+        if name == "append":
+            operations.append([name, prng.next_int(20)])
+        elif name == "get":
+            operations.append([name, prng.next_int(10)])
+        else:
+            operations.append([name])
+    return {
+        "capacity": 1 + prng.next_int(4),
+        "factor": 2 + prng.next_int(2) if by_factor else 0,
+        "add": 0 if by_factor else 1 + prng.next_int(3),
+        "shrink_at": [0, 2, 4][prng.next_int(3)],
+        "operations": operations,
+    }

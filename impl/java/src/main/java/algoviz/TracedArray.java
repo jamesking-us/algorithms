@@ -55,6 +55,16 @@ public final class TracedArray {
         t.emit("array.pointer", "id", id, "name", name, "i", i);
     }
 
+    /** Say how much of the array is in use: slots from size on are empty, and slots from capacity on do not exist. */
+    public void extent(int size, int capacity) {
+        t.emit("array.extent", "id", id, "size", size, "capacity", capacity);
+    }
+
+    /** Element i, untraced. */
+    public int peek(int i) {
+        return a[i];
+    }
+
     /** The current contents, untraced. */
     public int[] toArray() {
         return a.clone();

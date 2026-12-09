@@ -27,7 +27,7 @@ import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './tr
 /** Milliseconds each kind of event stays on screen at 1x speed. */
 const DURATIONS: Record<string, number> = {
   'array.compare': 520, 'array.swap': 640, 'array.set': 520, 'array.get': 400,
-  'array.mark': 340, 'array.range': 300, 'array.pointer': 340,
+  'array.mark': 340, 'array.range': 300, 'array.pointer': 340, 'array.extent': 420,
   'graph.inspect': 560, 'graph.node': 440, 'graph.edge': 400, 'graph.value': 340,
   'grid.inspect': 300, 'grid.get': 420, 'grid.set': 460, 'grid.mark': 300,
   'plane.field': 1400, 'plane.add': 420, 'plane.move': 520, 'plane.remove': 520, 'plane.mark': 300,
@@ -42,7 +42,7 @@ const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
 
 /** Events that only annotate the picture. Lines that emit nothing else are instrumentation. */
 const ANNOTATIONS = new Set([
-  'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer',
+  'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer', 'array.extent',
   'graph.node', 'graph.edge', 'graph.value', 'grid.mark', 'nodes.mark', 'nodes.note', 'nodes.pointer', 'nodes.drop', 'buckets.mark',
   'plane.mark', 'plane.probe', 'plane.pair', 'plane.path', 'plane.extend', 'plane.field', 'plot.add',
   'net.weights', 'net.activate', 'net.error', 'net.clear',

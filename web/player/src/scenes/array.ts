@@ -46,6 +46,8 @@ interface Bar {
   glow: number;
   opacity: number;
   target: { x: number; height: number; lift: number; glow: number; opacity: number; color: THREE.Color };
+  /** Whether the bar's value is shown. An empty slot has none. */
+  labelled: boolean;
   seen: boolean;
 }
 
@@ -183,6 +185,18 @@ export class ArrayView implements SceneView {
           target.glow = 1.1;
         }
       }
+      // A slot past the values in use is a low, empty tile; one past the capacity is not there at all.
+      bar.labelled = i < a.size;
+      if (i >= a.size) {
+        const touched = mine !== null && (mine.i === i || mine.j === i);
+        target.height = 0.16;
+        target.opacity = i >= a.capacity ? 0 : touched ? 0.9 : 0.4;
+        if (!touched) {
+          target.color.set(theme.idleLow);
+          target.glow = 0.04;
+        }
+        target.lift = 0;
+      }
       setText(bar.value, String(item.value));
     });
     for (const [key, bar] of this.bars) {
@@ -198,8 +212,8 @@ export class ArrayView implements SceneView {
     this.syncRanges(a);
     this.syncPointers(a);
     const dense = this.n > 40;
-    for (const index of this.indices) index.element.classList.toggle('ap-hidden', dense);
-    for (const bar of this.bars.values()) bar.value.element.classList.toggle('ap-hidden', dense);
+    this.indices.forEach((index, i) => index.element.classList.toggle('ap-hidden', dense || i >= a.capacity));
+    for (const bar of this.bars.values()) bar.value.element.classList.toggle('ap-hidden', dense || !bar.labelled);
   }
 
   private createBar(x: number, height: number): Bar {
@@ -220,7 +234,7 @@ export class ArrayView implements SceneView {
     const value = label('ap-value');
     this.group.add(mesh, mirror, value);
     return {
-      mesh, mirror, value, x, height, lift: 0, glow: 0, opacity: 1, seen: true,
+      mesh, mirror, value, x, height, lift: 0, glow: 0, opacity: 1, seen: true, labelled: true,
       target: { x, height, lift: 0, glow: 0, opacity: 1, color: new THREE.Color() },
     };
   }

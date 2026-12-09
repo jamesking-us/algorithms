@@ -38,6 +38,9 @@ export interface ArrayState {
   layout: 'bars' | 'heap';
   /** Heap layout: how many elements, counted from the front, are in the tree. */
   heap: number;
+  /** Elements from `size` on are empty slots; elements from `capacity` on do not exist. */
+  size: number;
+  capacity: number;
 }
 
 export interface GraphNode {
@@ -176,6 +179,8 @@ export function apply(state: State, e: TraceEvent): void {
         max: values.length ? Math.max(...values) : 0,
         layout: e.layout === 'heap' ? 'heap' : 'bars',
         heap: values.length,
+        size: values.length,
+        capacity: values.length,
       };
       break;
     }
@@ -186,6 +191,8 @@ export function apply(state: State, e: TraceEvent): void {
       count(state, 'comparisons');
       break;
     case 'array.set':
+      // Writing into the first empty slot fills it.
+      if (s?.kind === 'array' && e.i === s.size && e.i < s.capacity) s.size = e.i + 1;
       if (s?.kind === 'array') {
         s.items[e.i] = { key: s.items[e.i].key, value: e.value };
         s.min = Math.min(s.min, e.value);
@@ -207,6 +214,12 @@ export function apply(state: State, e: TraceEvent): void {
         if (e.lo > e.hi) delete s.ranges[e.name];
         else s.ranges[e.name] = { lo: e.lo, hi: e.hi };
         if (e.name === 'heap') s.heap = e.lo > e.hi ? 0 : e.hi + 1;
+      }
+      break;
+    case 'array.extent':
+      if (s?.kind === 'array') {
+        s.size = e.size;
+        s.capacity = e.capacity;
       }
       break;
     case 'array.pointer':

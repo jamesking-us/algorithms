@@ -93,6 +93,8 @@ for the size.
 | `a.mark(i, state)` | a persistent mark | |
 | `a.range(name, lo, hi)` | a named inclusive range; `lo > hi` removes it | |
 | `a.pointer(name, i)` | a named index pointer; `-1` removes it | |
+| `a.extent(size, capacity)` | how much is in use: slots from `size` on are drawn empty, slots from `capacity` on not at all; a `set` into the first empty slot fills it | |
+| `a.peek(i)` | nothing | the value |
 
 `t.array("a", values, "heap")` (`layout="heap"` in Python) also draws the array as the
 binary tree a heap stores in it: element `i` over elements `2i+1` and `2i+2`. Keep a range
