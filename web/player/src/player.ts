@@ -14,6 +14,8 @@ import { BucketsView } from './scenes/buckets';
 import { GraphView } from './scenes/graph';
 import { GridView } from './scenes/grid';
 import { NodesView } from './scenes/nodes';
+import { PlaneView } from './scenes/plane';
+import { PlotView } from './scenes/plot';
 import { Stage, type SceneView } from './stage';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
@@ -24,6 +26,8 @@ const DURATIONS: Record<string, number> = {
   'array.mark': 340, 'array.range': 300, 'array.pointer': 340,
   'graph.inspect': 560, 'graph.node': 440, 'graph.edge': 400, 'graph.value': 340,
   'grid.inspect': 300, 'grid.get': 420, 'grid.set': 460, 'grid.mark': 300,
+  'plane.field': 1400, 'plane.add': 420, 'plane.move': 520, 'plane.remove': 520, 'plane.mark': 300,
+  'plane.probe': 340, 'plane.pair': 480, 'plane.group': 320, 'plane.path': 520, 'plane.extend': 380, 'plot.add': 300,
   call: 320, return: 240, var: 280, note: 1100,
 };
 const DEFAULT_DURATION = 420;
@@ -33,6 +37,7 @@ const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
 const ANNOTATIONS = new Set([
   'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer',
   'graph.node', 'graph.edge', 'graph.value', 'grid.mark', 'nodes.mark', 'nodes.pointer', 'nodes.drop', 'buckets.mark',
+  'plane.mark', 'plane.probe', 'plane.pair', 'plane.path', 'plane.extend', 'plane.field', 'plot.add',
 ]);
 
 const ICONS = {
@@ -220,6 +225,8 @@ export class AlgoPlayer extends HTMLElement {
       else if (structure.kind === 'grid') this.views.push({ id, view: new GridView(structure) });
       else if (structure.kind === 'buckets') this.views.push({ id, view: new BucketsView(structure) });
       else if (structure.kind === 'nodes') this.views.push({ id, view: new NodesView(structure) });
+      else if (structure.kind === 'plane') this.views.push({ id, view: new PlaneView(structure) });
+      else if (structure.kind === 'plot') this.views.push({ id, view: new PlotView(structure) });
     }
     this.stage.setViews(this.views.map((v) => v.view));
     this.tray = new Tray(this.el.tray, final, bundle.events.some((e) => e.op === 'call'));

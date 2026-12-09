@@ -83,6 +83,16 @@ public final class Tracer {
         return new TracedNodes(this, id, layout);
     }
 
+    /** Points in two dimensions. {@code spec} gives x_min, x_max, y_min and y_max. */
+    public TracedPlane plane(String id, Json spec) {
+        return new TracedPlane(this, id, spec);
+    }
+
+    /** A line chart with the named series. A label may be null. */
+    public TracedPlot plot(String id, List<String> series, String xLabel, String yLabel) {
+        return new TracedPlot(this, id, series, xLabel, yLabel);
+    }
+
     public TracedQueue queue(String id) {
         return new TracedQueue(this, id, null);
     }

@@ -1,0 +1,185 @@
+// State for points in a plane and for line charts, and the events that change them.
+
+import type { TraceEvent } from './trace';
+
+export interface PlanePoint {
+  id: number;
+  x: number;
+  y: number;
+  label: string | null;
+  shape: string;
+  state: string | null;
+  group: number | null;
+}
+
+export interface PlanePath {
+  points: [number, number][];
+  closed: boolean;
+  state: string | null;
+  /** Goes up each time the path changes, so a view can tell without comparing positions. */
+  revision: number;
+}
+
+export interface PlaneField {
+  cols: number;
+  rows: number;
+  /** Row-major from (xMin, yMin), x varying fastest. */
+  values: number[];
+  relief: boolean;
+  min: number;
+  max: number;
+  revision: number;
+}
+
+export interface PlaneState {
+  kind: 'plane';
+  id: string;
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+  xLabel: string | null;
+  yLabel: string | null;
+  field: PlaneField | null;
+  /** The points there are now, in the order they were added. */
+  points: PlanePoint[];
+  paths: Record<string, PlanePath>;
+  revisions: number;
+}
+
+export interface PlotSeries {
+  name: string;
+  points: [number, number][];
+}
+
+export interface PlotState {
+  kind: 'plot';
+  id: string;
+  xLabel: string | null;
+  yLabel: string | null;
+  series: PlotSeries[];
+  /** The smallest box holding every point so far, or null while there are none. */
+  extent: { xMin: number; xMax: number; yMin: number; yMax: number } | null;
+}
+
+export function emptyPlane(e: TraceEvent): PlaneState {
+  return {
+    kind: 'plane',
+    id: e.id,
+    xMin: e.x_min,
+    xMax: e.x_max,
+    yMin: e.y_min,
+    yMax: e.y_max,
+    xLabel: e.x_label ?? null,
+    yLabel: e.y_label ?? null,
+    field: null,
+    points: [],
+    paths: {},
+    revisions: 0,
+  };
+}
+
+export function emptyPlot(e: TraceEvent): PlotState {
+  return {
+    kind: 'plot',
+    id: e.id,
+    xLabel: e.x_label ?? null,
+    yLabel: e.y_label ?? null,
+    series: (e.series as string[]).map((name) => ({ name, points: [] })),
+    extent: null,
+  };
+}
+
+export function findPoint(s: PlaneState, id: number): PlanePoint | undefined {
+  return s.points.find((p) => p.id === id);
+}
+
+/** The field's value at a position, interpolated between the four lattice points around it. */
+export function fieldAt(s: PlaneState, x: number, y: number): number {
+  const f = s.field;
+  if (!f) return 0;
+  const u = Math.max(0, Math.min(1, (x - s.xMin) / (s.xMax - s.xMin || 1))) * (f.cols - 1);
+  const v = Math.max(0, Math.min(1, (y - s.yMin) / (s.yMax - s.yMin || 1))) * (f.rows - 1);
+  const c = Math.min(f.cols - 2, Math.floor(u));
+  const r = Math.min(f.rows - 2, Math.floor(v));
+  const fu = u - c;
+  const fv = v - r;
+  const at = (rr: number, cc: number) => f.values[rr * f.cols + cc];
+  return (
+    at(r, c) * (1 - fu) * (1 - fv) + at(r, c + 1) * fu * (1 - fv) + at(r + 1, c) * (1 - fu) * fv + at(r + 1, c + 1) * fu * fv
+  );
+}
+
+/** Apply a `plane.*` event. Returns the name of the counter it adds to, if any. */
+export function applyPlane(s: PlaneState, e: TraceEvent): string | null {
+  switch (e.op) {
+    case 'plane.field': {
+      const values: number[] = e.values;
+      let min = Infinity;
+      let max = -Infinity;
+      for (const v of values) {
+        if (v < min) min = v;
+        if (v > max) max = v;
+      }
+      s.field = { cols: e.cols, rows: e.rows, values, relief: !!e.relief, min, max, revision: ++s.revisions };
+      return null;
+    }
+    case 'plane.add':
+      s.points.push({ id: e.point, x: e.x, y: e.y, label: e.label ?? null, shape: e.shape ?? 'dot', state: null, group: null });
+      return null;
+    case 'plane.move': {
+      const p = findPoint(s, e.point);
+      if (p) {
+        p.x = e.x;
+        p.y = e.y;
+      }
+      return null;
+    }
+    case 'plane.remove': {
+      const gone = new Set<number>(e.points);
+      s.points = s.points.filter((p) => !gone.has(p.id));
+      return null;
+    }
+    case 'plane.mark':
+      for (const id of e.points as number[]) {
+        const p = findPoint(s, id);
+        if (p) p.state = e.state === 'idle' ? null : e.state;
+      }
+      return null;
+    case 'plane.group': {
+      const p = findPoint(s, e.point);
+      if (p) p.group = e.group ?? null;
+      return null;
+    }
+    case 'plane.probe':
+      return 'evaluations';
+    case 'plane.path':
+      if ((e.points as unknown[]).length === 0) delete s.paths[e.name];
+      else s.paths[e.name] = { points: e.points, closed: !!e.closed, state: e.state ?? null, revision: ++s.revisions };
+      return null;
+    case 'plane.extend': {
+      const path = s.paths[e.name] ?? { points: [], closed: false, state: null, revision: 0 };
+      // A new array, so that states cloned earlier keep the path as it was then.
+      s.paths[e.name] = { ...path, points: [...path.points, [e.x, e.y]], revision: ++s.revisions };
+      return null;
+    }
+  }
+  return null;
+}
+
+export function applyPlot(s: PlotState, e: TraceEvent): void {
+  if (e.op !== 'plot.add') return;
+  const series = s.series.find((candidate) => candidate.name === e.series);
+  if (!series) return;
+  series.points.push([e.x, e.y]);
+  const box = s.extent;
+  s.extent = box
+    ? { xMin: Math.min(box.xMin, e.x), xMax: Math.max(box.xMax, e.x), yMin: Math.min(box.yMin, e.y), yMax: Math.max(box.yMax, e.y) }
+    : { xMin: e.x, xMax: e.x, yMin: e.y, yMax: e.y };
+}
+
+/** A number for a caption: integers as they are, others to four significant figures. */
+export function formatNumber(value: unknown): string {
+  if (typeof value !== 'number' || Number.isInteger(value)) return String(value);
+  return String(parseFloat(value.toPrecision(4)));
+}

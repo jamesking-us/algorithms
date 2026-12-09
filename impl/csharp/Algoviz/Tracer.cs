@@ -53,6 +53,13 @@ public sealed class Tracer(TextWriter? output)
     /// <summary>A pool of linked nodes drawn as a "list" or as a "tree".</summary>
     public TracedNodes Nodes(string id, string layout, [CallerLineNumber] int line = 0) => new(this, id, layout, line);
 
+    /// <summary>Points in two dimensions. <paramref name="spec"/> gives x_min, x_max, y_min and y_max.</summary>
+    public TracedPlane Plane(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
+
+    /// <summary>A line chart with the named series.</summary>
+    public TracedPlot Plot(string id, IEnumerable<string> series, string? xLabel = null, string? yLabel = null,
+        [CallerLineNumber] int line = 0) => new(this, id, series, xLabel, yLabel, line);
+
     public TracedQueue Queue(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
 
     public TracedStack Stack(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
@@ -393,6 +400,127 @@ public sealed class TracedQueue
         _t.Emit("seq.pop_front", line, ("id", _id));
         return value;
     }
+}
+
+/// <summary>Points in two dimensions, optionally over a scalar field such as a fitness landscape.</summary>
+public sealed class TracedPlane
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly List<double> _x = [];
+    private readonly List<double> _y = [];
+
+    internal TracedPlane(Tracer t, string id, JsonElement spec, int line)
+    {
+        (_t, _id) = (t, id);
+        XMin = spec.GetProperty("x_min").GetDouble();
+        XMax = spec.GetProperty("x_max").GetDouble();
+        YMin = spec.GetProperty("y_min").GetDouble();
+        YMax = spec.GetProperty("y_max").GetDouble();
+        _t.Emit("plane.new", line, ("id", id), ("x_min", XMin), ("x_max", XMax), ("y_min", YMin), ("y_max", YMax),
+            ("x_label", Label(spec, "x_label")), ("y_label", Label(spec, "y_label")));
+    }
+
+    private static string? Label(JsonElement spec, string name) =>
+        spec.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+
+    public double XMin { get; }
+
+    public double XMax { get; }
+
+    public double YMin { get; }
+
+    public double YMax { get; }
+
+    /// <summary>Show the function f(x, y) over the plane, sampled on a cols-by-rows lattice.</summary>
+    public void SetField(int cols, int rows, Func<double, double, double> f, bool relief = false,
+        [CallerLineNumber] int line = 0)
+    {
+        var values = new double[cols * rows];
+        for (int r = 0; r < rows; r++)
+        {
+            double y = YMin + (YMax - YMin) * r / (rows - 1);
+            for (int c = 0; c < cols; c++)
+            {
+                double x = XMin + (XMax - XMin) * c / (cols - 1);
+                values[r * cols + c] = f(x, y);
+            }
+        }
+        _t.Emit("plane.field", line, ("id", _id), ("cols", cols), ("rows", rows), ("values", values), ("relief", relief));
+    }
+
+    /// <summary>Add a point and return its number. The shape is "dot" or "diamond".</summary>
+    public int Add(double x, double y, string? label = null, string shape = "dot", [CallerLineNumber] int line = 0)
+    {
+        _x.Add(x);
+        _y.Add(y);
+        int point = _x.Count - 1;
+        _t.Emit("plane.add", line, ("id", _id), ("point", point), ("x", x), ("y", y), ("label", label), ("shape", shape));
+        return point;
+    }
+
+    public double X(int point) => _x[point];
+
+    public double Y(int point) => _y[point];
+
+    public void Move(int point, double x, double y, [CallerLineNumber] int line = 0)
+    {
+        _x[point] = x;
+        _y[point] = y;
+        _t.Emit("plane.move", line, ("id", _id), ("point", point), ("x", x), ("y", y));
+    }
+
+    public void Remove(int point, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.remove", line, ("id", _id), ("points", new[] { point }));
+
+    /// <summary>Remove several points in one step.</summary>
+    public void RemoveAll(IEnumerable<int> points, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.remove", line, ("id", _id), ("points", points.ToArray()));
+
+    public void Mark(int point, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.mark", line, ("id", _id), ("points", new[] { point }), ("state", state));
+
+    /// <summary>Give several points the same state in one step.</summary>
+    public void MarkAll(IEnumerable<int> points, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.mark", line, ("id", _id), ("points", points.ToArray()), ("state", state));
+
+    /// <summary>Put the point in a numbered group, or in none with null.</summary>
+    public void Group(int point, int? group, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.group", line, ("id", _id), ("point", point), ("group", group));
+
+    /// <summary>Record that the function being optimised was evaluated at the point.</summary>
+    public void Probe(int point, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.probe", line, ("id", _id), ("point", point));
+
+    /// <summary>Record that two points are being compared, measured or combined.</summary>
+    public void Pair(int a, int b, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.pair", line, ("id", _id), ("a", a), ("b", b));
+
+    /// <summary>Draw a named line through the positions, replacing any earlier one of that name.</summary>
+    public void Path(string name, IEnumerable<(double X, double Y)> points, bool closed = false, string? state = null,
+        [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.path", line, ("id", _id), ("name", name),
+            ("points", points.Select(p => new[] { p.X, p.Y }).ToArray()), ("closed", closed), ("state", state));
+
+    /// <summary>Add one more position to the end of a named line.</summary>
+    public void Extend(string name, double x, double y, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plane.extend", line, ("id", _id), ("name", name), ("x", x), ("y", y));
+}
+
+/// <summary>A line chart of numbers the algorithm produces as it runs.</summary>
+public sealed class TracedPlot
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+
+    internal TracedPlot(Tracer t, string id, IEnumerable<string> series, string? xLabel, string? yLabel, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("plot.new", line, ("id", id), ("series", series.ToArray()), ("x_label", xLabel), ("y_label", yLabel));
+    }
+
+    public void Add(string series, double x, double y, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plot.add", line, ("id", _id), ("series", series), ("x", x), ("y", y));
 }
 
 /// <summary>The storage of a hash table: numbered buckets, each a list of (key, value) entries.</summary>

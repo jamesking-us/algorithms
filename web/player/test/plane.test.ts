@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+
+import { apply, emptyState } from '../src/model';
+import { fieldAt, formatNumber, type PlaneState, type PlotState } from '../src/plane';
+import type { TraceEvent } from '../src/trace';
+
+function run(events: TraceEvent[]) {
+  const state = emptyState();
+  for (const event of events) apply(state, event);
+  return state;
+}
+
+const NEW: TraceEvent = { op: 'plane.new', id: 'p', x_min: 0, x_max: 2, y_min: 0, y_max: 1, x_label: null, y_label: null };
+
+describe('plane', () => {
+  it('adds, moves, marks and removes points', () => {
+    const state = run([
+      NEW,
+      { op: 'plane.add', id: 'p', point: 0, x: 0.5, y: 0.5, label: null, shape: 'dot' },
+      { op: 'plane.add', id: 'p', point: 1, x: 1, y: 0.25, label: 'c', shape: 'diamond' },
+      { op: 'plane.add', id: 'p', point: 2, x: 2, y: 1, label: null, shape: 'dot' },
+      { op: 'plane.move', id: 'p', point: 1, x: 1.5, y: 0.75 },
+      { op: 'plane.mark', id: 'p', points: [0, 2], state: 'active' },
+      { op: 'plane.mark', id: 'p', points: [2], state: 'idle' },
+      { op: 'plane.group', id: 'p', point: 1, group: 3 },
+      { op: 'plane.probe', id: 'p', point: 1 },
+      { op: 'plane.remove', id: 'p', points: [0] },
+    ]);
+    const plane = state.structures.p as PlaneState;
+    expect(plane.points.map((point) => point.id)).toEqual([1, 2]);
+    expect(plane.points[0]).toMatchObject({ x: 1.5, y: 0.75, label: 'c', shape: 'diamond', group: 3, state: null });
+    expect(plane.points[1].state).toBeNull();
+    expect(state.counters.evaluations).toBe(1);
+  });
+
+  it('interpolates the field between lattice points', () => {
+    const state = run([NEW, { op: 'plane.field', id: 'p', cols: 3, rows: 2, values: [0, 1, 2, 10, 11, 12], relief: true }]);
+    const plane = state.structures.p as PlaneState;
+    expect(plane.field).toMatchObject({ min: 0, max: 12, relief: true });
+    expect(fieldAt(plane, 0, 0)).toBe(0);
+    expect(fieldAt(plane, 2, 1)).toBe(12);
+    expect(fieldAt(plane, 1, 0.5)).toBeCloseTo(6);
+    expect(fieldAt(plane, 0.5, 0)).toBeCloseTo(0.5);
+    expect(fieldAt(plane, 99, 99)).toBe(12); // positions outside are clamped to the edge
+  });
+
+  it('replaces, extends and removes paths without touching earlier states', () => {
+    const state = run([NEW, { op: 'plane.path', id: 'p', name: 'trail', points: [[0, 0]], closed: false, state: null }]);
+    const before = structuredClone(state);
+    apply(state, { op: 'plane.extend', id: 'p', name: 'trail', x: 1, y: 1 });
+    apply(state, { op: 'plane.extend', id: 'p', name: 'other', x: 2, y: 0 });
+    const plane = state.structures.p as PlaneState;
+    expect(plane.paths.trail.points).toEqual([[0, 0], [1, 1]]);
+    expect(plane.paths.other.points).toEqual([[2, 0]]);
+    expect(plane.paths.trail.revision).toBeGreaterThan((before.structures.p as PlaneState).paths.trail.revision);
+    expect((before.structures.p as PlaneState).paths.trail.points).toEqual([[0, 0]]);
+    apply(state, { op: 'plane.path', id: 'p', name: 'trail', points: [], closed: false, state: null });
+    expect((state.structures.p as PlaneState).paths.trail).toBeUndefined();
+  });
+});
+
+describe('plot', () => {
+  it('collects series and tracks their extent', () => {
+    const state = run([
+      { op: 'plot.new', id: 'c', series: ['best', 'mean'], x_label: 'generation', y_label: null },
+      { op: 'plot.add', id: 'c', series: 'best', x: 0, y: 0.5 },
+      { op: 'plot.add', id: 'c', series: 'mean', x: 0, y: -0.25 },
+      { op: 'plot.add', id: 'c', series: 'best', x: 1, y: 0.75 },
+      { op: 'plot.add', id: 'c', series: 'unknown', x: 9, y: 9 },
+    ]);
+    const plot = state.structures.c as PlotState;
+    expect(plot.series[0].points).toEqual([[0, 0.5], [1, 0.75]]);
+    expect(plot.series[1].points).toEqual([[0, -0.25]]);
+    expect(plot.extent).toEqual({ xMin: 0, xMax: 1, yMin: -0.25, yMax: 0.75 });
+  });
+});
+
+describe('formatNumber', () => {
+  it('keeps integers and shortens everything else to four significant figures', () => {
+    expect(formatNumber(12)).toBe('12');
+    expect(formatNumber(0.70736512)).toBe('0.7074');
+    expect(formatNumber(0.5)).toBe('0.5');
+    expect(formatNumber(1234.5678)).toBe('1235');
+    expect(formatNumber('abc')).toBe('abc');
+  });
+});

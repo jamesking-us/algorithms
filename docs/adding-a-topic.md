@@ -193,6 +193,39 @@ several entries in a bucket; open addressing puts at most one.
 hash function is ordinary code in the topic; show its result with `t.set`, as
 `hashing/hash-table-chaining` does.
 
+### Plane and plot
+
+Points in two dimensions, for topics that search or fit over continuous space.
+`t.plane("landscape", spec)` takes the standard plane shape (`x_min`, `x_max`, `y_min`,
+`y_max`, optional axis labels). Points are numbered from 0 as they are added.
+
+| Method | Records | Returns |
+|---|---|---|
+| `p.x_min()`, `p.x_max()`, `p.y_min()`, `p.y_max()` | nothing | the bounds (`XMin` and so on in C#) |
+| `p.set_field(cols, rows, f, relief)` | the function `f(x, y)` sampled over the plane | |
+| `p.add(x, y)` | a new point | its number |
+| `p.x(point)`, `p.y(point)` | nothing | where the point is |
+| `p.move(point, x, y)` | the point moving | |
+| `p.remove(point)`, `p.remove_all(points)` | points leaving, in one step | |
+| `p.mark(point, state)`, `p.mark_all(points, state)` | a persistent mark, in one step | |
+| `p.group(point, group)` | the point joining a numbered group, shown as a colour | |
+| `p.probe(point)` | an evaluation of the function at the point | |
+| `p.pair(a, b)` | two points compared, measured or combined | |
+| `p.path(name, points, closed, state)` | a named line through `(x, y)` positions | |
+| `p.extend(name, x, y)` | one more position on a named line | |
+
+With `relief` true the field is drawn as a landscape and points sit on its surface;
+otherwise it colours a flat chart. `add` also takes a label and a shape (`"dot"` or
+`"diamond"`). Use the batch forms when several points change for one reason, such as a
+generation being replaced: the viewer should see one step, not twelve.
+
+`t.plot("fitness", ["best", "mean"], "generation", "fitness")` makes a line chart, and
+`chart.add("best", x, y)` adds a point to a series.
+
+Anything that feeds a trace must be computed identically in every language. Use `fmath`
+for `exp`, `log`, `sin`, `cos`, `tanh` and `sigmoid`, write sums and products in the same
+order everywhere, and take random numbers only from `Prng`.
+
 ### Queue, stack, priority queue
 
 | Method | Queue | Stack | Priority queue |

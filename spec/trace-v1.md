@@ -180,6 +180,36 @@ An entry has an integer `key`, an optional integer `value` (for maps) and an opt
 | `buckets.mark` | `id`, `bucket`, `state` | The bucket has this state until marked again (`rejected` for a tombstone). |
 | `buckets.resize` | `id`, `count` | The table was replaced by `count` empty buckets. Marks are cleared. |
 
+### Plane (`plane.*`)
+
+Points in two dimensions, for algorithms that search or fit over continuous space: a
+population on a fitness landscape, data points and cluster centres, a line being fitted.
+Points are numbered from 0 in the order they are added, and a number is never reused.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `plane.new` | `id`, `x_min`, `x_max`, `y_min`, `y_max`, `x_label`, `y_label` | An empty plane covering this rectangle. The labels name the axes, or are `null`. |
+| `plane.field` | `id`, `cols`, `rows`, `values`, `relief` | A scalar field over the plane, sampled on a lattice of `cols` by `rows` points that includes the edges. `values` is row-major, starting at (`x_min`, `y_min`) with x varying fastest. With `relief` true the field is drawn as a landscape whose height is the value, and points sit on its surface; otherwise it is drawn as colour. A later `plane.field` replaces the earlier one. |
+| `plane.add` | `id`, `point`, `x`, `y`, `label`, `shape` | A point was added. `label` is a string or `null`. `shape` is `dot`, or `diamond` for a point that stands for something computed, such as a cluster centre. |
+| `plane.move` | `id`, `point`, `x`, `y` | The point moved. |
+| `plane.remove` | `id`, `points` | The listed points were removed, in one step. |
+| `plane.mark` | `id`, `points`, `state` | The listed points have this state until marked again. |
+| `plane.group` | `id`, `point`, `group` | The point belongs to this group (a small integer drawn as a colour), or to none if `null`. |
+| `plane.probe` | `id`, `point` | The function being optimised was evaluated at the point. Transient highlight. |
+| `plane.pair` | `id`, `a`, `b` | Points `a` and `b` are being considered together: compared, measured or combined. Transient highlight. |
+| `plane.path` | `id`, `name`, `points`, `closed`, `state` | A named line through the listed `[x, y]` positions: a fitted line, a tour, a trail. It replaces any earlier path of that name; an empty list removes it. `state` colours it, or is `null`. |
+| `plane.extend` | `id`, `name`, `x`, `y` | One more position was added to the end of the named path, creating it if need be. |
+
+### Plot (`plot.*`)
+
+A line chart of numbers the algorithm produces as it runs, such as the best fitness in each
+generation or the error after each epoch.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `plot.new` | `id`, `series`, `x_label`, `y_label` | An empty chart with the named series. The labels are strings or `null`. |
+| `plot.add` | `id`, `series`, `x`, `y` | A point was added to the end of the series. |
+
 ### Sequence (`seq.*`)
 
 A queue, stack, priority queue or list of integers, drawn as a side panel.
@@ -206,6 +236,7 @@ structures are always given in these shapes so every tracer library can build th
 - **Array:** `[5, 2, 9, 1]`
 - **Graph:** `{"directed": false, "nodes": [{"label": "A", "x": 0.1, "y": 0.5}], "edges": [[0, 1, 1]]}`
 - **Grid, as a map:** `{"cells": ["..#.", "....", ".#.."]}` where `#` is a wall and any other character is open.
+- **Plane:** `{"x_min": 0, "x_max": 1, "y_min": 0, "y_max": 1}` (plus `x_label` and `y_label`, optional).
 - **Grid, as a table:** `{"values": [[0, 1], [2, null]], "row_labels": ["a", "b"], "col_labels": ["x", "y"]}` (labels optional).
 
 Grid neighbours are the open cells above, to the right, below and to the left, in that order.

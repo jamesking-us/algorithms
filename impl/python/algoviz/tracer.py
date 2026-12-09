@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import Any, Iterator, TextIO
+from typing import Any, Callable, Iterator, TextIO
 
 
 class Tracer:
@@ -68,6 +68,14 @@ class Tracer:
     def buckets(self, id: str, count: int) -> "TracedBuckets":
         """A hash table of `count` empty buckets."""
         return TracedBuckets(self, id, count)
+
+    def plane(self, id: str, spec: dict) -> "TracedPlane":
+        """Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max."""
+        return TracedPlane(self, id, spec)
+
+    def plot(self, id: str, series: list[str], x_label: str | None = None, y_label: str | None = None) -> "TracedPlot":
+        """A line chart with the named series."""
+        return TracedPlot(self, id, series, x_label, y_label)
 
     def queue(self, id: str, of: str | None = None) -> "TracedQueue":
         return TracedQueue(self, id, of)
@@ -431,6 +439,112 @@ class TracedBuckets:
         """Replace the table with `count` empty buckets. Save the entries first."""
         self._b = [[] for _ in range(count)]
         self._t.emit("buckets.resize", id=self._id, count=count)
+
+
+class TracedPlane:
+    """Points in two dimensions, optionally over a scalar field such as a fitness landscape."""
+
+    def __init__(self, tracer: Tracer, id: str, spec: dict) -> None:
+        self._t = tracer
+        self._id = id
+        self._x_min = float(spec["x_min"])
+        self._x_max = float(spec["x_max"])
+        self._y_min = float(spec["y_min"])
+        self._y_max = float(spec["y_max"])
+        self._x: list[float] = []
+        self._y: list[float] = []
+        tracer.emit(
+            "plane.new", id=id, x_min=self._x_min, x_max=self._x_max, y_min=self._y_min, y_max=self._y_max,
+            x_label=spec.get("x_label"), y_label=spec.get("y_label"),
+        )
+
+    def x_min(self) -> float:
+        return self._x_min
+
+    def x_max(self) -> float:
+        return self._x_max
+
+    def y_min(self) -> float:
+        return self._y_min
+
+    def y_max(self) -> float:
+        return self._y_max
+
+    def set_field(self, cols: int, rows: int, f: Callable[[float, float], float], relief: bool = False) -> None:
+        """Show the function f(x, y) over the plane, sampled on a cols-by-rows lattice."""
+        values = []
+        for r in range(rows):
+            y = self._y_min + (self._y_max - self._y_min) * r / (rows - 1)
+            for c in range(cols):
+                x = self._x_min + (self._x_max - self._x_min) * c / (cols - 1)
+                values.append(f(x, y))
+        self._t.emit("plane.field", id=self._id, cols=cols, rows=rows, values=values, relief=relief)
+
+    def add(self, x: float, y: float, label: str | None = None, shape: str = "dot") -> int:
+        """Add a point and return its number."""
+        self._x.append(x)
+        self._y.append(y)
+        point = len(self._x) - 1
+        self._t.emit("plane.add", id=self._id, point=point, x=x, y=y, label=label, shape=shape)
+        return point
+
+    def x(self, point: int) -> float:
+        return self._x[point]
+
+    def y(self, point: int) -> float:
+        return self._y[point]
+
+    def move(self, point: int, x: float, y: float) -> None:
+        self._x[point] = x
+        self._y[point] = y
+        self._t.emit("plane.move", id=self._id, point=point, x=x, y=y)
+
+    def remove(self, point: int) -> None:
+        self._t.emit("plane.remove", id=self._id, points=[point])
+
+    def remove_all(self, points: list[int]) -> None:
+        """Remove several points in one step."""
+        self._t.emit("plane.remove", id=self._id, points=list(points))
+
+    def mark(self, point: int, state: str) -> None:
+        self._t.emit("plane.mark", id=self._id, points=[point], state=state)
+
+    def mark_all(self, points: list[int], state: str) -> None:
+        """Give several points the same state in one step."""
+        self._t.emit("plane.mark", id=self._id, points=list(points), state=state)
+
+    def group(self, point: int, group: int | None) -> None:
+        self._t.emit("plane.group", id=self._id, point=point, group=group)
+
+    def probe(self, point: int) -> None:
+        """Record that the function being optimised was evaluated at the point."""
+        self._t.emit("plane.probe", id=self._id, point=point)
+
+    def pair(self, a: int, b: int) -> None:
+        """Record that two points are being compared, measured or combined."""
+        self._t.emit("plane.pair", id=self._id, a=a, b=b)
+
+    def path(self, name: str, points: list[tuple[float, float]], closed: bool = False, state: str | None = None) -> None:
+        """Draw a named line through the positions, replacing any earlier one of that name."""
+        self._t.emit(
+            "plane.path", id=self._id, name=name, points=[[x, y] for x, y in points], closed=closed, state=state
+        )
+
+    def extend(self, name: str, x: float, y: float) -> None:
+        """Add one more position to the end of a named line."""
+        self._t.emit("plane.extend", id=self._id, name=name, x=x, y=y)
+
+
+class TracedPlot:
+    """A line chart of numbers the algorithm produces as it runs."""
+
+    def __init__(self, tracer: Tracer, id: str, series: list[str], x_label: str | None, y_label: str | None) -> None:
+        self._t = tracer
+        self._id = id
+        tracer.emit("plot.new", id=id, series=list(series), x_label=x_label, y_label=y_label)
+
+    def add(self, series: str, x: float, y: float) -> None:
+        self._t.emit("plot.add", id=self._id, series=series, x=x, y=y)
 
 
 class _TracedSeq:

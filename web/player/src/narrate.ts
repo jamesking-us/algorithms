@@ -2,6 +2,7 @@
 
 import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State } from './model';
 import { findNode, nodeText, type NodesState } from './nodes';
+import { findPoint, formatNumber, type PlaneState } from './plane';
 import type { TraceEvent } from './trace';
 
 function cell(a: ArrayState, i: number): string {
@@ -44,6 +45,29 @@ function formatArgs(args: Record<string, unknown>): string {
     .join(', ');
 }
 
+const POINT_PHRASES: Record<string, (name: string) => string> = {
+  active: (n) => `Select ${n}`,
+  frontier: (n) => `${n} is new`,
+  visited: (n) => `${n} is finished`,
+  done: (n) => `${n} is settled`,
+  path: (n) => `${n} is the answer`,
+  rejected: (n) => `Rule out ${n}`,
+  idle: (n) => `Clear ${n}`,
+};
+
+function pointName(s: PlaneState, id: number): string {
+  const label = findPoint(s, id)?.label;
+  return label ?? `point ${id}`;
+}
+
+function position(x: number, y: number): string {
+  return `(${formatNumber(x)}, ${formatNumber(y)})`;
+}
+
+function capital(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 const NODE_PHRASES: Record<string, (name: string) => string> = {
   active: (n) => `Process ${n}`,
   frontier: (n) => `Discover ${n}`,
@@ -73,7 +97,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'note':
       return e.text;
     case 'var':
-      return e.value === null ? `${e.name} is no longer needed` : `${e.name} = ${e.value}`;
+      return e.value === null ? `${e.name} is no longer needed` : `${e.name} = ${formatNumber(e.value)}`;
     case 'call':
       return `Call ${e.name}(${formatArgs(e.args ?? {})})`;
     case 'return': {
@@ -203,6 +227,40 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return `Done with ${e.name}`;
     case 'nodes.free':
       return `Release node ${nodeText(findNode(sBefore as NodesState, e.node))}`;
+
+    case 'plane.new':
+      return 'Start with an empty plane';
+    case 'plane.field':
+      return e.relief ? 'Draw the landscape: the higher the ground, the better the answer' : 'Colour the plane by the value at each position';
+    case 'plane.add':
+      return `Add ${pointName(s as PlaneState, e.point)} at ${position(e.x, e.y)}`;
+    case 'plane.move':
+      return `Move ${pointName(s as PlaneState, e.point)} to ${position(e.x, e.y)}`;
+    case 'plane.remove':
+      return e.points.length === 1 ? `Remove ${pointName(sBefore as PlaneState, e.points[0])}` : `Remove ${e.points.length} points`;
+    case 'plane.mark': {
+      const name = e.points.length === 1 ? pointName(s as PlaneState, e.points[0]) : `${e.points.length} points`;
+      const phrase = POINT_PHRASES[e.state];
+      const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+    case 'plane.group':
+      return e.group === null
+        ? `${capital(pointName(s as PlaneState, e.point))} belongs to no group`
+        : `${capital(pointName(s as PlaneState, e.point))} joins group ${e.group + 1}`;
+    case 'plane.probe':
+      return `Evaluate ${pointName(s as PlaneState, e.point)}`;
+    case 'plane.pair':
+      return `Look at ${pointName(s as PlaneState, e.a)} and ${pointName(s as PlaneState, e.b)} together`;
+    case 'plane.path':
+      return e.points.length === 0 ? `Remove the ${e.name}` : `Draw the ${e.name}`;
+    case 'plane.extend':
+      return `Extend the ${e.name} to ${position(e.x, e.y)}`;
+
+    case 'plot.new':
+      return `Start a chart of ${(e.series as string[]).join(' and ')}`;
+    case 'plot.add':
+      return `Chart: ${e.series} is ${formatNumber(e.y)}`;
 
     case 'seq.new':
       return `Create an empty ${e.kind === 'priority' ? 'priority queue' : e.kind}`;

@@ -17,6 +17,12 @@ export interface Theme {
   cell: string;
   wall: string;
   states: Record<string, string>;
+  /** Points in a plane that have no state or group. */
+  point: string;
+  /** Colours for numbered groups and for the series of a chart. */
+  groups: string[];
+  /** A scalar field, from its lowest value to its highest. */
+  ramp: string[];
   /** Transient highlights for the event being shown. */
   focus: Record<string, string>;
   bloom: number;
@@ -33,6 +39,8 @@ const STATES = {
   target: '#CC79A7',
   rejected: '#4a5060',
 };
+
+const GROUPS = ['#56B4E9', '#E69F00', '#009E73', '#CC79A7', '#F0E442', '#D55E00', '#0072B2'];
 
 const FOCUS = {
   compare: '#56B4E9',
@@ -54,6 +62,9 @@ export const THEMES: Record<Theme['name'], Theme> = {
     edge: '#34405f',
     cell: '#1a2440',
     wall: '#56648a',
+    point: '#f3f5fb',
+    groups: GROUPS,
+    ramp: ['#141d3a', '#22346a', '#2a5d96', '#2f8fa8', '#63c7b8'],
     states: { ...STATES, visited: '#2f8fd6' },
     focus: FOCUS,
     bloom: 0.55,
@@ -69,6 +80,9 @@ export const THEMES: Record<Theme['name'], Theme> = {
     edge: '#9aa6bf',
     cell: '#e9edf5',
     wall: '#5f6f91',
+    point: '#2b3350',
+    groups: GROUPS,
+    ramp: ['#f4f7fc', '#d6e2f3', '#a9c5e6', '#79a5d6', '#4d82bf'],
     states: { ...STATES, frontier: '#d9c400', rejected: '#c3c8d2' },
     focus: { ...FOCUS, inspect: '#111111' },
     bloom: 0,

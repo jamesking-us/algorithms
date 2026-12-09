@@ -4,9 +4,11 @@
 // "at step k" is the result of applying the first k events; step 0 is before anything ran.
 
 import { applyNodes, emptyNodes, type NodesState } from './nodes';
+import { applyPlane, applyPlot, emptyPlane, emptyPlot, type PlaneState, type PlotState } from './plane';
 import type { TraceEvent } from './trace';
 
 export type { LinkedNode, NodesState } from './nodes';
+export type { PlaneState, PlotState } from './plane';
 
 export interface Item {
   /** Stable identity, so a value can be followed as it moves between positions. */
@@ -90,7 +92,8 @@ export interface BucketsState {
   extent: { count: number; depth: number };
 }
 
-export type Structure = ArrayState | BucketsState | GraphState | GridState | NodesState | SeqState;
+export type Structure =
+  | ArrayState | BucketsState | GraphState | GridState | NodesState | PlaneState | PlotState | SeqState;
 
 export interface Frame {
   name: string;
@@ -116,6 +119,7 @@ export const COUNTER_LABELS: Record<string, string> = {
   inspections: 'Edges examined',
   cells: 'Cells examined',
   probes: 'Buckets examined',
+  evaluations: 'Evaluations',
   allocations: 'Nodes created',
   links: 'Links changed',
   frees: 'Nodes freed',
@@ -312,6 +316,15 @@ export function apply(state: State, e: TraceEvent): void {
       state.structures[e.id] = emptyNodes(e.id, e.layout);
       break;
 
+    case 'plane.new':
+      state.order.push(e.id);
+      state.structures[e.id] = emptyPlane(e);
+      break;
+    case 'plot.new':
+      state.order.push(e.id);
+      state.structures[e.id] = emptyPlot(e);
+      break;
+
     case 'seq.new':
       state.order.push(e.id);
       state.structures[e.id] = { kind: 'seq', id: e.id, seqKind: e.kind, of: e.of ?? null, items: [] };
@@ -357,6 +370,11 @@ export function apply(state: State, e: TraceEvent): void {
       if (s?.kind === 'nodes') {
         const counter = applyNodes(s, e);
         if (counter) count(state, counter);
+      } else if (s?.kind === 'plane') {
+        const counter = applyPlane(s, e);
+        if (counter) count(state, counter);
+      } else if (s?.kind === 'plot') {
+        applyPlot(s, e);
       }
       break;
 

@@ -101,6 +101,15 @@ public final class Json {
                 out.append(ints[k]);
             }
             out.append(']');
+        } else if (v instanceof double[] doubles) {
+            out.append('[');
+            for (int k = 0; k < doubles.length; k++) {
+                if (k > 0) {
+                    out.append(',');
+                }
+                out.append(doubles[k]);
+            }
+            out.append(']');
         } else if (v instanceof List<?> list) {
             out.append('[');
             for (int k = 0; k < list.size(); k++) {

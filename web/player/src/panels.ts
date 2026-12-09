@@ -3,6 +3,7 @@
 
 import { COUNTER_LABELS, type SeqState, type State } from './model';
 import { nodeName } from './narrate';
+import { formatNumber } from './plane';
 
 interface Chip {
   key: string;
@@ -97,7 +98,7 @@ export class Tray {
       const { root: element, body } = panel('Variables', 'ap-panel-vars');
       root.append(element);
       this.updaters.push((state) => {
-        reconcile(body, state.vars.map((v) => ({ key: v.name, text: `${v.name} = ${v.value}` })), 'ap-var');
+        reconcile(body, state.vars.map((v) => ({ key: v.name, text: `${v.name} = ${formatNumber(v.value)}` })), 'ap-var');
         body.classList.toggle('ap-empty', state.vars.length === 0);
       });
     }

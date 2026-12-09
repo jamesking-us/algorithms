@@ -29,6 +29,8 @@ class TracedBuckets;
 class TracedGraph;
 class TracedNodes;
 class TracedGrid;
+class TracedPlane;
+class TracedPlot;
 class TracedQueue;
 class TracedStack;
 class TracedPriorityQueue;
@@ -69,6 +71,12 @@ class Tracer {
   inline TracedBuckets buckets(std::string id, int count, Where at = Where::current());
   // A pool of linked nodes drawn as a "list" or as a "tree".
   inline TracedNodes nodes(std::string id, std::string_view layout, Where at = Where::current());
+  // Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max.
+  inline TracedPlane plane(std::string id, const Json& spec, Where at = Where::current());
+  // A line chart with the named series.
+  inline TracedPlot plot(std::string id, const std::vector<std::string>& series,
+                         std::optional<std::string> x_label = std::nullopt,
+                         std::optional<std::string> y_label = std::nullopt, Where at = Where::current());
   inline TracedQueue queue(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedStack stack(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
@@ -397,6 +405,134 @@ namespace detail {
 inline Json optional_id(const std::optional<std::string>& of) { return of ? Json(*of) : Json(nullptr); }
 }  // namespace detail
 
+// Points in two dimensions, optionally over a scalar field such as a fitness landscape.
+class TracedPlane {
+ public:
+  TracedPlane(Tracer& t, std::string id, const Json& spec, const Where& at)
+      : t_(&t),
+        id_(std::move(id)),
+        x_min_(spec["x_min"].as_double()),
+        x_max_(spec["x_max"].as_double()),
+        y_min_(spec["y_min"].as_double()),
+        y_max_(spec["y_max"].as_double()) {
+    t_->emit("plane.new",
+             {{"id", id_}, {"x_min", x_min_}, {"x_max", x_max_}, {"y_min", y_min_}, {"y_max", y_max_},
+              {"x_label", spec["x_label"]}, {"y_label", spec["y_label"]}},
+             at);
+  }
+
+  double x_min() const { return x_min_; }
+  double x_max() const { return x_max_; }
+  double y_min() const { return y_min_; }
+  double y_max() const { return y_max_; }
+
+  // Show the function f(x, y) over the plane, sampled on a cols-by-rows lattice.
+  template <class F>
+  void set_field(int cols, int rows, F&& f, bool relief = false, Where at = Where::current()) {
+    Json::Array values;
+    values.reserve(static_cast<std::size_t>(cols) * static_cast<std::size_t>(rows));
+    for (int r = 0; r < rows; r++) {
+      const double y = y_min_ + (y_max_ - y_min_) * r / (rows - 1);
+      for (int c = 0; c < cols; c++) {
+        const double x = x_min_ + (x_max_ - x_min_) * c / (cols - 1);
+        const double value = f(x, y);
+        values.emplace_back(value);
+      }
+    }
+    t_->emit("plane.field",
+             {{"id", id_}, {"cols", cols}, {"rows", rows}, {"values", Json(std::move(values))}, {"relief", relief}}, at);
+  }
+
+  // Add a point and return its number.
+  int add(double x, double y, Where at = Where::current()) { return add(x, y, std::nullopt, "dot", at); }
+  // Add a point with a label (or std::nullopt) and a shape: "dot" or "diamond".
+  int add(double x, double y, const std::optional<std::string>& label, std::string_view shape = "dot",
+          Where at = Where::current()) {
+    x_.push_back(x);
+    y_.push_back(y);
+    const int point = static_cast<int>(x_.size()) - 1;
+    t_->emit("plane.add",
+             {{"id", id_}, {"point", point}, {"x", x}, {"y", y}, {"label", detail::optional_id(label)}, {"shape", shape}},
+             at);
+    return point;
+  }
+
+  double x(int point) const { return x_.at(static_cast<std::size_t>(point)); }
+  double y(int point) const { return y_.at(static_cast<std::size_t>(point)); }
+
+  void move(int point, double x, double y, Where at = Where::current()) {
+    x_.at(static_cast<std::size_t>(point)) = x;
+    y_.at(static_cast<std::size_t>(point)) = y;
+    t_->emit("plane.move", {{"id", id_}, {"point", point}, {"x", x}, {"y", y}}, at);
+  }
+
+  void remove(int point, Where at = Where::current()) { remove_all({point}, at); }
+  // Remove several points in one step.
+  void remove_all(const std::vector<int>& points, Where at = Where::current()) {
+    t_->emit("plane.remove", {{"id", id_}, {"points", Json(points)}}, at);
+  }
+
+  void mark(int point, std::string_view state, Where at = Where::current()) { mark_all({point}, state, at); }
+  // Give several points the same state in one step.
+  void mark_all(const std::vector<int>& points, std::string_view state, Where at = Where::current()) {
+    t_->emit("plane.mark", {{"id", id_}, {"points", Json(points)}, {"state", state}}, at);
+  }
+
+  // Put the point in a numbered group, or in none with std::nullopt.
+  void group(int point, std::optional<int> group, Where at = Where::current()) {
+    t_->emit("plane.group", {{"id", id_}, {"point", point}, {"group", group ? Json(*group) : Json()}}, at);
+  }
+
+  // Record that the function being optimised was evaluated at the point.
+  void probe(int point, Where at = Where::current()) { t_->emit("plane.probe", {{"id", id_}, {"point", point}}, at); }
+
+  // Record that two points are being compared, measured or combined.
+  void pair(int a, int b, Where at = Where::current()) { t_->emit("plane.pair", {{"id", id_}, {"a", a}, {"b", b}}, at); }
+
+  // Draw a named line through the positions, replacing any earlier one of that name.
+  void path(std::string_view name, const std::vector<std::pair<double, double>>& points, bool closed = false,
+            const std::optional<std::string>& state = std::nullopt, Where at = Where::current()) {
+    Json::Array positions;
+    for (const auto& [x, y] : points) positions.emplace_back(Json::Array{Json(x), Json(y)});
+    t_->emit("plane.path",
+             {{"id", id_}, {"name", name}, {"points", Json(std::move(positions))}, {"closed", closed},
+              {"state", detail::optional_id(state)}},
+             at);
+  }
+
+  // Add one more position to the end of a named line.
+  void extend(std::string_view name, double x, double y, Where at = Where::current()) {
+    t_->emit("plane.extend", {{"id", id_}, {"name", name}, {"x", x}, {"y", y}}, at);
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  double x_min_, x_max_, y_min_, y_max_;
+  std::vector<double> x_, y_;
+};
+
+// A line chart of numbers the algorithm produces as it runs.
+class TracedPlot {
+ public:
+  TracedPlot(Tracer& t, std::string id, const std::vector<std::string>& series, const std::optional<std::string>& x_label,
+             const std::optional<std::string>& y_label, const Where& at)
+      : t_(&t), id_(std::move(id)) {
+    t_->emit("plot.new",
+             {{"id", id_}, {"series", Json(series)}, {"x_label", detail::optional_id(x_label)},
+              {"y_label", detail::optional_id(y_label)}},
+             at);
+  }
+
+  void add(std::string_view series, double x, double y, Where at = Where::current()) {
+    t_->emit("plot.add", {{"id", id_}, {"series", series}, {"x", x}, {"y", y}}, at);
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+};
+
 // A first-in, first-out queue of integers.
 class TracedQueue {
  public:
@@ -717,6 +853,13 @@ inline TracedBuckets Tracer::buckets(std::string id, int count, Where at) {
 }
 inline TracedNodes Tracer::nodes(std::string id, std::string_view layout, Where at) {
   return TracedNodes(*this, std::move(id), layout, at);
+}
+inline TracedPlane Tracer::plane(std::string id, const Json& spec, Where at) {
+  return TracedPlane(*this, std::move(id), spec, at);
+}
+inline TracedPlot Tracer::plot(std::string id, const std::vector<std::string>& series, std::optional<std::string> x_label,
+                               std::optional<std::string> y_label, Where at) {
+  return TracedPlot(*this, std::move(id), series, x_label, y_label, at);
 }
 inline TracedQueue Tracer::queue(std::string id, std::optional<std::string> of, Where at) {
   return TracedQueue(*this, std::move(id), of, at);
