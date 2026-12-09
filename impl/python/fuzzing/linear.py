@@ -17,3 +17,15 @@ def list_operations(prng: Prng) -> dict:
         else:
             operations.append([name, prng.next_int(8)])
     return {"operations": operations}
+
+
+@generator("linear/lru-cache")
+def cache_operations(prng: Prng) -> dict:
+    """Gets and puts on a few keys in a small cache, so hits, updates, collisions and evictions occur."""
+    operations = []
+    for _ in range(prng.next_int(20)):
+        if prng.next_int(3) == 0:
+            operations.append(["get", prng.next_int(8)])
+        else:
+            operations.append(["put", prng.next_int(8), prng.next_int(100)])
+    return {"capacity": 1 + prng.next_int(4), "buckets": 1 + prng.next_int(6), "operations": operations}

@@ -1,0 +1,80 @@
+{"trace": 1, "topic": "hashing/hash-set", "input": "intersection"}
+{"op": "array.new", "id": "a", "values": [4, 9, 15, 22, 8, 31]}
+{"op": "array.new", "id": "b", "values": [9, 5, 22, 40, 31, 12]}
+{"op": "buckets.new", "id": "set", "count": 8}
+{"op": "seq.new", "id": "result", "kind": "list", "of": null}
+{"op": "array.pointer", "id": "a", "name": "i", "i": 0}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "var", "name": "hash", "value": "4 mod 8 = 4"}
+{"op": "buckets.probe", "id": "set", "bucket": 4}
+{"op": "buckets.put", "id": "set", "bucket": 4, "key": 4, "value": null, "label": null}
+{"op": "array.pointer", "id": "a", "name": "i", "i": 1}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "var", "name": "hash", "value": "9 mod 8 = 1"}
+{"op": "buckets.probe", "id": "set", "bucket": 1}
+{"op": "buckets.put", "id": "set", "bucket": 1, "key": 9, "value": null, "label": null}
+{"op": "array.pointer", "id": "a", "name": "i", "i": 2}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "var", "name": "hash", "value": "15 mod 8 = 7"}
+{"op": "buckets.probe", "id": "set", "bucket": 7}
+{"op": "buckets.put", "id": "set", "bucket": 7, "key": 15, "value": null, "label": null}
+{"op": "array.pointer", "id": "a", "name": "i", "i": 3}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "var", "name": "hash", "value": "22 mod 8 = 6"}
+{"op": "buckets.probe", "id": "set", "bucket": 6}
+{"op": "buckets.put", "id": "set", "bucket": 6, "key": 22, "value": null, "label": null}
+{"op": "array.pointer", "id": "a", "name": "i", "i": 4}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "var", "name": "hash", "value": "8 mod 8 = 0"}
+{"op": "buckets.probe", "id": "set", "bucket": 0}
+{"op": "buckets.put", "id": "set", "bucket": 0, "key": 8, "value": null, "label": null}
+{"op": "array.pointer", "id": "a", "name": "i", "i": 5}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "var", "name": "hash", "value": "31 mod 8 = 7"}
+{"op": "buckets.probe", "id": "set", "bucket": 7}
+{"op": "buckets.read", "id": "set", "bucket": 7, "i": 0}
+{"op": "buckets.put", "id": "set", "bucket": 7, "key": 31, "value": null, "label": null}
+{"op": "array.pointer", "id": "a", "name": "i", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "j", "i": 0}
+{"op": "array.get", "id": "b", "i": 0}
+{"op": "var", "name": "hash", "value": "9 mod 8 = 1"}
+{"op": "buckets.probe", "id": "set", "bucket": 1}
+{"op": "buckets.read", "id": "set", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "set", "bucket": 1, "i": 0}
+{"op": "seq.push_back", "id": "result", "value": 9}
+{"op": "array.mark", "id": "b", "i": 0, "state": "path"}
+{"op": "array.pointer", "id": "b", "name": "j", "i": 1}
+{"op": "array.get", "id": "b", "i": 1}
+{"op": "var", "name": "hash", "value": "5 mod 8 = 5"}
+{"op": "buckets.probe", "id": "set", "bucket": 5}
+{"op": "array.mark", "id": "b", "i": 1, "state": "rejected"}
+{"op": "array.pointer", "id": "b", "name": "j", "i": 2}
+{"op": "array.get", "id": "b", "i": 2}
+{"op": "var", "name": "hash", "value": "22 mod 8 = 6"}
+{"op": "buckets.probe", "id": "set", "bucket": 6}
+{"op": "buckets.read", "id": "set", "bucket": 6, "i": 0}
+{"op": "buckets.remove", "id": "set", "bucket": 6, "i": 0}
+{"op": "seq.push_back", "id": "result", "value": 22}
+{"op": "array.mark", "id": "b", "i": 2, "state": "path"}
+{"op": "array.pointer", "id": "b", "name": "j", "i": 3}
+{"op": "array.get", "id": "b", "i": 3}
+{"op": "var", "name": "hash", "value": "40 mod 8 = 0"}
+{"op": "buckets.probe", "id": "set", "bucket": 0}
+{"op": "buckets.read", "id": "set", "bucket": 0, "i": 0}
+{"op": "array.mark", "id": "b", "i": 3, "state": "rejected"}
+{"op": "array.pointer", "id": "b", "name": "j", "i": 4}
+{"op": "array.get", "id": "b", "i": 4}
+{"op": "var", "name": "hash", "value": "31 mod 8 = 7"}
+{"op": "buckets.probe", "id": "set", "bucket": 7}
+{"op": "buckets.read", "id": "set", "bucket": 7, "i": 0}
+{"op": "buckets.read", "id": "set", "bucket": 7, "i": 1}
+{"op": "buckets.remove", "id": "set", "bucket": 7, "i": 1}
+{"op": "seq.push_back", "id": "result", "value": 31}
+{"op": "array.mark", "id": "b", "i": 4, "state": "path"}
+{"op": "array.pointer", "id": "b", "name": "j", "i": 5}
+{"op": "array.get", "id": "b", "i": 5}
+{"op": "var", "name": "hash", "value": "12 mod 8 = 4"}
+{"op": "buckets.probe", "id": "set", "bucket": 4}
+{"op": "buckets.read", "id": "set", "bucket": 4, "i": 0}
+{"op": "array.mark", "id": "b", "i": 5, "state": "rejected"}
+{"op": "array.pointer", "id": "b", "name": "j", "i": -1}

@@ -1,0 +1,43 @@
+{"trace": 1, "topic": "hashing/hash-map", "input": "collisions"}
+{"op": "buckets.new", "id": "table", "count": 7}
+{"op": "var", "name": "hash", "value": "a: 97 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.put", "id": "table", "bucket": 6, "key": 97, "value": 1, "label": "a"}
+{"op": "var", "name": "hash", "value": "dog: 99644 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.put", "id": "table", "bucket": 6, "key": 99644, "value": 1, "label": "dog"}
+{"op": "var", "name": "hash", "value": "ran: 112671 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 1}
+{"op": "buckets.put", "id": "table", "bucket": 6, "key": 112671, "value": 1, "label": "ran"}
+{"op": "var", "name": "hash", "value": "a: 97 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.value", "id": "table", "bucket": 6, "i": 0, "value": 2}
+{"op": "var", "name": "hash", "value": "fox: 101583 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 1}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 2}
+{"op": "buckets.put", "id": "table", "bucket": 6, "key": 101583, "value": 1, "label": "fox"}
+{"op": "var", "name": "hash", "value": "ran: 112671 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 1}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 2}
+{"op": "buckets.value", "id": "table", "bucket": 6, "i": 2, "value": 2}
+{"op": "var", "name": "hash", "value": "fox: 101583 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 1}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 2}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 3}
+{"op": "var", "name": "hash", "value": "cow: 98699 mod 7 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 1}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 2}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 3}
+{"op": "note", "text": "No entry for cow"}

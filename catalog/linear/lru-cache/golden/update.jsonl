@@ -1,0 +1,60 @@
+{"trace": 1, "topic": "linear/lru-cache", "input": "update"}
+{"op": "buckets.new", "id": "table", "count": 5}
+{"op": "nodes.new", "id": "list", "layout": "list"}
+{"op": "var", "name": "hash", "value": "2 mod 5 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 2, "value": 20, "label": null}
+{"op": "nodes.add", "id": "list", "node": 0, "value": 2, "label": null}
+{"op": "nodes.pointer", "id": "list", "name": "tail", "node": 0}
+{"op": "nodes.pointer", "id": "list", "name": "head", "node": 0}
+{"op": "var", "name": "hash", "value": "8 mod 5 = 3"}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.put", "id": "table", "bucket": 3, "key": 8, "value": 80, "label": null}
+{"op": "nodes.add", "id": "list", "node": 1, "value": 8, "label": null}
+{"op": "nodes.link", "id": "list", "node": 1, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "list", "node": 0, "field": "prev", "to": 1}
+{"op": "nodes.pointer", "id": "list", "name": "head", "node": 1}
+{"op": "var", "name": "hash", "value": "7 mod 5 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 7, "value": 70, "label": null}
+{"op": "nodes.add", "id": "list", "node": 2, "value": 7, "label": null}
+{"op": "nodes.link", "id": "list", "node": 2, "field": "next", "to": 1}
+{"op": "nodes.link", "id": "list", "node": 1, "field": "prev", "to": 2}
+{"op": "nodes.pointer", "id": "list", "name": "head", "node": 2}
+{"op": "var", "name": "hash", "value": "2 mod 5 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.value", "id": "table", "bucket": 2, "i": 0, "value": 21}
+{"op": "nodes.link", "id": "list", "node": 1, "field": "next", "to": null}
+{"op": "nodes.pointer", "id": "list", "name": "tail", "node": 1}
+{"op": "nodes.link", "id": "list", "node": 0, "field": "prev", "to": null}
+{"op": "nodes.link", "id": "list", "node": 0, "field": "next", "to": 2}
+{"op": "nodes.link", "id": "list", "node": 2, "field": "prev", "to": 0}
+{"op": "nodes.pointer", "id": "list", "name": "head", "node": 0}
+{"op": "var", "name": "hash", "value": "9 mod 5 = 4"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.put", "id": "table", "bucket": 4, "key": 9, "value": 90, "label": null}
+{"op": "nodes.add", "id": "list", "node": 3, "value": 9, "label": null}
+{"op": "nodes.link", "id": "list", "node": 3, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "list", "node": 0, "field": "prev", "to": 3}
+{"op": "nodes.pointer", "id": "list", "name": "head", "node": 3}
+{"op": "note", "text": "One key too many: evict the least recently used, at the tail"}
+{"op": "nodes.read", "id": "list", "node": 1}
+{"op": "var", "name": "hash", "value": "8 mod 5 = 3"}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.read", "id": "table", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "table", "bucket": 3, "i": 0}
+{"op": "nodes.pointer", "id": "list", "name": "tail", "node": 2}
+{"op": "nodes.link", "id": "list", "node": 2, "field": "next", "to": null}
+{"op": "nodes.free", "id": "list", "node": 1}
+{"op": "var", "name": "hash", "value": "7 mod 5 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 1}
+{"op": "nodes.link", "id": "list", "node": 0, "field": "next", "to": null}
+{"op": "nodes.pointer", "id": "list", "name": "tail", "node": 0}
+{"op": "nodes.link", "id": "list", "node": 2, "field": "prev", "to": null}
+{"op": "nodes.link", "id": "list", "node": 2, "field": "next", "to": 3}
+{"op": "nodes.link", "id": "list", "node": 3, "field": "prev", "to": 2}
+{"op": "nodes.pointer", "id": "list", "name": "head", "node": 2}

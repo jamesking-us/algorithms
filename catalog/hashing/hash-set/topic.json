@@ -1,0 +1,37 @@
+{
+  "id": "hashing/hash-set",
+  "title": "Hash set",
+  "module": "B",
+  "tier": 1,
+  "summary": "A collection that answers \"is this value in it?\" in constant time on average, which is what removing duplicates and intersecting two sequences need.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n²)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "unique",
+      "title": "Remove duplicates: a value already in the set is skipped"
+    },
+    {
+      "id": "unique-collisions",
+      "title": "Same bucket is not the same value: the chain is compared key by key"
+    },
+    {
+      "id": "intersection",
+      "title": "Intersection: put one sequence in a set, test the other against it"
+    },
+    {
+      "id": "intersection-duplicates",
+      "title": "Duplicates on both sides: each common value is reported once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/hash_set.py",
+    "cpp": "impl/cpp/topics/hashing/hash_set.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/HashSet.cs",
+    "java": "impl/java/src/main/java/topics/hashing/HashSet.java"
+  }
+}

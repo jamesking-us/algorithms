@@ -1,0 +1,37 @@
+{
+  "id": "hashing/hash-table-open-addressing",
+  "title": "Hash table (open addressing)",
+  "module": "B",
+  "tier": 1,
+  "summary": "Keep every key in the bucket array itself: when a key's own bucket is taken, try the next one along until a free bucket turns up.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "add-and-find",
+      "title": "Add keys, then look some up"
+    },
+    {
+      "id": "clustering",
+      "title": "Clustering: collisions build a run that later keys must walk"
+    },
+    {
+      "id": "tombstone",
+      "title": "Remove leaves a tombstone, so keys beyond it are still found"
+    },
+    {
+      "id": "grow",
+      "title": "Grow and rehash when more than half used: runs and tombstones go"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/hash_table_open_addressing.py",
+    "cpp": "impl/cpp/topics/hashing/hash_table_open_addressing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/HashTableOpenAddressing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/HashTableOpenAddressing.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "hashing/bloom-filter",
+  "title": "Bloom filter",
+  "module": "B",
+  "tier": 2,
+  "summary": "Remember which keys were added using only a few bits per key, at the price of sometimes answering \"probably yes\" for a key that never was.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(k)",
+    "worst": "O(k)",
+    "space": "O(m) bits"
+  },
+  "inputs": [
+    {
+      "id": "add-and-query",
+      "title": "Add three words, then query: one 0 bit proves a word was never added"
+    },
+    {
+      "id": "false-positive",
+      "title": "A false positive: rat was never added, but its three bits are set"
+    },
+    {
+      "id": "filling-up",
+      "title": "Too many words for 13 bits: most queries say probably"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/bloom_filter.py",
+    "cpp": "impl/cpp/topics/hashing/bloom_filter.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/BloomFilter.cs",
+    "java": "impl/java/src/main/java/topics/hashing/BloomFilter.java"
+  }
+}
