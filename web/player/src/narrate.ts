@@ -48,12 +48,12 @@ function formatArgs(args: Record<string, unknown>): string {
     .join(', ');
 }
 
-const POINT_PHRASES: Record<string, (name: string) => string> = {
+const POINT_PHRASES: Record<string, (name: string, many: boolean) => string> = {
   active: (n) => `Select ${n}`,
-  frontier: (n) => `${n} is new`,
-  visited: (n) => `${n} is finished`,
-  done: (n) => `${n} is settled`,
-  path: (n) => `${n} is the answer`,
+  frontier: (n, many) => `${n} ${many ? 'are' : 'is'} new`,
+  visited: (n, many) => `${n} ${many ? 'are' : 'is'} finished`,
+  done: (n, many) => `${n} ${many ? 'are' : 'is'} settled`,
+  path: (n, many) => `${n} ${many ? 'are' : 'is'} the answer`,
   rejected: (n) => `Rule out ${n}`,
   idle: (n) => `Clear ${n}`,
 };
@@ -316,7 +316,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'plane.new':
       return 'Start with an empty plane';
     case 'plane.field':
-      return e.relief ? 'Draw the landscape: the higher the ground, the better the answer' : 'Colour the plane by the value at each position';
+      return e.relief ? 'Draw the landscape: the height of the ground is the value at each position' : 'Colour the plane by the value at each position';
     case 'plane.add':
       return `Add ${pointName(s as PlaneState, e.point)} at ${position(e.x, e.y)}`;
     case 'plane.move':
@@ -326,7 +326,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'plane.mark': {
       const name = e.points.length === 1 ? pointName(s as PlaneState, e.points[0]) : `${e.points.length} points`;
       const phrase = POINT_PHRASES[e.state];
-      const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
+      const text = phrase ? phrase(name, e.points.length !== 1) : `Mark ${name} as ${e.state}`;
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
     case 'plane.group':
