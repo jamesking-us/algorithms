@@ -1,0 +1,37 @@
+{
+  "id": "strings/aho-corasick",
+  "title": "Aho-Corasick",
+  "module": "I",
+  "tier": 3,
+  "summary": "Put all the patterns in one trie, give every node a failure link to the longest suffix of its string that is also in the trie, and read the text once: every occurrence of every pattern is reported as it ends.",
+  "complexity": {
+    "best": "O(n + m + z)",
+    "average": "O(n + m + z)",
+    "worst": "O(n + m + z)",
+    "space": "O(m)"
+  },
+  "inputs": [
+    {
+      "id": "ushers",
+      "title": "he, she, his, hers in \"ushers\""
+    },
+    {
+      "id": "suffixes",
+      "title": "Patterns that end one another: four matches at one position"
+    },
+    {
+      "id": "overlapping",
+      "title": "Overlapping matches: aba and bab in \"ababab\""
+    },
+    {
+      "id": "no-match",
+      "title": "No match: falling back again and again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/aho_corasick.py",
+    "cpp": "impl/cpp/topics/strings/aho_corasick.cpp",
+    "csharp": "impl/csharp/Topics/Strings/AhoCorasick.cs",
+    "java": "impl/java/src/main/java/topics/strings/AhoCorasick.java"
+  }
+}

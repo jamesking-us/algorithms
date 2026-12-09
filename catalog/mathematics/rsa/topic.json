@@ -1,0 +1,37 @@
+{
+  "id": "mathematics/rsa",
+  "title": "RSA (toy)",
+  "module": "J",
+  "tier": 3,
+  "summary": "Make a key from two primes: n = p·q, and two exponents e and d whose product leaves 1 when divided by (p − 1)(q − 1). Raising a number to e and then to d, modulo n, gives it back, so e can be published while d stays secret.",
+  "complexity": {
+    "best": "O(log n)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(log n)"
+  },
+  "inputs": [
+    {
+      "id": "textbook",
+      "title": "p = 61, q = 53: encrypt and decrypt 65"
+    },
+    {
+      "id": "shared-factor",
+      "title": "e = 3 shares a factor with φ: try 5, then 7"
+    },
+    {
+      "id": "signature",
+      "title": "Sign with d, check with e"
+    },
+    {
+      "id": "large",
+      "title": "n above two billion: a 31-bit d"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/rsa.py",
+    "cpp": "impl/cpp/topics/mathematics/rsa.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/Rsa.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/Rsa.java"
+  }
+}

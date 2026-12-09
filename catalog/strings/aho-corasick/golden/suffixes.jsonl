@@ -1,0 +1,124 @@
+{"trace": 1, "topic": "strings/aho-corasick", "input": "suffixes"}
+{"op": "text.new", "id": "text", "text": "abcdcd"}
+{"op": "nodes.new", "id": "trie", "layout": "tree"}
+{"op": "nodes.add", "id": "trie", "node": 0, "value": 0, "label": "·"}
+{"op": "note", "text": "Insert \"abcd\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.add", "id": "trie", "node": 1, "value": 0, "label": "a"}
+{"op": "nodes.link", "id": "trie", "node": 0, "field": "a", "to": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.add", "id": "trie", "node": 2, "value": 0, "label": "b"}
+{"op": "nodes.link", "id": "trie", "node": 1, "field": "b", "to": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.add", "id": "trie", "node": 3, "value": 0, "label": "c"}
+{"op": "nodes.link", "id": "trie", "node": 2, "field": "c", "to": 3}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.add", "id": "trie", "node": 4, "value": 0, "label": "d"}
+{"op": "nodes.link", "id": "trie", "node": 3, "field": "d", "to": 4}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 4}
+{"op": "nodes.mark", "id": "trie", "node": 4, "state": "done"}
+{"op": "note", "text": "Insert \"bcd\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.add", "id": "trie", "node": 5, "value": 0, "label": "b"}
+{"op": "nodes.link", "id": "trie", "node": 0, "field": "b", "to": 5}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 5}
+{"op": "nodes.add", "id": "trie", "node": 6, "value": 0, "label": "c"}
+{"op": "nodes.link", "id": "trie", "node": 5, "field": "c", "to": 6}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 6}
+{"op": "nodes.add", "id": "trie", "node": 7, "value": 0, "label": "d"}
+{"op": "nodes.link", "id": "trie", "node": 6, "field": "d", "to": 7}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 7}
+{"op": "nodes.mark", "id": "trie", "node": 7, "state": "done"}
+{"op": "note", "text": "Insert \"cd\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.add", "id": "trie", "node": 8, "value": 0, "label": "c"}
+{"op": "nodes.link", "id": "trie", "node": 0, "field": "c", "to": 8}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 8}
+{"op": "nodes.add", "id": "trie", "node": 9, "value": 0, "label": "d"}
+{"op": "nodes.link", "id": "trie", "node": 8, "field": "d", "to": 9}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 9}
+{"op": "nodes.mark", "id": "trie", "node": 9, "state": "done"}
+{"op": "note", "text": "Insert \"d\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.add", "id": "trie", "node": 10, "value": 0, "label": "d"}
+{"op": "nodes.link", "id": "trie", "node": 0, "field": "d", "to": 10}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 10}
+{"op": "nodes.mark", "id": "trie", "node": 10, "state": "done"}
+{"op": "note", "text": "Failure links, level by level. A node with no note falls back to the root"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 5}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 8}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 10}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 5}
+{"op": "nodes.note", "id": "trie", "node": 2, "text": "→b"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 6}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 8}
+{"op": "nodes.note", "id": "trie", "node": 6, "text": "→c"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 9}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 10}
+{"op": "nodes.note", "id": "trie", "node": 9, "text": "→d"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 5}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 6}
+{"op": "nodes.note", "id": "trie", "node": 3, "text": "→bc"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 7}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 8}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 9}
+{"op": "nodes.note", "id": "trie", "node": 7, "text": "→cd"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 4}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 6}
+{"op": "nodes.pointer", "id": "trie", "name": "fall", "node": 7}
+{"op": "nodes.note", "id": "trie", "node": 4, "text": "→bcd"}
+{"op": "nodes.drop", "id": "trie", "name": "fall"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 0}
+{"op": "text.get", "id": "text", "i": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 1}
+{"op": "text.get", "id": "text", "i": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 2}
+{"op": "text.get", "id": "text", "i": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 3}
+{"op": "text.get", "id": "text", "i": 3}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 4}
+{"op": "nodes.pointer", "id": "trie", "name": "hit", "node": 4}
+{"op": "text.range", "id": "text", "name": "match", "lo": 0, "hi": 3}
+{"op": "var", "name": "matches", "value": "abcd at 0"}
+{"op": "nodes.pointer", "id": "trie", "name": "hit", "node": 7}
+{"op": "text.range", "id": "text", "name": "match", "lo": 1, "hi": 3}
+{"op": "var", "name": "matches", "value": "abcd at 0, bcd at 1"}
+{"op": "nodes.pointer", "id": "trie", "name": "hit", "node": 9}
+{"op": "text.range", "id": "text", "name": "match", "lo": 2, "hi": 3}
+{"op": "var", "name": "matches", "value": "abcd at 0, bcd at 1, cd at 2"}
+{"op": "nodes.pointer", "id": "trie", "name": "hit", "node": 10}
+{"op": "text.range", "id": "text", "name": "match", "lo": 3, "hi": 3}
+{"op": "var", "name": "matches", "value": "abcd at 0, bcd at 1, cd at 2, d at 3"}
+{"op": "nodes.drop", "id": "trie", "name": "hit"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 4}
+{"op": "text.get", "id": "text", "i": 4}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 7}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 9}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 10}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 8}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 5}
+{"op": "text.get", "id": "text", "i": 5}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 9}
+{"op": "nodes.pointer", "id": "trie", "name": "hit", "node": 9}
+{"op": "text.range", "id": "text", "name": "match", "lo": 4, "hi": 5}
+{"op": "var", "name": "matches", "value": "abcd at 0, bcd at 1, cd at 2, d at 3, cd at 4"}
+{"op": "nodes.pointer", "id": "trie", "name": "hit", "node": 10}
+{"op": "text.range", "id": "text", "name": "match", "lo": 5, "hi": 5}
+{"op": "var", "name": "matches", "value": "abcd at 0, bcd at 1, cd at 2, d at 3, cd at 4, d at 5"}
+{"op": "nodes.drop", "id": "trie", "name": "hit"}
