@@ -82,7 +82,8 @@ function children(s: NodesState, node: LinkedNode, upward: boolean): { ids: (num
     return { ids: s.nodes.filter((other) => other.links.parent === node.id && other.id !== node.id).map((other) => other.id), binary: false };
   }
   const fields = Object.keys(node.links).filter((field) => !NOT_A_CHILD.has(field));
-  if (!node.keys && fields.every((field) => field === 'left' || field === 'right')) {
+  // A box of keys with no links yet could be a leaf of any kind of tree, so only its links can say it is binary.
+  if ((!node.keys || fields.length > 0) && fields.every((field) => field === 'left' || field === 'right')) {
     return { ids: [node.links.left ?? null, node.links.right ?? null], binary: true };
   }
   const numeric = fields.every((field) => /^\d+$/.test(field));
@@ -116,7 +117,9 @@ function layoutTree(s: NodesState): void {
       // In-order: every node gets its own column, so left-to-right order is key order.
       const left = next(ids[0]);
       if (left) place(left, depth + 1);
-      node.x = column++;
+      const wide = columns(node);
+      node.x = column + (wide - 1) / 2;
+      column += wide;
       const right = next(ids[1]);
       if (right) place(right, depth + 1);
       return;
