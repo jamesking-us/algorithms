@@ -1,0 +1,37 @@
+{
+  "id": "systems/multilevel-feedback-queue",
+  "title": "Multilevel feedback queue",
+  "module": "O",
+  "tier": 2,
+  "summary": "Learn which jobs are interactive by watching them: a job that uses its whole quantum moves to a lower queue with a longer quantum, and a periodic boost stops anything starving.",
+  "complexity": {
+    "best": "O(T)",
+    "average": "O(T)",
+    "worst": "O(T)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "interactive-and-batch",
+      "title": "An interactive job stays on top while a CPU-bound job sinks"
+    },
+    {
+      "id": "three-batch-jobs",
+      "title": "Three CPU-bound jobs sink together and share the bottom queue"
+    },
+    {
+      "id": "starvation",
+      "title": "Two interactive jobs keep the top queue busy: the CPU-bound job starves"
+    },
+    {
+      "id": "boost",
+      "title": "The same jobs with a boost every 8 units: the CPU-bound job gets turns"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/multilevel_feedback_queue.py",
+    "cpp": "impl/cpp/topics/systems/multilevel_feedback_queue.cpp",
+    "csharp": "impl/csharp/Topics/Systems/MultilevelFeedbackQueue.cs",
+    "java": "impl/java/src/main/java/topics/systems/MultilevelFeedbackQueue.java"
+  }
+}

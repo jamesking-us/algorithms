@@ -1,0 +1,33 @@
+{
+  "id": "systems/round-robin-scheduling",
+  "title": "Round-robin scheduling",
+  "module": "O",
+  "tier": 1,
+  "summary": "Share the CPU fairly: each ready job runs for at most one quantum, then goes to the back of the queue.",
+  "complexity": {
+    "best": "O(n + T)",
+    "average": "O(n + T)",
+    "worst": "O(n + T)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "small-quantum",
+      "title": "Quantum 1: quick turns and many context switches"
+    },
+    {
+      "id": "medium-quantum",
+      "title": "Quantum 3: short jobs finish within a turn or two"
+    },
+    {
+      "id": "large-quantum",
+      "title": "Quantum 8: no job is ever cut off, so it is first come, first served"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/round_robin_scheduling.py",
+    "cpp": "impl/cpp/topics/systems/round_robin_scheduling.cpp",
+    "csharp": "impl/csharp/Topics/Systems/RoundRobinScheduling.cs",
+    "java": "impl/java/src/main/java/topics/systems/RoundRobinScheduling.java"
+  }
+}
