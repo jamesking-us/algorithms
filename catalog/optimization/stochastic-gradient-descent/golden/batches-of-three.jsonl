@@ -1,0 +1,234 @@
+{"trace": 1, "topic": "optimization/stochastic-gradient-descent", "input": "batches-of-three"}
+{"op": "plane.new", "id": "data", "x_min": 0.0, "x_max": 1.0, "y_min": -0.5, "y_max": 3.5, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "data", "point": 0, "x": 0.24, "y": 1.22, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 1, "x": 0.15, "y": 0.98, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 2, "x": 0.07, "y": 0.09, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 3, "x": 0.8, "y": 2.49, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 4, "x": 0.77, "y": 2.11, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 5, "x": 0.28, "y": 1.43, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 6, "x": 0.17, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 7, "x": 0.93, "y": 2.49, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 8, "x": 0.83, "y": 2.35, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 9, "x": 0.19, "y": 0.38, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 10, "x": 0.31, "y": 0.78, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 11, "x": 0.85, "y": 1.85, "label": null, "shape": "dot"}
+{"op": "legend", "state": "frontier", "name": "In this batch"}
+{"op": "legend", "state": "tree", "name": "Minibatch fit"}
+{"op": "legend", "state": "active", "name": "Full-batch fit"}
+{"op": "plot.new", "id": "error", "series": ["minibatch", "full batch"], "x_label": "epoch", "y_label": "mean squared error"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.0], [1.0, 0.0]], "closed": false, "state": "tree"}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 0.0], [1.0, 0.0]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 0, "y": 2.670991666666667}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 0, "y": 2.670991666666667}
+{"op": "var", "name": "epoch", "value": 1}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [10, 11, 5], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.8119999999999999], [1.0, 1.25494]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 0.25, "y": 0.6081809253341102}
+{"op": "plane.mark", "id": "data", "points": [10, 11, 5], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [1, 7, 4], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 1.2769122], [1.0, 2.1057553836]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 0.5, "y": 0.3629413757022088}
+{"op": "plane.mark", "id": "data", "points": [1, 7, 4], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [8, 2, 9], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.8940770659752], [1.0, 1.7293588620332723]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 0.75, "y": 0.32894146956708736}
+{"op": "plane.mark", "id": "data", "points": [8, 2, 9], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [6, 0, 3], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 1.0974926317440266], [1.0, 2.0860013328688627]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 1.0, "y": 0.2807532967022263}
+{"op": "plane.mark", "id": "data", "points": [6, 0, 3], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 4}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 0.8585], [1.0, 1.397795]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 1, "y": 0.5060727128428953}
+{"op": "var", "name": "epoch", "value": 2}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [3, 10, 1], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 1.039892860014152], [1.0, 2.078016877804833]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 1.25, "y": 0.2604264718577709}
+{"op": "plane.mark", "id": "data", "points": [3, 10, 1], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [7, 2, 6], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.8890361238426414], [1.0, 1.995632801432314]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 1.5, "y": 0.2357712172891185}
+{"op": "plane.mark", "id": "data", "points": [7, 2, 6], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [5, 8, 0], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 1.056833346587845], [1.0, 2.26956395087126]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 1.75, "y": 0.2474497417385115}
+{"op": "plane.mark", "id": "data", "points": [5, 8, 0], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [11, 9, 4], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.8517248598845417], [1.0, 2.00796071036535]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 2.0, "y": 0.225167558205995}
+{"op": "plane.mark", "id": "data", "points": [11, 9, 4], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 8}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 1.0511670475000001], [1.0, 1.7864315354250002]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 2, "y": 0.3388904738358323}
+{"op": "var", "name": "epoch", "value": 3}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [1, 11, 7], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.9583829056682248], [1.0, 2.220608141095789]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 2.25, "y": 0.2139020198279058}
+{"op": "plane.mark", "id": "data", "points": [1, 11, 7], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [4, 9, 6], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.7960902590606603], [1.0, 2.049017361329647]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 2.5, "y": 0.20508672079609183}
+{"op": "plane.mark", "id": "data", "points": [4, 9, 6], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [8, 2, 10], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.6592277448751693], [1.0, 1.9612835808350217]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 2.75, "y": 0.21976122379136767}
+{"op": "plane.mark", "id": "data", "points": [8, 2, 10], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [0, 3, 5], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.9479483572566667], [1.0, 2.4109290028285053]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 3.0, "y": 0.20279805187583874}
+{"op": "plane.mark", "id": "data", "points": [0, 3, 5], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 12}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 1.0734603946249626], [1.0, 1.913279519405809]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 3, "y": 0.30695590822595903}
+{"op": "var", "name": "epoch", "value": 4}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [8, 11, 4], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.9243188265724658], [1.0, 2.3658943555046106]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 3.25, "y": 0.19415302871879517}
+{"op": "plane.mark", "id": "data", "points": [8, 11, 4], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [7, 3, 9], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.8881625275190428], [1.0, 2.406486049030474]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 3.5, "y": 0.1816420218223661}
+{"op": "plane.mark", "id": "data", "points": [7, 3, 9], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [0, 10, 2], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5849928943401997], [1.0, 2.053203040336927]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 3.75, "y": 0.18870065224472976}
+{"op": "plane.mark", "id": "data", "points": [0, 10, 2], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [1, 5, 6], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.7398119402164726], [1.0, 2.2431882035023007]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 4.0, "y": 0.15694645517471809}
+{"op": "plane.mark", "id": "data", "points": [1, 5, 6], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 16}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 1.0531547124737384], [1.0, 1.9712559280232913]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 4, "y": 0.28604369371701627}
+{"op": "var", "name": "epoch", "value": 5}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [4, 1, 8], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.8577430839365492], [1.0, 2.4544544361058707]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 4.25, "y": 0.17229027989544557}
+{"op": "plane.mark", "id": "data", "points": [4, 1, 8], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [2, 9, 10], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.411072139427317], [1.0, 1.930278954751389]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 4.5, "y": 0.2517924802109384}
+{"op": "plane.mark", "id": "data", "points": [2, 9, 10], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [5, 11, 3], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.732015025055835], [1.0, 2.4477229745208717]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 4.75, "y": 0.13833858344887953}
+{"op": "plane.mark", "id": "data", "points": [5, 11, 3], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [7, 0, 6], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.7749962795657042], [1.0, 2.52375929369157]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 5.0, "y": 0.14984927251624694}
+{"op": "plane.mark", "id": "data", "points": [7, 0, 6], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 20}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 1.0231525952433953], [1.0, 2.010205837153922]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 5, "y": 0.26768701851843535}
+{"op": "var", "name": "epoch", "value": 6}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [9, 1, 3], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.6812805446055843], [1.0, 2.451247238656803]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 5.25, "y": 0.128046497109711}
+{"op": "plane.mark", "id": "data", "points": [9, 1, 3], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [4, 6, 0], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.720800078046146], [1.0, 2.5069814891827673]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 5.5, "y": 0.1356948773862252}
+{"op": "plane.mark", "id": "data", "points": [4, 6, 0], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [5, 8, 2], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.6407812181902157], [1.0, 2.4524359537720066]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 5.75, "y": 0.12126338722087636}
+{"op": "plane.mark", "id": "data", "points": [5, 8, 2], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [11, 10, 7], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5230408078028976], [1.0, 2.2828648447107893]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 6.0, "y": 0.13121681908357896}
+{"op": "plane.mark", "id": "data", "points": [11, 10, 7], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 24}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 0.9918796569833659], [1.0, 2.0430534478477442]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 6, "y": 0.2511455007534317}
+{"op": "var", "name": "epoch", "value": 7}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [10, 3, 11], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5433653006532655], [1.0, 2.346041472855651]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 6.25, "y": 0.1214838895533698}
+{"op": "plane.mark", "id": "data", "points": [10, 3, 11], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [0, 2, 4], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5119680670655908], [1.0, 2.3457425416745825]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 6.5, "y": 0.12052444148612834}
+{"op": "plane.mark", "id": "data", "points": [0, 2, 4], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [8, 6, 5], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.6913409613263344], [1.0, 2.606221363429799]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 6.75, "y": 0.13308540709906813}
+{"op": "plane.mark", "id": "data", "points": [8, 6, 5], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [7, 1, 9], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5601567623962538], [1.0, 2.4527381500543197]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 7.0, "y": 0.11160170669840562}
+{"op": "plane.mark", "id": "data", "points": [7, 1, 9], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 28}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 0.9614487882467526], [1.0, 2.0731929668824423]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 7, "y": 0.23621033039499242}
+{"op": "var", "name": "epoch", "value": 8}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [8, 9, 7], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5299559637718559], [1.0, 2.469953184447871]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 7.25, "y": 0.10808303683415893}
+{"op": "plane.mark", "id": "data", "points": [8, 9, 7], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [3, 0, 2], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.541303002518667], [1.0, 2.54930038973235]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 7.5, "y": 0.10609676144441994}
+{"op": "plane.mark", "id": "data", "points": [3, 0, 2], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [11, 6, 10], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.4083938960086272], [1.0, 2.3289091274196254]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 7.75, "y": 0.1257516786236931}
+{"op": "plane.mark", "id": "data", "points": [11, 6, 10], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [1, 5, 4], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.6064339028648112], [1.0, 2.596863905723149]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 8.0, "y": 0.11552683721527912}
+{"op": "plane.mark", "id": "data", "points": [1, 5, 4], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 32}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 0.9323470173700258], [1.0, 2.101556576808966]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 8, "y": 0.22272355848986558}
+{"op": "var", "name": "epoch", "value": 9}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [8, 2, 3], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5518273601740897], [1.0, 2.594862728495902]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 8.25, "y": 0.10754681021759371}
+{"op": "plane.mark", "id": "data", "points": [8, 2, 3], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [9, 11, 5], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.41336960683267754], [1.0, 2.3777384314114585]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 8.5, "y": 0.11698796983727733}
+{"op": "plane.mark", "id": "data", "points": [9, 11, 5], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [4, 1, 10], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.4561131118866909], [1.0, 2.4419633294470726]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 8.75, "y": 0.10768334296179911}
+{"op": "plane.mark", "id": "data", "points": [4, 1, 10], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [0, 7, 6], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.5922373864484941], [1.0, 2.633681710625853]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 9.0, "y": 0.11496216231830148}
+{"op": "plane.mark", "id": "data", "points": [0, 7, 6], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 36}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 0.9046447350848266], [1.0, 2.1284383687677915]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 9, "y": 0.2105445904610924}
+{"op": "var", "name": "epoch", "value": 10}
+{"op": "var", "name": "rate", "value": 0.3}
+{"op": "plane.mark", "id": "data", "points": [10, 7, 8], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.515737004369971], [1.0, 2.5399592524656085]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 9.25, "y": 0.1039354782207974}
+{"op": "plane.mark", "id": "data", "points": [10, 7, 8], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [11, 2, 0], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.36867524018980063], [1.0, 2.32976361032059]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 9.5, "y": 0.1287948981693603}
+{"op": "plane.mark", "id": "data", "points": [11, 2, 0], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [4, 9, 3], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.4531669897898825], [1.0, 2.5245374470346675]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 9.75, "y": 0.10120545231371576}
+{"op": "plane.mark", "id": "data", "points": [4, 9, 3], "state": "idle"}
+{"op": "plane.mark", "id": "data", "points": [5, 6, 1], "state": "frontier"}
+{"op": "plane.path", "id": "data", "name": "minibatch fit", "points": [[0.0, 0.6147023410465787], [1.0, 2.7213999824465036]], "closed": false, "state": "tree"}
+{"op": "plot.add", "id": "error", "series": "minibatch", "x": 10.0, "y": 0.12705921723297223}
+{"op": "plane.mark", "id": "data", "points": [5, 6, 1], "state": "idle"}
+{"op": "var", "name": "minibatch updates", "value": 40}
+{"op": "plane.path", "id": "data", "name": "full-batch fit", "points": [[0.0, 0.878307573419542], [1.0, 2.153965120973779]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "error", "series": "full batch", "x": 10, "y": 0.19954660070587685}
+{"op": "var", "name": "w", "value": 2.1066976413999248}
+{"op": "var", "name": "b", "value": 0.6147023410465787}

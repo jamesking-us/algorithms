@@ -1,0 +1,33 @@
+{
+  "id": "optimization/stochastic-gradient-descent",
+  "title": "Stochastic gradient descent",
+  "module": "L",
+  "tier": 2,
+  "summary": "Fit a line by stepping on the slope of a few randomly chosen points at a time, and compare with full-batch gradient descent.",
+  "complexity": {
+    "best": "O(b) per update",
+    "average": "O(n) per pass over the data",
+    "worst": "does not settle without a falling rate",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "batches-of-three",
+      "title": "Batches of three: four steps per pass"
+    },
+    {
+      "id": "one-at-a-time",
+      "title": "One point at a time: fast and noisy"
+    },
+    {
+      "id": "falling-rate",
+      "title": "One at a time with a falling rate: it settles"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/stochastic_gradient_descent.py",
+    "cpp": "impl/cpp/topics/optimization/stochastic_gradient_descent.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/StochasticGradientDescent.cs",
+    "java": "impl/java/src/main/java/topics/optimization/StochasticGradientDescent.java"
+  }
+}

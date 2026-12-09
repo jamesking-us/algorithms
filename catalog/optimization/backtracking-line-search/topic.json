@@ -1,0 +1,37 @@
+{
+  "id": "optimization/backtracking-line-search",
+  "title": "Backtracking line search",
+  "module": "L",
+  "tier": 3,
+  "summary": "Choose each step length of a descent by halving a trial step until it lowers the function by enough: the Armijo condition.",
+  "complexity": {
+    "best": "1 evaluation per step",
+    "average": "a few evaluations per step",
+    "worst": "O(log(first step / needed step)) per step",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "large-first-step",
+      "title": "A large first step: halve twice, then accept"
+    },
+    {
+      "id": "small-first-step",
+      "title": "A small first step: always accepted, slow progress"
+    },
+    {
+      "id": "strict-condition",
+      "title": "A strict condition: more halving, shorter steps"
+    },
+    {
+      "id": "curved-valley",
+      "title": "A curved valley: the halvings change from step to step"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/backtracking_line_search.py",
+    "cpp": "impl/cpp/topics/optimization/backtracking_line_search.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/BacktrackingLineSearch.cs",
+    "java": "impl/java/src/main/java/topics/optimization/BacktrackingLineSearch.java"
+  }
+}

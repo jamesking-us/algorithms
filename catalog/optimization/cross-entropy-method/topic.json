@@ -1,0 +1,33 @@
+{
+  "id": "optimization/cross-entropy-method",
+  "title": "Cross-entropy method",
+  "module": "L",
+  "tier": 3,
+  "summary": "Sample a population from a Gaussian, keep the best few, refit the Gaussian to them and sample again.",
+  "complexity": {
+    "best": "O(N) evaluations per generation",
+    "average": "O(N · G) evaluations",
+    "worst": "can collapse early onto a lower peak",
+    "space": "O(N)"
+  },
+  "inputs": [
+    {
+      "id": "wide-start",
+      "title": "A wide start: it finds the taller hill"
+    },
+    {
+      "id": "narrow-start",
+      "title": "A narrow start beside the lower hill: it collapses there"
+    },
+    {
+      "id": "elite-of-one",
+      "title": "An elite of one: the spread vanishes at once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/cross_entropy_method.py",
+    "cpp": "impl/cpp/topics/optimization/cross_entropy_method.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/CrossEntropyMethod.cs",
+    "java": "impl/java/src/main/java/topics/optimization/CrossEntropyMethod.java"
+  }
+}
