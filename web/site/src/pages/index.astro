@@ -8,7 +8,14 @@ const also = keywords();
 /** Lower-case words separated by single spaces, with a space in front, so a search matches the start of a word. */
 const findable = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9*+]+/g, ' ').trim()}`;
 const planned = all.reduce((sum, m) => sum + m.topics.length, 0);
-const featured = topics().slice(0, 12);
+// A spread across the modules, the classics a course would show first; any not built yet are skipped.
+const SHOWCASE = [
+  'graphs/a-star', 'sorting/quicksort', 'machine-learning/multilayer-perceptron', 'graphs/breadth-first-search',
+  'trees/red-black-tree', 'optimization/genetic-algorithm', 'graphs/dijkstra', 'hashing/hash-table-open-addressing',
+  'dynamic-programming/edit-distance', 'strings/knuth-morris-pratt', 'geometry/graham-scan', 'simulation/boids',
+];
+const showcase = SHOWCASE.flatMap((id) => available.get(id) ?? []);
+const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
 ---
 
 <Base title="Algorithms, visible">
