@@ -216,3 +216,81 @@ def test_matrix_chain_multiplication(dims):
     order_cost, used = multiply_out(order, dims)
     assert used == list(range(n))
     assert cost == order_cost == cheapest_chain(dims, 0, n - 1)
+
+
+# -- greedy: activity selection and the fractional knapsack ----------------------------
+
+from fractions import Fraction  # noqa: E402
+
+from topics.dynamic_programming import activity_selection, fractional_knapsack  # noqa: E402
+
+
+def compatible(starts: list[int], finishes: list[int], chosen) -> bool:
+    """No two of the chosen activities overlap: in order of finish, each starts when the one before is over."""
+    in_order = sorted(chosen, key=lambda k: (finishes[k], starts[k]))
+    return all(finishes[a] <= starts[b] for a, b in zip(in_order, in_order[1:]))
+
+
+def most_compatible(starts: list[int], finishes: list[int]) -> int:
+    """Brute force: the size of the largest subset of activities that do not overlap."""
+    n = len(starts)
+    return max(
+        len(subset)
+        for size in range(n + 1)
+        for subset in itertools.combinations(range(n), size)
+        if compatible(starts, finishes, subset)
+    )
+
+
+timed_activities = st.lists(st.tuples(st.integers(0, 12), st.integers(1, 6)), max_size=9).map(
+    lambda pairs: ([start for start, _ in pairs], [start + length for start, length in pairs])
+)
+
+
+@given(activities=timed_activities)
+def test_activity_selection_against_every_subset(activities):
+    starts, finishes = activities
+    chosen = activity_selection.select_activities(starts, finishes, Tracer.none())
+    assert len(set(chosen)) == len(chosen)
+    assert compatible(starts, finishes, chosen)
+    assert len(chosen) == most_compatible(starts, finishes)
+
+
+def greedy_by(starts: list[int], finishes: list[int], key) -> int:
+    """How many activities a greedy rule fits in, taking them in the order `key` gives."""
+    chosen: list[int] = []
+    for k in sorted(range(len(starts)), key=key):
+        if compatible(starts, finishes, chosen + [k]):
+            chosen.append(k)
+    return len(chosen)
+
+
+def test_the_other_greedy_rules_do_worse_where_the_lesson_says_so():
+    starts, finishes = [1, 4, 6, 9, 11], [5, 7, 10, 12, 15]  # the input "Where shortest first does worse"
+    assert len(activity_selection.select_activities(starts, finishes, Tracer.none())) == 3
+    assert greedy_by(starts, finishes, lambda k: (finishes[k] - starts[k], k)) == 2
+    starts, finishes = [0, 1, 5, 9, 13], [20, 4, 8, 12, 16]  # the input "Where earliest start does worse"
+    assert len(activity_selection.select_activities(starts, finishes, Tracer.none())) == 4
+    assert greedy_by(starts, finishes, lambda k: (starts[k], k)) == 1
+
+
+def best_value_by_unit_pieces(weights: list[int], values: list[int], capacity: int) -> Fraction:
+    """Cut every item into pieces of weight 1 and keep the `capacity` most valuable pieces. Exact arithmetic."""
+    pieces = [Fraction(value, weight) for weight, value in zip(weights, values) for _ in range(weight)]
+    return sum(sorted(pieces, reverse=True)[:capacity], Fraction(0))
+
+
+@given(
+    items=st.lists(st.tuples(st.integers(1, 12), st.integers(0, 40)), max_size=8),
+    capacity=st.integers(0, 60),
+)
+def test_fractional_knapsack_against_unit_pieces(items, capacity):
+    weights = [weight for weight, _ in items]
+    values = [value for _, value in items]
+    taken, total = fractional_knapsack.fractional_knapsack(weights, values, capacity, Tracer.none())
+    assert all(0 <= taken[k] <= weights[k] for k in range(len(items)))
+    assert sum(taken) == min(capacity, sum(weights))  # the knapsack is full unless everything fits
+    exact = sum((Fraction(values[k] * taken[k], weights[k]) for k in range(len(items))), Fraction(0))
+    assert exact == best_value_by_unit_pieces(weights, values, capacity)
+    assert abs(total - exact) < 1e-9
+    assert sum(1 for k in range(len(items)) if 0 < taken[k] < weights[k]) <= 1  # at most one item is cut
