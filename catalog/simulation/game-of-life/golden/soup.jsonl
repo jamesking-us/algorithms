@@ -1,0 +1,419 @@
+{"trace": 1, "topic": "simulation/game-of-life", "input": "soup"}
+{"op": "grid.new", "id": "board", "rows": 10, "cols": 10, "walls": [], "values": null, "row_labels": null, "col_labels": null}
+{"op": "plot.new", "id": "population", "series": ["population"], "x_label": "generation", "y_label": "cells alive"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 8, "state": "done"}
+{"op": "var", "name": "generation", "value": 0}
+{"op": "var", "name": "population", "value": 27}
+{"op": "plot.add", "id": "population", "series": "population", "x": 0, "y": 27}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 4, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 9, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 9, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 5, "state": "idle"}
+{"op": "var", "name": "generation", "value": 1}
+{"op": "var", "name": "population", "value": 26}
+{"op": "plot.add", "id": "population", "series": "population", "x": 1, "y": 26}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 3, "state": "done"}
+{"op": "var", "name": "generation", "value": 2}
+{"op": "var", "name": "population", "value": 21}
+{"op": "plot.add", "id": "population", "series": "population", "x": 2, "y": 21}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 9, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 9, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 9, "state": "done"}
+{"op": "var", "name": "generation", "value": 3}
+{"op": "var", "name": "population", "value": 20}
+{"op": "plot.add", "id": "population", "series": "population", "x": 3, "y": 20}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 9, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 9, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 9, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 9, "state": "idle"}
+{"op": "var", "name": "generation", "value": 4}
+{"op": "var", "name": "population", "value": 18}
+{"op": "plot.add", "id": "population", "series": "population", "x": 4, "y": 18}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 7, "state": "done"}
+{"op": "var", "name": "generation", "value": 5}
+{"op": "var", "name": "population", "value": 16}
+{"op": "plot.add", "id": "population", "series": "population", "x": 5, "y": 16}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 1, "state": "done"}
+{"op": "var", "name": "generation", "value": 6}
+{"op": "var", "name": "population", "value": 19}
+{"op": "plot.add", "id": "population", "series": "population", "x": 6, "y": 19}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 2, "state": "idle"}
+{"op": "var", "name": "generation", "value": 7}
+{"op": "var", "name": "population", "value": 13}
+{"op": "plot.add", "id": "population", "series": "population", "x": 7, "y": 13}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 8, "c": 9, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 9, "c": 3, "state": "idle"}
+{"op": "var", "name": "generation", "value": 8}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 8, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 5, "state": "idle"}
+{"op": "var", "name": "generation", "value": 9}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 9, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "idle"}
+{"op": "var", "name": "generation", "value": 10}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 10, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "done"}
+{"op": "var", "name": "generation", "value": 11}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 11, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 7, "state": "idle"}
+{"op": "var", "name": "generation", "value": 12}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 12, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 6, "state": "idle"}
+{"op": "var", "name": "generation", "value": 13}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 13, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "idle"}
+{"op": "var", "name": "generation", "value": 14}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 14, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "done"}
+{"op": "var", "name": "generation", "value": 15}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 15, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 8, "state": "idle"}
+{"op": "var", "name": "generation", "value": 16}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 16, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 9, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 8, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 7, "state": "idle"}
+{"op": "var", "name": "generation", "value": 17}
+{"op": "var", "name": "population", "value": 9}
+{"op": "plot.add", "id": "population", "series": "population", "x": 17, "y": 9}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 9, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 7, "state": "idle"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 9, "state": "idle"}
+{"op": "var", "name": "generation", "value": 18}
+{"op": "var", "name": "population", "value": 8}
+{"op": "plot.add", "id": "population", "series": "population", "x": 18, "y": 8}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "rejected"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 8, "state": "idle"}
+{"op": "var", "name": "generation", "value": 19}
+{"op": "var", "name": "population", "value": 7}
+{"op": "plot.add", "id": "population", "series": "population", "x": 19, "y": 7}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 8, "state": "frontier"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 8, "state": "done"}
+{"op": "var", "name": "generation", "value": 20}
+{"op": "var", "name": "population", "value": 8}
+{"op": "plot.add", "id": "population", "series": "population", "x": 20, "y": 8}
+{"op": "var", "name": "generation", "value": 21}
+{"op": "var", "name": "population", "value": 8}
+{"op": "plot.add", "id": "population", "series": "population", "x": 21, "y": 8}
+{"op": "note", "text": "Nothing changed: the board has settled into a still life."}
