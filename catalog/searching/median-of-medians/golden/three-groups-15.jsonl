@@ -1,0 +1,179 @@
+{"trace": 1, "topic": "searching/median-of-medians", "input": "three-groups-15"}
+{"op": "array.new", "id": "a", "values": [41, 7, 88, 23, 64, 15, 97, 52, 30, 76, 3, 59, 84, 19, 46]}
+{"op": "var", "name": "k", "value": 4}
+{"op": "array.pointer", "id": "a", "name": "k", "i": 4}
+{"op": "call", "name": "select", "args": {"lo": 0, "hi": 14, "k": 4}}
+{"op": "array.range", "id": "a", "name": "search", "lo": 0, "hi": 14}
+{"op": "array.range", "id": "a", "name": "group", "lo": 0, "hi": 4}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 1}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.swap", "id": "a", "i": 2, "j": 3}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 2}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.swap", "id": "a", "i": 3, "j": 4}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.mark", "id": "a", "i": 2, "state": "active"}
+{"op": "array.range", "id": "a", "name": "group", "lo": 5, "hi": 9}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.compare", "id": "a", "i": 7, "j": 6}
+{"op": "array.swap", "id": "a", "i": 6, "j": 7}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.compare", "id": "a", "i": 8, "j": 7}
+{"op": "array.swap", "id": "a", "i": 7, "j": 8}
+{"op": "array.compare", "id": "a", "i": 7, "j": 6}
+{"op": "array.swap", "id": "a", "i": 6, "j": 7}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.compare", "id": "a", "i": 9, "j": 8}
+{"op": "array.swap", "id": "a", "i": 8, "j": 9}
+{"op": "array.compare", "id": "a", "i": 8, "j": 7}
+{"op": "array.mark", "id": "a", "i": 7, "state": "active"}
+{"op": "array.range", "id": "a", "name": "group", "lo": 10, "hi": 14}
+{"op": "array.compare", "id": "a", "i": 11, "j": 10}
+{"op": "array.compare", "id": "a", "i": 12, "j": 11}
+{"op": "array.compare", "id": "a", "i": 13, "j": 12}
+{"op": "array.swap", "id": "a", "i": 12, "j": 13}
+{"op": "array.compare", "id": "a", "i": 12, "j": 11}
+{"op": "array.swap", "id": "a", "i": 11, "j": 12}
+{"op": "array.compare", "id": "a", "i": 11, "j": 10}
+{"op": "array.compare", "id": "a", "i": 14, "j": 13}
+{"op": "array.swap", "id": "a", "i": 13, "j": 14}
+{"op": "array.compare", "id": "a", "i": 13, "j": 12}
+{"op": "array.swap", "id": "a", "i": 12, "j": 13}
+{"op": "array.compare", "id": "a", "i": 12, "j": 11}
+{"op": "array.mark", "id": "a", "i": 12, "state": "active"}
+{"op": "array.range", "id": "a", "name": "group", "lo": 0, "hi": -1}
+{"op": "array.mark", "id": "a", "i": 2, "state": "idle"}
+{"op": "array.swap", "id": "a", "i": 0, "j": 2}
+{"op": "array.mark", "id": "a", "i": 7, "state": "idle"}
+{"op": "array.swap", "id": "a", "i": 1, "j": 7}
+{"op": "array.mark", "id": "a", "i": 12, "state": "idle"}
+{"op": "array.swap", "id": "a", "i": 2, "j": 12}
+{"op": "array.range", "id": "a", "name": "row of medians", "lo": 0, "hi": 2}
+{"op": "call", "name": "select", "args": {"lo": 0, "hi": 2, "k": 1}}
+{"op": "array.range", "id": "a", "name": "search", "lo": 0, "hi": 2}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 2}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "return"}
+{"op": "array.range", "id": "a", "name": "row of medians", "lo": 0, "hi": -1}
+{"op": "array.range", "id": "a", "name": "search", "lo": 0, "hi": 14}
+{"op": "array.swap", "id": "a", "i": 1, "j": 14}
+{"op": "array.mark", "id": "a", "i": 14, "state": "pivot"}
+{"op": "array.compare", "id": "a", "i": 0, "j": 14}
+{"op": "array.swap", "id": "a", "i": 0, "j": 0}
+{"op": "array.compare", "id": "a", "i": 1, "j": 14}
+{"op": "array.compare", "id": "a", "i": 14, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 13}
+{"op": "array.compare", "id": "a", "i": 1, "j": 14}
+{"op": "array.compare", "id": "a", "i": 14, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 12}
+{"op": "array.compare", "id": "a", "i": 1, "j": 14}
+{"op": "array.swap", "id": "a", "i": 1, "j": 1}
+{"op": "array.compare", "id": "a", "i": 2, "j": 14}
+{"op": "array.compare", "id": "a", "i": 14, "j": 2}
+{"op": "array.swap", "id": "a", "i": 2, "j": 11}
+{"op": "array.compare", "id": "a", "i": 2, "j": 14}
+{"op": "array.swap", "id": "a", "i": 2, "j": 2}
+{"op": "array.compare", "id": "a", "i": 3, "j": 14}
+{"op": "array.compare", "id": "a", "i": 14, "j": 3}
+{"op": "array.swap", "id": "a", "i": 3, "j": 10}
+{"op": "array.compare", "id": "a", "i": 3, "j": 14}
+{"op": "array.swap", "id": "a", "i": 3, "j": 3}
+{"op": "array.compare", "id": "a", "i": 4, "j": 14}
+{"op": "array.compare", "id": "a", "i": 14, "j": 4}
+{"op": "array.swap", "id": "a", "i": 4, "j": 9}
+{"op": "array.compare", "id": "a", "i": 4, "j": 14}
+{"op": "array.compare", "id": "a", "i": 14, "j": 4}
+{"op": "array.swap", "id": "a", "i": 4, "j": 8}
+{"op": "array.compare", "id": "a", "i": 4, "j": 14}
+{"op": "array.compare", "id": "a", "i": 14, "j": 4}
+{"op": "array.swap", "id": "a", "i": 4, "j": 7}
+{"op": "array.compare", "id": "a", "i": 4, "j": 14}
+{"op": "array.swap", "id": "a", "i": 4, "j": 4}
+{"op": "array.compare", "id": "a", "i": 5, "j": 14}
+{"op": "array.swap", "id": "a", "i": 5, "j": 5}
+{"op": "array.compare", "id": "a", "i": 6, "j": 14}
+{"op": "array.swap", "id": "a", "i": 6, "j": 6}
+{"op": "array.swap", "id": "a", "i": 7, "j": 14}
+{"op": "array.mark", "id": "a", "i": 14, "state": "idle"}
+{"op": "array.mark", "id": "a", "i": 7, "state": "done"}
+{"op": "note", "text": "Pivot 46: 7 of the 15 values are smaller and 7 are larger"}
+{"op": "call", "name": "select", "args": {"lo": 0, "hi": 6, "k": 4}}
+{"op": "array.range", "id": "a", "name": "search", "lo": 0, "hi": 6}
+{"op": "array.range", "id": "a", "name": "group", "lo": 0, "hi": 4}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 1}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 2}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.swap", "id": "a", "i": 2, "j": 3}
+{"op": "array.compare", "id": "a", "i": 2, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 2}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 1}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.swap", "id": "a", "i": 3, "j": 4}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.mark", "id": "a", "i": 2, "state": "active"}
+{"op": "array.range", "id": "a", "name": "group", "lo": 5, "hi": 6}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.mark", "id": "a", "i": 5, "state": "active"}
+{"op": "array.range", "id": "a", "name": "group", "lo": 0, "hi": -1}
+{"op": "array.mark", "id": "a", "i": 2, "state": "idle"}
+{"op": "array.swap", "id": "a", "i": 0, "j": 2}
+{"op": "array.mark", "id": "a", "i": 5, "state": "idle"}
+{"op": "array.swap", "id": "a", "i": 1, "j": 5}
+{"op": "array.range", "id": "a", "name": "row of medians", "lo": 0, "hi": 1}
+{"op": "call", "name": "select", "args": {"lo": 0, "hi": 1, "k": 0}}
+{"op": "array.range", "id": "a", "name": "search", "lo": 0, "hi": 1}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 1}
+{"op": "return"}
+{"op": "array.range", "id": "a", "name": "row of medians", "lo": 0, "hi": -1}
+{"op": "array.range", "id": "a", "name": "search", "lo": 0, "hi": 6}
+{"op": "array.swap", "id": "a", "i": 0, "j": 6}
+{"op": "array.mark", "id": "a", "i": 6, "state": "pivot"}
+{"op": "array.compare", "id": "a", "i": 0, "j": 6}
+{"op": "array.compare", "id": "a", "i": 6, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 5}
+{"op": "array.compare", "id": "a", "i": 0, "j": 6}
+{"op": "array.swap", "id": "a", "i": 0, "j": 0}
+{"op": "array.compare", "id": "a", "i": 1, "j": 6}
+{"op": "array.compare", "id": "a", "i": 6, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 4}
+{"op": "array.compare", "id": "a", "i": 1, "j": 6}
+{"op": "array.compare", "id": "a", "i": 6, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 3}
+{"op": "array.compare", "id": "a", "i": 1, "j": 6}
+{"op": "array.compare", "id": "a", "i": 6, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 2}
+{"op": "array.compare", "id": "a", "i": 1, "j": 6}
+{"op": "array.swap", "id": "a", "i": 1, "j": 1}
+{"op": "array.swap", "id": "a", "i": 2, "j": 6}
+{"op": "array.mark", "id": "a", "i": 6, "state": "idle"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "note", "text": "Pivot 15: 2 of the 7 values are smaller and 4 are larger"}
+{"op": "call", "name": "select", "args": {"lo": 3, "hi": 6, "k": 4}}
+{"op": "array.range", "id": "a", "name": "search", "lo": 3, "hi": 6}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.swap", "id": "a", "i": 3, "j": 4}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.swap", "id": "a", "i": 4, "j": 5}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "array.compare", "id": "a", "i": 6, "j": 5}
+{"op": "array.swap", "id": "a", "i": 5, "j": 6}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.swap", "id": "a", "i": 4, "j": 5}
+{"op": "array.compare", "id": "a", "i": 4, "j": 3}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "array.range", "id": "a", "name": "search", "lo": 4, "hi": 4}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.mark", "id": "a", "i": 4, "state": "path"}
