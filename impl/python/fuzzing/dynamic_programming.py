@@ -69,3 +69,21 @@ def numbers_and_target(prng: Prng) -> dict:
 @generator("dynamic-programming/matrix-chain-multiplication")
 def chain_dimensions(prng: Prng) -> dict:
     return {"dims": random_values(prng, 2 + prng.next_int(6), 1, 9)}
+
+
+@generator("dynamic-programming/activity-selection")
+def activities(prng: Prng) -> dict:
+    """Up to ten activities on a short day, so that many overlap and many share a finish time."""
+    starts = random_values(prng, prng.next_int(11), 0, 15)
+    return {"starts": starts, "finishes": [start + 1 + prng.next_int(7) for start in starts]}
+
+
+@generator("dynamic-programming/fractional-knapsack")
+def items_to_cut(prng: Prng) -> dict:
+    """Small weights and values, so that equal ratios and exact fits are common."""
+    count = prng.next_int(8)
+    return {
+        "weights": random_values(prng, count, 1, 12),
+        "values": random_values(prng, count, 0, 30),
+        "capacity": prng.next_int(41),
+    }

@@ -53,3 +53,15 @@ def few_distinct_values(prng: Prng) -> dict:
     values = list(range(1, 10))
     prng.shuffle(values)
     return {"values": values[: prng.next_int(5)]}
+
+
+@generator("recursion/call-stack")
+def factorial_or_sum(prng: Prng) -> dict:
+    """A number for the factorial, a list for the sum, or both. 12! is the largest factorial that fits in 32 bits."""
+    choice = prng.next_int(3)
+    input = {}
+    if choice != 1:
+        input["n"] = prng.next_int(13)
+    if choice != 0:
+        input["values"] = [prng.next_int(41) - 20 for _ in range(prng.next_int(9))]
+    return input

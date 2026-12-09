@@ -163,3 +163,48 @@ def test_subsets_like_itertools(values):
     found = permutations_and_subsets.subsets(t.array("a", values), t)
     expected = [list(c) for size in range(len(values) + 1) for c in combinations(values, size)]
     assert sorted(found) == sorted(expected)
+
+
+# -- the call stack --------------------------------------------------------------------
+
+import io  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+
+from topics.recursion import call_stack  # noqa: E402
+
+
+@given(n=st.integers(0, 12))
+def test_factorial_like_the_library(n):
+    t = Tracer.none()
+    results = t.array("results", [0] * (n + 1))
+    assert call_stack.factorial(n, results, t) == math.factorial(n)
+    assert results.to_list() == [math.factorial(k) for k in range(n + 1)]  # what each call returned
+
+
+@given(values=st.lists(st.integers(-1000, 1000), max_size=30))
+def test_sum_from_like_the_library(values):
+    t = Tracer.none()
+    sums = t.array("sums", [0] * (len(values) + 1))
+    assert call_stack.sum_from(t.array("values", values), 0, sums, t) == sum(values)
+    assert sums.to_list() == [sum(values[i:]) for i in range(len(values) + 1)]
+
+
+def deepest_stack(input: dict) -> int:
+    """Run the topic with a real tracer and return the largest number of frames on the stack at once."""
+    out = io.StringIO()
+    call_stack.run(input, Tracer(out))
+    depth = deepest = 0
+    for line in out.getvalue().splitlines():
+        op = json.loads(line)["op"]
+        depth += (op == "call") - (op == "return")
+        assert depth >= 0
+        deepest = max(deepest, depth)
+    assert depth == 0  # every call returned
+    return deepest
+
+
+@given(n=st.integers(0, 12), values=st.lists(st.integers(-9, 9), max_size=20))
+def test_stack_is_one_frame_deeper_than_the_input_is_long(n, values):
+    assert deepest_stack({"n": n}) == n + 1
+    assert deepest_stack({"values": values}) == len(values) + 1
