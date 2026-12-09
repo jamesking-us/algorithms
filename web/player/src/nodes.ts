@@ -155,13 +155,33 @@ function layoutTree(s: NodesState): void {
  */
 function chain(s: NodesState, byId: Map<number, LinkedNode>): number[] | null {
   const head = s.pointers.find((pointer) => pointer.name === 'head')?.node;
-  if (head === null || head === undefined) return null;
+  if (head === null || head === undefined) return ring(s, byId);
   const seen = new Set<number>();
   for (let node = byId.get(head); node; node = node.links.next === undefined ? undefined : byId.get(node.links.next)) {
     if (seen.has(node.id)) return null;
     seen.add(node.id);
   }
   return seen.size === s.nodes.filter((node) => node.linked).length ? [...seen] : null;
+}
+
+/**
+ * A circular list known by its `tail`: the nodes from the one after the tail round to the
+ * tail itself, when that is the whole list. Drawn in that order, the row starts at the
+ * head and the one long link runs from the last node back to the first.
+ */
+function ring(s: NodesState, byId: Map<number, LinkedNode>): number[] | null {
+  const tail = s.pointers.find((pointer) => pointer.name === 'tail')?.node;
+  const first = tail === null || tail === undefined ? undefined : byId.get(tail)?.links.next;
+  if (first === undefined) return null;
+  const seen = new Set<number>();
+  let node = byId.get(first);
+  while (node && !seen.has(node.id)) {
+    seen.add(node.id);
+    if (node.id === tail) break;
+    node = node.links.next === undefined ? undefined : byId.get(node.links.next);
+  }
+  const closed = node !== undefined && node.id === tail;
+  return closed && seen.size === s.nodes.filter((other) => other.linked).length ? [...seen] : null;
 }
 
 function layoutList(s: NodesState): void {

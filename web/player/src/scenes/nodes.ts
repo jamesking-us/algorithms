@@ -365,6 +365,10 @@ export class NodesView implements SceneView {
     // The "null" that ends a list sits one column past the last node, which points to it
     // unless its link has been turned elsewhere.
     if (this.terminal) {
+      // A list that closes into a ring ends nowhere, so there is no null to show.
+      const endless = s.nodes.length > 0 && s.nodes.every((node) => node.links.next !== undefined)
+        && s.pointers.every((pointer) => pointer.node !== null);
+      this.terminal.element.classList.toggle('ap-hidden', endless);
       this.place(this.terminalTarget, s.order.length, 0, false, width);
       const lastNode = byId.get(s.order[s.order.length - 1]);
       if (lastNode && lastNode.links.next === undefined && !lastNode.raised) {

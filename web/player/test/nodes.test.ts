@@ -144,3 +144,25 @@ describe('nodes with several keys', () => {
     expect(leaf.nodes[0].links).toEqual({});
   });
 });
+
+describe('a ring known by its tail', () => {
+  const pointer = (name: string, node: number | null) => ({ op: 'nodes.pointer', name, node });
+  const ringOfThree = [
+    add(0, 1), link(0, 'next', 0), pointer('tail', 0),
+    add(1, 2), link(1, 'next', 0), link(0, 'next', 1), pointer('tail', 1),
+    add(2, 3), link(2, 'next', 0), link(1, 'next', 2), pointer('tail', 2),
+  ];
+
+  it('is drawn from the head round to the tail', () => {
+    expect(run('list', ringOfThree).order).toEqual([0, 1, 2]);
+  });
+
+  it('turns when the tail moves on, although no link changes', () => {
+    expect(run('list', [...ringOfThree, pointer('tail', 0)]).order).toEqual([1, 2, 0]);
+  });
+
+  it('puts a node pushed at the front after the tail, at the start of the row', () => {
+    const s = run('list', [...ringOfThree, add(3, 0), link(3, 'next', 0), link(2, 'next', 3)]);
+    expect(s.order).toEqual([3, 0, 1, 2]);
+  });
+});

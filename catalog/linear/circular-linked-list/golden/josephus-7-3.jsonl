@@ -1,0 +1,72 @@
+{"trace": 1, "topic": "linear/circular-linked-list", "input": "josephus-7-3"}
+{"op": "nodes.new", "id": "ring", "layout": "list"}
+{"op": "nodes.add", "id": "ring", "node": 0, "value": 1, "label": null}
+{"op": "nodes.link", "id": "ring", "node": 0, "field": "next", "to": 0}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 0}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 0}
+{"op": "nodes.add", "id": "ring", "node": 1, "value": 2, "label": null}
+{"op": "nodes.link", "id": "ring", "node": 1, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "ring", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 1}
+{"op": "nodes.add", "id": "ring", "node": 2, "value": 3, "label": null}
+{"op": "nodes.link", "id": "ring", "node": 2, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "ring", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 2}
+{"op": "nodes.add", "id": "ring", "node": 3, "value": 4, "label": null}
+{"op": "nodes.link", "id": "ring", "node": 3, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "ring", "node": 2, "field": "next", "to": 3}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 3}
+{"op": "nodes.add", "id": "ring", "node": 4, "value": 5, "label": null}
+{"op": "nodes.link", "id": "ring", "node": 4, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "ring", "node": 3, "field": "next", "to": 4}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 4}
+{"op": "nodes.add", "id": "ring", "node": 5, "value": 6, "label": null}
+{"op": "nodes.link", "id": "ring", "node": 5, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "ring", "node": 4, "field": "next", "to": 5}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 5}
+{"op": "nodes.add", "id": "ring", "node": 6, "value": 7, "label": null}
+{"op": "nodes.link", "id": "ring", "node": 6, "field": "next", "to": 0}
+{"op": "nodes.link", "id": "ring", "node": 5, "field": "next", "to": 6}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 6}
+{"op": "seq.new", "id": "removed", "kind": "list", "of": null}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 0}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 1}
+{"op": "nodes.read", "id": "ring", "node": 2}
+{"op": "nodes.link", "id": "ring", "node": 1, "field": "next", "to": 3}
+{"op": "nodes.free", "id": "ring", "node": 2}
+{"op": "seq.push_back", "id": "removed", "value": 3}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 3}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 4}
+{"op": "nodes.read", "id": "ring", "node": 5}
+{"op": "nodes.link", "id": "ring", "node": 4, "field": "next", "to": 6}
+{"op": "nodes.free", "id": "ring", "node": 5}
+{"op": "seq.push_back", "id": "removed", "value": 6}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 6}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 0}
+{"op": "nodes.read", "id": "ring", "node": 1}
+{"op": "nodes.link", "id": "ring", "node": 0, "field": "next", "to": 3}
+{"op": "nodes.free", "id": "ring", "node": 1}
+{"op": "seq.push_back", "id": "removed", "value": 2}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 3}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 4}
+{"op": "nodes.read", "id": "ring", "node": 6}
+{"op": "nodes.link", "id": "ring", "node": 4, "field": "next", "to": 0}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 4}
+{"op": "nodes.free", "id": "ring", "node": 6}
+{"op": "seq.push_back", "id": "removed", "value": 7}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 0}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 3}
+{"op": "nodes.read", "id": "ring", "node": 4}
+{"op": "nodes.link", "id": "ring", "node": 3, "field": "next", "to": 0}
+{"op": "nodes.pointer", "id": "ring", "name": "tail", "node": 3}
+{"op": "nodes.free", "id": "ring", "node": 4}
+{"op": "seq.push_back", "id": "removed", "value": 5}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 0}
+{"op": "nodes.pointer", "id": "ring", "name": "prev", "node": 3}
+{"op": "nodes.read", "id": "ring", "node": 0}
+{"op": "nodes.link", "id": "ring", "node": 3, "field": "next", "to": 3}
+{"op": "nodes.free", "id": "ring", "node": 0}
+{"op": "seq.push_back", "id": "removed", "value": 1}
+{"op": "nodes.drop", "id": "ring", "name": "prev"}
+{"op": "nodes.read", "id": "ring", "node": 3}
+{"op": "var", "name": "survivor", "value": 4}

@@ -128,3 +128,17 @@ def dynamic_array_operations(prng: Prng) -> dict:
         "shrink_at": [0, 2, 4][prng.next_int(3)],
         "operations": operations,
     }
+
+
+@generator("linear/circular-linked-list")
+def ring_operations(prng: Prng) -> dict:
+    """A short ring, sometimes empty, with pushes, rotations and pops, and sometimes a Josephus count at the end."""
+    values = [prng.next_int(20) for _ in range(prng.next_int(7))]
+    names = ["push_front", "push_back", "push_back", "rotate", "rotate", "pop_front"]
+    operations = []
+    for _ in range(prng.next_int(8)):
+        name = names[prng.next_int(len(names))]
+        operations.append([name, prng.next_int(20)] if name.startswith("push") else [name])
+    if prng.next_int(2) == 0:
+        operations.append(["josephus", 1 + prng.next_int(4)])
+    return {"values": values, "operations": operations}

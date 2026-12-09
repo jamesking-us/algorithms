@@ -373,3 +373,67 @@ def test_shrinking_at_a_quarter_never_thrashes(count, extra):
         items.pop()
         items.append(0)
     assert items.copies - before <= count
+
+
+# -- Circular linked list --------------------------------------------------------------
+
+from collections import deque  # noqa: E402
+
+from topics.linear.circular_linked_list import CircularLinkedList, josephus  # noqa: E402
+
+ring_operations = st.lists(
+    st.one_of(
+        st.tuples(st.sampled_from(["push_front", "push_back"]), st.integers(0, 20)),
+        st.tuples(st.sampled_from(["rotate", "pop_front"])),
+    ),
+    max_size=40,
+)
+
+
+def assert_is_a_ring(ring: CircularLinkedList, model: deque[int]) -> None:
+    assert ring.to_list() == list(model)
+    assert ring.size == len(model)
+    assert (ring.tail is None) == (not model)
+    if ring.tail is not None:
+        # Following next from the tail comes back to it after exactly `size` steps.
+        node = ring.tail.next
+        for _ in range(ring.size - 1):
+            assert node is not ring.tail
+            node = node.next
+        assert node is ring.tail
+
+
+@given(ring_operations)
+def test_circular_list_matches_a_deque(operations):
+    ring = CircularLinkedList(Tracer.none())
+    model: deque[int] = deque()
+    for name, *args in operations:
+        if name == "push_front":
+            ring.push_front(args[0])
+            model.appendleft(args[0])
+        elif name == "push_back":
+            ring.push_back(args[0])
+            model.append(args[0])
+        elif name == "rotate":
+            ring.rotate()
+            model.rotate(-1)
+        else:
+            assert ring.pop_front() == (model.popleft() if model else None)
+        assert_is_a_ring(ring, model)
+
+
+@given(st.integers(1, 40), st.integers(1, 9))
+def test_josephus_matches_the_recurrence(people, step):
+    t = Tracer.none()
+    ring = CircularLinkedList(t)
+    for person in range(1, people + 1):
+        ring.push_back(person)
+    out = t.list("removed")
+    survivor = josephus(ring, step, out)
+    # J(1) = 0, J(n) = (J(n - 1) + k) mod n, counting people from 0.
+    expected = 0
+    for n in range(2, people + 1):
+        expected = (expected + step) % n
+    assert survivor == expected + 1
+    assert sorted(out.to_list() + [survivor]) == list(range(1, people + 1))
+    assert ring.to_list() == [survivor]
