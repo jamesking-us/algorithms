@@ -6,6 +6,7 @@ import io
 import itertools
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 
 from hypothesis import given
@@ -14,6 +15,7 @@ from hypothesis import strategies as st
 from algoviz import Prng, Tracer, fmath
 from fuzzing import GENERATORS
 from topics.simulation import abelian_sandpile as sand
+from topics.simulation import barnes_hut as bh
 from topics.simulation import diffusion_limited_aggregation as dla
 from topics.simulation import ising_model as ising
 from topics.simulation import l_system as lsys
@@ -535,7 +537,7 @@ def test_forward_euler_gains_energy_by_one_plus_dt_squared_each_step(data):
         assert math.isclose(after, before * (1 + data["dt"] ** 2), rel_tol=1e-9, abs_tol=1e-12)
 
 
-def test_verlet_keeps_the_energy_where_euler_loses_it():
+def test_verlet_keeps_the_energy_where_euler_gains_it():
     events = events_of(verlet.run, preset("simulation/verlet-integration", "euler-vs-verlet"))
     verlet_energy = [e["y"] for e in events if e["op"] == "plot.add" and e["series"] == "Verlet"]
     euler_energy = [e["y"] for e in events if e["op"] == "plot.add" and e["series"] == "Euler"]
@@ -544,3 +546,75 @@ def test_verlet_keeps_the_energy_where_euler_loses_it():
     chain = events_of(verlet.run, preset("simulation/verlet-integration", "chain"))
     total = [e["y"] for e in chain if e["op"] == "plot.add" and e["series"] == "total"]
     assert max(total) - min(total) < 0.01 * abs(total[0])
+
+
+# -- Barnes-Hut ------------------------------------------------------------------------------------------
+
+def barnes_hut_reference(data: dict) -> tuple[complex, int]:
+    """The tree built top-down by sorting the bodies into quadrants (exact centres of mass as fractions), walked
+    with the same opening rule written with a distance: a square is one body when side / distance < theta."""
+    bodies = [(complex(x, y), m) for x, y, m in data["bodies"]]
+    me = bodies[data["target"]][0]
+    total = 0j
+    count = 0
+
+    def walk(x: int, y: int, size: int, inside: list[int]) -> None:
+        nonlocal total, count
+        others = [i for i in inside if i != data["target"]]
+        if not others:
+            return
+        holds_target = data["target"] in inside
+        mass = sum(bodies[i][1] for i in inside)
+        centre = complex(Fraction(sum(bodies[i][1] * int(bodies[i][0].real) for i in inside), mass),
+                         Fraction(sum(bodies[i][1] * int(bodies[i][0].imag) for i in inside), mass))
+        if len(inside) == 1 or (not holds_target and size < data["theta"] * abs(centre - me)):
+            d = centre - me
+            total += mass * d / abs(d) ** 2
+            count += 1
+            return
+        half = size // 2
+        for k in range(4):
+            cx, cy = x + half * (k % 2), y + half * (k // 2)
+            walk(cx, cy, half, [i for i in inside if cx <= bodies[i][0].real < cx + half
+                                and cy <= bodies[i][0].imag < cy + half])
+
+    walk(0, 0, data["size"], list(range(len(bodies))))
+    return total, count
+
+
+def final(events: list[dict], name: str):
+    return variable(events, name)[-1]
+
+
+@given(data=generated("simulation/barnes-hut"))
+def test_barnes_hut_matches_top_down_tree(data):
+    events = events_of(bh.run, data)
+    expected, count = barnes_hut_reference(data)
+    got = complex(final(events, "force x"), final(events, "force y"))
+    assert abs(got - expected) <= 1e-9 * (1 + abs(expected))
+    assert final(events, "interactions") == count
+    # every other body pulls exactly once, directly or as part of a group
+    marked = [p for e in events if e["op"] == "plane.mark" and e["state"] in ("visited", "tree") for p in e["points"]]
+    assert sorted(marked) == [i for i in range(len(data["bodies"])) if i != data["target"]]
+
+
+@given(data=generated("simulation/barnes-hut"))
+def test_theta_zero_is_the_exact_sum_and_larger_theta_never_costs_more(data):
+    counts = []
+    for theta in [0.0, 0.5, 1.0, 1.5]:
+        events = events_of(bh.run, data | {"theta": theta})
+        counts.append(final(events, "interactions"))
+        if theta == 0.0:
+            assert counts[0] == len(data["bodies"]) - 1
+            got = complex(final(events, "force x"), final(events, "force y"))
+            exact = complex(final(events, "exact x"), final(events, "exact y"))
+            assert abs(got - exact) <= 1e-9 * (1 + abs(exact))
+    assert counts == sorted(counts, reverse=True)
+
+
+def test_many_bodies_need_few_interactions_for_a_close_force():
+    events = events_of(bh.run, preset("simulation/barnes-hut", "many"))
+    got = complex(final(events, "force x"), final(events, "force y"))
+    exact = complex(final(events, "exact x"), final(events, "exact y"))
+    assert final(events, "interactions") == 12
+    assert abs(got - exact) < 0.01 * abs(exact)

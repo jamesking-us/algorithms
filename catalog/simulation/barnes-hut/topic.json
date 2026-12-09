@@ -1,0 +1,37 @@
+{
+  "id": "simulation/barnes-hut",
+  "title": "Barnes-Hut n-body",
+  "module": "P",
+  "tier": 3,
+  "summary": "Approximate the gravity on one body by walking a quadtree that stores each square's mass and centre of mass: a square that looks small from the body (side / distance < θ) pulls as a single body, so far-away clusters cost one interaction each.",
+  "complexity": {
+    "best": "O(log n) interactions per body for well-spread bodies",
+    "average": "O(n log n) to build the tree and find every force",
+    "worst": "O(n) interactions per body with θ = 0, and a tree as deep as the coordinates are fine",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "every-body",
+      "title": "θ = 0: every square is opened, and all 15 other bodies pull directly"
+    },
+    {
+      "id": "theta-half",
+      "title": "θ = 0.5: the two far clusters pull as three groups of three"
+    },
+    {
+      "id": "theta-one",
+      "title": "θ = 1: bigger groups, 6 interactions, a slightly worse force"
+    },
+    {
+      "id": "many",
+      "title": "41 bodies in three clusters: 12 interactions instead of 40"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/barnes_hut.py",
+    "cpp": "impl/cpp/topics/simulation/barnes_hut.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/BarnesHut.cs",
+    "java": "impl/java/src/main/java/topics/simulation/BarnesHut.java"
+  }
+}

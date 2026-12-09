@@ -110,3 +110,21 @@ def mechanical_system(prng: Prng) -> dict:
                        "stiffness": 1.0 + prng.next_int(4)}
     return data | {"particles": 1 + prng.next_int(6), "length": 0.5 + prng.next_int(3) * 0.5,
                    "iterations": prng.next_int(5)}
+
+
+@generator("simulation/barnes-hut")
+def bodies_in_square(prng: Prng) -> dict:
+    """Up to a dozen bodies at distinct whole-number positions in squares of side 2 to 64 (a power of two, so the
+    tree always separates them), the target anywhere, and theta from 0 (the exact sum) to 1.5."""
+    size = 2 << prng.next_int(6)
+    count = 1 + prng.next_int(min(12, size * size))
+    taken: set[tuple[int, int]] = set()
+    bodies = []
+    while len(bodies) < count:
+        x = prng.next_int(size)
+        y = prng.next_int(size)
+        if (x, y) not in taken:
+            taken.add((x, y))
+            bodies.append([x, y, 1 + prng.next_int(5)])
+    return {"size": size, "bodies": bodies, "target": prng.next_int(count),
+            "theta": [0.0, 0.3, 0.5, 0.7, 1.0, 1.5][prng.next_int(6)], "arrow": 1 + prng.next_int(20)}
