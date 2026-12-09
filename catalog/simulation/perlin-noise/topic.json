@@ -1,0 +1,37 @@
+{
+  "id": "simulation/perlin-noise",
+  "title": "Perlin noise",
+  "module": "P",
+  "tier": 2,
+  "summary": "Smooth, natural-looking randomness: fix a random gradient at every lattice point and blend what the nearby gradients predict with a fade curve that joins the pieces without kinks.",
+  "complexity": {
+    "best": "O(2^d) per sample",
+    "average": "O(2^d) per sample",
+    "worst": "O(2^d) per sample",
+    "space": "O(lattice points)"
+  },
+  "inputs": [
+    {
+      "id": "smooth-1d",
+      "title": "One dimension: lines blended by the fade curve"
+    },
+    {
+      "id": "no-fade-1d",
+      "title": "The same gradients without the fade curve: kinks"
+    },
+    {
+      "id": "octaves-1d",
+      "title": "Three octaves: finer and finer detail"
+    },
+    {
+      "id": "grid-2d",
+      "title": "Two dimensions: a table of samples and the field"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/perlin_noise.py",
+    "cpp": "impl/cpp/topics/simulation/perlin_noise.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/PerlinNoise.cs",
+    "java": "impl/java/src/main/java/topics/simulation/PerlinNoise.java"
+  }
+}

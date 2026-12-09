@@ -1,0 +1,33 @@
+{
+  "id": "simulation/wave-function-collapse",
+  "title": "Wave function collapse",
+  "module": "P",
+  "tier": 3,
+  "summary": "Fill a grid with tiles that obey adjacency rules: repeatedly fix the most constrained cell to a random allowed tile and let the consequences spread to its neighbours.",
+  "complexity": {
+    "best": "O(n²) for n cells",
+    "average": "O(n²) for n cells",
+    "worst": "unbounded: it restarts after a contradiction",
+    "space": "O(n · tiles)"
+  },
+  "inputs": [
+    {
+      "id": "coastline",
+      "title": "Sea, coast and land: the coast always lies between"
+    },
+    {
+      "id": "terrain",
+      "title": "Four terrains, with weights"
+    },
+    {
+      "id": "three-colours",
+      "title": "Neighbours must differ: a contradiction and a fresh start"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/wave_function_collapse.py",
+    "cpp": "impl/cpp/topics/simulation/wave_function_collapse.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/WaveFunctionCollapse.cs",
+    "java": "impl/java/src/main/java/topics/simulation/WaveFunctionCollapse.java"
+  }
+}

@@ -1,0 +1,233 @@
+{"trace": 1, "topic": "simulation/abelian-sandpile", "input": "first-topplings"}
+{"op": "legend", "state": "tree", "name": "1 grain"}
+{"op": "legend", "state": "done", "name": "2 grains"}
+{"op": "legend", "state": "frontier", "name": "3 grains"}
+{"op": "legend", "state": "path", "name": "Unstable: 4 or more"}
+{"op": "grid.new", "id": "pile", "rows": 5, "cols": 5, "walls": [], "values": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], "row_labels": null, "col_labels": null}
+{"op": "seq.new", "id": "unstable", "kind": "queue", "of": "pile"}
+{"op": "plot.new", "id": "avalanches", "series": ["topplings"], "x_label": "grain", "y_label": "topplings"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "tree"}
+{"op": "var", "name": "grains dropped", "value": 1}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "done"}
+{"op": "var", "name": "grains dropped", "value": 2}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "grains dropped", "value": 3}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 12}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 2, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 3, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 2, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 1, "state": "tree"}
+{"op": "plot.add", "id": "avalanches", "series": "topplings", "x": 4, "y": 1}
+{"op": "var", "name": "grains dropped", "value": 4}
+{"op": "var", "name": "topplings", "value": 1}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "tree"}
+{"op": "var", "name": "grains dropped", "value": 5}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "done"}
+{"op": "var", "name": "grains dropped", "value": 6}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "grains dropped", "value": 7}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 12}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 1, "state": "done"}
+{"op": "plot.add", "id": "avalanches", "series": "topplings", "x": 8, "y": 1}
+{"op": "var", "name": "grains dropped", "value": 8}
+{"op": "var", "name": "topplings", "value": 1}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "tree"}
+{"op": "var", "name": "grains dropped", "value": 9}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "done"}
+{"op": "var", "name": "grains dropped", "value": 10}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "grains dropped", "value": 11}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 12}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 3, "state": "frontier"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 1, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 1, "state": "frontier"}
+{"op": "plot.add", "id": "avalanches", "series": "topplings", "x": 12, "y": 1}
+{"op": "var", "name": "grains dropped", "value": 12}
+{"op": "var", "name": "topplings", "value": 1}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "tree"}
+{"op": "var", "name": "grains dropped", "value": 13}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "done"}
+{"op": "var", "name": "grains dropped", "value": 14}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "grains dropped", "value": 15}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 12}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 7}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 3, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 3, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 13}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 17}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 1, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 1, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 11}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 0, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 0, "c": 2, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 3, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 1, "state": "tree"}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 3, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 4, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 3, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 4, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 4, "c": 2, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 1, "state": "tree"}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 12}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 0, "state": "tree"}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 2, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 3, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 2, "state": "tree"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 1, "state": "tree"}
+{"op": "plot.add", "id": "avalanches", "series": "topplings", "x": 16, "y": 6}
+{"op": "var", "name": "grains dropped", "value": 16}
+{"op": "var", "name": "topplings", "value": 6}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "tree"}
+{"op": "var", "name": "grains dropped", "value": 17}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "done"}
+{"op": "var", "name": "grains dropped", "value": 18}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "grains dropped", "value": 19}
+{"op": "var", "name": "topplings", "value": 0}
+{"op": "var", "name": "grains lost", "value": 0}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "path"}
+{"op": "seq.push_back", "id": "unstable", "value": 12}
+{"op": "seq.pop_front", "id": "unstable"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "pile", "r": 1, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 3, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 3, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "pile", "r": 2, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "pile", "r": 2, "c": 1, "state": "done"}
+{"op": "plot.add", "id": "avalanches", "series": "topplings", "x": 20, "y": 1}
+{"op": "var", "name": "grains dropped", "value": 20}
+{"op": "var", "name": "topplings", "value": 1}
+{"op": "var", "name": "grains lost", "value": 0}

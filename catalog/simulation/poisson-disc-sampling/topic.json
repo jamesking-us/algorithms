@@ -1,0 +1,33 @@
+{
+  "id": "simulation/poisson-disc-sampling",
+  "title": "Poisson-disc sampling",
+  "module": "P",
+  "tier": 3,
+  "summary": "Scatter random points no two of which are closer than r, packed until no more fit: Bridson's algorithm throws candidates into the ring around an active point and checks them against a background grid.",
+  "complexity": {
+    "best": "O(n·k)",
+    "average": "O(n·k)",
+    "worst": "O(n·k)",
+    "space": "O(n + area / r²)"
+  },
+  "inputs": [
+    {
+      "id": "bridson",
+      "title": "Radius 2, eight tries per point"
+    },
+    {
+      "id": "few-tries",
+      "title": "Only two tries: points retire too early, gaps remain"
+    },
+    {
+      "id": "smaller-radius",
+      "title": "Radius 1.5: more points, a finer background grid"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/poisson_disc_sampling.py",
+    "cpp": "impl/cpp/topics/simulation/poisson_disc_sampling.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/PoissonDiscSampling.cs",
+    "java": "impl/java/src/main/java/topics/simulation/PoissonDiscSampling.java"
+  }
+}
