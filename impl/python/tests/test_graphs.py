@@ -55,3 +55,42 @@ def test_dijkstra_costs(seed, directed):
     source = prng.next_int(len(spec["nodes"]))
     t = Tracer.none()
     assert dijkstra.dijkstra(t.graph("g", spec), t, source) == reference_costs(spec, source)
+
+
+def reference_grid_distance(cells: list[str], start: list[int], goal: list[int]) -> int:
+    """Steps from start to goal by repeatedly relaxing every pair of adjacent open cells."""
+    rows, cols = len(cells), len(cells[0])
+    far = rows * cols
+    dist = [[far] * cols for _ in range(rows)]
+    dist[start[0]][start[1]] = 0
+    for _ in range(rows * cols):
+        for r in range(rows):
+            for c in range(cols):
+                if cells[r][c] == "#":
+                    continue
+                for nr, nc in ((r - 1, c), (r, c + 1), (r + 1, c), (r, c - 1)):
+                    if 0 <= nr < rows and 0 <= nc < cols and cells[nr][nc] != "#":
+                        dist[r][c] = min(dist[r][c], dist[nr][nc] + 1)
+    return dist[goal[0]][goal[1]] if dist[goal[0]][goal[1]] < far else -1
+
+
+@given(seed=st.integers(0, 2**32))
+def test_a_star_finds_a_shortest_path(seed):
+    from fuzzing.graphs import map_start_and_goal
+    from topics.graphs import a_star
+
+    input = map_start_and_goal(Prng(seed))
+    cells = input["grid"]["cells"]
+    t = Tracer.none()
+    grid = t.grid("grid", input["grid"])
+    start, goal = grid.cell(*input["start"]), grid.cell(*input["goal"])
+    path = a_star.a_star(grid, t, start, goal)
+    expected = reference_grid_distance(cells, input["start"], input["goal"])
+    if expected == -1:
+        assert path == []
+        return
+    assert len(path) - 1 == expected
+    assert path[0] == start and path[-1] == goal
+    for u, v in zip(path, path[1:]):
+        assert abs(grid.row(u) - grid.row(v)) + abs(grid.col(u) - grid.col(v)) == 1
+        assert not grid.is_wall(grid.row(v), grid.col(v))

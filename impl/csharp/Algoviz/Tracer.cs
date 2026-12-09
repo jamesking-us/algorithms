@@ -40,6 +40,13 @@ public sealed class Tracer(TextWriter? output)
 
     public TracedGraph Graph(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
 
+    /// <summary>A grid from the standard input shape: a map ("cells") or a table ("values").</summary>
+    public TracedGrid Grid(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
+
+    /// <summary>An empty table with one row and one column per label.</summary>
+    public TracedGrid Table(string id, IReadOnlyList<string> rowLabels, IReadOnlyList<string> colLabels,
+        [CallerLineNumber] int line = 0) => new(this, id, rowLabels, colLabels, line);
+
     public TracedQueue Queue(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
 
     public TracedStack Stack(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
@@ -234,6 +241,119 @@ public sealed class TracedGraph
     /// <summary>Show a number beside a node. Null clears it.</summary>
     public void SetValue(int node, double? value, [CallerLineNumber] int line = 0) =>
         _t.Emit("graph.value", line, ("id", _id), ("node", node), ("value", value));
+}
+
+/// <summary>A rectangle of integer cells, used as a map with walls or as a table.</summary>
+public sealed class TracedGrid
+{
+    private static readonly (int Dr, int Dc)[] Steps = [(-1, 0), (0, 1), (1, 0), (0, -1)];
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly bool[,] _wall;
+    private readonly int[,] _v;
+
+    internal TracedGrid(Tracer t, string id, JsonElement spec, int line)
+    {
+        (_t, _id) = (t, id);
+        bool hasCells = spec.TryGetProperty("cells", out var cells) && cells.ValueKind == JsonValueKind.Array;
+        bool hasValues = spec.TryGetProperty("values", out var values) && values.ValueKind == JsonValueKind.Array;
+        object? rowLabels = Optional(spec, "row_labels"), colLabels = Optional(spec, "col_labels");
+        if (hasCells)
+        {
+            (Rows, Cols) = (cells.GetArrayLength(), cells[0].GetString()!.Length);
+        }
+        else if (hasValues)
+        {
+            (Rows, Cols) = (values.GetArrayLength(), values[0].GetArrayLength());
+        }
+        else
+        {
+            (Rows, Cols) = (spec.GetProperty("row_labels").GetArrayLength(), spec.GetProperty("col_labels").GetArrayLength());
+        }
+        _wall = new bool[Rows, Cols];
+        _v = new int[Rows, Cols];
+        var walls = new List<object?>();
+        for (int r = 0; r < Rows; r++)
+        {
+            for (int c = 0; c < Cols; c++)
+            {
+                if (hasCells && cells[r].GetString()![c] == '#')
+                {
+                    _wall[r, c] = true;
+                    walls.Add(new[] { r, c });
+                }
+                if (hasValues && values[r][c].ValueKind == JsonValueKind.Number) _v[r, c] = values[r][c].GetInt32();
+            }
+        }
+        Emit(line, walls, hasValues ? values : null, rowLabels, colLabels);
+    }
+
+    internal TracedGrid(Tracer t, string id, IReadOnlyList<string> rowLabels, IReadOnlyList<string> colLabels, int line)
+    {
+        (_t, _id, Rows, Cols) = (t, id, rowLabels.Count, colLabels.Count);
+        _wall = new bool[Rows, Cols];
+        _v = new int[Rows, Cols];
+        Emit(line, new List<object?>(), null, rowLabels, colLabels);
+    }
+
+    private void Emit(int line, object walls, object? values, object? rowLabels, object? colLabels) =>
+        _t.Emit("grid.new", line, ("id", _id), ("rows", Rows), ("cols", Cols), ("walls", walls), ("values", values),
+            ("row_labels", rowLabels), ("col_labels", colLabels));
+
+    private static object? Optional(JsonElement spec, string key) =>
+        spec.TryGetProperty(key, out var value) && value.ValueKind != JsonValueKind.Null ? value : null;
+
+    public int Rows { get; }
+
+    public int Cols { get; }
+
+    /// <summary>The number of cells.</summary>
+    public int Size => Rows * Cols;
+
+    /// <summary>The single number that names cell (r, c).</summary>
+    public int Cell(int r, int c) => r * Cols + c;
+
+    public int Row(int cell) => cell / Cols;
+
+    public int Col(int cell) => cell % Cols;
+
+    public bool IsWall(int r, int c) => _wall[r, c];
+
+    /// <summary>The open cells above, right of, below and left of the cell, recording each.</summary>
+    public IEnumerable<int> Neighbors(int cell, [CallerLineNumber] int line = 0)
+    {
+        foreach (var (dr, dc) in Steps)
+        {
+            int r = Row(cell) + dr, c = Col(cell) + dc;
+            if (r >= 0 && r < Rows && c >= 0 && c < Cols && !_wall[r, c])
+            {
+                _t.Emit("grid.inspect", line, ("id", _id), ("r", r), ("c", c));
+                yield return Cell(r, c);
+            }
+        }
+    }
+
+    public int Get(int r, int c, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("grid.get", line, ("id", _id), ("r", r), ("c", c));
+        return _v[r, c];
+    }
+
+    /// <summary>The cell's value, untraced.</summary>
+    public int Value(int r, int c) => _v[r, c];
+
+    public void Set(int r, int c, int value, [CallerLineNumber] int line = 0)
+    {
+        _v[r, c] = value;
+        _t.Emit("grid.set", line, ("id", _id), ("r", r), ("c", c), ("value", value));
+    }
+
+    public void Mark(int r, int c, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("grid.mark", line, ("id", _id), ("r", r), ("c", c), ("state", state));
+
+    public void SetCell(int cell, int value, [CallerLineNumber] int line = 0) => Set(Row(cell), Col(cell), value, line);
+
+    public void MarkCell(int cell, string state, [CallerLineNumber] int line = 0) => Mark(Row(cell), Col(cell), state, line);
 }
 
 /// <summary>A first-in, first-out queue of integers.</summary>

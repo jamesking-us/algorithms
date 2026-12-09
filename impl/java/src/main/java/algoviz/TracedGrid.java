@@ -1,0 +1,144 @@
+package algoviz;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+/** A rectangle of integer cells, used as a map with walls or as a table. */
+public final class TracedGrid {
+    private static final int[][] STEPS = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
+    private final Tracer t;
+    private final String id;
+    private final int rows;
+    private final int cols;
+    private final boolean[][] wall;
+    private final int[][] v;
+
+    TracedGrid(Tracer t, String id, Json spec) {
+        this.t = t;
+        this.id = id;
+        Json cells = spec.get("cells");
+        Json values = spec.get("values");
+        if (!cells.isNull()) {
+            rows = cells.size();
+            cols = cells.get(0).asString().length();
+        } else if (!values.isNull()) {
+            rows = values.size();
+            cols = values.get(0).size();
+        } else {
+            rows = spec.get("row_labels").size();
+            cols = spec.get("col_labels").size();
+        }
+        wall = new boolean[rows][cols];
+        v = new int[rows][cols];
+        List<Object> walls = new ArrayList<>();
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (!cells.isNull() && cells.get(r).asString().charAt(c) == '#') {
+                    wall[r][c] = true;
+                    walls.add(List.of(r, c));
+                }
+                if (!values.isNull() && !values.get(r).get(c).isNull()) {
+                    v[r][c] = values.get(r).get(c).asInt();
+                }
+            }
+        }
+        t.emit("grid.new", "id", id, "rows", rows, "cols", cols, "walls", walls, "values", values,
+                "row_labels", spec.get("row_labels"), "col_labels", spec.get("col_labels"));
+    }
+
+    TracedGrid(Tracer t, String id, List<String> rowLabels, List<String> colLabels) {
+        this.t = t;
+        this.id = id;
+        rows = rowLabels.size();
+        cols = colLabels.size();
+        wall = new boolean[rows][cols];
+        v = new int[rows][cols];
+        t.emit("grid.new", "id", id, "rows", rows, "cols", cols, "walls", List.of(), "values", null,
+                "row_labels", rowLabels, "col_labels", colLabels);
+    }
+
+    public int rows() {
+        return rows;
+    }
+
+    public int cols() {
+        return cols;
+    }
+
+    /** The number of cells. */
+    public int size() {
+        return rows * cols;
+    }
+
+    /** The single number that names cell (r, c). */
+    public int cell(int r, int c) {
+        return r * cols + c;
+    }
+
+    public int row(int cell) {
+        return cell / cols;
+    }
+
+    public int col(int cell) {
+        return cell % cols;
+    }
+
+    public boolean isWall(int r, int c) {
+        return wall[r][c];
+    }
+
+    /** The open cells above, right of, below and left of the cell, recording each. */
+    public Iterable<Integer> neighbors(int cell) {
+        List<Integer> open = new ArrayList<>();
+        for (int[] step : STEPS) {
+            int r = row(cell) + step[0];
+            int c = col(cell) + step[1];
+            if (r >= 0 && r < rows && c >= 0 && c < cols && !wall[r][c]) {
+                open.add(cell(r, c));
+            }
+        }
+        return () -> new Iterator<>() {
+            private int index;
+
+            @Override
+            public boolean hasNext() {
+                return index < open.size();
+            }
+
+            @Override
+            public Integer next() {
+                int next = open.get(index++);
+                t.emit("grid.inspect", "id", id, "r", row(next), "c", col(next));
+                return next;
+            }
+        };
+    }
+
+    public int get(int r, int c) {
+        t.emit("grid.get", "id", id, "r", r, "c", c);
+        return v[r][c];
+    }
+
+    /** The cell's value, untraced. */
+    public int value(int r, int c) {
+        return v[r][c];
+    }
+
+    public void set(int r, int c, int value) {
+        v[r][c] = value;
+        t.emit("grid.set", "id", id, "r", r, "c", c, "value", value);
+    }
+
+    public void mark(int r, int c, String state) {
+        t.emit("grid.mark", "id", id, "r", r, "c", c, "state", state);
+    }
+
+    public void setCell(int cell, int value) {
+        set(row(cell), col(cell), value);
+    }
+
+    public void markCell(int cell, String state) {
+        mark(row(cell), col(cell), state);
+    }
+}

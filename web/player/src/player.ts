@@ -11,6 +11,7 @@ import { describe } from './narrate';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
 import { GraphView } from './scenes/graph';
+import { GridView } from './scenes/grid';
 import { Stage, type SceneView } from './stage';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
@@ -20,6 +21,7 @@ const DURATIONS: Record<string, number> = {
   'array.compare': 520, 'array.swap': 640, 'array.set': 520, 'array.get': 400,
   'array.mark': 340, 'array.range': 300, 'array.pointer': 340,
   'graph.inspect': 560, 'graph.node': 440, 'graph.edge': 400, 'graph.value': 340,
+  'grid.inspect': 300, 'grid.get': 420, 'grid.set': 460, 'grid.mark': 300,
   call: 320, return: 240, var: 280, note: 1100,
 };
 const DEFAULT_DURATION = 420;
@@ -28,7 +30,7 @@ const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
 /** Events that only annotate the picture. Lines that emit nothing else are instrumentation. */
 const ANNOTATIONS = new Set([
   'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer',
-  'graph.node', 'graph.edge', 'graph.value',
+  'graph.node', 'graph.edge', 'graph.value', 'grid.mark',
 ]);
 
 const ICONS = {
@@ -213,6 +215,7 @@ export class AlgoPlayer extends HTMLElement {
       const structure = final.structures[id];
       if (structure.kind === 'array') this.views.push({ id, view: new ArrayView(structure) });
       else if (structure.kind === 'graph') this.views.push({ id, view: new GraphView(structure) });
+      else if (structure.kind === 'grid') this.views.push({ id, view: new GridView(structure) });
     }
     this.stage.setViews(this.views.map((v) => v.view));
     this.tray = new Tray(this.el.tray, final, bundle.events.some((e) => e.op === 'call'));

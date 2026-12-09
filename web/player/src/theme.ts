@@ -13,6 +13,9 @@ export interface Theme {
   idleHigh: string;
   nodeFill: string;
   edge: string;
+  /** Grid cells: open floor and walls. */
+  cell: string;
+  wall: string;
   states: Record<string, string>;
   /** Transient highlights for the event being shown. */
   focus: Record<string, string>;
@@ -27,6 +30,7 @@ const STATES = {
   path: '#D55E00',
   tree: '#56B4E9',
   pivot: '#CC79A7',
+  target: '#CC79A7',
   rejected: '#4a5060',
 };
 
@@ -48,6 +52,8 @@ export const THEMES: Record<Theme['name'], Theme> = {
     idleHigh: '#7d8db5',
     nodeFill: '#141c33',
     edge: '#34405f',
+    cell: '#1a2440',
+    wall: '#56648a',
     states: { ...STATES, visited: '#2f8fd6' },
     focus: FOCUS,
     bloom: 0.55,
@@ -61,6 +67,8 @@ export const THEMES: Record<Theme['name'], Theme> = {
     idleHigh: '#5f6f91',
     nodeFill: '#ffffff',
     edge: '#9aa6bf',
+    cell: '#e9edf5',
+    wall: '#5f6f91',
     states: { ...STATES, frontier: '#d9c400', rejected: '#c3c8d2' },
     focus: { ...FOCUS, inspect: '#111111' },
     bloom: 0,
@@ -76,5 +84,6 @@ export const STATE_NAMES: Record<string, string> = {
   path: 'Answer',
   tree: 'Search tree',
   pivot: 'Pivot',
+  target: 'Target',
   rejected: 'Ruled out',
 };

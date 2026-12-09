@@ -1,0 +1,161 @@
+// A grid drawn as tiles: a map with raised walls, or a table of numbers with headers.
+
+import * as THREE from 'three';
+import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+import type { GridState, Structure } from '../model';
+import { damp, dampColor, type SceneView } from '../stage';
+import type { Theme } from '../theme';
+import type { TraceEvent } from '../trace';
+import { label, removeLabel, setText } from './labels';
+
+const TILE = 0.92;
+const FLOOR_DEPTH = 0.14;
+const WALL_DEPTH = 0.75;
+const HEADER = 0.9;
+
+interface Cell {
+  mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
+  value: CSS2DObject | null;
+  wall: boolean;
+  depth: number;
+  glow: number;
+  pop: number;
+  target: { depth: number; glow: number; color: THREE.Color };
+}
+
+export class GridView implements SceneView {
+  readonly group = new THREE.Group();
+  private readonly box = new THREE.BoxGeometry(1, 1, 1);
+  private readonly cells: Cell[] = [];
+  private readonly headers: CSS2DObject[] = [];
+  private readonly rows: number;
+  private readonly cols: number;
+  private readonly labelled: boolean;
+  private theme!: Theme;
+  private last: { g: GridState; focus: TraceEvent | null } | null = null;
+
+  /** `final` is the grid at the end of the trace; its shape fixes the layout. */
+  constructor(final: GridState) {
+    this.rows = final.rows;
+    this.cols = final.cols;
+    this.labelled = !!(final.rowLabels || final.colLabels);
+    for (let r = 0; r < this.rows; r++) {
+      for (let c = 0; c < this.cols; c++) {
+        const wall = final.walls[r * this.cols + c];
+        const mesh = new THREE.Mesh(this.box, new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.05 }));
+        const depth = wall ? WALL_DEPTH : FLOOR_DEPTH;
+        this.group.add(mesh);
+        this.cells.push({ mesh, value: null, wall, depth, glow: 0, pop: 0, target: { depth, glow: 0, color: new THREE.Color() } });
+      }
+    }
+    final.rowLabels?.forEach((text, r) => this.header(text, -1, r));
+    final.colLabels?.forEach((text, c) => this.header(text, c, -1));
+  }
+
+  private header(text: string, c: number, r: number): void {
+    const object = label('ap-header', text);
+    object.position.set(this.x(c) - (c < 0 ? 0.05 : 0), this.y(r) + (r < 0 ? 0.05 : 0), 0);
+    this.group.add(object);
+    this.headers.push(object);
+  }
+
+  private get margin(): number {
+    return this.labelled ? HEADER : 0;
+  }
+
+  size(): { width: number; height: number } {
+    return { width: this.cols + this.margin + 0.6, height: this.rows + this.margin + 1.5 };
+  }
+
+  private x(c: number): number {
+    return c - (this.cols - 1) / 2 + this.margin / 2;
+  }
+
+  private y(r: number): number {
+    return (this.rows - 1) / 2 - r - this.margin / 2;
+  }
+
+  setTheme(theme: Theme): void {
+    this.theme = theme;
+    if (this.last) this.sync(this.last.g, this.last.focus);
+  }
+
+  sync(structure: Structure, focus: TraceEvent | null): void {
+    const g = structure as GridState;
+    const fresh = this.last?.focus !== focus;
+    this.last = { g, focus };
+    const mine = focus && focus.id === g.id ? focus : null;
+    const focused = mine && typeof mine.r === 'number' ? mine.r * this.cols + mine.c : -1;
+    const theme = this.theme;
+
+    this.cells.forEach((cell, k) => {
+      const target = cell.target;
+      const mark = g.marks[k];
+      if (cell.wall) {
+        target.color.set(theme.wall);
+        target.depth = WALL_DEPTH;
+        target.glow = 0.05;
+      } else if (mark) {
+        target.color.set(theme.states[mark] ?? theme.idleHigh);
+        target.depth = mark === 'path' ? 0.42 : mark === 'active' ? 0.34 : 0.22;
+        target.glow = mark === 'rejected' ? 0.05 : mark === 'path' ? 0.7 : 0.4;
+      } else {
+        target.color.set(theme.cell);
+        target.depth = FLOOR_DEPTH;
+        target.glow = 0.03;
+      }
+      if (k === focused && mine) {
+        if (mine.op === 'grid.inspect' || mine.op === 'grid.get') {
+          target.color.set(theme.focus.read);
+          target.glow = 0.9;
+          target.depth = Math.max(target.depth, 0.3);
+        } else if (mine.op === 'grid.set') {
+          target.color.lerp(new THREE.Color(theme.focus.write), mark ? 0.35 : 0.8);
+          target.glow = 0.9;
+          if (fresh) cell.pop = 1;
+        } else if (mine.op === 'grid.mark' && fresh) {
+          cell.pop = 1;
+        }
+      }
+
+      const value = g.values[k];
+      if (value !== null && !cell.value) {
+        cell.value = label('ap-cell');
+        this.group.add(cell.value);
+      }
+      if (cell.value) {
+        setText(cell.value, value === null ? '' : String(value));
+        cell.value.element.dataset.state = mark ?? '';
+      }
+    });
+  }
+
+  update(dt: number, rate: number): void {
+    const lambda = 10 * rate;
+    this.cells.forEach((cell, k) => {
+      const r = Math.floor(k / this.cols);
+      const c = k % this.cols;
+      cell.depth = damp(cell.depth, cell.target.depth, lambda, dt);
+      cell.glow = damp(cell.glow, cell.target.glow, lambda, dt);
+      cell.pop = damp(cell.pop, 0, 6 * Math.min(rate, 4), dt);
+      dampColor(cell.mesh.material.color, cell.target.color, lambda, dt);
+      const depth = cell.depth + cell.pop * 0.3;
+      const side = TILE + cell.pop * 0.06;
+      cell.mesh.scale.set(side, side, depth);
+      cell.mesh.position.set(this.x(c), this.y(r), depth / 2);
+      cell.mesh.material.emissive.copy(cell.mesh.material.color);
+      cell.mesh.material.emissiveIntensity = cell.glow;
+      cell.value?.position.set(this.x(c), this.y(r), depth + 0.02);
+    });
+  }
+
+  dispose(): void {
+    for (const cell of this.cells) {
+      if (cell.value) removeLabel(cell.value);
+      cell.mesh.material.dispose();
+    }
+    for (const header of this.headers) removeLabel(header);
+    this.box.dispose();
+  }
+}

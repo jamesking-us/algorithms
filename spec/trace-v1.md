@@ -69,6 +69,7 @@ Persistent marks use a fixed vocabulary so that a colour means the same thing ev
 | `path` | Part of the answer. |
 | `tree` | Part of the search tree or spanning tree. |
 | `pivot` | The reference element for the current step. |
+| `target` | What the algorithm is looking for: a goal cell, a destination node. |
 | `rejected` | Ruled out. |
 
 ## Events
@@ -112,13 +113,30 @@ Nodes are numbered from 0. An undirected edge `(u, v)` is the same edge as `(v, 
 | `graph.edge` | `id`, `u`, `v`, `state` | Edge has this state until marked again. |
 | `graph.value` | `id`, `node`, `value` | The number shown beside the node (a distance, a cost). `null` clears it. |
 
+### Grid (`grid.*`)
+
+A rectangle of cells addressed by row and column, both from 0. It serves as a map for
+pathfinding (some cells are walls) and as a table for dynamic programming (cells hold
+numbers, rows and columns have labels).
+
+| op | Fields | Meaning |
+|---|---|---|
+| `grid.new` | `id`, `rows`, `cols`, `walls`, `values`, `row_labels`, `col_labels` | `walls` is a list of `[r, c]`. `values` is `null` for an empty grid, or rows of numbers and `null`s. The label lists are strings, or `null`. |
+| `grid.inspect` | `id`, `r`, `c` | The cell is being examined as a neighbour. Transient highlight. |
+| `grid.get` | `id`, `r`, `c` | The cell's value was read. Transient highlight. |
+| `grid.set` | `id`, `r`, `c`, `value` | The cell now holds this number. |
+| `grid.mark` | `id`, `r`, `c`, `state` | The cell has this state until marked again. |
+
+A cell can also be named by a single number, `r * cols + c`, so that cells fit in queues.
+A sequence whose `of` names a grid shows its values as `(r, c)`.
+
 ### Sequence (`seq.*`)
 
 A queue, stack, priority queue or list of integers, drawn as a side panel.
 
 | op | Fields | Meaning |
 |---|---|---|
-| `seq.new` | `id`, `kind`, `of` | `kind` is `queue`, `stack`, `priority` or `list`. `of` is the id of a graph whose node labels the values refer to, or `null`. |
+| `seq.new` | `id`, `kind`, `of` | `kind` is `queue`, `stack`, `priority` or `list`. `of` is the id of a graph or grid whose nodes or cells the values refer to, or `null`. |
 | `seq.push_back` | `id`, `value` | Appended at the back. |
 | `seq.push_front` | `id`, `value` | Inserted at the front. |
 | `seq.pop_back` | `id` | Removed from the back. |
@@ -137,6 +155,10 @@ structures are always given in these shapes so every tracer library can build th
 
 - **Array:** `[5, 2, 9, 1]`
 - **Graph:** `{"directed": false, "nodes": [{"label": "A", "x": 0.1, "y": 0.5}], "edges": [[0, 1, 1]]}`
+- **Grid, as a map:** `{"cells": ["..#.", "....", ".#.."]}` where `#` is a wall and any other character is open.
+- **Grid, as a table:** `{"values": [[0, 1], [2, null]], "row_labels": ["a", "b"], "col_labels": ["x", "y"]}` (labels optional).
+
+Grid neighbours are the open cells above, to the right, below and to the left, in that order.
 
 ## Versioning
 

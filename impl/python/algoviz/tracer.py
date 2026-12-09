@@ -53,6 +53,14 @@ class Tracer:
     def graph(self, id: str, spec: dict) -> "TracedGraph":
         return TracedGraph(self, id, spec)
 
+    def grid(self, id: str, spec: dict) -> "TracedGrid":
+        """A grid from the standard input shape: a map (`cells`) or a table (`values`)."""
+        return TracedGrid(self, id, spec)
+
+    def table(self, id: str, row_labels: list[str], col_labels: list[str]) -> "TracedGrid":
+        """An empty table with one row and one column per label."""
+        return TracedGrid(self, id, {"row_labels": row_labels, "col_labels": col_labels})
+
     def queue(self, id: str, of: str | None = None) -> "TracedQueue":
         return TracedQueue(self, id, of)
 
@@ -199,6 +207,88 @@ class TracedGraph:
     def set_value(self, node: int, value: float | None) -> None:
         """Show a number beside a node. `None` clears it."""
         self._t.emit("graph.value", id=self._id, node=node, value=value)
+
+
+class TracedGrid:
+    """A rectangle of integer cells, used as a map with walls or as a table."""
+
+    def __init__(self, tracer: Tracer, id: str, spec: dict) -> None:
+        self._t = tracer
+        self._id = id
+        row_labels = spec.get("row_labels")
+        col_labels = spec.get("col_labels")
+        values = spec.get("values")
+        cells = spec.get("cells")
+        if cells is not None:
+            self._rows, self._cols = len(cells), len(cells[0])
+        elif values is not None:
+            self._rows, self._cols = len(values), len(values[0])
+        else:
+            self._rows, self._cols = len(row_labels), len(col_labels)
+        self._wall = [[cells is not None and cells[r][c] == "#" for c in range(self._cols)] for r in range(self._rows)]
+        self._v = [[(values[r][c] or 0) if values is not None else 0 for c in range(self._cols)] for r in range(self._rows)]
+        tracer.emit(
+            "grid.new",
+            id=id,
+            rows=self._rows,
+            cols=self._cols,
+            walls=[[r, c] for r in range(self._rows) for c in range(self._cols) if self._wall[r][c]],
+            values=values,
+            row_labels=row_labels,
+            col_labels=col_labels,
+        )
+
+    def rows(self) -> int:
+        return self._rows
+
+    def cols(self) -> int:
+        return self._cols
+
+    def size(self) -> int:
+        """The number of cells."""
+        return self._rows * self._cols
+
+    def cell(self, r: int, c: int) -> int:
+        """The single number that names cell (r, c)."""
+        return r * self._cols + c
+
+    def row(self, cell: int) -> int:
+        return cell // self._cols
+
+    def col(self, cell: int) -> int:
+        return cell % self._cols
+
+    def is_wall(self, r: int, c: int) -> bool:
+        return self._wall[r][c]
+
+    def neighbors(self, cell: int) -> Iterator[int]:
+        """Yield the open cells above, right of, below and left of `cell`, recording each."""
+        r, c = self.row(cell), self.col(cell)
+        for nr, nc in ((r - 1, c), (r, c + 1), (r + 1, c), (r, c - 1)):
+            if 0 <= nr < self._rows and 0 <= nc < self._cols and not self._wall[nr][nc]:
+                self._t.emit("grid.inspect", id=self._id, r=nr, c=nc)
+                yield self.cell(nr, nc)
+
+    def get(self, r: int, c: int) -> int:
+        self._t.emit("grid.get", id=self._id, r=r, c=c)
+        return self._v[r][c]
+
+    def value(self, r: int, c: int) -> int:
+        """The cell's value, untraced."""
+        return self._v[r][c]
+
+    def set(self, r: int, c: int, value: int) -> None:
+        self._v[r][c] = value
+        self._t.emit("grid.set", id=self._id, r=r, c=c, value=value)
+
+    def mark(self, r: int, c: int, state: str) -> None:
+        self._t.emit("grid.mark", id=self._id, r=r, c=c, state=state)
+
+    def set_cell(self, cell: int, value: int) -> None:
+        self.set(self.row(cell), self.col(cell), value)
+
+    def mark_cell(self, cell: int, state: str) -> None:
+        self.mark(self.row(cell), self.col(cell), state)
 
 
 class _TracedSeq:

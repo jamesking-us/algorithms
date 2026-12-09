@@ -36,6 +36,11 @@ between traced operations is free: write each language idiomatically.
 **Traced calls are made from the topic's own file.** The tracer records the line number of
 the call, and the code panel highlights that line.
 
+**One traced call per expression in C++.** C++ does not fix the order in which function
+arguments and operands are evaluated, so `std::max(dp.get(i - 1, j), dp.get(i, j - 1))` may
+record its two reads in either order. Read into named locals first, one statement each, and
+do the same in the other three languages so the lines correspond.
+
 **Be deterministic.**
 
 - Randomness comes only from the tracer library's `Prng`.
@@ -112,6 +117,28 @@ Built from the standard input shape (see the trace specification). Nodes are num
 C# uses `g.Size`, `g.Edges`, `MarkNode`, `MarkEdge`, `SetValue`; Java uses `markNode`,
 `markEdge`, `setValue`.
 
+### Grid
+
+A rectangle of integer cells. `t.grid("grid", spec)` builds one from the standard input shape:
+a map (`{"cells": ["..#.", "...."]}`, `#` is a wall) or a table (`{"values": [[...]]}`).
+`t.table("dp", row_labels, col_labels)` makes an empty table with one row and column per
+label; cells show nothing until they are set.
+
+| Method | Records | Returns |
+|---|---|---|
+| `g.rows()`, `g.cols()`, `g.size()` | nothing | dimensions; `size` is the number of cells |
+| `g.cell(r, c)`, `g.row(cell)`, `g.col(cell)` | nothing | a cell as one number (`r * cols + c`) and back |
+| `g.is_wall(r, c)` | nothing | |
+| `g.neighbors(cell)` | an inspection as each neighbour is produced | open cells above, right, below, left, in that order, as cell numbers |
+| `g.get(r, c)` | a read | the value (0 if never set) |
+| `g.value(r, c)` | nothing | the value |
+| `g.set(r, c, value)` | a write | |
+| `g.mark(r, c, state)` | a persistent mark | |
+| `g.set_cell(cell, value)`, `g.mark_cell(cell, state)` | as `set` and `mark` | |
+
+C# uses properties `Rows`, `Cols`, `Size`; Java uses `isWall`, `setCell`, `markCell`. Pass
+`of="grid"` to a queue or priority queue of cell numbers and its panel shows `(r, c)`.
+
 ### Queue, stack, priority queue
 
 | Method | Queue | Stack | Priority queue |
@@ -131,7 +158,7 @@ that accumulates, such as a visiting order or a topological order.
 ### States
 
 `mark` calls take one of: `idle` (clear), `active`, `frontier`, `visited`, `done`, `path`,
-`tree`, `pivot`, `rejected`. Their meanings are in the trace specification. Do not invent
+`tree`, `pivot`, `target`, `rejected`. Their meanings are in the trace specification. Do not invent
 new ones in a topic; propose an addition to the specification instead.
 
 ## Where things go

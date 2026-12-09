@@ -2,6 +2,7 @@ from .prng import Prng
 from .tracer import (
     TracedArray,
     TracedGraph,
+    TracedGrid,
     TracedList,
     TracedPriorityQueue,
     TracedQueue,
@@ -13,6 +14,7 @@ __all__ = [
     "Prng",
     "TracedArray",
     "TracedGraph",
+    "TracedGrid",
     "TracedList",
     "TracedPriorityQueue",
     "TracedQueue",

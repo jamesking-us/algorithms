@@ -25,6 +25,7 @@ using Fields = std::initializer_list<std::pair<std::string_view, Json>>;
 
 class TracedArray;
 class TracedGraph;
+class TracedGrid;
 class TracedQueue;
 class TracedStack;
 class TracedPriorityQueue;
@@ -56,6 +57,11 @@ class Tracer {
 
   inline TracedArray array(std::string id, const Json& values, Where at = Where::current());
   inline TracedGraph graph(std::string id, const Json& spec, Where at = Where::current());
+  // A grid from the standard input shape: a map ("cells") or a table ("values").
+  inline TracedGrid grid(std::string id, const Json& spec, Where at = Where::current());
+  // An empty table with one row and one column per label.
+  inline TracedGrid table(std::string id, const std::vector<std::string>& row_labels,
+                          const std::vector<std::string>& col_labels, Where at = Where::current());
   inline TracedQueue queue(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedStack stack(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
@@ -252,6 +258,134 @@ class TracedGraph {
   std::vector<Edge> edges_;
 };
 
+// A rectangle of integer cells, used as a map with walls or as a table.
+class TracedGrid {
+ public:
+  TracedGrid(Tracer& t, std::string id, const Json& spec, const Where& at) : t_(&t), id_(std::move(id)) {
+    const Json& cells = spec["cells"];
+    const Json& values = spec["values"];
+    if (!cells.is_null()) {
+      rows_ = static_cast<int>(cells.size());
+      cols_ = static_cast<int>(cells[0].as_string().size());
+    } else if (!values.is_null()) {
+      rows_ = static_cast<int>(values.size());
+      cols_ = static_cast<int>(values[0].size());
+    } else {
+      rows_ = static_cast<int>(spec["row_labels"].size());
+      cols_ = static_cast<int>(spec["col_labels"].size());
+    }
+    wall_.assign(static_cast<std::size_t>(rows_ * cols_), false);
+    v_.assign(static_cast<std::size_t>(rows_ * cols_), 0);
+    Json::Array walls;
+    for (int r = 0; r < rows_; ++r) {
+      for (int c = 0; c < cols_; ++c) {
+        if (!cells.is_null() && cells[r].as_string()[static_cast<std::size_t>(c)] == '#') {
+          wall_[index(r, c)] = true;
+          walls.push_back(Json(Json::Array{r, c}));
+        }
+        if (!values.is_null() && !values[r][c].is_null()) v_[index(r, c)] = static_cast<int>(values[r][c].as_int());
+      }
+    }
+    t_->emit("grid.new", {{"id", id_}, {"rows", rows_}, {"cols", cols_}, {"walls", Json(std::move(walls))},
+                          {"values", values}, {"row_labels", spec["row_labels"]},
+                          {"col_labels", spec["col_labels"]}}, at);
+  }
+
+  int rows() const { return rows_; }
+  int cols() const { return cols_; }
+  int size() const { return rows_ * cols_; }  // the number of cells
+
+  // The single number that names cell (r, c), and back again.
+  int cell(int r, int c) const { return r * cols_ + c; }
+  int row(int cell) const { return cell / cols_; }
+  int col(int cell) const { return cell % cols_; }
+
+  bool is_wall(int r, int c) const { return wall_[index(r, c)]; }
+
+  // Iterating the result visits the open cells above, right of, below and left of `cell`
+  // and records each as it goes.
+  class Neighbors {
+   public:
+    struct End {};
+    class Iterator {
+     public:
+      Iterator(const Neighbors* range, std::size_t k) : range_(range), k_(k) { inspect(); }
+      int operator*() const { return range_->cells_[k_]; }
+      Iterator& operator++() {
+        ++k_;
+        inspect();
+        return *this;
+      }
+      bool operator!=(End) const { return k_ < range_->cells_.size(); }
+
+     private:
+      void inspect() const {
+        if (k_ < range_->cells_.size()) {
+          const TracedGrid* g = range_->g_;
+          int cell = range_->cells_[k_];
+          g->t_->emit("grid.inspect", {{"id", g->id_}, {"r", g->row(cell)}, {"c", g->col(cell)}}, range_->at_);
+        }
+      }
+      const Neighbors* range_;
+      std::size_t k_;
+    };
+
+    Iterator begin() const { return Iterator(this, 0); }
+    End end() const { return {}; }
+
+   private:
+    friend class TracedGrid;
+    Neighbors(const TracedGrid* g, std::vector<int> cells, const Where& at)
+        : g_(g), cells_(std::move(cells)), at_(at) {}
+    const TracedGrid* g_;
+    std::vector<int> cells_;
+    Where at_;
+  };
+
+  Neighbors neighbors(int cell, Where at = Where::current()) const {
+    static const int steps[4][2] = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
+    std::vector<int> open;
+    for (const auto& step : steps) {
+      int r = row(cell) + step[0];
+      int c = col(cell) + step[1];
+      if (r >= 0 && r < rows_ && c >= 0 && c < cols_ && !wall_[index(r, c)]) open.push_back(this->cell(r, c));
+    }
+    return Neighbors(this, std::move(open), at);
+  }
+
+  int get(int r, int c, Where at = Where::current()) {
+    t_->emit("grid.get", {{"id", id_}, {"r", r}, {"c", c}}, at);
+    return v_[index(r, c)];
+  }
+
+  // The cell's value, untraced.
+  int value(int r, int c) const { return v_[index(r, c)]; }
+
+  void set(int r, int c, int value, Where at = Where::current()) {
+    v_[index(r, c)] = value;
+    t_->emit("grid.set", {{"id", id_}, {"r", r}, {"c", c}, {"value", value}}, at);
+  }
+
+  void mark(int r, int c, std::string_view state, Where at = Where::current()) {
+    t_->emit("grid.mark", {{"id", id_}, {"r", r}, {"c", c}, {"state", state}}, at);
+  }
+
+  void set_cell(int cell, int value, Where at = Where::current()) { set(row(cell), col(cell), value, at); }
+  void mark_cell(int cell, std::string_view state, Where at = Where::current()) {
+    mark(row(cell), col(cell), state, at);
+  }
+
+ private:
+  std::size_t index(int r, int c) const { return static_cast<std::size_t>(r * cols_ + c); }
+
+  Tracer* t_;
+  std::string id_;
+  int rows_ = 0;
+  int cols_ = 0;
+  std::vector<bool> wall_;
+  std::vector<int> v_;
+};
+
 namespace detail {
 inline Json optional_id(const std::optional<std::string>& of) { return of ? Json(*of) : Json(nullptr); }
 }  // namespace detail
@@ -378,6 +512,14 @@ inline TracedArray Tracer::array(std::string id, const Json& values, Where at) {
 }
 inline TracedGraph Tracer::graph(std::string id, const Json& spec, Where at) {
   return TracedGraph(*this, std::move(id), spec, at);
+}
+inline TracedGrid Tracer::grid(std::string id, const Json& spec, Where at) {
+  return TracedGrid(*this, std::move(id), spec, at);
+}
+inline TracedGrid Tracer::table(std::string id, const std::vector<std::string>& row_labels,
+                                const std::vector<std::string>& col_labels, Where at) {
+  Json spec(Json::Object{{"row_labels", Json(row_labels)}, {"col_labels", Json(col_labels)}});
+  return TracedGrid(*this, std::move(id), spec, at);
 }
 inline TracedQueue Tracer::queue(std::string id, std::optional<std::string> of, Where at) {
   return TracedQueue(*this, std::move(id), of, at);

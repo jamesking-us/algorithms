@@ -2,6 +2,7 @@
 // These are plain HTML, updated from the model's state at each step.
 
 import { COUNTER_LABELS, type SeqState, type State } from './model';
+import { nodeName } from './narrate';
 
 interface Chip {
   key: string;
@@ -39,8 +40,7 @@ function panel(title: string, className: string): { root: HTMLElement; body: HTM
 }
 
 function valueText(state: State, seq: SeqState, value: number): string {
-  const graph = seq.of ? state.structures[seq.of] : undefined;
-  return graph?.kind === 'graph' ? graph.nodes[value]?.label ?? String(value) : String(value);
+  return nodeName(state, seq.of, value);
 }
 
 const SEQ_HINTS: Record<string, string> = {

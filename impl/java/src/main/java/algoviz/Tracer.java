@@ -3,6 +3,7 @@ package algoviz;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -60,6 +61,16 @@ public final class Tracer {
 
     public TracedGraph graph(String id, Json spec) {
         return new TracedGraph(this, id, spec);
+    }
+
+    /** A grid from the standard input shape: a map ("cells") or a table ("values"). */
+    public TracedGrid grid(String id, Json spec) {
+        return new TracedGrid(this, id, spec);
+    }
+
+    /** An empty table with one row and one column per label. */
+    public TracedGrid table(String id, List<String> rowLabels, List<String> colLabels) {
+        return new TracedGrid(this, id, rowLabels, colLabels);
     }
 
     public TracedQueue queue(String id) {

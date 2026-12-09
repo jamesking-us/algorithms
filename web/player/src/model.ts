@@ -49,16 +49,29 @@ export interface GraphState {
   edges: GraphEdge[];
 }
 
+export interface GridState {
+  kind: 'grid';
+  id: string;
+  rows: number;
+  cols: number;
+  /** Row-major, one entry per cell. */
+  walls: boolean[];
+  values: (number | null)[];
+  marks: (string | null)[];
+  rowLabels: string[] | null;
+  colLabels: string[] | null;
+}
+
 export interface SeqState {
   kind: 'seq';
   id: string;
   seqKind: 'queue' | 'stack' | 'priority' | 'list';
-  /** Id of the graph whose node labels the values refer to, if any. */
+  /** Id of the graph or grid whose nodes or cells the values refer to, if any. */
   of: string | null;
   items: Item[];
 }
 
-export type Structure = ArrayState | GraphState | SeqState;
+export type Structure = ArrayState | GraphState | GridState | SeqState;
 
 export interface Frame {
   name: string;
@@ -82,6 +95,7 @@ export const COUNTER_LABELS: Record<string, string> = {
   reads: 'Reads',
   writes: 'Writes',
   inspections: 'Edges examined',
+  cells: 'Cells examined',
   pushes: 'Pushes',
   pops: 'Pops',
   calls: 'Calls',
@@ -192,6 +206,40 @@ export function apply(state: State, e: TraceEvent): void {
       break;
     case 'graph.value':
       if (s?.kind === 'graph') s.nodes[e.node].value = e.value;
+      break;
+
+    case 'grid.new': {
+      const count = e.rows * e.cols;
+      const walls = new Array<boolean>(count).fill(false);
+      for (const [r, c] of e.walls as [number, number][]) walls[r * e.cols + c] = true;
+      state.order.push(e.id);
+      state.structures[e.id] = {
+        kind: 'grid',
+        id: e.id,
+        rows: e.rows,
+        cols: e.cols,
+        walls,
+        values: e.values ? (e.values as (number | null)[][]).flat() : new Array<number | null>(count).fill(null),
+        marks: new Array<string | null>(count).fill(null),
+        rowLabels: e.row_labels ?? null,
+        colLabels: e.col_labels ?? null,
+      };
+      break;
+    }
+    case 'grid.inspect':
+      count(state, 'cells');
+      break;
+    case 'grid.get':
+      count(state, 'reads');
+      break;
+    case 'grid.set':
+      if (s?.kind === 'grid') {
+        s.values[e.r * s.cols + e.c] = e.value;
+        count(state, 'writes');
+      }
+      break;
+    case 'grid.mark':
+      if (s?.kind === 'grid') s.marks[e.r * s.cols + e.c] = e.state === 'idle' ? null : e.state;
       break;
 
     case 'seq.new':

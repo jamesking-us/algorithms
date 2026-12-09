@@ -1,16 +1,35 @@
 // Plain-language captions for trace events.
 
-import { findEdge, type ArrayState, type GraphState, type SeqState, type State } from './model';
+import { findEdge, type ArrayState, type GraphState, type GridState, type SeqState, type State } from './model';
 import type { TraceEvent } from './trace';
 
 function cell(a: ArrayState, i: number): string {
   return `${a.id}[${i}] = ${a.items[i]?.value}`;
 }
 
-function nodeName(state: State, graphId: string | null, node: number): string {
-  const g = graphId ? state.structures[graphId] : undefined;
-  return g?.kind === 'graph' ? g.nodes[node]?.label ?? String(node) : String(node);
+/** What a value in a queue or stack refers to: a node label, a grid cell, or just a number. */
+export function nodeName(state: State, of: string | null, value: number): string {
+  const target = of ? state.structures[of] : undefined;
+  if (target?.kind === 'graph') return target.nodes[value]?.label ?? String(value);
+  if (target?.kind === 'grid') return `(${Math.floor(value / target.cols)}, ${value % target.cols})`;
+  return String(value);
 }
+
+/** A grid cell by its labels where the grid has them, otherwise by row and column. */
+function cellName(g: GridState, r: number, c: number): string {
+  if (g.rowLabels && g.colLabels) return `${g.id}[${r}][${c}]`;
+  return `cell (${r}, ${c})`;
+}
+
+const CELL_PHRASES: Record<string, (name: string) => string> = {
+  active: (n) => `Work on ${n}`,
+  frontier: (n) => `Discover ${n}`,
+  visited: (n) => `${n} is finished`,
+  done: (n) => `${n} is settled`,
+  path: (n) => `${n} is on the path`,
+  rejected: (n) => `Rule out ${n}`,
+  idle: (n) => `Clear ${n}`,
+};
 
 function formatArgs(args: Record<string, unknown>): string {
   return Object.entries(args)
@@ -110,8 +129,25 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return e.value === null ? `Clear the value at ${name}` : `Set ${name} to ${e.value}`;
     }
 
+    case 'grid.new':
+      return `Start with a grid of ${e.rows} rows and ${e.cols} columns`;
+    case 'grid.inspect':
+      return `Look at ${cellName(s as GridState, e.r, e.c)}`;
+    case 'grid.get': {
+      const g = s as GridState;
+      return `Read ${cellName(g, e.r, e.c)} = ${g.values[e.r * g.cols + e.c] ?? 'empty'}`;
+    }
+    case 'grid.set':
+      return `Set ${cellName(s as GridState, e.r, e.c)} to ${e.value}`;
+    case 'grid.mark': {
+      const name = cellName(s as GridState, e.r, e.c);
+      const phrase = CELL_PHRASES[e.state];
+      const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
     case 'seq.new':
-      return `Create an empty ${e.kind}`;
+      return `Create an empty ${e.kind === 'priority' ? 'priority queue' : e.kind}`;
     case 'seq.push_back':
     case 'seq.push_front': {
       const q = s as SeqState;
