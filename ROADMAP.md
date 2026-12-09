@@ -14,7 +14,7 @@ what has to be true before each phase is called done.
 | 0. Foundations and vertical slice | **Done.** Trace format, four tracer libraries, conformance and fuzz tooling, player, site, CI. |
 | 1. Platform and classic core | **Done.** Every Tier 1 topic of the first catalog (modules A to J) is in. Scenes: bars, heap tree, graph, grid and table, linked nodes (lists, binary trees, coloured nodes, nodes of several keys, express lanes), buckets, text, pegs. |
 | 2. AI and optimization showcase | **Done.** Plane, chart and network scenes. Genetic algorithm, hill climbing, gradient descent, simulated annealing, particle swarm, two-opt, perceptron, multilayer perceptron, k-means, regression, k-nearest neighbours, and game search (minimax, alpha-beta, Monte Carlo tree search, value iteration, Q-learning, constraint satisfaction). |
-| 3. The full standard curriculum | **Done.** Every Tier 2 topic of the first catalog is in. Compare mode (`/compare/`), the complexity lab (`/lab/`), predict-the-next-step prompts, course packs (`/courses/`) and catalog search are in. Not built: PNG / GIF export and LMS packaging (a topic can be embedded with an iframe of its page). |
+| 3. The full standard curriculum | **Done.** Every Tier 2 topic of the first catalog is in. Compare mode (`/compare/`), the complexity lab (`/lab/`), predict-the-next-step prompts, course packs (`/courses/`) and catalog search are in. Any step can be saved as a PNG for slides. Not built: GIF / video export and LMS packaging (a topic can be embedded with an iframe of its page). |
 | 4. Advanced topics and the long tail | **In progress.** Most Tier 3 topics are in; the rest are being written. Live execution in the browser (section 2.3) works for the Python implementations: every topic page can re-record a run from an edited input. C++, C# and Java are not run in the browser. Offline use works: visited pages are kept, and the whole site can be saved from the "How it works" page. Screen readers get each step's caption and a description of the picture in words. Not built: localization. |
 | 5. Extended catalog | **In progress.** 212 more topics were added to the plan (section 6): more variants in every module, and two new modules, O (operating, memory and distributed systems) and P (simulation and procedural generation), for 393 in all. They are being written in batches of five or six, each verified in all four languages before it is merged. |
 
@@ -228,7 +228,7 @@ reduced-motion mode; every scene readable from the back of a lecture hall.
 | Compare mode: two algorithms side by side on the same input (done: `/compare/`) | 3 |
 | Complexity lab: measured operation counts against *n* with fitted curves (done: `/lab/`, from `catalog/lab.json` and `tools/lab.py`) | 3 |
 | "Predict the next step" prompts for active learning (done: the player's quiz button, key `Q`) | 3 |
-| Embeds (iframe, Reveal.js, LMS) and PNG / GIF / video export for slides | 3 |
+| Embeds (iframe, Reveal.js, LMS) and PNG / GIF / video export for slides (PNG done: the player's camera button, key `S`, saves the step with its caption) | 3 |
 | Course packs: playlists following common textbook orderings, with instructor notes (done: `/courses/`, from `catalog/courses.json`) | 3 |
 | Offline (PWA) (done: a service worker keeps visited pages, and "How it works" can save the whole site), screen-reader step narration (done: captions are announced when stepping, the picture is kept in words beside the stage, key `D` reads it out), localization | 4 |
 

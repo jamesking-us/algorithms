@@ -9,6 +9,7 @@ import './player.css';
 import { Model, type State, type TextState } from './model';
 import { describe } from './narrate';
 import { GAP, question, type Question } from './quiz';
+import { snapshot } from './snapshot';
 import { spoken } from './spoken';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
@@ -62,6 +63,7 @@ const ICONS = {
   end: '<rect x="16.4" y="5" width="2.6" height="14" rx="0.6"/><path d="M5 5l9 7-9 7z"/>',
   quiz: '<path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>',
   theme: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  snap: '<path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 
@@ -147,6 +149,7 @@ export class AlgoPlayer extends HTMLElement {
             <select class="ap-input">${inputs.map((i) => `<option value="${i.id}">${i.title}</option>`).join('')}</select>
           </label>
           <button type="button" data-do="quiz" class="ap-quiz-toggle" aria-pressed="false" aria-label="Predict the next step" title="Predict the next step: stop every few steps and ask what happens next (Q)">${icon('quiz')}</button>
+          <button type="button" data-do="snap" aria-label="Save this step as an image" title="Save this step as an image for slides (S)">${icon('snap')}</button>
           <button type="button" data-do="theme" aria-label="Switch between stage and projector themes" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
           <button type="button" data-do="full" aria-label="Lecture mode" title="Lecture mode: full screen (F)">${icon('full')}</button>
         </div>
@@ -382,6 +385,9 @@ export class AlgoPlayer extends HTMLElement {
         if (this.bundle) this.buildLegend(this.bundle.events);
         break;
       }
+      case 'snap':
+        void this.saveImage();
+        break;
       case 'full':
         if (document.fullscreenElement) void document.exitFullscreen();
         else void this.requestFullscreen();
@@ -408,6 +414,26 @@ export class AlgoPlayer extends HTMLElement {
     this.describe();
     this.writeHash();
     this.announce();
+  }
+
+  /** Download the stage at this step as a PNG, named after the topic, input and step. */
+  private async saveImage(): Promise<void> {
+    if (!this.model || !this.bundle) return;
+    const blob = await snapshot({
+      stage: this.el.stage,
+      canvas: this.stage.renderer.domElement,
+      render: () => this.stage.render(0, 1),
+      theme: currentTheme().name,
+      step: `${this.step} / ${this.model.length}`,
+      caption: this.el.caption.textContent ?? '',
+    });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `${this.bundle.topic.replace('/', '-')}-${this.input}-step-${this.step}.png`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 10000);
   }
 
   /** Keep the picture in words beside the stage, for screen readers. With `aloud`, have it read out now. */
@@ -627,6 +653,7 @@ export class AlgoPlayer extends HTMLElement {
         break;
       case 'q': case 'Q': this.command('quiz'); break;
       case 'd': case 'D': this.describe(true); break;
+      case 's': case 'S': this.command('snap'); break;
       case 'ArrowLeft': this.pause(); this.goTo(this.step - jump, jump > 1); break;
       case 'Home': this.command('start'); break;
       case 'End': this.command('end'); break;
