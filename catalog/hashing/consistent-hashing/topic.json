@@ -1,0 +1,41 @@
+{
+  "id": "hashing/consistent-hashing",
+  "title": "Consistent hashing",
+  "module": "B",
+  "tier": 3,
+  "summary": "Servers and keys are hashed onto the same ring and each key belongs to the first server at or after it, so that when a server joins or leaves only the keys next to it move.",
+  "complexity": {
+    "best": "O(log p)",
+    "average": "O(log p) lookup",
+    "worst": "O(p) to add a point",
+    "space": "O(p)"
+  },
+  "inputs": [
+    {
+      "id": "build-and-look-up",
+      "title": "Three servers and eight keys: each key goes clockwise to the next server"
+    },
+    {
+      "id": "add-a-server",
+      "title": "A server joins: only the keys just before it move"
+    },
+    {
+      "id": "remove-a-server",
+      "title": "A server leaves: its keys go to the next server round the ring"
+    },
+    {
+      "id": "uneven-load",
+      "title": "One point for each server: the load is uneven"
+    },
+    {
+      "id": "virtual-nodes",
+      "title": "The same servers at three points each: the load evens out"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/consistent_hashing.py",
+    "cpp": "impl/cpp/topics/hashing/consistent_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/ConsistentHashing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/ConsistentHashing.java"
+  }
+}

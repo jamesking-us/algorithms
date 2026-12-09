@@ -1,0 +1,119 @@
+{"trace": 1, "topic": "hashing/consistent-hashing", "input": "uneven-load"}
+{"op": "plane.new", "id": "circle", "x_min": -1.0, "x_max": 1.0, "y_min": -1.0, "y_max": 1.0, "x_label": null, "y_label": null}
+{"op": "array.new", "id": "points", "values": [0, 0, 0]}
+{"op": "grid.new", "id": "load", "rows": 1, "cols": 3, "walls": [], "values": null, "row_labels": ["keys"], "col_labels": ["A", "B", "C"]}
+{"op": "plane.path", "id": "circle", "name": "ring", "points": [[0.0, 0.8], [0.07841371226364849, 0.7961477813377575], [0.1560722576129026, 0.7846282243225844], [0.23222774180356986, 0.7655522685857671], [0.30614674589207186, 0.7391036260090295], [0.37711738946079815, 0.7055370114786841], [0.44445618641568174, 0.6651756898420362], [0.5075146273309165, 0.6184083626901896], [0.565685424949238, 0.565685424949238], [0.6184083626901895, 0.5075146273309165], [0.6651756898420361, 0.44445618641568185], [0.705537011478684, 0.3771173894607982], [0.7391036260090295, 0.3061467458920719], [0.7655522685857672, 0.23222774180356984], [0.7846282243225844, 0.15607225761290267], [0.7961477813377575, 0.07841371226364863], [0.8, 4.898587196307688e-17], [0.7961477813377575, -0.07841371226364853], [0.7846282243225844, -0.15607225761290255], [0.7655522685857672, -0.23222774180356975], [0.7391036260090295, -0.3061467458920718], [0.7055370114786841, -0.3771173894607982], [0.6651756898420365, -0.4444561864156816], [0.6184083626901897, -0.5075146273309162], [0.565685424949238, -0.565685424949238], [0.5075146273309165, -0.6184083626901896], [0.44445618641568174, -0.6651756898420363], [0.37711738946079826, -0.705537011478684], [0.3061467458920719, -0.7391036260090295], [0.23222774180356986, -0.7655522685857671], [0.1560722576129029, -0.7846282243225844], [0.07841371226364868, -0.7961477813377575], [9.797174392615376e-17, -0.8], [-0.07841371226364847, -0.7961477813377575], [-0.1560722576129027, -0.7846282243225844], [-0.2322277418035697, -0.7655522685857672], [-0.30614674589207175, -0.7391036260090295], [-0.37711738946079815, -0.7055370114786841], [-0.4444561864156816, -0.6651756898420365], [-0.5075146273309162, -0.6184083626901897], [-0.565685424949238, -0.5656854249492381], [-0.6184083626901894, -0.5075146273309168], [-0.6651756898420362, -0.44445618641568174], [-0.705537011478684, -0.3771173894607983], [-0.7391036260090292, -0.3061467458920723], [-0.7655522685857671, -0.23222774180356992], [-0.7846282243225843, -0.15607225761290294], [-0.7961477813377575, -0.07841371226364836], [-0.8, -1.469576158995704e-16], [-0.7961477813377575, 0.07841371226364807], [-0.7846282243225844, 0.15607225761290264], [-0.7655522685857672, 0.23222774180356964], [-0.7391036260090293, 0.306146745892072], [-0.7055370114786841, 0.3771173894607981], [-0.6651756898420365, 0.4444561864156815], [-0.6184083626901895, 0.5075146273309165], [-0.5656854249492381, 0.565685424949238], [-0.5075146273309168, 0.6184083626901894], [-0.44445618641568174, 0.6651756898420362], [-0.37711738946079837, 0.705537011478684], [-0.30614674589207236, 0.7391036260090292], [-0.23222774180356998, 0.7655522685857671], [-0.156072257612903, 0.7846282243225843], [-0.07841371226364842, 0.7961477813377575]], "closed": true, "state": null}
+{"op": "array.extent", "id": "points", "size": 0, "capacity": 3}
+{"op": "grid.set", "id": "load", "r": 0, "c": 0, "value": 0}
+{"op": "var", "name": "hash", "value": "A_1 -> 21"}
+{"op": "array.set", "id": "points", "i": 0, "value": 21}
+{"op": "plane.add", "id": "circle", "point": 0, "x": 0.7055370114786841, "y": -0.3771173894607982, "label": "A", "shape": "diamond"}
+{"op": "plane.group", "id": "circle", "point": 0, "group": 0}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 0}
+{"op": "var", "name": "hash", "value": "B_1 -> 8"}
+{"op": "array.set", "id": "points", "i": 1, "value": 21}
+{"op": "array.set", "id": "points", "i": 0, "value": 8}
+{"op": "plane.add", "id": "circle", "point": 1, "x": 0.565685424949238, "y": 0.565685424949238, "label": "B", "shape": "diamond"}
+{"op": "plane.group", "id": "circle", "point": 1, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 2, "value": 0}
+{"op": "var", "name": "hash", "value": "C_1 -> 14"}
+{"op": "array.set", "id": "points", "i": 2, "value": 21}
+{"op": "array.set", "id": "points", "i": 1, "value": 14}
+{"op": "plane.add", "id": "circle", "point": 2, "x": 0.7846282243225844, "y": 0.15607225761290267, "label": "C", "shape": "diamond"}
+{"op": "plane.group", "id": "circle", "point": 2, "group": 2}
+{"op": "var", "name": "hash", "value": "wolf -> 24"}
+{"op": "plane.add", "id": "circle", "point": 3, "x": 0.565685424949238, "y": -0.565685424949238, "label": "wolf", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 3, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 3, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 1}
+{"op": "var", "name": "hash", "value": "fly -> 16"}
+{"op": "plane.add", "id": "circle", "point": 4, "x": 0.8, "y": 4.898587196307688e-17, "label": "fly", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 2}
+{"op": "plane.pair", "id": "circle", "a": 4, "b": 0}
+{"op": "plane.group", "id": "circle", "point": 4, "group": 0}
+{"op": "grid.set", "id": "load", "r": 0, "c": 0, "value": 1}
+{"op": "var", "name": "hash", "value": "duck -> 51"}
+{"op": "plane.add", "id": "circle", "point": 5, "x": -0.7655522685857672, "y": 0.23222774180356964, "label": "duck", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 5, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 5, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 2}
+{"op": "var", "name": "hash", "value": "owl -> 2"}
+{"op": "plane.add", "id": "circle", "point": 6, "x": 0.1560722576129026, "y": 0.7846282243225844, "label": "owl", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 0}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 6, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 6, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 3}
+{"op": "var", "name": "hash", "value": "eel -> 28"}
+{"op": "plane.add", "id": "circle", "point": 7, "x": 0.3061467458920719, "y": -0.7391036260090295, "label": "eel", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 7, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 7, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 4}
+{"op": "var", "name": "hash", "value": "moth -> 45"}
+{"op": "plane.add", "id": "circle", "point": 8, "x": -0.7655522685857671, "y": -0.23222774180356992, "label": "moth", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 8, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 8, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 5}
+{"op": "var", "name": "hash", "value": "cow -> 11"}
+{"op": "plane.add", "id": "circle", "point": 9, "x": 0.705537011478684, "y": 0.3771173894607982, "label": "cow", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 0}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 1}
+{"op": "plane.pair", "id": "circle", "a": 9, "b": 2}
+{"op": "plane.group", "id": "circle", "point": 9, "group": 2}
+{"op": "grid.set", "id": "load", "r": 0, "c": 2, "value": 1}
+{"op": "var", "name": "hash", "value": "lamb -> 55"}
+{"op": "plane.add", "id": "circle", "point": 10, "x": -0.6184083626901895, "y": 0.5075146273309165, "label": "lamb", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 10, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 10, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 6}
+{"op": "var", "name": "hash", "value": "deer -> 31"}
+{"op": "plane.add", "id": "circle", "point": 11, "x": 0.07841371226364868, "y": -0.7961477813377575, "label": "deer", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 11, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 11, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 7}
+{"op": "var", "name": "hash", "value": "elk -> 19"}
+{"op": "plane.add", "id": "circle", "point": 12, "x": 0.7655522685857672, "y": -0.23222774180356975, "label": "elk", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 2}
+{"op": "plane.pair", "id": "circle", "a": 12, "b": 0}
+{"op": "plane.group", "id": "circle", "point": 12, "group": 0}
+{"op": "grid.set", "id": "load", "r": 0, "c": 0, "value": 2}
+{"op": "var", "name": "hash", "value": "goat -> 63"}
+{"op": "plane.add", "id": "circle", "point": 13, "x": -0.07841371226364842, "y": 0.7961477813377575, "label": "goat", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 13, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 13, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 8}
+{"op": "var", "name": "hash", "value": "vole -> 40"}
+{"op": "plane.add", "id": "circle", "point": 14, "x": -0.565685424949238, "y": -0.5656854249492381, "label": "vole", "shape": "dot"}
+{"op": "array.get", "id": "points", "i": 1}
+{"op": "array.get", "id": "points", "i": 2}
+{"op": "array.pointer", "id": "points", "name": "found", "i": 0}
+{"op": "plane.pair", "id": "circle", "a": 14, "b": 1}
+{"op": "plane.group", "id": "circle", "point": 14, "group": 1}
+{"op": "grid.set", "id": "load", "r": 0, "c": 1, "value": 9}
