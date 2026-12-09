@@ -48,8 +48,9 @@ class Tracer:
 
     # -- structures ----------------------------------------------------------------
 
-    def array(self, id: str, values: list[int]) -> "TracedArray":
-        return TracedArray(self, id, values)
+    def array(self, id: str, values: list[int], layout: str = "bars") -> "TracedArray":
+        """An array. `layout="heap"` also draws it as the binary tree a heap stores in it."""
+        return TracedArray(self, id, values, layout)
 
     def graph(self, id: str, spec: dict) -> "TracedGraph":
         return TracedGraph(self, id, spec)
@@ -126,11 +127,14 @@ def _caller_line() -> int:
 class TracedArray:
     """A fixed-length array of integers."""
 
-    def __init__(self, tracer: Tracer, id: str, values: list[int]) -> None:
+    def __init__(self, tracer: Tracer, id: str, values: list[int], layout: str = "bars") -> None:
         self._t = tracer
         self._id = id
         self._a = list(values)
-        tracer.emit("array.new", id=id, values=list(values))
+        if layout == "bars":
+            tracer.emit("array.new", id=id, values=list(values))
+        else:
+            tracer.emit("array.new", id=id, values=list(values), layout=layout)
 
     def size(self) -> int:
         return len(self._a)

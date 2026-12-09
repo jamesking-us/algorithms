@@ -8,9 +8,11 @@ Heapsort has two phases. First it rearranges the array into a max-heap. Then it 
 step: swap the largest value with the last value of the heap, where it turns green; shrink
 the heap by one; and let the value that landed at position 0 sink until the heap is repaired.
 
-The bars stay in a row, so the tree is not drawn. Watch the positions in the captions
-instead: every comparison is between a parent and a child, or between two children. The
-bracket labelled `heap` shrinks as the green part grows from the right.
+The same values are drawn twice. The row of bars is the array as it is stored. Above it is
+the tree that the heap part of the row stands for, with each position's number beside it.
+Every comparison is between a parent and a child, or between two children, and every swap
+moves a value one level. The bracket labelled `heap` shrinks as the green part grows from
+the right, and each value that turns green leaves the tree.
 
 ## Why it works
 

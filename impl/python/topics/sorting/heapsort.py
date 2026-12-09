@@ -33,4 +33,4 @@ def sift_down(a: TracedArray, i: int, n: int) -> None:
 
 
 def run(input: dict, t: Tracer) -> None:
-    heapsort(t.array("a", input["values"]), t)
+    heapsort(t.array("a", input["values"], layout="heap"), t)

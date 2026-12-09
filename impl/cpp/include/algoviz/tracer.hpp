@@ -65,7 +65,11 @@ class Tracer {
   // Pop the top frame of the displayed call stack.
   void exit(Where at = Where::current()) { emit("return", {}, at); }
 
-  inline TracedArray array(std::string id, const Json& values, Where at = Where::current());
+  // layout "heap" also draws the array as the binary tree a heap stores in it.
+  inline TracedArray array(std::string id, const Json& values, std::string_view layout = "bars",
+                           Where at = Where::current());
+  inline TracedArray array(std::string id, std::vector<int> values, std::string_view layout = "bars",
+                           Where at = Where::current());
   inline TracedGraph graph(std::string id, const Json& spec, Where at = Where::current());
   // A grid from the standard input shape: a map ("cells") or a table ("values").
   inline TracedGrid grid(std::string id, const Json& spec, Where at = Where::current());
@@ -114,9 +118,13 @@ class Tracer {
 // A fixed-length array of integers.
 class TracedArray {
  public:
-  TracedArray(Tracer& t, std::string id, std::vector<int> values, const Where& at)
+  TracedArray(Tracer& t, std::string id, std::vector<int> values, std::string_view layout, const Where& at)
       : t_(&t), id_(std::move(id)), a_(std::move(values)) {
-    t_->emit("array.new", {{"id", id_}, {"values", Json(a_)}}, at);
+    if (layout == "bars") {
+      t_->emit("array.new", {{"id", id_}, {"values", Json(a_)}}, at);
+    } else {
+      t_->emit("array.new", {{"id", id_}, {"values", Json(a_)}, {"layout", std::string(layout)}}, at);
+    }
   }
 
   int size() const { return static_cast<int>(a_.size()); }
@@ -884,8 +892,11 @@ class TracedNodes {
   std::vector<std::unique_ptr<TracedNode>> nodes_;
 };
 
-inline TracedArray Tracer::array(std::string id, const Json& values, Where at) {
-  return TracedArray(*this, std::move(id), values.as_int_vector(), at);
+inline TracedArray Tracer::array(std::string id, const Json& values, std::string_view layout, Where at) {
+  return TracedArray(*this, std::move(id), values.as_int_vector(), layout, at);
+}
+inline TracedArray Tracer::array(std::string id, std::vector<int> values, std::string_view layout, Where at) {
+  return TracedArray(*this, std::move(id), std::move(values), layout, at);
 }
 inline TracedGraph Tracer::graph(std::string id, const Json& spec, Where at) {
   return TracedGraph(*this, std::move(id), spec, at);

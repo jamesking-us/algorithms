@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe as suite, expect, test } from 'vitest';
 
-import { Model, type ArrayState } from '../src/model';
+import { apply, emptyState, Model, type ArrayState } from '../src/model';
 import { describe } from '../src/narrate';
 import type { TraceEvent } from '../src/trace';
 
@@ -67,4 +67,26 @@ test('quicksort leaves the array sorted with every position final', () => {
   expect(values).toEqual([...values].sort((x, y) => x - y));
   expect(a.marks.every((mark) => mark === 'done')).toBe(true);
   expect(new Set(a.items.map((item) => item.key)).size).toBe(values.length);
+});
+
+suite('heap layout', () => {
+  test('counts the elements in the tree from the range named heap', () => {
+    const state = emptyState();
+    const step = (event: Record<string, unknown>) => apply(state, event as unknown as TraceEvent);
+    step({ op: 'array.new', id: 'a', values: [5, 3, 4, 1], layout: 'heap' });
+    const a = state.structures.a as ArrayState;
+    expect([a.layout, a.heap]).toEqual(['heap', 4]);
+    step({ op: 'array.range', id: 'a', name: 'heap', lo: 0, hi: 1 });
+    expect(a.heap).toBe(2);
+    step({ op: 'array.range', id: 'a', name: 'other', lo: 0, hi: 3 });
+    expect(a.heap).toBe(2);
+    step({ op: 'array.range', id: 'a', name: 'heap', lo: 0, hi: -1 });
+    expect(a.heap).toBe(0);
+  });
+
+  test('is a row of bars unless the trace says otherwise', () => {
+    const state = emptyState();
+    apply(state, { op: 'array.new', id: 'a', values: [1, 2] } as unknown as TraceEvent);
+    expect((state.structures.a as ArrayState).layout).toBe('bars');
+  });
 });

@@ -30,6 +30,10 @@ export interface ArrayState {
   /** Smallest and largest value seen so far, for scaling. */
   min: number;
   max: number;
+  /** `heap`: also drawn as a complete binary tree, element `i` over `2i+1` and `2i+2`. */
+  layout: 'bars' | 'heap';
+  /** Heap layout: how many elements, counted from the front, are in the tree. */
+  heap: number;
 }
 
 export interface GraphNode {
@@ -163,6 +167,8 @@ export function apply(state: State, e: TraceEvent): void {
         pointers: {},
         min: values.length ? Math.min(...values) : 0,
         max: values.length ? Math.max(...values) : 0,
+        layout: e.layout === 'heap' ? 'heap' : 'bars',
+        heap: values.length,
       };
       break;
     }
@@ -193,6 +199,7 @@ export function apply(state: State, e: TraceEvent): void {
       if (s?.kind === 'array') {
         if (e.lo > e.hi) delete s.ranges[e.name];
         else s.ranges[e.name] = { lo: e.lo, hi: e.hi };
+        if (e.name === 'heap') s.heap = e.lo > e.hi ? 0 : e.hi + 1;
       }
       break;
     case 'array.pointer':

@@ -102,7 +102,7 @@ An array of integers.
 
 | op | Fields | Meaning |
 |---|---|---|
-| `array.new` | `id`, `values` | The array exists with these values. |
+| `array.new` | `id`, `values`, `layout`? | The array exists with these values. `layout` is absent (a row of bars) or `"heap"`. |
 | `array.get` | `id`, `i` | Element `i` was read. Transient highlight. |
 | `array.set` | `id`, `i`, `value` | Element `i` was overwritten. |
 | `array.compare` | `id`, `i`, `j` | Elements `i` and `j` were compared. Transient highlight. |
@@ -110,6 +110,11 @@ An array of integers.
 | `array.mark` | `id`, `i`, `state` | Element `i` has this state until marked again. |
 | `array.range` | `id`, `name`, `lo`, `hi` | The named inclusive range is now `lo..hi`. `lo > hi` removes it. |
 | `array.pointer` | `id`, `name`, `i` | The named index pointer is at `i`. `-1` removes it. |
+
+An array with `layout: "heap"` is also drawn as a complete binary tree, in which element
+`i` sits over elements `2i+1` and `2i+2`. A range named `heap` says which elements are in
+the tree: those from 0 to its `hi`, or none once the range is removed. Until the range is
+first set, every element is in the tree.
 
 ### Graph (`graph.*`)
 

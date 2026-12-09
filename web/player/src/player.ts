@@ -10,6 +10,7 @@ import { Model, type State } from './model';
 import { describe } from './narrate';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
+import { HeapView } from './scenes/heap';
 import { BucketsView } from './scenes/buckets';
 import { GraphView } from './scenes/graph';
 import { GridView } from './scenes/grid';
@@ -223,7 +224,9 @@ export class AlgoPlayer extends HTMLElement {
     this.views = [];
     for (const id of final.order) {
       const structure = final.structures[id];
-      if (structure.kind === 'array') this.views.push({ id, view: new ArrayView(structure) });
+      if (structure.kind === 'array') {
+        this.views.push({ id, view: structure.layout === 'heap' ? new HeapView(structure) : new ArrayView(structure) });
+      }
       else if (structure.kind === 'graph') this.views.push({ id, view: new GraphView(structure) });
       else if (structure.kind === 'grid') this.views.push({ id, view: new GridView(structure) });
       else if (structure.kind === 'buckets') this.views.push({ id, view: new BucketsView(structure) });

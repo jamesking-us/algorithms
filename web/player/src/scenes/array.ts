@@ -60,6 +60,7 @@ interface RangeBar {
 }
 
 const RANGE_COLORS = ['#56B4E9', '#E69F00', '#CC79A7', '#009E73'];
+const WORLD = new THREE.Vector3();
 
 export class ArrayView implements SceneView {
   readonly group = new THREE.Group();
@@ -77,9 +78,9 @@ export class ArrayView implements SceneView {
   private pointerRows = 0;
 
   /** `final` is the array at the end of the trace; its length fixes the layout. */
-  constructor(final: ArrayState) {
+  constructor(final: ArrayState, options: { tallest?: number } = {}) {
     this.n = Math.max(1, final.items.length);
-    this.tallest = Math.max(4, this.n * PITCH * 0.4);
+    this.tallest = options.tallest ?? Math.max(4, this.n * PITCH * 0.4);
     this.floor = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5 }));
     this.floor.scale.set(this.n * PITCH + 0.6, 0.03, 0.03);
     this.floor.position.set(0, this.floorY, BAR / 2);
@@ -107,6 +108,11 @@ export class ArrayView implements SceneView {
     return (i - (this.n - 1) / 2) * PITCH;
   }
 
+  /** How the bar for an item is meant to look now, for a view that draws the item a second time. */
+  look(key: number): { color: THREE.Color; glow: number; lift: number } | undefined {
+    return this.bars.get(key)?.target;
+  }
+
   private barHeight(a: ArrayState, value: number): number {
     const span = a.max - a.min;
     const t = span > 0 ? (value - a.min) / span : 0.5;
@@ -132,7 +138,8 @@ export class ArrayView implements SceneView {
 
     // Bars outside every named range are dimmed, which shows where the work is happening.
     const ranges = Object.values(a.ranges);
-    const inRange = (i: number) => ranges.length === 0 || ranges.some((r) => i >= r.lo && i <= r.hi);
+    const inRange = (i: number) =>
+      a.layout === 'heap' ? i < a.heap : ranges.length === 0 || ranges.some((r) => i >= r.lo && i <= r.hi);
 
     for (const bar of this.bars.values()) bar.seen = false;
     a.items.forEach((item, i) => {
@@ -286,6 +293,7 @@ export class ArrayView implements SceneView {
   update(dt: number, rate: number): void {
     const lambda = 9 * rate;
     const floorY = this.floorY;
+    const worldY = this.group.getWorldPosition(WORLD).y;
     for (const bar of this.bars.values()) {
       const target = bar.target;
       const travel = target.x - bar.x;
@@ -313,7 +321,7 @@ export class ArrayView implements SceneView {
       bar.mirror.position.set(bar.x, floorY - bar.lift - hop - bar.height / 2, swing);
       const uniforms = bar.mirror.material.uniforms;
       uniforms.uColor.value.copy(bar.mesh.material.color);
-      uniforms.uFloor.value = this.group.position.y + floorY;
+      uniforms.uFloor.value = worldY + floorY;
       uniforms.uOpacity.value = 0.32 * bar.opacity;
 
       bar.value.position.set(bar.x, y + bar.height + 0.42, swing);

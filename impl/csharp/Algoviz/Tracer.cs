@@ -39,11 +39,12 @@ public sealed class Tracer(TextWriter? output)
     /// <summary>Pop the top frame of the displayed call stack.</summary>
     public void Exit([CallerLineNumber] int line = 0) => Emit("return", line);
 
-    public TracedArray Array(string id, JsonElement values, [CallerLineNumber] int line = 0) =>
-        new(this, id, values.EnumerateArray().Select(v => v.GetInt32()).ToArray(), line);
+    /// <summary>An array. Layout "heap" also draws it as the binary tree a heap stores in it.</summary>
+    public TracedArray Array(string id, JsonElement values, string layout = "bars", [CallerLineNumber] int line = 0) =>
+        new(this, id, values.EnumerateArray().Select(v => v.GetInt32()).ToArray(), layout, line);
 
-    public TracedArray Array(string id, IEnumerable<int> values, [CallerLineNumber] int line = 0) =>
-        new(this, id, values.ToArray(), line);
+    public TracedArray Array(string id, IEnumerable<int> values, string layout = "bars", [CallerLineNumber] int line = 0) =>
+        new(this, id, values.ToArray(), layout, line);
 
     public TracedGraph Graph(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
 
@@ -141,10 +142,11 @@ public sealed class TracedArray
     private readonly string _id;
     private readonly int[] _a;
 
-    internal TracedArray(Tracer t, string id, int[] values, int line)
+    internal TracedArray(Tracer t, string id, int[] values, string layout, int line)
     {
         (_t, _id, _a) = (t, id, values);
-        _t.Emit("array.new", line, ("id", id), ("values", (int[])values.Clone()));
+        if (layout == "bars") _t.Emit("array.new", line, ("id", id), ("values", (int[])values.Clone()));
+        else _t.Emit("array.new", line, ("id", id), ("values", (int[])values.Clone()), ("layout", layout));
     }
 
     public int Length => _a.Length;

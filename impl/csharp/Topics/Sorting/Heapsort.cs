@@ -51,5 +51,5 @@ public static class Heapsort
         }
     }
 
-    public static void Run(JsonElement input, Tracer t) => Sort(t.Array("a", input.GetProperty("values")), t);
+    public static void Run(JsonElement input, Tracer t) => Sort(t.Array("a", input.GetProperty("values"), "heap"), t);
 }

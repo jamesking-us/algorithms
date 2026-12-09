@@ -53,11 +53,20 @@ public final class Tracer {
     }
 
     public TracedArray array(String id, Json values) {
-        return new TracedArray(this, id, values.asIntArray());
+        return new TracedArray(this, id, values.asIntArray(), "bars");
     }
 
     public TracedArray array(String id, int[] values) {
-        return new TracedArray(this, id, values.clone());
+        return new TracedArray(this, id, values.clone(), "bars");
+    }
+
+    /** An array. Layout "heap" also draws it as the binary tree a heap stores in it. */
+    public TracedArray array(String id, Json values, String layout) {
+        return new TracedArray(this, id, values.asIntArray(), layout);
+    }
+
+    public TracedArray array(String id, int[] values, String layout) {
+        return new TracedArray(this, id, values.clone(), layout);
     }
 
     public TracedGraph graph(String id, Json spec) {

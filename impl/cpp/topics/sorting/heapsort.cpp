@@ -41,7 +41,7 @@ void heapsort(TracedArray& a, Tracer& t) {
 }
 
 void run(const Json& input, Tracer& t) {
-  TracedArray a = t.array("a", input["values"]);
+  TracedArray a = t.array("a", input["values"], "heap");
   heapsort(a, t);
 }
 

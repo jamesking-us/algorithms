@@ -6,11 +6,12 @@ public final class TracedArray {
     private final String id;
     private final int[] a;
 
-    TracedArray(Tracer t, String id, int[] values) {
+    TracedArray(Tracer t, String id, int[] values, String layout) {
         this.t = t;
         this.id = id;
         this.a = values;
-        t.emit("array.new", "id", id, "values", values.clone());
+        if (layout.equals("bars")) t.emit("array.new", "id", id, "values", values.clone());
+        else t.emit("array.new", "id", id, "values", values.clone(), "layout", layout);
     }
 
     public int size() {

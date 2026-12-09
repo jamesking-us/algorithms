@@ -94,6 +94,11 @@ for the size.
 | `a.range(name, lo, hi)` | a named inclusive range; `lo > hi` removes it | |
 | `a.pointer(name, i)` | a named index pointer; `-1` removes it | |
 
+`t.array("a", values, "heap")` (`layout="heap"` in Python) also draws the array as the
+binary tree a heap stores in it: element `i` over elements `2i+1` and `2i+2`. Keep a range
+named `heap` over the part of the array that is the heap, and only that part is in the tree
+(`sorting/heapsort` does this).
+
 Bars outside every named range are dimmed, so a range is the way to show "the part being
 worked on". Create a second array (for example a merge buffer) with another call to
 `t.array` and a different id; it appears below the first.

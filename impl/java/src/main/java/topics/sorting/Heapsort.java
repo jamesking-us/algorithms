@@ -44,6 +44,6 @@ public final class Heapsort {
     }
 
     public static void run(Json input, Tracer t) {
-        sort(t.array("a", input.get("values")), t);
+        sort(t.array("a", input.get("values"), "heap"), t);
     }
 }
