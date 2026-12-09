@@ -1,10 +1,12 @@
 """Aho-Corasick, suffix arrays, regular expressions, the fast transform and RSA, each checked against an independent reference."""
 
+import re
+
 from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Tracer
-from topics.strings import aho_corasick, suffix_array
+from topics.strings import aho_corasick, suffix_array, thompson_nfa
 
 # -- Aho-Corasick --------------------------------------------------------------------------
 
@@ -86,3 +88,43 @@ def test_suffix_array_search_finds_every_occurrence(text, pattern):
         expected.append(position)
         position = text.find(pattern, position + 1)
     assert found == expected
+
+
+# -- regular expressions -------------------------------------------------------------------
+
+# The topic's own grammar: characters, grouping, alternation and one repetition operator per atom.
+atoms = st.sampled_from("abc")
+regexes = st.recursive(
+    atoms,
+    lambda inner: st.one_of(
+        st.tuples(inner, st.sampled_from("*+?")).map(lambda pair: pair[0] + pair[1] if len(pair[0]) == 1 else f"({pair[0]}){pair[1]}"),
+        st.lists(inner, min_size=2, max_size=3).map(lambda parts: "(" + "".join(parts) + ")"),
+        st.lists(inner, min_size=2, max_size=3).map(lambda parts: "(" + "|".join(parts) + ")"),
+    ),
+    max_leaves=8,
+)
+
+
+@given(regexes, st.text(alphabet="abc", max_size=8))
+def test_thompson_nfa_agrees_with_the_standard_library_on_whole_text_matches(regex, text):
+    """`matches` asks whether the expression matches the whole text, as `re.fullmatch` does."""
+    t = Tracer.none()
+    nfa = thompson_nfa.Nfa(t.text("regex", regex), t)
+    assert nfa.matches(t.text("text", text), t) == (re.fullmatch(regex, text) is not None)
+
+
+@given(regexes)
+def test_thompson_nfa_has_one_state_per_character_and_operator(regex):
+    t = Tracer.none()
+    nfa = thompson_nfa.Nfa(t.text("regex", regex), t)
+    assert len(nfa.label) == sum(1 for ch in regex if ch not in "()") + 1
+    assert all(nfa.out[s] >= 0 for s in range(len(nfa.label)) if s != nfa.accept)  # no arrow is left loose
+
+
+def test_thompson_nfa_examples():
+    cases = [("a(b|c)*d", "abcbd", True), ("a(b|c)*d", "abcad", False), ("(a|b)*abb", "ababb", True),
+             ("a?a?a?aaa", "aaa", True), ("b(an)+a", "banana", True), ("b(an)+a", "ba", False), ("a*", "", True),
+             ("ab|cd", "cd", True), ("a|b|c", "c", True), ("(a*)*b", "aab", True)]
+    for regex, text, expected in cases:
+        t = Tracer.none()
+        assert thompson_nfa.Nfa(t.text("regex", regex), t).matches(t.text("text", text), t) == expected

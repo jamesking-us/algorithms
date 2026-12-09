@@ -33,3 +33,25 @@ def text_and_maybe_pattern(prng: Prng) -> dict:
         start = prng.next_int(len(text))
         return {"text": text, "pattern": text[start : start + m]}
     return {"text": text, "pattern": random_string(prng, alphabet, m)}
+
+
+def random_regex(prng: Prng, alphabet: str, depth: int) -> str:
+    """An expression from the grammar the topic parses: at most one repetition operator after each atom."""
+    branches = []
+    for _ in range(1 + (prng.next_int(4) == 0)):
+        pieces = []
+        for _ in range(1 + prng.next_int(3)):
+            if depth > 0 and prng.next_int(4) == 0:
+                atom = "(" + random_regex(prng, alphabet, depth - 1) + ")"
+            else:
+                atom = alphabet[prng.next_int(len(alphabet))]
+            pieces.append(atom + ["", "", "", "*", "+", "?"][prng.next_int(6)])
+        branches.append("".join(pieces))
+    return "|".join(branches)
+
+
+@generator("strings/thompson-nfa")
+def regex_and_text(prng: Prng) -> dict:
+    """A small expression over two or three letters and a short text, often one the expression nearly matches."""
+    alphabet = ["ab", "abc"][prng.next_int(2)]
+    return {"regex": random_regex(prng, alphabet, 2), "text": random_string(prng, alphabet, prng.next_int(8))}
