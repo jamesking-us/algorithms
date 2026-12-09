@@ -1,0 +1,89 @@
+{"trace": 1, "topic": "sorting/pigeonhole-sort", "input": "negative-10"}
+{"op": "array.new", "id": "a", "values": [-3, 4, 0, -5, 2, -1, 4, 1, -3, 3]}
+{"op": "note", "text": "Find the smallest and largest values: the range decides how many holes there are"}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "array.get", "id": "a", "i": 6}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "array.get", "id": "a", "i": 8}
+{"op": "array.get", "id": "a", "i": 9}
+{"op": "var", "name": "min", "value": -5}
+{"op": "var", "name": "max", "value": 4}
+{"op": "buckets.new", "id": "holes", "count": 10}
+{"op": "note", "text": "Drop each value into its hole"}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "var", "name": "hole", "value": 2}
+{"op": "buckets.put", "id": "holes", "bucket": 2, "key": -3, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "var", "name": "hole", "value": 9}
+{"op": "buckets.put", "id": "holes", "bucket": 9, "key": 4, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "var", "name": "hole", "value": 5}
+{"op": "buckets.put", "id": "holes", "bucket": 5, "key": 0, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "var", "name": "hole", "value": 0}
+{"op": "buckets.put", "id": "holes", "bucket": 0, "key": -5, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "var", "name": "hole", "value": 7}
+{"op": "buckets.put", "id": "holes", "bucket": 7, "key": 2, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "var", "name": "hole", "value": 4}
+{"op": "buckets.put", "id": "holes", "bucket": 4, "key": -1, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 6}
+{"op": "var", "name": "hole", "value": 9}
+{"op": "buckets.put", "id": "holes", "bucket": 9, "key": 4, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "var", "name": "hole", "value": 6}
+{"op": "buckets.put", "id": "holes", "bucket": 6, "key": 1, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 8}
+{"op": "var", "name": "hole", "value": 2}
+{"op": "buckets.put", "id": "holes", "bucket": 2, "key": -3, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 9}
+{"op": "var", "name": "hole", "value": 8}
+{"op": "buckets.put", "id": "holes", "bucket": 8, "key": 3, "value": null, "label": null}
+{"op": "var", "name": "hole", "value": null}
+{"op": "note", "text": "Visit the holes in order and take the values out, first in first out"}
+{"op": "buckets.probe", "id": "holes", "bucket": 0}
+{"op": "buckets.remove", "id": "holes", "bucket": 0, "i": 0}
+{"op": "array.set", "id": "a", "i": 0, "value": -5}
+{"op": "array.mark", "id": "a", "i": 0, "state": "done"}
+{"op": "buckets.probe", "id": "holes", "bucket": 1}
+{"op": "buckets.probe", "id": "holes", "bucket": 2}
+{"op": "buckets.remove", "id": "holes", "bucket": 2, "i": 0}
+{"op": "array.set", "id": "a", "i": 1, "value": -3}
+{"op": "array.mark", "id": "a", "i": 1, "state": "done"}
+{"op": "buckets.remove", "id": "holes", "bucket": 2, "i": 0}
+{"op": "array.set", "id": "a", "i": 2, "value": -3}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "buckets.probe", "id": "holes", "bucket": 3}
+{"op": "buckets.probe", "id": "holes", "bucket": 4}
+{"op": "buckets.remove", "id": "holes", "bucket": 4, "i": 0}
+{"op": "array.set", "id": "a", "i": 3, "value": -1}
+{"op": "array.mark", "id": "a", "i": 3, "state": "done"}
+{"op": "buckets.probe", "id": "holes", "bucket": 5}
+{"op": "buckets.remove", "id": "holes", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 4, "value": 0}
+{"op": "array.mark", "id": "a", "i": 4, "state": "done"}
+{"op": "buckets.probe", "id": "holes", "bucket": 6}
+{"op": "buckets.remove", "id": "holes", "bucket": 6, "i": 0}
+{"op": "array.set", "id": "a", "i": 5, "value": 1}
+{"op": "array.mark", "id": "a", "i": 5, "state": "done"}
+{"op": "buckets.probe", "id": "holes", "bucket": 7}
+{"op": "buckets.remove", "id": "holes", "bucket": 7, "i": 0}
+{"op": "array.set", "id": "a", "i": 6, "value": 2}
+{"op": "array.mark", "id": "a", "i": 6, "state": "done"}
+{"op": "buckets.probe", "id": "holes", "bucket": 8}
+{"op": "buckets.remove", "id": "holes", "bucket": 8, "i": 0}
+{"op": "array.set", "id": "a", "i": 7, "value": 3}
+{"op": "array.mark", "id": "a", "i": 7, "state": "done"}
+{"op": "buckets.probe", "id": "holes", "bucket": 9}
+{"op": "buckets.remove", "id": "holes", "bucket": 9, "i": 0}
+{"op": "array.set", "id": "a", "i": 8, "value": 4}
+{"op": "array.mark", "id": "a", "i": 8, "state": "done"}
+{"op": "buckets.remove", "id": "holes", "bucket": 9, "i": 0}
+{"op": "array.set", "id": "a", "i": 9, "value": 4}
+{"op": "array.mark", "id": "a", "i": 9, "state": "done"}
