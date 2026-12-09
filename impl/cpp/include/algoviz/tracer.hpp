@@ -446,6 +446,13 @@ class TracedGrid {
     t_->emit("grid.set", {{"id", id_}, {"r", r}, {"c", c}, {"value", value}}, at);
   }
 
+  // Show the cell empty again. Its value reads as 0.
+  void clear(int r, int c, Where at = Where::current()) {
+    v_[index(r, c)] = 0;
+    real_[index(r, c)] = 0;
+    t_->emit("grid.set", {{"id", id_}, {"r", r}, {"c", c}, {"value", nullptr}}, at);
+  }
+
   // Read a cell that holds a real number.
   double get_real(int r, int c, Where at = Where::current()) {
     t_->emit("grid.get", {{"id", id_}, {"r", r}, {"c", c}}, at);

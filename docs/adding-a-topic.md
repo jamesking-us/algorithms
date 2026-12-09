@@ -149,7 +149,8 @@ label; cells show nothing until they are set.
 | `g.set(r, c, value)` | a write | |
 | `g.mark(r, c, state)` | a persistent mark | |
 | `g.set_cell(cell, value)`, `g.mark_cell(cell, state)` | as `set` and `mark` | |
-| `g.get_real(r, c)`, `g.real_value(r, c)`, `g.set_real(r, c, value)` | as `get`, `value`, `set` | for cells that hold real numbers; the player shows four significant figures |
+| `g.get_real(r, c)`, `g.real_value(r, c)`, `g.set_real(r, c, value)` | as `get`, `value`, `set` | for cells that hold real numbers; a cell shows two or three significant figures and the caption the full value |
+| `g.clear(r, c)` | a write that leaves the cell empty | the value then reads as 0 |
 
 C# uses properties `Rows`, `Cols`, `Size` and `GetReal`, `RealValue`, `SetReal`; Java uses `isWall`,
 `setCell`, `markCell`, `getReal`, `realValue`, `setReal`. A table's initial `values` may hold real

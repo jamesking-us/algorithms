@@ -422,6 +422,14 @@ public sealed class TracedGrid
         _t.Emit("grid.set", line, ("id", _id), ("r", r), ("c", c), ("value", value));
     }
 
+    /// <summary>Show the cell empty again. Its value reads as 0.</summary>
+    public void Clear(int r, int c, [CallerLineNumber] int line = 0)
+    {
+        _v[r, c] = 0;
+        _real[r, c] = 0;
+        _t.Emit("grid.set", line, ("id", _id), ("r", r), ("c", c), ("value", null));
+    }
+
     /// <summary>Read a cell that holds a real number.</summary>
     public double GetReal(int r, int c, [CallerLineNumber] int line = 0)
     {

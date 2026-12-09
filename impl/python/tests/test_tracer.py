@@ -91,3 +91,18 @@ def test_graph_edge_weights_can_change():
     events = [json.loads(line) for line in out.getvalue().splitlines()]
     assert [e["op"] for e in events[1:]] == ["graph.weight", "graph.label", "graph.label"]
     assert events[1]["weight"] == 7 and events[2]["text"] == "1/4" and events[3]["text"] is None
+
+
+def test_grid_cells_can_be_cleared():
+    import io
+    import json
+
+    from algoviz import Tracer
+
+    out = io.StringIO()
+    t = Tracer(out)
+    g = t.grid("m", {"values": [[1, 2]]})
+    g.clear(0, 1)
+    assert g.value(0, 1) == 0
+    last = json.loads(out.getvalue().splitlines()[-1])
+    assert last["op"] == "grid.set" and last["value"] is None

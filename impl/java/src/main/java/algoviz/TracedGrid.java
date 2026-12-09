@@ -135,6 +135,13 @@ public final class TracedGrid {
         t.emit("grid.set", "id", id, "r", r, "c", c, "value", value);
     }
 
+    /** Show the cell empty again. Its value reads as 0. */
+    public void clear(int r, int c) {
+        v[r][c] = 0;
+        real[r][c] = 0;
+        t.emit("grid.set", "id", id, "r", r, "c", c, "value", null);
+    }
+
     /** Read a cell that holds a real number. */
     public double getReal(int r, int c) {
         t.emit("grid.get", "id", id, "r", r, "c", c);

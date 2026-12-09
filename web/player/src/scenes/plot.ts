@@ -34,6 +34,8 @@ export class PlotView implements SceneView {
   private readonly labels: CSS2DObject[] = [];
   private theme!: Theme;
   private last: PlotState | null = null;
+  /** Room beside the chart on each side, enough for the longest series name at the right. */
+  private readonly margin: number;
 
   /** `final` is the chart at the end of the trace; its extent fixes the scales. */
   constructor(final: PlotState) {
@@ -69,6 +71,9 @@ export class PlotView implements SceneView {
     if (final.xLabel) text(final.xLabel, 0, bottom - 0.4, 'ap-axis');
     if (final.yLabel) text(final.yLabel, left, bottom + HEIGHT + 0.6, 'ap-axis');
 
+    // A name starts 0.25 to the right of its line's end; each character of the code font is about 0.22 wide.
+    const longest = Math.max(0, ...final.series.map((s) => s.name.length));
+    this.margin = Math.max(1.3, 0.45 + 0.22 * longest);
     final.series.forEach((s) => {
       const line = new Line2(new LineGeometry(), new LineMaterial({ worldUnits: true, linewidth: LINE }));
       line.visible = false;
@@ -82,7 +87,7 @@ export class PlotView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: WIDTH + 2.6, height: HEIGHT + 1.9 };
+    return { width: WIDTH + 2 * this.margin, height: HEIGHT + 1.9 };
   }
 
   setTheme(theme: Theme): void {

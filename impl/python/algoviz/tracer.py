@@ -351,6 +351,11 @@ class TracedGrid:
         self._v[r][c] = value
         self._t.emit("grid.set", id=self._id, r=r, c=c, value=value)
 
+    def clear(self, r: int, c: int) -> None:
+        """Show the cell empty again. Its value reads as 0."""
+        self._v[r][c] = 0
+        self._t.emit("grid.set", id=self._id, r=r, c=c, value=None)
+
     def get_real(self, r: int, c: int) -> float:
         """Read a cell that holds a real number."""
         self._t.emit("grid.get", id=self._id, r=r, c=c)
