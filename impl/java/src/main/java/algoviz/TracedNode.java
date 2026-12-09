@@ -96,4 +96,9 @@ public final class TracedNode {
     public void note(String text) {
         t.emit("nodes.note", "id", pool, "node", id, "text", text);
     }
+
+    /** Paint the node "red" or "black", as a red-black tree does. An empty string removes the paint. */
+    public void colour(String colour) {
+        t.emit("nodes.colour", "id", pool, "node", id, "colour", colour);
+    }
 }

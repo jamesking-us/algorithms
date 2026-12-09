@@ -957,6 +957,11 @@ class TracedNode {
     t_->emit("nodes.note", {{"id", *pool_}, {"node", id_}, {"text", text}}, at);
   }
 
+  // Paint the node "red" or "black", as a red-black tree does. An empty string removes the paint.
+  void colour(std::string_view colour, Where at = Where::current()) {
+    t_->emit("nodes.colour", {{"id", *pool_}, {"node", id_}, {"colour", colour}}, at);
+  }
+
  private:
   friend class TracedNodes;
   TracedNode(Tracer* t, const std::string* pool, int id, int value) : t_(t), pool_(pool), id_(id), value_(value) {}

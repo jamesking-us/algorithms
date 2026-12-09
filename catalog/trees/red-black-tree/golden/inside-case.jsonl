@@ -1,0 +1,30 @@
+{"trace": 1, "topic": "trees/red-black-tree", "input": "inside-case"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 50, "label": null}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "red"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "black"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 30, "label": null}
+{"op": "nodes.colour", "id": "tree", "node": 1, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 40, "label": null}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 2}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "40 and its parent 30 are both red, the uncle is black, and 40 is on the inside: rotate left at 30 first"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 2}
+{"op": "note", "text": "Rotate right at 50 and swap the colours of 40 and 50"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 2}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "red"}

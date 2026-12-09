@@ -26,6 +26,11 @@ lattice = st.integers(-6, 6).map(lambda v: v / 2)
 position = st.tuples(lattice, lattice)
 
 
+def coordinate(low: int, high: int) -> st.SearchStrategy[float]:
+    """Coordinates on a fine lattice. Floats too small to measure would make a boundary line run off to infinity."""
+    return st.integers(low * 1024, high * 1024).map(lambda i: i / 1024)
+
+
 class Recording:
     """A tracer that keeps its events, with the plane and chart every topic here draws on."""
 
@@ -151,7 +156,7 @@ def test_k_means_leaves_an_empty_centroid_where_it_is():
 
 
 @settings(max_examples=60, deadline=None)
-@given(data=st.lists(st.tuples(st.floats(-2, 2), st.floats(-3, 3)), min_size=3, max_size=12))
+@given(data=st.lists(st.tuples(coordinate(-2, 2), coordinate(-3, 3)), min_size=3, max_size=12))
 def test_linear_regression_approaches_the_least_squares_line(data):
     xs = [x for x, _ in data]
     ys = [y for _, y in data]
@@ -181,7 +186,7 @@ def test_linear_regression_approaches_the_least_squares_line(data):
 
 
 @settings(max_examples=60, deadline=None)
-@given(x=st.floats(-3, 3), ys=st.lists(st.floats(-3, 3), min_size=1, max_size=6))
+@given(x=coordinate(-3, 3), ys=st.lists(coordinate(-3, 3), min_size=1, max_size=6))
 def test_closed_form_with_no_spread_in_x_is_the_flat_line_through_the_mean(x, ys):
     w, b = linreg.closed_form([x] * len(ys), ys)
     assert w == 0.0
@@ -232,7 +237,7 @@ def separable(draw, margin: float):
     angle = draw(st.floats(0, 2 * math.pi))
     offset = draw(st.floats(-1.5, 1.5))
     a, b = math.cos(angle), math.sin(angle)
-    positions = draw(st.lists(st.tuples(st.floats(-3, 3), st.floats(-3, 3)), min_size=1, max_size=12))
+    positions = draw(st.lists(st.tuples(coordinate(-3, 3), coordinate(-3, 3)), min_size=1, max_size=12))
     kept = [(x, y) for x, y in positions if abs(a * x + b * y - offset) >= margin]
     assume(kept)
     return kept, [1 if a * x + b * y - offset > 0 else 0 for x, y in kept], (a, b, -offset)
@@ -373,7 +378,7 @@ def test_k_nearest_neighbours_presets_tell_the_story_in_the_lesson():
 
 
 @settings(max_examples=60, deadline=None)
-@given(labelled=st.lists(st.tuples(st.floats(-3, 3), st.floats(-3, 3), st.integers(0, 1)), min_size=1, max_size=10))
+@given(labelled=st.lists(st.tuples(coordinate(-3, 3), coordinate(-3, 3), st.integers(0, 1)), min_size=1, max_size=10))
 def test_logistic_regression_goes_downhill_when_the_rate_is_small_enough(labelled):
     xs = [x for x, _, _ in labelled]
     ys = [y for _, y, _ in labelled]

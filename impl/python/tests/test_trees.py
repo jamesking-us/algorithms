@@ -334,3 +334,41 @@ def test_fenwick_tree_matches_summing_the_slice(values, data):
     # Each cell holds the sum of the block that ends at it and is as long as its lowest set bit.
     cells = tree.tree.to_list()
     assert all(cells[i] == sum(model[i - (i & -i) + 1 : i + 1]) for i in range(1, n + 1))
+
+
+# -- Red-black tree --------------------------------------------------------------------
+
+import math  # noqa: E402
+
+from topics.trees.red_black_tree import RedBlackTree  # noqa: E402
+
+
+def black_height(tree: RedBlackTree, node) -> int:
+    """The number of black nodes on every path below `node`, checking the red-black rules on the way."""
+    if node is None:
+        return 1
+    if tree.is_red(node):
+        assert not tree.is_red(node.left) and not tree.is_red(node.right), "a red node has a red child"
+    left = black_height(tree, node.left)
+    assert left == black_height(tree, node.right), "two paths pass different numbers of black nodes"
+    return left + (0 if tree.is_red(node) else 1)
+
+
+def levels(node) -> int:
+    return 0 if node is None else 1 + max(levels(node.left), levels(node.right))
+
+
+@given(st.lists(st.integers(0, 60), max_size=80))
+def test_red_black_tree_keeps_its_rules_and_its_keys(keys):
+    tree = RedBlackTree(Tracer.none())
+    model: set[int] = set()
+    for key in keys:
+        assert tree.insert(key) == (key not in model)
+        model.add(key)
+        assert not tree.is_red(tree.root)
+        black_height(tree, tree.root)
+    assert tree.to_list() == sorted(model)
+    # No path is more than twice as long as another, so the height is at most 2 log2(n + 1).
+    assert levels(tree.root) <= 2 * math.log2(len(model) + 1) + 1e-9
+    for key in range(61):
+        assert tree.contains(key) == (key in model)

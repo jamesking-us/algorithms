@@ -187,6 +187,7 @@ from 0 in the order they are created, and a number is never reused.
 | `nodes.link` | `id`, `node`, `field`, `to` | The node's link `field` now points to node `to`, or nowhere if `to` is `null`. |
 | `nodes.mark` | `id`, `node`, `state` | The node has this state until marked again. |
 | `nodes.note` | `id`, `node`, `text` | A few characters shown beside the node (a height, a bound, a count). An empty string removes them. |
+| `nodes.colour` | `id`, `node`, `colour` | The node is painted `"red"` or `"black"`, as in a red-black tree, until painted again. An empty string removes the paint. A state still shows, as the node's outline. |
 | `nodes.pointer` | `id`, `name`, `node` | A named reference held by the algorithm (`head`, `cur`). `node` is `null` when it refers to nothing. |
 | `nodes.drop` | `id`, `name` | The named reference went out of use and is no longer shown. |
 | `nodes.free` | `id`, `node` | The node was released. Its links and any links to it disappear. |

@@ -162,6 +162,7 @@ draws children below their parent.
 | Change a link | `n.next = m` | `n->set_next(m)` | `n.SetNext(m)` | `n.setNext(m)` | the link moving |
 | Mark | `n.mark("done")` | `n->mark("done")` | `n.Mark("done")` | `n.mark("done")` | a persistent mark |
 | Note | `n.note("h=2")` | `n->note("h=2")` | `n.Note("h=2")` | `n.note("h=2")` | a few characters beside the node; `""` removes them |
+| Colour | `n.colour("red")` | `n->colour("red")` | `n.Colour("red")` | `n.colour("red")` | paints the node `"red"` or `"black"`; `""` removes the paint |
 | Release | `nodes.free(n)` | `nodes.free(n)` | `nodes.Free(n)` | `nodes.free(n)` | the node disappearing |
 | Show a variable | `nodes.pointer("cur", n)` | same | `nodes.Pointer("cur", n)` | same | a tag under the node |
 | Stop showing it | `nodes.drop("cur")` | same | `nodes.Drop("cur")` | same | the tag disappearing |

@@ -1,0 +1,32 @@
+{"trace": 1, "topic": "trees/red-black-tree", "input": "recolour"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 50, "label": null}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "red"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "black"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 30, "label": null}
+{"op": "nodes.colour", "id": "tree", "node": 1, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 70, "label": null}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 2}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 20, "label": null}
+{"op": "nodes.colour", "id": "tree", "node": 3, "colour": "red"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "20 and its parent 30 are both red, and the uncle 70 is red: recolour and move up"}
+{"op": "nodes.colour", "id": "tree", "node": 1, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 2, "colour": "black"}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "red"}
+{"op": "note", "text": "50 is the root: colour it black"}
+{"op": "nodes.colour", "id": "tree", "node": 0, "colour": "black"}

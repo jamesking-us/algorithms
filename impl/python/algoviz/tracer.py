@@ -388,6 +388,10 @@ class TracedNode:
         """Show a few characters beside the node: a height, a bound, a count. An empty string removes them."""
         self._pool._emit("nodes.note", node=self._id, text=text)
 
+    def colour(self, colour: str) -> None:
+        """Paint the node "red" or "black", as a red-black tree does. An empty string removes the paint."""
+        self._pool._emit("nodes.colour", node=self._id, colour=colour)
+
 
 class TracedNodes:
     """A pool of separately allocated nodes joined by links: a linked list or a tree."""

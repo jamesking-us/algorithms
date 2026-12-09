@@ -22,6 +22,8 @@ const SEGMENTS = 20;
 const ARROW = 0.3;
 /** Pointers that name a fixed end of the structure rather than a position in a walk. */
 const ANCHORS = new Set(['head', 'tail', 'root', 'front', 'back', 'top']);
+/** Fills for painted nodes. The same in every theme: the colours are the names the algorithm uses. */
+const PAINT = { red: '#d23645', black: '#11141b' };
 /** Stands for the list's terminating null as the target of a link. */
 const TO_NULL = -1;
 const STANDARD_FIELDS = new Set(['next', 'prev', 'left', 'right', 'parent']);
@@ -244,6 +246,7 @@ export class NodesView implements SceneView {
       setText(visual.text, nodeText(node));
       setText(visual.note, node.note ?? '');
       visual.text.element.dataset.state = node.state ?? '';
+      visual.text.element.dataset.colour = node.colour ?? '';
 
       const touched = mine && mine.node === node.id;
       const color = node.state ? theme.states[node.state] ?? theme.idleHigh : walking.has(node.id) ? theme.states.active : null;
@@ -259,6 +262,16 @@ export class NodesView implements SceneView {
       } else {
         visual.strokeColor.set(theme.idleHigh);
         visual.fillColor.set(theme.nodeFill);
+      }
+      // Paint is part of the structure, so it fills the node; whatever is happening shows in the outline.
+      if (node.colour) {
+        const paint = PAINT[node.colour];
+        if (touched && (mine.op === 'nodes.read' || mine.op === 'nodes.value')) {
+          visual.fillColor.set(paint).lerp(visual.strokeColor, 0.25);
+        } else {
+          visual.fillColor.set(paint);
+          if (!color) visual.strokeColor.set(node.colour === 'red' ? PAINT.red : theme.idleHigh);
+        }
       }
       if (fresh && touched && (mine.op === 'nodes.read' || mine.op === 'nodes.value' || mine.op === 'nodes.mark')) visual.pop = 1;
     }

@@ -812,6 +812,10 @@ public sealed class TracedNode
     /// <summary>Show a few characters beside the node: a height, a bound, a count. An empty string removes them.</summary>
     public void Note(string text, [CallerLineNumber] int line = 0) =>
         _t.Emit("nodes.note", line, ("id", _pool), ("node", Id), ("text", text));
+
+    /// <summary>Paint the node "red" or "black", as a red-black tree does. An empty string removes the paint.</summary>
+    public void Colour(string colour, [CallerLineNumber] int line = 0) =>
+        _t.Emit("nodes.colour", line, ("id", _pool), ("node", Id), ("colour", colour));
 }
 
 /// <summary>A pool of separately allocated nodes joined by links: a linked list or a tree.</summary>

@@ -128,3 +128,18 @@ def fenwick_tree_operations(prng: Prng) -> dict:
         else:
             operations.append(["add", 1 + prng.next_int(n), prng.next_int(10)])
     return {"values": values, "operations": operations}
+
+
+@generator("trees/red-black-tree")
+def red_black_tree_operations(prng: Prng) -> dict:
+    """Inserts of small keys in random, rising or falling order, with repeats, then a few searches."""
+    count = prng.next_int(16)
+    order = prng.next_int(3)
+    keys = [prng.next_int(40) for _ in range(count)]
+    if order == 1:
+        keys.sort()
+    elif order == 2:
+        keys.sort(reverse=True)
+    operations = [["insert", key] for key in keys]
+    operations += [["contains", prng.next_int(40)] for _ in range(prng.next_int(4))]
+    return {"operations": operations}

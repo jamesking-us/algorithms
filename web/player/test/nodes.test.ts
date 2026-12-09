@@ -102,3 +102,13 @@ describe('notes', () => {
     expect(run('tree', [add(0, 5), note(0, 'h=1'), note(0, '')]).nodes[0].note).toBeNull();
   });
 });
+
+describe('colours', () => {
+  it('paints a node red or black until the paint is removed', () => {
+    const colour = (node: number, name: string) => ({ op: 'nodes.colour', node, colour: name });
+    expect(run('tree', [add(0, 5), colour(0, 'red')]).nodes[0].colour).toBe('red');
+    expect(run('tree', [add(0, 5), colour(0, 'red'), colour(0, 'black')]).nodes[0].colour).toBe('black');
+    expect(run('tree', [add(0, 5), colour(0, 'red'), colour(0, '')]).nodes[0].colour).toBeNull();
+    expect(run('tree', [add(0, 5)]).nodes[0].colour).toBeNull();
+  });
+});

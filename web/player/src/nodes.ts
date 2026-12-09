@@ -15,6 +15,8 @@ export interface LinkedNode {
   state: string | null;
   /** A few characters shown beside the node, or null. */
   note: string | null;
+  /** Paint that belongs to the structure itself, as in a red-black tree, or null. */
+  colour: 'red' | 'black' | null;
   x: number;
   y: number;
   /** List layout: drawn above the row, as a node not yet spliced into the list. */
@@ -179,7 +181,7 @@ export function applyNodes(s: NodesState, e: TraceEvent): string | null {
   switch (e.op) {
     case 'nodes.add':
       s.nodes.push({
-        id: e.node, value: e.value, label: e.label ?? null, links: {}, state: null, note: null,
+        id: e.node, value: e.value, label: e.label ?? null, links: {}, state: null, note: null, colour: null,
         x: 0, y: 0, raised: false, linked: false, settled: false,
       });
       s.order.push(e.node);
@@ -221,6 +223,11 @@ export function applyNodes(s: NodesState, e: TraceEvent): string | null {
     case 'nodes.note': {
       const node = findNode(s, e.node);
       if (node) node.note = e.text === '' ? null : e.text;
+      break;
+    }
+    case 'nodes.colour': {
+      const node = findNode(s, e.node);
+      if (node) node.colour = e.colour === 'red' || e.colour === 'black' ? e.colour : null;
       break;
     }
     case 'nodes.pointer': {

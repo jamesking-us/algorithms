@@ -286,6 +286,10 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       const name = `node ${nodeText(findNode(s as NodesState, e.node))}`;
       return e.text === '' ? `Clear the note on ${name}` : `Node ${nodeText(findNode(s as NodesState, e.node))}: ${e.text}`;
     }
+    case 'nodes.colour': {
+      const name = nodeText(findNode(s as NodesState, e.node));
+      return e.colour === '' ? `Remove the colour from node ${name}` : `Colour node ${name} ${e.colour}`;
+    }
     case 'nodes.pointer':
       return e.node === null
         ? `${e.name} is null: it points to nothing`
