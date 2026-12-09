@@ -1,0 +1,70 @@
+{"trace": 1, "topic": "systems/tri-colour-marking", "input": "deletion-barrier"}
+{"op": "legend", "state": "frontier", "name": "Grey"}
+{"op": "legend", "state": "visited", "name": "Black"}
+{"op": "legend", "state": "rejected", "name": "White: garbage"}
+{"op": "nodes.new", "id": "heap", "layout": "tree"}
+{"op": "text.new", "id": "grey worklist", "text": ""}
+{"op": "nodes.add", "id": "heap", "node": 0, "value": 0, "label": "A"}
+{"op": "nodes.add", "id": "heap", "node": 1, "value": 0, "label": "B"}
+{"op": "nodes.add", "id": "heap", "node": 2, "value": 0, "label": "C"}
+{"op": "nodes.add", "id": "heap", "node": 3, "value": 0, "label": "D"}
+{"op": "nodes.add", "id": "heap", "node": 4, "value": 0, "label": "E"}
+{"op": "nodes.add", "id": "heap", "node": 5, "value": 0, "label": "F"}
+{"op": "nodes.add", "id": "heap", "node": 6, "value": 0, "label": "G"}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "right", "to": 2}
+{"op": "nodes.link", "id": "heap", "node": 1, "field": "right", "to": 3}
+{"op": "nodes.link", "id": "heap", "node": 3, "field": "left", "to": 4}
+{"op": "nodes.link", "id": "heap", "node": 2, "field": "left", "to": 5}
+{"op": "nodes.link", "id": "heap", "node": 6, "field": "right", "to": 2}
+{"op": "nodes.pointer", "id": "heap", "name": "x", "node": 0}
+{"op": "var", "name": "write barrier", "value": "deletion"}
+{"op": "nodes.mark", "id": "heap", "node": 0, "state": "frontier"}
+{"op": "text.append", "id": "grey worklist", "text": "A"}
+{"op": "call", "name": "collector", "args": {"budget": 1}}
+{"op": "text.splice", "id": "grey worklist", "i": 0, "count": 1, "text": ""}
+{"op": "nodes.mark", "id": "heap", "node": 1, "state": "frontier"}
+{"op": "text.append", "id": "grey worklist", "text": "B"}
+{"op": "nodes.mark", "id": "heap", "node": 2, "state": "frontier"}
+{"op": "text.append", "id": "grey worklist", "text": "C"}
+{"op": "nodes.mark", "id": "heap", "node": 0, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "mutator", "args": {"write": "A.right = D"}}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "right", "to": 3}
+{"op": "note", "text": "Black A now points to white D, and the collector never scans a black object again"}
+{"op": "return"}
+{"op": "call", "name": "mutator", "args": {"write": "B.right = null"}}
+{"op": "nodes.mark", "id": "heap", "node": 3, "state": "frontier"}
+{"op": "text.append", "id": "grey worklist", "text": "D"}
+{"op": "nodes.link", "id": "heap", "node": 1, "field": "right", "to": null}
+{"op": "return"}
+{"op": "call", "name": "collector", "args": {"budget": 2}}
+{"op": "text.splice", "id": "grey worklist", "i": 0, "count": 1, "text": ""}
+{"op": "nodes.mark", "id": "heap", "node": 1, "state": "visited"}
+{"op": "text.splice", "id": "grey worklist", "i": 0, "count": 1, "text": ""}
+{"op": "nodes.mark", "id": "heap", "node": 5, "state": "frontier"}
+{"op": "text.append", "id": "grey worklist", "text": "F"}
+{"op": "nodes.mark", "id": "heap", "node": 2, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "collector", "args": {"budget": 2}}
+{"op": "text.splice", "id": "grey worklist", "i": 0, "count": 1, "text": ""}
+{"op": "nodes.mark", "id": "heap", "node": 4, "state": "frontier"}
+{"op": "text.append", "id": "grey worklist", "text": "E"}
+{"op": "nodes.mark", "id": "heap", "node": 3, "state": "visited"}
+{"op": "text.splice", "id": "grey worklist", "i": 0, "count": 1, "text": ""}
+{"op": "nodes.mark", "id": "heap", "node": 5, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "collector", "args": {"budget": 1}}
+{"op": "text.splice", "id": "grey worklist", "i": 0, "count": 1, "text": ""}
+{"op": "nodes.mark", "id": "heap", "node": 4, "state": "visited"}
+{"op": "return"}
+{"op": "note", "text": "No grey objects are left, so marking is over. Sweep: free every object that is still white"}
+{"op": "nodes.mark", "id": "heap", "node": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "heap", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "heap", "node": 2, "state": "idle"}
+{"op": "nodes.mark", "id": "heap", "node": 3, "state": "idle"}
+{"op": "nodes.mark", "id": "heap", "node": 4, "state": "idle"}
+{"op": "nodes.mark", "id": "heap", "node": 5, "state": "idle"}
+{"op": "nodes.mark", "id": "heap", "node": 6, "state": "rejected"}
+{"op": "nodes.free", "id": "heap", "node": 6}
+{"op": "var", "name": "freed", "value": 1}

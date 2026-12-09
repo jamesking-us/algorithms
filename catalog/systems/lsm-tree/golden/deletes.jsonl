@@ -1,0 +1,124 @@
+{"trace": 1, "topic": "systems/lsm-tree", "input": "deletes"}
+{"op": "buckets.new", "id": "tables", "count": 6, "labels": ["mem", "sst 1", "sst 2", "sst 3", "sst 4", "sst 5"]}
+{"op": "var", "name": "levels", "value": "L0: -  L1: -  L2: -"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 4, "value": 40, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 2, "value": 20, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 6, "value": 60, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 2}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 1, "value": 10, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 3}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 1, "value": 10, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 2, "value": 20, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 4, "value": 40, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 6, "value": 60, "label": null}
+{"op": "var", "name": "levels", "value": "L0: sst 1  L1: -  L2: -"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 2, "value": null, "label": "2: del"}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 5, "value": 50, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 6, "value": null, "label": "6: del"}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 2}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 3, "value": 30, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 2, "value": null, "label": "2: del"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 2}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 3, "value": 30, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 5, "value": 50, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 6, "value": null, "label": "6: del"}
+{"op": "var", "name": "levels", "value": "L0: sst 2, sst 1  L1: -  L2: -"}
+{"op": "var", "name": "looking up", "value": 2}
+{"op": "var", "name": "runs searched", "value": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 2}
+{"op": "var", "name": "runs searched", "value": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "var", "name": "result", "value": "deleted, in sst 2"}
+{"op": "note", "text": "A tombstone for 2 in sst 2: the key is deleted, whatever older runs hold"}
+{"op": "var", "name": "looking up", "value": 4}
+{"op": "var", "name": "runs searched", "value": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 2}
+{"op": "var", "name": "runs searched", "value": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 2}
+{"op": "buckets.probe", "id": "tables", "bucket": 1}
+{"op": "var", "name": "runs searched", "value": 2}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 2}
+{"op": "var", "name": "result", "value": "40, in sst 1"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 7, "value": 70, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 4, "value": 41, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 8, "value": 80, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 2}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 9, "value": 90, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "note", "text": "Level 0 already holds 2 runs: first merge them into level 1"}
+{"op": "call", "name": "compact", "args": {"level": 0}}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 1, "value": 10, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "note", "text": "The tombstone for 2 has nothing older below it left to hide: drop it"}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 3, "value": 30, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 4, "value": 40, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 5, "value": 50, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "note", "text": "The tombstone for 6 has nothing older below it left to hide: drop it"}
+{"op": "return"}
+{"op": "var", "name": "levels", "value": "L0: -  L1: sst 3  L2: -"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 4, "value": 41, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 7, "value": 70, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 8, "value": 80, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 9, "value": 90, "label": null}
+{"op": "var", "name": "levels", "value": "L0: sst 1  L1: sst 3  L2: -"}
+{"op": "var", "name": "looking up", "value": 6}
+{"op": "var", "name": "runs searched", "value": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 1}
+{"op": "var", "name": "runs searched", "value": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 3}
+{"op": "var", "name": "runs searched", "value": 2}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 2}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 3}
+{"op": "var", "name": "result", "value": "not found"}

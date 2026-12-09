@@ -1,0 +1,37 @@
+{
+  "id": "systems/lsm-tree",
+  "title": "Log-structured merge tree",
+  "module": "O",
+  "tier": 3,
+  "summary": "Write to a small sorted table in memory, flush it as an immutable sorted run, merge runs level by level, and read by checking the newest data first.",
+  "complexity": {
+    "best": "O(1) write",
+    "average": "O(log n) amortised write",
+    "worst": "O(r log n) read",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "flush-and-read",
+      "title": "Two flushes, then lookups: the newest run that holds a key answers"
+    },
+    {
+      "id": "compaction",
+      "title": "A third flush merges level 0 into level 1, keeping the newest versions"
+    },
+    {
+      "id": "deletes",
+      "title": "Deletes write tombstones, which hide older values until a merge drops both"
+    },
+    {
+      "id": "cascade",
+      "title": "Level 1 grows past its limit and is merged into level 2"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/lsm_tree.py",
+    "cpp": "impl/cpp/topics/systems/lsm_tree.cpp",
+    "csharp": "impl/csharp/Topics/Systems/LsmTree.cs",
+    "java": "impl/java/src/main/java/topics/systems/LsmTree.java"
+  }
+}

@@ -1,0 +1,213 @@
+{"trace": 1, "topic": "systems/lsm-tree", "input": "cascade"}
+{"op": "buckets.new", "id": "tables", "count": 6, "labels": ["mem", "sst 1", "sst 2", "sst 3", "sst 4", "sst 5"]}
+{"op": "var", "name": "levels", "value": "L0: -  L1: -  L2: -"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 5, "value": 50, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 3, "value": 30, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 8, "value": 80, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 3, "value": 30, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 5, "value": 50, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 8, "value": 80, "label": null}
+{"op": "var", "name": "levels", "value": "L0: sst 1  L1: -  L2: -"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 1, "value": 10, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 9, "value": 90, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 2, "value": 20, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 1, "value": 10, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 2, "value": 20, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 9, "value": 90, "label": null}
+{"op": "var", "name": "levels", "value": "L0: sst 2, sst 1  L1: -  L2: -"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 7, "value": 70, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 4, "value": 40, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 6, "value": 60, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "note", "text": "Level 0 already holds 2 runs: first merge them into level 1"}
+{"op": "call", "name": "compact", "args": {"level": 0}}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 1, "value": 10, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 2, "value": 20, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 3, "value": 30, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 5, "value": 50, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 8, "value": 80, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 3, "key": 9, "value": 90, "label": null}
+{"op": "return"}
+{"op": "var", "name": "levels", "value": "L0: -  L1: sst 3  L2: -"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 4, "value": 40, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 6, "value": 60, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 7, "value": 70, "label": null}
+{"op": "var", "name": "levels", "value": "L0: sst 1  L1: sst 3  L2: -"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 3, "value": 31, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 11, "value": 99, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 12, "value": 98, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 3, "value": 31, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 11, "value": 99, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 12, "value": 98, "label": null}
+{"op": "var", "name": "levels", "value": "L0: sst 2, sst 1  L1: sst 3  L2: -"}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 13, "value": 97, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 5, "value": 51, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 0, "key": 14, "value": 96, "label": null}
+{"op": "note", "text": "The memtable is full: write it out in key order as a new run in level 0"}
+{"op": "note", "text": "Level 0 already holds 2 runs: first merge them into level 1"}
+{"op": "call", "name": "compact", "args": {"level": 0}}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 1, "value": 10, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 2, "value": 20, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 3, "value": 31, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 4, "value": 40, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 5, "value": 50, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 6, "value": 60, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 7, "value": 70, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 8, "value": 80, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 9, "value": 90, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 11, "value": 99, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 4, "key": 12, "value": 98, "label": null}
+{"op": "return"}
+{"op": "var", "name": "levels", "value": "L0: -  L1: sst 4  L2: -"}
+{"op": "note", "text": "Level 1 holds 11 entries, more than 6: merge it into level 2"}
+{"op": "call", "name": "compact", "args": {"level": 1}}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 1, "value": 10, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 2, "value": 20, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 3, "value": 31, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 4, "value": 40, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 5, "value": 50, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 6, "value": 60, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 7, "value": 70, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 8, "value": 80, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 9, "value": 90, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 11, "value": 99, "label": null}
+{"op": "buckets.read", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.remove", "id": "tables", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 1, "key": 12, "value": 98, "label": null}
+{"op": "return"}
+{"op": "var", "name": "levels", "value": "L0: -  L1: -  L2: sst 1"}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 5, "value": 51, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 13, "value": 97, "label": null}
+{"op": "buckets.remove", "id": "tables", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "tables", "bucket": 2, "key": 14, "value": 96, "label": null}
+{"op": "var", "name": "levels", "value": "L0: sst 2  L1: -  L2: sst 1"}
+{"op": "var", "name": "looking up", "value": 3}
+{"op": "var", "name": "runs searched", "value": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 2}
+{"op": "var", "name": "runs searched", "value": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 1}
+{"op": "var", "name": "runs searched", "value": 2}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 5}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 2}
+{"op": "var", "name": "result", "value": "31, in sst 1"}
+{"op": "var", "name": "looking up", "value": 9}
+{"op": "var", "name": "runs searched", "value": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 2}
+{"op": "var", "name": "runs searched", "value": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 1}
+{"op": "buckets.read", "id": "tables", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "tables", "bucket": 1}
+{"op": "var", "name": "runs searched", "value": 2}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 5}
+{"op": "buckets.read", "id": "tables", "bucket": 1, "i": 8}
+{"op": "var", "name": "result", "value": "90, in sst 1"}

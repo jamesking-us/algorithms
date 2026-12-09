@@ -1,0 +1,33 @@
+{"trace": 1, "topic": "systems/reference-counting", "input": "cycle-leaks"}
+{"op": "legend", "state": "rejected", "name": "Leaked"}
+{"op": "nodes.new", "id": "heap", "layout": "tree"}
+{"op": "nodes.add", "id": "heap", "node": 0, "value": 0, "label": "A"}
+{"op": "nodes.note", "id": "heap", "node": 0, "text": "rc=1"}
+{"op": "nodes.pointer", "id": "heap", "name": "x", "node": 0}
+{"op": "nodes.add", "id": "heap", "node": 1, "value": 0, "label": "B"}
+{"op": "nodes.note", "id": "heap", "node": 1, "text": "rc=1"}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "right", "to": 1}
+{"op": "nodes.add", "id": "heap", "node": 2, "value": 0, "label": "C"}
+{"op": "nodes.note", "id": "heap", "node": 2, "text": "rc=1"}
+{"op": "nodes.link", "id": "heap", "node": 1, "field": "left", "to": 2}
+{"op": "nodes.note", "id": "heap", "node": 0, "text": "rc=2"}
+{"op": "nodes.link", "id": "heap", "node": 2, "field": "left", "to": 0}
+{"op": "nodes.add", "id": "heap", "node": 3, "value": 0, "label": "D"}
+{"op": "nodes.note", "id": "heap", "node": 3, "text": "rc=1"}
+{"op": "nodes.pointer", "id": "heap", "name": "y", "node": 3}
+{"op": "nodes.note", "id": "heap", "node": 2, "text": "rc=2"}
+{"op": "nodes.link", "id": "heap", "node": 3, "field": "left", "to": 2}
+{"op": "nodes.pointer", "id": "heap", "name": "x", "node": null}
+{"op": "nodes.note", "id": "heap", "node": 0, "text": "rc=1"}
+{"op": "nodes.pointer", "id": "heap", "name": "y", "node": null}
+{"op": "nodes.note", "id": "heap", "node": 3, "text": "rc=0"}
+{"op": "call", "name": "free", "args": {"object": "D"}}
+{"op": "nodes.link", "id": "heap", "node": 3, "field": "left", "to": null}
+{"op": "nodes.note", "id": "heap", "node": 2, "text": "rc=1"}
+{"op": "nodes.free", "id": "heap", "node": 3}
+{"op": "return"}
+{"op": "nodes.mark", "id": "heap", "node": 0, "state": "rejected"}
+{"op": "nodes.mark", "id": "heap", "node": 1, "state": "rejected"}
+{"op": "nodes.mark", "id": "heap", "node": 2, "state": "rejected"}
+{"op": "note", "text": "No variable reaches A, B, C, yet their counts are not 0: a cycle among them holds them up, so they are never freed"}
+{"op": "var", "name": "leaked", "value": 3}

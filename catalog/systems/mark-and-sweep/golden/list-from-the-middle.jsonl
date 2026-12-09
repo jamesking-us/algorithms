@@ -1,0 +1,52 @@
+{"trace": 1, "topic": "systems/mark-and-sweep", "input": "list-from-the-middle"}
+{"op": "legend", "state": "pivot", "name": "Root"}
+{"op": "legend", "state": "frontier", "name": "Marked, on the stack"}
+{"op": "legend", "state": "done", "name": "Marked"}
+{"op": "legend", "state": "rejected", "name": "Free"}
+{"op": "graph.new", "id": "heap", "directed": true, "nodes": [{"label": "stack", "x": 0.06, "y": 0.5}, {"label": "A", "x": 0.26, "y": 0.333}, {"label": "B", "x": 0.43, "y": 0.333}, {"label": "C", "x": 0.6, "y": 0.333}, {"label": "D", "x": 0.77, "y": 0.333}, {"label": "E", "x": 0.94, "y": 0.333}, {"label": "J", "x": 0.26, "y": 0.667}, {"label": "I", "x": 0.43, "y": 0.667}, {"label": "H", "x": 0.6, "y": 0.667}, {"label": "G", "x": 0.77, "y": 0.667}, {"label": "F", "x": 0.94, "y": 0.667}], "edges": [[0, 10, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 10, 1], [10, 9, 1], [9, 8, 1], [8, 7, 1], [7, 6, 1]]}
+{"op": "seq.new", "id": "mark stack", "kind": "stack", "of": "heap"}
+{"op": "seq.new", "id": "free list", "kind": "list", "of": "heap"}
+{"op": "graph.node", "id": "heap", "node": 0, "state": "pivot"}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 10}
+{"op": "graph.node", "id": "heap", "node": 10, "state": "frontier"}
+{"op": "seq.push_back", "id": "mark stack", "value": 10}
+{"op": "seq.pop_back", "id": "mark stack"}
+{"op": "graph.node", "id": "heap", "node": 10, "state": "done"}
+{"op": "graph.inspect", "id": "heap", "u": 10, "v": 9}
+{"op": "graph.node", "id": "heap", "node": 9, "state": "frontier"}
+{"op": "seq.push_back", "id": "mark stack", "value": 9}
+{"op": "seq.pop_back", "id": "mark stack"}
+{"op": "graph.node", "id": "heap", "node": 9, "state": "done"}
+{"op": "graph.inspect", "id": "heap", "u": 9, "v": 8}
+{"op": "graph.node", "id": "heap", "node": 8, "state": "frontier"}
+{"op": "seq.push_back", "id": "mark stack", "value": 8}
+{"op": "seq.pop_back", "id": "mark stack"}
+{"op": "graph.node", "id": "heap", "node": 8, "state": "done"}
+{"op": "graph.inspect", "id": "heap", "u": 8, "v": 7}
+{"op": "graph.node", "id": "heap", "node": 7, "state": "frontier"}
+{"op": "seq.push_back", "id": "mark stack", "value": 7}
+{"op": "seq.pop_back", "id": "mark stack"}
+{"op": "graph.node", "id": "heap", "node": 7, "state": "done"}
+{"op": "graph.inspect", "id": "heap", "u": 7, "v": 6}
+{"op": "graph.node", "id": "heap", "node": 6, "state": "frontier"}
+{"op": "seq.push_back", "id": "mark stack", "value": 6}
+{"op": "seq.pop_back", "id": "mark stack"}
+{"op": "graph.node", "id": "heap", "node": 6, "state": "done"}
+{"op": "var", "name": "live", "value": 5}
+{"op": "note", "text": "Marking is over: 5 objects are reachable. Now sweep the heap from the lowest address"}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "rejected"}
+{"op": "seq.push_back", "id": "free list", "value": 1}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "rejected"}
+{"op": "seq.push_back", "id": "free list", "value": 2}
+{"op": "graph.node", "id": "heap", "node": 3, "state": "rejected"}
+{"op": "seq.push_back", "id": "free list", "value": 3}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "rejected"}
+{"op": "seq.push_back", "id": "free list", "value": 4}
+{"op": "graph.node", "id": "heap", "node": 5, "state": "rejected"}
+{"op": "seq.push_back", "id": "free list", "value": 5}
+{"op": "graph.node", "id": "heap", "node": 6, "state": "idle"}
+{"op": "graph.node", "id": "heap", "node": 7, "state": "idle"}
+{"op": "graph.node", "id": "heap", "node": 8, "state": "idle"}
+{"op": "graph.node", "id": "heap", "node": 9, "state": "idle"}
+{"op": "graph.node", "id": "heap", "node": 10, "state": "idle"}
+{"op": "var", "name": "freed", "value": 5}

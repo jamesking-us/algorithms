@@ -1,0 +1,48 @@
+{"trace": 1, "topic": "systems/copying-collector", "input": "mostly-garbage"}
+{"op": "legend", "state": "frontier", "name": "Copied, fields not yet scanned"}
+{"op": "legend", "state": "visited", "name": "Copied and scanned"}
+{"op": "legend", "state": "done", "name": "Forwarding address"}
+{"op": "array.new", "id": "from-space", "values": [1, 2, 1, 4, 1, 0, 1, 12, 2, 11, 13, 0, 0, 1, 8]}
+{"op": "array.new", "id": "to-space", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.new", "id": "roots", "values": [6]}
+{"op": "array.range", "id": "from-space", "name": "P", "lo": 0, "hi": 1}
+{"op": "array.range", "id": "from-space", "name": "Q", "lo": 2, "hi": 3}
+{"op": "array.range", "id": "from-space", "name": "R", "lo": 4, "hi": 5}
+{"op": "array.range", "id": "from-space", "name": "E", "lo": 6, "hi": 7}
+{"op": "array.range", "id": "from-space", "name": "S", "lo": 8, "hi": 10}
+{"op": "array.range", "id": "from-space", "name": "T", "lo": 11, "hi": 11}
+{"op": "array.range", "id": "from-space", "name": "F", "lo": 12, "hi": 12}
+{"op": "array.range", "id": "from-space", "name": "U", "lo": 13, "hi": 14}
+{"op": "array.extent", "id": "to-space", "size": 0, "capacity": 15}
+{"op": "array.get", "id": "roots", "i": 0}
+{"op": "array.get", "id": "from-space", "i": 6}
+{"op": "array.set", "id": "to-space", "i": 0, "value": 1}
+{"op": "array.get", "id": "from-space", "i": 7}
+{"op": "array.set", "id": "to-space", "i": 1, "value": 12}
+{"op": "array.pointer", "id": "to-space", "name": "free", "i": 2}
+{"op": "array.range", "id": "to-space", "name": "E", "lo": 0, "hi": 1}
+{"op": "array.mark", "id": "to-space", "i": 0, "state": "frontier"}
+{"op": "array.mark", "id": "to-space", "i": 1, "state": "frontier"}
+{"op": "array.set", "id": "from-space", "i": 6, "value": 0}
+{"op": "array.mark", "id": "from-space", "i": 6, "state": "done"}
+{"op": "array.set", "id": "roots", "i": 0, "value": 0}
+{"op": "array.pointer", "id": "to-space", "name": "scan", "i": 0}
+{"op": "array.get", "id": "to-space", "i": 0}
+{"op": "array.get", "id": "to-space", "i": 1}
+{"op": "array.get", "id": "from-space", "i": 12}
+{"op": "array.set", "id": "to-space", "i": 2, "value": 0}
+{"op": "array.pointer", "id": "to-space", "name": "free", "i": 3}
+{"op": "array.range", "id": "to-space", "name": "F", "lo": 2, "hi": 2}
+{"op": "array.mark", "id": "to-space", "i": 2, "state": "frontier"}
+{"op": "array.set", "id": "from-space", "i": 12, "value": 2}
+{"op": "array.mark", "id": "from-space", "i": 12, "state": "done"}
+{"op": "array.set", "id": "to-space", "i": 1, "value": 2}
+{"op": "array.mark", "id": "to-space", "i": 0, "state": "visited"}
+{"op": "array.mark", "id": "to-space", "i": 1, "state": "visited"}
+{"op": "array.pointer", "id": "to-space", "name": "scan", "i": 2}
+{"op": "array.get", "id": "to-space", "i": 2}
+{"op": "array.mark", "id": "to-space", "i": 2, "state": "visited"}
+{"op": "array.pointer", "id": "to-space", "name": "scan", "i": 3}
+{"op": "var", "name": "copied", "value": "3 of 15 words"}
+{"op": "note", "text": "Every reachable object is in to-space; the other 12 words of from-space were garbage. The spaces now swap roles"}
+{"op": "array.extent", "id": "from-space", "size": 0, "capacity": 15}
