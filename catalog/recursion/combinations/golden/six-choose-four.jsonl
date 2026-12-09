@@ -1,0 +1,349 @@
+{"trace": 1, "topic": "recursion/combinations", "input": "six-choose-four"}
+{"op": "array.new", "id": "values", "values": [1, 2, 3, 4, 5, 6]}
+{"op": "legend", "state": "path", "name": "Chosen"}
+{"op": "seq.new", "id": "chosen", "kind": "stack", "of": null}
+{"op": "call", "name": "choose", "args": {"start": 0, "need": 4}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 0, "hi": 5}
+{"op": "array.get", "id": "values", "i": 0}
+{"op": "seq.push_back", "id": "chosen", "value": 1}
+{"op": "array.mark", "id": "values", "i": 0, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 1, "need": 3}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 1, "hi": 5}
+{"op": "array.get", "id": "values", "i": 1}
+{"op": "seq.push_back", "id": "chosen", "value": 2}
+{"op": "array.mark", "id": "values", "i": 1, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 2, "need": 2}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 2, "hi": 5}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "seq.push_back", "id": "chosen", "value": 3}
+{"op": "array.mark", "id": "values", "i": 2, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 3, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "seq.push_back", "id": "chosen", "value": 4}
+{"op": "array.mark", "id": "values", "i": 3, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 4, "need": 0}}
+{"op": "var", "name": "combinations", "value": 1}
+{"op": "var", "name": "latest", "value": "1, 2, 3, 4"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 0}}
+{"op": "var", "name": "combinations", "value": 2}
+{"op": "var", "name": "latest", "value": "1, 2, 3, 5"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 3}
+{"op": "var", "name": "latest", "value": "1, 2, 3, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 2, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 2, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "seq.push_back", "id": "chosen", "value": 4}
+{"op": "array.mark", "id": "values", "i": 3, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 4, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 0}}
+{"op": "var", "name": "combinations", "value": 4}
+{"op": "var", "name": "latest", "value": "1, 2, 4, 5"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 5}
+{"op": "var", "name": "latest", "value": "1, 2, 4, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 2, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 6}
+{"op": "var", "name": "latest", "value": "1, 2, 5, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 2, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 5, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 1, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 1, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "seq.push_back", "id": "chosen", "value": 3}
+{"op": "array.mark", "id": "values", "i": 2, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 3, "need": 2}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "seq.push_back", "id": "chosen", "value": 4}
+{"op": "array.mark", "id": "values", "i": 3, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 4, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 0}}
+{"op": "var", "name": "combinations", "value": 7}
+{"op": "var", "name": "latest", "value": "1, 3, 4, 5"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 8}
+{"op": "var", "name": "latest", "value": "1, 3, 4, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 9}
+{"op": "var", "name": "latest", "value": "1, 3, 5, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 5, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 1, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 2, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "seq.push_back", "id": "chosen", "value": 4}
+{"op": "array.mark", "id": "values", "i": 3, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 4, "need": 2}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 10}
+{"op": "var", "name": "latest", "value": "1, 4, 5, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 5, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 1, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 4, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 0, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 0, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 1}
+{"op": "seq.push_back", "id": "chosen", "value": 2}
+{"op": "array.mark", "id": "values", "i": 1, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 2, "need": 3}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 2, "hi": 5}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "seq.push_back", "id": "chosen", "value": 3}
+{"op": "array.mark", "id": "values", "i": 2, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 3, "need": 2}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "seq.push_back", "id": "chosen", "value": 4}
+{"op": "array.mark", "id": "values", "i": 3, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 4, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 0}}
+{"op": "var", "name": "combinations", "value": 11}
+{"op": "var", "name": "latest", "value": "2, 3, 4, 5"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 12}
+{"op": "var", "name": "latest", "value": "2, 3, 4, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 13}
+{"op": "var", "name": "latest", "value": "2, 3, 5, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 5, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 2, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 2, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "seq.push_back", "id": "chosen", "value": 4}
+{"op": "array.mark", "id": "values", "i": 3, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 4, "need": 2}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 14}
+{"op": "var", "name": "latest", "value": "2, 4, 5, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 5, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 2, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 4, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 0, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 1, "state": "idle"}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "seq.push_back", "id": "chosen", "value": 3}
+{"op": "array.mark", "id": "values", "i": 2, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 3, "need": 3}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "seq.push_back", "id": "chosen", "value": 4}
+{"op": "array.mark", "id": "values", "i": 3, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 4, "need": 2}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "seq.push_back", "id": "chosen", "value": 5}
+{"op": "array.mark", "id": "values", "i": 4, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 5, "need": 1}}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "seq.push_back", "id": "chosen", "value": 6}
+{"op": "array.mark", "id": "values", "i": 5, "state": "path"}
+{"op": "call", "name": "choose", "args": {"start": 6, "need": 0}}
+{"op": "var", "name": "combinations", "value": 15}
+{"op": "var", "name": "latest", "value": "3, 4, 5, 6"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 5, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "idle"}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 4, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 5, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 3, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 4, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 0, "hi": 5}
+{"op": "seq.pop_back", "id": "chosen"}
+{"op": "array.mark", "id": "values", "i": 2, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 3, "hi": 5}
+{"op": "array.range", "id": "values", "name": "too few left", "lo": 0, "hi": -1}
+{"op": "return"}
+{"op": "array.range", "id": "values", "name": "candidates", "lo": 0, "hi": -1}
