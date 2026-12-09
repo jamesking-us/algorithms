@@ -15,9 +15,11 @@ from algoviz import Prng, Tracer, fmath
 from fuzzing import GENERATORS
 from topics.simulation import abelian_sandpile as sand
 from topics.simulation import diffusion_limited_aggregation as dla
+from topics.simulation import ising_model as ising
 from topics.simulation import l_system as lsys
 from topics.simulation import perlin_noise as perlin
 from topics.simulation import poisson_disc_sampling as poisson
+from topics.simulation import verlet_integration as verlet
 from topics.simulation import wave_function_collapse as wfc
 
 CATALOG = Path(__file__).resolve().parents[3] / "catalog"
@@ -415,3 +417,130 @@ def test_less_sticky_walkers_pack_more_particles_before_reaching_the_edge():
     sticky = preset("simulation/diffusion-limited-aggregation", "cluster")
     loose = preset("simulation/diffusion-limited-aggregation", "less-sticky")
     assert len(aggregation_reference(loose)) > len(aggregation_reference(sticky))
+
+
+# -- Ising model ----------------------------------------------------------------------------------------
+
+def total_energy(spins: dict[tuple[int, int], int], n: int) -> int:
+    """-(sum over every spin of its products with all four neighbours) / 2: each pair is seen from both ends."""
+    return -sum(s * spins[(r + dr) % n, (c + dc) % n] for (r, c), s in spins.items()
+                for dr, dc in ((-1, 0), (0, 1), (1, 0), (0, -1))) // 2
+
+
+def metropolis_reference(data: dict) -> list[tuple[int, int]]:
+    """Energy and magnetisation after every sweep, from flipping a spin and recomputing the whole energy."""
+    n, temperature, prng = data["size"], data["temperature"], Prng(data["seed"])
+    spins = {(r, c): (1 - 2 * prng.next_int(2) if data["start"] == "random" else 1) for r in range(n) for c in range(n)}
+    history = [(total_energy(spins, n), sum(spins.values()))]
+    for _ in range(data["sweeps"]):
+        for _ in range(n * n):
+            r = prng.next_int(n)
+            c = prng.next_int(n)
+            before = total_energy(spins, n)
+            spins[r, c] *= -1
+            change = total_energy(spins, n) - before
+            if change > 0 and not prng.next_double() < math.exp(-change / temperature):
+                spins[r, c] *= -1
+        history.append((total_energy(spins, n), sum(spins.values())))
+    return history
+
+
+@given(data=generated("simulation/ising-model"))
+def test_ising_matches_whole_lattice_energies(data):
+    events = events_of(ising.run, data)
+    n = data["size"]
+    chart = {name: [e["y"] for e in events if e["op"] == "plot.add" and e["series"] == name]
+             for name in ("energy", "magnetisation")}
+    history = metropolis_reference(data)
+    assert chart["energy"] == [e / (n * n) for e, _ in history]
+    assert chart["magnetisation"] == [m / (n * n) for _, m in history]
+    lattice = {}
+    for e in events:  # the lattice as drawn at the end must be the final state
+        if e["op"] == "grid.mark" and e["state"] != "active":
+            lattice[e["r"], e["c"]] = 1 if e["state"] == "frontier" else -1
+    assert (total_energy(lattice, n), sum(lattice.values())) == history[-1]
+
+
+def test_cold_lattice_orders_and_hot_lattice_melts():
+    cold = metropolis_reference(preset("simulation/ising-model", "cold"))
+    hot = metropolis_reference(preset("simulation/ising-model", "hot"))
+    assert abs(cold[-1][1]) > 90 and abs(hot[-1][1]) < 50
+
+
+# -- Verlet integration ---------------------------------------------------------------------------------
+
+def last_path(events: list[dict], name: str) -> list[complex]:
+    paths = [e for e in events if e["op"] == "plane.path" and e["name"] == name]
+    return [complex(x, y) for x, y in paths[-1]["points"]]
+
+
+def verlet_reference(data: dict) -> list[complex]:
+    """The final positions, with complex numbers for points and the update written per system."""
+    dt, steps, g = data["dt"], data["steps"], data.get("gravity", 0.0)
+    if data["system"] == "oscillator":  # z'' = -z: Verlet is z_next = (2 - dt^2) z - z_prev
+        z = complex(data["x"], data["y"])
+        prev = z - complex(data["vx"], data["vy"]) * dt - 0.5 * z * dt * dt
+        for _ in range(steps):
+            z, prev = (2 - dt * dt) * z - prev, z
+        return [z]
+    n = data["particles"]
+    if data["system"] == "chain":
+        k = data["stiffness"]
+        z = [complex(i * data["spacing"], 0) for i in range(n)]
+
+        def accel(z: list[complex]) -> list[complex]:
+            return [k * ((z[i - 1] - z[i]) + (z[i + 1] - z[i])) - 1j * g if 0 < i < n - 1 else 0j for i in range(n)]
+
+        prev = [p - 0.5 * a * dt * dt for p, a in zip(z, accel(z), strict=True)]
+        for _ in range(steps):
+            z, prev = [2 * p - q + a * dt * dt for p, q, a in zip(z, prev, accel(z), strict=True)], z
+        return z
+    length = data["length"]
+    z = [complex(i * length, 0) for i in range(n)]
+    prev = z[:]
+    for _ in range(steps):
+        z, prev = [z[0]] + [2 * p - q - 1j * g * dt * dt for p, q in zip(z[1:], prev[1:], strict=True)], z
+        for _ in range(data["iterations"]):
+            for i in range(n - 1):
+                d = z[i + 1] - z[i]
+                f = length * length / (abs(d) ** 2 + length * length) - 0.5
+                if i == 0:
+                    z[1] += 2 * f * d
+                else:
+                    z[i] -= f * d
+                    z[i + 1] += f * d
+    return z
+
+
+@given(data=generated("simulation/verlet-integration"))
+def test_verlet_matches_complex_number_reference(data):
+    events = events_of(verlet.run, data)
+    expected = verlet_reference(data)
+    if data["system"] == "oscillator":
+        moves = [e for e in events if e["op"] == "plane.move" and e["point"] == 2]
+        got = [complex(moves[-1]["x"], moves[-1]["y"])] if moves else [complex(data["x"], data["y"])]
+    else:
+        got = last_path(events, data["system"])
+    assert len(got) == len(expected)
+    for a, b in zip(got, expected, strict=True):
+        assert abs(a - b) <= 1e-9 * (1 + abs(b))
+
+
+@given(data=generated("simulation/verlet-integration"))
+def test_forward_euler_gains_energy_by_one_plus_dt_squared_each_step(data):
+    if data["system"] != "oscillator":
+        return
+    energies = [e["y"] for e in events_of(verlet.run, data) if e["op"] == "plot.add" and e["series"] == "Euler"]
+    for before, after in itertools.pairwise(energies):
+        assert math.isclose(after, before * (1 + data["dt"] ** 2), rel_tol=1e-9, abs_tol=1e-12)
+
+
+def test_verlet_keeps_the_energy_where_euler_loses_it():
+    events = events_of(verlet.run, preset("simulation/verlet-integration", "euler-vs-verlet"))
+    verlet_energy = [e["y"] for e in events if e["op"] == "plot.add" and e["series"] == "Verlet"]
+    euler_energy = [e["y"] for e in events if e["op"] == "plot.add" and e["series"] == "Euler"]
+    assert max(abs(e - verlet_energy[0]) for e in verlet_energy) < 0.02 * verlet_energy[0]
+    assert euler_energy[-1] > 5 * euler_energy[0]
+    chain = events_of(verlet.run, preset("simulation/verlet-integration", "chain"))
+    total = [e["y"] for e in chain if e["op"] == "plot.add" and e["series"] == "total"]
+    assert max(total) - min(total) < 0.01 * abs(total[0])

@@ -82,3 +82,31 @@ def walkers(prng: Prng) -> dict:
         shape = {"rows": 2 + prng.next_int(6), "cols": 1 + prng.next_int(9), "seed": "bottom"}
     return shape | {"particles": prng.next_int(16), "stickiness": [1.0, 0.5, 0.2][prng.next_int(3)],
                     "detailed": prng.next_int(3), "random": prng.next_int(1_000_000)}
+
+
+@generator("simulation/ising-model")
+def spin_lattice(prng: Prng) -> dict:
+    """Lattices from 2 by 2 (where each spin meets the same neighbour on both sides) to 6 by 6, frozen to
+    scorching, random or all up, with any split between attempts shown one by one and sweeps redrawn. A single
+    spin would be its own neighbour, which the local energy change does not allow for."""
+    return {"size": 2 + prng.next_int(5), "temperature": [0.5, 1.0, 2.27, 4.0, 10.0][prng.next_int(5)],
+            "start": ["random", "up"][prng.next_int(2)], "sweeps": prng.next_int(5), "detailed": prng.next_int(40),
+            "seed": prng.next_int(1_000_000)}
+
+
+@generator("simulation/verlet-integration")
+def mechanical_system(prng: Prng) -> dict:
+    """A spring orbit from any start, a chain of 2 to 6 springs or a rope of 1 to 6 particles (no links at all
+    for one), with modest time steps, sometimes no steps, and any number of constraint passes."""
+    data = {"plane": {"x_min": -8, "x_max": 8, "y_min": -8, "y_max": 8},
+            "dt": [0.05, 0.1, 0.2][prng.next_int(3)], "steps": prng.next_int(31)}
+    system = ["oscillator", "chain", "rope"][prng.next_int(3)]
+    if system == "oscillator":
+        return data | {"system": system, "x": prng.next_int(5) * 0.5 - 1, "y": prng.next_int(5) * 0.5 - 1,
+                       "vx": prng.next_int(5) * 0.5 - 1, "vy": prng.next_int(5) * 0.5 - 1}
+    data |= {"system": system, "gravity": prng.next_int(5) * 0.5, "show_every": 1 + prng.next_int(4)}
+    if system == "chain":
+        return data | {"particles": 2 + prng.next_int(5), "spacing": 0.5 + prng.next_int(3) * 0.5,
+                       "stiffness": 1.0 + prng.next_int(4)}
+    return data | {"particles": 1 + prng.next_int(6), "length": 0.5 + prng.next_int(3) * 0.5,
+                   "iterations": prng.next_int(5)}

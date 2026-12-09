@@ -1,0 +1,33 @@
+{
+  "id": "simulation/verlet-integration",
+  "title": "Verlet integration",
+  "module": "P",
+  "tier": 3,
+  "summary": "Step a simulation from the last two positions, x_next = 2x − x_prev + a·dt²: energy stays put where forward Euler gains it, and constraints become as simple as moving particles back into place.",
+  "complexity": {
+    "best": "O(n) per step for n particles",
+    "average": "O(n) per step for n particles",
+    "worst": "O(n · k) per step with k constraint passes",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "euler-vs-verlet",
+      "title": "A spring orbit: forward Euler spirals out, Verlet stays round"
+    },
+    {
+      "id": "chain",
+      "title": "A chain of springs pinned at both ends: energy holds steady"
+    },
+    {
+      "id": "rope",
+      "title": "A falling rope: fixed-length links by relaxation"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/verlet_integration.py",
+    "cpp": "impl/cpp/topics/simulation/verlet_integration.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/VerletIntegration.cs",
+    "java": "impl/java/src/main/java/topics/simulation/VerletIntegration.java"
+  }
+}

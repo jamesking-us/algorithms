@@ -1,0 +1,37 @@
+{
+  "id": "simulation/ising-model",
+  "title": "Ising model",
+  "module": "P",
+  "tier": 3,
+  "summary": "A magnet in miniature: spins that prefer to agree with their neighbours, flipped one at a time by the Metropolis rule, order into domains when cold and stay a random mess when hot.",
+  "complexity": {
+    "best": "O(1) per attempted flip",
+    "average": "O(n) per sweep of n spins",
+    "worst": "O(n) per sweep of n spins",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "cold",
+      "title": "Cold (T = 1.5): order from a random start"
+    },
+    {
+      "id": "domains",
+      "title": "Cold again, another start: domains that linger"
+    },
+    {
+      "id": "hot",
+      "title": "Hot (T = 4): an ordered magnet melts"
+    },
+    {
+      "id": "critical",
+      "title": "Near the critical temperature (T = 2.27): big swings"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/ising_model.py",
+    "cpp": "impl/cpp/topics/simulation/ising_model.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/IsingModel.cs",
+    "java": "impl/java/src/main/java/topics/simulation/IsingModel.java"
+  }
+}
