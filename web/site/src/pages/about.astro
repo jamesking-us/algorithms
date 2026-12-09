@@ -54,6 +54,17 @@ import { base } from '../lib/catalog';
       colour blindness.
     </p>
 
+    <h2 id="offline">Use it without a network</h2>
+    <p>
+      Pages you have opened are kept on this device and open again without a network. To take the whole site into
+      a lecture hall, save all of it now. Running your own input needs the Python runtime, which is kept the
+      first time you use it.
+    </p>
+    <p class="offline">
+      <button type="button" class="offline-save">Save the whole site for offline use</button>
+      <span class="offline-status" role="status"></span>
+    </p>
+
     <h2>Read the code</h2>
     <p>
       Every implementation, the trace format and this site are in the
@@ -62,3 +73,43 @@ import { base } from '../lib/catalog';
     </p>
   </article>
 </Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.offline-save')!;
+  const status = document.querySelector<HTMLElement>('.offline-status')!;
+  const base = document.body.dataset.base!;
+
+  if (!('serviceWorker' in navigator)) {
+    button.disabled = true;
+    status.textContent = 'This browser cannot keep pages for offline use.';
+  } else {
+    if (localStorage.getItem('algoviz.offline')) status.textContent = 'Saved on this device. Save again to pick up new topics.';
+    fetch(`${base}offline.json`)
+      .then((response) => response.json())
+      .then((list: { bytes: number }) => {
+        button.textContent = `Save the whole site for offline use (${Math.round(list.bytes / 1e6)} MB)`;
+      })
+      .catch(() => {});
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      const message = event.data?.offline;
+      if (!message) return;
+      if (message.error) {
+        status.textContent = 'Could not save the site: is there a network?';
+        button.disabled = false;
+      } else if (message.finished) {
+        const missed = message.failed ? `, ${message.failed} could not be fetched` : '';
+        status.textContent = `Saved ${message.done - (message.failed ?? 0)} files${missed}.`;
+        if (!message.failed) localStorage.setItem('algoviz.offline', message.version);
+        button.disabled = false;
+      } else {
+        status.textContent = `Saving: ${message.done} of ${message.total} files`;
+      }
+    });
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = 'Starting…';
+      const registration = await navigator.serviceWorker.ready;
+      registration.active?.postMessage('save-all');
+    });
+  }
+</script>

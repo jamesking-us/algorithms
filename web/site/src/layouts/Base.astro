@@ -20,11 +20,13 @@ const { title, description = 'Watch algorithms and data structures run, in C++, 
     <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={`${base()}favicon.svg`} />
+    <link rel="manifest" href={`${base()}manifest.webmanifest`} />
+    <meta name="theme-color" content="#070b16" />
     <script is:inline>
       document.documentElement.dataset.theme = localStorage.getItem('algoviz.theme') === 'projector' ? 'projector' : 'stage';
     </script>
   </head>
-  <body class:list={{ bare }}>
+  <body class:list={{ bare }} data-base={base()}>
     {
       !bare && (
         <header class="site-header">
@@ -59,5 +61,11 @@ const { title, description = 'Watch algorithms and data structures run, in C++, 
         </footer>
       )
     }
+    <script>
+      // Keep visited pages for offline use. Not in development, where a cache would get in the way.
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register(`${document.body.dataset.base}sw.js`).catch(() => {});
+      }
+    </script>
   </body>
 </html>

@@ -15,7 +15,7 @@ what has to be true before each phase is called done.
 | 1. Platform and classic core | **Done.** Every Tier 1 topic of modules A to J is in the catalog. Scenes: bars, heap tree, graph, grid and table, linked nodes (lists, binary trees, coloured nodes, nodes of several keys, express lanes), buckets, text, pegs. |
 | 2. AI and optimization showcase | **Done.** Plane, chart and network scenes. Genetic algorithm, hill climbing, gradient descent, simulated annealing, particle swarm, two-opt, perceptron, multilayer perceptron, k-means, regression, k-nearest neighbours, and game search (minimax, alpha-beta, Monte Carlo tree search, value iteration, Q-learning, constraint satisfaction). |
 | 3. The full standard curriculum | **Done.** Every Tier 2 topic is in the catalog. Compare mode (`/compare/`), the complexity lab (`/lab/`), predict-the-next-step prompts, course packs (`/courses/`) and catalog search are in. Not built: PNG / GIF export and LMS packaging (a topic can be embedded with an iframe of its page). |
-| 4. Advanced topics and the long tail | **In progress.** Most Tier 3 topics are in; the rest are being written. Live execution in the browser (section 2.3) works for the Python implementations: every topic page can re-record a run from an edited input. C++, C# and Java are not run in the browser. Not built: offline use, screen-reader narration of steps, localization. |
+| 4. Advanced topics and the long tail | **In progress.** Most Tier 3 topics are in; the rest are being written. Live execution in the browser (section 2.3) works for the Python implementations: every topic page can re-record a run from an edited input. C++, C# and Java are not run in the browser. Offline use works: visited pages are kept, and the whole site can be saved from the "How it works" page. Not built: screen-reader narration of steps, localization. |
 
 The catalog is the source of truth for what exists: `python3 tools/algoviz.py coverage` lists
 every topic and the languages it is implemented in, and `python3 tools/algoviz.py check`
@@ -229,7 +229,7 @@ reduced-motion mode; every scene readable from the back of a lecture hall.
 | "Predict the next step" prompts for active learning (done: the player's quiz button, key `Q`) | 3 |
 | Embeds (iframe, Reveal.js, LMS) and PNG / GIF / video export for slides | 3 |
 | Course packs: playlists following common textbook orderings, with instructor notes (done: `/courses/`, from `catalog/courses.json`) | 3 |
-| Offline (PWA), screen-reader step narration, localization | 4 |
+| Offline (PWA) (done: a service worker keeps visited pages, and "How it works" can save the whole site), screen-reader step narration, localization | 4 |
 
 Each topic page also carries written content: intuition, the invariant that makes it
 correct, complexity, common pitfalls, and an "in practice" section (for example: Python and
