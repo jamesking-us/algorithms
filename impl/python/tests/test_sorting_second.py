@@ -11,6 +11,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Tracer
+from topics.searching import median_of_medians, quickselect
 from topics.sorting import bitonic_sort, external_merge_sort, introsort, timsort
 
 CATALOG = Path(__file__).resolve().parents[3] / "catalog"
@@ -273,3 +274,118 @@ def test_bitonic_sort_catalog_inputs_of_one_size_differ_only_in_their_swaps():
             sum(event["op"] == "array.swap" for event in trace),
         )
     assert counts == {"random-8": (24, 11), "sorted-8": (24, 10), "reversed-8": (24, 14)}
+
+
+# -- Median of medians -----------------------------------------------------------------
+
+NONEMPTY_VALUES = st.lists(st.integers(-1000, 1000), min_size=1, max_size=80)
+# More than five groups of five, so that finding the median of the medians takes a pivot of its own.
+MANY_GROUPS = st.lists(st.integers(0, 60), min_size=26, max_size=120)
+# Shapes that defeat simpler pivot rules: in order, in reverse order, all equal, two values, up then down.
+HARD_SHAPES = {
+    "sorted": lambda n: list(range(n)),
+    "reversed": lambda n: list(range(n, 0, -1)),
+    "equal": lambda n: [7] * n,
+    "two values": lambda n: [i % 2 for i in range(n)],
+    "organ pipe": lambda n: list(range(n // 2)) + list(range(n - n // 2, 0, -1)),
+}
+
+
+def count(module, data: dict, op: str) -> int:
+    """How many events of one kind a run emits, without parsing them: some of these runs are long."""
+    out = io.StringIO()
+    module.run(data, Tracer(out))
+    return out.getvalue().count(f'"{op}"')
+
+
+def splits(data: dict) -> list[tuple[int, int, int]]:
+    """(smaller, size, larger) of every partition, read from the notes."""
+    found = []
+    for text in notes(median_of_medians, data):
+        words = text.split()  # "Pivot 46: 7 of the 15 values are smaller and 7 are larger"
+        found.append((int(words[2]), int(words[5]), int(words[-3])))
+    return found
+
+
+@given(values=st.one_of(NONEMPTY_VALUES, MANY_GROUPS, st.lists(st.integers(0, 3), min_size=1, max_size=80)))
+def test_median_of_medians_agrees_with_sorting_for_every_k(values):
+    expected = sorted(values)
+    for k in range(len(values)):
+        t = Tracer.none()
+        a = t.array("a", values)
+        assert median_of_medians.median_of_medians(a, t, k) == expected[k]
+        after = a.to_list()
+        assert sorted(after) == expected
+        assert after[k] == expected[k]
+
+
+@given(values=st.one_of(NONEMPTY_VALUES, MANY_GROUPS), data=st.data())
+def test_median_of_medians_pivot_leaves_at_most_seven_tenths_on_a_side(values, data):
+    k = data.draw(st.integers(0, len(values) - 1))
+    for smaller, size, larger in splits({"values": values, "k": k}):
+        assert smaller <= 7 * size / 10 + 2
+        assert larger <= 7 * size / 10 + 2
+
+
+@pytest.mark.parametrize("shape", sorted(HARD_SHAPES))
+@pytest.mark.parametrize("n", [30, 100, 300])
+def test_median_of_medians_is_linear_on_inputs_that_are_bad_for_other_pivots(shape, n):
+    """T(n) <= T(n/5) + T(7n/10) + 4n comparisons gives at most 40n; a pivot rule that can fail would pass that."""
+    values = HARD_SHAPES[shape](n)
+    for k in [0, n // 2, n - 1]:
+        assert count(median_of_medians, {"values": values, "k": k}, "array.compare") <= 40 * n
+
+
+@given(values=st.one_of(NONEMPTY_VALUES, MANY_GROUPS), data=st.data())
+def test_median_of_medians_marks_final_only_what_is_in_its_final_position(values, data):
+    k = data.draw(st.integers(0, len(values) - 1))
+    now = list(values)
+    marks = {}
+    for event in events(median_of_medians, {"values": values, "k": k}):
+        if event["op"] == "array.swap":
+            now[event["i"]], now[event["j"]] = now[event["j"]], now[event["i"]]
+        elif event["op"] == "array.mark":
+            marks[event["i"]] = event["state"]
+    expected = sorted(values)
+    for i, state in marks.items():
+        assert state in ("idle", "done", "path")
+        if state != "idle":
+            assert now[i] == expected[i]
+    assert marks[k] == "path"
+
+
+def test_median_of_medians_catalog_inputs_show_what_the_lesson_says():
+    topic = "searching/median-of-medians"
+    assert splits(catalog_input(topic, "three-groups-15")) == [(7, 15, 7), (2, 7, 4)]
+    # 25 distinct values: three medians are no larger than the pivot, each with two smaller values in its group,
+    # so at least 8 values are smaller, and at least 8 larger in the same way. This input reaches that limit.
+    assert splits(catalog_input(topic, "median-25")) == [(8, 25, 16), (7, 16, 8), (2, 7, 4)]
+    assert splits(catalog_input(topic, "few-unique-16")) == [(6, 16, 5)]
+
+
+def test_median_of_medians_against_quickselect_on_the_catalog_inputs():
+    topic = "searching/median-of-medians"
+    worst = catalog_input(topic, "minimum-sorted-12")
+    assert worst == catalog_input("searching/quickselect", "minimum-sorted-12")
+    assert count(median_of_medians, worst, "array.compare") == 44
+    assert count(quickselect, worst, "array.compare") == 66
+    others = {name: catalog_input(topic, name) for name in ["three-groups-15", "median-25", "few-unique-16"]}
+    assert {name: count(median_of_medians, data, "array.compare") for name, data in others.items()} == {
+        "three-groups-15": 73,
+        "median-25": 155,
+        "few-unique-16": 49,
+    }
+    assert {name: count(quickselect, data, "array.compare") for name, data in others.items()} == {
+        "three-groups-15": 23,
+        "median-25": 46,
+        "few-unique-16": 47,
+    }
+
+
+def test_median_of_medians_counts_quoted_in_the_lesson_for_larger_inputs():
+    smallest_of_sorted = {"values": list(range(1000)), "k": 0}
+    assert count(median_of_medians, smallest_of_sorted, "array.compare") == 8048
+    # Quickselect makes n (n - 1) / 2 comparisons on this shape, 499,500 for n = 1000; checked here for n = 200.
+    assert count(quickselect, {"values": list(range(200)), "k": 0}, "array.compare") == 200 * 199 // 2
+    assert count(median_of_medians, {"values": [7] * 300, "k": 150}, "array.compare") == 1037
+    assert deepest_call(events(median_of_medians, smallest_of_sorted)) == 9

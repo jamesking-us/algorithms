@@ -50,3 +50,10 @@ def values_memory_and_fan_in(prng: Prng) -> dict:
 def power_of_two_values(prng: Prng) -> dict:
     """1, 2, 4, 8, 16 or 32 values: the network is defined for powers of two."""
     return {"values": shaped_values(prng, 1 << prng.next_int(6))}
+
+
+@generator("searching/median-of-medians")
+def values_and_rank(prng: Prng) -> dict:
+    """Up to 64 values, so that some inputs have more than five groups and the median of medians needs a pivot too."""
+    values = shaped_values(prng, 1 + prng.next_int(64))
+    return {"values": values, "k": prng.next_int(len(values))}
