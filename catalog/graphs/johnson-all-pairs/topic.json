@@ -1,0 +1,20 @@
+{
+  "id": "graphs/johnson-all-pairs",
+  "title": "Johnson all-pairs",
+  "module": "F",
+  "tier": 3,
+  "summary": "Find the shortest distance between every pair of nodes of a sparse graph with negative edges: one Bellman-Ford run gives every node a potential, the potentials make every weight non-negative, and Dijkstra then runs from each node.",
+  "complexity": {"best": "O(V · E log V)", "average": "O(V · E log V)", "worst": "O(V · E log V)", "space": "O(V²)"},
+  "inputs": [
+    {"id": "two-negative", "title": "Five nodes, two negative edges"},
+    {"id": "detour", "title": "A detour through a negative edge beats the direct edge"},
+    {"id": "no-negative", "title": "No negative edges: nothing changes"},
+    {"id": "negative-cycle", "title": "A negative cycle"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/johnson_all_pairs.py",
+    "cpp": "impl/cpp/topics/graphs/johnson_all_pairs.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/JohnsonAllPairs.cs",
+    "java": "impl/java/src/main/java/topics/graphs/JohnsonAllPairs.java"
+  }
+}

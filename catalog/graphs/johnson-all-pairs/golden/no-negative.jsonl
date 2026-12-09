@@ -1,0 +1,107 @@
+{"trace": 1, "topic": "graphs/johnson-all-pairs", "input": "no-negative"}
+{"op": "graph.new", "id": "g", "directed": true, "nodes": [{"label": "A", "x": 0.14, "y": 0.5}, {"label": "B", "x": 0.5, "y": 0.5}, {"label": "C", "x": 0.86, "y": 0.5}, {"label": "D", "x": 0.5, "y": 0.92}, {"label": "q", "x": 0.5, "y": 0.06}], "edges": [[4, 0, 0], [4, 1, 0], [4, 2, 0], [4, 3, 0], [0, 1, 2], [1, 2, 1], [0, 3, 6], [3, 2, 2], [2, 0, 4]]}
+{"op": "graph.value", "id": "g", "node": 4, "value": 0}
+{"op": "graph.node", "id": "g", "node": 4, "state": "active"}
+{"op": "var", "name": "pass", "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "graph.value", "id": "g", "node": 0, "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 0}
+{"op": "var", "name": "pass", "value": 2}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 0}
+{"op": "graph.node", "id": "g", "node": 4, "state": "rejected"}
+{"op": "note", "text": "No edge is negative, so every h is 0 and reweighting changes nothing"}
+{"op": "grid.new", "id": "weights", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["w", "w'"], "col_labels": ["A→B", "B→C", "A→D", "D→C", "C→A"]}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 2, "value": 6}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 2, "value": 6}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 3, "value": 2}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 3, "value": 2}
+{"op": "grid.set", "id": "weights", "r": 0, "c": 4, "value": 4}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 4, "value": 4}
+{"op": "graph.new", "id": "reweighted", "directed": true, "nodes": [{"label": "A", "x": 0.14, "y": 0.5}, {"label": "B", "x": 0.5, "y": 0.5}, {"label": "C", "x": 0.86, "y": 0.5}, {"label": "D", "x": 0.5, "y": 0.92}], "edges": [[0, 1, 2], [1, 2, 1], [0, 3, 6], [3, 2, 2], [2, 0, 4]]}
+{"op": "seq.new", "id": "frontier", "kind": "priority", "of": "reweighted"}
+{"op": "grid.new", "id": "dist", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D"], "col_labels": ["A", "B", "C", "D"]}
+{"op": "var", "name": "source", "value": "A"}
+{"op": "graph.value", "id": "reweighted", "node": 0, "value": 0}
+{"op": "graph.node", "id": "reweighted", "node": 0, "state": "frontier"}
+{"op": "seq.insert", "id": "frontier", "i": 0, "value": 0, "priority": 0}
+{"op": "seq.pop_front", "id": "frontier"}
+{"op": "graph.node", "id": "reweighted", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "reweighted", "u": 0, "v": 1}
+{"op": "graph.value", "id": "reweighted", "node": 1, "value": 2}
+{"op": "graph.node", "id": "reweighted", "node": 1, "state": "frontier"}
+{"op": "seq.insert", "id": "frontier", "i": 0, "value": 1, "priority": 2}
+{"op": "graph.inspect", "id": "reweighted", "u": 0, "v": 3}
+{"op": "graph.value", "id": "reweighted", "node": 3, "value": 6}
+{"op": "graph.node", "id": "reweighted", "node": 3, "state": "frontier"}
+{"op": "seq.insert", "id": "frontier", "i": 1, "value": 3, "priority": 6}
+{"op": "graph.node", "id": "reweighted", "node": 0, "state": "done"}
+{"op": "seq.pop_front", "id": "frontier"}
+{"op": "graph.node", "id": "reweighted", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "reweighted", "u": 1, "v": 2}
+{"op": "graph.value", "id": "reweighted", "node": 2, "value": 3}
+{"op": "graph.node", "id": "reweighted", "node": 2, "state": "frontier"}
+{"op": "seq.insert", "id": "frontier", "i": 0, "value": 2, "priority": 3}
+{"op": "graph.node", "id": "reweighted", "node": 1, "state": "done"}
+{"op": "seq.pop_front", "id": "frontier"}
+{"op": "graph.node", "id": "reweighted", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "reweighted", "u": 2, "v": 0}
+{"op": "graph.node", "id": "reweighted", "node": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "frontier"}
+{"op": "graph.node", "id": "reweighted", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "reweighted", "u": 3, "v": 2}
+{"op": "graph.node", "id": "reweighted", "node": 3, "state": "done"}
+{"op": "note", "text": "Every route from u to v changed by the same amount, h(u) − h(v). Take it back out: distance = reweighted distance − h(u) + h(v)"}
+{"op": "grid.set", "id": "dist", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "dist", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "dist", "r": 0, "c": 2, "value": 3}
+{"op": "grid.set", "id": "dist", "r": 0, "c": 3, "value": 6}
+{"op": "var", "name": "source", "value": "B"}
+{"op": "note", "text": "The other sources run Dijkstra in the same way: from here on only its results are shown"}
+{"op": "graph.value", "id": "reweighted", "node": 0, "value": 5}
+{"op": "graph.value", "id": "reweighted", "node": 1, "value": 0}
+{"op": "graph.value", "id": "reweighted", "node": 2, "value": 1}
+{"op": "graph.value", "id": "reweighted", "node": 3, "value": 11}
+{"op": "grid.set", "id": "dist", "r": 1, "c": 0, "value": 5}
+{"op": "grid.set", "id": "dist", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "dist", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "dist", "r": 1, "c": 3, "value": 11}
+{"op": "var", "name": "source", "value": "C"}
+{"op": "graph.value", "id": "reweighted", "node": 0, "value": 4}
+{"op": "graph.value", "id": "reweighted", "node": 1, "value": 6}
+{"op": "graph.value", "id": "reweighted", "node": 2, "value": 0}
+{"op": "graph.value", "id": "reweighted", "node": 3, "value": 10}
+{"op": "grid.set", "id": "dist", "r": 2, "c": 0, "value": 4}
+{"op": "grid.set", "id": "dist", "r": 2, "c": 1, "value": 6}
+{"op": "grid.set", "id": "dist", "r": 2, "c": 2, "value": 0}
+{"op": "grid.set", "id": "dist", "r": 2, "c": 3, "value": 10}
+{"op": "var", "name": "source", "value": "D"}
+{"op": "graph.value", "id": "reweighted", "node": 0, "value": 6}
+{"op": "graph.value", "id": "reweighted", "node": 1, "value": 8}
+{"op": "graph.value", "id": "reweighted", "node": 2, "value": 2}
+{"op": "graph.value", "id": "reweighted", "node": 3, "value": 0}
+{"op": "grid.set", "id": "dist", "r": 3, "c": 0, "value": 6}
+{"op": "grid.set", "id": "dist", "r": 3, "c": 1, "value": 8}
+{"op": "grid.set", "id": "dist", "r": 3, "c": 2, "value": 2}
+{"op": "grid.set", "id": "dist", "r": 3, "c": 3, "value": 0}

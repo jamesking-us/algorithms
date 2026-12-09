@@ -1,0 +1,70 @@
+{"trace": 1, "topic": "graphs/hopcroft-karp-matching", "input": "undo"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "a", "x": 0.3, "y": 0.1}, {"label": "b", "x": 0.3, "y": 0.5}, {"label": "c", "x": 0.3, "y": 0.9}, {"label": "1", "x": 0.7, "y": 0.1}, {"label": "2", "x": 0.7, "y": 0.5}, {"label": "3", "x": 0.7, "y": 0.9}], "edges": [[0, 3, 1], [0, 4, 1], [1, 4, 1], [1, 5, 1], [2, 3, 1]]}
+{"op": "var", "name": "matched", "value": 0}
+{"op": "graph.value", "id": "g", "node": 0, "value": 0}
+{"op": "graph.value", "id": "g", "node": 1, "value": 0}
+{"op": "graph.value", "id": "g", "node": 2, "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.value", "id": "g", "node": 4, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 1}
+{"op": "var", "name": "phase", "value": 1}
+{"op": "call", "name": "augment", "args": {"node": "a"}}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 3, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 3, "state": "path"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.value", "id": "g", "node": 0, "value": null}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "done"}
+{"op": "var", "name": "matched", "value": 1}
+{"op": "call", "name": "augment", "args": {"node": "b"}}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 4, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 4, "state": "path"}
+{"op": "graph.value", "id": "g", "node": 4, "value": null}
+{"op": "graph.value", "id": "g", "node": 1, "value": null}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "var", "name": "matched", "value": 2}
+{"op": "call", "name": "augment", "args": {"node": "c"}}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "return"}
+{"op": "graph.value", "id": "g", "node": 2, "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 0}
+{"op": "graph.value", "id": "g", "node": 0, "value": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.value", "id": "g", "node": 4, "value": 3}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 5}
+{"op": "var", "name": "phase", "value": 2}
+{"op": "call", "name": "augment", "args": {"node": "c"}}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "tree"}
+{"op": "call", "name": "augment", "args": {"node": "a"}}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 4, "state": "tree"}
+{"op": "call", "name": "augment", "args": {"node": "b"}}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "path"}
+{"op": "graph.value", "id": "g", "node": 5, "value": null}
+{"op": "graph.value", "id": "g", "node": 1, "value": null}
+{"op": "return"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 4, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 4, "state": "path"}
+{"op": "graph.value", "id": "g", "node": 4, "value": null}
+{"op": "graph.value", "id": "g", "node": 0, "value": null}
+{"op": "return"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "path"}
+{"op": "graph.value", "id": "g", "node": 3, "value": null}
+{"op": "graph.value", "id": "g", "node": 2, "value": null}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "var", "name": "matched", "value": 3}
+{"op": "note", "text": "Every node is matched: the matching is perfect"}
