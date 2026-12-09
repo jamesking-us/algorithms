@@ -290,7 +290,15 @@ export class NodesView implements SceneView {
       visual.target.copy(at);
       visual.targetScale = 1;
       if (node.keys) this.writeKeys(visual, node.keys, mine && mine.node === node.id && mine.op === 'nodes.read' ? mine.i : undefined);
-      else setText(visual.text, nodeText(node));
+      else {
+        const text = nodeText(node);
+        setText(visual.text, text);
+        // A label too long for the disc is set smaller, on a plate of its own once it is wider than the disc.
+        const long = !this.isList && text.length > 3;
+        visual.text.element.dataset.long = long ? (text.length > 5 ? 'plate' : 'small') : '';
+        const fit = long ? Math.max(0.6, 3.3 / text.length) : !this.isList && text.length === 3 ? 0.86 : 1;
+        visual.text.element.style.setProperty('--fit', String(fit));
+      }
       setText(visual.note, node.note ?? '');
       visual.text.element.dataset.state = node.state ?? '';
       visual.text.element.dataset.colour = node.colour ?? '';

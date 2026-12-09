@@ -101,7 +101,14 @@ algo-player .ap-pointer.ap-side::after {
   margin-left: 0.35em;
 }
 
-algo-player .ap-node { font-size: clamp(10px, calc(var(--u) * 0.5px), 30px); }
+algo-player .ap-node { font-size: clamp(9px, calc(var(--u) * 0.5px * var(--fit, 1)), 30px); }
+algo-player .ap-node[data-long='plate'] {
+  padding: 0.14em 0.5em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--stage-bg) 86%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+  white-space: nowrap;
+}
 algo-player .ap-node[data-state='rejected'] { opacity: 0.5; }
 algo-player .ap-keys { display: flex; font-size: clamp(9px, calc(var(--u) * 0.36px), 24px); }
 algo-player .ap-key { box-sizing: border-box; text-align: center; border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
