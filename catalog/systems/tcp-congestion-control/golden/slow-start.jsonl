@@ -1,0 +1,92 @@
+{"trace": 1, "topic": "systems/tcp-congestion-control", "input": "slow-start"}
+{"op": "legend", "state": "frontier", "name": "Slow start"}
+{"op": "legend", "state": "visited", "name": "Congestion avoidance"}
+{"op": "legend", "state": "rejected", "name": "Three duplicate acks"}
+{"op": "legend", "state": "pivot", "name": "Timeout"}
+{"op": "grid.new", "id": "window", "rows": 2, "cols": 14, "walls": [], "values": null, "row_labels": ["cwnd", "ssthresh"], "col_labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]}
+{"op": "plot.new", "id": "congestion window", "series": ["cwnd", "ssthresh"], "x_label": "round trip", "y_label": "segments"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "window", "r": 1, "c": 0, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 1, "y": 1}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 1, "y": 16}
+{"op": "var", "name": "segments sent", "value": 1}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "window", "r": 1, "c": 1, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 2, "y": 2}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 2, "y": 16}
+{"op": "var", "name": "segments sent", "value": 3}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 2, "value": 4}
+{"op": "grid.set", "id": "window", "r": 1, "c": 2, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 3, "y": 4}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 3, "y": 16}
+{"op": "var", "name": "segments sent", "value": 7}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 3, "value": 8}
+{"op": "grid.set", "id": "window", "r": 1, "c": 3, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 4, "y": 8}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 4, "y": 16}
+{"op": "var", "name": "segments sent", "value": 15}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 3, "state": "frontier"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 4, "value": 16}
+{"op": "grid.set", "id": "window", "r": 1, "c": 4, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 5, "y": 16}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 5, "y": 16}
+{"op": "var", "name": "segments sent", "value": 31}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 4, "state": "visited"}
+{"op": "note", "text": "cwnd has reached ssthresh = 16: congestion avoidance adds one segment a round trip"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 5, "value": 17}
+{"op": "grid.set", "id": "window", "r": 1, "c": 5, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 6, "y": 17}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 6, "y": 16}
+{"op": "var", "name": "segments sent", "value": 48}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 5, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 6, "value": 18}
+{"op": "grid.set", "id": "window", "r": 1, "c": 6, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 7, "y": 18}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 7, "y": 16}
+{"op": "var", "name": "segments sent", "value": 66}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 6, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 7, "value": 19}
+{"op": "grid.set", "id": "window", "r": 1, "c": 7, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 8, "y": 19}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 8, "y": 16}
+{"op": "var", "name": "segments sent", "value": 85}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 7, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 8, "value": 20}
+{"op": "grid.set", "id": "window", "r": 1, "c": 8, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 9, "y": 20}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 9, "y": 16}
+{"op": "var", "name": "segments sent", "value": 105}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 8, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 9, "value": 21}
+{"op": "grid.set", "id": "window", "r": 1, "c": 9, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 10, "y": 21}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 10, "y": 16}
+{"op": "var", "name": "segments sent", "value": 126}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 9, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 10, "value": 22}
+{"op": "grid.set", "id": "window", "r": 1, "c": 10, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 11, "y": 22}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 11, "y": 16}
+{"op": "var", "name": "segments sent", "value": 148}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 10, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 11, "value": 23}
+{"op": "grid.set", "id": "window", "r": 1, "c": 11, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 12, "y": 23}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 12, "y": 16}
+{"op": "var", "name": "segments sent", "value": 171}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 11, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 12, "value": 24}
+{"op": "grid.set", "id": "window", "r": 1, "c": 12, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 13, "y": 24}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 13, "y": 16}
+{"op": "var", "name": "segments sent", "value": 195}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 12, "state": "visited"}
+{"op": "grid.set", "id": "window", "r": 0, "c": 13, "value": 25}
+{"op": "grid.set", "id": "window", "r": 1, "c": 13, "value": 16}
+{"op": "plot.add", "id": "congestion window", "series": "cwnd", "x": 14, "y": 25}
+{"op": "plot.add", "id": "congestion window", "series": "ssthresh", "x": 14, "y": 16}
+{"op": "var", "name": "segments sent", "value": 220}
+{"op": "grid.mark", "id": "window", "r": 0, "c": 13, "state": "visited"}

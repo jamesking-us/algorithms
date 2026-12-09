@@ -1,0 +1,25 @@
+{
+  "id": "systems/two-phase-commit",
+  "title": "Two-phase commit",
+  "module": "O",
+  "tier": 3,
+  "summary": "Make every participant of a distributed transaction commit or every one abort: the coordinator collects a vote from each, commits only if all say yes, logs the decision and then announces it.",
+  "complexity": {
+    "best": "4n messages",
+    "average": "4n messages",
+    "worst": "blocks while the coordinator is down",
+    "space": "O(1) log records per participant"
+  },
+  "inputs": [
+    {"id": "all-yes", "title": "Every participant votes yes: the transaction commits"},
+    {"id": "one-no", "title": "One participant votes no: everyone aborts"},
+    {"id": "participant-timeout", "title": "A participant has crashed: the coordinator times out waiting for its vote and aborts"},
+    {"id": "coordinator-crash", "title": "The coordinator crashes after logging commit: the participants block until it returns"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/two_phase_commit.py",
+    "cpp": "impl/cpp/topics/systems/two_phase_commit.cpp",
+    "csharp": "impl/csharp/Topics/Systems/TwoPhaseCommit.cs",
+    "java": "impl/java/src/main/java/topics/systems/TwoPhaseCommit.java"
+  }
+}

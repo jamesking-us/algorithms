@@ -1,0 +1,46 @@
+{"trace": 1, "topic": "systems/two-phase-commit", "input": "participant-timeout"}
+{"op": "legend", "state": "active", "name": "Coordinating"}
+{"op": "legend", "state": "frontier", "name": "Prepared"}
+{"op": "legend", "state": "done", "name": "Committed"}
+{"op": "legend", "state": "rejected", "name": "Aborted"}
+{"op": "legend", "state": "pivot", "name": "Down"}
+{"op": "graph.new", "id": "network", "directed": false, "nodes": [{"label": "Coord", "x": 0.5, "y": 0.12}, {"label": "A", "x": 0.12, "y": 0.85}, {"label": "B", "x": 0.5, "y": 0.85}, {"label": "C", "x": 0.88, "y": 0.85}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1]]}
+{"op": "text.new", "id": "Coord log", "text": ""}
+{"op": "text.new", "id": "A log", "text": ""}
+{"op": "text.new", "id": "B log", "text": ""}
+{"op": "text.new", "id": "C log", "text": ""}
+{"op": "var", "name": "time", "value": 0}
+{"op": "text.append", "id": "Coord log", "text": "prepare"}
+{"op": "graph.node", "id": "network", "node": 0, "state": "active"}
+{"op": "graph.label", "id": "network", "u": 0, "v": 1, "text": "prepare"}
+{"op": "graph.label", "id": "network", "u": 0, "v": 2, "text": "prepare"}
+{"op": "graph.label", "id": "network", "u": 0, "v": 3, "text": "prepare"}
+{"op": "var", "name": "time", "value": 1}
+{"op": "text.append", "id": "A log", "text": "prepared"}
+{"op": "graph.node", "id": "network", "node": 1, "state": "frontier"}
+{"op": "graph.label", "id": "network", "u": 0, "v": 1, "text": "yes"}
+{"op": "text.append", "id": "B log", "text": "prepared"}
+{"op": "graph.node", "id": "network", "node": 2, "state": "frontier"}
+{"op": "graph.label", "id": "network", "u": 0, "v": 2, "text": "yes"}
+{"op": "graph.node", "id": "network", "node": 3, "state": "pivot"}
+{"op": "var", "name": "time", "value": 2}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 0}
+{"op": "var", "name": "time", "value": 4}
+{"op": "note", "text": "No vote from C after 3 ticks: the coordinator times out and aborts"}
+{"op": "text.append", "id": "Coord log", "text": " abort"}
+{"op": "note", "text": "The coordinator logs abort: from now on the outcome is fixed, whatever fails"}
+{"op": "var", "name": "time", "value": 5}
+{"op": "graph.label", "id": "network", "u": 0, "v": 1, "text": "abort"}
+{"op": "text.append", "id": "A log", "text": " abort"}
+{"op": "graph.node", "id": "network", "node": 1, "state": "rejected"}
+{"op": "graph.label", "id": "network", "u": 0, "v": 2, "text": "abort"}
+{"op": "text.append", "id": "B log", "text": " abort"}
+{"op": "graph.node", "id": "network", "node": 2, "state": "rejected"}
+{"op": "var", "name": "time", "value": 6}
+{"op": "graph.label", "id": "network", "u": 0, "v": 1, "text": "ack"}
+{"op": "graph.inspect", "id": "network", "u": 1, "v": 0}
+{"op": "graph.label", "id": "network", "u": 0, "v": 2, "text": "ack"}
+{"op": "graph.inspect", "id": "network", "u": 2, "v": 0}
+{"op": "text.append", "id": "Coord log", "text": " end"}
+{"op": "graph.node", "id": "network", "node": 0, "state": "rejected"}

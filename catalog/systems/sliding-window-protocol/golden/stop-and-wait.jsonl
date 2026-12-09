@@ -1,0 +1,185 @@
+{"trace": 1, "topic": "systems/sliding-window-protocol", "input": "stop-and-wait"}
+{"op": "legend", "state": "frontier", "name": "In flight"}
+{"op": "legend", "state": "done", "name": "Acknowledged"}
+{"op": "legend", "state": "rejected", "name": "Lost"}
+{"op": "text.new", "id": "frames", "text": "PIPELINING"}
+{"op": "text.new", "id": "delivered", "text": ""}
+{"op": "seq.new", "id": "to receiver", "kind": "queue", "of": null}
+{"op": "seq.new", "id": "to sender", "kind": "queue", "of": null}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 0, "hi": 0}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 0}
+{"op": "var", "name": "time", "value": 1}
+{"op": "var", "name": "transmissions", "value": 1}
+{"op": "text.mark", "id": "frames", "i": 0, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 0}
+{"op": "var", "name": "timer", "value": 7}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 1}
+{"op": "var", "name": "time", "value": 2}
+{"op": "var", "name": "time", "value": 3}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "P"}
+{"op": "seq.push_back", "id": "to sender", "value": 1}
+{"op": "var", "name": "time", "value": 4}
+{"op": "var", "name": "time", "value": 5}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 0, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 1, "hi": 1}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 2}
+{"op": "text.mark", "id": "frames", "i": 1, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 1}
+{"op": "var", "name": "timer", "value": 11}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 2}
+{"op": "var", "name": "time", "value": 6}
+{"op": "var", "name": "time", "value": 7}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "I"}
+{"op": "seq.push_back", "id": "to sender", "value": 2}
+{"op": "var", "name": "time", "value": 8}
+{"op": "var", "name": "time", "value": 9}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 1, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 2, "hi": 2}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 3}
+{"op": "text.mark", "id": "frames", "i": 2, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 2}
+{"op": "var", "name": "timer", "value": 15}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 3}
+{"op": "var", "name": "time", "value": 10}
+{"op": "var", "name": "time", "value": 11}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "P"}
+{"op": "seq.push_back", "id": "to sender", "value": 3}
+{"op": "var", "name": "time", "value": 12}
+{"op": "var", "name": "time", "value": 13}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 2, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 3, "hi": 3}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 4}
+{"op": "text.mark", "id": "frames", "i": 3, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 3}
+{"op": "var", "name": "timer", "value": 19}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 4}
+{"op": "var", "name": "time", "value": 14}
+{"op": "var", "name": "time", "value": 15}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "E"}
+{"op": "seq.push_back", "id": "to sender", "value": 4}
+{"op": "var", "name": "time", "value": 16}
+{"op": "var", "name": "time", "value": 17}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 3, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 4, "hi": 4}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 5}
+{"op": "text.mark", "id": "frames", "i": 4, "state": "rejected"}
+{"op": "var", "name": "timer", "value": 23}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 5}
+{"op": "var", "name": "time", "value": 18}
+{"op": "var", "name": "time", "value": 19}
+{"op": "var", "name": "time", "value": 20}
+{"op": "var", "name": "time", "value": 21}
+{"op": "var", "name": "time", "value": 22}
+{"op": "var", "name": "time", "value": 23}
+{"op": "note", "text": "Timeout: frame 4 was never acknowledged. Send it again"}
+{"op": "text.mark", "id": "frames", "i": 4, "state": "idle"}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 4}
+{"op": "var", "name": "timer", "value": 29}
+{"op": "var", "name": "transmissions", "value": 6}
+{"op": "text.mark", "id": "frames", "i": 4, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 4}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 5}
+{"op": "var", "name": "time", "value": 24}
+{"op": "var", "name": "time", "value": 25}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "L"}
+{"op": "seq.push_back", "id": "to sender", "value": 5}
+{"op": "var", "name": "time", "value": 26}
+{"op": "var", "name": "time", "value": 27}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 4, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 5, "hi": 5}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 7}
+{"op": "text.mark", "id": "frames", "i": 5, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 5}
+{"op": "var", "name": "timer", "value": 33}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 6}
+{"op": "var", "name": "time", "value": 28}
+{"op": "var", "name": "time", "value": 29}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "I"}
+{"op": "seq.push_back", "id": "to sender", "value": 6}
+{"op": "var", "name": "time", "value": 30}
+{"op": "var", "name": "time", "value": 31}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 5, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 6, "hi": 6}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 8}
+{"op": "text.mark", "id": "frames", "i": 6, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 6}
+{"op": "var", "name": "timer", "value": 37}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 7}
+{"op": "var", "name": "time", "value": 32}
+{"op": "var", "name": "time", "value": 33}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "N"}
+{"op": "seq.push_back", "id": "to sender", "value": 7}
+{"op": "var", "name": "time", "value": 34}
+{"op": "var", "name": "time", "value": 35}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 6, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 7, "hi": 7}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 9}
+{"op": "text.mark", "id": "frames", "i": 7, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 7}
+{"op": "var", "name": "timer", "value": 41}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 8}
+{"op": "var", "name": "time", "value": 36}
+{"op": "var", "name": "time", "value": 37}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "I"}
+{"op": "seq.push_back", "id": "to sender", "value": 8}
+{"op": "var", "name": "time", "value": 38}
+{"op": "var", "name": "time", "value": 39}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 7, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 8, "hi": 8}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 10}
+{"op": "text.mark", "id": "frames", "i": 8, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 8}
+{"op": "var", "name": "timer", "value": 45}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": 9}
+{"op": "var", "name": "time", "value": 40}
+{"op": "var", "name": "time", "value": 41}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "N"}
+{"op": "seq.push_back", "id": "to sender", "value": 9}
+{"op": "var", "name": "time", "value": 42}
+{"op": "var", "name": "time", "value": 43}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 8, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 9, "hi": 9}
+{"op": "var", "name": "timer", "value": null}
+{"op": "var", "name": "transmissions", "value": 11}
+{"op": "text.mark", "id": "frames", "i": 9, "state": "frontier"}
+{"op": "seq.push_back", "id": "to receiver", "value": 9}
+{"op": "var", "name": "timer", "value": 49}
+{"op": "text.pointer", "id": "frames", "name": "next", "i": -1}
+{"op": "var", "name": "time", "value": 44}
+{"op": "var", "name": "time", "value": 45}
+{"op": "seq.pop_front", "id": "to receiver"}
+{"op": "text.append", "id": "delivered", "text": "G"}
+{"op": "seq.push_back", "id": "to sender", "value": 10}
+{"op": "var", "name": "time", "value": 46}
+{"op": "var", "name": "time", "value": 47}
+{"op": "seq.pop_front", "id": "to sender"}
+{"op": "text.mark", "id": "frames", "i": 9, "state": "done"}
+{"op": "text.range", "id": "frames", "name": "window", "lo": 10, "hi": 9}
+{"op": "var", "name": "timer", "value": null}
+{"op": "note", "text": "All 10 frames delivered in 47 ticks with 11 transmissions"}

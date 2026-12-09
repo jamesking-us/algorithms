@@ -1,0 +1,25 @@
+{
+  "id": "systems/sliding-window-protocol",
+  "title": "Sliding-window protocol",
+  "module": "O",
+  "tier": 2,
+  "summary": "Keep a link busy while still recovering from loss: send up to a window of frames before the first is acknowledged, and on a timeout go back and resend from the oldest unacknowledged frame (Go-Back-N).",
+  "complexity": {
+    "best": "n transmissions",
+    "average": "n + (losses × window) transmissions",
+    "worst": "n + (losses × window) transmissions",
+    "space": "O(window) at the sender, O(1) at the receiver"
+  },
+  "inputs": [
+    {"id": "no-loss", "title": "No loss: a window of four keeps the link full, and the frames flow"},
+    {"id": "lost-frame", "title": "Frame 3 is lost: the receiver discards what follows, the timer fires, and the sender goes back to 3"},
+    {"id": "lost-ack", "title": "An acknowledgement is lost: the next one acknowledges everything before it, so nothing is resent"},
+    {"id": "stop-and-wait", "title": "A window of one is stop-and-wait: every frame waits a round trip, and a loss costs a timeout"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/sliding_window_protocol.py",
+    "cpp": "impl/cpp/topics/systems/sliding_window_protocol.cpp",
+    "csharp": "impl/csharp/Topics/Systems/SlidingWindowProtocol.cs",
+    "java": "impl/java/src/main/java/topics/systems/SlidingWindowProtocol.java"
+  }
+}

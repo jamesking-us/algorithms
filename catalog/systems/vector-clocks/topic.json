@@ -1,0 +1,24 @@
+{
+  "id": "systems/vector-clocks",
+  "title": "Vector clocks",
+  "module": "O",
+  "tier": 3,
+  "summary": "Keep one counter per process, merge them entry by entry on every message, and compare two events' vectors to tell whether one caused the other or they are concurrent.",
+  "complexity": {
+    "best": "O(n) per event",
+    "average": "O(n) per event",
+    "worst": "O(n) per event",
+    "space": "O(n) per process and message"
+  },
+  "inputs": [
+    {"id": "three-processes", "title": "Three processes: a chain of messages, a concurrent pair, and a pair compared the other way round"},
+    {"id": "clock-jump", "title": "Two events with equal Lamport clocks: their vectors show they are concurrent"},
+    {"id": "crossing-messages", "title": "Messages cross and overtake each other; two sends are concurrent"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/vector_clocks.py",
+    "cpp": "impl/cpp/topics/systems/vector_clocks.cpp",
+    "csharp": "impl/csharp/Topics/Systems/VectorClocks.cs",
+    "java": "impl/java/src/main/java/topics/systems/VectorClocks.java"
+  }
+}

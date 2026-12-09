@@ -1,0 +1,24 @@
+{
+  "id": "systems/lamport-clocks",
+  "title": "Lamport clocks",
+  "module": "O",
+  "tier": 2,
+  "summary": "Give every event in a distributed system a number that respects cause and effect: tick a counter at each event, stamp it on messages, and on receipt jump past the stamp.",
+  "complexity": {
+    "best": "O(1) per event",
+    "average": "O(1) per event",
+    "worst": "O(1) per event",
+    "space": "O(1) per process and message"
+  },
+  "inputs": [
+    {"id": "three-processes", "title": "Three processes: a chain of messages, and two concurrent events whose clocks are ordered"},
+    {"id": "clock-jump", "title": "A busy process writes to an idle one, whose clock jumps ahead"},
+    {"id": "crossing-messages", "title": "Messages cross and overtake each other; two sends share a clock value"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/lamport_clocks.py",
+    "cpp": "impl/cpp/topics/systems/lamport_clocks.cpp",
+    "csharp": "impl/csharp/Topics/Systems/LamportClocks.cs",
+    "java": "impl/java/src/main/java/topics/systems/LamportClocks.java"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "systems/raft-leader-election",
+  "title": "Raft leader election",
+  "module": "O",
+  "tier": 3,
+  "summary": "Elect one leader among servers that can crash: a server that hears no heartbeat for a random timeout asks for votes in a new term, each server votes once per term, and a majority wins.",
+  "complexity": {
+    "best": "O(n) messages per election",
+    "average": "O(n) messages per election",
+    "worst": "unbounded (repeated split votes)",
+    "space": "O(1) per server"
+  },
+  "inputs": [
+    {"id": "first-election", "title": "Random timeouts: the first server to time out wins term 1, then heartbeats keep the peace"},
+    {"id": "split-vote", "title": "Close timeouts and slow messages: two candidates split the vote, and term 2 decides"},
+    {"id": "leader-crash", "title": "The leader crashes: the heartbeats stop, a new leader wins term 2, and the old one rejoins as a follower"},
+    {"id": "equal-timeouts", "title": "Equal timeouts: everyone stands at once, every vote splits, and no leader is ever elected"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/raft_leader_election.py",
+    "cpp": "impl/cpp/topics/systems/raft_leader_election.cpp",
+    "csharp": "impl/csharp/Topics/Systems/RaftLeaderElection.cs",
+    "java": "impl/java/src/main/java/topics/systems/RaftLeaderElection.java"
+  }
+}

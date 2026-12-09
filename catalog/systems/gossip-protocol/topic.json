@@ -1,0 +1,25 @@
+{
+  "id": "systems/gossip-protocol",
+  "title": "Gossip protocol",
+  "module": "O",
+  "tier": 3,
+  "summary": "Spread news through a network with no coordinator: every round, each node that knows it tells a random neighbour, and the news reaches everyone in a few rounds.",
+  "complexity": {
+    "best": "O(log n) rounds",
+    "average": "O(log n) rounds on a well-connected network",
+    "worst": "O(n) rounds on a ring or path",
+    "space": "O(1) per node"
+  },
+  "inputs": [
+    {"id": "push", "title": "Push: each informed node tells one random neighbour a round"},
+    {"id": "push-pull", "title": "Push and pull: uninformed nodes also ask a random neighbour, and the last few hear much sooner"},
+    {"id": "lose-interest", "title": "Rumour mongering: a node that keeps telling people who already know gives up, and a few never hear"},
+    {"id": "ring", "title": "A ring: every node has only two neighbours, so the rumour creeps round"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/gossip_protocol.py",
+    "cpp": "impl/cpp/topics/systems/gossip_protocol.cpp",
+    "csharp": "impl/csharp/Topics/Systems/GossipProtocol.cs",
+    "java": "impl/java/src/main/java/topics/systems/GossipProtocol.java"
+  }
+}
