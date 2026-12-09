@@ -1,0 +1,52 @@
+{"trace": 1, "topic": "recursion/balanced-parentheses", "input": "two-pairs"}
+{"op": "text.new", "id": "prefix", "text": ""}
+{"op": "nodes.new", "id": "choices", "layout": "tree"}
+{"op": "nodes.add", "id": "choices", "node": 0, "value": 0, "label": "*"}
+{"op": "call", "name": "generate", "args": {"open": 0, "close": 0}}
+{"op": "nodes.add", "id": "choices", "node": 1, "value": 0, "label": "("}
+{"op": "nodes.link", "id": "choices", "node": 0, "field": "left", "to": 1}
+{"op": "text.append", "id": "prefix", "text": "("}
+{"op": "call", "name": "generate", "args": {"open": 1, "close": 0}}
+{"op": "nodes.add", "id": "choices", "node": 2, "value": 0, "label": "("}
+{"op": "nodes.link", "id": "choices", "node": 1, "field": "left", "to": 2}
+{"op": "text.append", "id": "prefix", "text": "("}
+{"op": "call", "name": "generate", "args": {"open": 2, "close": 0}}
+{"op": "nodes.add", "id": "choices", "node": 3, "value": 0, "label": ")"}
+{"op": "nodes.link", "id": "choices", "node": 2, "field": "right", "to": 3}
+{"op": "text.append", "id": "prefix", "text": ")"}
+{"op": "call", "name": "generate", "args": {"open": 2, "close": 1}}
+{"op": "nodes.add", "id": "choices", "node": 4, "value": 0, "label": ")"}
+{"op": "nodes.link", "id": "choices", "node": 3, "field": "right", "to": 4}
+{"op": "text.append", "id": "prefix", "text": ")"}
+{"op": "call", "name": "generate", "args": {"open": 2, "close": 2}}
+{"op": "nodes.mark", "id": "choices", "node": 4, "state": "done"}
+{"op": "var", "name": "found", "value": 1}
+{"op": "return"}
+{"op": "text.splice", "id": "prefix", "i": 3, "count": 1, "text": ""}
+{"op": "return"}
+{"op": "text.splice", "id": "prefix", "i": 2, "count": 1, "text": ""}
+{"op": "return"}
+{"op": "text.splice", "id": "prefix", "i": 1, "count": 1, "text": ""}
+{"op": "nodes.add", "id": "choices", "node": 5, "value": 0, "label": ")"}
+{"op": "nodes.link", "id": "choices", "node": 1, "field": "right", "to": 5}
+{"op": "text.append", "id": "prefix", "text": ")"}
+{"op": "call", "name": "generate", "args": {"open": 1, "close": 1}}
+{"op": "nodes.add", "id": "choices", "node": 6, "value": 0, "label": "("}
+{"op": "nodes.link", "id": "choices", "node": 5, "field": "left", "to": 6}
+{"op": "text.append", "id": "prefix", "text": "("}
+{"op": "call", "name": "generate", "args": {"open": 2, "close": 1}}
+{"op": "nodes.add", "id": "choices", "node": 7, "value": 0, "label": ")"}
+{"op": "nodes.link", "id": "choices", "node": 6, "field": "right", "to": 7}
+{"op": "text.append", "id": "prefix", "text": ")"}
+{"op": "call", "name": "generate", "args": {"open": 2, "close": 2}}
+{"op": "nodes.mark", "id": "choices", "node": 7, "state": "done"}
+{"op": "var", "name": "found", "value": 2}
+{"op": "return"}
+{"op": "text.splice", "id": "prefix", "i": 3, "count": 1, "text": ""}
+{"op": "return"}
+{"op": "text.splice", "id": "prefix", "i": 2, "count": 1, "text": ""}
+{"op": "return"}
+{"op": "text.splice", "id": "prefix", "i": 1, "count": 1, "text": ""}
+{"op": "return"}
+{"op": "text.splice", "id": "prefix", "i": 0, "count": 1, "text": ""}
+{"op": "return"}
