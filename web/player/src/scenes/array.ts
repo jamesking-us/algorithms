@@ -42,10 +42,12 @@ interface Bar {
   value: CSS2DObject;
   x: number;
   height: number;
+  /** How far above the floor the bar starts: above zero for a bar hanging below a zero line. */
+  base: number;
   lift: number;
   glow: number;
   opacity: number;
-  target: { x: number; height: number; lift: number; glow: number; opacity: number; color: THREE.Color };
+  target: { x: number; height: number; base: number; lift: number; glow: number; opacity: number; color: THREE.Color };
   /** Whether the bar's value is shown. An empty slot has none. */
   labelled: boolean;
   seen: boolean;
@@ -72,6 +74,8 @@ export class ArrayView implements SceneView {
   private readonly ranges = new Map<string, RangeBar>();
   private readonly pointers = new Map<string, { object: CSS2DObject; x: number; row: number; targetX: number; targetRow: number }>();
   private readonly floor: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
+  /** The line bars stand on or hang from when some values are negative. */
+  private readonly zeroLine: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
   private readonly title: CSS2DObject;
   private theme!: Theme;
   private readonly n: number;
@@ -92,6 +96,10 @@ export class ArrayView implements SceneView {
     this.floor.scale.set(this.n * PITCH + 0.6, 0.03, 0.03);
     this.floor.position.set(this.shift, this.floorY, BAR / 2);
     this.group.add(this.floor);
+    this.zeroLine = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 }));
+    this.zeroLine.scale.set(this.n * PITCH + 0.6, 0.025, 0.025);
+    this.zeroLine.position.set(this.shift, this.floorY, BAR / 2);
+    this.group.add(this.zeroLine);
     // The name ends just short of the first slot, however long it is.
     this.title = label('ap-title ap-end', final.id);
     this.title.position.set(this.slotX(0) - PITCH * 0.5 - 0.12, this.floorY + 0.45, BAR / 2);
@@ -121,22 +129,41 @@ export class ArrayView implements SceneView {
     return this.bars.get(key)?.target;
   }
 
-  private barHeight(a: ArrayState, value: number): number {
+  /** How high above the floor zero sits: none unless some value is negative. */
+  private zeroHeight(a: ArrayState): number {
+    if (a.min >= 0) return 0;
+    const top = Math.max(a.max, 0);
+    return (this.tallest * -a.min) / (top - a.min);
+  }
+
+  /** Where a bar starts above the floor and how tall it is. */
+  private barShape(a: ArrayState, value: number): { base: number; height: number } {
+    if (a.min < 0) {
+      // With negative values, bars measure from a zero line: positive ones stand on it,
+      // negative ones hang from it, so a sign can be read at a glance.
+      const scale = this.tallest / (Math.max(a.max, 0) - a.min);
+      const zero = this.zeroHeight(a);
+      const height = Math.max(0.12, Math.abs(value) * scale);
+      return { base: value >= 0 ? zero : Math.max(0, zero - height), height };
+    }
     // Equal values share one height: none at all if they are all zero, half otherwise.
     const span = a.max - a.min;
     const t = span > 0 ? (value - a.min) / span : value === 0 ? 0 : 0.5;
-    return 0.5 + t * (this.tallest - 0.5);
+    return { base: 0, height: 0.5 + t * (this.tallest - 0.5) };
   }
 
   setTheme(theme: Theme): void {
     this.theme = theme;
     this.floor.material.color.set(theme.idleHigh);
+    this.zeroLine.material.color.set(theme.idleHigh);
     if (this.last) this.sync(this.last.a, this.last.focus);
   }
 
   sync(structure: Structure, focus: TraceEvent | null, state?: State): void {
     const a = structure as ArrayState;
     this.last = { a, focus };
+    this.zeroLine.position.y = this.floorY + this.zeroHeight(a);
+    this.zeroLine.material.opacity = a.min < 0 ? 0.7 : 0;
     // With several arrays on stage, each one is labelled with its name.
     if (state) {
       const arrays = state.order.filter((id) => state.structures[id].kind === 'array').length;
@@ -153,15 +180,16 @@ export class ArrayView implements SceneView {
     for (const bar of this.bars.values()) bar.seen = false;
     a.items.forEach((item, i) => {
       let bar = this.bars.get(item.key);
-      const height = this.barHeight(a, item.value);
+      const { base, height } = this.barShape(a, item.value);
       if (!bar) {
-        bar = this.createBar(this.slotX(i), height);
+        bar = this.createBar(this.slotX(i), height, base);
         this.bars.set(item.key, bar);
       }
       bar.seen = true;
       const target = bar.target;
       target.x = this.slotX(i);
       target.height = height;
+      target.base = base;
       target.lift = 0;
       target.opacity = inRange(i) ? 1 : 0.28;
 
@@ -196,6 +224,7 @@ export class ArrayView implements SceneView {
       if (i >= a.size) {
         const touched = mine !== null && (mine.i === i || mine.j === i);
         target.height = 0.16;
+        target.base = 0;
         target.opacity = i >= a.capacity ? 0 : touched ? 0.9 : 0.4;
         if (!touched) {
           target.color.set(theme.idleLow);
@@ -222,7 +251,7 @@ export class ArrayView implements SceneView {
     for (const bar of this.bars.values()) bar.value.element.classList.toggle('ap-hidden', dense || !bar.labelled);
   }
 
-  private createBar(x: number, height: number): Bar {
+  private createBar(x: number, height: number, base: number): Bar {
     const mesh = new THREE.Mesh(
       this.box,
       new THREE.MeshStandardMaterial({ roughness: 0.32, metalness: 0.05, transparent: true }),
@@ -240,8 +269,8 @@ export class ArrayView implements SceneView {
     const value = label('ap-value');
     this.group.add(mesh, mirror, value);
     return {
-      mesh, mirror, value, x, height, lift: 0, glow: 0, opacity: 1, seen: true, labelled: true,
-      target: { x, height, lift: 0, glow: 0, opacity: 1, color: new THREE.Color() },
+      mesh, mirror, value, x, height, base, lift: 0, glow: 0, opacity: 1, seen: true, labelled: true,
+      target: { x, height, base, lift: 0, glow: 0, opacity: 1, color: new THREE.Color() },
     };
   }
 
@@ -320,6 +349,7 @@ export class ArrayView implements SceneView {
       const travel = target.x - bar.x;
       bar.x = damp(bar.x, target.x, lambda, dt);
       bar.height = damp(bar.height, target.height, lambda, dt);
+      bar.base = damp(bar.base, target.base, lambda, dt);
       bar.lift = damp(bar.lift, target.lift, lambda * 1.4, dt);
       bar.glow = damp(bar.glow, target.glow, lambda, dt);
       bar.opacity = damp(bar.opacity, target.opacity, lambda, dt);
@@ -330,7 +360,7 @@ export class ArrayView implements SceneView {
       const distance = Math.abs(travel);
       const hop = Math.min(1.4, distance * 0.3);
       const swing = THREE.MathUtils.clamp(travel * 0.35, -1.1, 1.1);
-      const y = floorY + bar.lift + hop;
+      const y = floorY + bar.base + bar.lift + hop;
 
       bar.mesh.scale.set(BAR, bar.height, BAR);
       bar.mesh.position.set(bar.x, y + bar.height / 2, swing);
@@ -339,7 +369,7 @@ export class ArrayView implements SceneView {
       bar.mesh.material.opacity = bar.opacity;
 
       bar.mirror.scale.copy(bar.mesh.scale);
-      bar.mirror.position.set(bar.x, floorY - bar.lift - hop - bar.height / 2, swing);
+      bar.mirror.position.set(bar.x, floorY - bar.base - bar.lift - hop - bar.height / 2, swing);
       const uniforms = bar.mirror.material.uniforms;
       uniforms.uColor.value.copy(bar.mesh.material.color);
       uniforms.uFloor.value = worldY + floorY;
