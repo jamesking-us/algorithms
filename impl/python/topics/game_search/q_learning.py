@@ -32,8 +32,17 @@ class QLearning:
     """
 
     def __init__(
-        self, world: TracedGrid, start: int, goal: int, pit: int, step_reward: float, discount: float,
-        learning_rate: float, epsilon: float, prng: Prng, t: Tracer,
+        self,
+        world: TracedGrid,
+        start: int,
+        goal: int,
+        pit: int,
+        step_reward: float,
+        discount: float,
+        learning_rate: float,
+        epsilon: float,
+        prng: Prng,
+        t: Tracer,
     ) -> None:
         self.world = world
         self.start, self.goal, self.pit = start, goal, pit
@@ -172,7 +181,9 @@ class QLearning:
             self.table.mark(self.row_of[cell], move, "path")
             cell = self.after(cell, move)
             if on_path[cell]:
-                self.t.note("The best known moves from the start never reach an exit: not enough has been learned yet")
+                self.t.note(
+                    "The best known moves from the start never reach an exit: not enough has been learned yet"
+                )
                 return path
             path.append(cell)
         if cell == self.goal:

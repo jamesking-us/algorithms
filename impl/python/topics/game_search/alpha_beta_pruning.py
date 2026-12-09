@@ -90,7 +90,7 @@ class AlphaBeta:
                         f"beta {bound(beta)} ≤ alpha {bound(alpha)}: {other} already has a choice at least as good "
                         "higher up and will not let play come here. The moves not yet tried are pruned"
                     )
-                    for rest in position.moves[k + 1:]:
+                    for rest in position.moves[k + 1 :]:
                         prune(rest)
                 break
 

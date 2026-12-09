@@ -1,13 +1,21 @@
 """Game and planning search topics checked against independent reference implementations."""
 
-from itertools import product
+import math
+from functools import cache
+from itertools import pairwise, product
 
 from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Prng, Tracer
-from topics.game_search import alpha_beta_pruning, constraint_satisfaction, minimax, q_learning, value_iteration
-
+from topics.game_search import (
+    alpha_beta_pruning,
+    constraint_satisfaction,
+    minimax,
+    q_learning,
+    value_iteration,
+)
+from topics.game_search import monte_carlo_tree_search as tree_search
 
 # -- game trees ------------------------------------------------------------------------
 
@@ -95,7 +103,9 @@ def maps(draw):
 
 def colourable(regions: int, borders: list[list[int]], colours: int) -> bool:
     """Try every assignment of colours to regions."""
-    return any(all(choice[u] != choice[v] for u, v in borders) for choice in product(range(colours), repeat=regions))
+    return any(
+        all(choice[u] != choice[v] for u, v in borders) for choice in product(range(colours), repeat=regions)
+    )
 
 
 @given(maps(), st.integers(1, 4), st.booleans(), st.booleans())
@@ -204,11 +214,15 @@ def test_value_iteration_matches_the_best_walk_worked_out_from_distances(layout,
 
     path = value_iteration.greedy_path(world, values, start, goal, pit, t)
     assert path[0] == start
-    assert all(after in open_neighbours(cells, before) for before, after in zip(path, path[1:]))
+    assert all(after in open_neighbours(cells, before) for before, after in pairwise(path))
     to_the_goal = collected(step_reward, discount, to_goal[start], 1.0) if start in to_goal else None
     to_the_pit = collected(step_reward, discount, to_pit[start], -1.0) if start in to_pit else None
     sooner_is_better = step_reward < 0.0 or discount < 1.0
-    if to_the_goal is not None and sooner_is_better and (to_the_pit is None or to_the_goal - to_the_pit > 1e-6):
+    if (
+        to_the_goal is not None
+        and sooner_is_better
+        and (to_the_pit is None or to_the_goal - to_the_pit > 1e-6)
+    ):
         # The goal is the one best plan (it always beats wandering): the policy takes a shortest way there.
         assert path[-1] == goal
         assert len(path) - 1 == to_goal[start]
@@ -236,7 +250,9 @@ def arrive(cells: list[str], cell: int, move: int) -> int:
     return r * cols + c if 0 <= r < rows and 0 <= c < cols and cells[r][c] == "." else cell
 
 
-def plain_q_learning(cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, episodes, max_steps, seed):
+def plain_q_learning(
+    cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, episodes, max_steps, seed
+):
     """The textbook loop on a dictionary, with nothing on screen to keep up to date."""
     prng = Prng(seed)
     q = {(cell, move): 0.0 for cell in range(len(cells) * len(cells[0])) for move in range(4)}
@@ -274,7 +290,9 @@ def true_move_values(cells: list[str], goal: int, pit: int, step_reward: float, 
 def learner(cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, seed):
     t = Tracer.none()
     world = t.grid("world", {"cells": cells})
-    return q_learning.QLearning(world, start, goal, pit, step_reward, discount, learning_rate, epsilon, Prng(seed), t)
+    return q_learning.QLearning(
+        world, start, goal, pit, step_reward, discount, learning_rate, epsilon, Prng(seed), t
+    )
 
 
 @given(
@@ -287,7 +305,9 @@ def learner(cells, start, goal, pit, step_reward, discount, learning_rate, epsil
     st.integers(1, 30),
     st.integers(0, 1000),
 )
-def test_q_learning_matches_the_textbook_loop(layout, step_reward, discount, learning_rate, epsilon, episodes, max_steps, seed):
+def test_q_learning_matches_the_textbook_loop(
+    layout, step_reward, discount, learning_rate, epsilon, episodes, max_steps, seed
+):
     cells, start, goal, pit = layout
     agent = learner(cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, seed)
     agent.learn(episodes, max_steps)
@@ -298,7 +318,7 @@ def test_q_learning_matches_the_textbook_loop(layout, step_reward, discount, lea
         assert agent.q[cell][move] == estimate
     path = agent.greedy_path()
     assert path[0] == start
-    assert all(after in open_neighbours(cells, before) for before, after in zip(path, path[1:]))
+    assert all(after in open_neighbours(cells, before) for before, after in pairwise(path))
 
 
 @given(
@@ -309,7 +329,9 @@ def test_q_learning_matches_the_textbook_loop(layout, step_reward, discount, lea
     st.sampled_from([0.0, 0.2, 1.0]),
     st.integers(0, 1000),
 )
-def test_q_learning_never_thinks_a_move_better_than_it_is(layout, step_reward, discount, learning_rate, epsilon, seed):
+def test_q_learning_never_thinks_a_move_better_than_it_is(
+    layout, step_reward, discount, learning_rate, epsilon, seed
+):
     """Estimates start at zero and are pulled towards what was seen, so with steps that never pay
     no estimate can rise above the true worth of its move, or above zero where that is negative."""
     cells, start, goal, pit = layout
@@ -346,3 +368,75 @@ def test_q_learning_without_exploring_keeps_the_first_way_it_found():
         assert path[-1] == goal
         steps[epsilon] = len(path) - 1
     assert steps == {0.0: 6, 0.2: 4}
+
+
+# -- Nim -------------------------------------------------------------------------------
+
+
+@cache
+def mover_wins(stones: int, max_take: int) -> bool:
+    """Can the player to move force a win? The definition, tried on every move."""
+    return any(not mover_wins(stones - take, max_take) for take in range(1, min(max_take, stones) + 1))
+
+
+def positions(root):
+    """Every position of a search tree, parents before children."""
+    found = [root]
+    for position in found:
+        found.extend(position.children)
+    return found
+
+
+@given(
+    st.integers(1, 8),
+    st.integers(1, 4),
+    st.sampled_from([0.0, 0.5, 1.4, 3.0]),
+    st.integers(1, 80),
+    st.integers(0, 3),
+    st.integers(0, 1000),
+)
+def test_tree_search_keeps_its_books(stones, max_take, exploration, iterations, shown, seed):
+    search = tree_search.TreeSearch(stones, max_take, exploration, Prng(seed), Tracer.none())
+    take = search.search(iterations, shown)
+    root = search.root
+    assert root.visits == iterations
+    assert len(positions(root)) <= iterations + 1  # an iteration adds at most one position
+    for position in positions(root):
+        assert len(position.children) <= min(max_take, position.stones)
+        for k, child in enumerate(position.children):
+            assert child.stones == position.stones - (k + 1)
+            assert child.mover == 1 - position.mover
+            assert child.visits >= 1
+        through = sum(child.visits for child in position.children)
+        lost_below = sum(child.visits - child.wins for child in position.children)
+        if position.stones == 0:
+            assert position.wins == position.visits  # whoever took the last stone won every time
+        elif position is root:
+            assert position.visits == through
+            assert position.wins == lost_below
+        else:
+            assert position.visits == 1 + through  # its own random game, then one child per visit
+            assert position.wins - lost_below in (0, 1)
+    most = max(child.visits for child in root.children)
+    assert root.children[take - 1].visits == most
+    assert all(child.visits < most for child in root.children[: take - 1])  # the first of the most visited
+
+
+@given(st.integers(1, 8), st.integers(1, 3), st.integers(0, 49))
+def test_tree_search_finds_a_winning_move_when_there_is_one(stones, max_take, seed):
+    """Checked beforehand for every combination that can be drawn here, so this cannot fail by bad luck."""
+    take = tree_search.TreeSearch(stones, max_take, 1.4, Prng(seed), Tracer.none()).search(400, 0)
+    assert 1 <= take <= min(max_take, stones)
+    if mover_wins(stones, max_take):
+        assert not mover_wins(stones - take, max_take)
+
+
+def test_tree_search_without_the_bonus_can_settle_on_a_losing_move():
+    """The input of the lesson: with five stones taking 1 wins, but a search that never explores takes 2."""
+    assert tree_search.TreeSearch(5, 3, 0.0, Prng(2), Tracer.none()).search(50, 6) == 2
+    assert tree_search.TreeSearch(5, 3, 1.4, Prng(2), Tracer.none()).search(50, 6) == 1
+
+
+@given(st.floats(1e-6, 1e6))
+def test_square_root_by_newton_agrees_with_the_library(x):
+    assert abs(tree_search.square_root(x) - math.sqrt(x)) <= 1e-12 * math.sqrt(x)

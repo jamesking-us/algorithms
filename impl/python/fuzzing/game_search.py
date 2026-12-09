@@ -74,3 +74,16 @@ def world_and_learner(prng: Prng) -> dict:
     world["max_steps"] = 1 + prng.next_int(40)
     world["seed"] = prng.next_int(1000)
     return world
+
+
+@generator("game-search/monte-carlo-tree-search")
+def pile_and_budget(prng: Prng) -> dict:
+    """A small game of Nim, searched briefly or at length, with a cautious or a reckless exploration bonus."""
+    return {
+        "stones": 1 + prng.next_int(8),
+        "max_take": 1 + prng.next_int(4),
+        "exploration": [0.0, 0.5, 1.4, 3.0][prng.next_int(4)],
+        "iterations": 1 + prng.next_int(50),
+        "shown": prng.next_int(5),
+        "seed": prng.next_int(1000),
+    }

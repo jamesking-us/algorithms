@@ -21,7 +21,9 @@ class MapColouring:
         # allowed[region][c]: can the region still take colour c, given the regions coloured so far?
         self.allowed = [[True] * colours for _ in range(regions)]
         self.domains = t.table(
-            "domains", [borders.label(region) for region in range(regions)], [str(c + 1) for c in range(colours)]
+            "domains",
+            [borders.label(region) for region in range(regions)],
+            [str(c + 1) for c in range(colours)],
         )
         self.backtracks = 0  # how many choices have been undone
         t.set("backtracks", 0)

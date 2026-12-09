@@ -10,7 +10,9 @@ def hundredths(value: float) -> int:
     return int(value * 100.0 + 0.5)
 
 
-def sweep(world: TracedGrid, values: list[float], goal: int, pit: int, step_reward: float, discount: float) -> float:
+def sweep(
+    world: TracedGrid, values: list[float], goal: int, pit: int, step_reward: float, discount: float
+) -> float:
     """Apply the Bellman update once to every cell, in place. Returns the largest change it made."""
     largest = 0.0
     for cell in range(world.size()):
@@ -29,8 +31,7 @@ def sweep(world: TracedGrid, values: list[float], goal: int, pit: int, step_rewa
             change = best - values[cell]
             if change < 0:
                 change = -change
-            if change > largest:
-                largest = change
+            largest = max(largest, change)
             values[cell] = best
             world.set_cell(cell, hundredths(best))
         world.mark_cell(cell, "idle")
@@ -38,8 +39,14 @@ def sweep(world: TracedGrid, values: list[float], goal: int, pit: int, step_rewa
 
 
 def value_iteration(
-    world: TracedGrid, goal: int, pit: int, step_reward: float, discount: float,
-    tolerance: float, max_sweeps: int, t: Tracer,
+    world: TracedGrid,
+    goal: int,
+    pit: int,
+    step_reward: float,
+    discount: float,
+    tolerance: float,
+    max_sweeps: int,
+    t: Tracer,
 ) -> list[float]:
     """Return the value of every cell: the best total of discounted rewards that can be collected from it.
 
@@ -68,18 +75,24 @@ def value_iteration(
         t.set("sweep", sweeps)
         chart.add("largest change", sweeps, change)
         if change < tolerance:
-            t.note(f"The largest change is below the tolerance: the values have settled after {sweeps} sweeps")
+            t.note(
+                f"The largest change is below the tolerance: the values have settled after {sweeps} sweeps"
+            )
             break
         if sweeps == max_sweeps:
             t.note(f"Stopped at the limit of {max_sweeps} sweeps: the values were still changing")
             break
         if sweeps == 1:
-            t.note("Later sweeps repeat exactly these steps. From here on only the result of each sweep is shown")
+            t.note(
+                "Later sweeps repeat exactly these steps. From here on only the result of each sweep is shown"
+            )
         t.pause()  # the next sweep runs, but its steps are not recorded
     return values
 
 
-def greedy_path(world: TracedGrid, values: list[float], start: int, goal: int, pit: int, t: Tracer) -> list[int]:
+def greedy_path(
+    world: TracedGrid, values: list[float], start: int, goal: int, pit: int, t: Tracer
+) -> list[int]:
     """Follow the best move from the start until the game ends. Returns the cells passed through."""
     path = [start]
     on_path = [False] * world.size()
@@ -93,14 +106,18 @@ def greedy_path(world: TracedGrid, values: list[float], start: int, goal: int, p
             if best == -1 or values[neighbour] > values[best]:
                 best = neighbour
         if best == -1 or on_path[best]:
-            t.note("The best moves from the start go round in a circle: nothing makes an exit better than wandering")
+            t.note(
+                "The best moves from the start go round in a circle: nothing makes an exit better than wandering"
+            )
             return path
         cell = best
         path.append(cell)
     if cell == goal:
         t.note(f"The best moves from the start reach the goal in {len(path) - 1} steps")
     else:
-        t.note(f"The best moves from the start end in the pit after {len(path) - 1} steps: every other way costs more")
+        t.note(
+            f"The best moves from the start end in the pit after {len(path) - 1} steps: every other way costs more"
+        )
     return path
 
 
