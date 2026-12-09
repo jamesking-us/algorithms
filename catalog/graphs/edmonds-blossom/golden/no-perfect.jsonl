@@ -1,0 +1,105 @@
+{"trace": 1, "topic": "graphs/edmonds-blossom", "input": "no-perfect"}
+{"op": "legend", "state": "pivot", "name": "Root"}
+{"op": "legend", "state": "frontier", "name": "Even"}
+{"op": "legend", "state": "visited", "name": "Odd"}
+{"op": "legend", "state": "target", "name": "Blossom"}
+{"op": "legend", "state": "path", "name": "Matched"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "P", "x": 0.1, "y": 0.2}, {"label": "Q", "x": 0.1, "y": 0.8}, {"label": "X", "x": 0.34, "y": 0.5}, {"label": "S", "x": 0.6, "y": 0.5}, {"label": "T", "x": 0.88, "y": 0.18}, {"label": "U", "x": 0.88, "y": 0.82}], "edges": [[0, 2, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 3, 1]]}
+{"op": "seq.new", "id": "queue", "kind": "queue", "of": "g"}
+{"op": "var", "name": "pairs", "value": 0}
+{"op": "graph.node", "id": "g", "node": 0, "state": "pivot"}
+{"op": "seq.push_back", "id": "queue", "value": 0}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 2, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "note", "text": "Augmenting path X P: every edge on it changes sides"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 0, "state": "path"}
+{"op": "var", "name": "pairs", "value": 1}
+{"op": "graph.node", "id": "g", "node": 0, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "pivot"}
+{"op": "seq.push_back", "id": "queue", "value": 1}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 0}
+{"op": "graph.node", "id": "g", "node": 1, "state": "pivot"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "note", "text": "No augmenting path starts at Q: it stays free"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "pivot"}
+{"op": "seq.push_back", "id": "queue", "value": 3}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 2, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "note", "text": "Augmenting path T S: every edge on it changes sides"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 3, "state": "path"}
+{"op": "var", "name": "pairs", "value": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "pivot"}
+{"op": "seq.push_back", "id": "queue", "value": 5}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 4, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 3}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 3}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 3, "state": "target"}
+{"op": "seq.push_back", "id": "queue", "value": 4}
+{"op": "graph.node", "id": "g", "node": 3, "state": "target"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "target"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "pivot"}
+{"op": "note", "text": "Odd cycle: blossom S T U shrinks into its base U, an even node"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 2, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 5}
+{"op": "graph.node", "id": "g", "node": 3, "state": "target"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.node", "id": "g", "node": 4, "state": "target"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "note", "text": "No augmenting path starts at U: it stays free"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 3, "state": "idle"}

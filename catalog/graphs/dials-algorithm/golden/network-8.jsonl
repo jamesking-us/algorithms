@@ -1,0 +1,119 @@
+{"trace": 1, "topic": "graphs/dials-algorithm", "input": "network-8"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "S", "x": 0.05, "y": 0.5}, {"label": "A", "x": 0.28, "y": 0.14}, {"label": "B", "x": 0.24, "y": 0.86}, {"label": "C", "x": 0.5, "y": 0.3}, {"label": "D", "x": 0.5, "y": 0.72}, {"label": "E", "x": 0.72, "y": 0.46}, {"label": "F", "x": 0.76, "y": 0.9}, {"label": "T", "x": 0.95, "y": 0.56}], "edges": [[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 1], [2, 4, 4], [3, 4, 1], [3, 5, 3], [4, 5, 1], [4, 6, 4], [5, 7, 2], [6, 7, 1], [5, 6, 2]]}
+{"op": "buckets.new", "id": "buckets", "count": 5}
+{"op": "note", "text": "The largest weight is 4, so 5 buckets: a node at distance d waits in bucket d mod 5"}
+{"op": "graph.value", "id": "g", "node": 0, "value": 0}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 0, "key": 0, "value": 0, "label": "S"}
+{"op": "var", "name": "distance", "value": 0}
+{"op": "buckets.probe", "id": "buckets", "bucket": 0}
+{"op": "buckets.remove", "id": "buckets", "bucket": 0, "i": 0}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 4}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 4, "key": 1, "value": 4, "label": "A"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 2, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 1, "key": 2, "value": 1, "label": "B"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "done"}
+{"op": "var", "name": "distance", "value": 1}
+{"op": "buckets.probe", "id": "buckets", "bucket": 1}
+{"op": "buckets.remove", "id": "buckets", "bucket": 1, "i": 0}
+{"op": "graph.node", "id": "g", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "idle"}
+{"op": "buckets.remove", "id": "buckets", "bucket": 4, "i": 0}
+{"op": "graph.value", "id": "g", "node": 1, "value": 3}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 1, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 3, "key": 1, "value": 3, "label": "A"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 4}
+{"op": "graph.value", "id": "g", "node": 4, "value": 5}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 4, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 0, "key": 4, "value": 5, "label": "D"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "var", "name": "distance", "value": 2}
+{"op": "buckets.probe", "id": "buckets", "bucket": 2}
+{"op": "var", "name": "distance", "value": 3}
+{"op": "buckets.probe", "id": "buckets", "bucket": 3}
+{"op": "buckets.remove", "id": "buckets", "bucket": 3, "i": 0}
+{"op": "graph.node", "id": "g", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 4}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 3, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 4, "key": 3, "value": 4, "label": "C"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "var", "name": "distance", "value": 4}
+{"op": "buckets.probe", "id": "buckets", "bucket": 4}
+{"op": "buckets.remove", "id": "buckets", "bucket": 4, "i": 0}
+{"op": "graph.node", "id": "g", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 7}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 5, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 2, "key": 5, "value": 7, "label": "E"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "var", "name": "distance", "value": 5}
+{"op": "buckets.probe", "id": "buckets", "bucket": 0}
+{"op": "buckets.remove", "id": "buckets", "bucket": 0, "i": 0}
+{"op": "graph.node", "id": "g", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 5, "state": "idle"}
+{"op": "buckets.remove", "id": "buckets", "bucket": 2, "i": 0}
+{"op": "graph.value", "id": "g", "node": 5, "value": 6}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 1, "key": 5, "value": 6, "label": "E"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 6}
+{"op": "graph.value", "id": "g", "node": 6, "value": 9}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 6, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 4, "key": 6, "value": 9, "label": "F"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "var", "name": "distance", "value": 6}
+{"op": "buckets.probe", "id": "buckets", "bucket": 1}
+{"op": "buckets.remove", "id": "buckets", "bucket": 1, "i": 0}
+{"op": "graph.node", "id": "g", "node": 5, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 7}
+{"op": "graph.value", "id": "g", "node": 7, "value": 8}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 7, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 3, "key": 7, "value": 8, "label": "T"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 6, "state": "idle"}
+{"op": "buckets.remove", "id": "buckets", "bucket": 4, "i": 0}
+{"op": "graph.value", "id": "g", "node": 6, "value": 8}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "frontier"}
+{"op": "buckets.put", "id": "buckets", "bucket": 3, "key": 6, "value": 8, "label": "F"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "var", "name": "distance", "value": 7}
+{"op": "buckets.probe", "id": "buckets", "bucket": 2}
+{"op": "var", "name": "distance", "value": 8}
+{"op": "buckets.probe", "id": "buckets", "bucket": 3}
+{"op": "buckets.remove", "id": "buckets", "bucket": 3, "i": 0}
+{"op": "graph.node", "id": "g", "node": 7, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 6}
+{"op": "graph.node", "id": "g", "node": 7, "state": "done"}
+{"op": "buckets.remove", "id": "buckets", "bucket": 3, "i": 0}
+{"op": "graph.node", "id": "g", "node": 6, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.node", "id": "g", "node": 6, "state": "done"}

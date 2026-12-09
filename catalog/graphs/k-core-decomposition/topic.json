@@ -1,0 +1,33 @@
+{
+  "id": "graphs/k-core-decomposition",
+  "title": "k-core decomposition",
+  "module": "F",
+  "tier": 3,
+  "summary": "Find how deeply each node sits in a network: peel away nodes with fewer than k neighbours left for k = 1, 2, 3, ..., and a node's core number is the last k it survives.",
+  "complexity": {
+    "best": "O(V + E)",
+    "average": "O(K · V + E)",
+    "worst": "O(K · V + E)",
+    "space": "O(V)"
+  },
+  "inputs": [
+    {
+      "id": "nested-cores",
+      "title": "A 3-core inside a 2-core inside a 1-core"
+    },
+    {
+      "id": "cascade",
+      "title": "One removal sets off the next"
+    },
+    {
+      "id": "hub",
+      "title": "A hub with many neighbours but a low core"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/k_core_decomposition.py",
+    "cpp": "impl/cpp/topics/graphs/k_core_decomposition.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/KCoreDecomposition.cs",
+    "java": "impl/java/src/main/java/topics/graphs/KCoreDecomposition.java"
+  }
+}
