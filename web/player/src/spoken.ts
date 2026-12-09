@@ -68,7 +68,8 @@ function grid(s: GridState): string {
 
 function seq(s: SeqState, state: State): string {
   const of = s.of ? state.structures[s.of] : undefined;
-  const name = (v: number): string => {
+  const name = (v: number | string): string => {
+    if (typeof v === 'string') return v;
     if (of?.kind === 'graph') return of.nodes[v]?.label ?? String(v);
     if (of?.kind === 'grid') return `cell (${Math.floor(v / of.cols)}, ${v % of.cols})`;
     return formatNumber(v);

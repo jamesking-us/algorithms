@@ -91,6 +91,9 @@ public sealed class Tracer(TextWriter? output)
 
     public TracedStack Stack(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
 
+    /// <summary>A stack of short strings, such as operators or brackets.</summary>
+    public TracedSymbolStack SymbolStack(string id, [CallerLineNumber] int line = 0) => new(this, id, line);
+
     public TracedPriorityQueue PriorityQueue(string id, string? of = null, [CallerLineNumber] int line = 0) =>
         new(this, id, of, line);
 
@@ -1055,6 +1058,39 @@ public sealed class TracedPriorityQueue
 }
 
 /// <summary>A last-in, first-out stack of integers.</summary>
+/// <summary>A last-in, first-out stack of short strings, such as operators or brackets.</summary>
+public sealed class TracedSymbolStack
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly Stack<string> _items = new();
+
+    internal TracedSymbolStack(Tracer t, string id, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "stack"), ("of", null));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public string Top => _items.Peek();
+
+    public void Push(string value, [CallerLineNumber] int line = 0)
+    {
+        _items.Push(value);
+        _t.Emit("seq.push_back", line, ("id", _id), ("value", value));
+    }
+
+    public string Pop([CallerLineNumber] int line = 0)
+    {
+        string value = _items.Pop();
+        _t.Emit("seq.pop_back", line, ("id", _id));
+        return value;
+    }
+}
+
 public sealed class TracedStack
 {
     private readonly Tracer _t;

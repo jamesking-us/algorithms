@@ -291,9 +291,11 @@ def test_power_iteration_finds_the_dominant_eigenvalue_of_a_symmetric_matrix(a, 
     middle = (a + d) / 2
     radius = math.sqrt(((a - d) / 2) ** 2 + b * b)
     big, small = middle + radius, middle - radius
-    assume(abs(abs(big) - abs(small)) > 0.5)  # a clear winner, so that 400 steps are plenty
     assume(start != (0.0, 0.0))
     dominant, weaker = (big, small) if abs(big) > abs(small) else (small, big)
+    # A clear winner, so that 400 steps are plenty: the error shrinks by |weaker / dominant| a step,
+    # and 0.9 ** 400 is far below the tolerance where 0.94 ** 400 is not.
+    assume(abs(weaker) < 0.9 * abs(dominant))
     # The start must have some part along the dominant eigenvector, which is perpendicular to the other one.
     other = (b, weaker - a) if b != 0 or weaker != a else (weaker - d, b)
     if other == (0, 0):

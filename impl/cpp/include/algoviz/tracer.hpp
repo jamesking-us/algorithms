@@ -37,6 +37,7 @@ class TracedPegs;
 class TracedText;
 class TracedQueue;
 class TracedStack;
+class TracedSymbolStack;
 class TracedPriorityQueue;
 class TracedList;
 
@@ -106,6 +107,8 @@ class Tracer {
                        const std::vector<std::string>& outputs = {}, Where at = Where::current());
   inline TracedQueue queue(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedStack stack(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
+  // A stack of short strings, such as operators or brackets.
+  inline TracedSymbolStack symbol_stack(std::string id, Where at = Where::current());
   inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
                                             Where at = Where::current());
   inline TracedList list(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
@@ -838,6 +841,35 @@ class TracedStack {
   std::vector<int> items_;
 };
 
+// A last-in, first-out stack of short strings, such as operators or brackets.
+class TracedSymbolStack {
+ public:
+  TracedSymbolStack(Tracer& t, std::string id, const Where& at) : t_(&t), id_(std::move(id)) {
+    t_->emit("seq.new", {{"id", id_}, {"kind", "stack"}, {"of", nullptr}}, at);
+  }
+
+  int size() const { return static_cast<int>(items_.size()); }
+  bool empty() const { return items_.empty(); }
+  const std::string& top() const { return items_.back(); }
+
+  void push(std::string_view value, Where at = Where::current()) {
+    items_.emplace_back(value);
+    t_->emit("seq.push_back", {{"id", id_}, {"value", value}}, at);
+  }
+
+  std::string pop(Where at = Where::current()) {
+    std::string value = items_.back();
+    items_.pop_back();
+    t_->emit("seq.pop_back", {{"id", id_}}, at);
+    return value;
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::vector<std::string> items_;
+};
+
 // A growing list of integers, for showing output such as a visiting order.
 class TracedList {
  public:
@@ -1187,6 +1219,9 @@ inline TracedQueue Tracer::queue(std::string id, std::optional<std::string> of, 
 }
 inline TracedStack Tracer::stack(std::string id, std::optional<std::string> of, Where at) {
   return TracedStack(*this, std::move(id), of, at);
+}
+inline TracedSymbolStack Tracer::symbol_stack(std::string id, Where at) {
+  return TracedSymbolStack(*this, std::move(id), at);
 }
 inline TracedPriorityQueue Tracer::priority_queue(std::string id, std::optional<std::string> of, Where at) {
   return TracedPriorityQueue(*this, std::move(id), of, at);

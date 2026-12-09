@@ -139,3 +139,17 @@ def test_text_can_be_edited_in_place():
     assert [(e["i"], e["count"], e["text"]) for e in splices] == [
         (1, 1, "X"), (0, 0, ">>"), (2, 2, ""), (0, 2, "ok"), (0, 4, ""),
     ]
+
+
+def test_symbol_stack_holds_strings():
+    out = io.StringIO()
+    t = Tracer(out)
+    s = t.symbol_stack("operators")
+    s.push("+")
+    s.push("(")
+    assert s.top() == "("
+    assert s.pop() == "("
+    assert s.size() == 1 and not s.empty()
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+    assert events[0] == {"op": "seq.new", "id": "operators", "kind": "stack", "of": None, "line": events[0]["line"]}
+    assert [e.get("value") for e in events[1:3]] == ["+", "("]

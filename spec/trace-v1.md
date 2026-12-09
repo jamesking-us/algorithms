@@ -269,7 +269,8 @@ events show numbers the algorithm computed; nothing is derived by the player.
 
 ### Sequence (`seq.*`)
 
-A queue, stack, priority queue or list of integers, drawn as a side panel.
+A queue, stack, priority queue or list, drawn as a side panel. Values are integers, except that a stack
+with no `of` may hold short strings instead, such as operators or brackets; they are shown as they are.
 
 | op | Fields | Meaning |
 |---|---|---|

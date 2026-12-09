@@ -101,6 +101,10 @@ class Tracer:
     def stack(self, id: str, of: str | None = None) -> "TracedStack":
         return TracedStack(self, id, of)
 
+    def symbol_stack(self, id: str) -> "TracedSymbolStack":
+        """A stack of short strings, such as operators or brackets."""
+        return TracedSymbolStack(self, id)
+
     def priority_queue(self, id: str, of: str | None = None) -> "TracedPriorityQueue":
         return TracedPriorityQueue(self, id, of)
 
@@ -912,4 +916,32 @@ class TracedStack(_TracedSeq):
         return value
 
     def top(self) -> int:
+        return self._items[-1]
+
+
+class TracedSymbolStack:
+    """A last-in, first-out stack of short strings, such as operators or brackets."""
+
+    def __init__(self, tracer: Tracer, id: str) -> None:
+        self._t = tracer
+        self._id = id
+        self._items: list[str] = []
+        tracer.emit("seq.new", id=id, kind="stack", of=None)
+
+    def size(self) -> int:
+        return len(self._items)
+
+    def empty(self) -> bool:
+        return not self._items
+
+    def push(self, value: str) -> None:
+        self._items.append(value)
+        self._t.emit("seq.push_back", id=self._id, value=value)
+
+    def pop(self) -> str:
+        value = self._items.pop()
+        self._t.emit("seq.pop_back", id=self._id)
+        return value
+
+    def top(self) -> str:
         return self._items[-1]

@@ -150,6 +150,11 @@ public final class Tracer {
         return new TracedStack(this, id, null);
     }
 
+    /** A stack of short strings, such as operators or brackets. */
+    public TracedSymbolStack symbolStack(String id) {
+        return new TracedSymbolStack(this, id);
+    }
+
     /** A stack whose values are node numbers of the graph with id {@code of}. */
     public TracedStack stack(String id, String of) {
         return new TracedStack(this, id, of);

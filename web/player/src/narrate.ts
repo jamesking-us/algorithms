@@ -13,8 +13,9 @@ function cell(a: ArrayState, i: number): string {
   return `${a.id}[${i}] = ${a.items[i]?.value}`;
 }
 
-/** What a value in a queue or stack refers to: a node label, a grid cell, or just a number. */
-export function nodeName(state: State, of: string | null, value: number): string {
+/** What a value in a queue or stack refers to: a node label, a grid cell, or the value itself. */
+export function nodeName(state: State, of: string | null, value: number | string): string {
+  if (typeof value === 'string') return value;
   const target = of ? state.structures[of] : undefined;
   if (target?.kind === 'graph') return target.nodes[value]?.label ?? String(value);
   if (target?.kind === 'grid') return `(${Math.floor(value / target.cols)}, ${value % target.cols})`;

@@ -68,6 +68,7 @@ The same operations exist in every language, named in that language's style.
 | `t.graph("g", spec)` | `t.graph("g", json)` | `t.Graph("g", json)` | `t.graph("g", json)` |
 | `t.queue("q", of="g")` | `t.queue("q", "g")` | `t.Queue("q", of: "g")` | `t.queue("q", "g")` |
 | `t.stack("s")` | `t.stack("s")` | `t.Stack("s")` | `t.stack("s")` |
+| `t.symbol_stack("ops")` | `t.symbol_stack("ops")` | `t.SymbolStack("ops")` | `t.symbolStack("ops")` |
 | `t.priority_queue("pq")` | `t.priority_queue("pq")` | `t.PriorityQueue("pq")` | `t.priorityQueue("pq")` |
 | `t.list("order", of="g")` | `t.list("order", "g")` | `t.List("order", of: "g")` | `t.list("order", "g")` |
 | `t.enter("sort", lo=lo, hi=hi)` | `t.enter("sort", {{"lo", lo}, {"hi", hi}})` | `t.Enter("sort", [("lo", lo), ("hi", hi)])` | `t.enter("sort", "lo", lo, "hi", hi)` |
@@ -82,7 +83,9 @@ per state, when the standard names (Being examined, Discovered, Processed, Final
 the tree, Pivot, Target, Ruled out) would mislead, as in a simulation or a cache. A state used
 only to colour plane paths appears in the legend once it has been named this way.
 `of` names the graph whose node labels a queue's values refer to, so the panel shows `B`
-rather than `1`. `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
+rather than `1`. Queues, stacks and lists hold integers; `symbol_stack` holds short strings
+instead, such as the operators of an expression parser or the open brackets of a matcher, with
+`push`, `pop`, `top`, `size` and `empty` (C#: `Push`, `Pop`, `Top`, `Count`, `IsEmpty`). `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
 
 ### Array
 
