@@ -1,0 +1,25 @@
+{
+  "id": "mathematics/pollard-rho",
+  "title": "Pollard's rho",
+  "module": "J",
+  "tier": 3,
+  "summary": "Find a factor of n without trying divisors: follow x → x² + c (mod n) with a tortoise and a hare. Modulo a hidden prime factor p the sequence starts repeating after about √p steps, and then the gcd of their gap with n reveals p.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(n^¼ log n)",
+    "worst": "O(√n log n)",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {"id": "classic", "title": "8051 = 83 × 97: found in three steps"},
+    {"id": "retry", "title": "3149: c = 1 fails, c = 2 finds 47"},
+    {"id": "twin-primes", "title": "10403 = 101 × 103"},
+    {"id": "large", "title": "2147479429 = 307 × 6995047: 17 steps, about √307"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/pollard_rho.py",
+    "cpp": "impl/cpp/topics/mathematics/pollard_rho.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/PollardRho.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/PollardRho.java"
+  }
+}

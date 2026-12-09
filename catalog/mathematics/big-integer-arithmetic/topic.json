@@ -1,0 +1,25 @@
+{
+  "id": "mathematics/big-integer-arithmetic",
+  "title": "Big integer arithmetic",
+  "module": "J",
+  "tier": 2,
+  "summary": "Numbers too long for a machine word are kept as arrays of digits. Adding them goes from the units up, carrying into the next place; multiplying adds each digit of one times every digit of the other into the right place, as in long multiplication.",
+  "complexity": {
+    "best": "O(n) to add, O(n·m) to multiply",
+    "average": "O(n) to add, O(n·m) to multiply",
+    "worst": "O(n) to add, O(n·m) to multiply",
+    "space": "O(n + m)"
+  },
+  "inputs": [
+    {"id": "add", "title": "Add two 14-digit numbers"},
+    {"id": "carry-ripple", "title": "999999999999 + 1: one carry runs the whole length"},
+    {"id": "multiply", "title": "12345 × 6789 by long multiplication"},
+    {"id": "beyond-64-bits", "title": "2^32 × 2^32 = 2^64: too big for any 64-bit integer"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/big_integer_arithmetic.py",
+    "cpp": "impl/cpp/topics/mathematics/big_integer_arithmetic.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/BigIntegerArithmetic.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/BigIntegerArithmetic.java"
+  }
+}

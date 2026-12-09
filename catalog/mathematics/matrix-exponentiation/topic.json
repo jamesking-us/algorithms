@@ -1,0 +1,25 @@
+{
+  "id": "mathematics/matrix-exponentiation",
+  "title": "Matrix exponentiation",
+  "module": "J",
+  "tier": 2,
+  "summary": "Raise a matrix to the power n with about 2 log₂ n multiplications by squaring it once per bit of n. The 2 × 2 matrix [[1, 1], [1, 0]] to the power n holds the nth Fibonacci number, so F(n) takes O(log n) steps instead of n.",
+  "complexity": {
+    "best": "O(log n)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {"id": "fib-10", "title": "F(10): n = 1010 in binary"},
+    {"id": "power-of-two", "title": "F(32): squarings only, one multiplication"},
+    {"id": "fib-45", "title": "F(45): the matrix then holds F(46), the largest Fibonacci number below 2^31"},
+    {"id": "modulo-1000", "title": "F(1000) modulo 1000: the last three digits"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/matrix_exponentiation.py",
+    "cpp": "impl/cpp/topics/mathematics/matrix_exponentiation.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/MatrixExponentiation.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/MatrixExponentiation.java"
+  }
+}

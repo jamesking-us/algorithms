@@ -1,0 +1,121 @@
+{"trace": 1, "topic": "mathematics/diffie-hellman", "input": "weak-generator"}
+{"op": "grid.new", "id": "public", "rows": 1, "cols": 4, "walls": [], "values": null, "row_labels": ["sent"], "col_labels": ["p", "g", "A", "B"]}
+{"op": "grid.set", "id": "public", "r": 0, "c": 0, "value": 23}
+{"op": "grid.set", "id": "public", "r": 0, "c": 1, "value": 22}
+{"op": "grid.new", "id": "parties", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["Alice", "Bob"], "col_labels": ["secret", "sends", "receives", "shared"]}
+{"op": "grid.set", "id": "parties", "r": 0, "c": 0, "value": 6}
+{"op": "grid.set", "id": "parties", "r": 1, "c": 0, "value": 15}
+{"op": "grid.new", "id": "bits of a", "rows": 1, "cols": 3, "walls": [], "values": [[1, 1, 0]], "row_labels": ["a"], "col_labels": ["2", "1", "0"]}
+{"op": "grid.new", "id": "bits of b", "rows": 1, "cols": 4, "walls": [], "values": [[1, 1, 1, 1]], "row_labels": ["b"], "col_labels": ["3", "2", "1", "0"]}
+{"op": "note", "text": "Alice sends A = g^a mod p. Working back from A to a is the discrete logarithm problem"}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 1, "state": "idle"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 22}
+{"op": "grid.get", "id": "bits of a", "r": 0, "c": 2}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of a", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 1, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of a", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": null}
+{"op": "var", "name": "result", "value": null}
+{"op": "grid.set", "id": "parties", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "public", "r": 0, "c": 2, "value": 1}
+{"op": "note", "text": "Bob sends B = g^b mod p"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 22}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 3}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 3, "state": "path"}
+{"op": "var", "name": "result", "value": 22}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 2}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 2, "state": "path"}
+{"op": "var", "name": "result", "value": 22}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 1, "state": "path"}
+{"op": "var", "name": "result", "value": 22}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "result", "value": 22}
+{"op": "var", "name": "square", "value": null}
+{"op": "var", "name": "result", "value": null}
+{"op": "grid.set", "id": "parties", "r": 1, "c": 1, "value": 22}
+{"op": "grid.set", "id": "public", "r": 0, "c": 3, "value": 22}
+{"op": "grid.set", "id": "parties", "r": 0, "c": 2, "value": 22}
+{"op": "grid.set", "id": "parties", "r": 1, "c": 2, "value": 1}
+{"op": "note", "text": "Alice raises B to her secret a: (g^b)^a = g^(a·b)"}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 1, "state": "idle"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 22}
+{"op": "grid.get", "id": "bits of a", "r": 0, "c": 2}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of a", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 1, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of a", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "bits of a", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": null}
+{"op": "var", "name": "result", "value": null}
+{"op": "grid.set", "id": "parties", "r": 0, "c": 3, "value": 1}
+{"op": "note", "text": "Bob raises A to his secret b: (g^a)^b = g^(a·b), the same number"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 3}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 3, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 2}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 2, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 1, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of b", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "bits of b", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": null}
+{"op": "var", "name": "result", "value": null}
+{"op": "grid.set", "id": "parties", "r": 1, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "parties", "r": 0, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "parties", "r": 1, "c": 3, "state": "path"}
+{"op": "grid.get", "id": "public", "r": 0, "c": 0}
+{"op": "grid.get", "id": "public", "r": 0, "c": 1}
+{"op": "grid.get", "id": "public", "r": 0, "c": 2}
+{"op": "note", "text": "An eavesdropper has p, g, A and B. Try g^x for x = 1, 2, 3, ... until it equals A = 1"}
+{"op": "grid.new", "id": "g^x", "rows": 1, "cols": 22, "walls": [], "values": null, "row_labels": ["g^x"], "col_labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22"]}
+{"op": "grid.set", "id": "g^x", "r": 0, "c": 0, "value": 22}
+{"op": "grid.set", "id": "g^x", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "g^x", "r": 0, "c": 1, "state": "target"}
+{"op": "note", "text": "g^2 = A, so 2 does the work of Alice's secret: raise B to it"}
+{"op": "grid.get", "id": "public", "r": 0, "c": 3}
+{"op": "grid.new", "id": "bits of x", "rows": 1, "cols": 2, "walls": [], "values": [[1, 0]], "row_labels": ["x"], "col_labels": ["1", "0"]}
+{"op": "grid.mark", "id": "bits of x", "r": 0, "c": 0, "state": "idle"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": 22}
+{"op": "grid.get", "id": "bits of x", "r": 0, "c": 1}
+{"op": "var", "name": "square", "value": 1}
+{"op": "grid.get", "id": "bits of x", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "bits of x", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "result", "value": 1}
+{"op": "var", "name": "square", "value": null}
+{"op": "var", "name": "result", "value": null}
+{"op": "var", "name": "overheard secret", "value": 1}
