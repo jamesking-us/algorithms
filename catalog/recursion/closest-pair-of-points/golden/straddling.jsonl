@@ -1,0 +1,94 @@
+{"trace": 1, "topic": "recursion/closest-pair-of-points", "input": "straddling"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 30.0, "y_min": 0.0, "y_max": 30.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 1, "y": 10, "label": "0", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 2, "y": 1, "label": "1", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 2, "y": 5, "label": "2", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 5, "y": 11, "label": "3", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 6, "y": 1, "label": "4", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 9, "y": 8, "label": "5", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 14, "y": 14, "label": "6", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 16, "y": 15, "label": "7", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 19, "y": 29, "label": "8", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 21, "y": 23, "label": "9", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 22, "y": 19, "label": "10", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 23, "y": 28, "label": "11", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 26, "y": 23, "label": "12", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 29, "y": 20, "label": "13", "shape": "dot"}
+{"op": "note", "text": "Points are numbered left to right. Distances are compared squared, so no square root is needed"}
+{"op": "call", "name": "closest", "args": {"lo": 0, "hi": 13}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[15.0, 0.0], [15.0, 30.0]], "closed": false, "state": "pivot"}
+{"op": "call", "name": "closest", "args": {"lo": 0, "hi": 6}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[5.5, 0.0], [5.5, 30.0]], "closed": false, "state": "pivot"}
+{"op": "call", "name": "closest", "args": {"lo": 0, "hi": 3}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[2.0, 0.0], [2.0, 30.0]], "closed": false, "state": "pivot"}
+{"op": "call", "name": "closest", "args": {"lo": 0, "hi": 1}}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.path", "id": "plane", "name": "closest pair", "points": [[1, 10], [2, 1]], "closed": false, "state": "path"}
+{"op": "var", "name": "best squared distance", "value": 82}
+{"op": "return"}
+{"op": "call", "name": "closest", "args": {"lo": 2, "hi": 3}}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.path", "id": "plane", "name": "closest pair", "points": [[2, 5], [5, 11]], "closed": false, "state": "path"}
+{"op": "var", "name": "best squared distance", "value": 45}
+{"op": "return"}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[2.0, 0.0], [2.0, 30.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "strip", "points": [[1, 0.0], [5, 0.0], [5, 30.0], [1, 30.0]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 0, 3], "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.path", "id": "plane", "name": "closest pair", "points": [[2, 1], [2, 5]], "closed": false, "state": "path"}
+{"op": "var", "name": "best squared distance", "value": 16}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 3}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 0, 3], "state": "idle"}
+{"op": "return"}
+{"op": "call", "name": "closest", "args": {"lo": 4, "hi": 6}}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 5}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 6}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 6}
+{"op": "return"}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[5.5, 0.0], [5.5, 30.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "strip", "points": [[1.5, 0.0], [9.5, 0.0], [9.5, 30.0], [1.5, 30.0]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 4, 2, 5, 3], "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 4}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 5}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 3}
+{"op": "plane.mark", "id": "plane", "points": [1, 4, 2, 5, 3], "state": "idle"}
+{"op": "return"}
+{"op": "call", "name": "closest", "args": {"lo": 7, "hi": 13}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[22.5, 0.0], [22.5, 30.0]], "closed": false, "state": "pivot"}
+{"op": "call", "name": "closest", "args": {"lo": 7, "hi": 10}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[20.0, 0.0], [20.0, 30.0]], "closed": false, "state": "pivot"}
+{"op": "call", "name": "closest", "args": {"lo": 7, "hi": 8}}
+{"op": "plane.pair", "id": "plane", "a": 7, "b": 8}
+{"op": "return"}
+{"op": "call", "name": "closest", "args": {"lo": 9, "hi": 10}}
+{"op": "plane.pair", "id": "plane", "a": 9, "b": 10}
+{"op": "return"}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[20.0, 0.0], [20.0, 30.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "strip", "points": [[16.0, 0.0], [22, 0.0], [22, 30.0], [16.0, 30.0]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [10, 9, 8], "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [10, 9, 8], "state": "idle"}
+{"op": "return"}
+{"op": "call", "name": "closest", "args": {"lo": 11, "hi": 13}}
+{"op": "plane.pair", "id": "plane", "a": 11, "b": 12}
+{"op": "plane.pair", "id": "plane", "a": 11, "b": 13}
+{"op": "plane.pair", "id": "plane", "a": 12, "b": 13}
+{"op": "return"}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[22.5, 0.0], [22.5, 30.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "strip", "points": [[18.5, 0.0], [26.5, 0.0], [26.5, 30.0], [18.5, 30.0]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [10, 9, 12, 11, 8], "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 9, "b": 12}
+{"op": "plane.pair", "id": "plane", "a": 11, "b": 8}
+{"op": "plane.mark", "id": "plane", "points": [10, 9, 12, 11, 8], "state": "idle"}
+{"op": "return"}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[15.0, 0.0], [15.0, 30.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "strip", "points": [[11.0, 0.0], [19.0, 0.0], [19.0, 30.0], [11.0, 30.0]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [6, 7], "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 6, "b": 7}
+{"op": "plane.path", "id": "plane", "name": "closest pair", "points": [[14, 14], [16, 15]], "closed": false, "state": "path"}
+{"op": "var", "name": "best squared distance", "value": 5}
+{"op": "plane.mark", "id": "plane", "points": [6, 7], "state": "idle"}
+{"op": "return"}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "strip", "points": [], "closed": false, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "path"}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "path"}

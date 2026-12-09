@@ -1,0 +1,37 @@
+{
+  "id": "optimization/two-opt",
+  "title": "2-opt for TSP",
+  "module": "L",
+  "tier": 2,
+  "summary": "Shorten a travelling-salesman tour by replacing two of its edges with two shorter ones, again and again, until no such exchange helps.",
+  "complexity": {
+    "best": "O(n²): one sweep",
+    "average": "O(n²) per sweep",
+    "worst": "exponentially many exchanges",
+    "space": "O(n²)"
+  },
+  "inputs": [
+    {
+      "id": "bow-tie",
+      "title": "Six cities, three crossings"
+    },
+    {
+      "id": "tangled",
+      "title": "Twelve cities in a random order"
+    },
+    {
+      "id": "clusters",
+      "title": "Three clusters, visited in the wrong order"
+    },
+    {
+      "id": "ring",
+      "title": "Already optimal: nothing to exchange"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/two_opt.py",
+    "cpp": "impl/cpp/topics/optimization/two_opt.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/TwoOpt.cs",
+    "java": "impl/java/src/main/java/topics/optimization/TwoOpt.java"
+  }
+}
