@@ -1,0 +1,33 @@
+{
+  "id": "geometry/scanline-fill",
+  "title": "Scanline polygon fill",
+  "module": "K",
+  "tier": 2,
+  "summary": "Fill a polygon row by row: an edge table and a sorted list of the edges crossing the current row give the spans of pixels between pairs of crossings.",
+  "complexity": {
+    "best": "O(n + h + p)",
+    "average": "O(n + h n + p)",
+    "worst": "O(n + h n^2 + p)",
+    "space": "O(n + h)"
+  },
+  "inputs": [
+    {
+      "id": "triangle",
+      "title": "A triangle"
+    },
+    {
+      "id": "crown",
+      "title": "A crown: several spans on one row"
+    },
+    {
+      "id": "star",
+      "title": "A five-pointed star: edges that cross"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/scanline_fill.py",
+    "cpp": "impl/cpp/topics/geometry/scanline_fill.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/ScanlineFill.cs",
+    "java": "impl/java/src/main/java/topics/geometry/ScanlineFill.java"
+  }
+}

@@ -1,0 +1,312 @@
+{"trace": 1, "topic": "geometry/de-casteljau", "input": "quartic"}
+{"op": "legend", "state": "tree", "name": "Control polygon"}
+{"op": "legend", "state": "frontier", "name": "Level 1"}
+{"op": "legend", "state": "active", "name": "Level 2"}
+{"op": "legend", "state": "pivot", "name": "Level 3"}
+{"op": "legend", "state": "visited", "name": "Level 4"}
+{"op": "legend", "state": "path", "name": "Point on the curve"}
+{"op": "legend", "state": "done", "name": "Curve"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 1.0, "y": 2.0, "label": "P0", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 3.0, "y": 16.0, "label": "P1", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 10.0, "y": 18.0, "label": "P2", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 17.0, "y": 15.0, "label": "P3", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 19.0, "y": 3.0, "label": "P4", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "control polygon", "points": [[1.0, 2.0], [3.0, 16.0], [10.0, 18.0], [17.0, 15.0], [19.0, 3.0]], "closed": false, "state": "tree"}
+{"op": "var", "name": "t", "value": 0.0}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 1.0, "y": 2.0, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 3.0, "y": 16.0, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 10.0, "y": 18.0, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 17.0, "y": 15.0, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [5, 6, 7, 8], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[1.0, 2.0], [3.0, 16.0], [10.0, 18.0], [17.0, 15.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 6}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 1.0, "y": 2.0, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 6, "b": 7}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 3.0, "y": 16.0, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 7, "b": 8}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 10.0, "y": 18.0, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [9, 10, 11], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[1.0, 2.0], [3.0, 16.0], [10.0, 18.0]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 9, "b": 10}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 1.0, "y": 2.0, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 11}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 3.0, "y": 16.0, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [12, 13], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[1.0, 2.0], [3.0, 16.0]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 12, "b": 13}
+{"op": "plane.add", "id": "plane", "point": 14, "x": 1.0, "y": 2.0, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "curve", "points": [[1.0, 2.0]], "closed": false, "state": "done"}
+{"op": "var", "name": "t", "value": 0.125}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 15, "x": 1.25, "y": 3.75, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 16, "x": 3.875, "y": 16.25, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 17, "x": 10.875, "y": 17.625, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 18, "x": 17.25, "y": 13.5, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [15, 16, 17, 18], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[1.25, 3.75], [3.875, 16.25], [10.875, 17.625], [17.25, 13.5]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 16}
+{"op": "plane.add", "id": "plane", "point": 19, "x": 1.578125, "y": 5.3125, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 16, "b": 17}
+{"op": "plane.add", "id": "plane", "point": 20, "x": 4.75, "y": 16.421875, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 17, "b": 18}
+{"op": "plane.add", "id": "plane", "point": 21, "x": 11.671875, "y": 17.109375, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [19, 20, 21], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[1.578125, 5.3125], [4.75, 16.421875], [11.671875, 17.109375]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 19, "b": 20}
+{"op": "plane.add", "id": "plane", "point": 22, "x": 1.974609375, "y": 6.701171875, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 20, "b": 21}
+{"op": "plane.add", "id": "plane", "point": 23, "x": 5.615234375, "y": 16.5078125, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [22, 23], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[1.974609375, 6.701171875], [5.615234375, 16.5078125]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 22, "b": 23}
+{"op": "plane.add", "id": "plane", "point": 24, "x": 2.4296875, "y": 7.927001953125, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [24], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 2.4296875, "y": 7.927001953125}
+{"op": "var", "name": "t", "value": 0.25}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 25, "x": 1.5, "y": 5.5, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 26, "x": 4.75, "y": 16.5, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 27, "x": 11.75, "y": 17.25, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 28, "x": 17.5, "y": 12.0, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [25, 26, 27, 28], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[1.5, 5.5], [4.75, 16.5], [11.75, 17.25], [17.5, 12.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 25, "b": 26}
+{"op": "plane.add", "id": "plane", "point": 29, "x": 2.3125, "y": 8.25, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 26, "b": 27}
+{"op": "plane.add", "id": "plane", "point": 30, "x": 6.5, "y": 16.6875, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 27, "b": 28}
+{"op": "plane.add", "id": "plane", "point": 31, "x": 13.1875, "y": 15.9375, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [29, 30, 31], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[2.3125, 8.25], [6.5, 16.6875], [13.1875, 15.9375]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 29, "b": 30}
+{"op": "plane.add", "id": "plane", "point": 32, "x": 3.359375, "y": 10.359375, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 30, "b": 31}
+{"op": "plane.add", "id": "plane", "point": 33, "x": 8.171875, "y": 16.5, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [32, 33], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[3.359375, 10.359375], [8.171875, 16.5]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 32, "b": 33}
+{"op": "plane.add", "id": "plane", "point": 34, "x": 4.5625, "y": 11.89453125, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [34], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 4.5625, "y": 11.89453125}
+{"op": "var", "name": "t", "value": 0.375}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 35, "x": 1.75, "y": 7.25, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 36, "x": 5.625, "y": 16.75, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 37, "x": 12.625, "y": 16.875, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 38, "x": 17.75, "y": 10.5, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [35, 36, 37, 38], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[1.75, 7.25], [5.625, 16.75], [12.625, 16.875], [17.75, 10.5]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 35, "b": 36}
+{"op": "plane.add", "id": "plane", "point": 39, "x": 3.203125, "y": 10.8125, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 36, "b": 37}
+{"op": "plane.add", "id": "plane", "point": 40, "x": 8.25, "y": 16.796875, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 37, "b": 38}
+{"op": "plane.add", "id": "plane", "point": 41, "x": 14.546875, "y": 14.484375, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [39, 40, 41], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[3.203125, 10.8125], [8.25, 16.796875], [14.546875, 14.484375]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 39, "b": 40}
+{"op": "plane.add", "id": "plane", "point": 42, "x": 5.095703125, "y": 13.056640625, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 40, "b": 41}
+{"op": "plane.add", "id": "plane", "point": 43, "x": 10.611328125, "y": 15.9296875, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [42, 43], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[5.095703125, 13.056640625], [10.611328125, 15.9296875]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 42, "b": 43}
+{"op": "plane.add", "id": "plane", "point": 44, "x": 7.1640625, "y": 14.134033203125, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [44], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 7.1640625, "y": 14.134033203125}
+{"op": "var", "name": "t", "value": 0.5}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 45, "x": 2.0, "y": 9.0, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 46, "x": 6.5, "y": 17.0, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 47, "x": 13.5, "y": 16.5, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 48, "x": 18.0, "y": 9.0, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [45, 46, 47, 48], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[2.0, 9.0], [6.5, 17.0], [13.5, 16.5], [18.0, 9.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 45, "b": 46}
+{"op": "plane.add", "id": "plane", "point": 49, "x": 4.25, "y": 13.0, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 46, "b": 47}
+{"op": "plane.add", "id": "plane", "point": 50, "x": 10.0, "y": 16.75, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 47, "b": 48}
+{"op": "plane.add", "id": "plane", "point": 51, "x": 15.75, "y": 12.75, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [49, 50, 51], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[4.25, 13.0], [10.0, 16.75], [15.75, 12.75]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 49, "b": 50}
+{"op": "plane.add", "id": "plane", "point": 52, "x": 7.125, "y": 14.875, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 50, "b": 51}
+{"op": "plane.add", "id": "plane", "point": 53, "x": 12.875, "y": 14.75, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [52, 53], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[7.125, 14.875], [12.875, 14.75]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 52, "b": 53}
+{"op": "plane.add", "id": "plane", "point": 54, "x": 10.0, "y": 14.8125, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [54], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [45, 46, 47, 48, 49, 50, 51, 52, 53, 54]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 10.0, "y": 14.8125}
+{"op": "var", "name": "t", "value": 0.625}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 55, "x": 2.25, "y": 10.75, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 56, "x": 7.375, "y": 17.25, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 57, "x": 14.375, "y": 16.125, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 58, "x": 18.25, "y": 7.5, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [55, 56, 57, 58], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[2.25, 10.75], [7.375, 17.25], [14.375, 16.125], [18.25, 7.5]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 55, "b": 56}
+{"op": "plane.add", "id": "plane", "point": 59, "x": 5.453125, "y": 14.8125, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 56, "b": 57}
+{"op": "plane.add", "id": "plane", "point": 60, "x": 11.75, "y": 16.546875, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 57, "b": 58}
+{"op": "plane.add", "id": "plane", "point": 61, "x": 16.796875, "y": 10.734375, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [59, 60, 61], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[5.453125, 14.8125], [11.75, 16.546875], [16.796875, 10.734375]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 59, "b": 60}
+{"op": "plane.add", "id": "plane", "point": 62, "x": 9.388671875, "y": 15.896484375, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 60, "b": 61}
+{"op": "plane.add", "id": "plane", "point": 63, "x": 14.904296875, "y": 12.9140625, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [62, 63], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[9.388671875, 15.896484375], [14.904296875, 12.9140625]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 62, "b": 63}
+{"op": "plane.add", "id": "plane", "point": 64, "x": 12.8359375, "y": 14.032470703125, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [64], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [55, 56, 57, 58, 59, 60, 61, 62, 63, 64]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 12.8359375, "y": 14.032470703125}
+{"op": "var", "name": "t", "value": 0.75}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 65, "x": 2.5, "y": 12.5, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 66, "x": 8.25, "y": 17.5, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 67, "x": 15.25, "y": 15.75, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 68, "x": 18.5, "y": 6.0, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [65, 66, 67, 68], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[2.5, 12.5], [8.25, 17.5], [15.25, 15.75], [18.5, 6.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 65, "b": 66}
+{"op": "plane.add", "id": "plane", "point": 69, "x": 6.8125, "y": 16.25, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 66, "b": 67}
+{"op": "plane.add", "id": "plane", "point": 70, "x": 13.5, "y": 16.1875, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 67, "b": 68}
+{"op": "plane.add", "id": "plane", "point": 71, "x": 17.6875, "y": 8.4375, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [69, 70, 71], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[6.8125, 16.25], [13.5, 16.1875], [17.6875, 8.4375]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 69, "b": 70}
+{"op": "plane.add", "id": "plane", "point": 72, "x": 11.828125, "y": 16.203125, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 70, "b": 71}
+{"op": "plane.add", "id": "plane", "point": 73, "x": 16.640625, "y": 10.375, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [72, 73], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[11.828125, 16.203125], [16.640625, 10.375]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 72, "b": 73}
+{"op": "plane.add", "id": "plane", "point": 74, "x": 15.4375, "y": 11.83203125, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [74], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [65, 66, 67, 68, 69, 70, 71, 72, 73, 74]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 15.4375, "y": 11.83203125}
+{"op": "var", "name": "t", "value": 0.875}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 75, "x": 2.75, "y": 14.25, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 76, "x": 9.125, "y": 17.75, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 77, "x": 16.125, "y": 15.375, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 78, "x": 18.75, "y": 4.5, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [75, 76, 77, 78], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[2.75, 14.25], [9.125, 17.75], [16.125, 15.375], [18.75, 4.5]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 75, "b": 76}
+{"op": "plane.add", "id": "plane", "point": 79, "x": 8.328125, "y": 17.3125, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 76, "b": 77}
+{"op": "plane.add", "id": "plane", "point": 80, "x": 15.25, "y": 15.671875, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 77, "b": 78}
+{"op": "plane.add", "id": "plane", "point": 81, "x": 18.421875, "y": 5.859375, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [79, 80, 81], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[8.328125, 17.3125], [15.25, 15.671875], [18.421875, 5.859375]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 79, "b": 80}
+{"op": "plane.add", "id": "plane", "point": 82, "x": 14.384765625, "y": 15.876953125, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 80, "b": 81}
+{"op": "plane.add", "id": "plane", "point": 83, "x": 18.025390625, "y": 7.0859375, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [82, 83], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[14.384765625, 15.876953125], [18.025390625, 7.0859375]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 82, "b": 83}
+{"op": "plane.add", "id": "plane", "point": 84, "x": 17.5703125, "y": 8.184814453125, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [84], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [75, 76, 77, 78, 79, 80, 81, 82, 83, 84]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 17.5703125, "y": 8.184814453125}
+{"op": "var", "name": "t", "value": 1.0}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 85, "x": 3.0, "y": 16.0, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 86, "x": 10.0, "y": 18.0, "label": "Q1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.add", "id": "plane", "point": 87, "x": 17.0, "y": 15.0, "label": "Q2", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 88, "x": 19.0, "y": 3.0, "label": "Q3", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [85, 86, 87, 88], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[3.0, 16.0], [10.0, 18.0], [17.0, 15.0], [19.0, 3.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 85, "b": 86}
+{"op": "plane.add", "id": "plane", "point": 89, "x": 10.0, "y": 18.0, "label": "R0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 86, "b": 87}
+{"op": "plane.add", "id": "plane", "point": 90, "x": 17.0, "y": 15.0, "label": "R1", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 87, "b": 88}
+{"op": "plane.add", "id": "plane", "point": 91, "x": 19.0, "y": 3.0, "label": "R2", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [89, 90, 91], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [[10.0, 18.0], [17.0, 15.0], [19.0, 3.0]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 89, "b": 90}
+{"op": "plane.add", "id": "plane", "point": 92, "x": 17.0, "y": 15.0, "label": "S0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 90, "b": 91}
+{"op": "plane.add", "id": "plane", "point": 93, "x": 19.0, "y": 3.0, "label": "S1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [92, 93], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [[17.0, 15.0], [19.0, 3.0]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 92, "b": 93}
+{"op": "plane.add", "id": "plane", "point": 94, "x": 19.0, "y": 3.0, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [94], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [85, 86, 87, 88, 89, 90, 91, 92, 93, 94]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "level 3", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 19.0, "y": 3.0}

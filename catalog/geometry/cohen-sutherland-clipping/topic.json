@@ -1,0 +1,37 @@
+{
+  "id": "geometry/cohen-sutherland-clipping",
+  "title": "Cohen-Sutherland line clipping",
+  "module": "K",
+  "tier": 2,
+  "summary": "Cut a line segment down to the part inside a rectangle: four-bit outcodes accept or reject most segments at once, and the rest are clipped one window edge at a time.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(1)",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "trivial-cases",
+      "title": "Inside, above, to the left: no clipping needed"
+    },
+    {
+      "id": "one-end-outside",
+      "title": "One end outside"
+    },
+    {
+      "id": "both-ends-outside",
+      "title": "Both ends outside, crossing the window"
+    },
+    {
+      "id": "corner-regions",
+      "title": "Ends in corner regions: two misses and a hit"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/cohen_sutherland_clipping.py",
+    "cpp": "impl/cpp/topics/geometry/cohen_sutherland_clipping.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/CohenSutherlandClipping.cs",
+    "java": "impl/java/src/main/java/topics/geometry/CohenSutherlandClipping.java"
+  }
+}

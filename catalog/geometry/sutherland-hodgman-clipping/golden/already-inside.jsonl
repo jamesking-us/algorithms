@@ -1,0 +1,117 @@
+{"trace": 1, "topic": "geometry/sutherland-hodgman-clipping", "input": "already-inside"}
+{"op": "legend", "state": "target", "name": "Window"}
+{"op": "legend", "state": "pivot", "name": "Clip line"}
+{"op": "legend", "state": "active", "name": "Polygon"}
+{"op": "legend", "state": "tree", "name": "Output of this pass"}
+{"op": "legend", "state": "done", "name": "Inside"}
+{"op": "legend", "state": "rejected", "name": "Outside"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "plane", "name": "window", "points": [[3.0, 3.0], [17.0, 3.0], [17.0, 17.0], [3.0, 17.0]], "closed": true, "state": "target"}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 6.0, "y": 5.0, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 14.0, "y": 7.0, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 12.0, "y": 14.0, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 8.0, "y": 11.0, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 5.0, "y": 13.0, "label": "E", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[6.0, 5.0], [14.0, 7.0], [12.0, 14.0], [8.0, 11.0], [5.0, 13.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [[-1397.0, 3.0], [1417.0, 3.0]], "closed": false, "state": "pivot"}
+{"op": "var", "name": "input", "value": "A B C D E"}
+{"op": "var", "name": "output", "value": "(empty)"}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 0}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [[6.0, 5.0]], "closed": false, "state": "tree"}
+{"op": "var", "name": "output", "value": "A"}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 14.0, "y": 7.0}
+{"op": "var", "name": "output", "value": "A B"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 12.0, "y": 14.0}
+{"op": "var", "name": "output", "value": "A B C"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 8.0, "y": 11.0}
+{"op": "var", "name": "output", "value": "A B C D"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 5.0, "y": 13.0}
+{"op": "var", "name": "output", "value": "A B C D E"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[6.0, 5.0], [14.0, 7.0], [12.0, 14.0], [8.0, 11.0], [5.0, 13.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [[17.0, -1397.0], [17.0, 1417.0]], "closed": false, "state": "pivot"}
+{"op": "var", "name": "input", "value": "A B C D E"}
+{"op": "var", "name": "output", "value": "(empty)"}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 0}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [[6.0, 5.0]], "closed": false, "state": "tree"}
+{"op": "var", "name": "output", "value": "A"}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 14.0, "y": 7.0}
+{"op": "var", "name": "output", "value": "A B"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 12.0, "y": 14.0}
+{"op": "var", "name": "output", "value": "A B C"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 8.0, "y": 11.0}
+{"op": "var", "name": "output", "value": "A B C D"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 5.0, "y": 13.0}
+{"op": "var", "name": "output", "value": "A B C D E"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[6.0, 5.0], [14.0, 7.0], [12.0, 14.0], [8.0, 11.0], [5.0, 13.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [[1417.0, 17.0], [-1397.0, 17.0]], "closed": false, "state": "pivot"}
+{"op": "var", "name": "input", "value": "A B C D E"}
+{"op": "var", "name": "output", "value": "(empty)"}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 0}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [[6.0, 5.0]], "closed": false, "state": "tree"}
+{"op": "var", "name": "output", "value": "A"}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 14.0, "y": 7.0}
+{"op": "var", "name": "output", "value": "A B"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 12.0, "y": 14.0}
+{"op": "var", "name": "output", "value": "A B C"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 8.0, "y": 11.0}
+{"op": "var", "name": "output", "value": "A B C D"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 5.0, "y": 13.0}
+{"op": "var", "name": "output", "value": "A B C D E"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[6.0, 5.0], [14.0, 7.0], [12.0, 14.0], [8.0, 11.0], [5.0, 13.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [[3.0, 1417.0], [3.0, -1397.0]], "closed": false, "state": "pivot"}
+{"op": "var", "name": "input", "value": "A B C D E"}
+{"op": "var", "name": "output", "value": "(empty)"}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 0}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [[6.0, 5.0]], "closed": false, "state": "tree"}
+{"op": "var", "name": "output", "value": "A"}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 14.0, "y": 7.0}
+{"op": "var", "name": "output", "value": "A B"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 12.0, "y": 14.0}
+{"op": "var", "name": "output", "value": "A B C"}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 3}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 8.0, "y": 11.0}
+{"op": "var", "name": "output", "value": "A B C D"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "done"}
+{"op": "plane.extend", "id": "plane", "name": "output", "x": 5.0, "y": 13.0}
+{"op": "var", "name": "output", "value": "A B C D E"}
+{"op": "plane.path", "id": "plane", "name": "output", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[6.0, 5.0], [14.0, 7.0], [12.0, 14.0], [8.0, 11.0], [5.0, 13.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[6.0, 5.0], [14.0, 7.0], [12.0, 14.0], [8.0, 11.0], [5.0, 13.0]], "closed": true, "state": "done"}

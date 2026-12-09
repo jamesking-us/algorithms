@@ -1,0 +1,248 @@
+{"trace": 1, "topic": "geometry/scanline-fill", "input": "crown"}
+{"op": "legend", "state": "target", "name": "Corner"}
+{"op": "legend", "state": "done", "name": "Filled"}
+{"op": "legend", "state": "active", "name": "Span ends"}
+{"op": "legend", "state": "rejected", "name": "Finished"}
+{"op": "grid.new", "id": "pixels", "rows": 11, "cols": 13, "walls": [], "values": null, "row_labels": ["10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "0"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 1, "state": "target"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 11, "state": "target"}
+{"op": "grid.mark", "id": "pixels", "r": 1, "c": 11, "state": "target"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 8, "state": "target"}
+{"op": "grid.mark", "id": "pixels", "r": 1, "c": 6, "state": "target"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 4, "state": "target"}
+{"op": "grid.mark", "id": "pixels", "r": 1, "c": 1, "state": "target"}
+{"op": "buckets.new", "id": "edge table", "count": 8, "labels": ["y=1", "y=2", "y=3", "y=4", "y=5", "y=6", "y=7", "y=8"]}
+{"op": "grid.new", "id": "active edges", "rows": 6, "cols": 3, "walls": [], "values": null, "row_labels": ["BC", "CD", "DE", "EF", "FG", "GA"], "col_labels": ["x", "dx/dy", "y max"]}
+{"op": "buckets.put", "id": "edge table", "bucket": 0, "key": 1, "value": null, "label": "BC"}
+{"op": "buckets.put", "id": "edge table", "bucket": 3, "key": 2, "value": null, "label": "CD"}
+{"op": "buckets.put", "id": "edge table", "bucket": 3, "key": 3, "value": null, "label": "DE"}
+{"op": "buckets.put", "id": "edge table", "bucket": 3, "key": 4, "value": null, "label": "EF"}
+{"op": "buckets.put", "id": "edge table", "bucket": 3, "key": 5, "value": null, "label": "FG"}
+{"op": "buckets.put", "id": "edge table", "bucket": 0, "key": 6, "value": null, "label": "GA"}
+{"op": "var", "name": "y", "value": 1}
+{"op": "buckets.remove", "id": "edge table", "bucket": 0, "i": 0}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 2, "value": 9}
+{"op": "buckets.remove", "id": "edge table", "bucket": 0, "i": 0}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 2, "value": 9}
+{"op": "var", "name": "active edges", "value": "GA BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 9, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "var", "name": "y", "value": 2}
+{"op": "var", "name": "active edges", "value": "GA BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 8, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "var", "name": "y", "value": 3}
+{"op": "var", "name": "active edges", "value": "GA BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 7, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "var", "name": "y", "value": 4}
+{"op": "buckets.remove", "id": "edge table", "bucket": 3, "i": 0}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 0, "value": 8.0}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 1, "value": 0.6}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 2, "value": 9}
+{"op": "buckets.remove", "id": "edge table", "bucket": 3, "i": 0}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 0, "value": 8.0}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 1, "value": -0.4}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 2, "value": 9}
+{"op": "buckets.remove", "id": "edge table", "bucket": 3, "i": 0}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 0, "value": 4.0}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 1, "value": 0.4}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 2, "value": 9}
+{"op": "buckets.remove", "id": "edge table", "bucket": 3, "i": 0}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 0, "value": 4.0}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 1, "value": -0.6}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 2, "value": 9}
+{"op": "var", "name": "active edges", "value": "GA FG EF DE CD BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 8, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 6, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 0, "value": 3.4}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 0, "value": 4.4}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 0, "value": 7.6}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 0, "value": 8.6}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "var", "name": "y", "value": 5}
+{"op": "var", "name": "active edges", "value": "GA FG EF DE CD BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 9, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 5, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 0, "value": 2.8}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 0, "value": 4.8}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 0, "value": 7.2}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 0, "value": 9.2}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "var", "name": "y", "value": 6}
+{"op": "var", "name": "active edges", "value": "GA FG EF DE CD BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 4, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 4, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 4, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 4, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 4, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 4, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 0, "value": 2.2}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 0, "value": 5.2}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 0, "value": 6.8}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 0, "value": 9.8}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "var", "name": "y", "value": 7}
+{"op": "var", "name": "active edges", "value": "GA FG EF DE CD BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 3, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "pixels", "r": 3, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 3, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 3, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 0, "value": 1.6}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 0, "value": 5.6}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 0, "value": 6.4}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 0, "value": 10.4}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": 11.0}
+{"op": "var", "name": "y", "value": 8}
+{"op": "var", "name": "active edges", "value": "GA FG EF DE CD BC"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "pixels", "r": 2, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 0, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 1, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 5, "c": 2, "value": null}
+{"op": "grid.mark", "id": "active edges", "r": 5, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 0, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 1, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 4, "c": 2, "value": null}
+{"op": "grid.mark", "id": "active edges", "r": 4, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 0, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 1, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 3, "c": 2, "value": null}
+{"op": "grid.mark", "id": "active edges", "r": 3, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 1, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 2, "c": 2, "value": null}
+{"op": "grid.mark", "id": "active edges", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 1, "c": 2, "value": null}
+{"op": "grid.mark", "id": "active edges", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "active edges", "r": 0, "c": 2, "value": null}
+{"op": "grid.mark", "id": "active edges", "r": 0, "c": 0, "state": "rejected"}
+{"op": "var", "name": "filled", "value": 60}
