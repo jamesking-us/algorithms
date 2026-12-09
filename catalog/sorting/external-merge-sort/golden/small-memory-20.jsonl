@@ -1,0 +1,491 @@
+{"trace": 1, "topic": "sorting/external-merge-sort", "input": "small-memory-20"}
+{"op": "array.new", "id": "disk A", "values": [41, 7, 88, 23, 64, 15, 97, 52, 30, 76, 3, 59, 84, 19, 46, 70, 11, 93, 35, 62]}
+{"op": "array.new", "id": "disk B", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.new", "id": "memory", "values": [0, 0, 0, 0]}
+{"op": "array.extent", "id": "disk B", "size": 0, "capacity": 20}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "var", "name": "passes", "value": 1}
+{"op": "note", "text": "Pass 1: read the input one memory-load at a time, sort it, and write it back as a run"}
+{"op": "array.range", "id": "disk A", "name": "chunk", "lo": 0, "hi": 3}
+{"op": "array.get", "id": "disk A", "i": 0}
+{"op": "array.set", "id": "memory", "i": 0, "value": 41}
+{"op": "array.get", "id": "disk A", "i": 1}
+{"op": "array.set", "id": "memory", "i": 1, "value": 7}
+{"op": "array.get", "id": "disk A", "i": 2}
+{"op": "array.set", "id": "memory", "i": 2, "value": 88}
+{"op": "array.get", "id": "disk A", "i": 3}
+{"op": "array.set", "id": "memory", "i": 3, "value": 23}
+{"op": "var", "name": "disk I/O", "value": "4 read, 0 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.swap", "id": "memory", "i": 0, "j": 1}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.compare", "id": "memory", "i": 3, "j": 2}
+{"op": "array.swap", "id": "memory", "i": 2, "j": 3}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.swap", "id": "memory", "i": 1, "j": 2}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "disk A", "i": 0, "value": 7}
+{"op": "array.set", "id": "disk A", "i": 1, "value": 23}
+{"op": "array.set", "id": "disk A", "i": 2, "value": 41}
+{"op": "array.set", "id": "disk A", "i": 3, "value": 88}
+{"op": "var", "name": "disk I/O", "value": "4 read, 4 written"}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.range", "id": "disk A", "name": "1st run", "lo": 0, "hi": 3}
+{"op": "array.range", "id": "disk A", "name": "chunk", "lo": 4, "hi": 7}
+{"op": "array.get", "id": "disk A", "i": 4}
+{"op": "array.set", "id": "memory", "i": 0, "value": 64}
+{"op": "array.get", "id": "disk A", "i": 5}
+{"op": "array.set", "id": "memory", "i": 1, "value": 15}
+{"op": "array.get", "id": "disk A", "i": 6}
+{"op": "array.set", "id": "memory", "i": 2, "value": 97}
+{"op": "array.get", "id": "disk A", "i": 7}
+{"op": "array.set", "id": "memory", "i": 3, "value": 52}
+{"op": "var", "name": "disk I/O", "value": "8 read, 4 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.swap", "id": "memory", "i": 0, "j": 1}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.compare", "id": "memory", "i": 3, "j": 2}
+{"op": "array.swap", "id": "memory", "i": 2, "j": 3}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.swap", "id": "memory", "i": 1, "j": 2}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "disk A", "i": 4, "value": 15}
+{"op": "array.set", "id": "disk A", "i": 5, "value": 52}
+{"op": "array.set", "id": "disk A", "i": 6, "value": 64}
+{"op": "array.set", "id": "disk A", "i": 7, "value": 97}
+{"op": "var", "name": "disk I/O", "value": "8 read, 8 written"}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.range", "id": "disk A", "name": "2nd run", "lo": 4, "hi": 7}
+{"op": "array.range", "id": "disk A", "name": "chunk", "lo": 8, "hi": 11}
+{"op": "array.get", "id": "disk A", "i": 8}
+{"op": "array.set", "id": "memory", "i": 0, "value": 30}
+{"op": "array.get", "id": "disk A", "i": 9}
+{"op": "array.set", "id": "memory", "i": 1, "value": 76}
+{"op": "array.get", "id": "disk A", "i": 10}
+{"op": "array.set", "id": "memory", "i": 2, "value": 3}
+{"op": "array.get", "id": "disk A", "i": 11}
+{"op": "array.set", "id": "memory", "i": 3, "value": 59}
+{"op": "var", "name": "disk I/O", "value": "12 read, 8 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.swap", "id": "memory", "i": 1, "j": 2}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.swap", "id": "memory", "i": 0, "j": 1}
+{"op": "array.compare", "id": "memory", "i": 3, "j": 2}
+{"op": "array.swap", "id": "memory", "i": 2, "j": 3}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.set", "id": "disk A", "i": 8, "value": 3}
+{"op": "array.set", "id": "disk A", "i": 9, "value": 30}
+{"op": "array.set", "id": "disk A", "i": 10, "value": 59}
+{"op": "array.set", "id": "disk A", "i": 11, "value": 76}
+{"op": "var", "name": "disk I/O", "value": "12 read, 12 written"}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.range", "id": "disk A", "name": "3rd run", "lo": 8, "hi": 11}
+{"op": "array.range", "id": "disk A", "name": "chunk", "lo": 12, "hi": 15}
+{"op": "array.get", "id": "disk A", "i": 12}
+{"op": "array.set", "id": "memory", "i": 0, "value": 84}
+{"op": "array.get", "id": "disk A", "i": 13}
+{"op": "array.set", "id": "memory", "i": 1, "value": 19}
+{"op": "array.get", "id": "disk A", "i": 14}
+{"op": "array.set", "id": "memory", "i": 2, "value": 46}
+{"op": "array.get", "id": "disk A", "i": 15}
+{"op": "array.set", "id": "memory", "i": 3, "value": 70}
+{"op": "var", "name": "disk I/O", "value": "16 read, 12 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.swap", "id": "memory", "i": 0, "j": 1}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.swap", "id": "memory", "i": 1, "j": 2}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 3, "j": 2}
+{"op": "array.swap", "id": "memory", "i": 2, "j": 3}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.set", "id": "disk A", "i": 12, "value": 19}
+{"op": "array.set", "id": "disk A", "i": 13, "value": 46}
+{"op": "array.set", "id": "disk A", "i": 14, "value": 70}
+{"op": "array.set", "id": "disk A", "i": 15, "value": 84}
+{"op": "var", "name": "disk I/O", "value": "16 read, 16 written"}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.range", "id": "disk A", "name": "4th run", "lo": 12, "hi": 15}
+{"op": "array.range", "id": "disk A", "name": "chunk", "lo": 16, "hi": 19}
+{"op": "array.get", "id": "disk A", "i": 16}
+{"op": "array.set", "id": "memory", "i": 0, "value": 11}
+{"op": "array.get", "id": "disk A", "i": 17}
+{"op": "array.set", "id": "memory", "i": 1, "value": 93}
+{"op": "array.get", "id": "disk A", "i": 18}
+{"op": "array.set", "id": "memory", "i": 2, "value": 35}
+{"op": "array.get", "id": "disk A", "i": 19}
+{"op": "array.set", "id": "memory", "i": 3, "value": 62}
+{"op": "var", "name": "disk I/O", "value": "20 read, 16 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.swap", "id": "memory", "i": 1, "j": 2}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 3, "j": 2}
+{"op": "array.swap", "id": "memory", "i": 2, "j": 3}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.set", "id": "disk A", "i": 16, "value": 11}
+{"op": "array.set", "id": "disk A", "i": 17, "value": 35}
+{"op": "array.set", "id": "disk A", "i": 18, "value": 62}
+{"op": "array.set", "id": "disk A", "i": 19, "value": 93}
+{"op": "var", "name": "disk I/O", "value": "20 read, 20 written"}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.range", "id": "disk A", "name": "5th run", "lo": 16, "hi": 19}
+{"op": "array.range", "id": "disk A", "name": "chunk", "lo": 0, "hi": -1}
+{"op": "var", "name": "passes", "value": 2}
+{"op": "note", "text": "Pass 2: merge the runs 3 at a time onto disk B"}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 0, "hi": 11}
+{"op": "array.range", "id": "memory", "name": "fronts", "lo": 0, "hi": 2}
+{"op": "array.range", "id": "memory", "name": "output buffer", "lo": 3, "hi": 3}
+{"op": "array.get", "id": "disk A", "i": 0}
+{"op": "array.set", "id": "memory", "i": 0, "value": 7}
+{"op": "array.range", "id": "disk A", "name": "1st run", "lo": 1, "hi": 3}
+{"op": "array.get", "id": "disk A", "i": 4}
+{"op": "array.set", "id": "memory", "i": 1, "value": 15}
+{"op": "array.range", "id": "disk A", "name": "2nd run", "lo": 5, "hi": 7}
+{"op": "array.get", "id": "disk A", "i": 8}
+{"op": "array.set", "id": "memory", "i": 2, "value": 3}
+{"op": "array.range", "id": "disk A", "name": "3rd run", "lo": 9, "hi": 11}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 3}
+{"op": "array.get", "id": "disk A", "i": 9}
+{"op": "array.set", "id": "memory", "i": 2, "value": 30}
+{"op": "array.range", "id": "disk A", "name": "3rd run", "lo": 10, "hi": 11}
+{"op": "array.set", "id": "disk B", "i": 0, "value": 3}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "24 read, 21 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 7}
+{"op": "array.get", "id": "disk A", "i": 1}
+{"op": "array.set", "id": "memory", "i": 0, "value": 23}
+{"op": "array.range", "id": "disk A", "name": "1st run", "lo": 2, "hi": 3}
+{"op": "array.set", "id": "disk B", "i": 1, "value": 7}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "25 read, 22 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.set", "id": "memory", "i": 3, "value": 15}
+{"op": "array.get", "id": "disk A", "i": 5}
+{"op": "array.set", "id": "memory", "i": 1, "value": 52}
+{"op": "array.range", "id": "disk A", "name": "2nd run", "lo": 6, "hi": 7}
+{"op": "array.set", "id": "disk B", "i": 2, "value": 15}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "26 read, 23 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 23}
+{"op": "array.get", "id": "disk A", "i": 2}
+{"op": "array.set", "id": "memory", "i": 0, "value": 41}
+{"op": "array.range", "id": "disk A", "name": "1st run", "lo": 3, "hi": 3}
+{"op": "array.set", "id": "disk B", "i": 3, "value": 23}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "27 read, 24 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 30}
+{"op": "array.get", "id": "disk A", "i": 10}
+{"op": "array.set", "id": "memory", "i": 2, "value": 59}
+{"op": "array.range", "id": "disk A", "name": "3rd run", "lo": 11, "hi": 11}
+{"op": "array.set", "id": "disk B", "i": 4, "value": 30}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "28 read, 25 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 41}
+{"op": "array.get", "id": "disk A", "i": 3}
+{"op": "array.set", "id": "memory", "i": 0, "value": 88}
+{"op": "array.range", "id": "disk A", "name": "1st run", "lo": 4, "hi": 3}
+{"op": "array.set", "id": "disk B", "i": 5, "value": 41}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "29 read, 26 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.set", "id": "memory", "i": 3, "value": 52}
+{"op": "array.get", "id": "disk A", "i": 6}
+{"op": "array.set", "id": "memory", "i": 1, "value": 64}
+{"op": "array.range", "id": "disk A", "name": "2nd run", "lo": 7, "hi": 7}
+{"op": "array.set", "id": "disk B", "i": 6, "value": 52}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "30 read, 27 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.set", "id": "memory", "i": 3, "value": 59}
+{"op": "array.get", "id": "disk A", "i": 11}
+{"op": "array.set", "id": "memory", "i": 2, "value": 76}
+{"op": "array.range", "id": "disk A", "name": "3rd run", "lo": 12, "hi": 11}
+{"op": "array.set", "id": "disk B", "i": 7, "value": 59}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "31 read, 28 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 1}
+{"op": "array.set", "id": "memory", "i": 3, "value": 64}
+{"op": "array.get", "id": "disk A", "i": 7}
+{"op": "array.set", "id": "memory", "i": 1, "value": 97}
+{"op": "array.range", "id": "disk A", "name": "2nd run", "lo": 8, "hi": 7}
+{"op": "array.set", "id": "disk B", "i": 8, "value": 64}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "32 read, 29 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.compare", "id": "memory", "i": 2, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 76}
+{"op": "array.mark", "id": "memory", "i": 2, "state": "rejected"}
+{"op": "array.set", "id": "disk B", "i": 9, "value": 76}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "32 read, 30 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 88}
+{"op": "array.mark", "id": "memory", "i": 0, "state": "rejected"}
+{"op": "array.set", "id": "disk B", "i": 10, "value": 88}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "32 read, 31 written"}
+{"op": "array.set", "id": "memory", "i": 3, "value": 97}
+{"op": "array.mark", "id": "memory", "i": 1, "state": "rejected"}
+{"op": "array.set", "id": "disk B", "i": 11, "value": 97}
+{"op": "array.extent", "id": "memory", "size": 3, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "32 read, 32 written"}
+{"op": "array.mark", "id": "memory", "i": 0, "state": "idle"}
+{"op": "array.mark", "id": "memory", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "memory", "i": 2, "state": "idle"}
+{"op": "array.range", "id": "memory", "name": "fronts", "lo": 0, "hi": -1}
+{"op": "array.range", "id": "memory", "name": "output buffer", "lo": 0, "hi": -1}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 12, "hi": 19}
+{"op": "array.range", "id": "memory", "name": "fronts", "lo": 0, "hi": 1}
+{"op": "array.range", "id": "memory", "name": "output buffer", "lo": 2, "hi": 3}
+{"op": "array.get", "id": "disk A", "i": 12}
+{"op": "array.set", "id": "memory", "i": 0, "value": 19}
+{"op": "array.range", "id": "disk A", "name": "4th run", "lo": 13, "hi": 15}
+{"op": "array.get", "id": "disk A", "i": 16}
+{"op": "array.set", "id": "memory", "i": 1, "value": 11}
+{"op": "array.range", "id": "disk A", "name": "5th run", "lo": 17, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 11}
+{"op": "array.get", "id": "disk A", "i": 17}
+{"op": "array.set", "id": "memory", "i": 1, "value": 35}
+{"op": "array.range", "id": "disk A", "name": "5th run", "lo": 18, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 19}
+{"op": "array.get", "id": "disk A", "i": 13}
+{"op": "array.set", "id": "memory", "i": 0, "value": 46}
+{"op": "array.range", "id": "disk A", "name": "4th run", "lo": 14, "hi": 15}
+{"op": "array.set", "id": "disk B", "i": 12, "value": 11}
+{"op": "array.set", "id": "disk B", "i": 13, "value": 19}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "36 read, 34 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 35}
+{"op": "array.get", "id": "disk A", "i": 18}
+{"op": "array.set", "id": "memory", "i": 1, "value": 62}
+{"op": "array.range", "id": "disk A", "name": "5th run", "lo": 19, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 46}
+{"op": "array.get", "id": "disk A", "i": 14}
+{"op": "array.set", "id": "memory", "i": 0, "value": 70}
+{"op": "array.range", "id": "disk A", "name": "4th run", "lo": 15, "hi": 15}
+{"op": "array.set", "id": "disk B", "i": 14, "value": 35}
+{"op": "array.set", "id": "disk B", "i": 15, "value": 46}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "38 read, 36 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 62}
+{"op": "array.get", "id": "disk A", "i": 19}
+{"op": "array.set", "id": "memory", "i": 1, "value": 93}
+{"op": "array.range", "id": "disk A", "name": "5th run", "lo": 20, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 70}
+{"op": "array.get", "id": "disk A", "i": 15}
+{"op": "array.set", "id": "memory", "i": 0, "value": 84}
+{"op": "array.range", "id": "disk A", "name": "4th run", "lo": 16, "hi": 15}
+{"op": "array.set", "id": "disk B", "i": 16, "value": 62}
+{"op": "array.set", "id": "disk B", "i": 17, "value": 70}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "40 read, 38 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 84}
+{"op": "array.mark", "id": "memory", "i": 0, "state": "rejected"}
+{"op": "array.set", "id": "memory", "i": 3, "value": 93}
+{"op": "array.mark", "id": "memory", "i": 1, "state": "rejected"}
+{"op": "array.set", "id": "disk B", "i": 18, "value": 84}
+{"op": "array.set", "id": "disk B", "i": 19, "value": 93}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "40 read, 40 written"}
+{"op": "array.mark", "id": "memory", "i": 0, "state": "idle"}
+{"op": "array.mark", "id": "memory", "i": 1, "state": "idle"}
+{"op": "array.range", "id": "memory", "name": "fronts", "lo": 0, "hi": -1}
+{"op": "array.range", "id": "memory", "name": "output buffer", "lo": 0, "hi": -1}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.extent", "id": "disk A", "size": 0, "capacity": 20}
+{"op": "var", "name": "passes", "value": 3}
+{"op": "note", "text": "Pass 3: merge the runs 3 at a time onto disk A"}
+{"op": "array.range", "id": "disk A", "name": "1st run", "lo": 0, "hi": 19}
+{"op": "array.range", "id": "memory", "name": "fronts", "lo": 0, "hi": 1}
+{"op": "array.range", "id": "memory", "name": "output buffer", "lo": 2, "hi": 3}
+{"op": "array.get", "id": "disk B", "i": 0}
+{"op": "array.set", "id": "memory", "i": 0, "value": 3}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 1, "hi": 11}
+{"op": "array.get", "id": "disk B", "i": 12}
+{"op": "array.set", "id": "memory", "i": 1, "value": 11}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 13, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 3}
+{"op": "array.get", "id": "disk B", "i": 1}
+{"op": "array.set", "id": "memory", "i": 0, "value": 7}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 2, "hi": 11}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 7}
+{"op": "array.get", "id": "disk B", "i": 2}
+{"op": "array.set", "id": "memory", "i": 0, "value": 15}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 3, "hi": 11}
+{"op": "array.set", "id": "disk A", "i": 0, "value": 3}
+{"op": "array.set", "id": "disk A", "i": 1, "value": 7}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "44 read, 42 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 11}
+{"op": "array.get", "id": "disk B", "i": 13}
+{"op": "array.set", "id": "memory", "i": 1, "value": 19}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 14, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 15}
+{"op": "array.get", "id": "disk B", "i": 3}
+{"op": "array.set", "id": "memory", "i": 0, "value": 23}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 4, "hi": 11}
+{"op": "array.set", "id": "disk A", "i": 2, "value": 11}
+{"op": "array.set", "id": "disk A", "i": 3, "value": 15}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "46 read, 44 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 19}
+{"op": "array.get", "id": "disk B", "i": 14}
+{"op": "array.set", "id": "memory", "i": 1, "value": 35}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 15, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 23}
+{"op": "array.get", "id": "disk B", "i": 4}
+{"op": "array.set", "id": "memory", "i": 0, "value": 30}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 5, "hi": 11}
+{"op": "array.set", "id": "disk A", "i": 4, "value": 19}
+{"op": "array.set", "id": "disk A", "i": 5, "value": 23}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "48 read, 46 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 30}
+{"op": "array.get", "id": "disk B", "i": 5}
+{"op": "array.set", "id": "memory", "i": 0, "value": 41}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 6, "hi": 11}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 35}
+{"op": "array.get", "id": "disk B", "i": 15}
+{"op": "array.set", "id": "memory", "i": 1, "value": 46}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 16, "hi": 19}
+{"op": "array.set", "id": "disk A", "i": 6, "value": 30}
+{"op": "array.set", "id": "disk A", "i": 7, "value": 35}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "50 read, 48 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 41}
+{"op": "array.get", "id": "disk B", "i": 6}
+{"op": "array.set", "id": "memory", "i": 0, "value": 52}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 7, "hi": 11}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 46}
+{"op": "array.get", "id": "disk B", "i": 16}
+{"op": "array.set", "id": "memory", "i": 1, "value": 62}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 17, "hi": 19}
+{"op": "array.set", "id": "disk A", "i": 8, "value": 41}
+{"op": "array.set", "id": "disk A", "i": 9, "value": 46}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "52 read, 50 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 52}
+{"op": "array.get", "id": "disk B", "i": 7}
+{"op": "array.set", "id": "memory", "i": 0, "value": 59}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 8, "hi": 11}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 59}
+{"op": "array.get", "id": "disk B", "i": 8}
+{"op": "array.set", "id": "memory", "i": 0, "value": 64}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 9, "hi": 11}
+{"op": "array.set", "id": "disk A", "i": 10, "value": 52}
+{"op": "array.set", "id": "disk A", "i": 11, "value": 59}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "54 read, 52 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 62}
+{"op": "array.get", "id": "disk B", "i": 17}
+{"op": "array.set", "id": "memory", "i": 1, "value": 70}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 18, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 64}
+{"op": "array.get", "id": "disk B", "i": 9}
+{"op": "array.set", "id": "memory", "i": 0, "value": 76}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 10, "hi": 11}
+{"op": "array.set", "id": "disk A", "i": 12, "value": 62}
+{"op": "array.set", "id": "disk A", "i": 13, "value": 64}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "56 read, 54 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 70}
+{"op": "array.get", "id": "disk B", "i": 18}
+{"op": "array.set", "id": "memory", "i": 1, "value": 84}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 19, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 76}
+{"op": "array.get", "id": "disk B", "i": 10}
+{"op": "array.set", "id": "memory", "i": 0, "value": 88}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 11, "hi": 11}
+{"op": "array.set", "id": "disk A", "i": 14, "value": 70}
+{"op": "array.set", "id": "disk A", "i": 15, "value": 76}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "58 read, 56 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 84}
+{"op": "array.get", "id": "disk B", "i": 19}
+{"op": "array.set", "id": "memory", "i": 1, "value": 93}
+{"op": "array.range", "id": "disk B", "name": "2nd run", "lo": 20, "hi": 19}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 3, "value": 88}
+{"op": "array.get", "id": "disk B", "i": 11}
+{"op": "array.set", "id": "memory", "i": 0, "value": 97}
+{"op": "array.range", "id": "disk B", "name": "1st run", "lo": 12, "hi": 11}
+{"op": "array.set", "id": "disk A", "i": 16, "value": 84}
+{"op": "array.set", "id": "disk A", "i": 17, "value": 88}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "60 read, 58 written"}
+{"op": "array.compare", "id": "memory", "i": 1, "j": 0}
+{"op": "array.set", "id": "memory", "i": 2, "value": 93}
+{"op": "array.mark", "id": "memory", "i": 1, "state": "rejected"}
+{"op": "array.set", "id": "memory", "i": 3, "value": 97}
+{"op": "array.mark", "id": "memory", "i": 0, "state": "rejected"}
+{"op": "array.set", "id": "disk A", "i": 18, "value": 93}
+{"op": "array.set", "id": "disk A", "i": 19, "value": 97}
+{"op": "array.extent", "id": "memory", "size": 2, "capacity": 4}
+{"op": "var", "name": "disk I/O", "value": "60 read, 60 written"}
+{"op": "array.mark", "id": "memory", "i": 0, "state": "idle"}
+{"op": "array.mark", "id": "memory", "i": 1, "state": "idle"}
+{"op": "array.range", "id": "memory", "name": "fronts", "lo": 0, "hi": -1}
+{"op": "array.range", "id": "memory", "name": "output buffer", "lo": 0, "hi": -1}
+{"op": "array.extent", "id": "memory", "size": 0, "capacity": 4}
+{"op": "array.extent", "id": "disk B", "size": 0, "capacity": 20}
+{"op": "array.range", "id": "disk A", "name": "1st run", "lo": 0, "hi": -1}
+{"op": "array.mark", "id": "disk A", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 4, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 5, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 6, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 7, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 8, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 9, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 10, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 11, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 12, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 13, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 14, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 15, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 16, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 17, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 18, "state": "done"}
+{"op": "array.mark", "id": "disk A", "i": 19, "state": "done"}

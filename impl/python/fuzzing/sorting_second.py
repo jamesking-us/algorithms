@@ -36,3 +36,17 @@ def values_for_introsort(prng: Prng) -> dict:
             values[prng.next_int(len(values))] = prng.next_int(100)
         return {"values": values}
     return {"values": shaped_values(prng, prng.next_int(32))}
+
+
+@generator("sorting/external-merge-sort")
+def values_memory_and_fan_in(prng: Prng) -> dict:
+    """Memory for 3 to 7 values and any fan-in it allows: from a single run to four merge passes."""
+    memory = 3 + prng.next_int(5)
+    fan_in = 2 + prng.next_int(memory - 2)
+    return {"values": shaped_values(prng, prng.next_int(30)), "memory": memory, "fan_in": fan_in}
+
+
+@generator("sorting/bitonic-sort")
+def power_of_two_values(prng: Prng) -> dict:
+    """1, 2, 4, 8, 16 or 32 values: the network is defined for powers of two."""
+    return {"values": shaped_values(prng, 1 << prng.next_int(6))}

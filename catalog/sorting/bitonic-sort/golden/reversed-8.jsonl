@@ -1,0 +1,60 @@
+{"trace": 1, "topic": "sorting/bitonic-sort", "input": "reversed-8"}
+{"op": "array.new", "id": "a", "values": [92, 84, 63, 48, 41, 27, 18, 5]}
+{"op": "var", "name": "comparators", "value": 24}
+{"op": "note", "text": "Stage 1: merge bitonic sequences of length 2, into rising and falling order in turn"}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 0, "hi": 1}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 1}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 2, "hi": 3}
+{"op": "array.compare", "id": "a", "i": 2, "j": 3}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 4, "hi": 5}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.swap", "id": "a", "i": 4, "j": 5}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 6, "hi": 7}
+{"op": "array.compare", "id": "a", "i": 6, "j": 7}
+{"op": "note", "text": "Stage 2: merge bitonic sequences of length 4, into rising and falling order in turn"}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 0, "hi": 3}
+{"op": "array.compare", "id": "a", "i": 2, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 2}
+{"op": "array.compare", "id": "a", "i": 3, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 3}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 1}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 4, "hi": 7}
+{"op": "array.compare", "id": "a", "i": 4, "j": 6}
+{"op": "array.compare", "id": "a", "i": 5, "j": 7}
+{"op": "array.compare", "id": "a", "i": 4, "j": 5}
+{"op": "array.swap", "id": "a", "i": 4, "j": 5}
+{"op": "array.compare", "id": "a", "i": 6, "j": 7}
+{"op": "note", "text": "Stage 3: merge the bitonic sequence of length 8 into rising order"}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 0, "hi": 7}
+{"op": "array.compare", "id": "a", "i": 4, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 4}
+{"op": "array.compare", "id": "a", "i": 5, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 5}
+{"op": "array.compare", "id": "a", "i": 6, "j": 2}
+{"op": "array.swap", "id": "a", "i": 2, "j": 6}
+{"op": "array.compare", "id": "a", "i": 7, "j": 3}
+{"op": "array.swap", "id": "a", "i": 3, "j": 7}
+{"op": "array.compare", "id": "a", "i": 2, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 2}
+{"op": "array.compare", "id": "a", "i": 3, "j": 1}
+{"op": "array.swap", "id": "a", "i": 1, "j": 3}
+{"op": "array.compare", "id": "a", "i": 6, "j": 4}
+{"op": "array.compare", "id": "a", "i": 7, "j": 5}
+{"op": "array.compare", "id": "a", "i": 1, "j": 0}
+{"op": "array.swap", "id": "a", "i": 0, "j": 1}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.swap", "id": "a", "i": 2, "j": 3}
+{"op": "array.compare", "id": "a", "i": 5, "j": 4}
+{"op": "array.compare", "id": "a", "i": 7, "j": 6}
+{"op": "array.range", "id": "a", "name": "bitonic sequence", "lo": 0, "hi": -1}
+{"op": "array.mark", "id": "a", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 4, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 5, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 6, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 7, "state": "done"}

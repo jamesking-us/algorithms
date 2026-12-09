@@ -1,0 +1,20 @@
+{
+  "id": "sorting/external-merge-sort",
+  "title": "External merge sort",
+  "module": "D",
+  "tier": 3,
+  "summary": "Sort more data than fits in memory: sort it a memory-load at a time into runs on disk, then merge the runs, several at once.",
+  "complexity": {"best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(M) memory, O(n) disk"},
+  "inputs": [
+    {"id": "four-way-24", "title": "24 values, memory for 6: one 4-way merge"},
+    {"id": "two-way-24", "title": "The same, merging 2 runs at a time"},
+    {"id": "small-memory-20", "title": "Memory for 4: five runs, 3-way merges"},
+    {"id": "sorted-24", "title": "Already sorted: the same passes"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/sorting/external_merge_sort.py",
+    "cpp": "impl/cpp/topics/sorting/external_merge_sort.cpp",
+    "csharp": "impl/csharp/Topics/Sorting/ExternalMergeSort.cs",
+    "java": "impl/java/src/main/java/topics/sorting/ExternalMergeSort.java"
+  }
+}
