@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/gaussian-mixture-em",
+  "title": "Gaussian mixtures (EM)",
+  "module": "N",
+  "tier": 3,
+  "summary": "Fit a mix of bell curves to data by alternating two steps: share each point among the curves by how well each explains it, then refit every curve to its share.",
+  "complexity": {
+    "best": "O(n \u00b7 k) per iteration",
+    "average": "O(n \u00b7 k \u00b7 iterations)",
+    "worst": "O(n \u00b7 k \u00b7 iterations)",
+    "space": "O(n \u00b7 k)"
+  },
+  "inputs": [
+    {
+      "id": "two-groups",
+      "title": "Two groups, both curves started in the middle"
+    },
+    {
+      "id": "three-groups",
+      "title": "Three groups, every curve started on the left"
+    },
+    {
+      "id": "narrow-and-wide",
+      "title": "A narrow group inside a wide one: EM settles for a worse split"
+    },
+    {
+      "id": "lone-point",
+      "title": "A curve on a lone point shrinks to the floor"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/gaussian_mixture_em.py",
+    "cpp": "impl/cpp/topics/machine_learning/gaussian_mixture_em.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/GaussianMixtureEm.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/GaussianMixtureEm.java"
+  }
+}
