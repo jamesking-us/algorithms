@@ -1,0 +1,355 @@
+{
+  "courses": [
+    {
+      "id": "data-structures",
+      "title": "Data structures",
+      "audience": "A second programming course (CS2).",
+      "summary": "From the array to balanced trees and hash tables: what each structure costs, and why.",
+      "units": [
+        {
+          "title": "Arrays and linked lists",
+          "topics": [
+            ["linear/static-array", "Start here: indexing is free, inserting in the middle is not."],
+            ["linear/dynamic-array", "Use the doubling input, then the thrashing one, to motivate amortised cost."],
+            ["linear/singly-linked-list", "The opposite trade: cheap insertion once you are there, no indexing."],
+            ["linear/doubly-linked-list", "What the second pointer buys: removal given only the node."],
+            ["linear/circular-linked-list", "Optional. Josephus makes a good exercise."]
+          ]
+        },
+        {
+          "title": "Stacks, queues and their uses",
+          "topics": [
+            ["linear/stack", "Pair it with the call stack below."],
+            ["recursion/call-stack", "Shows that recursion is a stack the language keeps for you."],
+            ["linear/queue", "Contrast with the stack on the same sequence of operations."],
+            ["linear/circular-buffer", "How a queue lives in a fixed array."],
+            ["linear/deque", "Both ends in constant time."]
+          ]
+        },
+        {
+          "title": "Hashing",
+          "topics": [
+            ["hashing/hash-table-chaining", "Watch the load factor and the resize."],
+            ["hashing/hash-table-open-addressing", "Clustering and tombstones: put it side by side with chaining."],
+            ["hashing/hash-set", "The two everyday uses: duplicates and intersections."],
+            ["hashing/hash-map", "Counting words: the canonical first use of a map."],
+            ["hashing/robin-hood-hashing", "Optional. A small change to probing with a large effect on the worst lookup."],
+            ["hashing/bloom-filter", "Optional. A set that may say yes wrongly but never no."]
+          ]
+        },
+        {
+          "title": "Trees",
+          "topics": [
+            ["trees/binary-tree-traversals", "The four orders on one tree; ask the class to predict each output."],
+            ["trees/binary-search-tree", "End on the sorted-input chain: it motivates everything that follows."],
+            ["hashing/ordered-set", "What order buys over hashing: floor, ceiling and range queries."],
+            ["trees/avl-tree", "The four rotation cases, one input each."],
+            ["trees/red-black-tree", "What most libraries actually use."],
+            ["trees/b-tree", "Wide nodes for disks: same idea, different constant."],
+            ["trees/trie", "Keys that are strings."]
+          ]
+        },
+        {
+          "title": "Heaps and priority queues",
+          "topics": [
+            ["trees/binary-heap", "A tree stored in an array, with no pointers."],
+            ["trees/priority-queue", "The interface the heap implements."],
+            ["sorting/heapsort", "The heap put to work."]
+          ]
+        },
+        {
+          "title": "Sets of sets, caches and ranges",
+          "topics": [
+            ["hashing/union-find", "Path compression is worth watching twice."],
+            ["linear/lru-cache", "Two structures combined to make every operation constant time."],
+            ["trees/fenwick-tree", "Optional. Prefix sums that can be updated."],
+            ["trees/segment-tree", "Optional. Range queries in general."],
+            ["linear/skip-list", "Optional. Balance by coin toss instead of rotation."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "title": "Algorithms",
+      "audience": "An undergraduate algorithms course, roughly in the order of the standard textbooks.",
+      "summary": "Sorting, searching, divide and conquer, graphs, greedy methods and dynamic programming.",
+      "units": [
+        {
+          "title": "Elementary sorting and analysis",
+          "topics": [
+            ["sorting/insertion-sort", "Use sorted, reversed and random inputs to read off best, worst and average."],
+            ["sorting/selection-sort", "The same number of comparisons whatever the input."],
+            ["sorting/bubble-sort", "Mostly as a foil. The side-by-side page makes the point quickly."],
+            ["searching/linear-search", "The baseline."],
+            ["searching/binary-search", "The loop invariant is the lesson; watch the range close."],
+            ["searching/lower-and-upper-bound", "The version of binary search people actually need."]
+          ]
+        },
+        {
+          "title": "Divide and conquer",
+          "topics": [
+            ["sorting/merge-sort", "Draw the recurrence from the call stack panel."],
+            ["sorting/quicksort", "Random input first, then sorted input for the worst case."],
+            ["sorting/three-way-quicksort", "Many equal keys."],
+            ["searching/quickselect", "Selection without sorting."],
+            ["recursion/karatsuba-multiplication", "Three multiplications instead of four."],
+            ["recursion/closest-pair-of-points", "A geometric divide and conquer with a subtle merge step."]
+          ]
+        },
+        {
+          "title": "Sorting without comparisons, and with a heap",
+          "topics": [
+            ["sorting/heapsort", "In place, n log n in the worst case."],
+            ["sorting/counting-sort", "Breaking the n log n bound by not comparing."],
+            ["sorting/radix-sort", "Counting sort, digit by digit; stability is essential."],
+            ["sorting/bucket-sort", "When the input is spread evenly."],
+            ["sorting/shellsort", "Optional. Insertion sort with long strides."]
+          ]
+        },
+        {
+          "title": "Graphs: traversal",
+          "topics": [
+            ["graphs/graph-representations", "Matrix against lists, with the costs counted."],
+            ["graphs/breadth-first-search", "Layers, and shortest paths by edge count."],
+            ["graphs/depth-first-search", "Put it beside BFS on the same network."],
+            ["graphs/connected-components", "The first use of a traversal."],
+            ["graphs/cycle-detection", "Back edges."],
+            ["graphs/topological-sort", "Ordering a DAG."],
+            ["graphs/bipartite-check", "Two-colouring by BFS."],
+            ["graphs/strongly-connected-components", "The hardest of the DFS applications; allow time."]
+          ]
+        },
+        {
+          "title": "Graphs: shortest paths and spanning trees",
+          "topics": [
+            ["graphs/dijkstra", "The greedy choice and why negative edges break it."],
+            ["graphs/bellman-ford", "Negative edges, and detecting a negative cycle."],
+            ["graphs/floyd-warshall", "All pairs by dynamic programming."],
+            ["graphs/kruskal", "Needs union-find from the data structures course."],
+            ["graphs/prim", "The same tree grown from one node; compare side by side with Kruskal."],
+            ["graphs/edmonds-karp-max-flow", "Augmenting paths, residual edges and the minimum cut."]
+          ]
+        },
+        {
+          "title": "Greedy algorithms",
+          "topics": [
+            ["dynamic-programming/activity-selection", "The exchange argument in its simplest form."],
+            ["dynamic-programming/fractional-knapsack", "Greedy works here and fails for the 0/1 version below."],
+            ["dynamic-programming/huffman-coding", "A greedy construction with a priority queue."]
+          ]
+        },
+        {
+          "title": "Dynamic programming",
+          "topics": [
+            ["dynamic-programming/fibonacci", "Memoisation against the exponential call tree."],
+            ["dynamic-programming/rod-cutting", "The first real table."],
+            ["dynamic-programming/coin-change", "Where the greedy choice fails."],
+            ["dynamic-programming/knapsack-01", "Two-dimensional table; reconstruct the answer."],
+            ["dynamic-programming/longest-common-subsequence", "The traceback is half the lesson."],
+            ["dynamic-programming/edit-distance", "The same table shape with three moves."],
+            ["dynamic-programming/longest-increasing-subsequence", "Quadratic first, then the n log n idea."],
+            ["dynamic-programming/matrix-chain-multiplication", "Filling a table by interval length."],
+            ["dynamic-programming/kadane", "A one-line recurrence."]
+          ]
+        },
+        {
+          "title": "Backtracking and hard problems",
+          "topics": [
+            ["recursion/permutations-and-subsets", "The shape of exhaustive search."],
+            ["recursion/n-queens", "Pruning early."],
+            ["recursion/sudoku-solver", "The same idea on a familiar puzzle."],
+            ["dynamic-programming/subset-sum", "Pseudo-polynomial time."],
+            ["dynamic-programming/held-karp-tsp", "Exponential, but far better than trying every tour."],
+            ["optimization/two-opt", "What is done in practice when exact answers cost too much."]
+          ]
+        },
+        {
+          "title": "Strings and numbers",
+          "topics": [
+            ["strings/naive-pattern-matching", "The baseline, with its worst case."],
+            ["strings/knuth-morris-pratt", "Never moving back in the text."],
+            ["strings/rabin-karp", "Hashing a window."],
+            ["mathematics/euclid-gcd", "The oldest algorithm in the course."],
+            ["mathematics/fast-exponentiation", "Needed for the two below."],
+            ["mathematics/miller-rabin", "Randomised primality testing."],
+            ["mathematics/rsa", "Where the number theory is used."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence",
+      "title": "Artificial intelligence",
+      "audience": "An introductory AI course: search, games, constraints, planning under uncertainty and learning.",
+      "summary": "From uninformed search to neural networks, in the order such courses usually take.",
+      "units": [
+        {
+          "title": "Search",
+          "topics": [
+            ["graphs/breadth-first-search", "Uninformed search; complete and optimal in steps."],
+            ["graphs/depth-first-search", "Cheap in memory, neither complete nor optimal in general."],
+            ["graphs/dijkstra", "Uniform-cost search under its other name."],
+            ["graphs/greedy-best-first-search", "A heuristic alone: fast and sometimes wrong."],
+            ["graphs/a-star", "Cost so far plus heuristic. Compare side by side with greedy search on the wall."],
+            ["graphs/bidirectional-search", "Meeting in the middle."]
+          ]
+        },
+        {
+          "title": "Local search and optimisation",
+          "topics": [
+            ["optimization/hill-climbing", "Local maxima, plateaux and ridges, one input each."],
+            ["optimization/simulated-annealing", "Accepting worse moves, less and less often."],
+            ["optimization/genetic-algorithm", "A population instead of a point. Change the mutation rate with your own input."],
+            ["optimization/particle-swarm", "Optional. Another population method."],
+            ["optimization/ant-colony", "Optional. Positive feedback on good tours."]
+          ]
+        },
+        {
+          "title": "Games",
+          "topics": [
+            ["game-search/minimax", "Values backed up from the leaves."],
+            ["game-search/alpha-beta-pruning", "The same answer from fewer leaves; move ordering decides how many."],
+            ["game-search/monte-carlo-tree-search", "When there is no evaluation function."]
+          ]
+        },
+        {
+          "title": "Constraints",
+          "topics": [
+            ["recursion/n-queens", "Backtracking on a constraint problem."],
+            ["game-search/constraint-satisfaction", "Forward checking, the fewest-values heuristic and AC-3 on one map."],
+            ["graphs/graph-colouring", "Greedy colouring and how the order matters."]
+          ]
+        },
+        {
+          "title": "Acting under uncertainty",
+          "topics": [
+            ["game-search/value-iteration", "Values spreading back from the reward."],
+            ["game-search/q-learning", "The same world learned by trial and error."],
+            ["dynamic-programming/viterbi", "The most likely hidden path."],
+            ["machine-learning/naive-bayes", "Bayes' rule as a classifier."]
+          ]
+        },
+        {
+          "title": "Learning",
+          "topics": [
+            ["machine-learning/k-nearest-neighbours", "No training at all."],
+            ["machine-learning/decision-tree", "Splitting on one feature at a time; watch the deep tree memorise noise."],
+            ["machine-learning/linear-regression", "Fitting a line by gradient descent."],
+            ["optimization/gradient-descent", "The optimiser on its own: step size is everything."],
+            ["machine-learning/logistic-regression", "From a line to a boundary."],
+            ["machine-learning/perceptron", "One neuron, and what it cannot learn."],
+            ["machine-learning/multilayer-perceptron", "XOR learned; forward pass, backward pass, weights changing."],
+            ["machine-learning/k-means", "Learning without labels."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine learning from the inside",
+      "audience": "Engineers who use these methods and want to see what they do, one step at a time.",
+      "summary": "Optimisers, classifiers, clustering and the pieces neural networks are built from.",
+      "units": [
+        {
+          "title": "Optimisation",
+          "topics": [
+            ["optimization/gradient-descent", "Too small, too large and just right."],
+            ["optimization/momentum-and-adam", "Three optimisers on one valley."],
+            ["mathematics/newtons-method", "Using curvature."]
+          ]
+        },
+        {
+          "title": "Supervised learning",
+          "topics": [
+            ["machine-learning/linear-regression", "The simplest model that learns."],
+            ["machine-learning/logistic-regression", "Classification with the same machinery."],
+            ["machine-learning/k-nearest-neighbours", "The effect of k."],
+            ["machine-learning/naive-bayes", "Counting, and why smoothing matters."],
+            ["machine-learning/decision-tree", "Greedy splits and overfitting."],
+            ["machine-learning/support-vector-machine", "The widest margin."],
+            ["machine-learning/random-forest", "Many trees, each a little different."]
+          ]
+        },
+        {
+          "title": "Unsupervised learning",
+          "topics": [
+            ["machine-learning/k-means", "Sensitive to where it starts."],
+            ["machine-learning/dbscan", "Clusters of any shape, and noise."],
+            ["machine-learning/principal-component-analysis", "The direction of greatest variance, found by power iteration."]
+          ]
+        },
+        {
+          "title": "Neural networks",
+          "topics": [
+            ["machine-learning/perceptron", "One neuron."],
+            ["machine-learning/multilayer-perceptron", "Backpropagation, weight by weight."],
+            ["machine-learning/convolution", "A kernel sliding over an image."],
+            ["machine-learning/recurrent-network", "A network with memory."],
+            ["machine-learning/self-attention", "Every position looking at every other."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "Structures behind real systems",
+      "audience": "Senior engineers: the structures inside databases, caches, networks and version control.",
+      "summary": "What the infrastructure you depend on is made of.",
+      "units": [
+        {
+          "title": "Storage and indexes",
+          "topics": [
+            ["trees/b-tree", "The index of nearly every database."],
+            ["trees/b-plus-tree", "Keys in the leaves, leaves in a chain: range scans."],
+            ["sorting/external-merge-sort", "Sorting what does not fit in memory."],
+            ["strings/lz77-compression", "The sliding window inside gzip and zip."],
+            ["dynamic-programming/huffman-coding", "The other half of DEFLATE."],
+            ["trees/merkle-tree", "How Git and blockchains compare large data cheaply."]
+          ]
+        },
+        {
+          "title": "Caches and hash tables in production",
+          "topics": [
+            ["linear/lru-cache", "The eviction policy everyone starts with."],
+            ["linear/lfu-cache", "Counting use instead of recency."],
+            ["hashing/robin-hood-hashing", "Flat tables with predictable lookups."],
+            ["hashing/cuckoo-hashing", "Two homes per key, lookups in two reads."],
+            ["hashing/consistent-hashing", "Adding a server without moving every key."]
+          ]
+        },
+        {
+          "title": "Sketches: answers from very little memory",
+          "topics": [
+            ["hashing/bloom-filter", "Membership, with false positives."],
+            ["hashing/count-min-sketch", "Frequencies, overestimated."],
+            ["hashing/hyperloglog", "Counting distinct items."],
+            ["mathematics/reservoir-sampling", "A fair sample of a stream of unknown length."]
+          ]
+        },
+        {
+          "title": "What standard libraries really run",
+          "topics": [
+            ["sorting/timsort", "Python's and Java's sort for objects."],
+            ["sorting/introsort", "C++'s std::sort."],
+            ["trees/red-black-tree", "TreeMap, std::map, SortedDictionary."],
+            ["linear/skip-list", "ConcurrentSkipListMap, and Redis's sorted sets."],
+            ["linear/dynamic-array", "vector, ArrayList, list."],
+            ["mathematics/fisher-yates-shuffle", "Every correct shuffle."]
+          ]
+        },
+        {
+          "title": "Networks and scheduling",
+          "topics": [
+            ["graphs/dijkstra", "Link-state routing."],
+            ["graphs/bellman-ford", "Distance-vector routing."],
+            ["graphs/topological-sort", "Build systems and package managers."],
+            ["graphs/pagerank", "Ranking by link structure."],
+            ["graphs/edmonds-karp-max-flow", "Capacity planning and matching."],
+            ["linear/circular-buffer", "Queues between threads and devices."]
+          ]
+        }
+      ]
+    }
+  ]
+}

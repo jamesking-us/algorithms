@@ -199,6 +199,24 @@ h2.section { margin: 0 0 14px; font-size: 0.78rem; font-weight: 650; letter-spac
 .module li span { color: var(--muted); }
 .module li span[data-tier='3'] { opacity: 0.6; }
 
+/* -- courses ----------------------------------------------------------------------- */
+
+.course-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 18px 0 40px; }
+.course { margin: 0 0 56px; scroll-margin-top: 20px; }
+.course > h2 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: -0.01em; }
+.course > p { margin: 0 0 18px; max-width: 760px; color: var(--muted); }
+.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
+.unit { padding: 16px 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+.unit h3 { margin: 0 0 10px; font-size: 0.98rem; }
+.unit h3 small { margin-right: 8px; font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.unit ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.unit li { display: grid; grid-template-columns: 1.6em 1fr; gap: 0 6px; padding: 5px 0; font-size: 0.9rem; counter-increment: step; }
+.unit li::before { content: counter(step); color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.8rem; padding-top: 0.12em; }
+.unit li a, .unit li .soon { font-weight: 600; }
+.unit li .soon { color: var(--muted); }
+.unit li .soon::after { content: ' · in preparation'; font-weight: 400; font-size: 0.78rem; }
+.unit li p { grid-column: 2; margin: 1px 0 0; font-size: 0.82rem; color: var(--muted); }
+
 /* -- try your own input ------------------------------------------------------------ */
 
 .try { margin: 18px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }

@@ -54,6 +54,20 @@ export function modules(): Module[] {
   return JSON.parse(readFileSync(join(CATALOG, 'modules.json'), 'utf-8')).modules;
 }
 
+export interface Course {
+  id: string;
+  title: string;
+  audience: string;
+  summary: string;
+  /** Each unit lists its topics in teaching order, as [topic id, note for the instructor]. */
+  units: { title: string; topics: [string, string][] }[];
+}
+
+/** Course packs: playlists of topics in a teaching order, with a note on each. */
+export function courses(): Course[] {
+  return JSON.parse(readFileSync(join(CATALOG, 'courses.json'), 'utf-8')).courses;
+}
+
 /** Other names people search for, by topic id. */
 export function keywords(): Record<string, string> {
   const path = join(CATALOG, 'keywords.json');

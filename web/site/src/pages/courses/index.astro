@@ -1,0 +1,59 @@
+---
+// Course packs: the catalog arranged as playlists in a teaching order, with a note for the instructor on each topic.
+import Base from '../../layouts/Base.astro';
+import { base, courses, modules, topics } from '../../lib/catalog';
+
+const ready = new Map(topics().map((topic) => [topic.id, topic]));
+const planned = new Map(modules().flatMap((module) => module.topics.map((topic) => [topic.id, topic.title] as const)));
+const all = courses();
+const count = (course: (typeof all)[number]) => course.units.reduce((sum, unit) => sum + unit.topics.length, 0);
+---
+
+<Base title="Courses · Algorithms, visible" description="The catalog arranged as courses, in teaching order, with notes for the instructor.">
+  <section class="compare-head">
+    <h1>Courses</h1>
+    <p>
+      The catalog arranged in the order it is usually taught. Each list is a playlist for a term: open a topic,
+      press <kbd>F</kbd> for lecture mode, and move on to the next. The line under each topic is a note for whoever
+      is teaching it.
+    </p>
+  </section>
+
+  <div class="course-list">
+    {
+      all.map((course) => (
+        <a class="card" href={`#${course.id}`}>
+          <span class="tag">{count(course)} topics</span>
+          <h3>{course.title}</h3>
+          <p>{course.audience}</p>
+        </a>
+      ))
+    }
+  </div>
+
+  {
+    all.map((course) => (
+      <section class="course" id={course.id}>
+        <h2>{course.title}</h2>
+        <p>{course.summary} {course.audience}</p>
+        <div class="units">
+          {course.units.map((unit, k) => (
+            <section class="unit">
+              <h3><small>Unit {k + 1}</small>{unit.title}</h3>
+              <ol>
+                {unit.topics.map(([id, note]) => (
+                  <li>
+                    {ready.has(id)
+                      ? <a href={`${base()}topics/${id}/`}>{ready.get(id)!.title}</a>
+                      : <span class="soon">{planned.get(id) ?? id}</span>}
+                    <p>{note}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>

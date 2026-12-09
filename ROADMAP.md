@@ -228,7 +228,7 @@ reduced-motion mode; every scene readable from the back of a lecture hall.
 | Complexity lab: measured operation counts against *n* with fitted curves | 3 |
 | "Predict the next step" prompts for active learning | 3 |
 | Embeds (iframe, Reveal.js, LMS) and PNG / GIF / video export for slides | 3 |
-| Course packs: playlists following common textbook orderings, with instructor notes | 3 |
+| Course packs: playlists following common textbook orderings, with instructor notes (done: `/courses/`, from `catalog/courses.json`) | 3 |
 | Offline (PWA), screen-reader step narration, localization | 4 |
 
 Each topic page also carries written content: intuition, the invariant that makes it
