@@ -32,6 +32,7 @@ interface NodeVisual {
   stroke: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   fill: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   text: CSS2DObject;
+  note: CSS2DObject;
   target: THREE.Vector3;
   strokeColor: THREE.Color;
   fillColor: THREE.Color;
@@ -149,12 +150,16 @@ export class NodesView implements SceneView {
     const fill = new THREE.Mesh(this.inner, new THREE.MeshBasicMaterial());
     fill.position.z = 0.01;
     const text = label('ap-node');
-    group.add(stroke, fill, text);
+    // The note sits at the node's upper right, clear of the links and of pointer tags.
+    const note = label('ap-note ap-start');
+    if (this.isList) note.position.set(LIST.width / 2 - 0.25, LIST.height / 2 + 0.3, 0);
+    else note.position.set(TREE.radius * 0.8, TREE.radius * 0.95, 0.05);
+    group.add(stroke, fill, text, note);
     group.position.copy(at);
     group.scale.setScalar(0.001);
     this.group.add(group);
     const visual: NodeVisual = {
-      id: node.id, group, stroke, fill, text, target: at.clone(),
+      id: node.id, group, stroke, fill, text, note, target: at.clone(),
       strokeColor: new THREE.Color(this.theme.idleHigh), fillColor: new THREE.Color(this.theme.nodeFill),
       scale: 0, targetScale: 1, pop: 0, leaving: false,
     };
@@ -166,6 +171,7 @@ export class NodesView implements SceneView {
 
   private removeNode(visual: NodeVisual): void {
     removeLabel(visual.text);
+    removeLabel(visual.note);
     visual.stroke.material.dispose();
     visual.fill.material.dispose();
     visual.group.removeFromParent();
@@ -236,6 +242,7 @@ export class NodesView implements SceneView {
       visual.target.copy(at);
       visual.targetScale = 1;
       setText(visual.text, nodeText(node));
+      setText(visual.note, node.note ?? '');
       visual.text.element.dataset.state = node.state ?? '';
 
       const touched = mine && mine.node === node.id;
@@ -440,6 +447,7 @@ export class NodesView implements SceneView {
       dampColor(node.stroke.material.color, node.strokeColor, lambda, dt);
       dampColor(node.fill.material.color, node.fillColor, lambda, dt);
       node.text.element.style.opacity = node.scale < 0.5 ? '0' : '';
+      node.note.element.style.opacity = node.scale < 0.5 ? '0' : '';
       if (node.leaving && node.scale < 0.03) this.removeNode(node);
     }
     for (const edge of this.edges.values()) {

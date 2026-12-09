@@ -119,14 +119,19 @@ class AvlTree:
     def create(self, key: int) -> TracedNode:
         """A new leaf. Its subtree is one level tall."""
         self.heights.append(1)
-        return self.nodes.create(key)
+        node = self.nodes.create(key)
+        node.note("h=1")
+        return node
 
     def height(self, node: TracedNode | None) -> int:
         """The number of levels in the subtree under `node`; 0 for an empty subtree."""
         return 0 if node is None else self.heights[node.id]
 
     def update_height(self, node: TracedNode) -> None:
-        self.heights[node.id] = 1 + max(self.height(node.left), self.height(node.right))
+        height = 1 + max(self.height(node.left), self.height(node.right))
+        if height != self.heights[node.id]:
+            self.heights[node.id] = height
+            node.note(f"h={height}")
 
     def to_list(self) -> list[int]:
         """The keys in increasing order, untraced."""

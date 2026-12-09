@@ -801,6 +801,10 @@ public sealed class TracedNode
 
     public void Mark(string state, [CallerLineNumber] int line = 0) =>
         _t.Emit("nodes.mark", line, ("id", _pool), ("node", Id), ("state", state));
+
+    /// <summary>Show a few characters beside the node: a height, a bound, a count. An empty string removes them.</summary>
+    public void Note(string text, [CallerLineNumber] int line = 0) =>
+        _t.Emit("nodes.note", line, ("id", _pool), ("node", Id), ("text", text));
 }
 
 /// <summary>A pool of separately allocated nodes joined by links: a linked list or a tree.</summary>

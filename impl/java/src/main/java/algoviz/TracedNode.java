@@ -91,4 +91,9 @@ public final class TracedNode {
     public void mark(String state) {
         t.emit("nodes.mark", "id", pool, "node", id, "state", state);
     }
+
+    /** Show a few characters beside the node: a height, a bound, a count. An empty string removes them. */
+    public void note(String text) {
+        t.emit("nodes.note", "id", pool, "node", id, "text", text);
+    }
 }

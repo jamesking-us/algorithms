@@ -13,6 +13,8 @@ export interface LinkedNode {
   /** Field name to the id of the node it points to. Links to nothing are absent. */
   links: Record<string, number>;
   state: string | null;
+  /** A few characters shown beside the node, or null. */
+  note: string | null;
   x: number;
   y: number;
   /** List layout: drawn above the row, as a node not yet spliced into the list. */
@@ -177,7 +179,7 @@ export function applyNodes(s: NodesState, e: TraceEvent): string | null {
   switch (e.op) {
     case 'nodes.add':
       s.nodes.push({
-        id: e.node, value: e.value, label: e.label ?? null, links: {}, state: null,
+        id: e.node, value: e.value, label: e.label ?? null, links: {}, state: null, note: null,
         x: 0, y: 0, raised: false, linked: false, settled: false,
       });
       s.order.push(e.node);
@@ -214,6 +216,11 @@ export function applyNodes(s: NodesState, e: TraceEvent): string | null {
     case 'nodes.mark': {
       const node = findNode(s, e.node);
       if (node) node.state = e.state === 'idle' ? null : e.state;
+      break;
+    }
+    case 'nodes.note': {
+      const node = findNode(s, e.node);
+      if (node) node.note = e.text === '' ? null : e.text;
       break;
     }
     case 'nodes.pointer': {

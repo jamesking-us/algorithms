@@ -155,7 +155,9 @@ public final class AvlTree {
     /** A new leaf. Its subtree is one level tall. */
     private TracedNode create(int key) {
         heights.add(1);
-        return nodes.create(key);
+        TracedNode node = nodes.create(key);
+        node.note("h=1");
+        return node;
     }
 
     /** The number of levels in the subtree under the node; 0 for an empty subtree. */
@@ -164,7 +166,11 @@ public final class AvlTree {
     }
 
     private void updateHeight(TracedNode node) {
-        heights.set(node.id(), 1 + Math.max(height(node.left()), height(node.right())));
+        int height = 1 + Math.max(height(node.left()), height(node.right()));
+        if (height != heights.get(node.id())) {
+            heights.set(node.id(), height);
+            node.note("h=" + height);
+        }
     }
 
     /** The keys in increasing order, untraced. */

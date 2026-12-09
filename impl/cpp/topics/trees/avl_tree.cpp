@@ -170,11 +170,17 @@ class AvlTree {
   // A new leaf. Its subtree is one level tall.
   TracedNode* create(int key) {
     heights_.push_back(1);
-    return nodes_.create(key);
+    TracedNode* node = nodes_.create(key);
+    node->note("h=1");
+    return node;
   }
 
-  void update_height(const TracedNode* node) {
-    heights_[node->id()] = 1 + std::max(height(node->left()), height(node->right()));
+  void update_height(TracedNode* node) {
+    int updated = 1 + std::max(height(node->left()), height(node->right()));
+    if (updated != heights_[node->id()]) {
+      heights_[node->id()] = updated;
+      node->note("h=" + std::to_string(updated));
+    }
   }
 
   Tracer& t_;

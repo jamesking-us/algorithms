@@ -273,6 +273,10 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
+    case 'nodes.note': {
+      const name = `node ${nodeText(findNode(s as NodesState, e.node))}`;
+      return e.text === '' ? `Clear the note on ${name}` : `Node ${nodeText(findNode(s as NodesState, e.node))}: ${e.text}`;
+    }
     case 'nodes.pointer':
       return e.node === null
         ? `${e.name} is null: it points to nothing`

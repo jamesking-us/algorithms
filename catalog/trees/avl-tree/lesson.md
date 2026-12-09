@@ -48,7 +48,7 @@ nothing above it is disturbed: one repair per insert is always enough.
 
 The balance rule limits the height of a tree of n keys to about 1.44 log₂ n, so search and
 insert are O(log n) in every case. An insert walks one path down and the same path back up,
-and changes a constant number of links. Each node stores its height (not shown on screen).
+and changes a constant number of links. Each node stores its height, shown beside it as `h=`: a leaf has height 1.
 
 **Sorted input** inserts seven keys in increasing order, the input that turns a plain binary
 search tree into a chain of seven. Four rotations later the tree has three full levels, and

@@ -943,6 +943,11 @@ class TracedNode {
     t_->emit("nodes.mark", {{"id", *pool_}, {"node", id_}, {"state", state}}, at);
   }
 
+  // Show a few characters beside the node: a height, a bound, a count. An empty string removes them.
+  void note(std::string_view text, Where at = Where::current()) {
+    t_->emit("nodes.note", {{"id", *pool_}, {"node", id_}, {"text", text}}, at);
+  }
+
  private:
   friend class TracedNodes;
   TracedNode(Tracer* t, const std::string* pool, int id, int value) : t_(t), pool_(pool), id_(id), value_(value) {}

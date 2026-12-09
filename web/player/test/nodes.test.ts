@@ -93,3 +93,12 @@ describe('tree layout', () => {
     expect(s.nodes.every((node) => Number.isFinite(node.x))).toBe(true);
   });
 });
+
+describe('notes', () => {
+  it('shows a few characters beside a node until they are cleared', () => {
+    const note = (node: number, text: string) => ({ op: 'nodes.note', node, text });
+    const s = run('tree', [add(0, 5), note(0, 'h=1')]);
+    expect(s.nodes[0].note).toBe('h=1');
+    expect(run('tree', [add(0, 5), note(0, 'h=1'), note(0, '')]).nodes[0].note).toBeNull();
+  });
+});

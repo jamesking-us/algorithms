@@ -376,6 +376,10 @@ class TracedNode:
     def mark(self, state: str) -> None:
         self._pool._emit("nodes.mark", node=self._id, state=state)
 
+    def note(self, text: str) -> None:
+        """Show a few characters beside the node: a height, a bound, a count. An empty string removes them."""
+        self._pool._emit("nodes.note", node=self._id, text=text)
+
 
 class TracedNodes:
     """A pool of separately allocated nodes joined by links: a linked list or a tree."""

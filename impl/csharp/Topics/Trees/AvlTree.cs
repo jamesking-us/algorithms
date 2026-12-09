@@ -180,14 +180,23 @@ public sealed class AvlTree(Tracer t)
     private TracedNode Create(int key)
     {
         _heights.Add(1);
-        return _nodes.Create(key);
+        TracedNode node = _nodes.Create(key);
+        node.Note("h=1");
+        return node;
     }
 
     /// <summary>The number of levels in the subtree under the node; 0 for an empty subtree.</summary>
     public int Height(TracedNode? node) => node is null ? 0 : _heights[node.Id];
 
-    private void UpdateHeight(TracedNode node) =>
-        _heights[node.Id] = 1 + Math.Max(Height(node.Left), Height(node.Right));
+    private void UpdateHeight(TracedNode node)
+    {
+        int height = 1 + Math.Max(Height(node.Left), Height(node.Right));
+        if (height != _heights[node.Id])
+        {
+            _heights[node.Id] = height;
+            node.Note($"h={height}");
+        }
+    }
 
     /// <summary>The keys in increasing order, untraced.</summary>
     public List<int> ToList()
