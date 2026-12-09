@@ -1,5 +1,7 @@
 package algoviz;
 
+import java.util.List;
+
 /** A pool of separately allocated nodes joined by links: a linked list or a tree. */
 public final class TracedNodes {
     private final Tracer t;
@@ -21,6 +23,14 @@ public final class TracedNodes {
     public TracedNode create(int value, String label) {
         TracedNode node = new TracedNode(t, id, count++, value);
         t.emit("nodes.add", "id", id, "node", node.id(), "value", value, "label", label);
+        return node;
+    }
+
+    /** Allocate a node that holds several keys in order, as a B-tree node does. */
+    public TracedNode createKeys(List<Integer> keys) {
+        TracedNode node = new TracedNode(t, id, count++, 0);
+        node.initKeys(keys);
+        t.emit("nodes.add", "id", id, "node", node.id(), "keys", TracedNode.ints(keys));
         return node;
     }
 

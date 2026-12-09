@@ -112,3 +112,35 @@ describe('colours', () => {
     expect(run('tree', [add(0, 5)]).nodes[0].colour).toBeNull();
   });
 });
+
+describe('nodes with several keys', () => {
+  const addKeys = (node: number, keys: number[]) => ({ op: 'nodes.add', node, keys });
+  const children = (node: number, ids: number[]) => ({ op: 'nodes.children', node, children: ids });
+
+  it('holds keys in order and replaces them as a whole', () => {
+    const s = run('tree', [addKeys(0, [10, 20]), { op: 'nodes.keys', node: 0, keys: [10, 15, 20] }]);
+    expect(s.nodes[0].keys).toEqual([10, 15, 20]);
+    expect(run('tree', [add(0, 5)]).nodes[0].keys).toBeNull();
+  });
+
+  it('hangs ordered children under their parent, which sits over their middle', () => {
+    const s = run('tree', [addKeys(0, [20]), addKeys(1, [5, 10]), addKeys(2, [30, 40, 50]), children(0, [1, 2])]);
+    const [parent, left, right] = s.nodes;
+    expect(left.y).toBe(1);
+    expect(right.y).toBe(1);
+    expect(left.x).toBeLessThan(right.x);
+    expect(parent.y).toBe(0);
+    expect(parent.x).toBeCloseTo((left.x + right.x) / 2);
+    // A node with more keys takes more room.
+    const narrow = run('tree', [addKeys(0, [1]), addKeys(1, [2])]);
+    const wide = run('tree', [addKeys(0, [1, 2, 3, 4]), addKeys(1, [5])]);
+    expect(wide.nodes[1].x - wide.nodes[0].x).toBeGreaterThan(narrow.nodes[1].x - narrow.nodes[0].x);
+  });
+
+  it('replaces the children as a whole, and an empty list makes a leaf', () => {
+    const s = run('tree', [addKeys(0, [20]), addKeys(1, [5]), addKeys(2, [30]), addKeys(3, [40]), children(0, [1, 2]), children(0, [1, 3])]);
+    expect(s.nodes[0].links).toEqual({ 0: 1, 1: 3 });
+    const leaf = run('tree', [addKeys(0, [20]), addKeys(1, [5]), children(0, [1]), children(0, [])]);
+    expect(leaf.nodes[0].links).toEqual({});
+  });
+});

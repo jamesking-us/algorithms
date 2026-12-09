@@ -143,3 +143,19 @@ def red_black_tree_operations(prng: Prng) -> dict:
     operations = [["insert", key] for key in keys]
     operations += [["contains", prng.next_int(40)] for _ in range(prng.next_int(4))]
     return {"operations": operations}
+
+
+@generator("trees/b-tree")
+def b_tree_operations(prng: Prng) -> dict:
+    """A small order and inserts in random, rising or falling order, with repeats, then a few searches."""
+    order = 3 + prng.next_int(4)
+    count = prng.next_int(20)
+    direction = prng.next_int(3)
+    keys = [prng.next_int(60) for _ in range(count)]
+    if direction == 1:
+        keys.sort()
+    elif direction == 2:
+        keys.sort(reverse=True)
+    operations = [["insert", key] for key in keys]
+    operations += [["contains", prng.next_int(60)] for _ in range(prng.next_int(4))]
+    return {"order": order, "operations": operations}

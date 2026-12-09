@@ -1,0 +1,71 @@
+{"trace": 1, "topic": "trees/b-tree", "input": "order-3-sorted"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "var", "name": "order", "value": 3}
+{"op": "nodes.add", "id": "tree", "node": 0, "keys": [10]}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [10, 20]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 0, "i": 1}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [10, 20, 30]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "3 keys are one too many: move 20 up and split the rest around it"}
+{"op": "nodes.add", "id": "tree", "node": 1, "keys": [30]}
+{"op": "nodes.add", "id": "tree", "node": 2, "keys": [20]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1]}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 2}
+{"op": "nodes.keys", "id": "tree", "node": 0, "keys": [10]}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 1, "keys": [30, 40]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 1, "i": 1}
+{"op": "nodes.keys", "id": "tree", "node": 1, "keys": [30, 40, 50]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "3 keys are one too many: move 40 up and split the rest around it"}
+{"op": "nodes.add", "id": "tree", "node": 3, "keys": [50]}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [20, 40]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1, 3]}
+{"op": "nodes.keys", "id": "tree", "node": 1, "keys": [30]}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3, "i": 0}
+{"op": "nodes.keys", "id": "tree", "node": 3, "keys": [50, 60]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 2, "i": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3, "i": 0}
+{"op": "nodes.read", "id": "tree", "node": 3, "i": 1}
+{"op": "nodes.keys", "id": "tree", "node": 3, "keys": [50, 60, 70]}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "3 keys are one too many: move 60 up and split the rest around it"}
+{"op": "nodes.add", "id": "tree", "node": 4, "keys": [70]}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [20, 40, 60]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1, 3, 4]}
+{"op": "nodes.keys", "id": "tree", "node": 3, "keys": [50]}
+{"op": "note", "text": "3 keys are one too many: move 40 up and split the rest around it"}
+{"op": "nodes.add", "id": "tree", "node": 5, "keys": [60]}
+{"op": "nodes.add", "id": "tree", "node": 6, "keys": [40]}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [2, 5]}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 6}
+{"op": "nodes.children", "id": "tree", "node": 5, "children": [3, 4]}
+{"op": "nodes.children", "id": "tree", "node": 2, "children": [0, 1]}
+{"op": "nodes.keys", "id": "tree", "node": 2, "keys": [20]}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6, "i": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5, "i": 0}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}

@@ -957,6 +957,37 @@ class TracedNode {
     t_->emit("nodes.note", {{"id", *pool_}, {"node", id_}, {"text", text}}, at);
   }
 
+  // A node that holds several keys in order, and a child between each two of them: a B-tree node.
+
+  int key_count() const { return static_cast<int>(keys_.size()); }
+  // Read key `i` of a node created with TracedNodes::create_keys.
+  int key(int i, Where at = Where::current()) {
+    t_->emit("nodes.read", {{"id", *pool_}, {"node", id_}, {"i", i}}, at);
+    return keys_[static_cast<std::size_t>(i)];
+  }
+  // Key `i`, untraced.
+  int peek_key(int i) const { return keys_[static_cast<std::size_t>(i)]; }
+  // The node's keys, untraced.
+  const std::vector<int>& keys() const { return keys_; }
+  // Replace the node's keys.
+  void set_keys(std::vector<int> keys, Where at = Where::current()) {
+    keys_ = std::move(keys);
+    t_->emit("nodes.keys", {{"id", *pool_}, {"node", id_}, {"keys", Json(keys_)}}, at);
+  }
+
+  int child_count() const { return static_cast<int>(children_.size()); }
+  // Child `i` in order. Following a link is not recorded.
+  TracedNode* child_at(int i) const { return children_[static_cast<std::size_t>(i)]; }
+  // The node's ordered children, untraced.
+  const std::vector<TracedNode*>& children() const { return children_; }
+  // Replace the node's ordered children. An empty list makes it a leaf.
+  void set_children(std::vector<TracedNode*> children, Where at = Where::current()) {
+    children_ = std::move(children);
+    std::vector<int> ids;
+    for (const TracedNode* child : children_) ids.push_back(child->id_);
+    t_->emit("nodes.children", {{"id", *pool_}, {"node", id_}, {"children", Json(ids)}}, at);
+  }
+
   // Paint the node "red" or "black", as a red-black tree does. An empty string removes the paint.
   void colour(std::string_view colour, Where at = Where::current()) {
     t_->emit("nodes.colour", {{"id", *pool_}, {"node", id_}, {"colour", colour}}, at);
@@ -971,6 +1002,8 @@ class TracedNode {
   int id_;
   int value_;
   std::vector<std::pair<std::string, TracedNode*>> links_;
+  std::vector<int> keys_;
+  std::vector<TracedNode*> children_;
 };
 
 // A pool of separately allocated nodes joined by links: a linked list or a tree.
@@ -986,6 +1019,15 @@ class TracedNodes {
   // Allocate a node that shows `label` instead of its value.
   TracedNode* create(int value, std::string_view label, Where at = Where::current()) {
     return add(value, Json(label), at);
+  }
+
+  // Allocate a node that holds several keys in order, as a B-tree node does.
+  TracedNode* create_keys(std::vector<int> keys, Where at = Where::current()) {
+    int node = static_cast<int>(nodes_.size());
+    nodes_.emplace_back(new TracedNode(t_, id_.get(), node, 0));
+    nodes_.back()->keys_ = std::move(keys);
+    t_->emit("nodes.add", {{"id", *id_}, {"node", node}, {"keys", Json(nodes_.back()->keys_)}}, at);
+    return nodes_.back().get();
   }
 
   // Release a node that nothing links to any more.

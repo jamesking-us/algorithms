@@ -347,6 +347,8 @@ class TracedNode:
         self._id = id
         self._value = value
         self._links: dict[str, TracedNode | None] = {}
+        self._keys: list[int] = []
+        self._children: list[TracedNode] = []
 
     @property
     def id(self) -> int:
@@ -388,6 +390,45 @@ class TracedNode:
         """Show a few characters beside the node: a height, a bound, a count. An empty string removes them."""
         self._pool._emit("nodes.note", node=self._id, text=text)
 
+    # A node that holds several keys in order, and a child between each two of them: a B-tree node.
+
+    def key_count(self) -> int:
+        return len(self._keys)
+
+    def key(self, i: int) -> int:
+        """Read key `i` of a node created with `create_keys`."""
+        self._pool._emit("nodes.read", node=self._id, i=i)
+        return self._keys[i]
+
+    def peek_key(self, i: int) -> int:
+        """Key `i`, untraced."""
+        return self._keys[i]
+
+    def keys(self) -> list[int]:
+        """A copy of the node's keys, untraced."""
+        return list(self._keys)
+
+    def set_keys(self, keys: list[int]) -> None:
+        """Replace the node's keys."""
+        self._keys = list(keys)
+        self._pool._emit("nodes.keys", node=self._id, keys=list(keys))
+
+    def child_count(self) -> int:
+        return len(self._children)
+
+    def child_at(self, i: int) -> "TracedNode":
+        """Child `i` in order. Following a link is not recorded."""
+        return self._children[i]
+
+    def children(self) -> "list[TracedNode]":
+        """A copy of the node's ordered children, untraced."""
+        return list(self._children)
+
+    def set_children(self, children: "list[TracedNode]") -> None:
+        """Replace the node's ordered children. An empty list makes it a leaf."""
+        self._children = list(children)
+        self._pool._emit("nodes.children", node=self._id, children=[child._id for child in children])
+
     def colour(self, colour: str) -> None:
         """Paint the node "red" or "black", as a red-black tree does. An empty string removes the paint."""
         self._pool._emit("nodes.colour", node=self._id, colour=colour)
@@ -410,6 +451,14 @@ class TracedNodes:
         node = TracedNode(self, self._count, value)
         self._count += 1
         self._emit("nodes.add", node=node._id, value=value, label=label)
+        return node
+
+    def create_keys(self, keys: list[int]) -> TracedNode:
+        """Allocate a node that holds several keys in order, as a B-tree node does."""
+        node = TracedNode(self, self._count, 0)
+        self._count += 1
+        node._keys = list(keys)
+        self._emit("nodes.add", node=node._id, keys=list(keys))
         return node
 
     def free(self, node: TracedNode) -> None:

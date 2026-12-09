@@ -372,3 +372,40 @@ def test_red_black_tree_keeps_its_rules_and_its_keys(keys):
     assert levels(tree.root) <= 2 * math.log2(len(model) + 1) + 1e-9
     for key in range(61):
         assert tree.contains(key) == (key in model)
+
+
+# -- B-tree ----------------------------------------------------------------------------
+
+from topics.trees.b_tree import BTree  # noqa: E402
+
+
+def check_b_tree(tree: BTree, node, depth: int, leaf_depths: set[int], low, high) -> None:
+    """Every rule of a B-tree, for the subtree under `node`, whose keys must lie strictly between the bounds."""
+    keys = node.keys()
+    assert keys == sorted(set(keys))
+    assert len(keys) <= tree.order - 1
+    if node is not tree.root:
+        assert len(keys) >= (tree.order - 1) // 2
+    assert all((low is None or key > low) and (high is None or key < high) for key in keys)
+    if node.child_count() == 0:
+        leaf_depths.add(depth)
+        return
+    assert node.child_count() == len(keys) + 1
+    bounds = [low, *keys, high]
+    for i in range(node.child_count()):
+        check_b_tree(tree, node.child_at(i), depth + 1, leaf_depths, bounds[i], bounds[i + 1])
+
+
+@given(st.integers(3, 7), st.lists(st.integers(0, 80), max_size=90))
+def test_b_tree_keeps_its_rules_and_its_keys(order, keys):
+    tree = BTree(Tracer.none(), order)
+    model: set[int] = set()
+    for key in keys:
+        assert tree.insert(key) == (key not in model)
+        model.add(key)
+        leaf_depths: set[int] = set()
+        check_b_tree(tree, tree.root, 0, leaf_depths, None, None)
+        assert len(leaf_depths) == 1
+    assert tree.to_list() == sorted(model)
+    for key in range(81):
+        assert tree.contains(key) == (key in model)

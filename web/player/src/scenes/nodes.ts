@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { Structure } from '../model';
-import { nodeText, type LinkedNode, type NodesState } from '../nodes';
+import { KEY_COLUMNS, nodeText, type LinkedNode, type NodesState } from '../nodes';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
@@ -24,6 +24,9 @@ const ARROW = 0.3;
 const ANCHORS = new Set(['head', 'tail', 'root', 'front', 'back', 'top']);
 /** Fills for painted nodes. The same in every theme: the colours are the names the algorithm uses. */
 const PAINT = { red: '#d23645', black: '#11141b' };
+/** A node that holds several keys is a box with one cell for each key. */
+const BOX = { cell: KEY_COLUMNS * TREE.dx, pad: 0.26, height: 0.92 };
+const boxWidth = (keys: number): number => Math.max(1, keys) * BOX.cell + BOX.pad;
 /** Stands for the list's terminating null as the target of a link. */
 const TO_NULL = -1;
 const STANDARD_FIELDS = new Set(['next', 'prev', 'left', 'right', 'parent']);
@@ -42,6 +45,12 @@ interface NodeVisual {
   targetScale: number;
   pop: number;
   leaving: boolean;
+  /** How many keys the node's box was cut for, or -1 for the ordinary shape. */
+  cells: number;
+  /** Half the node's width and height, for whatever is attached to its outline. */
+  half: { w: number; h: number };
+  /** What the keys label shows now, so that it is rebuilt only when that changes. */
+  written: string;
 }
 
 interface EdgeVisual {
@@ -57,6 +66,8 @@ interface EdgeVisual {
   color: THREE.Color;
   thickness: number;
   targetThickness: number;
+  /** From a node with several keys: where under its box the link leaves, as an offset from the centre. */
+  drop: number | null;
 }
 
 interface PointerVisual {
@@ -103,6 +114,7 @@ export class NodesView implements SceneView {
   private readonly outer: THREE.BufferGeometry;
   private readonly inner: THREE.BufferGeometry;
   private readonly triangle = new THREE.CircleGeometry(ARROW * 0.62, 3);
+  private readonly boxes = new Map<number, { outer: THREE.BufferGeometry; inner: THREE.BufferGeometry }>();
   private readonly nodes = new Map<number, NodeVisual>();
   private readonly edges = new Map<string, EdgeVisual>();
   private readonly pointers = new Map<string, PointerVisual>();
@@ -163,12 +175,44 @@ export class NodesView implements SceneView {
     const visual: NodeVisual = {
       id: node.id, group, stroke, fill, text, note, target: at.clone(),
       strokeColor: new THREE.Color(this.theme.idleHigh), fillColor: new THREE.Color(this.theme.nodeFill),
-      scale: 0, targetScale: 1, pop: 0, leaving: false,
+      scale: 0, targetScale: 1, pop: 0, leaving: false, cells: -1, written: '',
+      half: this.isList ? { w: LIST.width / 2, h: LIST.height / 2 } : { w: TREE.radius, h: TREE.radius },
     };
     stroke.material.color.copy(visual.strokeColor);
     fill.material.color.copy(visual.fillColor);
     this.nodes.set(node.id, visual);
     return visual;
+  }
+
+  /** Show a node's keys in a box cut to their number, one cell each; `hot` is the key being read. */
+  private writeKeys(visual: NodeVisual, keys: number[], hot: number | undefined): void {
+    if (visual.cells !== keys.length) {
+      let box = this.boxes.get(keys.length);
+      if (!box) {
+        const wide = boxWidth(keys.length);
+        box = { outer: roundedRect(wide, BOX.height, 0.2), inner: roundedRect(wide - 2 * BORDER, BOX.height - 2 * BORDER, 0.14) };
+        this.boxes.set(keys.length, box);
+      }
+      visual.stroke.geometry = box.outer;
+      visual.fill.geometry = box.inner;
+      visual.cells = keys.length;
+      visual.half = { w: boxWidth(keys.length) / 2, h: BOX.height / 2 };
+      visual.note.position.set(visual.half.w - 0.2, visual.half.h + 0.3, 0.05);
+    }
+    const written = `${keys.join(',')}|${hot ?? ''}`;
+    if (written === visual.written) return;
+    visual.written = written;
+    const element = visual.text.element;
+    element.classList.add('ap-keys');
+    element.replaceChildren(
+      ...keys.map((key, at) => {
+        const cell = document.createElement('span');
+        cell.className = at === hot ? 'ap-key ap-key-hot' : 'ap-key';
+        cell.style.width = `calc(var(--u) * ${BOX.cell.toFixed(3)}px)`;
+        cell.textContent = String(key);
+        return cell;
+      }),
+    );
   }
 
   private removeNode(visual: NodeVisual): void {
@@ -198,7 +242,7 @@ export class NodesView implements SceneView {
     }
     const edge: EdgeVisual = {
       from, to, field, span: 1, floating: false, mesh, arrow, key: keyLabel,
-      color: new THREE.Color(this.theme.edge), thickness: 0, targetThickness: 0.07,
+      color: new THREE.Color(this.theme.edge), thickness: 0, targetThickness: 0.07, drop: null,
     };
     mesh.material.color.copy(edge.color);
     this.edges.set(key, edge);
@@ -243,7 +287,8 @@ export class NodesView implements SceneView {
       visual.leaving = false;
       visual.target.copy(at);
       visual.targetScale = 1;
-      setText(visual.text, nodeText(node));
+      if (node.keys) this.writeKeys(visual, node.keys, mine && mine.node === node.id && mine.op === 'nodes.read' ? mine.i : undefined);
+      else setText(visual.text, nodeText(node));
       setText(visual.note, node.note ?? '');
       visual.text.element.dataset.state = node.state ?? '';
       visual.text.element.dataset.colour = node.colour ?? '';
@@ -253,7 +298,7 @@ export class NodesView implements SceneView {
       if (touched && mine.op === 'nodes.read') {
         visual.strokeColor.set(theme.focus.read).multiplyScalar(boost);
         visual.fillColor.set(theme.nodeFill).lerp(new THREE.Color(theme.focus.read), 0.4);
-      } else if (touched && mine.op === 'nodes.value') {
+      } else if (touched && (mine.op === 'nodes.value' || mine.op === 'nodes.keys' || mine.op === 'nodes.children')) {
         visual.strokeColor.set(theme.focus.write).multiplyScalar(boost);
         visual.fillColor.set(theme.nodeFill).lerp(new THREE.Color(theme.focus.write), 0.4);
       } else if (color) {
@@ -301,11 +346,16 @@ export class NodesView implements SceneView {
         }
         edge ??= this.addEdge(key, node.id, to, field);
         edge.span = target.x - node.x;
+        edge.drop = node.keys && /^\d+$/.test(field) ? (Number(field) - node.keys.length / 2) * BOX.cell : null;
         edge.floating = node.raised || target.raised;
         const changed = mine?.op === 'nodes.link' && mine.node === node.id && mine.field === field;
         if (changed) {
           edge.color.set(theme.focus.inspect).multiplyScalar(boost);
           edge.targetThickness = 0.13;
+        } else if (mine?.op === 'nodes.children' && mine.node === node.id) {
+          // All of a node's children at once: tint them, without the weight of a single changed link.
+          edge.color.set(theme.name === 'stage' ? theme.idleHigh : theme.idleLow).lerp(new THREE.Color(theme.focus.inspect), 0.45);
+          edge.targetThickness = 0.085;
         } else {
           edge.color.set(theme.name === 'stage' ? theme.idleHigh : theme.idleLow);
           edge.targetThickness = 0.075;
@@ -334,7 +384,9 @@ export class NodesView implements SceneView {
     const stack = new Map<string, number>();
     for (const pointer of s.pointers) {
       names.add(pointer.name);
-      const side = this.isList ? 'below' : ANCHORS.has(pointer.name) ? 'above' : 'left';
+      // Boxes of keys stand side by side, so a pointer that walks them sits above the first key instead.
+      const boxed = !this.isList && s.nodes.some((node) => node.keys);
+      const side = this.isList ? 'below' : ANCHORS.has(pointer.name) || boxed ? 'above' : 'left';
       let visual = this.pointers.get(pointer.name);
       if (!visual) {
         const tag = label(side === 'below' ? 'ap-pointer' : side === 'above' ? 'ap-pointer ap-above' : 'ap-pointer ap-side ap-end', pointer.name);
@@ -348,10 +400,16 @@ export class NodesView implements SceneView {
       stack.set(slot, level + 1);
       if (node) this.place(visual.target, node.x, node.y, node.raised, width);
       else visual.target.copy(this.terminalTarget);
+      const half = (node && this.nodes.get(node.id)?.half) || { w: TREE.radius, h: TREE.radius };
       if (!node) visual.target.y -= 0.6 + level * 0.62;
       else if (side === 'below') visual.target.y -= LIST.height / 2 + 0.42 + level * 0.62;
-      else if (side === 'above') visual.target.y += TREE.radius + 0.42 + level * 0.62;
-      else visual.target.set(visual.target.x - TREE.radius - 0.22, visual.target.y + 0.12 - level * 0.52, 0);
+      else if (side === 'above') {
+        visual.target.y += half.h + 0.42 + level * 0.62;
+        if (boxed && !ANCHORS.has(pointer.name) && node.keys && node.keys.length > 1) {
+          visual.target.x -= half.w - BOX.pad / 2 - BOX.cell / 2;
+        }
+      }
+      else visual.target.set(visual.target.x - half.w - 0.22, visual.target.y + 0.12 - level * 0.52, 0);
       visual.tag.element.classList.toggle('ap-hidden', !node && !this.terminal);
       if (!visual.placed) {
         visual.position.copy(visual.target);
@@ -418,6 +476,11 @@ export class NodesView implements SceneView {
         a.x = p.x - 0.35;
         b.x = p.x + 0.35;
       }
+    } else if (edge.drop !== null) {
+      // From a box of keys: out of the gap between two keys, down to the top of the child.
+      a.set(p.x + edge.drop, p.y - from.half.h);
+      b.set(q.x, q.y + to.half.h + 0.04);
+      c.copy(a).add(b).multiplyScalar(0.5);
     } else {
       // Anything else: straight between the two shapes, stopping at their outlines.
       d.set(q.x - p.x, q.y - p.y);
@@ -488,6 +551,10 @@ export class NodesView implements SceneView {
     if (this.terminal) removeLabel(this.terminal);
     this.outer.dispose();
     this.inner.dispose();
+    for (const box of this.boxes.values()) {
+      box.outer.dispose();
+      box.inner.dispose();
+    }
     this.triangle.dispose();
   }
 }

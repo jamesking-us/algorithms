@@ -264,9 +264,23 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'nodes.new':
       return e.layout === 'tree' ? 'Start with an empty tree' : 'Start with an empty list';
     case 'nodes.add':
+      if (Array.isArray(e.keys)) return e.keys.length ? `Create a node holding ${e.keys.join(', ')}` : 'Create an empty node';
       return `Create a node holding ${e.label ?? e.value}`;
-    case 'nodes.read':
-      return `Read node ${nodeText(findNode(s as NodesState, e.node))}`;
+    case 'nodes.read': {
+      const node = findNode(s as NodesState, e.node);
+      if (node?.keys && typeof e.i === 'number') return `Read key ${node.keys[e.i]} in node ${nodeText(node)}`;
+      return `Read node ${nodeText(node)}`;
+    }
+    case 'nodes.keys': {
+      const before = nodeText(findNode(sBefore as NodesState, e.node));
+      return e.keys.length ? `Node ${before} now holds ${e.keys.join(', ')}` : `Node ${before} is now empty`;
+    }
+    case 'nodes.children': {
+      const name = nodeText(findNode(s as NodesState, e.node));
+      const count = (e.children as unknown[]).filter((child) => child !== null).length;
+      if (count === 0) return `Node ${name} has no children: it is a leaf`;
+      return `Node ${name} points to ${count === 1 ? 'one child' : `${count} children`}`;
+    }
     case 'nodes.value':
       return `Write ${e.value} into node ${nodeText(findNode(sBefore as NodesState, e.node))}`;
     case 'nodes.link': {

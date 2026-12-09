@@ -17,6 +17,8 @@ export interface LinkedNode {
   note: string | null;
   /** Paint that belongs to the structure itself, as in a red-black tree, or null. */
   colour: 'red' | 'black' | null;
+  /** The keys of a node that holds several in order, as in a B-tree, or null for a node with one value. */
+  keys: number[] | null;
   x: number;
   y: number;
   /** List layout: drawn above the row, as a node not yet spliced into the list. */
@@ -58,7 +60,17 @@ export function findNode(s: NodesState, id: number | null | undefined): LinkedNo
 
 /** How a node is named in captions and panels. */
 export function nodeText(node: LinkedNode | undefined): string {
-  return node ? node.label ?? String(node.value) : '?';
+  if (!node) return '?';
+  if (node.keys) return `[${node.keys.join(', ')}]`;
+  return node.label ?? String(node.value);
+}
+
+/** Columns that each key of a node with several keys takes up in a tree. */
+export const KEY_COLUMNS = 0.62;
+
+/** How many columns a node needs when nothing hangs under it. */
+function columns(node: LinkedNode): number {
+  return node.keys ? Math.max(1, node.keys.length * KEY_COLUMNS + 0.5) : 1;
 }
 
 /** Fields that are not children in a tree. */
@@ -70,7 +82,7 @@ function children(s: NodesState, node: LinkedNode, upward: boolean): { ids: (num
     return { ids: s.nodes.filter((other) => other.links.parent === node.id && other.id !== node.id).map((other) => other.id), binary: false };
   }
   const fields = Object.keys(node.links).filter((field) => !NOT_A_CHILD.has(field));
-  if (fields.every((field) => field === 'left' || field === 'right')) {
+  if (!node.keys && fields.every((field) => field === 'left' || field === 'right')) {
     return { ids: [node.links.left ?? null, node.links.right ?? null], binary: true };
   }
   const numeric = fields.every((field) => /^\d+$/.test(field));
@@ -117,7 +129,13 @@ function layoutTree(s: NodesState): void {
         xs.push(child.x);
       }
     }
-    node.x = xs.length ? (xs[0] + xs[xs.length - 1]) / 2 : column++;
+    if (xs.length) {
+      node.x = (xs[0] + xs[xs.length - 1]) / 2;
+    } else {
+      const wide = columns(node);
+      node.x = column + (wide - 1) / 2;
+      column += wide;
+    }
   };
 
   const rootPointer = s.pointers.find((pointer) => pointer.name === 'root')?.node;
@@ -181,7 +199,8 @@ export function applyNodes(s: NodesState, e: TraceEvent): string | null {
   switch (e.op) {
     case 'nodes.add':
       s.nodes.push({
-        id: e.node, value: e.value, label: e.label ?? null, links: {}, state: null, note: null, colour: null,
+        id: e.node, value: e.value ?? 0, label: e.label ?? null, links: {}, state: null, note: null, colour: null,
+        keys: Array.isArray(e.keys) ? [...e.keys] : null,
         x: 0, y: 0, raised: false, linked: false, settled: false,
       });
       s.order.push(e.node);
@@ -213,6 +232,26 @@ export function applyNodes(s: NodesState, e: TraceEvent): string | null {
       }
       node.linked = to.linked = true;
       if (e.field === 'next') to.settled = true;
+      break;
+    }
+    case 'nodes.keys': {
+      const node = findNode(s, e.node);
+      if (node) node.keys = [...e.keys];
+      counter = 'writes';
+      break;
+    }
+    case 'nodes.children': {
+      // The ordered children of a node, replaced as a whole. They are kept as links named 0, 1, 2…
+      const node = findNode(s, e.node);
+      if (!node) break;
+      counter = 'links';
+      for (const field of Object.keys(node.links)) if (/^\d+$/.test(field)) delete node.links[field];
+      (e.children as (number | null)[]).forEach((id, at) => {
+        const child = findNode(s, id);
+        if (!child) return;
+        node.links[String(at)] = child.id;
+        node.linked = child.linked = true;
+      });
       break;
     }
     case 'nodes.mark': {

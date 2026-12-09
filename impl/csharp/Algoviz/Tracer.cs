@@ -813,6 +813,48 @@ public sealed class TracedNode
     public void Note(string text, [CallerLineNumber] int line = 0) =>
         _t.Emit("nodes.note", line, ("id", _pool), ("node", Id), ("text", text));
 
+    // A node that holds several keys in order, and a child between each two of them: a B-tree node.
+
+    internal List<int> KeyList = [];
+    private List<TracedNode> _children = [];
+
+    public int KeyCount => KeyList.Count;
+
+    /// <summary>Read key <paramref name="i"/> of a node created with <c>CreateKeys</c>.</summary>
+    public int Key(int i, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("nodes.read", line, ("id", _pool), ("node", Id), ("i", i));
+        return KeyList[i];
+    }
+
+    /// <summary>Key <paramref name="i"/>, untraced.</summary>
+    public int PeekKey(int i) => KeyList[i];
+
+    /// <summary>A copy of the node's keys, untraced.</summary>
+    public List<int> Keys() => [.. KeyList];
+
+    /// <summary>Replace the node's keys.</summary>
+    public void SetKeys(IEnumerable<int> keys, [CallerLineNumber] int line = 0)
+    {
+        KeyList = [.. keys];
+        _t.Emit("nodes.keys", line, ("id", _pool), ("node", Id), ("keys", KeyList.ToArray()));
+    }
+
+    public int ChildCount => _children.Count;
+
+    /// <summary>Child <paramref name="i"/> in order. Following a link is not recorded.</summary>
+    public TracedNode ChildAt(int i) => _children[i];
+
+    /// <summary>A copy of the node's ordered children, untraced.</summary>
+    public List<TracedNode> Children() => [.. _children];
+
+    /// <summary>Replace the node's ordered children. An empty list makes it a leaf.</summary>
+    public void SetChildren(IEnumerable<TracedNode> children, [CallerLineNumber] int line = 0)
+    {
+        _children = [.. children];
+        _t.Emit("nodes.children", line, ("id", _pool), ("node", Id), ("children", _children.Select(child => child.Id).ToArray()));
+    }
+
     /// <summary>Paint the node "red" or "black", as a red-black tree does. An empty string removes the paint.</summary>
     public void Colour(string colour, [CallerLineNumber] int line = 0) =>
         _t.Emit("nodes.colour", line, ("id", _pool), ("node", Id), ("colour", colour));
@@ -836,6 +878,14 @@ public sealed class TracedNodes
     {
         var node = new TracedNode(_t, _id, _count++, value);
         _t.Emit("nodes.add", line, ("id", _id), ("node", node.Id), ("value", value), ("label", label));
+        return node;
+    }
+
+    /// <summary>Allocate a node that holds several keys in order, as a B-tree node does.</summary>
+    public TracedNode CreateKeys(IEnumerable<int> keys, [CallerLineNumber] int line = 0)
+    {
+        var node = new TracedNode(_t, _id, _count++, 0) { KeyList = [.. keys] };
+        _t.Emit("nodes.add", line, ("id", _id), ("node", node.Id), ("keys", node.KeyList.ToArray()));
         return node;
     }
 

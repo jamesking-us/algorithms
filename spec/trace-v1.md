@@ -187,6 +187,8 @@ from 0 in the order they are created, and a number is never reused.
 | `nodes.link` | `id`, `node`, `field`, `to` | The node's link `field` now points to node `to`, or nowhere if `to` is `null`. |
 | `nodes.mark` | `id`, `node`, `state` | The node has this state until marked again. |
 | `nodes.note` | `id`, `node`, `text` | A few characters shown beside the node (a height, a bound, a count). An empty string removes them. |
+| `nodes.keys` | `id`, `node`, `keys` | The node now holds this list of integers in order, drawn as a row of cells. A node made with `nodes.add` carrying `keys` in place of `value` and `label` is such a node from the start. `nodes.read` on it carries `i`, the position of the key read. |
+| `nodes.children` | `id`, `node`, `children` | The node's ordered children are now these nodes, replacing any it had. They are links named `0`, `1`, `2`…; under a node with keys, child `j` leaves from the gap before key `j`. An empty list makes the node a leaf. |
 | `nodes.colour` | `id`, `node`, `colour` | The node is painted `"red"` or `"black"`, as in a red-black tree, until painted again. An empty string removes the paint. A state still shows, as the node's outline. |
 | `nodes.pointer` | `id`, `name`, `node` | A named reference held by the algorithm (`head`, `cur`). `node` is `null` when it refers to nothing. |
 | `nodes.drop` | `id`, `name` | The named reference went out of use and is no longer shown. |

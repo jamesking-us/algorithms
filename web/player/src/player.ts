@@ -34,7 +34,7 @@ const DURATIONS: Record<string, number> = {
   'plane.probe': 340, 'plane.pair': 480, 'plane.group': 320, 'plane.path': 520, 'plane.extend': 380, 'plot.add': 300,
   'net.weights': 700, 'net.activate': 800, 'net.error': 800, 'net.clear': 300,
   'text.get': 400, 'text.compare': 560, 'text.align': 640, 'text.append': 460,
-  'text.mark': 320, 'text.range': 300, 'text.pointer': 340, 'pegs.move': 760, 'nodes.note': 280, 'nodes.colour': 520,
+  'text.mark': 320, 'text.range': 300, 'text.pointer': 340, 'pegs.move': 760, 'nodes.note': 280, 'nodes.colour': 520, 'nodes.keys': 620, 'nodes.children': 620,
   call: 320, return: 240, var: 280, note: 1100,
 };
 const DEFAULT_DURATION = 420;

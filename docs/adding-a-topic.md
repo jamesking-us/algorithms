@@ -162,6 +162,9 @@ draws children below their parent.
 | Change a link | `n.next = m` | `n->set_next(m)` | `n.SetNext(m)` | `n.setNext(m)` | the link moving |
 | Mark | `n.mark("done")` | `n->mark("done")` | `n.Mark("done")` | `n.mark("done")` | a persistent mark |
 | Note | `n.note("h=2")` | `n->note("h=2")` | `n.Note("h=2")` | `n.note("h=2")` | a few characters beside the node; `""` removes them |
+| Node of keys | `nodes.create_keys([10, 20])` | `nodes.create_keys({10, 20})` | `nodes.CreateKeys([10, 20])` | `nodes.createKeys(List.of(10, 20))` | a B-tree node: a box with a cell for each key |
+| Keys | `n.key(i)`, `n.set_keys(list)` | `n->key(i)`, `n->set_keys(v)` | `n.Key(i)`, `n.SetKeys(list)` | `n.key(i)`, `n.setKeys(list)` | `key` is a traced read; untraced: `key_count()`, `peek_key(i)`, `keys()` |
+| Ordered children | `n.set_children(list)` | `n->set_children(v)` | `n.SetChildren(list)` | `n.setChildren(list)` | replaces them all; untraced: `child_count()`, `child_at(i)`, `children()` |
 | Colour | `n.colour("red")` | `n->colour("red")` | `n.Colour("red")` | `n.colour("red")` | paints the node `"red"` or `"black"`; `""` removes the paint |
 | Release | `nodes.free(n)` | `nodes.free(n)` | `nodes.Free(n)` | `nodes.free(n)` | the node disappearing |
 | Show a variable | `nodes.pointer("cur", n)` | same | `nodes.Pointer("cur", n)` | same | a tag under the node |
