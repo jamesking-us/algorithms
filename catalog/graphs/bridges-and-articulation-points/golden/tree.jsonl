@@ -1,0 +1,96 @@
+{"trace": 1, "topic": "graphs/bridges-and-articulation-points", "input": "tree"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "A", "x": 0.5, "y": 0.08}, {"label": "B", "x": 0.26, "y": 0.46}, {"label": "C", "x": 0.74, "y": 0.46}, {"label": "D", "x": 0.1, "y": 0.88}, {"label": "E", "x": 0.38, "y": 0.88}, {"label": "F", "x": 0.62, "y": 0.88}, {"label": "G", "x": 0.9, "y": 0.88}], "edges": [[0, 1, 1], [0, 2, 1], [1, 3, 1], [1, 4, 1], [2, 5, 1], [2, 6, 1]]}
+{"op": "grid.new", "id": "times", "rows": 2, "cols": 7, "walls": [], "values": null, "row_labels": ["disc", "low"], "col_labels": ["A", "B", "C", "D", "E", "F", "G"]}
+{"op": "var", "name": "bridges", "value": 0}
+{"op": "var", "name": "cut vertices", "value": 0}
+{"op": "call", "name": "visit", "args": {"node": "A"}}
+{"op": "grid.set", "id": "times", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "times", "r": 1, "c": 0, "value": 1}
+{"op": "graph.value", "id": "g", "node": 0, "value": 1}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"node": "B"}}
+{"op": "grid.set", "id": "times", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "times", "r": 1, "c": 1, "value": 2}
+{"op": "graph.value", "id": "g", "node": 1, "value": 2}
+{"op": "graph.node", "id": "g", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 3}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 3, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"node": "D"}}
+{"op": "grid.set", "id": "times", "r": 0, "c": 3, "value": 3}
+{"op": "grid.set", "id": "times", "r": 1, "c": 3, "value": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 3}
+{"op": "graph.node", "id": "g", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 1}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "return"}
+{"op": "note", "text": "low[D] = 3 > disc[B] = 2: nothing under D reaches B or higher, so B – D is a bridge"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 3, "state": "target"}
+{"op": "var", "name": "bridges", "value": 1}
+{"op": "note", "text": "low[D] = 3 ≥ disc[B] = 2: everything under D hangs on B, so B is a cut vertex"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "target"}
+{"op": "var", "name": "cut vertices", "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 4}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 4, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"node": "E"}}
+{"op": "grid.set", "id": "times", "r": 0, "c": 4, "value": 4}
+{"op": "grid.set", "id": "times", "r": 1, "c": 4, "value": 4}
+{"op": "graph.value", "id": "g", "node": 4, "value": 4}
+{"op": "graph.node", "id": "g", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 1}
+{"op": "graph.node", "id": "g", "node": 4, "state": "visited"}
+{"op": "return"}
+{"op": "note", "text": "low[E] = 4 > disc[B] = 2: nothing under E reaches B or higher, so B – E is a bridge"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 4, "state": "target"}
+{"op": "var", "name": "bridges", "value": 2}
+{"op": "return"}
+{"op": "note", "text": "low[B] = 2 > disc[A] = 1: nothing under B reaches A or higher, so A – B is a bridge"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "target"}
+{"op": "var", "name": "bridges", "value": 3}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "note", "text": "A is where the search began and it has a second subtree: only A joins the two, so it is a cut vertex"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "target"}
+{"op": "var", "name": "cut vertices", "value": 2}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 2, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"node": "C"}}
+{"op": "grid.set", "id": "times", "r": 0, "c": 2, "value": 5}
+{"op": "grid.set", "id": "times", "r": 1, "c": 2, "value": 5}
+{"op": "graph.value", "id": "g", "node": 2, "value": 5}
+{"op": "graph.node", "id": "g", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 5}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 5, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"node": "F"}}
+{"op": "grid.set", "id": "times", "r": 0, "c": 5, "value": 6}
+{"op": "grid.set", "id": "times", "r": 1, "c": 5, "value": 6}
+{"op": "graph.value", "id": "g", "node": 5, "value": 6}
+{"op": "graph.node", "id": "g", "node": 5, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 2}
+{"op": "graph.node", "id": "g", "node": 5, "state": "visited"}
+{"op": "return"}
+{"op": "note", "text": "low[F] = 6 > disc[C] = 5: nothing under F reaches C or higher, so C – F is a bridge"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 5, "state": "target"}
+{"op": "var", "name": "bridges", "value": 4}
+{"op": "note", "text": "low[F] = 6 ≥ disc[C] = 5: everything under F hangs on C, so C is a cut vertex"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "target"}
+{"op": "var", "name": "cut vertices", "value": 3}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 6, "state": "tree"}
+{"op": "call", "name": "visit", "args": {"node": "G"}}
+{"op": "grid.set", "id": "times", "r": 0, "c": 6, "value": 7}
+{"op": "grid.set", "id": "times", "r": 1, "c": 6, "value": 7}
+{"op": "graph.value", "id": "g", "node": 6, "value": 7}
+{"op": "graph.node", "id": "g", "node": 6, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.node", "id": "g", "node": 6, "state": "visited"}
+{"op": "return"}
+{"op": "note", "text": "low[G] = 7 > disc[C] = 5: nothing under G reaches C or higher, so C – G is a bridge"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 6, "state": "target"}
+{"op": "var", "name": "bridges", "value": 5}
+{"op": "return"}
+{"op": "note", "text": "low[C] = 5 > disc[A] = 1: nothing under C reaches A or higher, so A – C is a bridge"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 2, "state": "target"}
+{"op": "var", "name": "bridges", "value": 6}
+{"op": "return"}

@@ -7,8 +7,20 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Prng, Tracer
-from fuzzing.graphs_third import blank_grid_and_seed, graph_and_two_ends, graph_with_questions
-from topics.graphs import bidirectional_search, graph_representations, maze_generation
+from fuzzing.graphs_third import (
+    blank_grid_and_seed,
+    graph_and_two_ends,
+    graph_with_questions,
+    graph_with_weak_points,
+    network_and_two_ends,
+)
+from topics.graphs import (
+    bidirectional_search,
+    bridges_and_articulation_points,
+    edmonds_karp_max_flow,
+    graph_representations,
+    maze_generation,
+)
 
 CATALOG = Path(__file__).resolve().parents[3] / "catalog" / "graphs"
 
@@ -210,3 +222,93 @@ def test_prim_makes_more_dead_ends_than_the_backtracker_on_the_presets():
         t = Tracer.none()
         counts[name] = maze_generation.count_dead_ends(t.grid("maze", input["grid"]), open_cell)
     assert counts == {"backtracker": 6, "prim": 17}
+
+
+# -- bridges and articulation points ---------------------------------------------------
+
+
+def count_pieces(n: int, edges: list[tuple[int, int]], without: int = -1) -> int:
+    """The number of connected pieces, by merging labels until nothing changes. `without` leaves a node out."""
+    piece = list(range(n))
+    changed = True
+    while changed:
+        changed = False
+        for u, v in edges:
+            if without not in (u, v) and piece[u] != piece[v]:
+                piece[u] = piece[v] = min(piece[u], piece[v])
+                changed = True
+    return len({piece[u] for u in range(n) if u != without})
+
+
+@given(seed=st.integers(0, 2**32))
+def test_bridges_and_cut_vertices_match_removing_each_one(seed):
+    spec = graph_with_weak_points(Prng(seed))["graph"]
+    n = len(spec["nodes"])
+    edges = [(e[0], e[1]) for e in spec["edges"]]
+    whole = count_pieces(n, edges)
+    expected_bridges = {frozenset(e) for e in edges if count_pieces(n, [f for f in edges if f != e]) > whole}
+    # Taking out a node that has edges leaves at least as many pieces; more means it was holding some together.
+    expected_cuts = [u for u in range(n) if any(u in e for e in edges) and count_pieces(n, edges, without=u) > whole]
+
+    t = Tracer.none()
+    bridges, cuts = bridges_and_articulation_points.bridges_and_articulation_points(t.graph("g", spec), t)
+    assert {frozenset(b) for b in bridges} == expected_bridges
+    assert len(bridges) == len(expected_bridges)
+    assert cuts == expected_cuts
+
+
+def test_bridge_presets():
+    expected = {"two-cycles": (1, ["C", "D"]), "tree": (6, ["A", "B", "C"]), "bow-tie": (0, ["C"]), "two-connected": (0, [])}
+    for name, (bridge_count, cut_labels) in expected.items():
+        spec = preset("bridges-and-articulation-points", name)["graph"]
+        t = Tracer.none()
+        g = t.graph("g", spec)
+        bridges, cuts = bridges_and_articulation_points.bridges_and_articulation_points(g, t)
+        assert len(bridges) == bridge_count
+        assert [g.label(u) for u in cuts] == cut_labels
+
+
+# -- Edmonds-Karp maximum flow ---------------------------------------------------------
+
+
+def smallest_cut(spec: dict, source: int, sink: int) -> int:
+    """The cheapest way to split the nodes with the source on one side and the sink on the other, by trying all."""
+    n = len(spec["nodes"])
+    best = -1
+    for chosen in range(1 << n):
+        if chosen >> source & 1 and not chosen >> sink & 1:
+            cost = sum(c for u, v, c in spec["edges"] if chosen >> u & 1 and not chosen >> v & 1)
+            best = cost if best == -1 else min(best, cost)
+    return best
+
+
+@given(seed=st.integers(0, 2**32))
+def test_max_flow_is_a_legal_flow_as_large_as_the_smallest_cut(seed):
+    input = network_and_two_ends(Prng(seed))
+    spec, source, sink = input["graph"], input["source"], input["sink"]
+    t = Watching()
+    total, flow, source_side = edmonds_karp_max_flow.max_flow(t.graph("g", spec), t, source, sink)
+
+    balance = [0] * len(spec["nodes"])  # what flows in minus what flows out
+    for (u, v, capacity), f in zip(spec["edges"], flow):
+        assert 0 <= f <= capacity
+        balance[u] -= f
+        balance[v] += f
+    assert balance[sink] == total and balance[source] == -total
+    assert all(b == 0 for u, b in enumerate(balance) if u not in (source, sink))
+
+    # No flow can exceed any cut, so a flow that equals one is a maximum and that cut is a minimum.
+    assert total == smallest_cut(spec, source, sink)
+    assert source_side[source] and not source_side[sink]
+    assert sum(c for u, v, c in spec["edges"] if source_side[u] and not source_side[v]) == total
+    assert t.vars["total flow"] == t.vars["cut capacity"] == total
+
+
+def test_flow_presets():
+    expected = {"textbook": 23, "undo": 7, "bottleneck": 3}
+    for name, value in expected.items():
+        input = preset("edmonds-karp-max-flow", name)
+        t = Watching()
+        total, _, _ = edmonds_karp_max_flow.max_flow(t.graph("g", input["graph"]), t, input["source"], input["sink"])
+        assert total == value
+        assert any("backwards" in note for note in t.notes) == (name == "undo")
