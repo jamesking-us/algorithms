@@ -104,3 +104,25 @@ describe('net', () => {
     expect(net.extent).toEqual({ weight: 2, error: 0.75 });
   });
 });
+
+describe('captions that start with a chosen name', () => {
+  it('keep a point label as written, but capitalise words of their own', async () => {
+    const { describe: caption } = await import('../src/narrate');
+    const events: TraceEvent[] = [
+      NEW,
+      { op: 'plane.add', id: 'p', point: 0, x: 0.5, y: 0.5, label: 'l:4', shape: 'dot' },
+      { op: 'plane.add', id: 'p', point: 1, x: 1, y: 0.5, label: null, shape: 'dot' },
+      { op: 'plane.mark', id: 'p', points: [0], state: 'done' },
+      { op: 'plane.mark', id: 'p', points: [1], state: 'done' },
+    ];
+    const state = emptyState();
+    const captions: string[] = [];
+    for (const event of events) {
+      const before = structuredClone(state);
+      apply(state, event);
+      captions.push(caption(event, before, state));
+    }
+    expect(captions[3].startsWith('l:4')).toBe(true);
+    expect(captions[4].charAt(0)).toBe(captions[4].charAt(0).toUpperCase());
+  });
+});

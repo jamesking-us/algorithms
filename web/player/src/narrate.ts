@@ -89,6 +89,14 @@ function capital(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/**
+ * A caption that may begin with a name: capitalised, unless it begins with a name the topic chose
+ * (a point label such as "l:4", a table such as "dist[2]"), which is kept exactly as written.
+ */
+function opening(text: string, name: string, chosen: boolean): string {
+  return chosen && text.startsWith(name) ? text : capital(text);
+}
+
 const NODE_PHRASES: Record<string, (name: string) => string> = {
   active: (n) => `Process ${n}`,
   frontier: (n) => `Discover ${n}`,
@@ -289,7 +297,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       const name = cellName(s as GridState, e.r, e.c);
       const phrase = renamed(after, e.state) ?? CELL_PHRASES[e.state];
       const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
-      return text.charAt(0).toUpperCase() + text.slice(1);
+      return opening(text, name, !name.startsWith('cell ('));
     }
 
     case 'buckets.new':
@@ -384,10 +392,11 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'plane.remove':
       return e.points.length === 1 ? `Remove ${pointName(sBefore as PlaneState, e.points[0])}` : `Remove ${e.points.length} points`;
     case 'plane.mark': {
-      const name = e.points.length === 1 ? pointName(s as PlaneState, e.points[0]) : `${e.points.length} points`;
+      const one = e.points.length === 1;
+      const name = one ? pointName(s as PlaneState, e.points[0]) : `${e.points.length} points`;
       const phrase = renamed(after, e.state) ?? POINT_PHRASES[e.state];
-      const text = phrase ? phrase(name, e.points.length !== 1) : `Mark ${name} as ${e.state}`;
-      return text.charAt(0).toUpperCase() + text.slice(1);
+      const text = phrase ? phrase(name, !one) : `Mark ${name} as ${e.state}`;
+      return opening(text, name, one && findPoint(s as PlaneState, e.points[0])?.label != null);
     }
     case 'plane.group':
       return e.group === null
