@@ -6,7 +6,7 @@
 
 import './player.css';
 
-import { Model, type State } from './model';
+import { Model, type State, type TextState } from './model';
 import { describe } from './narrate';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
@@ -18,6 +18,7 @@ import { NetView } from './scenes/net';
 import { NodesView } from './scenes/nodes';
 import { PlaneView } from './scenes/plane';
 import { PlotView } from './scenes/plot';
+import { TextView } from './scenes/text';
 import { Stage, type SceneView } from './stage';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
@@ -31,6 +32,8 @@ const DURATIONS: Record<string, number> = {
   'plane.field': 1400, 'plane.add': 420, 'plane.move': 520, 'plane.remove': 520, 'plane.mark': 300,
   'plane.probe': 340, 'plane.pair': 480, 'plane.group': 320, 'plane.path': 520, 'plane.extend': 380, 'plot.add': 300,
   'net.weights': 700, 'net.activate': 800, 'net.error': 800, 'net.clear': 300,
+  'text.get': 400, 'text.compare': 560, 'text.align': 640, 'text.append': 460,
+  'text.mark': 320, 'text.range': 300, 'text.pointer': 340,
   call: 320, return: 240, var: 280, note: 1100,
 };
 const DEFAULT_DURATION = 420;
@@ -42,6 +45,7 @@ const ANNOTATIONS = new Set([
   'graph.node', 'graph.edge', 'graph.value', 'grid.mark', 'nodes.mark', 'nodes.pointer', 'nodes.drop', 'buckets.mark',
   'plane.mark', 'plane.probe', 'plane.pair', 'plane.path', 'plane.extend', 'plane.field', 'plot.add',
   'net.weights', 'net.activate', 'net.error', 'net.clear',
+  'text.mark', 'text.range', 'text.pointer',
 ]);
 
 const ICONS = {
@@ -234,6 +238,11 @@ export class AlgoPlayer extends HTMLElement {
       else if (structure.kind === 'net') this.views.push({ id, view: new NetView(structure) });
       else if (structure.kind === 'plane') this.views.push({ id, view: new PlaneView(structure) });
       else if (structure.kind === 'plot') this.views.push({ id, view: new PlotView(structure) });
+      else if (structure.kind === 'text' && structure.under === null) {
+        // Texts that end up aligned under this one are drawn in its picture.
+        const guests = final.order.map((other) => final.structures[other]).filter((other) => other.kind === 'text' && other.under === id);
+        this.views.push({ id, view: new TextView(structure, guests as TextState[]) });
+      }
     }
     this.stage.setViews(this.views.map((v) => v.view));
     this.tray = new Tray(this.el.tray, final, bundle.events.some((e) => e.op === 'call'));

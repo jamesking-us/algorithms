@@ -116,6 +116,24 @@ An array with `layout: "heap"` is also drawn as a complete binary tree, in which
 the tree: those from 0 to its `hi`, or none once the range is removed. Until the range is
 first set, every element is in the tree.
 
+### Text (`text.*`)
+
+A string of printable ASCII characters, drawn as a row of tiles. Positions count from 0.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `text.new` | `id`, `text` | The string exists. |
+| `text.get` | `id`, `i` | Character `i` was read. Transient highlight. |
+| `text.compare` | `id`, `i`, `other`, `j` | Character `i` was compared with character `j` of the text `other`, which may be this text. Transient highlight. |
+| `text.align` | `id`, `under`, `offset` | This text is drawn under the text `under`, with its character 0 below character `offset`. It stays there until aligned again. |
+| `text.append` | `id`, `text` | These characters were added at the end. |
+| `text.mark` | `id`, `i`, `state` | Character `i` has this state until marked again. |
+| `text.range` | `id`, `name`, `lo`, `hi` | The named inclusive range is now `lo..hi`. `lo > hi` removes it. |
+| `text.pointer` | `id`, `name`, `i` | The named index pointer is at `i`. `-1` removes it. |
+
+A text that is ever aligned under another is drawn in that text's picture from the start,
+first at offset 0.
+
 ### Graph (`graph.*`)
 
 Nodes are numbered from 0. An undirected edge `(u, v)` is the same edge as `(v, u)`.

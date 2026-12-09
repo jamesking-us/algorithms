@@ -75,6 +75,10 @@ class Tracer:
         """Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max."""
         return TracedPlane(self, id, spec)
 
+    def text(self, id: str, text: str) -> "TracedText":
+        """A string, drawn as a row of character tiles."""
+        return TracedText(self, id, text)
+
     def plot(self, id: str, series: list[str], x_label: str | None = None, y_label: str | None = None) -> "TracedPlot":
         """A line chart with the named series."""
         return TracedPlot(self, id, series, x_label, y_label)
@@ -399,6 +403,60 @@ class TracedNodes:
     def drop(self, name: str) -> None:
         """Stop showing a named reference."""
         self._emit("nodes.drop", name=name)
+
+
+class TracedText:
+    """A string of printable ASCII characters, drawn as a row of tiles."""
+
+    def __init__(self, tracer: Tracer, id: str, text: str) -> None:
+        self._t = tracer
+        self._id = id
+        self._s = text
+        tracer.emit("text.new", id=id, text=text)
+
+    def size(self) -> int:
+        return len(self._s)
+
+    def __len__(self) -> int:
+        return len(self._s)
+
+    def get(self, i: int) -> str:
+        """Character `i`, recorded as a read."""
+        self._t.emit("text.get", id=self._id, i=i)
+        return self._s[i]
+
+    def peek(self, i: int) -> str:
+        """Character `i`, untraced."""
+        return self._s[i]
+
+    def to_string(self) -> str:
+        """The whole string, untraced."""
+        return self._s
+
+    def equal(self, i: int, other: "TracedText", j: int) -> bool:
+        """Is character `i` the same as character `j` of `other`? `other` may be this text."""
+        self._t.emit("text.compare", id=self._id, i=i, other=other._id, j=j)
+        return self._s[i] == other._s[j]
+
+    def align(self, under: "TracedText", offset: int) -> None:
+        """Draw this text under `under`, with its first character below position `offset`."""
+        self._t.emit("text.align", id=self._id, under=under._id, offset=offset)
+
+    def append(self, text: str) -> None:
+        """Add characters at the end."""
+        self._s += text
+        self._t.emit("text.append", id=self._id, text=text)
+
+    def mark(self, i: int, state: str) -> None:
+        self._t.emit("text.mark", id=self._id, i=i, state=state)
+
+    def range(self, name: str, lo: int, hi: int) -> None:
+        """Highlight the inclusive range lo..hi. lo > hi removes it."""
+        self._t.emit("text.range", id=self._id, name=name, lo=lo, hi=hi)
+
+    def pointer(self, name: str, i: int) -> None:
+        """Show a named index pointer. -1 removes it."""
+        self._t.emit("text.pointer", id=self._id, name=name, i=i)
 
 
 class TracedBuckets:

@@ -4,6 +4,7 @@ import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type Gr
 import { findNode, nodeText, type NodesState } from './nodes';
 import { layerName, type NetState } from './net';
 import { findPoint, formatNumber, type PlaneState } from './plane';
+import { quote, type TextState } from './text';
 import type { TraceEvent } from './trace';
 
 function cell(a: ArrayState, i: number): string {
@@ -93,6 +94,18 @@ const ARRAY_PHRASES: Record<string, (what: string) => string> = {
   idle: (w) => `Clear ${w}`,
 };
 
+const TEXT_PHRASES: Record<string, (what: string) => string> = {
+  done: (w) => `${w} is settled`,
+  active: (w) => `Look at ${w}`,
+  rejected: (w) => `Rule out ${w}`,
+  path: (w) => `${w} is part of the answer`,
+  idle: (w) => `Clear ${w}`,
+};
+
+function letter(text: TextState, i: number): string {
+  return `${text.id}[${i}] = ${quote(text.chars[i])}`;
+}
+
 /**
  * Describe an event. `before` is the state the event was applied to and `after` the result.
  */
@@ -138,6 +151,32 @@ export function describe(e: TraceEvent, before: State, after: State): string {
         ? `The ${e.name} is the single position ${e.lo}`
         : `The ${e.name} is positions ${e.lo} to ${e.hi}`;
     case 'array.pointer':
+      return e.i < 0 ? `Drop pointer ${e.name}` : `Move ${e.name} to position ${e.i}`;
+
+    case 'text.new':
+      return e.text.length === 0 ? `Start with ${e.id} empty` : `Start with ${e.id}: ${e.text}`;
+    case 'text.get':
+      return `Read ${letter(s as TextState, e.i)}`;
+    case 'text.compare': {
+      const a = s as TextState;
+      const b = after.structures[e.other] as TextState;
+      const same = a.chars[e.i] === b.chars[e.j];
+      return `Compare ${letter(a, e.i)} with ${letter(b, e.j)}: ${same ? 'equal' : 'different'}`;
+    }
+    case 'text.align':
+      return `Put ${e.id} under position ${e.offset} of ${e.under}`;
+    case 'text.append':
+      return `Add ${e.text.length === 1 ? quote(e.text) : `"${e.text}"`} to the end of ${e.id}`;
+    case 'text.mark': {
+      const phrase = TEXT_PHRASES[e.state];
+      return phrase ? phrase(letter(s as TextState, e.i)) : `Mark ${e.id}[${e.i}] as ${e.state}`;
+    }
+    case 'text.range':
+      if (e.lo > e.hi) return `Done with the ${e.name}`;
+      return e.lo === e.hi
+        ? `The ${e.name} is the single position ${e.lo} of ${e.id}`
+        : `The ${e.name} is positions ${e.lo} to ${e.hi} of ${e.id}`;
+    case 'text.pointer':
       return e.i < 0 ? `Drop pointer ${e.name}` : `Move ${e.name} to position ${e.i}`;
 
     case 'graph.new':

@@ -231,6 +231,29 @@ Anything that feeds a trace must be computed identically in every language. Use 
 for `exp`, `log`, `sin`, `cos`, `tanh` and `sigmoid`, write sums and products in the same
 order everywhere, and take random numbers only from `Prng`.
 
+### Text
+
+`t.text("text", "ABRACADABRA")` is a string, drawn as a row of character tiles. Use only
+printable ASCII, so that positions mean the same in every language.
+
+| Method | Records | Returns |
+|---|---|---|
+| `s.size()` | nothing | the length |
+| `s.get(i)` | a read | the character |
+| `s.peek(i)` | nothing | the character |
+| `s.equal(i, other, j)` | a comparison of `s[i]` with `other[j]`; `other` may be `s` itself | whether they are the same |
+| `s.align(under, offset)` | this text slides to sit under `under`, its first character below position `offset` | |
+| `s.append(text)` | characters added at the end | |
+| `s.mark(i, state)` | a persistent mark | |
+| `s.range(name, lo, hi)` | a named inclusive range; `lo > hi` removes it | |
+| `s.pointer(name, i)` | a named index pointer; `-1` removes it | |
+
+A pattern that is searched for in a text is a second text, aligned under the first
+(`strings/naive-pattern-matching`). For a table of numbers that belongs to a string, such
+as a failure function, use a one-row table whose column labels are the characters.
+C# spells the length `s.Length`; C++ has `s.str()` and C# and Java `ToString()` for the
+whole string, untraced (`to_string()` in Python).
+
 ### Network
 
 `t.net("network", [2, 4, 1], inputs, outputs)` draws a layered, fully connected neural

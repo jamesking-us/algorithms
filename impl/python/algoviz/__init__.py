@@ -14,6 +14,7 @@ from .tracer import (
     TracedPriorityQueue,
     TracedQueue,
     TracedStack,
+    TracedText,
     Tracer,
 )
 
@@ -32,6 +33,7 @@ __all__ = [
     "TracedPriorityQueue",
     "TracedQueue",
     "TracedStack",
+    "TracedText",
     "Tracer",
     "fmath",
 ]

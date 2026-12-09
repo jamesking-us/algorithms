@@ -98,6 +98,11 @@ public final class Tracer {
         return new TracedPlane(this, id, spec);
     }
 
+    /** A string, drawn as a row of character tiles. */
+    public TracedText text(String id, String text) {
+        return new TracedText(this, id, text);
+    }
+
     /** A line chart with the named series. A label may be null. */
     public TracedPlot plot(String id, List<String> series, String xLabel, String yLabel) {
         return new TracedPlot(this, id, series, xLabel, yLabel);

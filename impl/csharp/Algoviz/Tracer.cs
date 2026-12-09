@@ -64,6 +64,9 @@ public sealed class Tracer(TextWriter? output)
     /// <summary>Points in two dimensions. <paramref name="spec"/> gives x_min, x_max, y_min and y_max.</summary>
     public TracedPlane Plane(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
 
+    /// <summary>A string, drawn as a row of character tiles.</summary>
+    public TracedText Text(string id, string text, [CallerLineNumber] int line = 0) => new(this, id, text, line);
+
     /// <summary>A line chart with the named series.</summary>
     public TracedPlot Plot(string id, IEnumerable<string> series, string? xLabel = null, string? yLabel = null,
         [CallerLineNumber] int line = 0) => new(this, id, series, xLabel, yLabel, line);
@@ -556,6 +559,64 @@ public sealed class TracedNet
 
     /// <summary>Stop showing outputs and error signals, ready for the next example.</summary>
     public void Clear([CallerLineNumber] int line = 0) => _t.Emit("net.clear", line, ("id", _id));
+}
+
+/// <summary>A string of printable ASCII characters, drawn as a row of tiles.</summary>
+public sealed class TracedText
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private string _s;
+
+    internal TracedText(Tracer t, string id, string text, int line)
+    {
+        (_t, _id, _s) = (t, id, text);
+        _t.Emit("text.new", line, ("id", id), ("text", text));
+    }
+
+    public int Length => _s.Length;
+
+    /// <summary>Character <paramref name="i"/>, recorded as a read.</summary>
+    public char Get(int i, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("text.get", line, ("id", _id), ("i", i));
+        return _s[i];
+    }
+
+    /// <summary>Character <paramref name="i"/>, untraced.</summary>
+    public char Peek(int i) => _s[i];
+
+    /// <summary>The whole string, untraced.</summary>
+    public override string ToString() => _s;
+
+    /// <summary>Is character i the same as character j of the other text? The other text may be this one.</summary>
+    public bool Equal(int i, TracedText other, int j, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("text.compare", line, ("id", _id), ("i", i), ("other", other._id), ("j", j));
+        return _s[i] == other._s[j];
+    }
+
+    /// <summary>Draw this text under another, with its first character below position <paramref name="offset"/>.</summary>
+    public void Align(TracedText under, int offset, [CallerLineNumber] int line = 0) =>
+        _t.Emit("text.align", line, ("id", _id), ("under", under._id), ("offset", offset));
+
+    /// <summary>Add characters at the end.</summary>
+    public void Append(string text, [CallerLineNumber] int line = 0)
+    {
+        _s += text;
+        _t.Emit("text.append", line, ("id", _id), ("text", text));
+    }
+
+    public void Mark(int i, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("text.mark", line, ("id", _id), ("i", i), ("state", state));
+
+    /// <summary>Highlight the inclusive range lo..hi. lo &gt; hi removes it.</summary>
+    public void Range(string name, int lo, int hi, [CallerLineNumber] int line = 0) =>
+        _t.Emit("text.range", line, ("id", _id), ("name", name), ("lo", lo), ("hi", hi));
+
+    /// <summary>Show a named index pointer. -1 removes it.</summary>
+    public void Pointer(string name, int i, [CallerLineNumber] int line = 0) =>
+        _t.Emit("text.pointer", line, ("id", _id), ("name", name), ("i", i));
 }
 
 /// <summary>A line chart of numbers the algorithm produces as it runs.</summary>

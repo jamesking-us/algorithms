@@ -32,6 +32,7 @@ class TracedNodes;
 class TracedGrid;
 class TracedPlane;
 class TracedPlot;
+class TracedText;
 class TracedQueue;
 class TracedStack;
 class TracedPriorityQueue;
@@ -83,6 +84,8 @@ class Tracer {
   // Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max.
   inline TracedPlane plane(std::string id, const Json& spec, Where at = Where::current());
   // A line chart with the named series.
+  // A string, drawn as a row of character tiles.
+  inline TracedText text(std::string id, std::string text, Where at = Where::current());
   inline TracedPlot plot(std::string id, const std::vector<std::string>& series,
                          std::optional<std::string> x_label = std::nullopt,
                          std::optional<std::string> y_label = std::nullopt, Where at = Where::current());
@@ -529,6 +532,65 @@ class TracedPlane {
   std::vector<double> x_, y_;
 };
 
+// A string of printable ASCII characters, drawn as a row of tiles.
+class TracedText {
+ public:
+  TracedText(Tracer& t, std::string id, std::string text, const Where& at)
+      : t_(&t), id_(std::move(id)), s_(std::move(text)) {
+    t_->emit("text.new", {{"id", id_}, {"text", s_}}, at);
+  }
+
+  int size() const { return static_cast<int>(s_.size()); }
+
+  // Character i, recorded as a read.
+  char get(int i, Where at = Where::current()) {
+    t_->emit("text.get", {{"id", id_}, {"i", i}}, at);
+    return s_[static_cast<std::size_t>(i)];
+  }
+
+  // Character i, untraced.
+  char peek(int i) const { return s_[static_cast<std::size_t>(i)]; }
+
+  // The whole string, untraced.
+  const std::string& str() const { return s_; }
+
+  // Is character i the same as character j of other? other may be this text.
+  bool equal(int i, const TracedText& other, int j, Where at = Where::current()) {
+    t_->emit("text.compare", {{"id", id_}, {"i", i}, {"other", other.id_}, {"j", j}}, at);
+    return s_[static_cast<std::size_t>(i)] == other.s_[static_cast<std::size_t>(j)];
+  }
+
+  // Draw this text under another, with its first character below position offset.
+  void align(const TracedText& under, int offset, Where at = Where::current()) {
+    t_->emit("text.align", {{"id", id_}, {"under", under.id_}, {"offset", offset}}, at);
+  }
+
+  // Add characters at the end.
+  void append(std::string_view text, Where at = Where::current()) {
+    s_ += text;
+    t_->emit("text.append", {{"id", id_}, {"text", text}}, at);
+  }
+
+  void mark(int i, std::string_view state, Where at = Where::current()) {
+    t_->emit("text.mark", {{"id", id_}, {"i", i}, {"state", state}}, at);
+  }
+
+  // Highlight the inclusive range lo..hi. lo > hi removes it.
+  void range(std::string_view name, int lo, int hi, Where at = Where::current()) {
+    t_->emit("text.range", {{"id", id_}, {"name", name}, {"lo", lo}, {"hi", hi}}, at);
+  }
+
+  // Show a named index pointer. -1 removes it.
+  void pointer(std::string_view name, int i, Where at = Where::current()) {
+    t_->emit("text.pointer", {{"id", id_}, {"name", name}, {"i", i}}, at);
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::string s_;
+};
+
 // A line chart of numbers the algorithm produces as it runs.
 class TracedPlot {
  public:
@@ -917,6 +979,9 @@ inline TracedNodes Tracer::nodes(std::string id, std::string_view layout, Where 
 }
 inline TracedPlane Tracer::plane(std::string id, const Json& spec, Where at) {
   return TracedPlane(*this, std::move(id), spec, at);
+}
+inline TracedText Tracer::text(std::string id, std::string text, Where at) {
+  return TracedText(*this, std::move(id), std::move(text), at);
 }
 inline TracedPlot Tracer::plot(std::string id, const std::vector<std::string>& series, std::optional<std::string> x_label,
                                std::optional<std::string> y_label, Where at) {

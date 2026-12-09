@@ -4,6 +4,7 @@
 // "at step k" is the result of applying the first k events; step 0 is before anything ran.
 
 import { applyNet, emptyNet, type NetState } from './net';
+import { applyText, emptyText, type TextState } from './text';
 import { applyNodes, emptyNodes, type NodesState } from './nodes';
 import { applyPlane, applyPlot, emptyPlane, emptyPlot, type PlaneState, type PlotState } from './plane';
 import type { TraceEvent } from './trace';
@@ -11,6 +12,7 @@ import type { TraceEvent } from './trace';
 export type { LinkedNode, NodesState } from './nodes';
 export type { PlaneState, PlotState } from './plane';
 export type { NetState } from './net';
+export type { TextState } from './text';
 
 export interface Item {
   /** Stable identity, so a value can be followed as it moves between positions. */
@@ -99,7 +101,7 @@ export interface BucketsState {
 }
 
 export type Structure =
-  | ArrayState | BucketsState | GraphState | GridState | NetState | NodesState | PlaneState | PlotState | SeqState;
+  | ArrayState | BucketsState | GraphState | GridState | NetState | NodesState | PlaneState | PlotState | SeqState | TextState;
 
 export interface Frame {
   name: string;
@@ -126,6 +128,7 @@ export const COUNTER_LABELS: Record<string, string> = {
   cells: 'Cells examined',
   probes: 'Buckets examined',
   evaluations: 'Evaluations',
+  shifts: 'Shifts',
   allocations: 'Nodes created',
   links: 'Links changed',
   frees: 'Nodes freed',
@@ -325,6 +328,11 @@ export function apply(state: State, e: TraceEvent): void {
       state.structures[e.id] = emptyNodes(e.id, e.layout);
       break;
 
+    case 'text.new':
+      state.order.push(e.id);
+      state.structures[e.id] = emptyText(e.id, e.text);
+      break;
+
     case 'plane.new':
       state.order.push(e.id);
       state.structures[e.id] = emptyPlane(e);
@@ -390,6 +398,9 @@ export function apply(state: State, e: TraceEvent): void {
         applyPlot(s, e);
       } else if (s?.kind === 'net') {
         applyNet(s, e);
+      } else if (s?.kind === 'text') {
+        const counter = applyText(s, e);
+        if (counter) count(state, counter);
       }
       break;
 
