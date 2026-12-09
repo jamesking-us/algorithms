@@ -74,3 +74,25 @@ def robin_hood_operations(prng: Prng) -> dict:
     names = ["add", "add", "add", "contains", "remove", "remove"]
     operations = [[names[prng.next_int(len(names))], prng.next_int(30)] for _ in range(prng.next_int(30))]
     return {"buckets": 1 + prng.next_int(10), "operations": operations}
+
+
+@generator("hashing/ordered-set")
+def ordered_set_operations(prng: Prng) -> dict:
+    """Additions and every kind of query over a small range of keys, starting from an empty set."""
+    operations = []
+    for _ in range(prng.next_int(30)):
+        kind = prng.next_int(10)
+        if kind < 4:
+            operations.append(["add", prng.next_int(40)])
+        elif kind == 4:
+            operations.append(["contains", prng.next_int(40)])
+        elif kind == 5:
+            operations.append(["first"] if prng.next_int(2) == 0 else ["last"])
+        elif kind == 6:
+            operations.append(["floor", prng.next_int(44)])
+        elif kind == 7:
+            operations.append(["ceiling", prng.next_int(44)])
+        else:
+            low = prng.next_int(40)
+            operations.append(["range", low, low + prng.next_int(20)])
+    return {"operations": operations}

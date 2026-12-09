@@ -287,3 +287,30 @@ def test_robin_hood_set_matches_a_set(buckets, operations):
             before = (bucket - 1) % buckets
             if distance > 0:
                 assert table.value(before, 0) >= distance - 1
+
+
+# -- Ordered set -----------------------------------------------------------------------
+
+from topics.hashing.ordered_set import OrderedSet  # noqa: E402
+
+
+@given(st.lists(st.integers(0, 60), max_size=40), st.lists(st.tuples(st.integers(-2, 62), st.integers(0, 25)), max_size=12))
+def test_ordered_set_matches_a_sorted_list(keys, queries):
+    t = Tracer.none()
+    ordered = OrderedSet(t)
+    model: set[int] = set()
+    for key in keys:
+        assert ordered.add(key) == (key not in model)
+        model.add(key)
+    in_order = sorted(model)
+    assert ordered.to_list() == in_order
+    assert ordered.count == len(model)
+    assert ordered.first() == (in_order[0] if in_order else None)
+    assert ordered.last() == (in_order[-1] if in_order else None)
+    for number, (x, width) in enumerate(queries):
+        assert ordered.contains(x) == (x in model)
+        assert ordered.floor(x) == max((key for key in in_order if key <= x), default=None)
+        assert ordered.ceiling(x) == min((key for key in in_order if key >= x), default=None)
+        out = t.list(f"result{number}")
+        ordered.range(x, x + width, out)
+        assert out.to_list() == [key for key in in_order if x <= key <= x + width]
