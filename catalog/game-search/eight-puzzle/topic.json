@@ -1,0 +1,37 @@
+{
+  "id": "game-search/eight-puzzle",
+  "title": "Eight puzzle (A* with heuristics)",
+  "module": "M",
+  "tier": 2,
+  "summary": "Solve the sliding eight puzzle with A*: expand the board whose moves so far plus estimated moves to go is smallest, with an estimate that never overstates, so the first solution found is the shortest.",
+  "complexity": {
+    "best": "O(d)",
+    "average": "O(b^d)",
+    "worst": "O(9!/2)",
+    "space": "O(b^d)"
+  },
+  "inputs": [
+    {
+      "id": "two-moves",
+      "title": "Two moves from home"
+    },
+    {
+      "id": "manhattan",
+      "title": "Ten moves, estimated by Manhattan distance: 11 boards expanded"
+    },
+    {
+      "id": "misplaced",
+      "title": "The same board, estimated by tiles out of place: 29 boards expanded"
+    },
+    {
+      "id": "unsolvable",
+      "title": "Two tiles swapped: no sequence of slides can fix it"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/eight_puzzle.py",
+    "cpp": "impl/cpp/topics/game_search/eight_puzzle.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/EightPuzzle.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/EightPuzzle.java"
+  }
+}

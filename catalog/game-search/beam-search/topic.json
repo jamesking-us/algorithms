@@ -1,0 +1,37 @@
+{
+  "id": "game-search/beam-search",
+  "title": "Beam search",
+  "module": "M",
+  "tier": 2,
+  "summary": "Search outwards level by level like breadth-first search, but keep only the few states that look closest to the goal: fast and frugal, and blind to whatever it throws away.",
+  "complexity": {
+    "best": "O(d · k · b)",
+    "average": "O(d · k · b log(k · b))",
+    "worst": "O(d · k · b log(k · b))",
+    "space": "O(k · b)"
+  },
+  "inputs": [
+    {
+      "id": "greedy",
+      "title": "Width 1 is greedy search: it follows the best guess into a dead end"
+    },
+    {
+      "id": "two-wide",
+      "title": "Width 2 on the same map: the second choice it kept reaches the goal"
+    },
+    {
+      "id": "dropped-route",
+      "title": "The only route starts with the worst-looking state, and width 2 drops it"
+    },
+    {
+      "id": "three-wide",
+      "title": "Width 3 keeps the unpromising state and finds the way round"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/beam_search.py",
+    "cpp": "impl/cpp/topics/game_search/beam_search.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/BeamSearch.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/BeamSearch.java"
+  }
+}

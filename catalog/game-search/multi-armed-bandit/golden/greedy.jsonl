@@ -1,0 +1,132 @@
+{"trace": 1, "topic": "game-search/multi-armed-bandit", "input": "greedy"}
+{"op": "grid.new", "id": "arms", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D"], "col_labels": ["true rate", "pulls", "wins", "estimate"]}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 0, "value": 0.3}
+{"op": "grid.set", "id": "arms", "r": 1, "c": 0, "value": 0.5}
+{"op": "grid.set", "id": "arms", "r": 2, "c": 0, "value": 0.7}
+{"op": "grid.set", "id": "arms", "r": 3, "c": 0, "value": 0.4}
+{"op": "plot.new", "id": "regret", "series": ["regret"], "x_label": "pulls", "y_label": "regret"}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 1}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.5}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 2}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 2}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.6666666666666666}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 3}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.5}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 4}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 5}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.4}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 5}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 6}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.3333333333333333}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 6}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 7}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.2857142857142857}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 7}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 8}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.25}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 8}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 9}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.2222222222222222}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 9}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 10}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.2}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 10}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 10, "y": 3.9999999999999996}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 11}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 3}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.2727272727272727}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 11}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 12}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.25}
+{"op": "grid.mark", "id": "arms", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "pulls", "value": 12}
+{"op": "note", "text": "From here on the table is brought up to date after 25, 50, 100 pulls and so on"}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 20, "y": 8.000000000000002}
+{"op": "var", "name": "pulls", "value": 25}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 25}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.28}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 7}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 30, "y": 12.000000000000005}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 40, "y": 16.000000000000007}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 50, "y": 19.999999999999993}
+{"op": "var", "name": "pulls", "value": 50}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 50}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.28}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 14}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 60, "y": 23.99999999999998}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 70, "y": 27.999999999999964}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 80, "y": 31.99999999999995}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 90, "y": 35.999999999999936}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 100, "y": 39.99999999999992}
+{"op": "var", "name": "pulls", "value": 100}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 100}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.27}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 27}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 110, "y": 43.99999999999991}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 120, "y": 47.99999999999989}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 130, "y": 51.99999999999988}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 140, "y": 55.999999999999865}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 150, "y": 59.99999999999985}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 160, "y": 63.99999999999984}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 170, "y": 67.99999999999989}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 180, "y": 71.99999999999994}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 190, "y": 76.0}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 200, "y": 80.00000000000006}
+{"op": "var", "name": "pulls", "value": 200}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 200}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.305}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 61}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 210, "y": 84.00000000000011}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 220, "y": 88.00000000000017}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 230, "y": 92.00000000000023}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 240, "y": 96.00000000000028}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 250, "y": 100.00000000000034}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 260, "y": 104.0000000000004}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 270, "y": 108.00000000000045}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 280, "y": 112.00000000000051}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 290, "y": 116.00000000000057}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 300, "y": 120.00000000000063}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 310, "y": 124.00000000000068}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 320, "y": 128.00000000000074}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 330, "y": 132.0000000000008}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 340, "y": 136.00000000000085}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 350, "y": 140.0000000000009}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 360, "y": 144.00000000000097}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 370, "y": 148.00000000000102}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 380, "y": 152.00000000000108}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 390, "y": 156.00000000000114}
+{"op": "plot.add", "id": "regret", "series": "regret", "x": 400, "y": 160.0000000000012}
+{"op": "var", "name": "pulls", "value": 400}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 1, "value": 400}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 3, "value": 0.3075}
+{"op": "grid.set", "id": "arms", "r": 0, "c": 2, "value": 123}
+{"op": "note", "text": "After 400 pulls the best arm, C, had 0 of them. Expected winnings lost to the other arms: 160.0"}

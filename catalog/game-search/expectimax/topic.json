@@ -1,0 +1,37 @@
+{
+  "id": "game-search/expectimax",
+  "title": "Expectimax",
+  "module": "M",
+  "tier": 2,
+  "summary": "Evaluate a game tree in which some moves are rolls of the dice: Max takes the best move, Min the worst, and a chance node is worth the average of its outcomes.",
+  "complexity": {
+    "best": "O(b^d)",
+    "average": "O(b^d)",
+    "worst": "O(b^d)",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "risky-or-safe",
+      "title": "A safe move, a gamble and a mixed bag: the averages and the worst cases disagree"
+    },
+    {
+      "id": "agree",
+      "title": "When the best average is also the safest, both methods choose it"
+    },
+    {
+      "id": "max-after-the-roll",
+      "title": "Roll first, then choose: chance nodes average Max's best replies"
+    },
+    {
+      "id": "dice-and-opponent",
+      "title": "Dice, then an opponent: expectiminimax on three kinds of node"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/expectimax.py",
+    "cpp": "impl/cpp/topics/game_search/expectimax.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/Expectimax.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/Expectimax.java"
+  }
+}

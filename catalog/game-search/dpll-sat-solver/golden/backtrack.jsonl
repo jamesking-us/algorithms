@@ -1,0 +1,101 @@
+{"trace": 1, "topic": "game-search/dpll-sat-solver", "input": "backtrack"}
+{"op": "legend", "state": "pivot", "name": "Guess"}
+{"op": "legend", "state": "path", "name": "Forced"}
+{"op": "legend", "state": "done", "name": "True"}
+{"op": "legend", "state": "rejected", "name": "False"}
+{"op": "grid.new", "id": "clauses", "rows": 6, "cols": 5, "walls": [], "values": [[1, 1, null, null, null], [-1, null, 1, null, null], [null, -1, -1, null, null], [-1, null, null, 1, 1], [null, 1, null, -1, null], [null, null, -1, null, -1]], "row_labels": ["x1 ∨ x2", "¬x1 ∨ x3", "¬x3 ∨ ¬x2", "¬x1 ∨ x4 ∨ x5", "x2 ∨ ¬x4", "¬x5 ∨ ¬x3"], "col_labels": ["x1", "x2", "x3", "x4", "x5"]}
+{"op": "grid.new", "id": "assignment", "rows": 1, "cols": 5, "walls": [], "values": null, "row_labels": ["value"], "col_labels": ["x1", "x2", "x3", "x4", "x5"]}
+{"op": "seq.new", "id": "trail", "kind": "stack", "of": null}
+{"op": "var", "name": "decisions", "value": 1}
+{"op": "note", "text": "Guess x1 = true"}
+{"op": "seq.push_back", "id": "trail", "value": 1}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 0, "state": "pivot"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 2, "state": "active"}
+{"op": "note", "text": "Only x3 is left in ¬x1 ∨ x3: it must be true"}
+{"op": "seq.push_back", "id": "trail", "value": 3}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 5, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 1, "state": "active"}
+{"op": "note", "text": "Only ¬x2 is left in ¬x3 ∨ ¬x2: it must be true"}
+{"op": "seq.push_back", "id": "trail", "value": -2}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 4, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 4, "c": 3, "state": "active"}
+{"op": "note", "text": "Only ¬x4 is left in x2 ∨ ¬x4: it must be true"}
+{"op": "seq.push_back", "id": "trail", "value": -4}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 4, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 4, "state": "active"}
+{"op": "note", "text": "Only x5 is left in ¬x1 ∨ x4 ∨ x5: it must be true"}
+{"op": "seq.push_back", "id": "trail", "value": 5}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 5, "c": 4, "state": "rejected"}
+{"op": "var", "name": "conflicts", "value": 1}
+{"op": "note", "text": "Every literal of ¬x5 ∨ ¬x3 is false: a conflict"}
+{"op": "seq.pop_back", "id": "trail"}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 4, "value": null}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 5, "c": 4, "state": "idle"}
+{"op": "seq.pop_back", "id": "trail"}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 3, "value": null}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 4, "c": 3, "state": "idle"}
+{"op": "seq.pop_back", "id": "trail"}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 4, "c": 1, "state": "idle"}
+{"op": "seq.pop_back", "id": "trail"}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 2, "value": null}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 5, "c": 2, "state": "idle"}
+{"op": "seq.pop_back", "id": "trail"}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 0, "value": null}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 0, "state": "idle"}
+{"op": "var", "name": "decisions", "value": 2}
+{"op": "note", "text": "Guess x1 = false"}
+{"op": "seq.push_back", "id": "trail", "value": -1}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 0, "state": "pivot"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 1, "state": "active"}
+{"op": "note", "text": "Only x2 is left in x1 ∨ x2: it must be true"}
+{"op": "seq.push_back", "id": "trail", "value": 2}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 4, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 2, "state": "active"}
+{"op": "note", "text": "Only ¬x3 is left in ¬x3 ∨ ¬x2: it must be true"}
+{"op": "seq.push_back", "id": "trail", "value": -3}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 5, "c": 2, "state": "done"}
+{"op": "note", "text": "Satisfiable: every clause has a true literal (2 guesses, 1 conflict)"}

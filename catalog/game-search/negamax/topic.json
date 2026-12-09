@@ -1,0 +1,33 @@
+{
+  "id": "game-search/negamax",
+  "title": "Negamax with iterative deepening",
+  "module": "M",
+  "tier": 3,
+  "summary": "Write minimax once, for whoever is to move, by negating the opponent's score; add alpha-beta bounds and search to depth 1, 2, 3 in turn, each pass trying first the moves the last pass liked.",
+  "complexity": {
+    "best": "O(b^(d/2))",
+    "average": "O(b^(3d/4))",
+    "worst": "O(b^d)",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "horizon",
+      "title": "A move that looks best one move ahead and poor three moves ahead"
+    },
+    {
+      "id": "best-move-last",
+      "title": "The best move listed last: the earlier passes bring it to the front"
+    },
+    {
+      "id": "uneven",
+      "title": "An uneven tree four moves deep, where some games end early"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/negamax.py",
+    "cpp": "impl/cpp/topics/game_search/negamax.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/Negamax.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/Negamax.java"
+  }
+}

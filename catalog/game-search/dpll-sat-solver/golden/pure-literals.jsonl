@@ -1,0 +1,28 @@
+{"trace": 1, "topic": "game-search/dpll-sat-solver", "input": "pure-literals"}
+{"op": "legend", "state": "pivot", "name": "Guess"}
+{"op": "legend", "state": "path", "name": "Forced"}
+{"op": "legend", "state": "done", "name": "True"}
+{"op": "legend", "state": "rejected", "name": "False"}
+{"op": "grid.new", "id": "clauses", "rows": 5, "cols": 5, "walls": [], "values": [[1, -1, 1, null, null], [null, -1, null, 1, null], [null, null, 1, -1, 1], [1, null, null, null, -1], [null, -1, null, -1, 1]], "row_labels": ["x1 ∨ ¬x2 ∨ x3", "¬x2 ∨ x4", "x3 ∨ ¬x4 ∨ x5", "x1 ∨ ¬x5", "¬x2 ∨ ¬x4 ∨ x5"], "col_labels": ["x1", "x2", "x3", "x4", "x5"]}
+{"op": "grid.new", "id": "assignment", "rows": 1, "cols": 5, "walls": [], "values": null, "row_labels": ["value"], "col_labels": ["x1", "x2", "x3", "x4", "x5"]}
+{"op": "seq.new", "id": "trail", "kind": "stack", "of": null}
+{"op": "note", "text": "x1 occurs only as x1 in the open clauses: make it true"}
+{"op": "seq.push_back", "id": "trail", "value": 1}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 3, "c": 0, "state": "done"}
+{"op": "note", "text": "x2 occurs only as ¬x2 in the open clauses: make it true"}
+{"op": "seq.push_back", "id": "trail", "value": -2}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 4, "c": 1, "state": "done"}
+{"op": "note", "text": "x3 occurs only as x3 in the open clauses: make it true"}
+{"op": "seq.push_back", "id": "trail", "value": 3}
+{"op": "grid.set", "id": "assignment", "r": 0, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "assignment", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "clauses", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "clauses", "r": 2, "c": 2, "state": "done"}
+{"op": "note", "text": "Satisfiable: every clause has a true literal (0 guesses, 0 conflicts)"}
