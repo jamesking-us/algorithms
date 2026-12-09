@@ -1,0 +1,22 @@
+{"trace": 1, "topic": "graphs/pagerank", "input": "cycle"}
+{"op": "graph.new", "id": "g", "directed": true, "nodes": [{"label": "A", "x": 0.5, "y": 0.06}, {"label": "B", "x": 0.92, "y": 0.38}, {"label": "C", "x": 0.76, "y": 0.92}, {"label": "D", "x": 0.24, "y": 0.92}, {"label": "E", "x": 0.08, "y": 0.38}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 0, 1]]}
+{"op": "graph.value", "id": "g", "node": 0, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 1, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 3, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 4, "value": 0.2}
+{"op": "plot.new", "id": "change", "series": ["total change"], "x_label": "round", "y_label": "total change"}
+{"op": "var", "name": "tolerance", "value": 0.001}
+{"op": "var", "name": "round", "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "graph.value", "id": "g", "node": 0, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 1, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 3, "value": 0.2}
+{"op": "graph.value", "id": "g", "node": 4, "value": 0.2}
+{"op": "plot.add", "id": "change", "series": "total change", "x": 1, "y": 0.0}
+{"op": "note", "text": "The last round moved less than the tolerance in total: the ranks have settled after 1 rounds"}
