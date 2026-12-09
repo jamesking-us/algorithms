@@ -1,0 +1,77 @@
+{"trace": 1, "topic": "trees/merkle-tree", "input": "proof"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 51884, "label": "caac"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "ant"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 59689, "label": "e929"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "bee"}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 38948, "label": "9824"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 0}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 18647, "label": "48d7"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "cat"}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 52538, "label": "cd3a"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "dog"}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 45650, "label": "b252"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "right", "to": 4}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 3}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 45165, "label": "b06d"}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "right", "to": 5}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "left", "to": 2}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 34522, "label": "86da"}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "eel"}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 42493, "label": "a5fd"}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "fox"}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 50335, "label": "c49f"}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "right", "to": 8}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "left", "to": 7}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 62547, "label": "f453"}
+{"op": "nodes.note", "id": "tree", "node": 10, "text": "gnu"}
+{"op": "nodes.add", "id": "tree", "node": 11, "value": 18514, "label": "4852"}
+{"op": "nodes.note", "id": "tree", "node": 11, "text": "hen"}
+{"op": "nodes.read", "id": "tree", "node": 10}
+{"op": "nodes.read", "id": "tree", "node": 11}
+{"op": "nodes.add", "id": "tree", "node": 12, "value": 48199, "label": "bc47"}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "right", "to": 11}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "left", "to": 10}
+{"op": "nodes.read", "id": "tree", "node": 9}
+{"op": "nodes.read", "id": "tree", "node": 12}
+{"op": "nodes.add", "id": "tree", "node": 13, "value": 29594, "label": "739a"}
+{"op": "nodes.link", "id": "tree", "node": 13, "field": "right", "to": 12}
+{"op": "nodes.link", "id": "tree", "node": 13, "field": "left", "to": 9}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 13}
+{"op": "nodes.add", "id": "tree", "node": 14, "value": 61778, "label": "f152"}
+{"op": "nodes.link", "id": "tree", "node": 14, "field": "right", "to": 13}
+{"op": "nodes.link", "id": "tree", "node": 14, "field": "left", "to": 6}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 14}
+{"op": "var", "name": "root", "value": "f152"}
+{"op": "note", "text": "Prove that block 5 is in the tree: collect the sibling of every node on the way up"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "target"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "frontier"}
+{"op": "var", "name": "proof", "value": "left 86da"}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 12, "state": "frontier"}
+{"op": "var", "name": "proof", "value": "left 86da, right bc47"}
+{"op": "nodes.mark", "id": "tree", "node": 13, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "frontier"}
+{"op": "var", "name": "proof", "value": "left 86da, right bc47, left b06d"}
+{"op": "nodes.mark", "id": "tree", "node": 14, "state": "path"}
+{"op": "note", "text": "Verify \"fox\": hash it, then combine with each proof hash in turn"}
+{"op": "var", "name": "hash", "value": "a5fd"}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "var", "name": "hash", "value": "c49f"}
+{"op": "nodes.read", "id": "tree", "node": 12}
+{"op": "var", "name": "hash", "value": "739a"}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "var", "name": "hash", "value": "f152"}
+{"op": "nodes.read", "id": "tree", "node": 14}
+{"op": "note", "text": "f152 is the root: \"fox\" is the block that was hashed into the tree"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "done"}

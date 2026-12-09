@@ -1,0 +1,73 @@
+{"trace": 1, "topic": "trees/radix-tree", "input": "build"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 0, "label": "·"}
+{"op": "note", "text": "Insert \"test\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|test"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "test", "to": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "var", "name": "matched", "value": "test|"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"team\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|team"}
+{"op": "note", "text": "The link \"test\" and \"team\" part after \"te\": split it into \"te\" and \"st\""}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "st", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "test", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "te", "to": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "var", "name": "matched", "value": "te|am"}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "am", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "var", "name": "matched", "value": "team|"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"toast\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|toast"}
+{"op": "note", "text": "The link \"te\" and \"toast\" part after \"t\": split it into \"t\" and \"e\""}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "e", "to": 2}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "te", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "t", "to": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "var", "name": "matched", "value": "t|oast"}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "oast", "to": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "var", "name": "matched", "value": "toast|"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"tea\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|tea"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "var", "name": "matched", "value": "t|ea"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "var", "name": "matched", "value": "te|a"}
+{"op": "note", "text": "\"a\" ends inside the link \"am\": split it into \"a\" and \"m\" to make a node where the word ends"}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "m", "to": 3}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "am", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "a", "to": 6}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "var", "name": "matched", "value": "tea|"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"toaster\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|toaster"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "var", "name": "matched", "value": "t|oaster"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "var", "name": "matched", "value": "toast|er"}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "er", "to": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "var", "name": "matched", "value": "toaster|"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}

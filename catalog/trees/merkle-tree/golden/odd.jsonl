@@ -1,0 +1,72 @@
+{"trace": 1, "topic": "trees/merkle-tree", "input": "odd"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 51884, "label": "caac"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "ant"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 59689, "label": "e929"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "bee"}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 38948, "label": "9824"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 0}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 18647, "label": "48d7"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "cat"}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 52538, "label": "cd3a"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "dog"}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 45650, "label": "b252"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "right", "to": 4}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 3}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 45165, "label": "b06d"}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "right", "to": 5}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "left", "to": 2}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 34522, "label": "86da"}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "eel"}
+{"op": "note", "text": "The left side takes 4 of these 5 blocks and the right side the other 1: the shorter subtree is paired as it is, not padded with copies"}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 12754, "label": "31d2"}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "right", "to": 7}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "left", "to": 6}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 8}
+{"op": "var", "name": "root", "value": "31d2"}
+{"op": "note", "text": "Prove that block 4 is in the tree: collect the sibling of every node on the way up"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "target"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "frontier"}
+{"op": "var", "name": "proof", "value": "left b06d"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "path"}
+{"op": "note", "text": "Verify \"eel\": hash it, then combine with each proof hash in turn"}
+{"op": "var", "name": "hash", "value": "86da"}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "var", "name": "hash", "value": "31d2"}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "note", "text": "31d2 is the root: \"eel\" is the block that was hashed into the tree"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "done"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "idle"}
+{"op": "note", "text": "Prove that block 1 is in the tree: collect the sibling of every node on the way up"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "target"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "frontier"}
+{"op": "var", "name": "proof", "value": "left caac"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "frontier"}
+{"op": "var", "name": "proof", "value": "left caac, right b252"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "frontier"}
+{"op": "var", "name": "proof", "value": "left caac, right b252, right 86da"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "path"}
+{"op": "note", "text": "Verify \"bee\": hash it, then combine with each proof hash in turn"}
+{"op": "var", "name": "hash", "value": "e929"}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "hash", "value": "9824"}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "var", "name": "hash", "value": "b06d"}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "var", "name": "hash", "value": "31d2"}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "note", "text": "31d2 is the root: \"bee\" is the block that was hashed into the tree"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "done"}

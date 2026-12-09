@@ -281,3 +281,187 @@ def test_interval_tree_reads_one_path_to_find_one_overlap(stored, query):
     reads.clear()
     tree.find_overlap(*query)
     assert len(reads) <= height  # never more than one node on each level
+
+
+# -- radix tree ------------------------------------------------------------------------
+
+from topics.trees.radix_tree import ALPHABET, RadixTree  # noqa: E402
+
+words = st.text(alphabet="abc", min_size=1, max_size=7)
+
+
+def check_radix_tree(tree: RadixTree) -> int:
+    """The rules of a compressed trie hold at every node. Returns how many nodes hang from the root, itself included."""
+    count = 0
+    stack = [tree.root]
+    while stack:
+        node = stack.pop()
+        count += 1
+        labels = [label for label in tree.labels[node.id] if label != ""]
+        for label in labels:
+            # A link is filed under its first letter, so no two links out of a node start alike.
+            assert tree.labels[node.id][ALPHABET.index(label[0])] == label
+            assert node.child(label) is not None
+            stack.append(node.child(label))
+        # No link is recorded on the node that the tree does not know about.
+        assert sorted(field for field, to in node._links.items() if to is not None) == sorted(labels)
+        if node is not tree.root and not tree.ends_word[node.id]:
+            # A node that ends no word must be a place where words part: never a leaf, never an only child's parent.
+            assert len(labels) >= 2
+    return count
+
+
+@given(st.lists(st.tuples(st.sampled_from(["insert", "insert", "insert", "contains", "starts_with"]), words), max_size=50))
+def test_radix_tree_matches_a_set_of_words_and_stays_compressed(operations):
+    tree = RadixTree(Tracer.none())
+    model: set[str] = set()
+    for name, word in operations:
+        if name == "insert":
+            assert tree.insert(word) == (word not in model)
+            model.add(word)
+        elif name == "contains":
+            assert tree.contains(word) == (word in model)
+        else:
+            assert tree.starts_with(word) == sorted(stored for stored in model if stored.startswith(word))
+        assert tree.words() == sorted(model)
+        reachable = check_radix_tree(tree)
+        assert reachable == len(tree.ends_word)  # nothing was created and then left hanging
+        # One node for each word at most, one for each place where words part, and the root.
+        assert reachable <= max(1, 2 * len(model))
+        # Never more nodes than the trie of the same words, which has one for every distinct prefix.
+        assert reachable <= 1 + len({stored[:end] for stored in model for end in range(1, len(stored) + 1)})
+
+
+@given(st.lists(words, min_size=1, max_size=30), words)
+def test_radix_tree_splits_a_link_only_where_words_part(stored, word):
+    created = []
+
+    class Counting(Tracer):
+        def emit(self, op, **fields):
+            if op == "nodes.add":
+                created.append(fields["node"])
+
+    tree = RadixTree(Counting(None))
+    for other in stored:
+        tree.insert(other)
+    created.clear()
+    added = tree.insert(word)
+    # An insert makes at most two nodes: one in the middle of a link and one leaf. A word already there makes none.
+    assert len(created) <= 2
+    if not added:
+        assert created == []
+
+
+# -- Merkle tree -----------------------------------------------------------------------
+
+from topics.trees.merkle_tree import MerkleTree, hash_block, hash_pair, hex4  # noqa: E402
+
+blocks_of = st.lists(st.text(alphabet="abc012 ", min_size=0, max_size=5), min_size=1, max_size=13)
+
+
+def fnv1a(data: bytes) -> int:
+    """The 32-bit FNV-1a hash, written the way its definition reads."""
+    state = 0x811C9DC5
+    for byte in data:
+        state = ((state ^ byte) * 0x01000193) % 2**32
+    return state
+
+
+def folded(data: bytes) -> int:
+    state = fnv1a(data)
+    return (state >> 16) ^ (state % 2**16)
+
+
+def model_root(blocks: list[str]) -> int:
+    """The root by the other description of the same tree: hash a level in pairs, and move an odd last hash up as it is."""
+    level = [folded(b"\x00" + block.encode("ascii")) for block in blocks]
+    while len(level) > 1:
+        above = [folded(bytes([1, level[i] >> 8, level[i] & 255, level[i + 1] >> 8, level[i + 1] & 255]))
+                 for i in range(0, len(level) - 1, 2)]
+        if len(level) % 2 == 1:
+            above.append(level[-1])
+        level = above
+    return level[0]
+
+
+def check_merkle_tree(tree: MerkleTree, node, blocks: list[str], seen: list) -> int:
+    """Every node holds the hash of what is below it. Adds the leaves to `seen` from left to right. Returns the height."""
+    assert 0 <= node.peek() < 2**16
+    if node.left is None:
+        assert node.right is None
+        assert node.peek() == hash_block(blocks[len(seen)])
+        assert tree.sizes[node.id] == 1
+        seen.append(node)
+        return 0
+    assert node.peek() == hash_pair(node.left.peek(), node.right.peek())
+    assert tree.parents[node.left.id] is node and tree.parents[node.right.id] is node
+    left = check_merkle_tree(tree, node.left, blocks, seen)
+    right = check_merkle_tree(tree, node.right, blocks, seen)
+    assert tree.sizes[node.id] == tree.sizes[node.left.id] + tree.sizes[node.right.id]
+    # The left side is a full tree over a power of two, and never the smaller side.
+    assert tree.sizes[node.left.id] == 2**left and tree.sizes[node.right.id] <= tree.sizes[node.left.id]
+    return 1 + max(left, right)
+
+
+def test_merkle_hash_is_fnv1a_folded_to_16_bits():
+    assert fnv1a(b"") == 0x811C9DC5 and fnv1a(b"a") == 0xE40C292C and fnv1a(b"foobar") == 0xBF9CF968
+    for block in ["", "a", "ant", "foobar", "0 1 2"]:
+        assert hash_block(block) == folded(b"\x00" + block.encode("ascii"))
+    for left, right in [(0, 0), (1, 2), (2, 1), (0xFFFF, 0xABCD), (0x1234, 0xFFFF)]:
+        assert hash_pair(left, right) == folded(bytes([1, left >> 8, left & 255, right >> 8, right & 255]))
+    assert hash_pair(1, 2) != hash_pair(2, 1)  # the order of the two children matters
+    assert [hex4(0), hex4(0xBEEF), hex4(0x00A0)] == ["0000", "beef", "00a0"]
+
+
+@given(blocks_of)
+def test_merkle_tree_holds_the_hashes_of_what_is_below(blocks):
+    tree = MerkleTree(Tracer.none(), "tree", blocks)
+    seen: list = []
+    height = check_merkle_tree(tree, tree.root, blocks, seen)
+    assert seen == tree.leaves and len(seen) == len(blocks)
+    assert tree.root.peek() == model_root(blocks)
+    assert 2**height >= len(blocks) > 2**height // 2  # as shallow as a tree over this many blocks can be
+
+
+@given(blocks_of, st.data())
+def test_merkle_proof_leads_to_the_root_for_the_right_block_only(blocks, data):
+    tree = MerkleTree(Tracer.none(), "tree", blocks)
+    index = data.draw(st.integers(0, len(blocks) - 1))
+    proof = tree.prove(index)
+    assert len(proof) <= (len(blocks) - 1).bit_length()  # one hash for each level at most
+    assert tree.verify(index, blocks[index], proof)
+    for claimed in [data.draw(st.text(alphabet="abc012 ", max_size=5)), blocks[data.draw(st.integers(0, len(blocks) - 1))]]:
+        # Recompute the path independently from the claimed block and the hashes in the proof.
+        current = folded(b"\x00" + claimed.encode("ascii"))
+        for sibling, on_left in proof:
+            pair = (sibling.peek(), current) if on_left else (current, sibling.peek())
+            current = folded(bytes([1, pair[0] >> 8, pair[0] & 255, pair[1] >> 8, pair[1] & 255]))
+        assert tree.verify(index, claimed, proof) == (current == model_root(blocks))
+        if hash_block(claimed) == hash_block(blocks[index]):
+            assert tree.verify(index, claimed, proof)
+
+
+@given(blocks_of, st.data())
+def test_merkle_trees_differ_exactly_where_the_hashes_part(blocks, data):
+    changed = list(blocks)
+    for _ in range(data.draw(st.integers(0, 3))):
+        changed[data.draw(st.integers(0, len(blocks) - 1))] = data.draw(st.text(alphabet="abc012 ", max_size=5))
+    tree = MerkleTree(Tracer.none(), "tree", blocks)
+    other = MerkleTree(Tracer.none(), "copy", changed)
+    found = tree.differences(other)
+    assert found == sorted(set(found))
+    for index in range(len(blocks)):
+        # A block is reported exactly when the hashes differ at its leaf and at every node above it.
+        mine, theirs = tree.leaves[index], other.leaves[index]
+        differs_all_the_way = True
+        while mine is not None:
+            differs_all_the_way = differs_all_the_way and mine.peek() != theirs.peek()
+            mine, theirs = tree.parents[mine.id], other.parents[theirs.id]
+        assert (index in found) == differs_all_the_way
+        if index in found:
+            assert blocks[index] != changed[index]
+    # Equal trees are settled at the roots; one differing block costs two nodes on each level below the root.
+    if not found:
+        assert tree.compared == 1 or tree.root.peek() != other.root.peek()
+    height = (len(blocks) - 1).bit_length()
+    assert tree.compared <= 1 + 2 * height * max(1, len(found))

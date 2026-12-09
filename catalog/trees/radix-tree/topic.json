@@ -1,0 +1,37 @@
+{
+  "id": "trees/radix-tree",
+  "title": "Radix tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "A trie in which every chain of nodes with a single child is squeezed into one link that carries a string, so that a node remains only where a word ends or where words part.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(m)",
+    "worst": "O(m)",
+    "space": "O(n) nodes"
+  },
+  "inputs": [
+    {
+      "id": "build",
+      "title": "Build from five words: links split where words part"
+    },
+    {
+      "id": "lookup",
+      "title": "Look up words: a hit, a miss inside a link, two prefixes that are not words"
+    },
+    {
+      "id": "prefix",
+      "title": "Prefix queries: walk down once, then collect the subtree"
+    },
+    {
+      "id": "word-in-word",
+      "title": "A word inside a word: the trie's word list, where a mark now costs a node"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/radix_tree.py",
+    "cpp": "impl/cpp/topics/trees/radix_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/RadixTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/RadixTree.java"
+  }
+}

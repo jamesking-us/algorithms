@@ -1,0 +1,50 @@
+{"trace": 1, "topic": "trees/radix-tree", "input": "word-in-word"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 0, "label": "·"}
+{"op": "note", "text": "Insert \"team\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|team"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "team", "to": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "var", "name": "matched", "value": "team|"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"tea\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|tea"}
+{"op": "note", "text": "\"tea\" ends inside the link \"team\": split it into \"tea\" and \"m\" to make a node where the word ends"}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "m", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "team", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "tea", "to": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "var", "name": "matched", "value": "tea|"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"teams\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|teams"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "var", "name": "matched", "value": "tea|ms"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "var", "name": "matched", "value": "team|s"}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 0, "label": "·"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "s", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "var", "name": "matched", "value": "teams|"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "done"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Insert \"tea\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|tea"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "var", "name": "matched", "value": "tea|"}
+{"op": "note", "text": "\"tea\" is already stored: nothing changes"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "note", "text": "Search for the word \"te\""}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "var", "name": "matched", "value": "|te"}
+{"op": "var", "name": "matched", "value": "te|"}
+{"op": "note", "text": "\"te\" ends inside the link \"tea\", where there is no node: it is not stored"}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
