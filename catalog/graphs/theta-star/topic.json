@@ -1,0 +1,24 @@
+{
+  "id": "graphs/theta-star",
+  "title": "Theta*",
+  "module": "F",
+  "tier": 3,
+  "summary": "Run A* on a grid, but let a cell take its parent's parent as its own whenever a straight line between them misses every wall, so that paths can run at any angle.",
+  "complexity": {
+    "best": "O(d) expansions",
+    "average": "about as many expansions as A*, each with line-of-sight checks",
+    "worst": "O(V log V) expansions, each check O(√V) cells",
+    "space": "O(V)"
+  },
+  "inputs": [
+    {"id": "open-field", "title": "Open field: one straight line"},
+    {"id": "round-a-wall", "title": "Round the end of a wall"},
+    {"id": "scattered-blocks", "title": "Scattered blocks"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/theta_star.py",
+    "cpp": "impl/cpp/topics/graphs/theta_star.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/ThetaStar.cs",
+    "java": "impl/java/src/main/java/topics/graphs/ThetaStar.java"
+  }
+}

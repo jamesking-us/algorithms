@@ -1,0 +1,24 @@
+{
+  "id": "graphs/betweenness-centrality",
+  "title": "Betweenness centrality (Brandes)",
+  "module": "F",
+  "tier": 3,
+  "summary": "Measure how often each node lies on the shortest paths between two others, with one breadth-first search per node and a pass back that adds up dependencies.",
+  "complexity": {
+    "best": "O(V · E)",
+    "average": "O(V · E)",
+    "worst": "O(V · E)",
+    "space": "O(V + E)"
+  },
+  "inputs": [
+    {"id": "bridge", "title": "Two triangles joined by a bridge"},
+    {"id": "two-routes", "title": "Two shortest routes share the credit"},
+    {"id": "ring", "title": "A ring: every node alike"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/betweenness_centrality.py",
+    "cpp": "impl/cpp/topics/graphs/betweenness_centrality.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/BetweennessCentrality.cs",
+    "java": "impl/java/src/main/java/topics/graphs/BetweennessCentrality.java"
+  }
+}

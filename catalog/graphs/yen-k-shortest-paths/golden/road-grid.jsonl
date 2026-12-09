@@ -1,0 +1,243 @@
+{"trace": 1, "topic": "graphs/yen-k-shortest-paths", "input": "road-grid"}
+{"op": "legend", "state": "pivot", "name": "Spur node"}
+{"op": "legend", "state": "tree", "name": "Root path"}
+{"op": "legend", "state": "rejected", "name": "Removed"}
+{"op": "legend", "state": "frontier", "name": "Detour"}
+{"op": "legend", "state": "path", "name": "Path found"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "A", "x": 0.08, "y": 0.2}, {"label": "B", "x": 0.36, "y": 0.2}, {"label": "C", "x": 0.64, "y": 0.2}, {"label": "D", "x": 0.92, "y": 0.2}, {"label": "E", "x": 0.08, "y": 0.8}, {"label": "F", "x": 0.36, "y": 0.8}, {"label": "G", "x": 0.64, "y": 0.8}, {"label": "H", "x": 0.92, "y": 0.8}], "edges": [[0, 1, 2], [1, 2, 3], [2, 3, 2], [4, 5, 3], [5, 6, 2], [6, 7, 3], [0, 4, 2], [1, 5, 1], [2, 6, 2], [3, 7, 2]]}
+{"op": "seq.new", "id": "candidates", "kind": "priority", "of": null}
+{"op": "graph.node", "id": "g", "node": 7, "state": "target"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 7}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "path"}
+{"op": "var", "name": "path 1", "value": "A-B-F-G-H (cost 8)"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "pivot"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 4, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "candidates", "i": 0, "value": 1, "priority": 10}
+{"op": "note", "text": "Spur from A: candidate 1 is A-E-F-G-H (cost 10)"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 4, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 1}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "candidates", "i": 0, "value": 2, "priority": 9}
+{"op": "note", "text": "Spur from B: candidate 2 is A-B-C-D-H (cost 9)"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 7, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "note", "text": "Spur from F: with those edges removed the target cannot be reached"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 7}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 2, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "candidates", "i": 2, "value": 3, "priority": 11}
+{"op": "note", "text": "Spur from G: candidate 3 is A-B-F-G-C-D-H (cost 11)"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 2, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 7, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "idle"}
+{"op": "seq.pop_front", "id": "candidates"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 7, "state": "path"}
+{"op": "var", "name": "path 2", "value": "A-B-C-D-H (cost 9)"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "pivot"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 4, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "frontier"}
+{"op": "note", "text": "Spur from A gives A-E-F-G-H (cost 10) again: it is already a candidate"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 4, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 5}
+{"op": "note", "text": "Spur from B: with those edges removed the target cannot be reached"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 5, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 5}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 1}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 6, "state": "frontier"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "candidates", "i": 1, "value": 4, "priority": 10}
+{"op": "note", "text": "Spur from C: candidate 4 is A-B-C-G-H (cost 10)"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 6, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "pivot"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "rejected"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "tree"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 7, "state": "rejected"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 7}
+{"op": "note", "text": "Spur from D: with those edges removed the target cannot be reached"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 7, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "seq.pop_front", "id": "candidates"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 4, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "path"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "path"}
+{"op": "var", "name": "path 3", "value": "A-E-F-G-H (cost 10)"}

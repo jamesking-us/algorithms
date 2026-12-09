@@ -1,0 +1,25 @@
+{
+  "id": "graphs/d-star-lite",
+  "title": "D* Lite",
+  "module": "F",
+  "tier": 3,
+  "summary": "Plan a robot's route backwards from the goal, and when a new wall appears on the way, repair only the costs that the wall changed instead of searching again.",
+  "complexity": {
+    "best": "O(1) repair when a change touches nothing on the way",
+    "average": "far less than a new search when changes are near the robot",
+    "worst": "O(V log V) per repair, like a new search",
+    "space": "O(V)"
+  },
+  "inputs": [
+    {"id": "wall-ahead", "title": "A wall appears in front of the robot"},
+    {"id": "corridor-blocked", "title": "A corridor is blocked"},
+    {"id": "near-the-goal", "title": "A wall appears beside the goal"},
+    {"id": "no-route", "title": "The only gap closes"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/d_star_lite.py",
+    "cpp": "impl/cpp/topics/graphs/d_star_lite.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/DStarLite.cs",
+    "java": "impl/java/src/main/java/topics/graphs/DStarLite.java"
+  }
+}
