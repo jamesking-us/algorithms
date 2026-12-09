@@ -96,6 +96,11 @@ public final class TracedGraph {
         };
     }
 
+    /** Record that edge u-v is being examined, for algorithms that walk the edge list. */
+    public void inspect(int u, int v) {
+        t.emit("graph.inspect", "id", id, "u", u, "v", v);
+    }
+
     public void markNode(int node, String state) {
         t.emit("graph.node", "id", id, "node", node, "state", state);
     }

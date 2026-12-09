@@ -64,6 +64,7 @@ The same operations exist in every language, named in that language's style.
 | `t.queue("q", of="g")` | `t.queue("q", "g")` | `t.Queue("q", of: "g")` | `t.queue("q", "g")` |
 | `t.stack("s")` | `t.stack("s")` | `t.Stack("s")` | `t.stack("s")` |
 | `t.priority_queue("pq")` | `t.priority_queue("pq")` | `t.PriorityQueue("pq")` | `t.priorityQueue("pq")` |
+| `t.list("order", of="g")` | `t.list("order", "g")` | `t.List("order", of: "g")` | `t.list("order", "g")` |
 | `t.enter("sort", lo=lo, hi=hi)` | `t.enter("sort", {{"lo", lo}, {"hi", hi}})` | `t.Enter("sort", [("lo", lo), ("hi", hi)])` | `t.enter("sort", "lo", lo, "hi", hi)` |
 | `t.exit()` | `t.exit()` | `t.Exit()` | `t.exit()` |
 | `t.set("target", 7)` | `t.set("target", 7)` | `t.Set("target", 7)` | `t.set("target", 7)` |
@@ -100,8 +101,9 @@ Built from the standard input shape (see the trace specification). Nodes are num
 |---|---|---|
 | `g.size()` | nothing | the number of nodes |
 | `g.neighbors(u)` | an edge inspection as each neighbour is produced | neighbours in input order |
+| `g.inspect(u, v)` | an edge inspection, for algorithms that walk the edge list | |
 | `g.weight(u, v)` | nothing | the edge weight (1 if the input gives none) |
-| `g.edges()` | nothing | all edges in input order |
+| `g.edges()` | nothing | all edges in input order: `(u, v, weight)` tuples in Python and C#, `Edge` with `u`, `v`, `weight` in C++ and Java |
 | `g.label(u)` | nothing | the node's label |
 | `g.mark_node(u, state)` | a persistent mark | |
 | `g.mark_edge(u, v, state)` | a persistent mark | |
@@ -122,6 +124,9 @@ C# uses `g.Size`, `g.Edges`, `MarkNode`, `MarkEdge`, `SetValue`; Java uses `mark
 
 The priority queue breaks ties by smaller value, then earlier push. That order is part of
 the trace specification, so do not substitute a language's own heap in traced code.
+
+A **list** (`t.list`) only grows: `append(value)`, `get(i)`, `size()`. Use it to show output
+that accumulates, such as a visiting order or a topological order.
 
 ### States
 

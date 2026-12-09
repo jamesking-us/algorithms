@@ -47,6 +47,8 @@ public sealed class Tracer(TextWriter? output)
     public TracedPriorityQueue PriorityQueue(string id, string? of = null, [CallerLineNumber] int line = 0) =>
         new(this, id, of, line);
 
+    public TracedList List(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
+
     public void Header(string topic, string input)
     {
         if (output is null) return;
@@ -219,6 +221,10 @@ public sealed class TracedGraph
         }
     }
 
+    /// <summary>Record that edge u-v is being examined, for algorithms that walk the edge list.</summary>
+    public void Inspect(int u, int v, [CallerLineNumber] int line = 0) =>
+        _t.Emit("graph.inspect", line, ("id", _id), ("u", u), ("v", v));
+
     public void MarkNode(int node, string state, [CallerLineNumber] int line = 0) =>
         _t.Emit("graph.node", line, ("id", _id), ("node", node), ("state", state));
 
@@ -260,6 +266,34 @@ public sealed class TracedQueue
         int value = _items.Dequeue();
         _t.Emit("seq.pop_front", line, ("id", _id));
         return value;
+    }
+}
+
+/// <summary>A growing list of integers, for showing output such as a visiting order.</summary>
+public sealed class TracedList
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly List<int> _items = [];
+
+    internal TracedList(Tracer t, string id, string? of, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "list"), ("of", of));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public int Get(int i) => _items[i];
+
+    public int[] ToArray() => _items.ToArray();
+
+    public void Append(int value, [CallerLineNumber] int line = 0)
+    {
+        _items.Add(value);
+        _t.Emit("seq.push_back", line, ("id", _id), ("value", value));
     }
 }
 

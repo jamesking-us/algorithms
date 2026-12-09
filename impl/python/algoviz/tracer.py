@@ -62,6 +62,9 @@ class Tracer:
     def priority_queue(self, id: str, of: str | None = None) -> "TracedPriorityQueue":
         return TracedPriorityQueue(self, id, of)
 
+    def list(self, id: str, of: str | None = None) -> "TracedList":
+        return TracedList(self, id, of)
+
     # -- plumbing ------------------------------------------------------------------
 
     def header(self, topic: str, input: str) -> None:
@@ -176,6 +179,10 @@ class TracedGraph:
             self._t.emit("graph.inspect", id=self._id, u=u, v=v)
             yield v
 
+    def inspect(self, u: int, v: int) -> None:
+        """Record that edge u-v is being examined, for algorithms that walk the edge list."""
+        self._t.emit("graph.inspect", id=self._id, u=u, v=v)
+
     def weight(self, u: int, v: int) -> float:
         return self._weight[(u, v)]
 
@@ -226,6 +233,22 @@ class TracedQueue(_TracedSeq):
 
     def front(self) -> int:
         return self._items[0]
+
+
+class TracedList(_TracedSeq):
+    """A growing list of integers, for showing output such as a visiting order."""
+
+    _kind = "list"
+
+    def append(self, value: int) -> None:
+        self._items.append(value)
+        self._t.emit("seq.push_back", id=self._id, value=value)
+
+    def get(self, i: int) -> int:
+        return self._items[i]
+
+    def to_list(self) -> list[int]:
+        return list(self._items)
 
 
 class TracedPriorityQueue(_TracedSeq):

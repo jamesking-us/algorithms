@@ -28,6 +28,7 @@ class TracedGraph;
 class TracedQueue;
 class TracedStack;
 class TracedPriorityQueue;
+class TracedList;
 
 class Tracer {
  public:
@@ -59,6 +60,7 @@ class Tracer {
   inline TracedStack stack(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
                                             Where at = Where::current());
+  inline TracedList list(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
 
   void header(std::string_view topic, std::string_view input) {
     if (!out_) return;
@@ -218,6 +220,11 @@ class TracedGraph {
 
   Neighbors neighbors(int u, Where at = Where::current()) const { return Neighbors(this, u, at); }
 
+  // Record that edge u-v is being examined, for algorithms that walk the edge list.
+  void inspect(int u, int v, Where at = Where::current()) {
+    t_->emit("graph.inspect", {{"id", id_}, {"u", u}, {"v", v}}, at);
+  }
+
   void mark_node(int node, std::string_view state, Where at = Where::current()) {
     t_->emit("graph.node", {{"id", id_}, {"node", node}, {"state", state}}, at);
   }
@@ -309,6 +316,30 @@ class TracedStack {
   std::vector<int> items_;
 };
 
+// A growing list of integers, for showing output such as a visiting order.
+class TracedList {
+ public:
+  TracedList(Tracer& t, std::string id, const std::optional<std::string>& of, const Where& at)
+      : t_(&t), id_(std::move(id)) {
+    t_->emit("seq.new", {{"id", id_}, {"kind", "list"}, {"of", detail::optional_id(of)}}, at);
+  }
+
+  int size() const { return static_cast<int>(items_.size()); }
+  bool empty() const { return items_.empty(); }
+  int get(int i) const { return items_[i]; }
+  const std::vector<int>& to_vector() const { return items_; }
+
+  void append(int value, Where at = Where::current()) {
+    items_.push_back(value);
+    t_->emit("seq.push_back", {{"id", id_}, {"value", value}}, at);
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::vector<int> items_;
+};
+
 // A queue that always pops the value with the smallest priority.
 // Ties go to the smaller value, then to the earlier push, in every language.
 class TracedPriorityQueue {
@@ -356,6 +387,9 @@ inline TracedStack Tracer::stack(std::string id, std::optional<std::string> of, 
 }
 inline TracedPriorityQueue Tracer::priority_queue(std::string id, std::optional<std::string> of, Where at) {
   return TracedPriorityQueue(*this, std::move(id), of, at);
+}
+inline TracedList Tracer::list(std::string id, std::optional<std::string> of, Where at) {
+  return TracedList(*this, std::move(id), of, at);
 }
 
 }  // namespace algoviz

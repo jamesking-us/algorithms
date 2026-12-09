@@ -89,6 +89,15 @@ public final class Tracer {
         return new TracedPriorityQueue(this, id, of);
     }
 
+    public TracedList list(String id) {
+        return new TracedList(this, id, null);
+    }
+
+    /** A list whose values are node numbers of the graph with id {@code of}. */
+    public TracedList list(String id, String of) {
+        return new TracedList(this, id, of);
+    }
+
     public void header(String topic, String input) {
         if (out != null) {
             write(pairs("trace", 1, "topic", topic, "input", input, "lang", "java"));
