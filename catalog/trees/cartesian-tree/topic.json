@@ -1,0 +1,37 @@
+{
+  "id": "trees/cartesian-tree",
+  "title": "Cartesian tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "The binary tree whose root is the minimum of an array and whose subtrees are the Cartesian trees of the parts to its left and right, built in O(n) with a stack; the minimum of any range is the lowest common ancestor of its ends.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "nine-values",
+      "title": "Nine values: pops make left subtrees, pushes extend the right spine"
+    },
+    {
+      "id": "rising",
+      "title": "Rising values: nothing is popped, and the tree is one right spine"
+    },
+    {
+      "id": "falling",
+      "title": "Falling values: each new value pops everything and takes it as its left subtree"
+    },
+    {
+      "id": "range-minimum",
+      "title": "Range minimum: walk down until a node's position falls inside the range"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/cartesian_tree.py",
+    "cpp": "impl/cpp/topics/trees/cartesian_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/CartesianTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/CartesianTree.java"
+  }
+}

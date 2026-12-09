@@ -1,0 +1,231 @@
+{"trace": 1, "topic": "trees/persistent-segment-tree", "input": "chain-of-versions"}
+{"op": "array.new", "id": "values", "values": [5, 3, 8, 6, 2, 7, 4, 1]}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "legend", "state": "frontier", "name": "New copy"}
+{"op": "legend", "state": "tree", "name": "Shared"}
+{"op": "note", "text": "Build version 0: each node gets the sum of its stretch, from its two children"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 0, "label": null}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": null}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 0, "label": null}
+{"op": "array.get", "id": "values", "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 5, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 3}
+{"op": "array.get", "id": "values", "i": 1}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 3, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 4}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 8}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 2}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 0, "label": null}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 8, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 6}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 6, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "right", "to": 7}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 14}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 5}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.value", "id": "tree", "node": 1, "value": 22}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 0, "label": null}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 0, "label": null}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 2, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "left", "to": 10}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "nodes.add", "id": "tree", "node": 11, "value": 7, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "right", "to": 11}
+{"op": "nodes.read", "id": "tree", "node": 10}
+{"op": "nodes.read", "id": "tree", "node": 11}
+{"op": "nodes.value", "id": "tree", "node": 9, "value": 9}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "left", "to": 9}
+{"op": "nodes.add", "id": "tree", "node": 12, "value": 0, "label": null}
+{"op": "array.get", "id": "values", "i": 6}
+{"op": "nodes.add", "id": "tree", "node": 13, "value": 4, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "left", "to": 13}
+{"op": "array.get", "id": "values", "i": 7}
+{"op": "nodes.add", "id": "tree", "node": 14, "value": 1, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "right", "to": 14}
+{"op": "nodes.read", "id": "tree", "node": 13}
+{"op": "nodes.read", "id": "tree", "node": 14}
+{"op": "nodes.value", "id": "tree", "node": 12, "value": 5}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "right", "to": 12}
+{"op": "nodes.read", "id": "tree", "node": 9}
+{"op": "nodes.read", "id": "tree", "node": 12}
+{"op": "nodes.value", "id": "tree", "node": 8, "value": 14}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 8}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 36}
+{"op": "nodes.pointer", "id": "tree", "name": "v0", "node": 0}
+{"op": "note", "text": "The values show version 0. A new version writes nothing here: only new nodes"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 0, "hi": -1}
+{"op": "note", "text": "Version 1: version 0 with position 6 set to 1"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 15, "value": 36, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 15, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 15, "field": "left", "to": 1}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "nodes.add", "id": "tree", "node": 16, "value": 14, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 16, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 16, "field": "left", "to": 9}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 12}
+{"op": "nodes.add", "id": "tree", "node": 17, "value": 5, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 17, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 17, "field": "right", "to": 14}
+{"op": "nodes.mark", "id": "tree", "node": 14, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 6}
+{"op": "nodes.add", "id": "tree", "node": 18, "value": 1, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 18, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 17, "field": "left", "to": 18}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 18}
+{"op": "nodes.read", "id": "tree", "node": 14}
+{"op": "nodes.value", "id": "tree", "node": 17, "value": 2}
+{"op": "nodes.link", "id": "tree", "node": 16, "field": "right", "to": 17}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 9}
+{"op": "nodes.read", "id": "tree", "node": 17}
+{"op": "nodes.value", "id": "tree", "node": 16, "value": 11}
+{"op": "nodes.link", "id": "tree", "node": 15, "field": "right", "to": 16}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 16}
+{"op": "nodes.value", "id": "tree", "node": 15, "value": 33}
+{"op": "nodes.pointer", "id": "tree", "name": "v1", "node": 15}
+{"op": "nodes.mark", "id": "tree", "node": 15, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 16, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 17, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 14, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 18, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 0, "hi": -1}
+{"op": "note", "text": "Version 2: version 1 with position 7 set to 9"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 15}
+{"op": "nodes.add", "id": "tree", "node": 19, "value": 33, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 19, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 19, "field": "left", "to": 1}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 16}
+{"op": "nodes.add", "id": "tree", "node": 20, "value": 11, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 20, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 20, "field": "left", "to": 9}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 17}
+{"op": "nodes.add", "id": "tree", "node": 21, "value": 2, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 21, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 21, "field": "left", "to": 18}
+{"op": "nodes.mark", "id": "tree", "node": 18, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 7, "hi": 7}
+{"op": "nodes.add", "id": "tree", "node": 22, "value": 9, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 22, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 21, "field": "right", "to": 22}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 18}
+{"op": "nodes.read", "id": "tree", "node": 22}
+{"op": "nodes.value", "id": "tree", "node": 21, "value": 10}
+{"op": "nodes.link", "id": "tree", "node": 20, "field": "right", "to": 21}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 9}
+{"op": "nodes.read", "id": "tree", "node": 21}
+{"op": "nodes.value", "id": "tree", "node": 20, "value": 19}
+{"op": "nodes.link", "id": "tree", "node": 19, "field": "right", "to": 20}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 20}
+{"op": "nodes.value", "id": "tree", "node": 19, "value": 41}
+{"op": "nodes.pointer", "id": "tree", "name": "v2", "node": 19}
+{"op": "nodes.mark", "id": "tree", "node": 19, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 20, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 21, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 18, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 22, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 0, "hi": -1}
+{"op": "note", "text": "Version 3: version 2 with position 6 set to 5"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 19}
+{"op": "nodes.add", "id": "tree", "node": 23, "value": 41, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 23, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 23, "field": "left", "to": 1}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 20}
+{"op": "nodes.add", "id": "tree", "node": 24, "value": 19, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 24, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 24, "field": "left", "to": 9}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 21}
+{"op": "nodes.add", "id": "tree", "node": 25, "value": 10, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 25, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 25, "field": "right", "to": 22}
+{"op": "nodes.mark", "id": "tree", "node": 22, "state": "tree"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 6}
+{"op": "nodes.add", "id": "tree", "node": 26, "value": 5, "label": null}
+{"op": "nodes.mark", "id": "tree", "node": 26, "state": "frontier"}
+{"op": "nodes.link", "id": "tree", "node": 25, "field": "left", "to": 26}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 26}
+{"op": "nodes.read", "id": "tree", "node": 22}
+{"op": "nodes.value", "id": "tree", "node": 25, "value": 14}
+{"op": "nodes.link", "id": "tree", "node": 24, "field": "right", "to": 25}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 9}
+{"op": "nodes.read", "id": "tree", "node": 25}
+{"op": "nodes.value", "id": "tree", "node": 24, "value": 23}
+{"op": "nodes.link", "id": "tree", "node": 23, "field": "right", "to": 24}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 24}
+{"op": "nodes.value", "id": "tree", "node": 23, "value": 45}
+{"op": "nodes.pointer", "id": "tree", "name": "v3", "node": 23}
+{"op": "nodes.mark", "id": "tree", "node": 23, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 24, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 25, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 22, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 26, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 4, "hi": 7}
+{"op": "note", "text": "Sum positions 4 to 7 in version 3, starting from its root"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.mark", "id": "tree", "node": 23, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 3}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "rejected"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.mark", "id": "tree", "node": 24, "state": "path"}
+{"op": "nodes.read", "id": "tree", "node": 24}
+{"op": "var", "name": "sum", "value": 23}
+{"op": "nodes.mark", "id": "tree", "node": 23, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 24, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 6, "hi": 7}
+{"op": "note", "text": "Sum positions 6 to 7 in version 1, starting from its root"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "nodes.mark", "id": "tree", "node": 15, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 3}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "rejected"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "nodes.mark", "id": "tree", "node": 16, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 5}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "rejected"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "nodes.mark", "id": "tree", "node": 17, "state": "path"}
+{"op": "nodes.read", "id": "tree", "node": 17}
+{"op": "var", "name": "sum", "value": 2}

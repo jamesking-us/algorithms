@@ -1,0 +1,33 @@
+{
+  "id": "trees/persistent-segment-tree",
+  "title": "Persistent segment tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "A segment tree that keeps every version: an update copies only the O(log n) nodes on one path and shares all the rest, and any version can still be queried.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n + u log n)"
+  },
+  "inputs": [
+    {
+      "id": "update-and-query",
+      "title": "One update, then the same range summed in the new version and the old"
+    },
+    {
+      "id": "two-branches",
+      "title": "Two versions made from version 0: history branches"
+    },
+    {
+      "id": "chain-of-versions",
+      "title": "Three versions in a row: a version reuses nodes made by any earlier one"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/persistent_segment_tree.py",
+    "cpp": "impl/cpp/topics/trees/persistent_segment_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/PersistentSegmentTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/PersistentSegmentTree.java"
+  }
+}
