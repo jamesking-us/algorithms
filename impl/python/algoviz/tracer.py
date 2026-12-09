@@ -17,6 +17,7 @@ from typing import Any, Callable, Iterator, TextIO
 
 class Tracer:
     def __init__(self, out: TextIO | None) -> None:
+        self._paused = False
         self._out = out
 
     @staticmethod
@@ -77,6 +78,10 @@ class Tracer:
         """A line chart with the named series."""
         return TracedPlot(self, id, series, x_label, y_label)
 
+    def net(self, id: str, layers: list[int], inputs: list[str] | None = None, outputs: list[str] | None = None) -> "TracedNet":
+        """A picture of a layered neural network. `layers` gives the number of neurons in each layer."""
+        return TracedNet(self, id, layers, inputs, outputs)
+
     def queue(self, id: str, of: str | None = None) -> "TracedQueue":
         return TracedQueue(self, id, of)
 
@@ -96,8 +101,15 @@ class Tracer:
             header = {"trace": 1, "topic": topic, "input": input, "lang": "python"}
             self._out.write(json.dumps(header) + "\n")
 
+    def pause(self) -> None:
+        """Stop recording until `resume`. The algorithm runs on; its steps are just not shown."""
+        self._paused = True
+
+    def resume(self) -> None:
+        self._paused = False
+
     def emit(self, op: str, **fields: Any) -> None:
-        if self._out is None:
+        if self._out is None or self._paused:
             return
         event = {"op": op, **fields, "line": _caller_line()}
         self._out.write(json.dumps(event, allow_nan=False) + "\n")
@@ -545,6 +557,35 @@ class TracedPlot:
 
     def add(self, series: str, x: float, y: float) -> None:
         self._t.emit("plot.add", id=self._id, series=series, x=x, y=y)
+
+
+class TracedNet:
+    """A picture of a layered, fully connected neural network.
+
+    The network's numbers live in the algorithm's own arrays; this shows them. Layer 0 is the
+    inputs. `weights[j][i]` is the weight from neuron i of the layer before to neuron j.
+    """
+
+    def __init__(self, tracer: Tracer, id: str, layers: list[int], inputs: list[str] | None, outputs: list[str] | None) -> None:
+        self._t = tracer
+        self._id = id
+        tracer.emit("net.new", id=id, layers=list(layers), inputs=inputs, outputs=outputs)
+
+    def set_weights(self, layer: int, weights: list[list[float]], biases: list[float]) -> None:
+        """Show the weights and biases of the connections into `layer`."""
+        self._t.emit("net.weights", id=self._id, layer=layer, weights=[list(row) for row in weights], biases=list(biases))
+
+    def activate(self, layer: int, values: list[float]) -> None:
+        """Show the outputs of the neurons in `layer`."""
+        self._t.emit("net.activate", id=self._id, layer=layer, values=list(values))
+
+    def error(self, layer: int, values: list[float]) -> None:
+        """Show the error signal at the neurons in `layer`."""
+        self._t.emit("net.error", id=self._id, layer=layer, values=list(values))
+
+    def clear(self) -> None:
+        """Stop showing outputs and error signals, ready for the next example."""
+        self._t.emit("net.clear", id=self._id)
 
 
 class _TracedSeq:

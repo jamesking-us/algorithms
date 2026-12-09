@@ -3,12 +3,14 @@
 // State is plain data, so it can be cloned for keyframes and compared in tests. The state
 // "at step k" is the result of applying the first k events; step 0 is before anything ran.
 
+import { applyNet, emptyNet, type NetState } from './net';
 import { applyNodes, emptyNodes, type NodesState } from './nodes';
 import { applyPlane, applyPlot, emptyPlane, emptyPlot, type PlaneState, type PlotState } from './plane';
 import type { TraceEvent } from './trace';
 
 export type { LinkedNode, NodesState } from './nodes';
 export type { PlaneState, PlotState } from './plane';
+export type { NetState } from './net';
 
 export interface Item {
   /** Stable identity, so a value can be followed as it moves between positions. */
@@ -93,7 +95,7 @@ export interface BucketsState {
 }
 
 export type Structure =
-  | ArrayState | BucketsState | GraphState | GridState | NodesState | PlaneState | PlotState | SeqState;
+  | ArrayState | BucketsState | GraphState | GridState | NetState | NodesState | PlaneState | PlotState | SeqState;
 
 export interface Frame {
   name: string;
@@ -324,6 +326,10 @@ export function apply(state: State, e: TraceEvent): void {
       state.order.push(e.id);
       state.structures[e.id] = emptyPlot(e);
       break;
+    case 'net.new':
+      state.order.push(e.id);
+      state.structures[e.id] = emptyNet(e);
+      break;
 
     case 'seq.new':
       state.order.push(e.id);
@@ -375,6 +381,8 @@ export function apply(state: State, e: TraceEvent): void {
         if (counter) count(state, counter);
       } else if (s?.kind === 'plot') {
         applyPlot(s, e);
+      } else if (s?.kind === 'net') {
+        applyNet(s, e);
       }
       break;
 

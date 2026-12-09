@@ -2,6 +2,7 @@
 
 import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State } from './model';
 import { findNode, nodeText, type NodesState } from './nodes';
+import { layerName, type NetState } from './net';
 import { findPoint, formatNumber, type PlaneState } from './plane';
 import type { TraceEvent } from './trace';
 
@@ -62,6 +63,11 @@ function pointName(s: PlaneState, id: number): string {
 
 function position(x: number, y: number): string {
   return `(${formatNumber(x)}, ${formatNumber(y)})`;
+}
+
+/** A number in a list of several: two decimal places are enough. */
+function shortNumber(value: number): string {
+  return Number.isInteger(value) ? String(value) : value.toFixed(2);
 }
 
 function capital(text: string): string {
@@ -256,6 +262,30 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return e.points.length === 0 ? `Remove the ${e.name}` : `Draw the ${e.name}`;
     case 'plane.extend':
       return `Extend the ${e.name} to ${position(e.x, e.y)}`;
+
+    case 'net.new': {
+      const layers: number[] = e.layers;
+      const hidden = layers.slice(1, -1).map((n) => `${n} hidden`).join(', ');
+      return `Build a network: ${layers[0]} inputs, ${hidden ? `${hidden}, ` : ''}${layers[layers.length - 1]} ${layers[layers.length - 1] === 1 ? 'output' : 'outputs'}`;
+    }
+    case 'net.weights':
+      return `Update the weights into ${layerName(s as NetState, e.layer)}`;
+    case 'net.activate': {
+      const n = s as NetState;
+      const values = (e.values as number[]).map(shortNumber).join(', ');
+      if (e.layer === 0) return `Feed in the inputs: ${values}`;
+      if (e.layer === n.layers.length - 1) return `The network's output: ${values}`;
+      return `${capital(layerName(n, e.layer))} computes its outputs: ${values}`;
+    }
+    case 'net.error': {
+      const n = s as NetState;
+      const values = (e.values as number[]).map(shortNumber).join(', ');
+      return e.layer === n.layers.length - 1
+        ? `Error at the output: ${values}`
+        : `Pass the error back to ${layerName(n, e.layer)}: ${values}`;
+    }
+    case 'net.clear':
+      return 'Clear the network for the next example';
 
     case 'plot.new':
       return `Start a chart of ${(e.series as string[]).join(' and ')}`;

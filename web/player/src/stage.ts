@@ -65,6 +65,50 @@ const BACKDROP_FRAGMENT = /* glsl */ `
   }
 `;
 
+interface Arrangement {
+  width: number;
+  height: number;
+  columns: number;
+  positions: { x: number; y: number }[];
+}
+
+/** Every way of writing n as an ordered sum: [3], [1, 2], [2, 1], [1, 1, 1] for n = 3. */
+export function splits(n: number): number[][] {
+  if (n <= 0) return [];
+  const out: number[][] = [[n]];
+  for (let first = 1; first < n; first++) for (const rest of splits(n - first)) out.push([first, ...rest]);
+  return out;
+}
+
+/** Stack the views in columns holding `split[k]` views each, with every column centred vertically. */
+export function arrange(sizes: { width: number; height: number }[], split: number[]): Arrangement {
+  const columns: { width: number; height: number; from: number; count: number }[] = [];
+  let from = 0;
+  for (const count of split) {
+    const mine = sizes.slice(from, from + count);
+    columns.push({
+      width: Math.max(...mine.map((s) => s.width)),
+      height: mine.reduce((sum, s) => sum + s.height, 0) + VIEW_GAP * (count - 1),
+      from,
+      count,
+    });
+    from += count;
+  }
+  const width = Math.max(1, columns.reduce((sum, c) => sum + c.width, 0) + VIEW_GAP * Math.max(0, columns.length - 1));
+  const height = Math.max(1, ...columns.map((c) => c.height));
+  const positions: { x: number; y: number }[] = [];
+  let left = -width / 2;
+  for (const column of columns) {
+    let top = column.height / 2;
+    for (let k = column.from; k < column.from + column.count; k++) {
+      positions.push({ x: left + column.width / 2, y: top - sizes[k].height / 2 });
+      top -= sizes[k].height + VIEW_GAP;
+    }
+    left += column.width + VIEW_GAP;
+  }
+  return { width, height, columns: columns.length, positions };
+}
+
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
@@ -165,38 +209,30 @@ export class Stage {
   }
 
   /**
-   * Put the views in a column or a row, whichever lets them be drawn larger in the space
-   * there is, and move the camera back until everything fits.
+   * Put the views in one column or in several side by side, whichever lets them be drawn
+   * larger in the space there is, and move the camera back until everything fits.
    */
   layout(): void {
     const sizes = this.views.map((view) => view.size());
-    const gaps = VIEW_GAP * Math.max(0, sizes.length - 1);
-    const widest = Math.max(1, ...sizes.map((s) => s.width));
-    const tallest = Math.max(1, ...sizes.map((s) => s.height));
-    const column = { width: widest, height: Math.max(1, sizes.reduce((sum, s) => sum + s.height, 0) + gaps) };
-    const row = { width: Math.max(1, sizes.reduce((sum, s) => sum + s.width, 0) + gaps), height: tallest };
-
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const aspect = this.camera.aspect;
     const distanceFor = (box: { width: number; height: number }) =>
       Math.max(box.height / 2 / half, box.width / 2 / (half * aspect));
-    // A row has to be clearly better: a column reads top to bottom, in the order things were made.
-    const inRow = sizes.length > 1 && distanceFor(row) < distanceFor(column) * 0.85;
 
-    if (inRow) {
-      let left = -row.width / 2;
-      this.views.forEach((view, k) => {
-        view.group.position.set(left + sizes[k].width / 2, 0, 0);
-        left += sizes[k].width + VIEW_GAP;
-      });
-    } else {
-      let top = column.height / 2;
-      this.views.forEach((view, k) => {
-        view.group.position.set(0, top - sizes[k].height / 2, 0);
-        top -= sizes[k].height + VIEW_GAP;
-      });
+    // Try every way of cutting the views, in order, into side-by-side columns.
+    let best = arrange(sizes, sizes.length ? [sizes.length] : []);
+    let bestDistance = distanceFor(best);
+    for (const split of splits(sizes.length)) {
+      if (split.length === 1) continue;
+      const candidate = arrange(sizes, split);
+      // More columns have to be clearly better: one column reads top to bottom, in the order things were made.
+      if (distanceFor(candidate) < bestDistance * (best.columns === 1 ? 0.85 : 1)) {
+        best = candidate;
+        bestDistance = distanceFor(candidate);
+      }
     }
-    this.distance = distanceFor(inRow ? row : column) * 1.06;
+    this.views.forEach((view, k) => view.group.position.set(best.positions[k].x, best.positions[k].y, 0));
+    this.distance = Math.max(1, bestDistance) * 1.06;
 
     // The backdrop sits far behind everything and always fills the view.
     const far = this.distance * 3 + 50;

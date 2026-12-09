@@ -226,6 +226,27 @@ Anything that feeds a trace must be computed identically in every language. Use 
 for `exp`, `log`, `sin`, `cos`, `tanh` and `sigmoid`, write sums and products in the same
 order everywhere, and take random numbers only from `Prng`.
 
+### Network
+
+`t.net("network", [2, 4, 1], inputs, outputs)` draws a layered, fully connected neural
+network. Unlike the other structures it holds nothing: the weights live in the topic's own
+arrays, and the topic shows them.
+
+| Method | Records |
+|---|---|
+| `n.set_weights(layer, weights, biases)` | the connections into `layer`; `weights[j][i]` runs from neuron `i` of the layer before to neuron `j` |
+| `n.activate(layer, values)` | the outputs of a layer; pulses run forward along the weights |
+| `n.error(layer, values)` | the error signal at a layer; pulses run backward |
+| `n.clear()` | outputs and errors no longer shown |
+
+### Skipping ahead
+
+Training repeats the same steps thousands of times. `t.pause()` stops recording and
+`t.resume()` starts it again; the algorithm runs on in between. Show the first repetition
+in full, say in a `t.note` that the trace is skipping ahead, and after that record only a
+summary every so often (`machine-learning/multilayer-perceptron` does this in `train`).
+After a `resume`, show again anything that changed while nothing was recorded.
+
 ### Queue, stack, priority queue
 
 | Method | Queue | Stack | Priority queue |

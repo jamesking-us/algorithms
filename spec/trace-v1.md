@@ -210,6 +210,19 @@ generation or the error after each epoch.
 | `plot.new` | `id`, `series`, `x_label`, `y_label` | An empty chart with the named series. The labels are strings or `null`. |
 | `plot.add` | `id`, `series`, `x`, `y` | A point was added to the end of the series. |
 
+### Network (`net.*`)
+
+A layered, fully connected neural network. Layers are numbered from 0, the inputs. The
+events show numbers the algorithm computed; nothing is derived by the player.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `net.new` | `id`, `layers`, `inputs`, `outputs` | A network with `layers[k]` neurons in layer `k`. `inputs` and `outputs` are lists of names for the first and last layers, or `null`. |
+| `net.weights` | `id`, `layer`, `weights`, `biases` | The connections into `layer` (1 or more). `weights[j][i]` is the weight from neuron `i` of the layer before to neuron `j`; `biases[j]` is the bias of neuron `j`. |
+| `net.activate` | `id`, `layer`, `values` | The outputs of the neurons in `layer`. For layer 0 these are the inputs. |
+| `net.error` | `id`, `layer`, `values` | The error signal at the neurons in `layer`, as backpropagation computes it. |
+| `net.clear` | `id` | Outputs and error signals are no longer shown. Weights stay. |
+
 ### Sequence (`seq.*`)
 
 A queue, stack, priority queue or list of integers, drawn as a side panel.
@@ -227,6 +240,14 @@ A queue, stack, priority queue or list of integers, drawn as a side panel.
 A **priority queue** is kept in order of increasing priority, so the next item to leave is
 always at the front. Ties are broken by smaller value, then by earlier insertion. Every
 tracer library implements exactly this order, so all four languages pop in the same sequence.
+
+## Skipping ahead
+
+A tracer library can be paused: between `pause` and `resume` the algorithm runs on and
+nothing is recorded. This is for algorithms that repeat the same steps thousands of times,
+such as training a network. A topic shows every step of the first repetition, says in a
+`note` that it is skipping ahead, and from then on records only summaries. The trace itself
+has no event for this.
 
 ## Standard input shapes
 

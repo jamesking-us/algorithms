@@ -16,7 +16,14 @@ public sealed class Tracer(TextWriter? output)
 {
     public static Tracer None() => new(null);
 
+    private bool _paused;
+
     public bool Enabled => output is not null;
+
+    /// <summary>Stop recording until <see cref="Resume"/>. The algorithm runs on; its steps are just not shown.</summary>
+    public void Pause() => _paused = true;
+
+    public void Resume() => _paused = false;
 
     /// <summary>Show a caption.</summary>
     public void Note(string text, [CallerLineNumber] int line = 0) => Emit("note", line, ("text", text));
@@ -60,6 +67,10 @@ public sealed class Tracer(TextWriter? output)
     public TracedPlot Plot(string id, IEnumerable<string> series, string? xLabel = null, string? yLabel = null,
         [CallerLineNumber] int line = 0) => new(this, id, series, xLabel, yLabel, line);
 
+    /// <summary>A picture of a layered neural network. <paramref name="layers"/> gives the number of neurons in each layer.</summary>
+    public TracedNet Net(string id, IEnumerable<int> layers, IEnumerable<string>? inputs = null,
+        IEnumerable<string>? outputs = null, [CallerLineNumber] int line = 0) => new(this, id, layers, inputs, outputs, line);
+
     public TracedQueue Queue(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
 
     public TracedStack Stack(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
@@ -79,7 +90,7 @@ public sealed class Tracer(TextWriter? output)
 
     public void Emit(string op, int line, params (string Key, object? Value)[] fields)
     {
-        if (output is null) return;
+        if (output is null || _paused) return;
         var json = new StringBuilder();
         (string, object?)[] members = [("op", op), .. fields, ("line", line)];
         WriteValue(json, members);
@@ -505,6 +516,44 @@ public sealed class TracedPlane
     /// <summary>Add one more position to the end of a named line.</summary>
     public void Extend(string name, double x, double y, [CallerLineNumber] int line = 0) =>
         _t.Emit("plane.extend", line, ("id", _id), ("name", name), ("x", x), ("y", y));
+}
+
+/// <summary>
+/// A picture of a layered, fully connected neural network. The network's numbers live in the
+/// algorithm's own arrays; this shows them. Layer 0 is the inputs.
+/// </summary>
+public sealed class TracedNet
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+
+    internal TracedNet(Tracer t, string id, IEnumerable<int> layers, IEnumerable<string>? inputs,
+        IEnumerable<string>? outputs, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("net.new", line, ("id", id), ("layers", layers.ToArray()), ("inputs", inputs?.ToArray()),
+            ("outputs", outputs?.ToArray()));
+    }
+
+    /// <summary>
+    /// Show the weights and biases of the connections into a layer. weights[j][i] is the weight
+    /// from neuron i of the layer before to neuron j.
+    /// </summary>
+    public void SetWeights(int layer, IEnumerable<IEnumerable<double>> weights, IEnumerable<double> biases,
+        [CallerLineNumber] int line = 0) =>
+        _t.Emit("net.weights", line, ("id", _id), ("layer", layer),
+            ("weights", weights.Select(row => row.ToArray()).ToArray()), ("biases", biases.ToArray()));
+
+    /// <summary>Show the outputs of the neurons in a layer.</summary>
+    public void Activate(int layer, IEnumerable<double> values, [CallerLineNumber] int line = 0) =>
+        _t.Emit("net.activate", line, ("id", _id), ("layer", layer), ("values", values.ToArray()));
+
+    /// <summary>Show the error signal at the neurons in a layer.</summary>
+    public void Error(int layer, IEnumerable<double> values, [CallerLineNumber] int line = 0) =>
+        _t.Emit("net.error", line, ("id", _id), ("layer", layer), ("values", values.ToArray()));
+
+    /// <summary>Stop showing outputs and error signals, ready for the next example.</summary>
+    public void Clear([CallerLineNumber] int line = 0) => _t.Emit("net.clear", line, ("id", _id));
 }
 
 /// <summary>A line chart of numbers the algorithm produces as it runs.</summary>

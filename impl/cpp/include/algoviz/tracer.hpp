@@ -27,6 +27,7 @@ using Fields = std::initializer_list<std::pair<std::string_view, Json>>;
 class TracedArray;
 class TracedBuckets;
 class TracedGraph;
+class TracedNet;
 class TracedNodes;
 class TracedGrid;
 class TracedPlane;
@@ -41,6 +42,10 @@ class Tracer {
   explicit Tracer(std::ostream* out) : out_(out) {}
   static Tracer none() { return Tracer(nullptr); }
   bool enabled() const { return out_ != nullptr; }
+
+  // Stop recording until resume(). The algorithm runs on; its steps are just not shown.
+  void pause() { paused_ = true; }
+  void resume() { paused_ = false; }
 
   // Show a caption.
   void note(std::string_view text, Where at = Where::current()) { emit("note", {{"text", text}}, at); }
@@ -77,6 +82,9 @@ class Tracer {
   inline TracedPlot plot(std::string id, const std::vector<std::string>& series,
                          std::optional<std::string> x_label = std::nullopt,
                          std::optional<std::string> y_label = std::nullopt, Where at = Where::current());
+  // A picture of a layered neural network. `layers` gives the number of neurons in each layer.
+  inline TracedNet net(std::string id, const std::vector<int>& layers, const std::vector<std::string>& inputs = {},
+                       const std::vector<std::string>& outputs = {}, Where at = Where::current());
   inline TracedQueue queue(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedStack stack(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
@@ -90,7 +98,7 @@ class Tracer {
   }
 
   void emit(std::string_view op, Fields fields, const Where& at) {
-    if (!out_) return;
+    if (!out_ || paused_) return;
     Json::Object event;
     event.emplace_back("op", op);
     for (const auto& [key, value] : fields) event.emplace_back(std::string(key), value);
@@ -100,6 +108,7 @@ class Tracer {
 
  private:
   std::ostream* out_;
+  bool paused_ = false;
 };
 
 // A fixed-length array of integers.
@@ -533,6 +542,47 @@ class TracedPlot {
   std::string id_;
 };
 
+// A picture of a layered, fully connected neural network. The network's numbers live in the
+// algorithm's own arrays; this shows them. Layer 0 is the inputs.
+class TracedNet {
+ public:
+  TracedNet(Tracer& t, std::string id, const std::vector<int>& layers, const std::vector<std::string>& inputs,
+            const std::vector<std::string>& outputs, const Where& at)
+      : t_(&t), id_(std::move(id)) {
+    t_->emit("net.new",
+             {{"id", id_}, {"layers", Json(layers)}, {"inputs", inputs.empty() ? Json() : Json(inputs)},
+              {"outputs", outputs.empty() ? Json() : Json(outputs)}},
+             at);
+  }
+
+  // Show the weights and biases of the connections into `layer`. weights[j][i] is the weight
+  // from neuron i of the layer before to neuron j.
+  void set_weights(int layer, const std::vector<std::vector<double>>& weights, const std::vector<double>& biases,
+                   Where at = Where::current()) {
+    Json::Array rows;
+    for (const std::vector<double>& row : weights) rows.emplace_back(Json(row));
+    t_->emit("net.weights", {{"id", id_}, {"layer", layer}, {"weights", Json(std::move(rows))}, {"biases", Json(biases)}},
+             at);
+  }
+
+  // Show the outputs of the neurons in `layer`.
+  void activate(int layer, const std::vector<double>& values, Where at = Where::current()) {
+    t_->emit("net.activate", {{"id", id_}, {"layer", layer}, {"values", Json(values)}}, at);
+  }
+
+  // Show the error signal at the neurons in `layer`.
+  void error(int layer, const std::vector<double>& values, Where at = Where::current()) {
+    t_->emit("net.error", {{"id", id_}, {"layer", layer}, {"values", Json(values)}}, at);
+  }
+
+  // Stop showing outputs and error signals, ready for the next example.
+  void clear(Where at = Where::current()) { t_->emit("net.clear", {{"id", id_}}, at); }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+};
+
 // A first-in, first-out queue of integers.
 class TracedQueue {
  public:
@@ -860,6 +910,10 @@ inline TracedPlane Tracer::plane(std::string id, const Json& spec, Where at) {
 inline TracedPlot Tracer::plot(std::string id, const std::vector<std::string>& series, std::optional<std::string> x_label,
                                std::optional<std::string> y_label, Where at) {
   return TracedPlot(*this, std::move(id), series, x_label, y_label, at);
+}
+inline TracedNet Tracer::net(std::string id, const std::vector<int>& layers, const std::vector<std::string>& inputs,
+                             const std::vector<std::string>& outputs, Where at) {
+  return TracedNet(*this, std::move(id), layers, inputs, outputs, at);
 }
 inline TracedQueue Tracer::queue(std::string id, std::optional<std::string> of, Where at) {
   return TracedQueue(*this, std::move(id), of, at);

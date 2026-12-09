@@ -15,6 +15,7 @@ import java.util.Map;
 public final class Tracer {
     private static final StackWalker WALKER = StackWalker.getInstance();
     private final Appendable out;
+    private boolean paused;
 
     public Tracer(Appendable out) {
         this.out = out;
@@ -93,6 +94,20 @@ public final class Tracer {
         return new TracedPlot(this, id, series, xLabel, yLabel);
     }
 
+    /** A picture of a layered neural network. Input and output names may be null. */
+    public TracedNet net(String id, int[] layers, List<String> inputs, List<String> outputs) {
+        return new TracedNet(this, id, layers, inputs, outputs);
+    }
+
+    /** Stop recording until {@link #resume}. The algorithm runs on; its steps are just not shown. */
+    public void pause() {
+        paused = true;
+    }
+
+    public void resume() {
+        paused = false;
+    }
+
     public TracedQueue queue(String id) {
         return new TracedQueue(this, id, null);
     }
@@ -137,7 +152,7 @@ public final class Tracer {
 
     /** Record an event. Fields alternate name, value. */
     public void emit(String op, Object... fields) {
-        if (out == null) {
+        if (out == null || paused) {
             return;
         }
         Map<String, Object> event = new LinkedHashMap<>();

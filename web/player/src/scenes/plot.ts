@@ -113,7 +113,9 @@ export class PlotView implements SceneView {
       const grew = series.points.length === visual.count + 1;
       visual.count = series.points.length;
       visual.line.visible = series.points.length >= 2;
-      visual.head.visible = visual.name.visible = series.points.length >= 1;
+      visual.head.visible = series.points.length >= 1;
+      // A single series needs no name beside it: the axis label already says what it is.
+      visual.name.visible = series.points.length >= 1 && s.series.length > 1;
       if (series.points.length >= 2) {
         const positions: number[] = [];
         for (const [x, y] of series.points) {

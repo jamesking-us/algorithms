@@ -84,3 +84,23 @@ describe('formatNumber', () => {
     expect(formatNumber('abc')).toBe('abc');
   });
 });
+
+describe('net', () => {
+  it('keeps weights through a clear and tracks the largest magnitudes', () => {
+    const state = run([
+      { op: 'net.new', id: 'n', layers: [2, 2, 1], inputs: ['x', 'y'], outputs: null },
+      { op: 'net.weights', id: 'n', layer: 1, weights: [[0.5, -2], [1, 1]], biases: [0, 0.25] },
+      { op: 'net.activate', id: 'n', layer: 0, values: [1, 0] },
+      { op: 'net.activate', id: 'n', layer: 1, values: [0.4, 0.7] },
+      { op: 'net.error', id: 'n', layer: 2, values: [-0.75] },
+      { op: 'net.clear', id: 'n' },
+      { op: 'net.weights', id: 'n', layer: 2, weights: [[0.1, 0.2]], biases: [3] },
+    ]);
+    const net = state.structures.n as import('../src/net').NetState;
+    expect(net.weights[1]).toEqual([[0.5, -2], [1, 1]]);
+    expect(net.biases[2]).toEqual([3]);
+    expect(net.activations).toEqual([null, null, null]);
+    expect(net.errors).toEqual([null, null, null]);
+    expect(net.extent).toEqual({ weight: 2, error: 0.75 });
+  });
+});
