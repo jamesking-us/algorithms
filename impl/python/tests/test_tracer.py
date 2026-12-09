@@ -121,3 +121,21 @@ def test_buckets_can_be_labelled():
     events = [json.loads(line) for line in out.getvalue().splitlines()]
     assert "labels" not in events[0]
     assert events[1]["labels"] == ["30", "31"]
+
+
+def test_text_can_be_edited_in_place():
+    out = io.StringIO()
+    t = Tracer(out)
+    s = t.text("s", "AB C")
+    s.set(1, "X")
+    s.insert(0, ">>")
+    s.remove(2, 2)
+    s.splice(0, 2, "ok")
+    assert s.to_string() == "ok C"
+    s.clear()
+    assert s.size() == 0
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+    splices = [e for e in events if e["op"] == "text.splice"]
+    assert [(e["i"], e["count"], e["text"]) for e in splices] == [
+        (1, 1, "X"), (0, 0, ">>"), (2, 2, ""), (0, 2, "ok"), (0, 4, ""),
+    ]

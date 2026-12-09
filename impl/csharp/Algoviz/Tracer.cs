@@ -719,6 +719,25 @@ public sealed class TracedText
         _t.Emit("text.append", line, ("id", _id), ("text", text));
     }
 
+    /// <summary>Remove <paramref name="count"/> characters starting at <paramref name="i"/> and put <paramref name="text"/> in their place.</summary>
+    public void Splice(int i, int count, string text, [CallerLineNumber] int line = 0)
+    {
+        _s = _s.Substring(0, i) + text + _s.Substring(i + count);
+        _t.Emit("text.splice", line, ("id", _id), ("i", i), ("count", count), ("text", text));
+    }
+
+    /// <summary>Replace character <paramref name="i"/>.</summary>
+    public void Set(int i, char c, [CallerLineNumber] int line = 0) => Splice(i, 1, c.ToString(), line);
+
+    /// <summary>Insert characters before position <paramref name="i"/>.</summary>
+    public void Insert(int i, string text, [CallerLineNumber] int line = 0) => Splice(i, 0, text, line);
+
+    /// <summary>Remove <paramref name="count"/> characters starting at <paramref name="i"/>.</summary>
+    public void Remove(int i, int count = 1, [CallerLineNumber] int line = 0) => Splice(i, count, "", line);
+
+    /// <summary>Remove every character.</summary>
+    public void Clear([CallerLineNumber] int line = 0) => Splice(0, _s.Length, "", line);
+
     public void Mark(int i, string state, [CallerLineNumber] int line = 0) =>
         _t.Emit("text.mark", line, ("id", _id), ("i", i), ("state", state));
 

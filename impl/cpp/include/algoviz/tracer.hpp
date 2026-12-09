@@ -682,6 +682,20 @@ class TracedText {
     t_->emit("text.append", {{"id", id_}, {"text", text}}, at);
   }
 
+  // Remove `count` characters starting at `i` and put `text` in their place.
+  void splice(int i, int count, std::string_view text, Where at = Where::current()) {
+    s_.replace(static_cast<std::size_t>(i), static_cast<std::size_t>(count), text);
+    t_->emit("text.splice", {{"id", id_}, {"i", i}, {"count", count}, {"text", text}}, at);
+  }
+  // Replace character `i`.
+  void set(int i, char c, Where at = Where::current()) { splice(i, 1, std::string(1, c), at); }
+  // Insert characters before position `i`.
+  void insert(int i, std::string_view text, Where at = Where::current()) { splice(i, 0, text, at); }
+  // Remove `count` characters starting at `i`.
+  void remove(int i, int count = 1, Where at = Where::current()) { splice(i, count, "", at); }
+  // Remove every character.
+  void clear(Where at = Where::current()) { splice(0, static_cast<int>(s_.size()), "", at); }
+
   void mark(int i, std::string_view state, Where at = Where::current()) {
     t_->emit("text.mark", {{"id", id_}, {"i", i}, {"state", state}}, at);
   }

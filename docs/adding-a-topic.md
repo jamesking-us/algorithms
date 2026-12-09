@@ -266,6 +266,8 @@ printable ASCII, so that positions mean the same in every language.
 | `s.equal(i, other, j)` | a comparison of `s[i]` with `other[j]`; `other` may be `s` itself | whether they are the same |
 | `s.align(under, offset)` | this text slides to sit under `under`, its first character below position `offset` | |
 | `s.append(text)` | characters added at the end | |
+| `s.splice(i, count, text)` | a write: `count` characters from `i` are replaced by `text` | |
+| `s.set(i, ch)`, `s.insert(i, text)`, `s.remove(i, count=1)`, `s.clear()` | a splice that replaces one character, inserts, removes or empties | |
 | `s.mark(i, state)` | a persistent mark | |
 | `s.range(name, lo, hi)` | a named inclusive range; `lo > hi` removes it | |
 | `s.pointer(name, i)` | a named index pointer; `-1` removes it | |
@@ -273,6 +275,12 @@ printable ASCII, so that positions mean the same in every language.
 A pattern that is searched for in a text is a second text, aligned under the first
 (`strings/naive-pattern-matching`). For a table of numbers that belongs to a string, such
 as a failure function, use a one-row table whose column labels are the characters.
+
+A text that is edited as the algorithm runs, such as an output being built, a buffer or a
+string being rewritten, uses the splice methods. Inserted characters arrive unmarked, the
+marks of the others move with them, and the view keeps room for the longest the text ever is.
+C# names these `Splice`, `Set`, `Insert`, `Remove` and `Clear`; Java's `remove` has a one- and
+a two-argument form.
 C# spells the length `s.Length`; C++ has `s.str()` and C# and Java `ToString()` for the
 whole string, untraced (`to_string()` in Python).
 

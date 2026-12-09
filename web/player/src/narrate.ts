@@ -206,6 +206,21 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return `Put ${e.id} under position ${e.offset} of ${e.under}`;
     case 'text.append':
       return `Add ${e.text.length === 1 ? quote(e.text) : `"${e.text}"`} to the end of ${e.id}`;
+    case 'text.splice': {
+      const t = sBefore as TextState;
+      const gone = t.chars.slice(e.i, e.i + e.count).join('');
+      const put = (text: string) => (text.length === 1 ? quote(text) : `"${text}"`);
+      if (e.count === 0) {
+        if (e.i >= t.chars.length) return `Add ${put(e.text)} to the end of ${e.id}`;
+        return e.i === 0 ? `Put ${put(e.text)} at the front of ${e.id}` : `Insert ${put(e.text)} at position ${e.i} of ${e.id}`;
+      }
+      if (e.text === '') {
+        if (e.count === t.chars.length) return `Clear ${e.id}`;
+        return `Remove ${put(gone)} from ${e.id}`;
+      }
+      if (e.count === 1 && e.text.length === 1) return `Change ${e.id}[${e.i}] from ${quote(gone)} to ${quote(e.text)}`;
+      return `Replace ${put(gone)} with ${put(e.text)} in ${e.id}`;
+    }
     case 'text.mark': {
       const phrase = renamed(after, e.state) ?? TEXT_PHRASES[e.state];
       return phrase ? phrase(letter(s as TextState, e.i)) : `Mark ${e.id}[${e.i}] as ${e.state}`;

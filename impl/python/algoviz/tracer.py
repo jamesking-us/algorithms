@@ -590,6 +590,27 @@ class TracedText:
         self._s += text
         self._t.emit("text.append", id=self._id, text=text)
 
+    def splice(self, i: int, count: int, text: str) -> None:
+        """Remove `count` characters starting at `i` and put `text` in their place."""
+        self._s = self._s[:i] + text + self._s[i + count:]
+        self._t.emit("text.splice", id=self._id, i=i, count=count, text=text)
+
+    def set(self, i: int, char: str) -> None:
+        """Replace character `i`."""
+        self.splice(i, 1, char)
+
+    def insert(self, i: int, text: str) -> None:
+        """Insert characters before position `i`."""
+        self.splice(i, 0, text)
+
+    def remove(self, i: int, count: int = 1) -> None:
+        """Remove `count` characters starting at `i`."""
+        self.splice(i, count, "")
+
+    def clear(self) -> None:
+        """Remove every character."""
+        self.splice(0, len(self._s), "")
+
     def mark(self, i: int, state: str) -> None:
         self._t.emit("text.mark", id=self._id, i=i, state=state)
 

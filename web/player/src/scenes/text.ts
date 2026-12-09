@@ -67,7 +67,7 @@ export class TextView implements SceneView {
    * under it. Together they fix the layout.
    */
   constructor(final: TextState, guests: TextState[]) {
-    this.columns = Math.max(1, final.chars.length, ...guests.map((guest) => guest.chars.length));
+    this.columns = Math.max(1, final.extent.length, ...guests.map((guest) => guest.extent.length));
     const texts = [final, ...guests];
     // Each row is as tall as the most it ever has to show underneath.
     const under = texts.map((text) => INDICES + text.extent.ranges * RANGE + text.extent.pointers * POINTER);

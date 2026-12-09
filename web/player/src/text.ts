@@ -14,15 +14,15 @@ export interface TextState {
   under: string | null;
   /** The position of the other text that this one's first character sits below. */
   offset: number;
-  /** The most ranges, and the most pointers at one position, shown at once so far. */
-  extent: { ranges: number; pointers: number };
+  /** The most ranges, the most pointers at one position and the most characters, shown at once so far. */
+  extent: { ranges: number; pointers: number; length: number };
 }
 
 export function emptyText(id: string, text: string): TextState {
   const chars = [...text];
   return {
     kind: 'text', id, chars, marks: chars.map(() => null), ranges: {}, pointers: {}, under: null, offset: 0,
-    extent: { ranges: 0, pointers: 0 },
+    extent: { ranges: 0, pointers: 0, length: chars.length },
   };
 }
 
@@ -41,7 +41,16 @@ export function applyText(s: TextState, e: TraceEvent): string | null {
       const added = [...(e.text as string)];
       s.chars = [...s.chars, ...added];
       s.marks = [...s.marks, ...added.map(() => null)];
+      s.extent.length = Math.max(s.extent.length, s.chars.length);
       return null;
+    }
+    case 'text.splice': {
+      // New characters come in unmarked; the marks of the ones taken out go with them.
+      const added = [...(e.text as string)];
+      s.chars = [...s.chars.slice(0, e.i), ...added, ...s.chars.slice(e.i + e.count)];
+      s.marks = [...s.marks.slice(0, e.i), ...added.map(() => null), ...s.marks.slice(e.i + e.count)];
+      s.extent.length = Math.max(s.extent.length, s.chars.length);
+      return 'writes';
     }
     case 'text.mark':
       s.marks[e.i] = e.state === 'idle' ? null : e.state;

@@ -51,6 +51,37 @@ public final class TracedText {
         t.emit("text.append", "id", id, "text", text);
     }
 
+    /** Remove {@code count} characters starting at {@code i} and put {@code text} in their place. */
+    public void splice(int i, int count, String text) {
+        s = s.substring(0, i) + text + s.substring(i + count);
+        t.emit("text.splice", "id", id, "i", i, "count", count, "text", text);
+    }
+
+    /** Replace character {@code i}. */
+    public void set(int i, char c) {
+        splice(i, 1, String.valueOf(c));
+    }
+
+    /** Insert characters before position {@code i}. */
+    public void insert(int i, String text) {
+        splice(i, 0, text);
+    }
+
+    /** Remove one character at {@code i}. */
+    public void remove(int i) {
+        splice(i, 1, "");
+    }
+
+    /** Remove {@code count} characters starting at {@code i}. */
+    public void remove(int i, int count) {
+        splice(i, count, "");
+    }
+
+    /** Remove every character. */
+    public void clear() {
+        splice(0, s.length(), "");
+    }
+
     public void mark(int i, String state) {
         t.emit("text.mark", "id", id, "i", i, "state", state);
     }

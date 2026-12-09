@@ -129,6 +129,7 @@ A string of printable ASCII characters, drawn as a row of tiles. Positions count
 | `text.compare` | `id`, `i`, `other`, `j` | Character `i` was compared with character `j` of the text `other`, which may be this text. Transient highlight. |
 | `text.align` | `id`, `under`, `offset` | This text is drawn under the text `under`, with its character 0 below character `offset`. It stays there until aligned again. |
 | `text.append` | `id`, `text` | These characters were added at the end. |
+| `text.splice` | `id`, `i`, `count`, `text` | The `count` characters from position `i` were replaced by `text`, which may be empty; `count` may be 0. New characters are unmarked; the others keep their marks. Counts as a write. |
 | `text.mark` | `id`, `i`, `state` | Character `i` has this state until marked again. |
 | `text.range` | `id`, `name`, `lo`, `hi` | The named inclusive range is now `lo..hi`. `lo > hi` removes it. |
 | `text.pointer` | `id`, `name`, `i` | The named index pointer is at `i`. `-1` removes it. |

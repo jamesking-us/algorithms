@@ -61,6 +61,44 @@ describe('text', () => {
     expect(text.marks).toEqual([null, null, null, null, null, 'done']);
     expect(Object.keys(text.ranges)).toEqual(['match']);
     expect(text.pointers).toEqual({ i: 3 });
-    expect(text.extent).toEqual({ ranges: 2, pointers: 2 });
+    expect(text.extent).toEqual({ ranges: 2, pointers: 2, length: 6 });
+  });
+
+  it('edits in place, keeping the marks of characters left alone', () => {
+    const { state, captions } = run([
+      ...start,
+      { op: 'text.mark', id: 'text', i: 3, state: 'done' },
+      { op: 'text.splice', id: 'text', i: 1, count: 1, text: 'X' },
+      { op: 'text.splice', id: 'text', i: 0, count: 0, text: '>>' },
+      { op: 'text.splice', id: 'text', i: 3, count: 0, text: 'y' },
+      { op: 'text.splice', id: 'text', i: 7, count: 0, text: '!' },
+      { op: 'text.splice', id: 'text', i: 2, count: 2, text: '' },
+      { op: 'text.splice', id: 'text', i: 0, count: 2, text: 'ok' },
+      { op: 'text.splice', id: 'text', i: 0, count: 6, text: '' },
+    ]);
+    expect(captions.slice(3)).toEqual([
+      "Change text[1] from 'B' to 'X'",
+      'Put ">>" at the front of text',
+      "Insert 'y' at position 3 of text",
+      "Add '!' to the end of text",
+      'Remove "Ay" from text',
+      'Replace ">>" with "ok" in text',
+      'Clear text',
+    ]);
+    const text = state.structures.text as TextState;
+    expect(text.chars).toEqual([]);
+    expect(text.extent.length).toBe(8);
+    expect(state.counters.writes).toBe(7);
+  });
+
+  it('moves marks along with the characters around an edit', () => {
+    const { state } = run([
+      ...start,
+      { op: 'text.mark', id: 'text', i: 3, state: 'done' },
+      { op: 'text.splice', id: 'text', i: 0, count: 1, text: 'xyz' },
+    ]);
+    const text = state.structures.text as TextState;
+    expect(text.chars.join('')).toBe('xyzB C');
+    expect(text.marks).toEqual([null, null, null, null, null, 'done']);
   });
 });
