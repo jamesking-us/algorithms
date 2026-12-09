@@ -14,6 +14,8 @@ from topics.hashing import count_min_sketch as sketch_module
 from topics.hashing.count_min_sketch import CountMinSketch
 from topics.hashing.hyperloglog import HyperLogLog
 from topics.hashing.hyperloglog import hash_of as hyperloglog_hash
+from topics.linear.lfu_cache import LfuCache
+from topics.linear.rope import Rope
 
 
 def events_of(out: io.StringIO) -> list[dict]:
@@ -335,3 +337,186 @@ def test_hyperloglog_more_registers_are_closer_on_the_whole():
                 counter.add(item)
             errors[index_bits] += abs(counter.estimate() - 200)
     assert 2 * errors[6] < errors[4]
+
+
+# -- LFU cache -------------------------------------------------------------------------
+
+LFU_OPERATIONS = st.lists(
+    st.one_of(
+        st.tuples(st.just("get"), st.integers(0, 7)),
+        st.tuples(st.just("put"), st.integers(0, 7), st.integers(0, 99)),
+    ),
+    max_size=50,
+)
+
+
+@given(st.integers(1, 4), st.integers(1, 6), LFU_OPERATIONS)
+# Keys 1 and 2 tie on two uses; 3 is newer: 4 evicts 3, the only key used once, then 5 evicts 4.
+@example(3, 5, [("put", 1, 0), ("put", 2, 0), ("get", 1), ("get", 2), ("put", 3, 0), ("put", 4, 0), ("put", 5, 0)])
+def test_lfu_cache_matches_a_model_that_searches(capacity, buckets, operations):
+    cache = LfuCache(Tracer.none(), capacity, buckets)
+    # key -> [value, uses, time of last use]; the victim is the key with the fewest uses, then the oldest use.
+    model: dict[int, list[int]] = {}
+    for time, (name, *args) in enumerate(operations):
+        key = args[0]
+        if name == "get":
+            expected = None
+            if key in model:
+                expected = model[key][0]
+                model[key][1] += 1
+                model[key][2] = time
+            assert cache.get(key) == expected
+        else:
+            cache.put(key, args[1])
+            if key in model:
+                model[key] = [args[1], model[key][1] + 1, time]
+            else:
+                if len(model) == capacity:
+                    victim = min(model, key=lambda k: (model[k][1], model[k][2]))
+                    del model[victim]
+                model[key] = [args[1], 1, time]
+        assert sorted(cache.items()) == sorted((k, entry[0]) for k, entry in model.items())
+        assert cache.size == len(model) <= capacity
+        # Each list holds the keys with its number of uses, from the least to the most recently used.
+        lists = cache.keys_by_use()
+        for uses, keys in enumerate(lists, start=1):
+            assert keys == sorted((k for k in model if model[k][1] == uses), key=lambda k: model[k][2])
+        assert sum(len(keys) for keys in lists) == len(model)
+        if model:
+            assert cache.least == min(entry[1] for entry in model.values())
+        # Every list reads the same backwards along the parent links, and every entry is beside its own node.
+        for header, last in zip(cache.headers, cache.last):
+            backwards = []
+            node = last
+            while node is not header:
+                backwards.append(node.peek())
+                node = node.parent
+            assert list(reversed(backwards)) == lists[cache.headers.index(header)]
+        for bucket in range(cache.table.count()):
+            for i in range(cache.table.size(bucket)):
+                key = cache.table.peek_key(bucket, i)
+                assert cache.node_at[bucket][i].peek() == key
+                assert cache.uses_at[bucket][i] == model[key][1]
+
+
+def test_lfu_cache_keeps_a_hot_key_through_a_scan():
+    # LRU would evict 1 when 4 arrives, since 2 and 3 were used after it; LFU evicts 2.
+    cache = LfuCache(Tracer.none(), 3, 5)
+    cache.put(1, 10)
+    cache.get(1)
+    cache.get(1)
+    for key in (2, 3, 4):
+        cache.put(key, key * 10)
+    assert cache.get(1) == 10
+    assert cache.get(2) is None
+
+
+# -- rope ------------------------------------------------------------------------------
+
+ROPE_PIECES = st.lists(st.text(alphabet="abcxyz_", min_size=1, max_size=5), max_size=7)
+
+
+@st.composite
+def rope_cases(draw):
+    """Starting pieces and operations whose positions are valid for the text at that moment."""
+    pieces = draw(ROPE_PIECES)
+    length = sum(len(piece) for piece in pieces)
+    operations = []
+    for _ in range(draw(st.integers(0, 12))):
+        kind = draw(st.sampled_from(["index", "concat", "split", "insert", "delete"]))
+        if kind == "index" and length > 0:
+            operations.append(("index", draw(st.integers(0, length - 1))))
+        elif kind == "concat":
+            more = draw(ROPE_PIECES)
+            operations.append(("concat", more))
+            length += sum(len(piece) for piece in more)
+        elif kind == "split":
+            at = draw(st.integers(0, length))
+            operations.append(("split", at))
+            length = at
+        elif kind == "insert":
+            at = draw(st.integers(0, length))
+            piece = draw(st.text(alphabet="abcxyz_", min_size=1, max_size=5))
+            operations.append(("insert", at, piece))
+            length += len(piece)
+        elif kind == "delete":
+            start = draw(st.integers(0, length))
+            end = draw(st.integers(start, length))
+            operations.append(("delete", start, end))
+            length -= end - start
+    return pieces, operations
+
+
+def check_rope_tree(rope: Rope, node) -> int:
+    """Check the weights under a node and return how many characters are there."""
+    if node is None:
+        return 0
+    if node.left is None:
+        assert node.right is None
+        assert node.peek() == len(rope.text[node.id]) > 0
+        return node.peek()
+    assert node.right is not None
+    left = check_rope_tree(rope, node.left)
+    assert node.peek() == left  # the weight: the characters under the left child
+    return left + check_rope_tree(rope, node.right)
+
+
+def nodes_under(node) -> set[int]:
+    if node is None:
+        return set()
+    return {node.id} | nodes_under(node.left) | nodes_under(node.right)
+
+
+@given(rope_cases())
+@example((["Hello_", "my_", "na", "me_i", "s", "_Simon"], [("delete", 5, 13), ("index", 6)]))
+@example((["ab"], [("split", 0), ("insert", 0, "x"), ("delete", 0, 1), ("concat", ["yz"]), ("index", 1)]))
+def test_rope_matches_a_string(case):
+    pieces, operations = case
+    out = io.StringIO()
+    rope = Rope(Tracer(out), pieces)
+    model = "".join(pieces)
+    live: set[int] = set()  # the nodes added and not yet freed, according to the trace
+
+    def follow_trace():
+        for event in events_of(out):
+            if event["op"] == "nodes.add":
+                live.add(event["node"])
+            elif event["op"] == "nodes.free":
+                assert event["node"] in live  # nothing is freed twice
+                live.remove(event["node"])
+
+    for name, *args in operations:
+        cut_off = None
+        if name == "index":
+            assert rope.index(args[0]) == model[args[0]]
+        elif name == "concat":
+            rope.concat(args[0])
+            model += "".join(args[0])
+        elif name == "split":
+            cut_off = rope.split(args[0])
+            assert rope.string_under(cut_off) == model[args[0] :]
+            model = model[: args[0]]
+        elif name == "insert":
+            rope.insert(args[0], args[1])
+            model = model[: args[0]] + args[1] + model[args[0] :]
+        else:
+            rope.delete(args[0], args[1])
+            model = model[: args[0]] + model[args[1] :]
+        assert rope.to_string() == model
+        assert check_rope_tree(rope, rope.root) == len(model)
+        check_rope_tree(rope, cut_off)
+        follow_trace()
+        # Every node still allocated belongs to the rope or to the part just cut off: none is lost.
+        assert live == nodes_under(rope.root) | nodes_under(cut_off)
+        rope.discard(cut_off)
+        follow_trace()
+        assert live == nodes_under(rope.root)
+
+
+def test_rope_concatenation_copies_no_text():
+    rope = Rope(Tracer.none(), ["ab", "cd"])
+    before = rope.root
+    rope.concat(["ef"])
+    assert rope.root.left is before  # the old tree hangs, whole, under one new root
+    assert rope.root.peek() == 4
+    assert rope.to_string() == "abcdef"

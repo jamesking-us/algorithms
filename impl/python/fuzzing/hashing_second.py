@@ -51,3 +51,50 @@ def distinct_streams(prng: Prng) -> dict:
     for _ in range(1 + prng.next_int(3)):
         streams.append([prng.next_int(200) for _ in range(prng.next_int(25))])
     return {"index_bits": 4 + prng.next_int(3), "shown": prng.next_int(12), "streams": streams}
+
+
+@generator("linear/lfu-cache")
+def lfu_operations(prng: Prng) -> dict:
+    """Gets and puts on a few keys in a small cache, so counts climb, tie, and keys are evicted."""
+    operations = []
+    for _ in range(prng.next_int(24)):
+        if prng.next_int(2) == 0:
+            operations.append(["get", prng.next_int(8)])
+        else:
+            operations.append(["put", prng.next_int(8), prng.next_int(100)])
+    return {"capacity": 1 + prng.next_int(4), "buckets": 1 + prng.next_int(6), "operations": operations}
+
+
+def rope_piece(prng: Prng) -> str:
+    """One to four letters."""
+    return "".join("abcdefgh_"[prng.next_int(9)] for _ in range(1 + prng.next_int(4)))
+
+
+@generator("linear/rope")
+def rope_operations(prng: Prng) -> dict:
+    """A rope of up to five pieces, then lookups, concatenations, splits, insertions and deletions at valid positions."""
+    pieces = [rope_piece(prng) for _ in range(prng.next_int(6))]
+    length = sum(len(piece) for piece in pieces)
+    operations: list[list] = []
+    for _ in range(prng.next_int(10)):
+        kind = prng.next_int(5)
+        if kind == 0 and length > 0:
+            operations.append(["index", prng.next_int(length)])
+        elif kind == 1:
+            more = [rope_piece(prng) for _ in range(1 + prng.next_int(3))]
+            operations.append(["concat", more])
+            length += sum(len(piece) for piece in more)
+        elif kind == 2:
+            at = prng.next_int(length + 1)
+            operations.append(["split", at])
+            length = at
+        elif kind == 3:
+            piece = rope_piece(prng)
+            operations.append(["insert", prng.next_int(length + 1), piece])
+            length += len(piece)
+        else:
+            start = prng.next_int(length + 1)
+            end = start + prng.next_int(length - start + 1)
+            operations.append(["delete", start, end])
+            length -= end - start
+    return {"pieces": pieces, "operations": operations}

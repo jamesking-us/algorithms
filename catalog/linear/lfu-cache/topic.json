@@ -1,0 +1,37 @@
+{
+  "id": "linear/lfu-cache",
+  "title": "LFU cache",
+  "module": "A",
+  "tier": 3,
+  "summary": "A cache of fixed size that, when full, throws out the key that has been used least often, the least recently used of them if several tie, and does every operation in constant time.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(n)",
+    "space": "O(capacity)"
+  },
+  "inputs": [
+    {
+      "id": "hot-key",
+      "title": "A scan of new keys cannot push out a key used often"
+    },
+    {
+      "id": "tie",
+      "title": "Equal counts: the least recently used goes, and then a newcomer"
+    },
+    {
+      "id": "update",
+      "title": "Put on a cached key: change its value and count a use"
+    },
+    {
+      "id": "stale-key",
+      "title": "A key popular long ago is never evicted: each newcomer goes instead"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/lfu_cache.py",
+    "cpp": "impl/cpp/topics/linear/lfu_cache.cpp",
+    "csharp": "impl/csharp/Topics/Linear/LfuCache.cs",
+    "java": "impl/java/src/main/java/topics/linear/LfuCache.java"
+  }
+}
