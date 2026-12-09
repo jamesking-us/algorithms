@@ -1,0 +1,405 @@
+# Roadmap: A Visual Guide to Algorithms and Data Structures
+
+A teaching aid for college professors and senior engineers. Every commonly taught
+algorithm and data structure is implemented in **C++, C#, Java and Python**, and every
+implementation can be *watched* executing in a high-quality, web-based rendering.
+
+This document is the plan: what gets built, how it fits together, in what order, and
+what has to be true before each phase is called done.
+
+---
+
+## 1. Goals
+
+| Goal | What it means in practice |
+|---|---|
+| Learn by watching | Any topic can be played, paused, stepped forwards and backwards, scrubbed and slowed down, with the executing source line highlighted. |
+| Four real implementations | Each topic has readable, idiomatic, tested reference code in all four languages. The animation is driven by that code, not by a separate hand-made script. |
+| Visually impressive, pedagogically honest | GPU-rendered scenes with a consistent visual language. Every colour and motion encodes something true about the execution. |
+| Usable in a lecture hall | Projector-legible, keyboard/clicker driven, works offline, deep-linkable to an exact step, embeddable in slides and an LMS. |
+| Useful to senior engineers | Notes on real-world behaviour: what the standard libraries actually use, cache effects, failure modes, measured operation counts. |
+
+**Non-goals (for now):** a general-purpose code visualizer for arbitrary user programs, an
+online judge, student accounts or grading, native mobile apps.
+
+---
+
+## 2. The central design decision: trace once, render everywhere
+
+The requirement "each implementation must have a visual component" could be met by writing
+a renderer per language (raylib for C++, a canvas wrapper for C#, and so on). That means
+four renderers for every topic, four looks, and four times the graphics work. It is
+rejected.
+
+Instead, **each implementation emits a language-neutral trace of what it did, and a single
+web player renders traces.**
+
+```mermaid
+flowchart LR
+    subgraph impl["Reference implementations"]
+        cpp["C++"]
+        cs["C#"]
+        java["Java"]
+        py["Python"]
+    end
+    impl -->|"tracer library (one per language)"| trace[("Trace: versioned event stream")]
+    trace --> conf{"Conformance check: all four match the golden trace"}
+    trace --> timeline
+    subgraph web["Web player"]
+        timeline["Timeline engine"] --> scenes["Scene kit (GPU rendered)"]
+        timeline --> code["Code panel with four language tabs"]
+        timeline --> side["Narration, counters, state inspector"]
+    end
+```
+
+Consequences of this choice:
+
+- **One renderer, four drivers.** Graphics effort is spent once per *scene type*, not once
+  per algorithm per language.
+- **The trace is a correctness oracle.** For a given input, all four implementations must
+  produce the same logical event stream. Porting an algorithm to another language becomes
+  mechanically verifiable, which is what makes more than 700 implementations tractable.
+- **Playback is a pure function of time.** The scene at step *t* is computed from the trace,
+  never from fire-and-forget animations. This is what makes reverse stepping, scrubbing,
+  deep links and frame-exact export possible.
+- **Static hosting.** Traces for curated inputs are generated in CI and shipped as files.
+  The site needs no server and works offline.
+
+### 2.1 Keeping the teaching code readable
+
+Instrumentation must not bury the algorithm. The rules:
+
+1. Algorithms are written against each language's ordinary container interface
+   (`List<T>` in Java, `IList<T>` in C#, a template parameter in C++, duck typing in
+   Python). Passing a plain container runs the algorithm at full speed for tests and
+   benchmarks; passing a traced container emits read and write events automatically.
+2. Semantic operations go through a tiny, fixed vocabulary of helpers such as `less(a, i, j)`
+   and `swap(a, i, j)`. This is the same convention Sedgewick's textbooks use, so the code
+   still reads like a textbook.
+3. Anything else worth showing (a pivot choice, entering a recursive call, an invariant
+   holding) is a single-line `trace.note(...)` call. The code panel has a toggle that hides
+   these lines.
+4. Source line numbers are captured automatically at the call site
+   (`std::source_location`, `[CallerLineNumber]`, `StackWalker`, Python frames). Nobody
+   maintains line numbers by hand.
+
+A sketch of what an implementation looks like (Python shown; the other three have the same
+shape):
+
+```python
+def bubble_sort(a, trace=NO_TRACE):
+    for end in range(len(a) - 1, 0, -1):
+        for i in range(end):
+            if less(a, i + 1, i):
+                swap(a, i, i + 1)
+        trace.note("settled", index=end)
+```
+
+and the trace it produces:
+
+```json
+{"v": 1, "topic": "sorting/bubble-sort", "lang": "python", "input": "random-8", "seed": 42}
+{"t": 0, "op": "array.init", "id": "a", "values": [5, 2, 9, 1, 7, 3, 8, 4]}
+{"t": 1, "op": "array.compare", "id": "a", "i": 1, "j": 0, "result": true, "line": 4}
+{"t": 2, "op": "array.swap", "id": "a", "i": 0, "j": 1, "line": 5}
+```
+
+### 2.2 Cross-language determinism
+
+Four languages must agree event for event. The trace specification therefore pins down:
+
+- **Randomness.** One specified PRNG (for example SplitMix64 or PCG32) implemented in all
+  four tracer libraries, with shared test vectors. No use of language-native RNGs in traced
+  code.
+- **Ordering.** No iteration over unordered containers in traced code; tie-breaking rules
+  are explicit (for example, neighbours visited in ascending id order).
+- **Integers.** Fixed widths stated in the spec; Python masks where overflow matters.
+- **Floating point.** Structural events must match exactly. Float payloads are compared
+  within a stated tolerance, because `exp` and `tanh` differ in the last bit across
+  runtimes. This matters for neural networks and metaheuristics and is de-risked in Phase 0.
+
+### 2.3 Live execution in the browser
+
+Pre-recorded traces cover curated inputs. Custom inputs ("what if the array is already
+sorted?") and live parameter changes ("raise the mutation rate") need the algorithm to run
+in the browser:
+
+| Language | Route | When |
+|---|---|---|
+| C++ | Emscripten to WebAssembly | Phase 2 |
+| Python | Pyodide | Phase 2 |
+| C# | .NET `browser-wasm` | Phase 4 |
+| Java | TeaVM or CheerpJ (needs a spike) | Phase 4 |
+
+Until all four run live, a custom-input run executes in one engine and still highlights
+all four languages. Because the implementations are conformance-tested, a call-site
+correspondence table (line in language A ↔ line in language B) can be derived from the
+golden traces and validated in CI.
+
+---
+
+## 3. Technology choices
+
+| Area | Choice | Why | Alternatives considered |
+|---|---|---|---|
+| Rendering | **Three.js** (WebGL 2 baseline, WebGPU where available) | One engine for 2D and 3D scenes; instancing for large inputs; post-processing; huge ecosystem | PixiJS (excellent but 2D only, no loss landscapes); Babylon.js (heavier, game-engine oriented); D3/SVG (low ceiling for scale and polish) |
+| Layout maths | d3-force, d3-hierarchy, d3-scale | Proven graph and tree layout; used for maths only, not for drawing | Hand-rolled layouts |
+| Player language | TypeScript | Type-checked trace schema shared with the spec | — |
+| Site | Astro + MDX, player shipped as a `<algo-player>` web component | Static, content-first, embeddable anywhere | Next.js, Docusaurus |
+| Code panel | Shiki (highlighting), KaTeX (maths) | Accurate grammars for all four languages | CodeMirror (only needed once code is editable) |
+| C++ | C++20, CMake, Catch2 | `std::source_location`, concepts | — |
+| C# | Current .NET LTS, xUnit | — | — |
+| Java | Current Java LTS, Gradle, JUnit 5 | — | — |
+| Python | 3.12+, pytest, Hypothesis, ruff | Property-based tests against the standard library | — |
+| Trace format | JSON Lines, described by JSON Schema, versioned; compact binary encoding added if size demands | Human-readable, diffable goldens | Protobuf from day one |
+| Web tests | Vitest, Playwright visual regression | Catches rendering regressions per scene | — |
+| CI and hosting | GitHub Actions, GitHub Pages | Static output; no server | — |
+
+---
+
+## 4. The scene kit: where the graphics budget goes
+
+Roughly fifteen scene types cover the whole catalog. A topic's visualization is a layout of
+scene panels bound to channels in its trace (Dijkstra = graph scene + priority-queue scene
++ distance table).
+
+| # | Scene | Used by | Phase |
+|---|---|---|---|
+| 1 | Array / bars | Sorting, searching, two pointers, 1D DP, heaps-as-arrays | 0–1 |
+| 2 | Grid / matrix | Pathfinding, DP tables, flood fill, N-Queens, mazes, sieve | 1 |
+| 3 | Node-link graph | BFS, DFS, shortest paths, MST, flow | 0–1 |
+| 4 | Tree | BST family, heaps, tries, segment trees, recursion trees, game trees | 1 |
+| 5 | Linked structure | Linked lists, skip lists, hash chains | 1 |
+| 6 | Buckets / hash table | Hashing, sets, Bloom filters, counting and radix sort | 1 |
+| 7 | Stack / queue / call stack | Auxiliary panel for almost everything | 1 |
+| 8 | Table / state inspector | Variables, distance tables, memo tables | 1 |
+| 9 | String / tape | Pattern matching, automata, compression | 3 |
+| 10 | Plot | Loss curves, fitness over generations, measured complexity | 2 |
+| 11 | 2D plane | k-means, k-NN, convex hull, TSP, decision boundaries | 2 |
+| 12 | 3D function landscape | Gradient descent, annealing, swarm methods | 2 |
+| 13 | Population | Genetic algorithms, particle swarm, ant colony | 2 |
+| 14 | Neural network | Perceptron, MLP forward pass and backpropagation, convolution | 2 |
+| 15 | Spatial partition | k-d trees, quadtrees, sweep lines, Voronoi | 4 |
+
+**Visual language (fixed in Phase 0, applied everywhere):** one colour meaning per state
+(untouched, active, compared, settled, discarded) in a colour-blind-safe palette; motion
+only where data actually moves; dark "stage" theme and a high-contrast projector theme;
+reduced-motion mode; every scene readable from the back of a lecture hall.
+
+---
+
+## 5. Player and teaching features
+
+| Feature | Phase |
+|---|---|
+| Play, pause, step forward and back, scrub, speed control | 1 |
+| Code panel: four language tabs, synchronized line highlight, hide-instrumentation toggle | 1 |
+| Narration captions per step, live operation counters (comparisons, writes, memory) | 1 |
+| Input presets per topic: random, sorted, reversed, adversarial worst case | 1 |
+| Lecture mode: full screen, large type, clicker and keyboard control | 1 |
+| Deep links to topic + input + step | 1 |
+| Custom inputs and live parameter controls (via in-browser execution) | 2 |
+| Compare mode: two algorithms racing on the same input | 3 |
+| Complexity lab: measured operation counts against *n* with fitted curves | 3 |
+| "Predict the next step" prompts for active learning | 3 |
+| Embeds (iframe, Reveal.js, LMS) and PNG / GIF / video export for slides | 3 |
+| Course packs: playlists following common textbook orderings, with instructor notes | 3 |
+| Offline (PWA), screen-reader step narration, localization | 4 |
+
+Each topic page also carries written content: intuition, the invariant that makes it
+correct, complexity, common pitfalls, and an "in practice" section (for example: Python and
+Java sort objects with Timsort; C++ `std::sort` is typically introsort).
+
+---
+
+## 6. Catalog
+
+Tiers set priority inside each module. **Tier 1** is what a first data-structures and
+algorithms sequence teaches; **Tier 2** is the standard upper-division and introductory AI
+material; **Tier 3** is advanced, graduate-level or of specialist engineering interest.
+
+<!-- catalog:start -->
+| Module | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---|---|
+| **A. Linear structures** | Static array · Dynamic array · Singly linked list · Doubly linked list · Stack · Queue · Deque · Circular buffer | Circular linked list · Skip list · LRU cache | LFU cache · Rope |
+| **B. Hashing and sets** | Hash table (chaining) · Hash table (open addressing) · Hash set · Hash map | Ordered set · Robin Hood hashing · Bloom filter · Disjoint set (union-find) | Cuckoo hashing · Consistent hashing · Count-Min sketch · HyperLogLog |
+| **C. Trees and heaps** | Binary tree traversals · Binary search tree · Binary heap · Priority queue | AVL tree · Red-black tree · B-tree · Trie · Segment tree · Fenwick tree | B+ tree · Splay tree · Treap · Interval tree · k-d tree · Quadtree · Binomial heap · Fibonacci heap · Radix tree · Merkle tree |
+| **D. Sorting** | Bubble sort · Selection sort · Insertion sort · Merge sort · Quicksort · Heapsort | Shellsort · Counting sort · Radix sort · Bucket sort · Three-way quicksort | Timsort · Introsort · External merge sort · Bitonic sort |
+| **E. Searching and selection** | Linear search · Binary search · Two pointers · Sliding window | Lower and upper bound · Quickselect · Interpolation search · Exponential search · Ternary search | Median of medians |
+| **F. Graphs** | Graph representations · Breadth-first search · Depth-first search · Dijkstra · A* · Topological sort · Connected components | Bellman-Ford · Floyd-Warshall · Prim · Kruskal · Cycle detection · Strongly connected components · Bipartite check · Greedy best-first search · Bidirectional search · Maze generation | Bridges and articulation points · Edmonds-Karp max flow · Dinic max flow · Hopcroft-Karp matching · Eulerian path · Johnson all-pairs · Jump point search · PageRank · Graph colouring |
+| **G. Recursion, backtracking, divide and conquer** | Recursion and the call stack · Tower of Hanoi · Permutations and subsets · Flood fill | N-Queens · Sudoku solver · Karatsuba multiplication · Closest pair of points | Strassen multiplication |
+| **H. Dynamic programming and greedy** | Fibonacci (memoization vs tabulation) · Coin change · 0/1 knapsack · Longest common subsequence · Activity selection | Edit distance · Longest increasing subsequence · Kadane maximum subarray · Matrix-chain multiplication · Rod cutting · Subset sum · Huffman coding · Fractional knapsack | Held-Karp TSP · Optimal binary search tree · Viterbi |
+| **I. Strings** | Naive pattern matching | Knuth-Morris-Pratt · Rabin-Karp · Boyer-Moore-Horspool | Z algorithm · Aho-Corasick · Manacher · Suffix array · LZ77 compression · Regex via Thompson NFA |
+| **J. Mathematical and numeric** | Euclid GCD · Sieve of Eratosthenes · Fast exponentiation · Fisher-Yates shuffle | Extended Euclid · Newton's method · Monte Carlo estimation · Reservoir sampling · Linear congruential generator | Miller-Rabin · Fast Fourier transform · RSA (toy) · Gaussian elimination |
+| **K. Computational geometry** | — | Convex hull (Graham scan) · Segment intersection test · Point in polygon | Jarvis march · Sweep-line intersections · Voronoi and Delaunay |
+| **L. Optimization and metaheuristics** | Genetic algorithm · Gradient descent · Hill climbing | Simulated annealing · Particle swarm · Ant colony · 2-opt for TSP · Momentum and Adam | Differential evolution · Simplex method |
+| **M. Game and planning search** | — | Minimax · Alpha-beta pruning · Constraint satisfaction (backtracking + AC-3) | Monte Carlo tree search · Value iteration · Q-learning |
+| **N. Machine learning and neural networks** | Perceptron · Multilayer perceptron with backpropagation · k-means · Linear regression | Logistic regression · k-nearest neighbours · Decision tree · Naive Bayes · Principal component analysis · Convolution | Support vector machine · DBSCAN · Random forest · Recurrent network · Self-attention |
+<!-- catalog:end -->
+
+**Totals:** 54 Tier 1 + 70 Tier 2 + 57 Tier 3 = **181 topics**, which is
+724 implementations across four languages. The catalog is a starting point; pilots with
+instructors (Phase 1 onward) will reorder and amend it.
+
+---
+
+## 7. Repository layout
+
+Each language is an ordinary project that opens cleanly in its native IDE. A metadata
+catalog ties the four implementations of a topic together.
+
+```
+algorithms/
+├── spec/                  Trace schema, event vocabulary, PRNG spec and test vectors
+├── catalog/
+│   └── sorting/quicksort/
+│       ├── topic.yaml     Id, tier, scene bindings, complexity, prerequisites, presets
+│       ├── lesson.mdx     Explanation, invariant, pitfalls, in-practice notes
+│       ├── inputs/        Preset inputs
+│       └── golden/        Canonical traces per input
+├── impl/
+│   ├── cpp/               CMake project: tracer library + algorithms + tests
+│   ├── csharp/            .NET solution: tracer library + algorithms + tests
+│   ├── java/              Gradle project: tracer library + algorithms + tests
+│   └── python/            Package: tracer library + algorithms + tests
+├── web/
+│   ├── player/            Timeline engine, scene kit, <algo-player> component
+│   └── site/              Astro site, generated from catalog/
+├── tools/                 Scaffolder, trace recorder, conformance runner, coverage report
+└── .github/workflows/     Build, test, conformance, visual regression, deploy
+```
+
+---
+
+## 8. Definition of done for a topic
+
+A topic ships only when all of the following hold. CI publishes a topic × language coverage
+matrix so progress is always visible.
+
+1. Four implementations exist, pass lint, and follow the shared structure.
+2. Each has unit tests, including property-based tests against a standard-library oracle
+   where one exists.
+3. For every preset input, all four produce the golden trace (floats within tolerance).
+4. Scene bindings, narration captions and operation counters are in place; a visual
+   regression snapshot is recorded.
+5. The lesson page is complete: intuition, invariant, complexity, pitfalls, in practice,
+   references.
+6. Keyboard, reduced-motion and projector-theme checks pass.
+7. A second person has reviewed it for pedagogical correctness.
+
+---
+
+## 9. Phases
+
+Durations assume two to three engineers with AI coding assistance and a part-time designer.
+They are sizing estimates, not commitments; Phase 0 exists largely to replace them with
+measured numbers.
+
+### Phase 0 — Foundations and vertical slice (3–4 weeks)
+
+Prove the architecture end to end before building breadth.
+
+- Trace spec v0: schema, event vocabulary for arrays and graphs, PRNG with test vectors.
+- Tracer library in each of the four languages.
+- Quicksort and breadth-first search implemented four times, producing identical traces.
+- Minimal player: array and graph scenes, play/pause/step, four-tab code panel.
+- Art direction: palette, motion rules, typography, stage and projector themes.
+- CI: build and test all four languages, conformance check, deploy a preview site.
+- Spikes: float conformance (a perceptron trained in all four languages), Emscripten and
+  Pyodide live execution, trace size at large *n*.
+
+**Exit:** two topics play in the browser from traces generated by all four languages; the
+float spike has a pass/fail answer; time to port one algorithm across languages is measured.
+
+### Phase 1 — Platform and classic core (10–12 weeks)
+
+- Timeline engine complete: reverse, scrub, keyframes, speed, deep links.
+- Scenes 1–8. Site shell, navigation, search, lesson template.
+- Scaffolding tool: one command creates the four stubs, tests, catalog entry and lesson.
+- Lecture mode. Coverage matrix published by CI.
+- Content: Tier 1 of modules A–J (the classic core, including A*).
+
+**Exit:** public alpha; every shipped topic meets the definition of done; one or two
+instructors are using it in a real course and giving feedback.
+
+### Phase 2 — AI and optimization showcase (6–8 weeks)
+
+The most visually striking material and the highest technical risk, so it comes early.
+
+- Scenes 10–14: plot, 2D plane, 3D landscape, population, neural network.
+- Live in-browser execution for C++ and Python; custom inputs and parameter controls
+  (learning rate, mutation rate, population size) for every shipped topic.
+- Content: Tier 1 of modules L and N, plus simulated annealing, particle swarm, minimax
+  and alpha-beta from Tier 2.
+
+**Exit:** a genetic algorithm and a neural network can be trained live in the browser with
+adjustable parameters, in any of the four language views.
+
+### Phase 3 — The full standard curriculum (10–12 weeks)
+
+- Scene 9 (strings). Compare mode, complexity lab, prediction prompts.
+- Embeds and export for slides. Course packs with instructor notes.
+- Content: all remaining Tier 2 topics.
+
+**Exit:** the guide covers a complete undergraduate algorithms course and an introductory
+AI course; a version 1.0 is tagged.
+
+### Phase 4 — Advanced topics and the long tail (10–12 weeks, then ongoing)
+
+- Scene 15 (spatial partition). Tier 3 content across all modules.
+- Live execution for C# and Java. Offline PWA, screen-reader narration, localization.
+- Contributor guide and review process so outside contributions meet the definition of done.
+
+**Exit:** catalog complete; adding a topic on an existing scene takes under a day.
+
+### Milestone summary
+
+| Phase | Outcome | Topics shipped (cumulative) |
+|---|---|---|
+| 0 | Architecture proven on two topics | 2 |
+| 1 | Classic core, public alpha | 47 |
+| 2 | Genetic algorithms and neural networks, live execution | 58 |
+| 3 | Standard curriculum complete, v1.0 | 124 |
+| 4 | Advanced material, all four languages live | 181 |
+
+---
+
+## 10. Risks
+
+| Risk | Mitigation |
+|---|---|
+| **Scope.** More than 700 implementations. | Tiers; scene reuse; scaffolding; the golden trace makes ports verifiable, so AI-assisted porting is safe; nothing ships outside the definition of done. |
+| **Instrumentation hurts readability.** | Traced containers and a small, fixed helper vocabulary; hide-instrumentation toggle; readability is a review criterion. |
+| **Languages disagree** on ordering, randomness or floats. | Rules in the spec (section 2.2); conformance in CI from the first commit; float spike in Phase 0. |
+| **Idiomatic code vs parallel structure.** Idiomatic Python does not look like idiomatic C++. | Only traced operations must line up; everything between them is free. Lessons show the idiomatic library call (`heapq`, `std::priority_queue`) alongside. |
+| **Spectacle over clarity.** | Visual language fixed up front; each effect must encode state; instructor pilots from Phase 1. |
+| **Trace size and frame rate** at large *n*. | Teaching-sized presets; keyframes; instanced rendering; compact encoding; an aggregated "large input" view. |
+| **Java and C# in the browser** are heavy. | Deferred to Phase 4; pre-recorded traces and the correspondence table cover them until then. |
+| **Errors in a teaching aid** damage trust. | Property tests against library oracles; second-person review; visible issue link on every page. |
+
+---
+
+## 11. Decisions needed
+
+Each has a recommendation; the plan above assumes the recommendation is accepted.
+
+1. **Rendering engine.** Recommended: Three.js.
+2. **How each language drives the visuals.** Recommended: shared trace format and one web
+   player (section 2), rather than a renderer per language.
+3. **Live execution scope.** Recommended: C++ and Python in Phase 2; C# and Java in Phase 4.
+4. **Audience and hosting.** Recommended: open source, public static site on GitHub Pages.
+5. **Licence.** Recommended: MIT for code, CC BY 4.0 for lesson content.
+6. **Catalog priorities.** Which course should the first instructor pilot target?
+7. **Team and timeline.** The estimates in section 9 scale roughly linearly with implementers
+   once Phase 1 is complete.
+
+---
+
+## 12. First two weeks
+
+1. Write trace spec v0 and the PRNG test vectors.
+2. Build the Python tracer and quicksort; record the first golden trace.
+3. Port tracer and quicksort to C++, C# and Java until all four match the golden.
+4. Stand up the Three.js array scene and play the trace with the code panel.
+5. Wire CI: four language builds, conformance, preview deploy.
+6. Review the look on a projector and fix the visual language.
