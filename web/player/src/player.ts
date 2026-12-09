@@ -259,7 +259,8 @@ export class AlgoPlayer extends HTMLElement {
 
   private buildLegend(events: TraceEvent[]): void {
     const used = new Set<string>();
-    for (const e of events) if (typeof e.state === 'string') used.add(e.state);
+    // A line drawn on the plane borrows a state's colour to tell it from other lines; it does not carry the meaning.
+    for (const e of events) if (typeof e.state === 'string' && e.op !== 'plane.path') used.add(e.state);
     const theme = currentTheme();
     this.el.legend.replaceChildren(
       ...Object.keys(STATE_NAMES).filter((s) => used.has(s)).map((s) => {
