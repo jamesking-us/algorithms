@@ -1,0 +1,80 @@
+{"trace": 1, "topic": "graphs/topological-sort", "input": "build-order"}
+{"op": "graph.new", "id": "g", "directed": true, "nodes": [{"label": "A", "x": 0.3, "y": 0.58}, {"label": "B", "x": 0.06, "y": 0.78}, {"label": "C", "x": 0.54, "y": 0.3}, {"label": "D", "x": 0.94, "y": 0.8}, {"label": "E", "x": 0.06, "y": 0.26}, {"label": "F", "x": 0.3, "y": 0.1}, {"label": "G", "x": 0.76, "y": 0.52}, {"label": "H", "x": 0.54, "y": 0.88}], "edges": [[0, 2, 1], [4, 5, 1], [1, 0, 1], [0, 7, 1], [5, 2, 1], [4, 0, 1], [2, 6, 1], [7, 6, 1], [6, 3, 1], [7, 3, 1]]}
+{"op": "seq.new", "id": "ready", "kind": "queue", "of": "g"}
+{"op": "seq.new", "id": "order", "kind": "list", "of": "g"}
+{"op": "graph.value", "id": "g", "node": 0, "value": 2}
+{"op": "graph.value", "id": "g", "node": 1, "value": 0}
+{"op": "graph.node", "id": "g", "node": 1, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 1}
+{"op": "graph.value", "id": "g", "node": 2, "value": 2}
+{"op": "graph.value", "id": "g", "node": 3, "value": 2}
+{"op": "graph.value", "id": "g", "node": 4, "value": 0}
+{"op": "graph.node", "id": "g", "node": 4, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 4}
+{"op": "graph.value", "id": "g", "node": 5, "value": 1}
+{"op": "graph.value", "id": "g", "node": 6, "value": 2}
+{"op": "graph.value", "id": "g", "node": 7, "value": 1}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.value", "id": "g", "node": 0, "value": 1}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 0}
+{"op": "graph.node", "id": "g", "node": 5, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 5}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 0}
+{"op": "graph.value", "id": "g", "node": 0, "value": 0}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 0}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 5}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 1}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 0}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 0}
+{"op": "graph.node", "id": "g", "node": 2, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 2}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 7}
+{"op": "graph.value", "id": "g", "node": 7, "value": 0}
+{"op": "graph.node", "id": "g", "node": 7, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 7}
+{"op": "graph.node", "id": "g", "node": 0, "state": "done"}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 2}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 6}
+{"op": "graph.value", "id": "g", "node": 6, "value": 1}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 7}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 6}
+{"op": "graph.value", "id": "g", "node": 6, "value": 0}
+{"op": "graph.node", "id": "g", "node": 6, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 6}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 1}
+{"op": "graph.node", "id": "g", "node": 7, "state": "done"}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 6}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 0}
+{"op": "graph.node", "id": "g", "node": 3, "state": "frontier"}
+{"op": "seq.push_back", "id": "ready", "value": 3}
+{"op": "graph.node", "id": "g", "node": 6, "state": "done"}
+{"op": "seq.pop_front", "id": "ready"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "active"}
+{"op": "seq.push_back", "id": "order", "value": 3}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
