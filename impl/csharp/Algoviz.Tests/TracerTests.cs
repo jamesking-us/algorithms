@@ -31,6 +31,27 @@ public class TracerTests
             var items = Enumerable.Range(0, 10).ToList();
             d.Shuffle(items);
             Assert.Equal(vector.GetProperty("shuffle_0_to_9").EnumerateArray().Select(v => v.GetInt32()), items);
+            var g = new Prng(seed);
+            foreach (var expected in vector.GetProperty("next_gaussian").EnumerateArray())
+                Assert.Equal(expected.GetDouble(), g.NextGaussian());
+        }
+    }
+
+    [Fact]
+    public void FmathMatchesSharedVectors()
+    {
+        using var spec = JsonDocument.Parse(File.ReadAllText(Path.Combine(SpecDir(), "fmath-vectors.json")));
+        var functions = new Dictionary<string, Func<double, double>>
+        {
+            ["exp"] = Fmath.Exp, ["log"] = Fmath.Log, ["sin"] = Fmath.Sin,
+            ["cos"] = Fmath.Cos, ["tanh"] = Fmath.Tanh, ["sigmoid"] = Fmath.Sigmoid,
+        };
+        foreach (var (name, f) in functions)
+        {
+            var cases = spec.RootElement.GetProperty("functions").GetProperty(name);
+            Assert.True(cases.GetArrayLength() > 0);
+            foreach (var entry in cases.EnumerateArray())
+                Assert.Equal(BitConverter.DoubleToInt64Bits(entry[1].GetDouble()), BitConverter.DoubleToInt64Bits(f(entry[0].GetDouble())));
         }
     }
 

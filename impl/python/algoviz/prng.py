@@ -26,6 +26,13 @@ class Prng:
         """Float in [0, 1)."""
         return (self.next_u64() >> 11) * (1.0 / (1 << 53))
 
+    def next_gaussian(self) -> float:
+        """Approximately standard normal: the sum of twelve uniform numbers, minus six."""
+        total = 0.0
+        for _ in range(12):
+            total += self.next_double()
+        return total - 6.0
+
     def shuffle(self, items: list) -> None:
         for i in range(len(items) - 1, 0, -1):
             j = self.next_int(i + 1)

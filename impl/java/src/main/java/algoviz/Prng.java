@@ -29,6 +29,15 @@ public final class Prng {
         return (nextU64() >>> 11) * (1.0 / 9007199254740992.0);
     }
 
+    /** Approximately standard normal: the sum of twelve uniform numbers, minus six. */
+    public double nextGaussian() {
+        double total = 0.0;
+        for (int k = 0; k < 12; k++) {
+            total += nextDouble();
+        }
+        return total - 6.0;
+    }
+
     public <T> void shuffle(List<T> items) {
         for (int i = items.size() - 1; i > 0; i--) {
             int j = nextInt(i + 1);

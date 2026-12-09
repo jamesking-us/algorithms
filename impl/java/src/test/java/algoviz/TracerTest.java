@@ -35,6 +35,28 @@ class TracerTest {
             List<Integer> items = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5, 6, 7, 8, 9));
             d.shuffle(items);
             assertArrayEquals(vector.get("shuffle_0_to_9").asIntArray(), items.stream().mapToInt(i -> i).toArray());
+            Prng g = new Prng(seed);
+            for (Json expected : vector.get("next_gaussian").asList()) {
+                assertEquals(expected.asDouble(), g.nextGaussian());
+            }
+        }
+    }
+
+    @Test
+    void fmathMatchesSharedVectors() throws Exception {
+        Json functions = Json.parse(Files.readString(Path.of(System.getProperty("spec.dir"), "fmath-vectors.json")))
+                .get("functions");
+        java.util.Map<String, java.util.function.DoubleUnaryOperator> all = java.util.Map.of(
+                "exp", Fmath::exp, "log", Fmath::log, "sin", Fmath::sin,
+                "cos", Fmath::cos, "tanh", Fmath::tanh, "sigmoid", Fmath::sigmoid);
+        for (var function : all.entrySet()) {
+            Json cases = functions.get(function.getKey());
+            assertTrue(cases.size() > 0);
+            for (Json entry : cases.asList()) {
+                assertEquals(Double.doubleToLongBits(entry.get(1).asDouble()),
+                        Double.doubleToLongBits(function.getValue().applyAsDouble(entry.get(0).asDouble())),
+                        function.getKey() + "(" + entry.get(0).asDouble() + ")");
+            }
         }
     }
 

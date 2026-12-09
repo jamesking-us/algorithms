@@ -55,6 +55,16 @@ shuffle(list):     for i = n-1 down to 1: j = next_int(i + 1); swap(list[i], lis
 
 Test vectors are in [`prng-vectors.json`](prng-vectors.json).
 
+### Floating point
+
+Topics that compute with real numbers must also agree, digit for digit, because one different
+digit can change a random choice and with it the whole trace. Addition, subtraction,
+multiplication, division and square root are defined exactly by IEEE 754 and may be used
+freely. The library functions `exp`, `log`, `sin`, `cos` and `tanh` are not, so every tracer
+library provides its own versions (`fmath`), built from the exact operations in the same
+order. `spec/fmath-vectors.json` holds inputs and the exact results every library must
+produce. `Prng.next_gaussian` is the sum of twelve `next_double` values minus six.
+
 ## States
 
 Persistent marks use a fixed vocabulary so that a colour means the same thing everywhere.

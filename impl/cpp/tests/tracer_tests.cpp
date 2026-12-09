@@ -37,7 +37,27 @@ static void test_prng_vectors() {
     std::vector<int> items{0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
     d.shuffle(items);
     CHECK(items == vector["shuffle_0_to_9"].as_int_vector());
+    Prng g(seed);
+    for (const Json& expected : vector["next_gaussian"].as_array()) CHECK(g.next_gaussian() == expected.as_double());
   }
+}
+
+static void test_fmath_vectors() {
+  std::ifstream in(std::string(SPEC_DIR) + "/fmath-vectors.json");
+  std::stringstream text;
+  text << in.rdbuf();
+  Json spec = Json::parse(text.str());
+  const Json& functions = spec["functions"];
+  auto check = [&](const char* name, double (*f)(double)) {
+    CHECK(functions[name].size() > 0);
+    for (const Json& entry : functions[name].as_array()) CHECK(f(entry[0].as_double()) == entry[1].as_double());
+  };
+  check("exp", fmath::exp);
+  check("log", fmath::log);
+  check("sin", fmath::sin);
+  check("cos", fmath::cos);
+  check("tanh", fmath::tanh);
+  check("sigmoid", fmath::sigmoid);
 }
 
 static void test_json_round_trip() {
@@ -78,6 +98,7 @@ static void test_events() {
 
 int main() {
   test_prng_vectors();
+  test_fmath_vectors();
   test_json_round_trip();
   test_events();
   if (failures == 0) std::cout << "all tracer tests passed\n";

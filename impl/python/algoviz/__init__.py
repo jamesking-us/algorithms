@@ -1,3 +1,4 @@
+from . import fmath
 from .prng import Prng
 from .tracer import (
     TracedArray,
@@ -26,4 +27,5 @@ __all__ = [
     "TracedQueue",
     "TracedStack",
     "Tracer",
+    "fmath",
 ]

@@ -25,6 +25,13 @@ class Prng {
   // Double in [0, 1).
   double next_double() { return static_cast<double>(next_u64() >> 11) * (1.0 / 9007199254740992.0); }
 
+  // Approximately standard normal: the sum of twelve uniform numbers, minus six.
+  double next_gaussian() {
+    double total = 0.0;
+    for (int k = 0; k < 12; ++k) total += next_double();
+    return total - 6.0;
+  }
+
   template <typename T>
   void shuffle(std::vector<T>& items) {
     for (int i = static_cast<int>(items.size()) - 1; i > 0; --i) {

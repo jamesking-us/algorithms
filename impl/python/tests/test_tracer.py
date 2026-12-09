@@ -23,6 +23,18 @@ def test_prng_matches_shared_vectors():
         items = list(range(10))
         Prng(seed).shuffle(items)
         assert items == vector["shuffle_0_to_9"]
+        g = Prng(seed)
+        assert [g.next_gaussian() for _ in vector["next_gaussian"]] == vector["next_gaussian"]
+
+
+def test_fmath_matches_shared_vectors():
+    from algoviz import fmath
+
+    functions = json.loads((SPEC / "fmath-vectors.json").read_text())["functions"]
+    assert set(functions) == {"exp", "log", "sin", "cos", "tanh", "sigmoid"}
+    for name, cases in functions.items():
+        for x, expected in cases:
+            assert getattr(fmath, name)(x) == expected, (name, x)
 
 
 def test_events_carry_line_numbers():

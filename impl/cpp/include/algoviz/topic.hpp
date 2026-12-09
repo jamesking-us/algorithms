@@ -6,6 +6,7 @@
 #include <string>
 
 #include "algoviz/json.hpp"
+#include "algoviz/fmath.hpp"
 #include "algoviz/prng.hpp"
 #include "algoviz/tracer.hpp"
 
