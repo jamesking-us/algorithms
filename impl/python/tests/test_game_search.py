@@ -5,8 +5,8 @@ from itertools import product
 from hypothesis import given
 from hypothesis import strategies as st
 
-from algoviz import Tracer
-from topics.game_search import alpha_beta_pruning, constraint_satisfaction, minimax, value_iteration
+from algoviz import Prng, Tracer
+from topics.game_search import alpha_beta_pruning, constraint_satisfaction, minimax, q_learning, value_iteration
 
 
 # -- game trees ------------------------------------------------------------------------
@@ -224,3 +224,125 @@ def test_value_iteration_on_the_classic_world():
     shown = [[value_iteration.hundredths(values[world.cell(r, c)]) for c in range(4)] for r in range(3)]
     assert shown == [[62, 73, 86, 100], [52, 0, 73, -100], [43, 52, 62, 52]]
     assert value_iteration.greedy_path(world, values, start, goal, pit, t) == [8, 4, 0, 1, 2, 3]
+
+
+MOVES = [(-1, 0), (0, 1), (1, 0), (0, -1)]  # up, right, down, left
+
+
+def arrive(cells: list[str], cell: int, move: int) -> int:
+    """Where a move leads when walls and edges stop the agent in place."""
+    rows, cols = len(cells), len(cells[0])
+    r, c = cell // cols + MOVES[move][0], cell % cols + MOVES[move][1]
+    return r * cols + c if 0 <= r < rows and 0 <= c < cols and cells[r][c] == "." else cell
+
+
+def plain_q_learning(cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, episodes, max_steps, seed):
+    """The textbook loop on a dictionary, with nothing on screen to keep up to date."""
+    prng = Prng(seed)
+    q = {(cell, move): 0.0 for cell in range(len(cells) * len(cells[0])) for move in range(4)}
+
+    def worth(cell: int) -> float:
+        return {goal: 1.0, pit: -1.0}.get(cell, max(q[cell, move] for move in range(4)))
+
+    for _ in range(episodes):
+        cell, steps = start, 0
+        while cell not in (goal, pit) and steps < max_steps:
+            if prng.next_double() < epsilon:
+                move = prng.next_int(4)
+            else:
+                move = max(range(4), key=lambda m: q[cell, m])  # the first of the best
+            arrived = arrive(cells, cell, move)
+            q[cell, move] += learning_rate * (step_reward + discount * worth(arrived) - q[cell, move])
+            cell, steps = arrived, steps + 1
+    return q
+
+
+def true_move_values(cells: list[str], goal: int, pit: int, step_reward: float, discount: float) -> dict:
+    """What every move in every cell is really worth: the Bellman equation, iterated until it holds."""
+    size = len(cells) * len(cells[0])
+    value = [0.0] * size
+    q = {}
+    for _ in range(600):
+        for cell in range(size):
+            for move in range(4):
+                arrived = arrive(cells, cell, move)
+                q[cell, move] = step_reward + discount * {goal: 1.0, pit: -1.0}.get(arrived, value[arrived])
+        value = [max(q[cell, move] for move in range(4)) for cell in range(size)]
+    return q
+
+
+def learner(cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, seed):
+    t = Tracer.none()
+    world = t.grid("world", {"cells": cells})
+    return q_learning.QLearning(world, start, goal, pit, step_reward, discount, learning_rate, epsilon, Prng(seed), t)
+
+
+@given(
+    grid_worlds(),
+    st.sampled_from([0.0, -0.04, -0.5]),
+    st.sampled_from([0.5, 0.9, 1.0]),
+    st.sampled_from([0.1, 0.5, 1.0]),
+    st.sampled_from([0.0, 0.2, 1.0]),
+    st.integers(1, 40),
+    st.integers(1, 30),
+    st.integers(0, 1000),
+)
+def test_q_learning_matches_the_textbook_loop(layout, step_reward, discount, learning_rate, epsilon, episodes, max_steps, seed):
+    cells, start, goal, pit = layout
+    agent = learner(cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, seed)
+    agent.learn(episodes, max_steps)
+    expected = plain_q_learning(
+        cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, episodes, max_steps, seed
+    )
+    for (cell, move), estimate in expected.items():
+        assert agent.q[cell][move] == estimate
+    path = agent.greedy_path()
+    assert path[0] == start
+    assert all(after in open_neighbours(cells, before) for before, after in zip(path, path[1:]))
+
+
+@given(
+    grid_worlds(),
+    st.sampled_from([0.0, -0.04, -0.5]),
+    st.sampled_from([0.5, 0.9]),
+    st.sampled_from([0.1, 0.5, 1.0]),
+    st.sampled_from([0.0, 0.2, 1.0]),
+    st.integers(0, 1000),
+)
+def test_q_learning_never_thinks_a_move_better_than_it_is(layout, step_reward, discount, learning_rate, epsilon, seed):
+    """Estimates start at zero and are pulled towards what was seen, so with steps that never pay
+    no estimate can rise above the true worth of its move, or above zero where that is negative."""
+    cells, start, goal, pit = layout
+    agent = learner(cells, start, goal, pit, step_reward, discount, learning_rate, epsilon, seed)
+    agent.learn(30, 30)
+    for (cell, move), truth in true_move_values(cells, goal, pit, step_reward, discount).items():
+        assert agent.q[cell][move] <= max(0.0, truth) + 1e-9
+
+
+def test_q_learning_learns_the_true_values_from_random_moves():
+    """Off-policy: the agent can wander at random and still learn what the best moves are worth."""
+    cells = ["....", ".#..", "...."]
+    start, goal, pit = 8, 3, 7
+    truth = true_move_values(cells, goal, pit, -0.04, 0.9)
+    for seed in (1, 2, 3):
+        agent = learner(cells, start, goal, pit, -0.04, 0.9, 1.0, 1.0, seed)
+        agent.learn(500, 100)
+        for cell in range(12):
+            if cell not in (goal, pit) and cells[cell // 4][cell % 4] == ".":
+                for move in range(4):
+                    assert abs(agent.q[cell][move] - truth[cell, move]) < 1e-9
+        assert agent.greedy_path() == [8, 4, 0, 1, 2, 3]
+
+
+def test_q_learning_without_exploring_keeps_the_first_way_it_found():
+    """The two inputs of the lesson: the same world and learner, with and without random moves."""
+    cells = ["....", ".#..", "....", "...."]
+    start, goal, pit = 14, 1, 3
+    steps = {}
+    for epsilon in (0.0, 0.2):
+        agent = learner(cells, start, goal, pit, -0.04, 0.9, 0.5, epsilon, 1)
+        agent.learn(64, 100)
+        path = agent.greedy_path()
+        assert path[-1] == goal
+        steps[epsilon] = len(path) - 1
+    assert steps == {0.0: 6, 0.2: 4}

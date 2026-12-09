@@ -60,3 +60,17 @@ def world_and_rewards(prng: Prng) -> dict:
     world["tolerance"] = 0.001
     world["max_sweeps"] = 3 + prng.next_int(20)
     return world
+
+
+@generator("game-search/q-learning")
+def world_and_learner(prng: Prng) -> dict:
+    """A grid world and a learner that may be careful or hasty, curious or not, with few episodes or many."""
+    world = grid_world(prng)
+    world["step_reward"] = [0.0, -0.04, -0.3][prng.next_int(3)]
+    world["discount"] = [0.5, 0.9, 1.0][prng.next_int(3)]
+    world["learning_rate"] = [0.1, 0.5, 1.0][prng.next_int(3)]
+    world["epsilon"] = [0.0, 0.1, 0.5, 1.0][prng.next_int(4)]
+    world["episodes"] = 1 + prng.next_int(40)
+    world["max_steps"] = 1 + prng.next_int(40)
+    world["seed"] = prng.next_int(1000)
+    return world
