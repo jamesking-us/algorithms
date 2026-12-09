@@ -1,0 +1,88 @@
+{"trace": 1, "topic": "dynamic-programming/interval-partitioning", "input": "back-to-back"}
+{"op": "grid.new", "id": "lectures", "rows": 7, "cols": 3, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D", "E", "F", "G"], "col_labels": ["from", "to", "room"]}
+{"op": "plane.new", "id": "timetable", "x_min": 0.0, "x_max": 12.0, "y_min": 0.0, "y_max": 8.0, "x_label": "time", "y_label": null}
+{"op": "grid.set", "id": "lectures", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "lectures", "r": 0, "c": 1, "value": 3}
+{"op": "plane.add", "id": "timetable", "point": 0, "x": 0.0, "y": 7.0, "label": "A", "shape": "dot"}
+{"op": "plane.path", "id": "timetable", "name": "A", "points": [[0.0, 7.0], [3.0, 7.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "lectures", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "lectures", "r": 1, "c": 1, "value": 4}
+{"op": "plane.add", "id": "timetable", "point": 1, "x": 0.0, "y": 6.0, "label": "B", "shape": "dot"}
+{"op": "plane.path", "id": "timetable", "name": "B", "points": [[0.0, 6.0], [4.0, 6.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "lectures", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "lectures", "r": 2, "c": 1, "value": 6}
+{"op": "plane.add", "id": "timetable", "point": 2, "x": 3.0, "y": 5.0, "label": "C", "shape": "dot"}
+{"op": "plane.path", "id": "timetable", "name": "C", "points": [[3.0, 5.0], [6.0, 5.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "lectures", "r": 3, "c": 0, "value": 4}
+{"op": "grid.set", "id": "lectures", "r": 3, "c": 1, "value": 8}
+{"op": "plane.add", "id": "timetable", "point": 3, "x": 4.0, "y": 4.0, "label": "D", "shape": "dot"}
+{"op": "plane.path", "id": "timetable", "name": "D", "points": [[4.0, 4.0], [8.0, 4.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "lectures", "r": 4, "c": 0, "value": 6}
+{"op": "grid.set", "id": "lectures", "r": 4, "c": 1, "value": 9}
+{"op": "plane.add", "id": "timetable", "point": 4, "x": 6.0, "y": 3.0, "label": "E", "shape": "dot"}
+{"op": "plane.path", "id": "timetable", "name": "E", "points": [[6.0, 3.0], [9.0, 3.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "lectures", "r": 5, "c": 0, "value": 8}
+{"op": "grid.set", "id": "lectures", "r": 5, "c": 1, "value": 12}
+{"op": "plane.add", "id": "timetable", "point": 5, "x": 8.0, "y": 2.0, "label": "F", "shape": "dot"}
+{"op": "plane.path", "id": "timetable", "name": "F", "points": [[8.0, 2.0], [12.0, 2.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "lectures", "r": 6, "c": 0, "value": 9}
+{"op": "grid.set", "id": "lectures", "r": 6, "c": 1, "value": 12}
+{"op": "plane.add", "id": "timetable", "point": 6, "x": 9.0, "y": 1.0, "label": "G", "shape": "dot"}
+{"op": "plane.path", "id": "timetable", "name": "G", "points": [[9.0, 1.0], [12.0, 1.0]], "closed": false, "state": null}
+{"op": "seq.new", "id": "rooms", "kind": "priority", "of": null}
+{"op": "grid.get", "id": "lectures", "r": 0, "c": 0}
+{"op": "grid.get", "id": "lectures", "r": 0, "c": 1}
+{"op": "var", "name": "rooms", "value": 1}
+{"op": "seq.insert", "id": "rooms", "i": 0, "value": 1, "priority": 3}
+{"op": "grid.set", "id": "lectures", "r": 0, "c": 2, "value": 1}
+{"op": "plane.move", "id": "timetable", "point": 0, "x": 0.0, "y": 7.0}
+{"op": "plane.group", "id": "timetable", "point": 0, "group": 0}
+{"op": "plane.path", "id": "timetable", "name": "A", "points": [[0.0, 7.0], [3.0, 7.0]], "closed": false, "state": "path"}
+{"op": "grid.get", "id": "lectures", "r": 1, "c": 0}
+{"op": "grid.get", "id": "lectures", "r": 1, "c": 1}
+{"op": "var", "name": "rooms", "value": 2}
+{"op": "seq.insert", "id": "rooms", "i": 1, "value": 2, "priority": 4}
+{"op": "grid.set", "id": "lectures", "r": 1, "c": 2, "value": 2}
+{"op": "plane.move", "id": "timetable", "point": 1, "x": 0.0, "y": 6.0}
+{"op": "plane.group", "id": "timetable", "point": 1, "group": 1}
+{"op": "plane.path", "id": "timetable", "name": "B", "points": [[0.0, 6.0], [4.0, 6.0]], "closed": false, "state": "path"}
+{"op": "grid.get", "id": "lectures", "r": 2, "c": 0}
+{"op": "grid.get", "id": "lectures", "r": 2, "c": 1}
+{"op": "seq.pop_front", "id": "rooms"}
+{"op": "seq.insert", "id": "rooms", "i": 1, "value": 1, "priority": 6}
+{"op": "grid.set", "id": "lectures", "r": 2, "c": 2, "value": 1}
+{"op": "plane.move", "id": "timetable", "point": 2, "x": 3.0, "y": 7.0}
+{"op": "plane.group", "id": "timetable", "point": 2, "group": 0}
+{"op": "plane.path", "id": "timetable", "name": "C", "points": [[3.0, 7.0], [6.0, 7.0]], "closed": false, "state": "path"}
+{"op": "grid.get", "id": "lectures", "r": 3, "c": 0}
+{"op": "grid.get", "id": "lectures", "r": 3, "c": 1}
+{"op": "seq.pop_front", "id": "rooms"}
+{"op": "seq.insert", "id": "rooms", "i": 1, "value": 2, "priority": 8}
+{"op": "grid.set", "id": "lectures", "r": 3, "c": 2, "value": 2}
+{"op": "plane.move", "id": "timetable", "point": 3, "x": 4.0, "y": 6.0}
+{"op": "plane.group", "id": "timetable", "point": 3, "group": 1}
+{"op": "plane.path", "id": "timetable", "name": "D", "points": [[4.0, 6.0], [8.0, 6.0]], "closed": false, "state": "path"}
+{"op": "grid.get", "id": "lectures", "r": 4, "c": 0}
+{"op": "grid.get", "id": "lectures", "r": 4, "c": 1}
+{"op": "seq.pop_front", "id": "rooms"}
+{"op": "seq.insert", "id": "rooms", "i": 1, "value": 1, "priority": 9}
+{"op": "grid.set", "id": "lectures", "r": 4, "c": 2, "value": 1}
+{"op": "plane.move", "id": "timetable", "point": 4, "x": 6.0, "y": 7.0}
+{"op": "plane.group", "id": "timetable", "point": 4, "group": 0}
+{"op": "plane.path", "id": "timetable", "name": "E", "points": [[6.0, 7.0], [9.0, 7.0]], "closed": false, "state": "path"}
+{"op": "grid.get", "id": "lectures", "r": 5, "c": 0}
+{"op": "grid.get", "id": "lectures", "r": 5, "c": 1}
+{"op": "seq.pop_front", "id": "rooms"}
+{"op": "seq.insert", "id": "rooms", "i": 1, "value": 2, "priority": 12}
+{"op": "grid.set", "id": "lectures", "r": 5, "c": 2, "value": 2}
+{"op": "plane.move", "id": "timetable", "point": 5, "x": 8.0, "y": 6.0}
+{"op": "plane.group", "id": "timetable", "point": 5, "group": 1}
+{"op": "plane.path", "id": "timetable", "name": "F", "points": [[8.0, 6.0], [12.0, 6.0]], "closed": false, "state": "path"}
+{"op": "grid.get", "id": "lectures", "r": 6, "c": 0}
+{"op": "grid.get", "id": "lectures", "r": 6, "c": 1}
+{"op": "seq.pop_front", "id": "rooms"}
+{"op": "seq.insert", "id": "rooms", "i": 0, "value": 1, "priority": 12}
+{"op": "grid.set", "id": "lectures", "r": 6, "c": 2, "value": 1}
+{"op": "plane.move", "id": "timetable", "point": 6, "x": 9.0, "y": 7.0}
+{"op": "plane.group", "id": "timetable", "point": 6, "group": 0}
+{"op": "plane.path", "id": "timetable", "name": "G", "points": [[9.0, 7.0], [12.0, 7.0]], "closed": false, "state": "path"}

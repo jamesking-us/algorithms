@@ -1,0 +1,60 @@
+{"trace": 1, "topic": "dynamic-programming/shortest-common-supersequence", "input": "nothing-shared"}
+{"op": "grid.new", "id": "lcs", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["A", "B", "C", ""], "col_labels": ["X", "Y", "Z", ""]}
+{"op": "grid.set", "id": "lcs", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "lcs", "r": 1, "c": 3, "value": 0}
+{"op": "grid.set", "id": "lcs", "r": 2, "c": 3, "value": 0}
+{"op": "grid.set", "id": "lcs", "r": 3, "c": 3, "value": 0}
+{"op": "grid.set", "id": "lcs", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "lcs", "r": 3, "c": 1, "value": 0}
+{"op": "grid.set", "id": "lcs", "r": 3, "c": 2, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 3, "c": 2}
+{"op": "grid.get", "id": "lcs", "r": 2, "c": 3}
+{"op": "grid.set", "id": "lcs", "r": 2, "c": 2, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 3, "c": 1}
+{"op": "grid.get", "id": "lcs", "r": 2, "c": 2}
+{"op": "grid.set", "id": "lcs", "r": 2, "c": 1, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 3, "c": 0}
+{"op": "grid.get", "id": "lcs", "r": 2, "c": 1}
+{"op": "grid.set", "id": "lcs", "r": 2, "c": 0, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 2, "c": 2}
+{"op": "grid.get", "id": "lcs", "r": 1, "c": 3}
+{"op": "grid.set", "id": "lcs", "r": 1, "c": 2, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 2, "c": 1}
+{"op": "grid.get", "id": "lcs", "r": 1, "c": 2}
+{"op": "grid.set", "id": "lcs", "r": 1, "c": 1, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 2, "c": 0}
+{"op": "grid.get", "id": "lcs", "r": 1, "c": 1}
+{"op": "grid.set", "id": "lcs", "r": 1, "c": 0, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 1, "c": 2}
+{"op": "grid.get", "id": "lcs", "r": 0, "c": 3}
+{"op": "grid.set", "id": "lcs", "r": 0, "c": 2, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 1, "c": 1}
+{"op": "grid.get", "id": "lcs", "r": 0, "c": 2}
+{"op": "grid.set", "id": "lcs", "r": 0, "c": 1, "value": 0}
+{"op": "grid.get", "id": "lcs", "r": 1, "c": 0}
+{"op": "grid.get", "id": "lcs", "r": 0, "c": 1}
+{"op": "grid.set", "id": "lcs", "r": 0, "c": 0, "value": 0}
+{"op": "var", "name": "lcs", "value": 0}
+{"op": "text.new", "id": "a", "text": "ABC"}
+{"op": "text.new", "id": "b", "text": "XYZ"}
+{"op": "text.new", "id": "result", "text": ""}
+{"op": "grid.mark", "id": "lcs", "r": 0, "c": 0, "state": "path"}
+{"op": "text.append", "id": "result", "text": "A"}
+{"op": "text.mark", "id": "a", "i": 0, "state": "visited"}
+{"op": "grid.mark", "id": "lcs", "r": 1, "c": 0, "state": "path"}
+{"op": "text.append", "id": "result", "text": "B"}
+{"op": "text.mark", "id": "a", "i": 1, "state": "visited"}
+{"op": "grid.mark", "id": "lcs", "r": 2, "c": 0, "state": "path"}
+{"op": "text.append", "id": "result", "text": "C"}
+{"op": "text.mark", "id": "a", "i": 2, "state": "visited"}
+{"op": "grid.mark", "id": "lcs", "r": 3, "c": 0, "state": "path"}
+{"op": "text.append", "id": "result", "text": "X"}
+{"op": "text.mark", "id": "b", "i": 0, "state": "visited"}
+{"op": "grid.mark", "id": "lcs", "r": 3, "c": 1, "state": "path"}
+{"op": "text.append", "id": "result", "text": "Y"}
+{"op": "text.mark", "id": "b", "i": 1, "state": "visited"}
+{"op": "grid.mark", "id": "lcs", "r": 3, "c": 2, "state": "path"}
+{"op": "text.append", "id": "result", "text": "Z"}
+{"op": "text.mark", "id": "b", "i": 2, "state": "visited"}
+{"op": "grid.mark", "id": "lcs", "r": 3, "c": 3, "state": "path"}
+{"op": "var", "name": "length", "value": 6}

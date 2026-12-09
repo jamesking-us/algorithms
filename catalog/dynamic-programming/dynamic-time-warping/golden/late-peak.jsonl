@@ -1,0 +1,267 @@
+{"trace": 1, "topic": "dynamic-programming/dynamic-time-warping", "input": "late-peak"}
+{"op": "plane.new", "id": "series", "x_min": 0.0, "x_max": 7.0, "y_min": 0.0, "y_max": 19.0, "x_label": "time", "y_label": null}
+{"op": "plane.add", "id": "series", "point": 0, "x": 0.0, "y": 10.0, "label": "a", "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 1, "x": 1.0, "y": 11.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 2, "x": 2.0, "y": 14.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 3, "x": 3.0, "y": 18.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 4, "x": 4.0, "y": 14.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 5, "x": 5.0, "y": 11.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 6, "x": 6.0, "y": 10.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 7, "x": 7.0, "y": 10.0, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "series", "name": "a", "points": [[0.0, 10.0], [1.0, 11.0], [2.0, 14.0], [3.0, 18.0], [4.0, 14.0], [5.0, 11.0], [6.0, 10.0], [7.0, 10.0]], "closed": false, "state": null}
+{"op": "plane.add", "id": "series", "point": 8, "x": 0.0, "y": 0.0, "label": "b", "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 9, "x": 1.0, "y": 0.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 10, "x": 2.0, "y": 0.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 11, "x": 3.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 12, "x": 4.0, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 13, "x": 5.0, "y": 8.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 14, "x": 6.0, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 15, "x": 7.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "series", "name": "b", "points": [[0.0, 0.0], [1.0, 0.0], [2.0, 0.0], [3.0, 1.0], [4.0, 4.0], [5.0, 8.0], [6.0, 4.0], [7.0, 1.0]], "closed": false, "state": null}
+{"op": "grid.new", "id": "cost", "rows": 8, "cols": 8, "walls": [], "values": null, "row_labels": ["0", "1", "4", "8", "4", "1", "0", "0"], "col_labels": ["0", "0", "0", "1", "4", "8", "4", "1"]}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 0, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 1, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 2, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 3, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 4, "value": 5}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 5, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 6, "value": 17}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 7, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 0, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 1, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 2, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 3, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 4, "value": 3}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 5, "value": 10}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 6, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 7}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 7, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 0, "value": 5}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 1, "value": 5}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 2, "value": 5}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 3, "value": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 4, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 5, "value": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 6, "value": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 7}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 7, "value": 7}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 0, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 1, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 2, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 3, "value": 10}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 4, "value": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 5, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 6, "value": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 7}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 7, "value": 11}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 0, "value": 17}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 1, "value": 17}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 2, "value": 17}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 3, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 4, "value": 4}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 5, "value": 4}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 6, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 7}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 7, "value": 3}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 0, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 1, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 2, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 3, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 4, "value": 7}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 5, "value": 11}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 6, "value": 3}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 7}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 5, "c": 7, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 0, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 1, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 2, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 3, "value": 14}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 4, "value": 11}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 5, "value": 15}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 6, "value": 7}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 5, "c": 7}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 6, "c": 7, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 0, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 7, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 1, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 7, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 2, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 7, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 3, "value": 15}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 7, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 4, "value": 15}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 7, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 5, "value": 19}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 7, "c": 5}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 6, "value": 11}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 6}
+{"op": "grid.get", "id": "cost", "r": 6, "c": 7}
+{"op": "grid.get", "id": "cost", "r": 7, "c": 6}
+{"op": "grid.set", "id": "cost", "r": 7, "c": 7, "value": 2}
+{"op": "var", "name": "distance", "value": 2}
+{"op": "grid.mark", "id": "cost", "r": 7, "c": 7, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a7-b7", "points": [[7.0, 10.0], [7.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 6, "c": 7, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a6-b7", "points": [[6.0, 10.0], [7.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 5, "c": 7, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a5-b7", "points": [[5.0, 11.0], [7.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 4, "c": 6, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a4-b6", "points": [[4.0, 14.0], [6.0, 4.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 3, "c": 5, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a3-b5", "points": [[3.0, 18.0], [5.0, 8.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 2, "c": 4, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a2-b4", "points": [[2.0, 14.0], [4.0, 4.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 1, "c": 3, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a1-b3", "points": [[1.0, 11.0], [3.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 2, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a0-b2", "points": [[0.0, 10.0], [2.0, 0.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 1, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a0-b1", "points": [[0.0, 10.0], [1.0, 0.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 0, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a0-b0", "points": [[0.0, 10.0], [0.0, 0.0]], "closed": false, "state": "path"}
