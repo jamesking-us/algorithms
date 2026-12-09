@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/t-sne",
+  "title": "t-SNE",
+  "module": "N",
+  "tier": 3,
+  "summary": "Embed a few high-dimensional points on a plane so that each keeps its near neighbours, by matching Gaussian affinities with heavy-tailed ones by gradient descent.",
+  "complexity": {
+    "best": "O(n²) per iteration",
+    "average": "O(n²) per iteration",
+    "worst": "O(n²) per iteration",
+    "space": "O(n²)"
+  },
+  "inputs": [
+    {
+      "id": "three-clusters",
+      "title": "Three clusters in four dimensions, perplexity 3"
+    },
+    {
+      "id": "low-perplexity",
+      "title": "Perplexity 1.5: each point keeps one neighbour, clusters fly apart"
+    },
+    {
+      "id": "high-perplexity",
+      "title": "Perplexity 7: everyone is a neighbour, the layout stays small"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/t_sne.py",
+    "cpp": "impl/cpp/topics/machine_learning/t_sne.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/TSne.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/TSne.java"
+  }
+}

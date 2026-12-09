@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/particle-filter",
+  "title": "Particle filter",
+  "module": "N",
+  "tier": 3,
+  "summary": "Locate a robot in a corridor with a cloud of guesses: move them, weight them by the sensor reading, and resample in proportion to the weights.",
+  "complexity": {
+    "best": "O(n) per step",
+    "average": "O(n) per step",
+    "worst": "O(n) per step",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "three-doors",
+      "title": "Three unevenly spaced doors: the guesses converge on the robot"
+    },
+    {
+      "id": "evenly-spaced-doors",
+      "title": "Evenly spaced doors: the readings cannot tell places apart"
+    },
+    {
+      "id": "no-resampling",
+      "title": "No resampling: the weight collapses onto a few particles"
+    },
+    {
+      "id": "too-few-particles",
+      "title": "Five particles: none near the robot, so it is never found"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/particle_filter.py",
+    "cpp": "impl/cpp/topics/machine_learning/particle_filter.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/ParticleFilter.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/ParticleFilter.java"
+  }
+}

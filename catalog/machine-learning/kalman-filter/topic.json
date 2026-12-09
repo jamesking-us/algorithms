@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/kalman-filter",
+  "title": "Kalman filter",
+  "module": "N",
+  "tier": 3,
+  "summary": "Track position and velocity from noisy readings by alternating a prediction, which adds uncertainty, with a correction weighted by the Kalman gain.",
+  "complexity": {
+    "best": "O(1) per step",
+    "average": "O(d³) per step for d state variables",
+    "worst": "O(d³) per step",
+    "space": "O(d²)"
+  },
+  "inputs": [
+    {
+      "id": "steady",
+      "title": "Steady motion: the variance settles and the estimate smooths the readings"
+    },
+    {
+      "id": "gap",
+      "title": "Readings missing for five steps: the variance grows while it coasts"
+    },
+    {
+      "id": "overconfident",
+      "title": "Readings trusted far too much: the estimate chases the noise"
+    },
+    {
+      "id": "turn-around",
+      "title": "The object turns round: a confident filter lags behind"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/kalman_filter.py",
+    "cpp": "impl/cpp/topics/machine_learning/kalman_filter.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/KalmanFilter.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/KalmanFilter.java"
+  }
+}

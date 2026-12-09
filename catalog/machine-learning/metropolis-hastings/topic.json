@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/metropolis-hastings",
+  "title": "Metropolis-Hastings",
+  "module": "N",
+  "tier": 3,
+  "summary": "Sample from a density known only up to a constant with a random walk that accepts or rejects each proposed step, and watch the histogram take its shape.",
+  "complexity": {
+    "best": "O(1) per step",
+    "average": "O(1) per step",
+    "worst": "O(1) per step",
+    "space": "O(bins)"
+  },
+  "inputs": [
+    {
+      "id": "two-bumps",
+      "title": "Well-sized steps: the histogram matches both bumps"
+    },
+    {
+      "id": "tiny-steps",
+      "title": "Tiny steps: almost all accepted, but the second bump is never found"
+    },
+    {
+      "id": "giant-steps",
+      "title": "Giant steps: most proposals are rejected"
+    },
+    {
+      "id": "far-start",
+      "title": "A start far out in the tail: burn-in and slow mixing"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/metropolis_hastings.py",
+    "cpp": "impl/cpp/topics/machine_learning/metropolis_hastings.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/MetropolisHastings.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/MetropolisHastings.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/word2vec",
+  "title": "Word embeddings (skip-gram)",
+  "module": "N",
+  "tier": 3,
+  "summary": "Learn two-dimensional word vectors by skip-gram with negative sampling: words that share neighbours are pulled together, random words are pushed away.",
+  "complexity": {
+    "best": "O(k · d) per pair",
+    "average": "O(N · w · k · d) per epoch",
+    "worst": "O(N · w · k · d) per epoch",
+    "space": "O(V · d)"
+  },
+  "inputs": [
+    {
+      "id": "animals-and-fruits",
+      "title": "Animals, verbs, colours and fruits: four groups gather"
+    },
+    {
+      "id": "no-negatives",
+      "title": "No negative samples: colours and fruits collapse together"
+    },
+    {
+      "id": "more-negatives",
+      "title": "Five negatives from ten words: real neighbours get pushed away"
+    },
+    {
+      "id": "shared-verbs",
+      "title": "Animals and foods both sit beside verbs, so they mix"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/word2vec.py",
+    "cpp": "impl/cpp/topics/machine_learning/word2vec.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Word2vec.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Word2vec.java"
+  }
+}
