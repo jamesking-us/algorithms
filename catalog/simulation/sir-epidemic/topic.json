@@ -1,0 +1,37 @@
+{
+  "id": "simulation/sir-epidemic",
+  "title": "SIR epidemic model",
+  "module": "P",
+  "tier": 2,
+  "summary": "Susceptible, infected, recovered: an epidemic among people on a grid who meet four others a day, beside the differential equations of the well-mixed model with the same R0.",
+  "complexity": {
+    "best": "O(n) per day",
+    "average": "O(n) per day",
+    "worst": "O(n) per day",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "well-mixed",
+      "title": "R0 = 3, random contacts: close to the equations"
+    },
+    {
+      "id": "neighbours-only",
+      "title": "R0 = 3, neighbours only: a slow, smaller epidemic"
+    },
+    {
+      "id": "below-one",
+      "title": "R0 = 0.8: the outbreak fizzles"
+    },
+    {
+      "id": "vaccinated",
+      "title": "R0 = 3 with 70% vaccinated: herd immunity"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/sir_epidemic.py",
+    "cpp": "impl/cpp/topics/simulation/sir_epidemic.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/SirEpidemic.cs",
+    "java": "impl/java/src/main/java/topics/simulation/SirEpidemic.java"
+  }
+}

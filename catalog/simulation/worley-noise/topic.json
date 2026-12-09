@@ -1,0 +1,37 @@
+{
+  "id": "simulation/worley-noise",
+  "title": "Worley noise",
+  "module": "P",
+  "tier": 3,
+  "summary": "Cellular noise: scatter random feature points and colour every point by its distance to the nearest one (F1), or by how much nearer the nearest is than the second (F2 - F1).",
+  "complexity": {
+    "best": "O(features) per sample",
+    "average": "O(features) per sample",
+    "worst": "O(features) per sample",
+    "space": "O(features)"
+  },
+  "inputs": [
+    {
+      "id": "nearest",
+      "title": "F1: distance to the nearest feature"
+    },
+    {
+      "id": "borders",
+      "title": "F2 - F1: the borders between cells"
+    },
+    {
+      "id": "manhattan",
+      "title": "F1 in the Manhattan metric: diamond-cornered cells"
+    },
+    {
+      "id": "many-features",
+      "title": "Fourteen features, F2 - F1: a finer mesh"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/worley_noise.py",
+    "cpp": "impl/cpp/topics/simulation/worley_noise.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/WorleyNoise.cs",
+    "java": "impl/java/src/main/java/topics/simulation/WorleyNoise.java"
+  }
+}
