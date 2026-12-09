@@ -1,0 +1,37 @@
+{
+  "id": "trees/d-ary-heap",
+  "title": "d-ary heap",
+  "module": "C",
+  "tier": 2,
+  "summary": "A heap in an array in which every node has d children instead of two: a shallower tree, cheaper inserts, and more comparisons per level on the way down.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log_d n) insert, O(d log_d n) extract-min",
+    "worst": "O(d log_d n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "insert-d3",
+      "title": "d = 3: thirteen inserts in falling order, each rising to the root"
+    },
+    {
+      "id": "insert-d2",
+      "title": "d = 2, a binary heap: the same thirteen inserts, one level deeper"
+    },
+    {
+      "id": "extract-d4",
+      "title": "d = 4: heapify sixteen values, then take the three smallest"
+    },
+    {
+      "id": "extract-d2",
+      "title": "d = 2: the same sixteen values and three extractions in a binary heap"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/d_ary_heap.py",
+    "cpp": "impl/cpp/topics/trees/d_ary_heap.cpp",
+    "csharp": "impl/csharp/Topics/Trees/DAryHeap.cs",
+    "java": "impl/java/src/main/java/topics/trees/DAryHeap.java"
+  }
+}
