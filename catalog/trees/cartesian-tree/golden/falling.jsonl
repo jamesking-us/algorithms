@@ -1,0 +1,85 @@
+{"trace": 1, "topic": "trees/cartesian-tree", "input": "falling"}
+{"op": "array.new", "id": "values", "values": [8, 7, 6, 5, 4, 3, 2, 1]}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "seq.new", "id": "stack", "kind": "stack", "of": null}
+{"op": "legend", "state": "frontier", "name": "On the stack"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 0}
+{"op": "array.get", "id": "values", "i": 0}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 8, "label": null}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "seq.push_back", "id": "stack", "value": 0}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 1}
+{"op": "array.get", "id": "values", "i": 1}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 7, "label": null}
+{"op": "array.compare", "id": "values", "i": 1, "j": 0}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 1}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 0}
+{"op": "seq.push_back", "id": "stack", "value": 1}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 2}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 6, "label": null}
+{"op": "array.compare", "id": "values", "i": 2, "j": 1}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 2}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 1}
+{"op": "seq.push_back", "id": "stack", "value": 2}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 3}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 5, "label": null}
+{"op": "array.compare", "id": "values", "i": 3, "j": 2}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 3}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 2}
+{"op": "seq.push_back", "id": "stack", "value": 3}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 4}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 4, "label": null}
+{"op": "array.compare", "id": "values", "i": 4, "j": 3}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 4}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 3}
+{"op": "seq.push_back", "id": "stack", "value": 4}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 5}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 3, "label": null}
+{"op": "array.compare", "id": "values", "i": 5, "j": 4}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 5}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 4}
+{"op": "seq.push_back", "id": "stack", "value": 5}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 6}
+{"op": "array.get", "id": "values", "i": 6}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 2, "label": null}
+{"op": "array.compare", "id": "values", "i": 6, "j": 5}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 6}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "left", "to": 5}
+{"op": "seq.push_back", "id": "stack", "value": 6}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 7}
+{"op": "array.get", "id": "values", "i": 7}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 1, "label": null}
+{"op": "array.compare", "id": "values", "i": 7, "j": 6}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 7}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": 6}
+{"op": "seq.push_back", "id": "stack", "value": 7}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "frontier"}
+{"op": "array.pointer", "id": "values", "name": "i", "i": -1}
+{"op": "note", "text": "Every value is in. The nodes left on the stack are the right spine, from the root down"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "done"}

@@ -1,0 +1,33 @@
+{
+  "id": "trees/lazy-segment-tree",
+  "title": "Segment tree with lazy propagation",
+  "module": "C",
+  "tier": 3,
+  "summary": "A segment tree whose nodes can hold a pending addition for the nodes below them, so that adding to a whole range, like summing one, costs O(log n).",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "range-add",
+      "title": "Add 3 to positions 2 to 6, then two range sums"
+    },
+    {
+      "id": "tags-meet",
+      "title": "Two additions overlap: the older tag is pushed down before the newer one lands"
+    },
+    {
+      "id": "whole-array",
+      "title": "Add to everything: one node changes, and a later query carries the tag down"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/lazy_segment_tree.py",
+    "cpp": "impl/cpp/topics/trees/lazy_segment_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/LazySegmentTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/LazySegmentTree.java"
+  }
+}
