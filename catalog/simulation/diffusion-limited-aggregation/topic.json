@@ -1,0 +1,37 @@
+{
+  "id": "simulation/diffusion-limited-aggregation",
+  "title": "Diffusion-limited aggregation",
+  "module": "P",
+  "tier": 3,
+  "summary": "Random walkers wander in from the edge and freeze where they first touch a growing cluster; the tips catch most of them, so the cluster grows into a branching, fractal tree.",
+  "complexity": {
+    "best": "O(d) steps per walker that starts d cells away",
+    "average": "O(L²) steps per walker on an L by L grid",
+    "worst": "unbounded: a walker may wander for ever",
+    "space": "O(L²)"
+  },
+  "inputs": [
+    {
+      "id": "first-walkers",
+      "title": "The first walkers, step by step"
+    },
+    {
+      "id": "cluster",
+      "title": "Branches grow from the seed until they reach the edge"
+    },
+    {
+      "id": "less-sticky",
+      "title": "Sticking one time in five: a denser cluster"
+    },
+    {
+      "id": "frost",
+      "title": "Growing up from the bottom edge, like frost"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/diffusion_limited_aggregation.py",
+    "cpp": "impl/cpp/topics/simulation/diffusion_limited_aggregation.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/DiffusionLimitedAggregation.cs",
+    "java": "impl/java/src/main/java/topics/simulation/DiffusionLimitedAggregation.java"
+  }
+}
