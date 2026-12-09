@@ -92,13 +92,22 @@ export class GraphView implements SceneView {
   private theme!: Theme;
   private last: { g: GraphState; focus: TraceEvent | null } | null = null;
 
-  /** `final` is the graph at the end of the trace; its shape fixes the layout. */
-  constructor(final: GraphState) {
+  /** Room above the graph for its name, when the stage shows other graphs. */
+  private readonly top: number;
+
+  /** `final` is the graph at the end of the trace; its shape fixes the layout. `titled` names it above. */
+  constructor(final: GraphState, options: { titled?: boolean } = {}) {
     const given = final.nodes.every((node) => node.x !== null && node.y !== null);
     const points = given ? final.nodes.map((node) => new THREE.Vector2(node.x!, node.y!)) : layout(final);
+    this.top = options.titled ? 0.9 : 0;
+    if (options.titled) {
+      const title = label('ap-title', final.id);
+      title.position.set(0, this.size().height / 2 - 0.55, 0);
+      this.group.add(title);
+    }
 
     final.nodes.forEach((node, k) => {
-      const position = new THREE.Vector3((points[k].x - 0.5) * WIDTH, (0.5 - points[k].y) * HEIGHT, 0);
+      const position = new THREE.Vector3((points[k].x - 0.5) * WIDTH, (0.5 - points[k].y) * HEIGHT - this.top / 2, 0);
       const disc = new THREE.Mesh(this.discGeometry, new THREE.MeshBasicMaterial());
       const ring = new THREE.Mesh(this.ringGeometry, new THREE.MeshBasicMaterial());
       disc.position.copy(position);
@@ -152,7 +161,7 @@ export class GraphView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: WIDTH + 2.6, height: HEIGHT + 2.6 };
+    return { width: WIDTH + 2.6, height: HEIGHT + 2.6 + this.top };
   }
 
   setTheme(theme: Theme): void {

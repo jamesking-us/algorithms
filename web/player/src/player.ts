@@ -271,14 +271,21 @@ export class AlgoPlayer extends HTMLElement {
         const titled = final.order.filter((other) => final.structures[other].kind === 'array').length > 1;
         this.views.push({ id, view: structure.layout === 'heap' ? new HeapView(structure, { titled }) : new ArrayView(structure, { titled }) });
       }
-      else if (structure.kind === 'graph') this.views.push({ id, view: new GraphView(structure) });
+      else if (structure.kind === 'graph') {
+        // Two graphs on one stage (a graph and one derived from it) need their names to be told apart.
+        const titled = final.order.filter((other) => final.structures[other].kind === 'graph').length > 1;
+        this.views.push({ id, view: new GraphView(structure, { titled }) });
+      }
       else if (structure.kind === 'grid') {
         // Queues and stacks live in the tray; anything else on the stage makes a table worth naming.
         const titled = final.order.filter((other) => other !== id && final.structures[other].kind !== 'seq').length > 0;
         this.views.push({ id, view: new GridView(structure, { titled }) });
       }
       else if (structure.kind === 'buckets') this.views.push({ id, view: new BucketsView(structure) });
-      else if (structure.kind === 'nodes') this.views.push({ id, view: new NodesView(structure) });
+      else if (structure.kind === 'nodes') {
+        const titled = final.order.filter((other) => final.structures[other].kind === 'nodes').length > 1;
+        this.views.push({ id, view: new NodesView(structure, { titled }) });
+      }
       else if (structure.kind === 'net') this.views.push({ id, view: new NetView(structure) });
       else if (structure.kind === 'plane') this.views.push({ id, view: new PlaneView(structure) });
       else if (structure.kind === 'plot') this.views.push({ id, view: new PlotView(structure) });

@@ -18,6 +18,8 @@ const BORDER = 0.075;
 const LIST = { dx: 2.25, width: 1.3, height: 1.1, raise: 1.9, row: 0.5 };
 /** Tree: column and level spacing, disc radius. */
 const TREE = { dx: 1.32, dy: 1.8, radius: 0.58 };
+/** Height of the title row, when there is one. */
+const TITLE = 0.9;
 const SEGMENTS = 20;
 const ARROW = 0.3;
 /** Pointers that name a fixed end of the structure rather than a position in a walk. */
@@ -126,10 +128,29 @@ export class NodesView implements SceneView {
   private theme!: Theme;
   private last: { s: NodesState; focus: TraceEvent | null } | null = null;
 
-  /** `final` is the structure at the end of the trace; its largest extent fixes the frame. */
-  constructor(final: NodesState) {
+  /** Room above the nodes for the structure's name, when the stage shows others of its kind. */
+  private readonly top: number;
+
+  /**
+   * `final` is the structure at the end of the trace; its largest extent fixes the frame. `titled`
+   * names it above the nodes, for when several lists or trees share the stage.
+   */
+  constructor(final: NodesState, options: { titled?: boolean } = {}) {
     this.isList = final.layout === 'list';
     this.extent = { ...final.extent };
+    this.top = options.titled ? TITLE : 0;
+    if (options.titled) {
+      const title = label('ap-title', final.id);
+      if (this.isList) {
+        // Just above the chain, starting over its first node, so it reads as that chain's name.
+        const first = this.place(new THREE.Vector3(), 0, 0, false, this.extent.width);
+        title.position.set(first.x - LIST.width / 2, first.y + LIST.height / 2 + 0.45, 0);
+        title.element.style.translate = '50% 0';
+      } else {
+        title.position.set(0, this.size().height / 2 - 0.55, 0);
+      }
+      this.group.add(title);
+    }
     if (this.isList) {
       this.outer = roundedRect(LIST.width, LIST.height, 0.2);
       this.inner = roundedRect(LIST.width - 2 * BORDER, LIST.height - 2 * BORDER, 0.14);
@@ -143,8 +164,11 @@ export class NodesView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    if (this.isList) return { width: Math.max(4, this.extent.width) * LIST.dx + 1, height: 7.6 };
-    return { width: Math.max(5, this.extent.width) * TREE.dx + 3, height: Math.max(3, this.extent.height) * TREE.dy + 2.4 };
+    if (this.isList) return { width: Math.max(4, this.extent.width) * LIST.dx + 1, height: 7.6 + this.top };
+    return {
+      width: Math.max(5, this.extent.width) * TREE.dx + 3,
+      height: Math.max(3, this.extent.height) * TREE.dy + 2.4 + this.top,
+    };
   }
 
   setTheme(theme: Theme): void {
@@ -155,9 +179,9 @@ export class NodesView implements SceneView {
   /** Where a node at layout position (x, y) is drawn. `width` is the current number of columns. */
   private place(out: THREE.Vector3, x: number, y: number, raised: boolean, width: number): THREE.Vector3 {
     if (this.isList) {
-      return out.set((x - (this.extent.width - 1) / 2) * LIST.dx, LIST.row + (raised ? LIST.raise : 0), 0);
+      return out.set((x - (this.extent.width - 1) / 2) * LIST.dx, LIST.row + (raised ? LIST.raise : 0) - this.top / 2, 0);
     }
-    return out.set((x - (width - 1) / 2) * TREE.dx + 0.4, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1, 0);
+    return out.set((x - (width - 1) / 2) * TREE.dx + 0.4, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1 - this.top / 2, 0);
   }
 
   private addNode(node: LinkedNode, at: THREE.Vector3): NodeVisual {
