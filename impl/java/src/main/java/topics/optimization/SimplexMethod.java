@@ -189,14 +189,15 @@ public final class SimplexMethod {
             double py = polygon.get(k)[1];
             double qx = polygon.get((k + 1) % polygon.size())[0];
             double qy = polygon.get((k + 1) % polygon.size())[1];
-            boolean pInside = a * px + b * py <= rhs;
-            boolean qInside = a * qx + b * qy <= rhs;
-            if (pInside) {
+            double pOver = a * px + b * py - rhs; // how far each end is past the line; <= 0 is inside
+            double qOver = a * qx + b * qy - rhs;
+            if (pOver <= 0.0) {
                 kept.add(new double[] {px, py});
             }
-            if (pInside != qInside) {
+            if ((pOver <= 0.0) != (qOver <= 0.0)) {
                 // Where the edge from p to q crosses the line.
-                double share = (rhs - a * px - b * py) / (a * (qx - px) + b * (qy - py));
+                // One end is inside and one is not, so pOver - qOver is never 0.
+                double share = pOver / (pOver - qOver);
                 kept.add(new double[] {px + share * (qx - px), py + share * (qy - py)});
             }
         }

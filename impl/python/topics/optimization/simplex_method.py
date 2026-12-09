@@ -48,13 +48,14 @@ def clip(polygon: list[tuple[float, float]], a: float, b: float, rhs: float) -> 
     for k in range(len(polygon)):
         px, py = polygon[k]
         qx, qy = polygon[(k + 1) % len(polygon)]
-        p_inside = a * px + b * py <= rhs
-        q_inside = a * qx + b * qy <= rhs
-        if p_inside:
+        p_over = a * px + b * py - rhs  # how far each end is past the line; <= 0 is inside
+        q_over = a * qx + b * qy - rhs
+        if p_over <= 0.0:
             kept.append((px, py))
-        if p_inside != q_inside:
-            # Where the edge from p to q crosses the line.
-            share = (rhs - a * px - b * py) / (a * (qx - px) + b * (qy - py))
+        if (p_over <= 0.0) != (q_over <= 0.0):
+            # Where the edge from p to q crosses the line. One end is inside and one is not,
+            # so p_over - q_over is never 0, even for an edge lying along the line.
+            share = p_over / (p_over - q_over)
             kept.append((px + share * (qx - px), py + share * (qy - py)))
     return kept
 

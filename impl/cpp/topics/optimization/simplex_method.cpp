@@ -58,12 +58,13 @@ Points clip(const Points& polygon, double a, double b, double rhs) {
   for (std::size_t k = 0; k < polygon.size(); k++) {
     const auto [px, py] = polygon[k];
     const auto [qx, qy] = polygon[(k + 1) % polygon.size()];
-    const bool p_inside = a * px + b * py <= rhs;
-    const bool q_inside = a * qx + b * qy <= rhs;
-    if (p_inside) kept.emplace_back(px, py);
-    if (p_inside != q_inside) {
+    const double p_over = a * px + b * py - rhs;  // how far each end is past the line; <= 0 is inside
+    const double q_over = a * qx + b * qy - rhs;
+    if (p_over <= 0.0) kept.emplace_back(px, py);
+    if ((p_over <= 0.0) != (q_over <= 0.0)) {
       // Where the edge from p to q crosses the line.
-      const double share = (rhs - a * px - b * py) / (a * (qx - px) + b * (qy - py));
+      // One end is inside and one is not, so p_over - q_over is never 0.
+      const double share = p_over / (p_over - q_over);
       kept.emplace_back(px + share * (qx - px), py + share * (qy - py));
     }
   }

@@ -213,16 +213,17 @@ public sealed class SimplexMethod
         {
             var (px, py) = polygon[k];
             var (qx, qy) = polygon[(k + 1) % polygon.Count];
-            bool pInside = a * px + b * py <= rhs;
-            bool qInside = a * qx + b * qy <= rhs;
-            if (pInside)
+            double pOver = a * px + b * py - rhs; // how far each end is past the line; <= 0 is inside
+            double qOver = a * qx + b * qy - rhs;
+            if (pOver <= 0.0)
             {
                 kept.Add((px, py));
             }
-            if (pInside != qInside)
+            if ((pOver <= 0.0) != (qOver <= 0.0))
             {
                 // Where the edge from p to q crosses the line.
-                double share = (rhs - a * px - b * py) / (a * (qx - px) + b * (qy - py));
+                // One end is inside and one is not, so pOver - qOver is never 0.
+                double share = pOver / (pOver - qOver);
                 kept.Add((px + share * (qx - px), py + share * (qy - py)));
             }
         }
