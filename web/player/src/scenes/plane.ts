@@ -419,7 +419,13 @@ export class PlaneView implements SceneView {
       dot.mesh.scale.setScalar(size);
       dot.mesh.material.emissive.copy(dot.mesh.material.color);
       dot.mesh.material.emissiveIntensity = dot.glow;
-      dot.text?.position.set(dot.mesh.position.x, dot.mesh.position.y, dot.mesh.position.z + RADIUS * 2.2);
+      if (dot.text) {
+        const at = dot.mesh.position;
+        // On a landscape "above" is up out of the ground; on a flat chart, seen from the front,
+        // that would put the text on top of the point, so there it goes further up the chart.
+        if (this.relief) dot.text.position.set(at.x, at.y, at.z + RADIUS * 2.2);
+        else dot.text.position.set(at.x, at.y + (dot.mesh.geometry === this.diamond ? RADIUS * 3.4 : RADIUS * 2.7), at.z);
+      }
     }
 
     const a = this.linked ? this.dots.get(this.linked[0]) : undefined;

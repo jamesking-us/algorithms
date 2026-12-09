@@ -1,0 +1,329 @@
+{"trace": 1, "topic": "machine-learning/k-means", "input": "three-blobs"}
+{"op": "plane.new", "id": "data", "x_min": 0.0, "x_max": 10.0, "y_min": 0.0, "y_max": 10.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "data", "point": 0, "x": 1.8, "y": 3.8, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 1, "x": 7.4, "y": 7.1, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 2, "x": 8.2, "y": 2.6, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 3, "x": 2.9, "y": 3.5, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 4, "x": 8.1, "y": 6.9, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 5, "x": 7.4, "y": 3.7, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 6, "x": 2.5, "y": 4.5, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 7, "x": 6.7, "y": 8.2, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 8, "x": 6.7, "y": 3.1, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 9, "x": 0.9, "y": 5.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 10, "x": 6.4, "y": 7.6, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 11, "x": 8.3, "y": 3.3, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 12, "x": 2.1, "y": 6.1, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 13, "x": 7.3, "y": 6.3, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 14, "x": 6.7, "y": 2.5, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 15, "x": 1.1, "y": 4.1, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 16, "x": 7.9, "y": 7.9, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 17, "x": 8.4, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 18, "x": 2.8, "y": 6.5, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 19, "x": 7.3, "y": 8.3, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 20, "x": 8.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plot.new", "id": "error", "series": ["error"], "x_label": "round", "y_label": "squared distance"}
+{"op": "plane.add", "id": "data", "point": 21, "x": 8.3, "y": 3.3, "label": "centre 1", "shape": "diamond"}
+{"op": "plane.group", "id": "data", "point": 21, "group": 0}
+{"op": "plane.add", "id": "data", "point": 22, "x": 6.4, "y": 7.6, "label": "centre 2", "shape": "diamond"}
+{"op": "plane.group", "id": "data", "point": 22, "group": 1}
+{"op": "plane.add", "id": "data", "point": 23, "x": 6.7, "y": 2.5, "label": "centre 3", "shape": "diamond"}
+{"op": "plane.group", "id": "data", "point": 23, "group": 2}
+{"op": "var", "name": "round", "value": 1}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 23}
+{"op": "plane.group", "id": "data", "point": 0, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 23}
+{"op": "plane.group", "id": "data", "point": 1, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 23}
+{"op": "plane.group", "id": "data", "point": 2, "group": 0}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 23}
+{"op": "plane.group", "id": "data", "point": 3, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 23}
+{"op": "plane.group", "id": "data", "point": 4, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 23}
+{"op": "plane.group", "id": "data", "point": 5, "group": 0}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 23}
+{"op": "plane.group", "id": "data", "point": 6, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 23}
+{"op": "plane.group", "id": "data", "point": 7, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 23}
+{"op": "plane.group", "id": "data", "point": 8, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 23}
+{"op": "plane.group", "id": "data", "point": 9, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 23}
+{"op": "plane.group", "id": "data", "point": 10, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 23}
+{"op": "plane.group", "id": "data", "point": 11, "group": 0}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 23}
+{"op": "plane.group", "id": "data", "point": 12, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 23}
+{"op": "plane.group", "id": "data", "point": 13, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 23}
+{"op": "plane.group", "id": "data", "point": 14, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 23}
+{"op": "plane.group", "id": "data", "point": 15, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 23}
+{"op": "plane.group", "id": "data", "point": 16, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 23}
+{"op": "plane.group", "id": "data", "point": 17, "group": 0}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 23}
+{"op": "plane.group", "id": "data", "point": 18, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 23}
+{"op": "plane.group", "id": "data", "point": 19, "group": 1}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 23}
+{"op": "plane.group", "id": "data", "point": 20, "group": 0}
+{"op": "var", "name": "changed", "value": 21}
+{"op": "plot.add", "id": "error", "series": "error", "x": 1, "y": 183.95000000000002}
+{"op": "plane.move", "id": "data", "point": 21, "x": 8.059999999999999, "y": 3.12}
+{"op": "plane.move", "id": "data", "point": 22, "x": 5.6899999999999995, "y": 6.989999999999999}
+{"op": "plane.move", "id": "data", "point": 23, "x": 3.616666666666667, "y": 3.5833333333333335}
+{"op": "var", "name": "round", "value": 2}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 23}
+{"op": "plane.group", "id": "data", "point": 8, "group": 0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 23}
+{"op": "plane.group", "id": "data", "point": 9, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 23}
+{"op": "plane.group", "id": "data", "point": 12, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 23}
+{"op": "plane.group", "id": "data", "point": 14, "group": 0}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 23}
+{"op": "var", "name": "changed", "value": 4}
+{"op": "plot.add", "id": "error", "series": "error", "x": 2, "y": 71.75426666666665}
+{"op": "plane.move", "id": "data", "point": 21, "x": 7.671428571428572, "y": 3.0285714285714285}
+{"op": "plane.move", "id": "data", "point": 22, "x": 6.737499999999999, "y": 7.35}
+{"op": "plane.move", "id": "data", "point": 23, "x": 1.883333333333333, "y": 4.5}
+{"op": "var", "name": "round", "value": 3}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 23}
+{"op": "plane.group", "id": "data", "point": 18, "group": 2}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 23}
+{"op": "var", "name": "changed", "value": 1}
+{"op": "plot.add", "id": "error", "series": "error", "x": 3, "y": 26.369526289682547}
+{"op": "plane.move", "id": "data", "point": 22, "x": 7.299999999999999, "y": 7.471428571428571}
+{"op": "plane.move", "id": "data", "point": 23, "x": 2.014285714285714, "y": 4.785714285714286}
+{"op": "var", "name": "round", "value": 4}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 2, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 3, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 6, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 7, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 8, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 10, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 11, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 12, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 13, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 14, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 15, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 16, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 17, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 18, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 19, "b": 23}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 21}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 22}
+{"op": "plane.pair", "id": "data", "a": 20, "b": 23}
+{"op": "var", "name": "changed", "value": 0}
+{"op": "plot.add", "id": "error", "series": "error", "x": 4, "y": 23.36}
+{"op": "note", "text": "No point changed group, so no centroid will move: finished"}
