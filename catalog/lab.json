@@ -2,65 +2,191 @@
   {
     "id": "sorting",
     "title": "Sorting",
-    "about": "Each algorithm sorts the same arrays of n values. Doubling n doubles the work of a linear algorithm, a little more than doubles n log n, and quadruples n².",
+    "about": "Each algorithm sorts the same arrays of n values. Doubling n doubles the work of a linear algorithm, a little more than doubles n log n, and quadruples n\u00b2.",
     "generator": "values",
-    "sizes": [8, 16, 32, 64, 128, 256],
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
     "trials": 3,
     "shapes": [
-      {"id": "random", "title": "Random order"},
-      {"id": "sorted", "title": "Already sorted"},
-      {"id": "reversed", "title": "Reversed"},
-      {"id": "few-distinct", "title": "Four distinct values"}
+      {
+        "id": "random",
+        "title": "Random order"
+      },
+      {
+        "id": "sorted",
+        "title": "Already sorted"
+      },
+      {
+        "id": "reversed",
+        "title": "Reversed"
+      },
+      {
+        "id": "few-distinct",
+        "title": "Four distinct values"
+      }
     ],
     "measures": [
-      {"id": "all", "title": "All array operations", "ops": {"array.compare": 1, "array.get": 1, "array.set": 1, "array.swap": 1}},
-      {"id": "comparisons", "title": "Comparisons", "ops": {"array.compare": 1}},
-      {"id": "writes", "title": "Element writes", "ops": {"array.set": 1, "array.swap": 2}}
+      {
+        "id": "all",
+        "title": "All array operations",
+        "ops": {
+          "array.compare": 1,
+          "array.get": 1,
+          "array.set": 1,
+          "array.swap": 1
+        }
+      },
+      {
+        "id": "comparisons",
+        "title": "Comparisons",
+        "ops": {
+          "array.compare": 1
+        }
+      },
+      {
+        "id": "writes",
+        "title": "Element writes",
+        "ops": {
+          "array.set": 1,
+          "array.swap": 2
+        }
+      }
     ],
     "topics": [
-      "sorting/bubble-sort", "sorting/selection-sort", "sorting/insertion-sort", "sorting/shellsort",
-      "sorting/merge-sort", "sorting/quicksort", "sorting/three-way-quicksort", "sorting/heapsort",
-      "sorting/timsort", "sorting/introsort", "sorting/counting-sort", "sorting/radix-sort"
+      "sorting/bubble-sort",
+      "sorting/selection-sort",
+      "sorting/insertion-sort",
+      "sorting/shellsort",
+      "sorting/merge-sort",
+      "sorting/quicksort",
+      "sorting/three-way-quicksort",
+      "sorting/heapsort",
+      "sorting/timsort",
+      "sorting/introsort",
+      "sorting/counting-sort",
+      "sorting/radix-sort"
     ],
-    "shown": ["sorting/insertion-sort", "sorting/merge-sort", "sorting/quicksort", "sorting/counting-sort"]
+    "shown": [
+      "sorting/insertion-sort",
+      "sorting/merge-sort",
+      "sorting/quicksort",
+      "sorting/counting-sort"
+    ],
+    "extra": {
+      "sorting/timsort": {
+        "min_run": 8
+      }
+    }
   },
   {
     "id": "searching",
     "title": "Searching a sorted array",
     "about": "Each algorithm looks for one key among n sorted keys. The counts are averages over sixteen searches.",
     "generator": "search",
-    "sizes": [8, 16, 32, 64, 128, 256, 512, 1024],
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
     "trials": 16,
     "shapes": [
-      {"id": "even-present", "title": "Evenly spread keys, target present"},
-      {"id": "even-absent", "title": "Evenly spread keys, target absent"},
-      {"id": "bunched-present", "title": "Bunched keys, target present"}
+      {
+        "id": "even-present",
+        "title": "Evenly spread keys, target present"
+      },
+      {
+        "id": "even-absent",
+        "title": "Evenly spread keys, target absent"
+      },
+      {
+        "id": "bunched-present",
+        "title": "Bunched keys, target present"
+      }
     ],
     "measures": [
-      {"id": "examined", "title": "Elements examined", "ops": {"array.get": 1, "array.compare": 1}}
+      {
+        "id": "examined",
+        "title": "Elements examined",
+        "ops": {
+          "array.get": 1,
+          "array.compare": 1
+        }
+      }
     ],
     "topics": [
-      "searching/linear-search", "searching/binary-search", "searching/exponential-search",
+      "searching/linear-search",
+      "searching/binary-search",
+      "searching/exponential-search",
       "searching/interpolation-search"
     ],
-    "shown": ["searching/linear-search", "searching/binary-search", "searching/interpolation-search"]
+    "shown": [
+      "searching/linear-search",
+      "searching/binary-search",
+      "searching/interpolation-search"
+    ]
   },
   {
     "id": "search-trees",
     "title": "Building a search tree",
     "about": "Each tree receives the same n keys one at a time. A plain binary search tree is at the mercy of the arrival order; the balanced trees are not.",
     "generator": "inserts",
-    "sizes": [8, 16, 32, 64, 128, 256],
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
     "trials": 3,
     "shapes": [
-      {"id": "random", "title": "Keys arrive in random order"},
-      {"id": "sorted", "title": "Keys arrive in sorted order"}
+      {
+        "id": "random",
+        "title": "Keys arrive in random order"
+      },
+      {
+        "id": "sorted",
+        "title": "Keys arrive in sorted order"
+      }
     ],
     "measures": [
-      {"id": "visited", "title": "Nodes visited", "ops": {"nodes.read": 1}},
-      {"id": "links", "title": "Links changed", "ops": {"nodes.link": 1}}
+      {
+        "id": "visited",
+        "title": "Nodes visited",
+        "ops": {
+          "nodes.read": 1
+        }
+      },
+      {
+        "id": "links",
+        "title": "Links changed",
+        "ops": {
+          "nodes.link": 1
+        }
+      }
     ],
-    "topics": ["trees/binary-search-tree", "trees/avl-tree", "trees/red-black-tree", "trees/treap", "trees/splay-tree"],
-    "shown": ["trees/binary-search-tree", "trees/avl-tree", "trees/red-black-tree"]
+    "topics": [
+      "trees/binary-search-tree",
+      "trees/avl-tree",
+      "trees/red-black-tree",
+      "trees/treap",
+      "trees/splay-tree"
+    ],
+    "shown": [
+      "trees/binary-search-tree",
+      "trees/avl-tree",
+      "trees/red-black-tree"
+    ]
   }
 ]

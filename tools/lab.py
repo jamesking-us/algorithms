@@ -2,7 +2,7 @@
 
 `catalog/lab.json` lists the experiments. Each one names a generator (below) that builds an input
 of a given size and shape, the topics to run on it, and the measures: weighted sums of trace
-operations. The Python implementations are run in-process with a tracer that only counts, so a
+operations. `extra` adds fixed fields to one topic's inputs, for topics that take a parameter. The Python implementations are run in-process with a tracer that only counts, so a
 few hundred runs take seconds. The result is one JSON file the site's lab page draws.
 """
 
@@ -97,7 +97,8 @@ def measure(lab: dict, titles: dict) -> dict:
                 for trial in range(lab["trials"]):
                     # The seed depends on the size and trial only, so every topic gets the same inputs.
                     prng = Prng(1000 * n + trial)
-                    totals.update(count(topic_id, generate(n, shape["id"], prng)))
+                    data = {**generate(n, shape["id"], prng), **lab.get("extra", {}).get(topic_id, {})}
+                    totals.update(count(topic_id, data))
                 for m in lab["measures"]:
                     total = sum(weight * totals[op] for op, weight in m["ops"].items())
                     rows[m["id"]].append(round(total / lab["trials"], 2))
