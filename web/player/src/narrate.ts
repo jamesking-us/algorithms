@@ -220,7 +220,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     }
     case 'graph.value': {
       const name = (s as GraphState).nodes[e.node].label;
-      return e.value === null ? `Clear the value at ${name}` : `Set ${name} to ${e.value}`;
+      return e.value === null ? `Clear the value at ${name}` : `Set ${name} to ${formatNumber(e.value)}`;
     }
 
     case 'grid.new':

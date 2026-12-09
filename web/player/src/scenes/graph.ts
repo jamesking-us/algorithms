@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import { findEdge, type GraphState, type Structure } from '../model';
+import { formatNumber } from '../plane';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
@@ -183,7 +184,7 @@ export class GraphView implements SceneView {
       }
       visual.targetScale = node.state === 'active' ? 1.14 : 1;
       if (fresh && mine && (mine.op === 'graph.node' || mine.op === 'graph.value') && mine.node === k) visual.pop = 1;
-      setText(visual.badge, node.value === null ? '' : String(node.value));
+      setText(visual.badge, node.value === null ? '' : formatNumber(node.value));
       visual.badge.element.classList.toggle('ap-hidden', node.value === null);
       visual.name.element.dataset.state = node.state ?? '';
     });
