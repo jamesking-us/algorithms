@@ -34,6 +34,10 @@ class Tracer:
         """Show a caption."""
         self.emit("note", text=text)
 
+    def legend(self, state: str, name: str) -> None:
+        """Call a mark state by another name in the legend and captions, e.g. "done" -> "Alive"."""
+        self.emit("legend", state=state, name=name)
+
     def set(self, name: str, value: Any) -> None:
         """Show a named variable. `None` removes it."""
         self.emit("var", name=name, value=value)

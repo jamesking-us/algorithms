@@ -93,6 +93,7 @@ each structure the first time it appears.
 |---|---|---|
 | `note` | `text` | A caption written by the implementation. |
 | `var` | `name`, `value` | A named variable now has this value. `null` removes it. |
+| `legend` | `state`, `name` | From here on, call mark state `state` by `name` in the legend and captions. |
 | `call` | `name`, `args` (object) | A function was entered. Pushes a frame on the call stack. |
 | `return` | — | The current function returned. Pops a frame. |
 

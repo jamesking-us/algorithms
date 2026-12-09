@@ -34,6 +34,11 @@ public final class Tracer {
         emit("note", "text", text);
     }
 
+    /** Call a mark state by another name in the legend and captions, e.g. "done" -> "Alive". */
+    public void legend(String state, String name) {
+        emit("legend", "state", state, "name", name);
+    }
+
     /** Show a named variable. A null value removes it. */
     public void set(String name, Object value) {
         emit("var", "name", name, "value", value);

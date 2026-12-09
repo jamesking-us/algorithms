@@ -84,6 +84,9 @@ def starting_board(input: dict, rows: int, cols: int) -> list[list[bool]]:
 
 
 def run(input: dict, t: Tracer) -> None:
+    t.legend("done", "Alive")
+    t.legend("frontier", "Being born")
+    t.legend("rejected", "Dying")
     board = t.grid("board", input["board"])
     chart = t.plot("population", ["population"], "generation", "cells alive")
     alive = starting_board(input, board.rows(), board.cols())

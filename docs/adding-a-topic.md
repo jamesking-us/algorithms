@@ -74,7 +74,12 @@ The same operations exist in every language, named in that language's style.
 | `t.exit()` | `t.exit()` | `t.Exit()` | `t.exit()` |
 | `t.set("target", 7)` | `t.set("target", 7)` | `t.Set("target", 7)` | `t.set("target", 7)` |
 | `t.note("text")` | `t.note("text")` | `t.Note("text")` | `t.note("text")` |
+| `t.legend("done", "Alive")` | `t.legend("done", "Alive")` | `t.Legend("done", "Alive")` | `t.legend("done", "Alive")` |
 
+`legend` gives a mark state a name of the topic's own: the legend then says "Alive" where it
+would say "Final", and captions read "Cell (2, 3): alive". Call it at the start of `run`, once
+per state, when the standard names (Being examined, Discovered, Processed, Final, Answer, In
+the tree, Pivot, Target, Ruled out) would mislead, as in a simulation or a cache.
 `of` names the graph whose node labels a queue's values refer to, so the panel shows `B`
 rather than `1`. `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
 

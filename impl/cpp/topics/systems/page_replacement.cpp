@@ -107,6 +107,8 @@ int simulate(const std::string& policy, const std::vector<int>& references, int 
 }
 
 void run(const Json& input, Tracer& t) {
+  t.legend("frontier", "Fault");
+  t.legend("target", "Hit");
   std::vector<int> references = input["references"].as_int_vector();
   int frames = static_cast<int>(input["frames"].as_int());
   for (const std::string& policy : kPolicies) {

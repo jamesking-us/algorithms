@@ -16,7 +16,7 @@ export interface Question {
  * Steps not worth predicting: ones that only annotate the picture or set it up, ones that bring in the
  * next piece of the input, and ones whose caption is mostly a computed number.
  */
-const SKIPPED = /^(note|var|call|return)$|\.(new|pointer|drop|range|extent|field|path|extend|clear|note)$|^(plot|net)\.|^(nodes|plane)\.add$|^plane\.move$/;
+const SKIPPED = /^(note|var|call|return|legend)$|\.(new|pointer|drop|range|extent|field|path|extend|clear|note)$|^(plot|net)\.|^(nodes|plane)\.add$|^plane\.move$/;
 
 /** How many nearby steps are read for wrong answers before giving up: each one costs a replay. */
 const LOOKS = 30;

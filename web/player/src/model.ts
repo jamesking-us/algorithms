@@ -124,6 +124,8 @@ export interface State {
   stack: Frame[];
   counters: Record<string, number>;
   nextKey: number;
+  /** Names the trace gives mark states in place of the usual ones, e.g. done -> Alive. */
+  legend: Record<string, string>;
 }
 
 /** Counter names, in display order. */
@@ -147,7 +149,7 @@ export const COUNTER_LABELS: Record<string, string> = {
 };
 
 export function emptyState(): State {
-  return { order: [], structures: {}, vars: [], stack: [], counters: {}, nextKey: 1 };
+  return { order: [], structures: {}, vars: [], stack: [], counters: {}, nextKey: 1, legend: {} };
 }
 
 /** Index of the edge u-v in a graph, or -1. Undirected edges match either way round. */
@@ -167,6 +169,9 @@ function count(state: State, name: string): void {
 export function apply(state: State, e: TraceEvent): void {
   const s = e.id !== undefined ? state.structures[e.id] : undefined;
   switch (e.op) {
+    case 'legend':
+      state.legend[e.state] = String(e.name);
+      break;
     case 'array.new': {
       const values: number[] = e.values;
       state.order.push(e.id);

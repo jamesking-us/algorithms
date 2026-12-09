@@ -130,6 +130,9 @@ Board starting_board(const Json& input, int rows, int cols) {
 }
 
 void run(const Json& input, Tracer& t) {
+  t.legend("done", "Alive");
+  t.legend("frontier", "Being born");
+  t.legend("rejected", "Dying");
   TracedGrid board = t.grid("board", input["board"]);
   TracedPlot chart = t.plot("population", {"population"}, "generation", "cells alive");
   Board alive = starting_board(input, board.rows(), board.cols());

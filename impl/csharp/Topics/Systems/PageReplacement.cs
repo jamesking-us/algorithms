@@ -110,6 +110,8 @@ public static class PageReplacement
 
     public static void Run(JsonElement input, Tracer t)
     {
+        t.Legend("frontier", "Fault");
+        t.Legend("target", "Hit");
         var references = input.GetProperty("references").EnumerateArray().Select(page => page.GetInt32()).ToList();
         int frames = input.GetProperty("frames").GetInt32();
         foreach (string policy in Policies)

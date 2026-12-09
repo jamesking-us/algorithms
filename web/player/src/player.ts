@@ -50,7 +50,7 @@ const ANNOTATIONS = new Set([
   'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer', 'array.extent',
   'graph.node', 'graph.edge', 'graph.value', 'graph.label', 'grid.mark', 'nodes.mark', 'nodes.note', 'nodes.colour', 'nodes.pointer', 'nodes.drop', 'buckets.mark',
   'plane.mark', 'plane.probe', 'plane.pair', 'plane.path', 'plane.extend', 'plane.field', 'plot.add',
-  'net.weights', 'net.activate', 'net.error', 'net.clear',
+  'net.weights', 'net.activate', 'net.error', 'net.clear', 'legend',
   'text.mark', 'text.range', 'text.pointer',
 ]);
 
@@ -302,14 +302,18 @@ export class AlgoPlayer extends HTMLElement {
   private buildLegend(events: TraceEvent[]): void {
     const used = new Set<string>();
     // A line drawn on the plane borrows a state's colour to tell it from other lines; it does not carry the meaning.
-    for (const e of events) if (typeof e.state === 'string' && e.op !== 'plane.path') used.add(e.state);
+    const names: Record<string, string> = { ...STATE_NAMES };
+    for (const e of events) {
+      if (e.op === 'legend') names[e.state] = String(e.name);
+      else if (typeof e.state === 'string' && e.op !== 'plane.path') used.add(e.state);
+    }
     const theme = currentTheme();
     this.el.legend.replaceChildren(
       ...Object.keys(STATE_NAMES).filter((s) => used.has(s)).map((s) => {
         const chip = document.createElement('span');
         chip.className = 'ap-legend-item';
         chip.style.setProperty('--c', theme.states[s]);
-        chip.textContent = STATE_NAMES[s];
+        chip.textContent = names[s];
         return chip;
       }),
     );

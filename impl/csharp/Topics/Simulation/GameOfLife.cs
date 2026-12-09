@@ -146,6 +146,9 @@ public static class GameOfLife
 
     public static void Run(JsonElement input, Tracer t)
     {
+        t.Legend("done", "Alive");
+        t.Legend("frontier", "Being born");
+        t.Legend("rejected", "Dying");
         TracedGrid board = t.Grid("board", input.GetProperty("board"));
         TracedPlot chart = t.Plot("population", ["population"], "generation", "cells alive");
         bool[,] alive = StartingBoard(input, board.Rows, board.Cols);

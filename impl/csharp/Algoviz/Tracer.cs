@@ -28,6 +28,10 @@ public sealed class Tracer(TextWriter? output)
     /// <summary>Show a caption.</summary>
     public void Note(string text, [CallerLineNumber] int line = 0) => Emit("note", line, ("text", text));
 
+    /// <summary>Call a mark state by another name in the legend and captions, e.g. "done" -> "Alive".</summary>
+    public void Legend(string state, string name, [CallerLineNumber] int line = 0) =>
+        Emit("legend", line, ("state", state), ("name", name));
+
     /// <summary>Show a named variable. A null value removes it.</summary>
     public void Set(string name, object? value, [CallerLineNumber] int line = 0) =>
         Emit("var", line, ("name", name), ("value", value));

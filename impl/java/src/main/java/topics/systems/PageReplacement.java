@@ -117,6 +117,8 @@ public final class PageReplacement {
     }
 
     public static void run(Json input, Tracer t) {
+        t.legend("frontier", "Fault");
+        t.legend("target", "Hit");
         List<Integer> references = new ArrayList<>();
         for (Json page : input.get("references").asList()) {
             references.add(page.asInt());

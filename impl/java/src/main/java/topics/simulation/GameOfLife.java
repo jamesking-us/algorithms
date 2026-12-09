@@ -132,6 +132,9 @@ public final class GameOfLife {
     }
 
     public static void run(Json input, Tracer t) {
+        t.legend("done", "Alive");
+        t.legend("frontier", "Being born");
+        t.legend("rejected", "Dying");
         TracedGrid board = t.grid("board", input.get("board"));
         TracedPlot chart = t.plot("population", List.of("population"), "generation", "cells alive");
         boolean[][] alive = startingBoard(input, board.rows(), board.cols());

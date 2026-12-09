@@ -14,8 +14,15 @@ function listed(parts: string[], unit: string): string {
   return `${parts.slice(0, MOST).join(', ')} and ${parts.length - MOST} more ${unit}`;
 }
 
+/** The trace's own names for mark states (see `legend`), set for the state being described. */
+let names: Record<string, string> = {};
+
+function stateName(state: string): string {
+  return (names[state] ?? STATE_NAMES[state] ?? state).toLowerCase();
+}
+
 function marked(text: string, state: string | null): string {
-  return state ? `${text} (${(STATE_NAMES[state] ?? state).toLowerCase()})` : text;
+  return state ? `${text} (${stateName(state)})` : text;
 }
 
 function value(v: unknown): string {
@@ -54,7 +61,7 @@ function grid(s: GridState): string {
   const tally = new Map<string, number>();
   for (const mark of s.marks) if (mark) tally.set(mark, (tally.get(mark) ?? 0) + 1);
   const walls = s.walls.filter(Boolean).length;
-  const parts = [...tally].map(([state, n]) => `${n} ${(STATE_NAMES[state] ?? state).toLowerCase()}`);
+  const parts = [...tally].map(([state, n]) => `${n} ${stateName(state)}`);
   if (walls) parts.push(`${walls} walls`);
   return `${head}${parts.length ? ` Cells: ${parts.join(', ')}.` : ''}`;
 }
@@ -108,7 +115,7 @@ function buckets(s: BucketsState): string {
 function plane(s: PlaneState): string {
   const tally = new Map<string, number>();
   for (const point of s.points) {
-    const key = point.state ? (STATE_NAMES[point.state] ?? point.state).toLowerCase() : point.group !== null ? `in group ${point.group}` : 'unmarked';
+    const key = point.state ? stateName(point.state) : point.group !== null ? `in group ${point.group}` : 'unmarked';
     tally.set(key, (tally.get(key) ?? 0) + 1);
   }
   const parts = [...tally].map(([key, n]) => `${n} ${key}`);
@@ -146,6 +153,7 @@ function structure(s: Structure, state: State): string {
 
 /** Everything on the stage and in the tray, as sentences. */
 export function spoken(state: State): string {
+  names = state.legend ?? {};
   const parts = state.order.map((id) => state.structures[id]).filter(Boolean).map((s) => structure(s, state));
   if (state.vars.length) parts.push(`Variables: ${state.vars.map((v) => `${v.name} is ${value(v.value)}`).join(', ')}.`);
   if (state.stack.length) {

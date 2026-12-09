@@ -115,6 +115,12 @@ function letter(text: TextState, i: number): string {
   return `${text.id}[${i}] = ${quote(text.chars[i])}`;
 }
 
+/** A caption for a mark whose state the trace has renamed with `legend`, e.g. "Cell (2, 3): alive". */
+function renamed(state: State, mark: string): ((what: string) => string) | undefined {
+  const name = state.legend?.[mark];
+  return name ? (what) => `${what}: ${name.toLowerCase()}` : undefined;
+}
+
 /**
  * Describe an event. `before` is the state the event was applied to and `after` the result.
  */
@@ -124,6 +130,8 @@ export function describe(e: TraceEvent, before: State, after: State): string {
   switch (e.op) {
     case 'note':
       return e.text;
+    case 'legend':
+      return `Colour key: ${e.name}`;
     case 'var':
       return e.value === null ? `${e.name} is no longer needed` : `${e.name} = ${formatNumber(e.value)}`;
     case 'call':
@@ -151,7 +159,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return `Swap ${cell(a, e.i)} with ${cell(a, e.j)}`;
     }
     case 'array.mark': {
-      const phrase = ARRAY_PHRASES[e.state];
+      const phrase = renamed(after, e.state) ?? ARRAY_PHRASES[e.state];
       return phrase ? phrase(cell(s as ArrayState, e.i)) : `Mark ${e.id}[${e.i}] as ${e.state}`;
     }
     case 'array.range':
@@ -194,7 +202,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'text.append':
       return `Add ${e.text.length === 1 ? quote(e.text) : `"${e.text}"`} to the end of ${e.id}`;
     case 'text.mark': {
-      const phrase = TEXT_PHRASES[e.state];
+      const phrase = renamed(after, e.state) ?? TEXT_PHRASES[e.state];
       return phrase ? phrase(letter(s as TextState, e.i)) : `Mark ${e.id}[${e.i}] as ${e.state}`;
     }
     case 'text.range':
@@ -215,7 +223,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     }
     case 'graph.node': {
       const name = (s as GraphState).nodes[e.node].label;
-      const phrase = NODE_PHRASES[e.state];
+      const phrase = renamed(after, e.state) ?? NODE_PHRASES[e.state];
       return phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
     }
     case 'graph.edge': {
@@ -252,7 +260,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return `Set ${cellName(s as GridState, e.r, e.c)} to ${formatNumber(e.value)}`;
     case 'grid.mark': {
       const name = cellName(s as GridState, e.r, e.c);
-      const phrase = CELL_PHRASES[e.state];
+      const phrase = renamed(after, e.state) ?? CELL_PHRASES[e.state];
       const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
@@ -309,7 +317,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     }
     case 'nodes.mark': {
       const name = `node ${nodeText(findNode(s as NodesState, e.node))}`;
-      const phrase = NODE_PHRASES[e.state];
+      const phrase = renamed(after, e.state) ?? NODE_PHRASES[e.state];
       const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
@@ -342,7 +350,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return e.points.length === 1 ? `Remove ${pointName(sBefore as PlaneState, e.points[0])}` : `Remove ${e.points.length} points`;
     case 'plane.mark': {
       const name = e.points.length === 1 ? pointName(s as PlaneState, e.points[0]) : `${e.points.length} points`;
-      const phrase = POINT_PHRASES[e.state];
+      const phrase = renamed(after, e.state) ?? POINT_PHRASES[e.state];
       const text = phrase ? phrase(name, e.points.length !== 1) : `Mark ${name} as ${e.state}`;
       return text.charAt(0).toUpperCase() + text.slice(1);
     }

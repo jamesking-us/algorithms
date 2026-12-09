@@ -124,3 +124,15 @@ suite('graph edge weights', () => {
     expect(g.edges[0].text).toBe(null);
   });
 });
+
+suite('legend', () => {
+  test('renames a mark state in captions', () => {
+    const state = emptyState();
+    const step = (event: Record<string, unknown>) => apply(state, event as unknown as TraceEvent);
+    step({ op: 'legend', state: 'done', name: 'Alive' });
+    step({ op: 'grid.new', id: 'board', rows: 2, cols: 2, walls: [], values: null });
+    const mark = { op: 'grid.mark', id: 'board', r: 1, c: 0, state: 'done' };
+    step(mark);
+    expect(describe(mark as unknown as TraceEvent, state, state)).toBe('Cell (1, 0): alive');
+  });
+});

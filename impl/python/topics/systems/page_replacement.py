@@ -80,5 +80,7 @@ def victim(policy: str, references: list[int], now: int, pages: list[int], last_
 
 
 def run(input: dict, t: Tracer) -> None:
+    t.legend("frontier", "Fault")
+    t.legend("target", "Hit")
     for policy in POLICIES:
         simulate(policy, input["references"], input["frames"], t)

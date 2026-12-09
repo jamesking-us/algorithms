@@ -53,6 +53,11 @@ class Tracer {
   // Show a caption.
   void note(std::string_view text, Where at = Where::current()) { emit("note", {{"text", text}}, at); }
 
+  // Call a mark state by another name in the legend and captions, e.g. "done" -> "Alive".
+  void legend(std::string_view state, std::string_view name, Where at = Where::current()) {
+    emit("legend", {{"state", state}, {"name", name}}, at);
+  }
+
   // Show a named variable. A null value removes it.
   void set(std::string_view name, Json value, Where at = Where::current()) {
     emit("var", {{"name", name}, {"value", std::move(value)}}, at);
