@@ -17,6 +17,7 @@ import { GridView } from './scenes/grid';
 import { NetView } from './scenes/net';
 import { NodesView } from './scenes/nodes';
 import { PlaneView } from './scenes/plane';
+import { PegsView } from './scenes/pegs';
 import { PlotView } from './scenes/plot';
 import { TextView } from './scenes/text';
 import { Stage, type SceneView } from './stage';
@@ -33,7 +34,7 @@ const DURATIONS: Record<string, number> = {
   'plane.probe': 340, 'plane.pair': 480, 'plane.group': 320, 'plane.path': 520, 'plane.extend': 380, 'plot.add': 300,
   'net.weights': 700, 'net.activate': 800, 'net.error': 800, 'net.clear': 300,
   'text.get': 400, 'text.compare': 560, 'text.align': 640, 'text.append': 460,
-  'text.mark': 320, 'text.range': 300, 'text.pointer': 340,
+  'text.mark': 320, 'text.range': 300, 'text.pointer': 340, 'pegs.move': 760,
   call: 320, return: 240, var: 280, note: 1100,
 };
 const DEFAULT_DURATION = 420;
@@ -238,6 +239,7 @@ export class AlgoPlayer extends HTMLElement {
       else if (structure.kind === 'net') this.views.push({ id, view: new NetView(structure) });
       else if (structure.kind === 'plane') this.views.push({ id, view: new PlaneView(structure) });
       else if (structure.kind === 'plot') this.views.push({ id, view: new PlotView(structure) });
+      else if (structure.kind === 'pegs') this.views.push({ id, view: new PegsView(structure) });
       else if (structure.kind === 'text' && structure.under === null) {
         // Texts that end up aligned under this one are drawn in its picture.
         const guests = final.order.map((other) => final.structures[other]).filter((other) => other.kind === 'text' && other.under === id);

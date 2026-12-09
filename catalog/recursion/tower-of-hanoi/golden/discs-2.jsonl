@@ -1,0 +1,11 @@
+{"trace": 1, "topic": "recursion/tower-of-hanoi", "input": "discs-2"}
+{"op": "pegs.new", "id": "towers", "pegs": ["A", "B", "C"], "discs": 2}
+{"op": "call", "name": "hanoi", "args": {"discs": 2, "source": "A", "target": "C"}}
+{"op": "call", "name": "hanoi", "args": {"discs": 1, "source": "A", "target": "B"}}
+{"op": "pegs.move", "id": "towers", "from": 0, "to": 1}
+{"op": "return"}
+{"op": "pegs.move", "id": "towers", "from": 0, "to": 2}
+{"op": "call", "name": "hanoi", "args": {"discs": 1, "source": "B", "target": "C"}}
+{"op": "pegs.move", "id": "towers", "from": 1, "to": 2}
+{"op": "return"}
+{"op": "return"}

@@ -254,6 +254,13 @@ as a failure function, use a one-row table whose column labels are the character
 C# spells the length `s.Length`; C++ has `s.str()` and C# and Java `ToString()` for the
 whole string, untraced (`to_string()` in Python).
 
+### Pegs
+
+`t.pegs("towers", ["A", "B", "C"], 4)` is three pegs with four discs on the first.
+`p.move(source, target)` moves a top disc and refuses a move that puts a disc on a smaller
+one; `p.top(peg)` is the size of a peg's top disc (0 if it is empty), `p.height(peg)` its
+number of discs and `p.count()` the number of pegs. None of the three reads is recorded.
+
 ### Network
 
 `t.net("network", [2, 4, 1], inputs, outputs)` draws a layered, fully connected neural

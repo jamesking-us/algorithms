@@ -64,6 +64,10 @@ public sealed class Tracer(TextWriter? output)
     /// <summary>Points in two dimensions. <paramref name="spec"/> gives x_min, x_max, y_min and y_max.</summary>
     public TracedPlane Plane(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
 
+    /// <summary>Pegs with discs of sizes 1 to <paramref name="discs"/> stacked on the first, largest at the bottom.</summary>
+    public TracedPegs Pegs(string id, IEnumerable<string> names, int discs, [CallerLineNumber] int line = 0) =>
+        new(this, id, names.ToArray(), discs, line);
+
     /// <summary>A string, drawn as a row of character tiles.</summary>
     public TracedText Text(string id, string text, [CallerLineNumber] int line = 0) => new(this, id, text, line);
 
@@ -560,6 +564,43 @@ public sealed class TracedNet
 
     /// <summary>Stop showing outputs and error signals, ready for the next example.</summary>
     public void Clear([CallerLineNumber] int line = 0) => _t.Emit("net.clear", line, ("id", _id));
+}
+
+/// <summary>Pegs holding discs of different sizes, as in the Tower of Hanoi.</summary>
+public sealed class TracedPegs
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly List<int>[] _p;
+
+    internal TracedPegs(Tracer t, string id, string[] names, int discs, int line)
+    {
+        (_t, _id) = (t, id);
+        _p = names.Select(_ => new List<int>()).ToArray();
+        for (int disc = discs; disc >= 1; disc--) _p[0].Add(disc);
+        _t.Emit("pegs.new", line, ("id", id), ("pegs", names), ("discs", discs));
+    }
+
+    /// <summary>The number of pegs.</summary>
+    public int Count => _p.Length;
+
+    /// <summary>The number of discs on a peg.</summary>
+    public int Height(int peg) => _p[peg].Count;
+
+    /// <summary>The size of the top disc on a peg, or 0 if the peg is empty.</summary>
+    public int Top(int peg) => _p[peg].Count == 0 ? 0 : _p[peg][^1];
+
+    /// <summary>Move the top disc of one peg to the top of another. A disc may not go on a smaller one.</summary>
+    public void Move(int source, int target, [CallerLineNumber] int line = 0)
+    {
+        if (_p[source].Count == 0) throw new InvalidOperationException("there is no disc to move");
+        int disc = _p[source][^1];
+        if (_p[target].Count > 0 && _p[target][^1] < disc)
+            throw new InvalidOperationException("a disc may not go on a smaller one");
+        _p[source].RemoveAt(_p[source].Count - 1);
+        _p[target].Add(disc);
+        _t.Emit("pegs.move", line, ("id", _id), ("from", source), ("to", target));
+    }
 }
 
 /// <summary>A string of printable ASCII characters, drawn as a row of tiles.</summary>

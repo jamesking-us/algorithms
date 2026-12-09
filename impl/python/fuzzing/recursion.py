@@ -53,3 +53,9 @@ def few_distinct_values(prng: Prng) -> dict:
     values = list(range(1, 10))
     prng.shuffle(values)
     return {"values": values[: prng.next_int(5)]}
+
+
+@generator("recursion/tower-of-hanoi")
+def tower_height(prng: Prng) -> dict:
+    """A tower of zero to seven discs."""
+    return {"discs": prng.next_int(8)}

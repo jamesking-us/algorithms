@@ -134,6 +134,15 @@ A string of printable ASCII characters, drawn as a row of tiles. Positions count
 A text that is ever aligned under another is drawn in that text's picture from the start,
 first at offset 0.
 
+### Pegs (`pegs.*`)
+
+Pegs holding discs of different sizes, as in the Tower of Hanoi. Pegs are numbered from 0.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `pegs.new` | `id`, `pegs`, `discs` | `pegs` is the list of peg names. Discs of sizes 1 to `discs` are stacked on peg 0, the largest at the bottom. |
+| `pegs.move` | `id`, `from`, `to` | The top disc of peg `from` moved to the top of peg `to`. |
+
 ### Graph (`graph.*`)
 
 Nodes are numbered from 0. An undirected edge `(u, v)` is the same edge as `(v, u)`.

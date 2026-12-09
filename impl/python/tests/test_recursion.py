@@ -163,3 +163,33 @@ def test_subsets_like_itertools(values):
     found = permutations_and_subsets.subsets(t.array("a", values), t)
     expected = [list(c) for size in range(len(values) + 1) for c in combinations(values, size)]
     assert sorted(found) == sorted(expected)
+
+
+import io  # noqa: E402
+import json  # noqa: E402
+
+import pytest  # noqa: E402
+
+from topics.recursion import tower_of_hanoi  # noqa: E402
+
+
+@given(st.integers(0, 9))
+def test_tower_of_hanoi_moves_the_whole_tower_in_the_fewest_moves(discs):
+    out = io.StringIO()
+    t = Tracer(out)
+    t.header("recursion/tower-of-hanoi", "test")
+    pegs = t.pegs("towers", tower_of_hanoi.NAMES, discs)
+    tower_of_hanoi.hanoi(pegs, t, discs, 0, 2, 1)  # an illegal move would raise
+    assert [pegs.height(peg) for peg in range(3)] == [0, 0, discs]
+    assert pegs.top(2) == (1 if discs else 0)
+    moves = [json.loads(line).get("op") for line in out.getvalue().splitlines()].count("pegs.move")
+    assert moves == 2**discs - 1
+
+
+def test_pegs_refuse_a_larger_disc_on_a_smaller_one():
+    pegs = Tracer.none().pegs("towers", ["A", "B", "C"], 2)
+    pegs.move(0, 1)
+    with pytest.raises(ValueError):
+        pegs.move(0, 1)
+    with pytest.raises(ValueError):
+        pegs.move(2, 0)

@@ -12,6 +12,7 @@
 #include <optional>
 #include <ostream>
 #include <source_location>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -32,6 +33,7 @@ class TracedNodes;
 class TracedGrid;
 class TracedPlane;
 class TracedPlot;
+class TracedPegs;
 class TracedText;
 class TracedQueue;
 class TracedStack;
@@ -84,6 +86,8 @@ class Tracer {
   // Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max.
   inline TracedPlane plane(std::string id, const Json& spec, Where at = Where::current());
   // A line chart with the named series.
+  // Pegs with `discs` discs of sizes 1 to `discs` stacked on the first, largest at the bottom.
+  inline TracedPegs pegs(std::string id, const std::vector<std::string>& names, int discs, Where at = Where::current());
   // A string, drawn as a row of character tiles.
   inline TracedText text(std::string id, std::string text, Where at = Where::current());
   inline TracedPlot plot(std::string id, const std::vector<std::string>& series,
@@ -530,6 +534,45 @@ class TracedPlane {
   std::string id_;
   double x_min_, x_max_, y_min_, y_max_;
   std::vector<double> x_, y_;
+};
+
+// Pegs holding discs of different sizes, as in the Tower of Hanoi.
+class TracedPegs {
+ public:
+  TracedPegs(Tracer& t, std::string id, const std::vector<std::string>& names, int discs, const Where& at)
+      : t_(&t), id_(std::move(id)), p_(names.size()) {
+    for (int disc = discs; disc >= 1; disc--) p_[0].push_back(disc);
+    t_->emit("pegs.new", {{"id", id_}, {"pegs", Json(names)}, {"discs", discs}}, at);
+  }
+
+  // The number of pegs.
+  int count() const { return static_cast<int>(p_.size()); }
+
+  // The number of discs on a peg.
+  int height(int peg) const { return static_cast<int>(p_[static_cast<std::size_t>(peg)].size()); }
+
+  // The size of the top disc on a peg, or 0 if the peg is empty.
+  int top(int peg) const {
+    const std::vector<int>& discs = p_[static_cast<std::size_t>(peg)];
+    return discs.empty() ? 0 : discs.back();
+  }
+
+  // Move the top disc of one peg to the top of another. A disc may not go on a smaller one.
+  void move(int source, int target, Where at = Where::current()) {
+    std::vector<int>& from = p_[static_cast<std::size_t>(source)];
+    std::vector<int>& to = p_[static_cast<std::size_t>(target)];
+    if (from.empty()) throw std::invalid_argument("there is no disc to move");
+    int disc = from.back();
+    if (!to.empty() && to.back() < disc) throw std::invalid_argument("a disc may not go on a smaller one");
+    from.pop_back();
+    to.push_back(disc);
+    t_->emit("pegs.move", {{"id", id_}, {"from", source}, {"to", target}}, at);
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::vector<std::vector<int>> p_;
 };
 
 // A string of printable ASCII characters, drawn as a row of tiles.
@@ -979,6 +1022,9 @@ inline TracedNodes Tracer::nodes(std::string id, std::string_view layout, Where 
 }
 inline TracedPlane Tracer::plane(std::string id, const Json& spec, Where at) {
   return TracedPlane(*this, std::move(id), spec, at);
+}
+inline TracedPegs Tracer::pegs(std::string id, const std::vector<std::string>& names, int discs, Where at) {
+  return TracedPegs(*this, std::move(id), names, discs, at);
 }
 inline TracedText Tracer::text(std::string id, std::string text, Where at) {
   return TracedText(*this, std::move(id), std::move(text), at);

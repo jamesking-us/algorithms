@@ -98,6 +98,11 @@ public final class Tracer {
         return new TracedPlane(this, id, spec);
     }
 
+    /** Pegs with discs of sizes 1 to {@code discs} stacked on the first, largest at the bottom. */
+    public TracedPegs pegs(String id, List<String> names, int discs) {
+        return new TracedPegs(this, id, names, discs);
+    }
+
     /** A string, drawn as a row of character tiles. */
     public TracedText text(String id, String text) {
         return new TracedText(this, id, text);

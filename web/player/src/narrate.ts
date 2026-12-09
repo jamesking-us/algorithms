@@ -4,6 +4,7 @@ import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type Gr
 import { findNode, nodeText, type NodesState } from './nodes';
 import { layerName, type NetState } from './net';
 import { findPoint, formatNumber, type PlaneState } from './plane';
+import type { PegsState } from './pegs';
 import { quote, type TextState } from './text';
 import type { TraceEvent } from './trace';
 
@@ -152,6 +153,14 @@ export function describe(e: TraceEvent, before: State, after: State): string {
         : `The ${e.name} is positions ${e.lo} to ${e.hi}`;
     case 'array.pointer':
       return e.i < 0 ? `Drop pointer ${e.name}` : `Move ${e.name} to position ${e.i}`;
+
+    case 'pegs.new':
+      return `Start with ${e.discs} disc${e.discs === 1 ? '' : 's'} on peg ${e.pegs[0]}`;
+    case 'pegs.move': {
+      const pegs = s as PegsState;
+      const to = pegs.pegs[e.to];
+      return `Move disc ${to[to.length - 1]} from ${pegs.names[e.from]} to ${pegs.names[e.to]}`;
+    }
 
     case 'text.new':
       return e.text.length === 0 ? `Start with ${e.id} empty` : `Start with ${e.id}: ${e.text}`;

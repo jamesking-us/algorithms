@@ -4,6 +4,7 @@
 // "at step k" is the result of applying the first k events; step 0 is before anything ran.
 
 import { applyNet, emptyNet, type NetState } from './net';
+import { applyPegs, emptyPegs, type PegsState } from './pegs';
 import { applyText, emptyText, type TextState } from './text';
 import { applyNodes, emptyNodes, type NodesState } from './nodes';
 import { applyPlane, applyPlot, emptyPlane, emptyPlot, type PlaneState, type PlotState } from './plane';
@@ -12,6 +13,7 @@ import type { TraceEvent } from './trace';
 export type { LinkedNode, NodesState } from './nodes';
 export type { PlaneState, PlotState } from './plane';
 export type { NetState } from './net';
+export type { PegsState } from './pegs';
 export type { TextState } from './text';
 
 export interface Item {
@@ -101,7 +103,8 @@ export interface BucketsState {
 }
 
 export type Structure =
-  | ArrayState | BucketsState | GraphState | GridState | NetState | NodesState | PlaneState | PlotState | SeqState | TextState;
+  | ArrayState | BucketsState | GraphState | GridState | NetState | NodesState | PegsState | PlaneState | PlotState | SeqState
+  | TextState;
 
 export interface Frame {
   name: string;
@@ -129,6 +132,7 @@ export const COUNTER_LABELS: Record<string, string> = {
   probes: 'Buckets examined',
   evaluations: 'Evaluations',
   shifts: 'Shifts',
+  moves: 'Moves',
   allocations: 'Nodes created',
   links: 'Links changed',
   frees: 'Nodes freed',
@@ -328,6 +332,11 @@ export function apply(state: State, e: TraceEvent): void {
       state.structures[e.id] = emptyNodes(e.id, e.layout);
       break;
 
+    case 'pegs.new':
+      state.order.push(e.id);
+      state.structures[e.id] = emptyPegs(e);
+      break;
+
     case 'text.new':
       state.order.push(e.id);
       state.structures[e.id] = emptyText(e.id, e.text);
@@ -400,6 +409,9 @@ export function apply(state: State, e: TraceEvent): void {
         applyNet(s, e);
       } else if (s?.kind === 'text') {
         const counter = applyText(s, e);
+        if (counter) count(state, counter);
+      } else if (s?.kind === 'pegs') {
+        const counter = applyPegs(s, e);
         if (counter) count(state, counter);
       }
       break;

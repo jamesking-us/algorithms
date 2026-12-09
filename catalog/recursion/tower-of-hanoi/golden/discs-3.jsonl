@@ -1,0 +1,23 @@
+{"trace": 1, "topic": "recursion/tower-of-hanoi", "input": "discs-3"}
+{"op": "pegs.new", "id": "towers", "pegs": ["A", "B", "C"], "discs": 3}
+{"op": "call", "name": "hanoi", "args": {"discs": 3, "source": "A", "target": "C"}}
+{"op": "call", "name": "hanoi", "args": {"discs": 2, "source": "A", "target": "B"}}
+{"op": "call", "name": "hanoi", "args": {"discs": 1, "source": "A", "target": "C"}}
+{"op": "pegs.move", "id": "towers", "from": 0, "to": 2}
+{"op": "return"}
+{"op": "pegs.move", "id": "towers", "from": 0, "to": 1}
+{"op": "call", "name": "hanoi", "args": {"discs": 1, "source": "C", "target": "B"}}
+{"op": "pegs.move", "id": "towers", "from": 2, "to": 1}
+{"op": "return"}
+{"op": "return"}
+{"op": "pegs.move", "id": "towers", "from": 0, "to": 2}
+{"op": "call", "name": "hanoi", "args": {"discs": 2, "source": "B", "target": "C"}}
+{"op": "call", "name": "hanoi", "args": {"discs": 1, "source": "B", "target": "A"}}
+{"op": "pegs.move", "id": "towers", "from": 1, "to": 0}
+{"op": "return"}
+{"op": "pegs.move", "id": "towers", "from": 1, "to": 2}
+{"op": "call", "name": "hanoi", "args": {"discs": 1, "source": "A", "target": "C"}}
+{"op": "pegs.move", "id": "towers", "from": 0, "to": 2}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}

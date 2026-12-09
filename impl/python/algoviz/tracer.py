@@ -75,6 +75,10 @@ class Tracer:
         """Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max."""
         return TracedPlane(self, id, spec)
 
+    def pegs(self, id: str, names: list[str], discs: int) -> "TracedPegs":
+        """Pegs with `discs` discs of sizes 1 to `discs` stacked on the first, largest at the bottom."""
+        return TracedPegs(self, id, names, discs)
+
     def text(self, id: str, text: str) -> "TracedText":
         """A string, drawn as a row of character tiles."""
         return TracedText(self, id, text)
@@ -403,6 +407,39 @@ class TracedNodes:
     def drop(self, name: str) -> None:
         """Stop showing a named reference."""
         self._emit("nodes.drop", name=name)
+
+
+class TracedPegs:
+    """Pegs holding discs of different sizes, as in the Tower of Hanoi."""
+
+    def __init__(self, tracer: Tracer, id: str, names: list[str], discs: int) -> None:
+        self._t = tracer
+        self._id = id
+        self._p: list[list[int]] = [list(range(discs, 0, -1))] + [[] for _ in names[1:]]
+        tracer.emit("pegs.new", id=id, pegs=list(names), discs=discs)
+
+    def count(self) -> int:
+        """The number of pegs."""
+        return len(self._p)
+
+    def height(self, peg: int) -> int:
+        """The number of discs on a peg."""
+        return len(self._p[peg])
+
+    def top(self, peg: int) -> int:
+        """The size of the top disc on a peg, or 0 if the peg is empty."""
+        return self._p[peg][-1] if self._p[peg] else 0
+
+    def move(self, source: int, target: int) -> None:
+        """Move the top disc of one peg to the top of another. A disc may not go on a smaller one."""
+        if not self._p[source]:
+            raise ValueError("there is no disc to move")
+        disc = self._p[source][-1]
+        if self._p[target] and self._p[target][-1] < disc:
+            raise ValueError("a disc may not go on a smaller one")
+        self._p[source].pop()
+        self._p[target].append(disc)
+        self._t.emit("pegs.move", id=self._id, **{"from": source, "to": target})
 
 
 class TracedText:
