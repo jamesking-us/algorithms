@@ -60,6 +60,9 @@ export class Tray {
 
     if (hasCalls) {
       const { root: element, body } = panel('Call stack', 'ap-panel-stack');
+      const depth = document.createElement('span');
+      depth.className = 'ap-hint';
+      element.querySelector('h3')!.append(depth);
       root.append(element);
       this.updaters.push((state) => {
         const frames = state.stack.map((frame, depth) => ({
@@ -68,6 +71,9 @@ export class Tray {
         }));
         reconcile(body, frames, 'ap-frame');
         body.classList.toggle('ap-empty', frames.length === 0);
+        depth.textContent = frames.length > 1 ? `${frames.length} deep` : '';
+        // The newest call is drawn on top. Keep it in view however deep the stack gets.
+        body.scrollTop = -body.scrollHeight;
       });
     }
 

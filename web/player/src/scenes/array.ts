@@ -114,8 +114,9 @@ export class ArrayView implements SceneView {
   }
 
   private barHeight(a: ArrayState, value: number): number {
+    // Equal values share one height: none at all if they are all zero, half otherwise.
     const span = a.max - a.min;
-    const t = span > 0 ? (value - a.min) / span : 0.5;
+    const t = span > 0 ? (value - a.min) / span : value === 0 ? 0 : 0.5;
     return 0.5 + t * (this.tallest - 0.5);
   }
 
