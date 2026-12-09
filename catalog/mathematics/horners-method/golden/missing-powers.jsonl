@@ -1,0 +1,53 @@
+{"trace": 1, "topic": "mathematics/horners-method", "input": "missing-powers"}
+{"op": "array.new", "id": "coefficients", "values": [1, 0, 0, -3, 0, 1]}
+{"op": "grid.new", "id": "division", "rows": 2, "cols": 6, "walls": [], "values": null, "row_labels": ["carried × -2", "running value"], "col_labels": ["x^5", "x^4", "x^3", "x^2", "x", "1"]}
+{"op": "var", "name": "x", "value": -2}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 0}
+{"op": "array.get", "id": "coefficients", "i": 0}
+{"op": "grid.set", "id": "division", "r": 1, "c": 0, "value": 1}
+{"op": "array.mark", "id": "coefficients", "i": 0, "state": "done"}
+{"op": "var", "name": "value", "value": 1}
+{"op": "var", "name": "multiplications", "value": 0}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 1}
+{"op": "grid.set", "id": "division", "r": 0, "c": 1, "value": -2}
+{"op": "array.get", "id": "coefficients", "i": 1}
+{"op": "grid.set", "id": "division", "r": 1, "c": 1, "value": -2}
+{"op": "array.mark", "id": "coefficients", "i": 1, "state": "done"}
+{"op": "var", "name": "value", "value": -2}
+{"op": "var", "name": "multiplications", "value": 1}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 2}
+{"op": "grid.set", "id": "division", "r": 0, "c": 2, "value": 4}
+{"op": "array.get", "id": "coefficients", "i": 2}
+{"op": "grid.set", "id": "division", "r": 1, "c": 2, "value": 4}
+{"op": "array.mark", "id": "coefficients", "i": 2, "state": "done"}
+{"op": "var", "name": "value", "value": 4}
+{"op": "var", "name": "multiplications", "value": 2}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 3}
+{"op": "grid.set", "id": "division", "r": 0, "c": 3, "value": -8}
+{"op": "array.get", "id": "coefficients", "i": 3}
+{"op": "grid.set", "id": "division", "r": 1, "c": 3, "value": -11}
+{"op": "array.mark", "id": "coefficients", "i": 3, "state": "done"}
+{"op": "var", "name": "value", "value": -11}
+{"op": "var", "name": "multiplications", "value": 3}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 4}
+{"op": "grid.set", "id": "division", "r": 0, "c": 4, "value": 22}
+{"op": "array.get", "id": "coefficients", "i": 4}
+{"op": "grid.set", "id": "division", "r": 1, "c": 4, "value": 22}
+{"op": "array.mark", "id": "coefficients", "i": 4, "state": "done"}
+{"op": "var", "name": "value", "value": 22}
+{"op": "var", "name": "multiplications", "value": 4}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 5}
+{"op": "grid.set", "id": "division", "r": 0, "c": 5, "value": -44}
+{"op": "array.get", "id": "coefficients", "i": 5}
+{"op": "grid.set", "id": "division", "r": 1, "c": 5, "value": -43}
+{"op": "array.mark", "id": "coefficients", "i": 5, "state": "done"}
+{"op": "var", "name": "value", "value": -43}
+{"op": "var", "name": "multiplications", "value": 5}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": -1}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 5, "state": "target"}
+{"op": "note", "text": "p(-2) = -43. It is also the remainder when p is divided by x + 2; the other running values are the quotient"}

@@ -1,0 +1,89 @@
+{"trace": 1, "topic": "mathematics/secant-method", "input": "wallis-cubic"}
+{"op": "plane.new", "id": "curve", "x_min": 1.75, "x_max": 3.25, "y_min": -3.0, "y_max": 23.0, "x_label": "x", "y_label": "f(x)"}
+{"op": "plane.path", "id": "curve", "name": "curve", "points": [[1.75, -3.140625], [1.78125, -2.910858154296875], [1.8125, -2.670654296875], [1.84375, -2.419830322265625], [1.875, -2.158203125], [1.90625, -1.885589599609375], [1.9375, -1.601806640625], [1.96875, -1.306671142578125], [2.0, -1.0], [2.03125, -0.681610107421875], [2.0625, -0.351318359375], [2.09375, -0.008941650390625], [2.125, 0.345703125], [2.15625, 0.712799072265625], [2.1875, 1.092529296875], [2.21875, 1.485076904296875], [2.25, 1.890625], [2.28125, 2.309356689453125], [2.3125, 2.741455078125], [2.34375, 3.187103271484375], [2.375, 3.646484375], [2.40625, 4.119781494140625], [2.4375, 4.607177734375], [2.46875, 5.108856201171875], [2.5, 5.625], [2.53125, 6.155792236328125], [2.5625, 6.701416015625], [2.59375, 7.262054443359375], [2.625, 7.837890625], [2.65625, 8.429107666015625], [2.6875, 9.035888671875], [2.71875, 9.658416748046875], [2.75, 10.296875], [2.78125, 10.951446533203125], [2.8125, 11.622314453125], [2.84375, 12.309661865234375], [2.875, 13.013671875], [2.90625, 13.734527587890625], [2.9375, 14.472412109375], [2.96875, 15.227508544921875], [3.0, 16.0], [3.03125, 16.790069580078125], [3.0625, 17.597900390625], [3.09375, 18.423675537109375], [3.125, 19.267578125], [3.15625, 20.129791259765625], [3.1875, 21.010498046875], [3.21875, 21.909881591796875], [3.25, 22.828125]], "closed": false, "state": null}
+{"op": "plane.path", "id": "curve", "name": "axis", "points": [[1.75, 0.0], [3.25, 0.0]], "closed": false, "state": null}
+{"op": "plot.new", "id": "accuracy", "series": ["secant", "bisection"], "x_label": "evaluations of f", "y_label": "log10 |f(x)|"}
+{"op": "plane.add", "id": "curve", "point": 0, "x": 2.0, "y": -1.0, "label": "x0", "shape": "dot"}
+{"op": "plane.add", "id": "curve", "point": 1, "x": 3.0, "y": 16.0, "label": "x1", "shape": "dot"}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 1, "y": 0.0}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 2, "y": 1.2041199826559246}
+{"op": "plane.path", "id": "curve", "name": "secant", "points": [[2.0, -1.0], [3.0, 16.0], [2.0588235294117645, 0.0]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "curve", "points": [0], "state": "visited"}
+{"op": "plane.add", "id": "curve", "point": 2, "x": 2.0588235294117645, "y": -0.39079991858335283, "label": "x2", "shape": "dot"}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 3, "y": -0.40804553543126926}
+{"op": "var", "name": "x", "value": 2.0588235294117645}
+{"op": "var", "name": "f(x)", "value": -0.39079991858335283}
+{"op": "plane.path", "id": "curve", "name": "secant", "points": [[3.0, 16.0], [2.0588235294117645, -0.39079991858335283], [2.081263659845023, 0.0]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "curve", "points": [1], "state": "visited"}
+{"op": "plane.add", "id": "curve", "point": 3, "x": 2.081263659845023, "y": -0.14720405955375337, "label": "x3", "shape": "dot"}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 4, "y": -0.8320802129775722}
+{"op": "var", "name": "x", "value": 2.081263659845023}
+{"op": "var", "name": "f(x)", "value": -0.14720405955375337}
+{"op": "plane.path", "id": "curve", "name": "secant", "points": [[2.0588235294117645, -0.39079991858335283], [2.081263659845023, -0.14720405955375337], [2.0948241460940524, 0.0]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "curve", "points": [2], "state": "visited"}
+{"op": "plane.add", "id": "curve", "point": 4, "x": 2.0948241460940524, "y": 0.003043795598889787, "label": "x4", "shape": "dot"}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 5, "y": -2.516584515257182}
+{"op": "var", "name": "x", "value": 2.0948241460940524}
+{"op": "var", "name": "f(x)", "value": 0.003043795598889787}
+{"op": "plane.path", "id": "curve", "name": "secant", "points": [[2.081263659845023, -0.14720405955375337], [2.0948241460940524, 0.003043795598889787], [2.0945494310352473, 0.0]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "curve", "points": [3], "state": "visited"}
+{"op": "plane.add", "id": "curve", "point": 5, "x": 2.0945494310352473, "y": -2.2886580653747046e-05, "label": "x5", "shape": "dot"}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 6, "y": -4.640419087803243}
+{"op": "var", "name": "x", "value": 2.0945494310352473}
+{"op": "var", "name": "f(x)", "value": -2.2886580653747046e-05}
+{"op": "plane.path", "id": "curve", "name": "secant", "points": [[2.0948241460940524, 0.003043795598889787], [2.0945494310352473, -2.2886580653747046e-05], [2.094551481227599, 0.0]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "curve", "points": [4], "state": "visited"}
+{"op": "plane.add", "id": "curve", "point": 6, "x": 2.094551481227599, "y": -3.512811375117053e-09, "label": "x6", "shape": "dot"}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 7, "y": -8.454345169577499}
+{"op": "var", "name": "x", "value": 2.094551481227599}
+{"op": "var", "name": "f(x)", "value": -3.512811375117053e-09}
+{"op": "plane.path", "id": "curve", "name": "secant", "points": [[2.0945494310352473, -2.2886580653747046e-05], [2.094551481227599, -3.512811375117053e-09], [2.094551481542327, 0.0]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "curve", "points": [5], "state": "visited"}
+{"op": "plane.add", "id": "curve", "point": 7, "x": 2.094551481542327, "y": 3.552713678800501e-15, "label": "x7", "shape": "dot"}
+{"op": "plot.add", "id": "accuracy", "series": "secant", "x": 8, "y": -14.449439791871095}
+{"op": "var", "name": "x", "value": 2.094551481542327}
+{"op": "var", "name": "f(x)", "value": 3.552713678800501e-15}
+{"op": "plane.mark", "id": "curve", "points": [7], "state": "path"}
+{"op": "note", "text": "For comparison, bisection on the same function, starting from the same two points"}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 1, "y": 0.0}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 2, "y": 1.2041199826559246}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 3, "y": 0.7501225267834001}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 4, "y": 0.27660539633256287}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 5, "y": -0.46129669461402406}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 6, "y": -0.4542991540311691}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 7, "y": -2.0485823146056084}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 8, "y": -0.7777107910902691}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 9, "y": -1.1047860334967312}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 10, "y": -1.4594918184009373}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 11, "y": -1.890680279104935}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 12, "y": -2.7089981398475653}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 13, "y": -2.4565342807251676}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 14, "y": -3.1130722626763565}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 15, "y": -3.227903808631639}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 16, "y": -4.047863240598391}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 17, "y": -3.600225682151021}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 18, "y": -4.092882897670301}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 19, "y": -5.355554740076731}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 20, "y": -4.4183061635443375}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 21, "y": -4.772661040782126}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 22, "y": -5.205211624507872}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 23, "y": -6.039948224421987}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 24, "y": -5.757216537831245}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 25, "y": -6.378379758513575}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 26, "y": -6.607573900265694}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 27, "y": -7.066559460978913}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 28, "y": -7.094055150006306}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 29, "y": -8.579784694733613}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 30, "y": -7.409514586830521}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 31, "y": -7.740926624584531}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 32, "y": -8.109952227114123}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 33, "y": -8.590764267675253}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 34, "y": -10.483485902769033}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 35, "y": -8.897390003531287}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 36, "y": -9.209832535826456}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 37, "y": -9.534630058575766}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 38, "y": -9.887492120454}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 39, "y": -10.315501899107266}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 40, "y": -11.110386056161957}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 41, "y": -10.90148058128391}
+{"op": "plot.add", "id": "accuracy", "series": "bisection", "x": 42, "y": -11.620779895335776}

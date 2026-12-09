@@ -1,0 +1,37 @@
+{"trace": 1, "topic": "mathematics/horners-method", "input": "root"}
+{"op": "array.new", "id": "coefficients", "values": [1, -6, 11, -6]}
+{"op": "grid.new", "id": "division", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["carried × 2", "running value"], "col_labels": ["x^3", "x^2", "x", "1"]}
+{"op": "var", "name": "x", "value": 2}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 0}
+{"op": "array.get", "id": "coefficients", "i": 0}
+{"op": "grid.set", "id": "division", "r": 1, "c": 0, "value": 1}
+{"op": "array.mark", "id": "coefficients", "i": 0, "state": "done"}
+{"op": "var", "name": "value", "value": 1}
+{"op": "var", "name": "multiplications", "value": 0}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 1}
+{"op": "grid.set", "id": "division", "r": 0, "c": 1, "value": 2}
+{"op": "array.get", "id": "coefficients", "i": 1}
+{"op": "grid.set", "id": "division", "r": 1, "c": 1, "value": -4}
+{"op": "array.mark", "id": "coefficients", "i": 1, "state": "done"}
+{"op": "var", "name": "value", "value": -4}
+{"op": "var", "name": "multiplications", "value": 1}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 2}
+{"op": "grid.set", "id": "division", "r": 0, "c": 2, "value": -8}
+{"op": "array.get", "id": "coefficients", "i": 2}
+{"op": "grid.set", "id": "division", "r": 1, "c": 2, "value": 3}
+{"op": "array.mark", "id": "coefficients", "i": 2, "state": "done"}
+{"op": "var", "name": "value", "value": 3}
+{"op": "var", "name": "multiplications", "value": 2}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": 3}
+{"op": "grid.set", "id": "division", "r": 0, "c": 3, "value": 6}
+{"op": "array.get", "id": "coefficients", "i": 3}
+{"op": "grid.set", "id": "division", "r": 1, "c": 3, "value": 0}
+{"op": "array.mark", "id": "coefficients", "i": 3, "state": "done"}
+{"op": "var", "name": "value", "value": 0}
+{"op": "var", "name": "multiplications", "value": 3}
+{"op": "array.pointer", "id": "coefficients", "name": "next", "i": -1}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "division", "r": 1, "c": 3, "state": "target"}
+{"op": "note", "text": "p(2) = 0, so x − 2 divides p exactly: the other running values are the quotient's coefficients"}
