@@ -54,15 +54,18 @@ export class GridView implements SceneView {
       }
     }
     final.rowLabels?.forEach((text, r) => this.header(text, -1, r));
-    final.colLabels?.forEach((text, c) => this.header(text, c, -1));
+    // Column headings are all set at the size the longest of them needs to stay over its own column.
+    const widest = Math.max(1, ...(final.colLabels ?? []).map((text) => text.length));
+    final.colLabels?.forEach((text, c) => this.header(text, c, -1).element.style.setProperty('--fit', String(Math.min(1, 3.2 / widest))));
   }
 
-  private header(text: string, c: number, r: number): void {
+  private header(text: string, c: number, r: number): CSS2DObject {
     // A row heading ends just before its first cell, however long it is; a column heading sits over its column.
     const object = label(c < 0 ? 'ap-header ap-end' : 'ap-header', text);
     object.position.set(c < 0 ? this.x(0) - 0.64 : this.x(c), this.y(r) + (r < 0 ? 0.05 : 0), 0);
     this.group.add(object);
     this.headers.push(object);
+    return object;
   }
 
   private get margin(): number {
@@ -130,7 +133,10 @@ export class GridView implements SceneView {
         this.group.add(cell.value);
       }
       if (cell.value) {
-        setText(cell.value, value === null ? '' : String(value));
+        const text = value === null ? '' : String(value);
+        setText(cell.value, text);
+        // A number of four or more characters is set smaller so that it stays inside its tile.
+        cell.value.element.style.setProperty('--fit', String(Math.min(1, 3.1 / text.length)));
         cell.value.element.dataset.state = mark ?? '';
       }
     });

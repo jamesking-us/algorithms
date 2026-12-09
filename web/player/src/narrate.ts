@@ -21,9 +21,16 @@ export function nodeName(state: State, of: string | null, value: number): string
 }
 
 /** A grid cell by its labels where the grid has them, otherwise by row and column. */
+/** Headings name a row or column only if no two are alike and none is blank; otherwise its number does. */
+function distinct(labels: string[]): boolean {
+  return labels.every((text) => text.trim() !== '') && new Set(labels).size === labels.length;
+}
+
 function cellName(g: GridState, r: number, c: number): string {
-  if (g.rowLabels && g.colLabels) return `${g.id}[${r}][${c}]`;
-  return `cell (${r}, ${c})`;
+  if (!g.rowLabels || !g.colLabels) return `cell (${r}, ${c})`;
+  const row = distinct(g.rowLabels) ? g.rowLabels[r] : r;
+  const col = distinct(g.colLabels) ? g.colLabels[c] : c;
+  return `${g.id}[${row}][${col}]`;
 }
 
 const CELL_PHRASES: Record<string, (name: string) => string> = {
