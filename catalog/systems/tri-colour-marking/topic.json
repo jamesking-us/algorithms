@@ -1,0 +1,37 @@
+{
+  "id": "systems/tri-colour-marking",
+  "title": "Tri-colour incremental marking",
+  "module": "O",
+  "tier": 3,
+  "summary": "Mark incrementally with white, grey and black objects while the program keeps running, and use a write barrier so that the program cannot hide a white object behind a black one.",
+  "complexity": {
+    "best": "O(L + P)",
+    "average": "O(L + P + W)",
+    "worst": "O(L + P + W)",
+    "space": "O(L)"
+  },
+  "inputs": [
+    {
+      "id": "incremental",
+      "title": "No writes: marking two objects per increment, then sweeping the white ones"
+    },
+    {
+      "id": "lost-object",
+      "title": "No barrier: a write hides D behind black A, and D is freed while still in use"
+    },
+    {
+      "id": "insertion-barrier",
+      "title": "Dijkstra's insertion barrier greys D the moment A points to it"
+    },
+    {
+      "id": "deletion-barrier",
+      "title": "Yuasa's deletion barrier greys D when the pointer from B is deleted"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/tri_colour_marking.py",
+    "cpp": "impl/cpp/topics/systems/tri_colour_marking.cpp",
+    "csharp": "impl/csharp/Topics/Systems/TriColourMarking.cs",
+    "java": "impl/java/src/main/java/topics/systems/TriColourMarking.java"
+  }
+}

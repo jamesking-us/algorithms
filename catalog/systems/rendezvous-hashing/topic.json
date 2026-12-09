@@ -1,0 +1,37 @@
+{
+  "id": "systems/rendezvous-hashing",
+  "title": "Rendezvous hashing",
+  "module": "O",
+  "tier": 3,
+  "summary": "Score every key against every server with a hash of the pair; a key belongs to its highest-scoring server, so a server that leaves or joins moves only the keys it loses or wins.",
+  "complexity": {
+    "best": "O(s)",
+    "average": "O(s) per lookup",
+    "worst": "O(s) per lookup",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "place-keys",
+      "title": "Eight keys scored on four servers: each goes to its highest score"
+    },
+    {
+      "id": "server-leaves",
+      "title": "A leaves: only its two keys move, each to its runner-up"
+    },
+    {
+      "id": "server-joins",
+      "title": "E joins: it takes only the keys on which it scores highest"
+    },
+    {
+      "id": "leave-and-return",
+      "title": "C leaves and comes back: its key returns, and nothing else moves"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/rendezvous_hashing.py",
+    "cpp": "impl/cpp/topics/systems/rendezvous_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Systems/RendezvousHashing.cs",
+    "java": "impl/java/src/main/java/topics/systems/RendezvousHashing.java"
+  }
+}

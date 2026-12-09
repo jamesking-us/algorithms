@@ -1,0 +1,37 @@
+{
+  "id": "systems/copying-collector",
+  "title": "Copying collector (Cheney)",
+  "module": "O",
+  "tier": 3,
+  "summary": "Copy the objects the roots reach into an empty to-space, then scan to-space copying what they refer to, leaving forwarding addresses behind; from-space is then free as a whole.",
+  "complexity": {
+    "best": "O(L)",
+    "average": "O(L)",
+    "worst": "O(L)",
+    "space": "O(H)"
+  },
+  "inputs": [
+    {
+      "id": "tree",
+      "title": "A small tree with garbage between its objects: the live ones end up side by side"
+    },
+    {
+      "id": "shared-and-cycle",
+      "title": "A shared object and a cycle: forwarding addresses stop a second copy"
+    },
+    {
+      "id": "mostly-garbage",
+      "title": "Two live objects among eight: the work depends only on what is live"
+    },
+    {
+      "id": "list-in-reverse",
+      "title": "A list laid out backwards: copying puts it in order"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/copying_collector.py",
+    "cpp": "impl/cpp/topics/systems/copying_collector.cpp",
+    "csharp": "impl/csharp/Topics/Systems/CopyingCollector.cs",
+    "java": "impl/java/src/main/java/topics/systems/CopyingCollector.java"
+  }
+}

@@ -1,0 +1,48 @@
+{"trace": 1, "topic": "systems/reference-counting", "input": "cascade"}
+{"op": "legend", "state": "rejected", "name": "Leaked"}
+{"op": "nodes.new", "id": "heap", "layout": "tree"}
+{"op": "nodes.add", "id": "heap", "node": 0, "value": 0, "label": "A"}
+{"op": "nodes.note", "id": "heap", "node": 0, "text": "rc=1"}
+{"op": "nodes.pointer", "id": "heap", "name": "x", "node": 0}
+{"op": "nodes.add", "id": "heap", "node": 1, "value": 0, "label": "B"}
+{"op": "nodes.note", "id": "heap", "node": 1, "text": "rc=1"}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.add", "id": "heap", "node": 2, "value": 0, "label": "C"}
+{"op": "nodes.note", "id": "heap", "node": 2, "text": "rc=1"}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "right", "to": 2}
+{"op": "nodes.add", "id": "heap", "node": 3, "value": 0, "label": "D"}
+{"op": "nodes.note", "id": "heap", "node": 3, "text": "rc=1"}
+{"op": "nodes.link", "id": "heap", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.add", "id": "heap", "node": 4, "value": 0, "label": "E"}
+{"op": "nodes.note", "id": "heap", "node": 4, "text": "rc=1"}
+{"op": "nodes.link", "id": "heap", "node": 1, "field": "right", "to": 4}
+{"op": "nodes.note", "id": "heap", "node": 0, "text": "rc=2"}
+{"op": "nodes.pointer", "id": "heap", "name": "y", "node": 0}
+{"op": "nodes.pointer", "id": "heap", "name": "x", "node": null}
+{"op": "nodes.note", "id": "heap", "node": 0, "text": "rc=1"}
+{"op": "nodes.pointer", "id": "heap", "name": "y", "node": null}
+{"op": "nodes.note", "id": "heap", "node": 0, "text": "rc=0"}
+{"op": "call", "name": "free", "args": {"object": "A"}}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "left", "to": null}
+{"op": "nodes.note", "id": "heap", "node": 1, "text": "rc=0"}
+{"op": "call", "name": "free", "args": {"object": "B"}}
+{"op": "nodes.link", "id": "heap", "node": 1, "field": "left", "to": null}
+{"op": "nodes.note", "id": "heap", "node": 3, "text": "rc=0"}
+{"op": "call", "name": "free", "args": {"object": "D"}}
+{"op": "nodes.free", "id": "heap", "node": 3}
+{"op": "return"}
+{"op": "nodes.link", "id": "heap", "node": 1, "field": "right", "to": null}
+{"op": "nodes.note", "id": "heap", "node": 4, "text": "rc=0"}
+{"op": "call", "name": "free", "args": {"object": "E"}}
+{"op": "nodes.free", "id": "heap", "node": 4}
+{"op": "return"}
+{"op": "nodes.free", "id": "heap", "node": 1}
+{"op": "return"}
+{"op": "nodes.link", "id": "heap", "node": 0, "field": "right", "to": null}
+{"op": "nodes.note", "id": "heap", "node": 2, "text": "rc=0"}
+{"op": "call", "name": "free", "args": {"object": "C"}}
+{"op": "nodes.free", "id": "heap", "node": 2}
+{"op": "return"}
+{"op": "nodes.free", "id": "heap", "node": 0}
+{"op": "return"}
+{"op": "var", "name": "leaked", "value": 0}

@@ -1,0 +1,37 @@
+{
+  "id": "systems/reference-counting",
+  "title": "Reference counting",
+  "module": "O",
+  "tier": 2,
+  "summary": "Each object counts the references to it and is freed the moment its count falls to 0, which releases what it refers to in turn; a cycle keeps its own counts up and leaks.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) per pointer write",
+    "worst": "O(n) for one release",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "cascade",
+      "title": "Dropping the last reference to a tree frees the whole tree, one count at a time"
+    },
+    {
+      "id": "shared",
+      "title": "An object shared by two others lives until both let go of it"
+    },
+    {
+      "id": "cycle-leaks",
+      "title": "A cycle that no variable reaches: every count stays at 1 and nothing is freed"
+    },
+    {
+      "id": "weak-back-pointer",
+      "title": "A weak back-pointer is not counted, so the parent can still be freed"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/reference_counting.py",
+    "cpp": "impl/cpp/topics/systems/reference_counting.cpp",
+    "csharp": "impl/csharp/Topics/Systems/ReferenceCounting.cs",
+    "java": "impl/java/src/main/java/topics/systems/ReferenceCounting.java"
+  }
+}

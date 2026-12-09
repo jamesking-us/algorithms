@@ -1,0 +1,37 @@
+{
+  "id": "systems/mark-and-sweep",
+  "title": "Mark and sweep",
+  "module": "O",
+  "tier": 2,
+  "summary": "Mark every object reachable from the roots, then sweep the heap in address order and put every unmarked object on the free list.",
+  "complexity": {
+    "best": "O(H)",
+    "average": "O(L + P + H)",
+    "worst": "O(L + P + H)",
+    "space": "O(L)"
+  },
+  "inputs": [
+    {
+      "id": "typical",
+      "title": "Two roots, ten objects: four are unreachable, two of them in a cycle"
+    },
+    {
+      "id": "everything-live",
+      "title": "Shared objects and cycles everywhere: each is marked once and nothing is freed"
+    },
+    {
+      "id": "list-from-the-middle",
+      "title": "A list entered halfway: the first half points into live data but is garbage"
+    },
+    {
+      "id": "wide-fan-out",
+      "title": "One object points to eight: the mark stack holds all of them at once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/mark_and_sweep.py",
+    "cpp": "impl/cpp/topics/systems/mark_and_sweep.cpp",
+    "csharp": "impl/csharp/Topics/Systems/MarkAndSweep.cs",
+    "java": "impl/java/src/main/java/topics/systems/MarkAndSweep.java"
+  }
+}
