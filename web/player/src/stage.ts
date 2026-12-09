@@ -150,7 +150,7 @@ export class Stage {
     for (const view of this.views) view.setTheme(theme);
   }
 
-  /** Replace the views on stage. They are stacked top to bottom in the order given. */
+  /** Replace the views on stage. They are laid out in the order given. */
   setViews(views: SceneView[]): void {
     for (const view of this.views) {
       this.scene.remove(view.group);
@@ -164,20 +164,39 @@ export class Stage {
     this.layout();
   }
 
-  /** Stack the views and move the camera back until everything fits. */
+  /**
+   * Put the views in a column or a row, whichever lets them be drawn larger in the space
+   * there is, and move the camera back until everything fits.
+   */
   layout(): void {
     const sizes = this.views.map((view) => view.size());
-    const width = Math.max(1, ...sizes.map((s) => s.width));
-    const height = Math.max(1, sizes.reduce((sum, s) => sum + s.height, 0) + VIEW_GAP * Math.max(0, sizes.length - 1));
-    let top = height / 2;
-    this.views.forEach((view, k) => {
-      view.group.position.set(0, top - sizes[k].height / 2, 0);
-      top -= sizes[k].height + VIEW_GAP;
-    });
+    const gaps = VIEW_GAP * Math.max(0, sizes.length - 1);
+    const widest = Math.max(1, ...sizes.map((s) => s.width));
+    const tallest = Math.max(1, ...sizes.map((s) => s.height));
+    const column = { width: widest, height: Math.max(1, sizes.reduce((sum, s) => sum + s.height, 0) + gaps) };
+    const row = { width: Math.max(1, sizes.reduce((sum, s) => sum + s.width, 0) + gaps), height: tallest };
 
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const aspect = this.camera.aspect;
-    this.distance = Math.max(height / 2 / half, width / 2 / (half * aspect)) * 1.06;
+    const distanceFor = (box: { width: number; height: number }) =>
+      Math.max(box.height / 2 / half, box.width / 2 / (half * aspect));
+    // A row has to be clearly better: a column reads top to bottom, in the order things were made.
+    const inRow = sizes.length > 1 && distanceFor(row) < distanceFor(column) * 0.85;
+
+    if (inRow) {
+      let left = -row.width / 2;
+      this.views.forEach((view, k) => {
+        view.group.position.set(left + sizes[k].width / 2, 0, 0);
+        left += sizes[k].width + VIEW_GAP;
+      });
+    } else {
+      let top = column.height / 2;
+      this.views.forEach((view, k) => {
+        view.group.position.set(0, top - sizes[k].height / 2, 0);
+        top -= sizes[k].height + VIEW_GAP;
+      });
+    }
+    this.distance = distanceFor(inRow ? row : column) * 1.06;
 
     // The backdrop sits far behind everything and always fills the view.
     const far = this.distance * 3 + 50;
