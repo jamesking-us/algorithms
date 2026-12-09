@@ -324,6 +324,7 @@ class TracedGrid {
     }
     wall_.assign(static_cast<std::size_t>(rows_ * cols_), false);
     v_.assign(static_cast<std::size_t>(rows_ * cols_), 0);
+    real_.assign(static_cast<std::size_t>(rows_ * cols_), 0.0);
     Json::Array walls;
     for (int r = 0; r < rows_; ++r) {
       for (int c = 0; c < cols_; ++c) {
@@ -331,7 +332,10 @@ class TracedGrid {
           wall_[index(r, c)] = true;
           walls.push_back(Json(Json::Array{r, c}));
         }
-        if (!values.is_null() && !values[r][c].is_null()) v_[index(r, c)] = static_cast<int>(values[r][c].as_int());
+        if (!values.is_null() && !values[r][c].is_null()) {
+          v_[index(r, c)] = static_cast<int>(values[r][c].as_int());
+          real_[index(r, c)] = values[r][c].as_double();
+        }
       }
     }
     t_->emit("grid.new", {{"id", id_}, {"rows", rows_}, {"cols", cols_}, {"walls", Json(std::move(walls))},
@@ -411,6 +415,23 @@ class TracedGrid {
 
   void set(int r, int c, int value, Where at = Where::current()) {
     v_[index(r, c)] = value;
+    real_[index(r, c)] = value;
+    t_->emit("grid.set", {{"id", id_}, {"r", r}, {"c", c}, {"value", value}}, at);
+  }
+
+  // Read a cell that holds a real number.
+  double get_real(int r, int c, Where at = Where::current()) {
+    t_->emit("grid.get", {{"id", id_}, {"r", r}, {"c", c}}, at);
+    return real_[index(r, c)];
+  }
+
+  // The cell's real value, untraced.
+  double real_value(int r, int c) const { return real_[index(r, c)]; }
+
+  // Write a real number into a cell.
+  void set_real(int r, int c, double value, Where at = Where::current()) {
+    real_[index(r, c)] = value;
+    v_[index(r, c)] = static_cast<int>(value);
     t_->emit("grid.set", {{"id", id_}, {"r", r}, {"c", c}, {"value", value}}, at);
   }
 
@@ -432,6 +453,7 @@ class TracedGrid {
   int cols_ = 0;
   std::vector<bool> wall_;
   std::vector<int> v_;
+  std::vector<double> real_;
 };
 
 namespace detail {

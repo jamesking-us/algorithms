@@ -292,6 +292,7 @@ public sealed class TracedGrid
     private readonly string _id;
     private readonly bool[,] _wall;
     private readonly int[,] _v;
+    private readonly double[,] _real;
 
     internal TracedGrid(Tracer t, string id, JsonElement spec, int line)
     {
@@ -313,6 +314,7 @@ public sealed class TracedGrid
         }
         _wall = new bool[Rows, Cols];
         _v = new int[Rows, Cols];
+        _real = new double[Rows, Cols];
         var walls = new List<object?>();
         for (int r = 0; r < Rows; r++)
         {
@@ -323,7 +325,11 @@ public sealed class TracedGrid
                     _wall[r, c] = true;
                     walls.Add(new[] { r, c });
                 }
-                if (hasValues && values[r][c].ValueKind == JsonValueKind.Number) _v[r, c] = values[r][c].GetInt32();
+                if (hasValues && values[r][c].ValueKind == JsonValueKind.Number)
+                {
+                    _real[r, c] = values[r][c].GetDouble();
+                    _v[r, c] = values[r][c].TryGetInt32(out int whole) ? whole : (int)_real[r, c];
+                }
             }
         }
         Emit(line, walls, hasValues ? values : null, rowLabels, colLabels);
@@ -334,6 +340,7 @@ public sealed class TracedGrid
         (_t, _id, Rows, Cols) = (t, id, rowLabels.Count, colLabels.Count);
         _wall = new bool[Rows, Cols];
         _v = new int[Rows, Cols];
+        _real = new double[Rows, Cols];
         Emit(line, new List<object?>(), null, rowLabels, colLabels);
     }
 
@@ -386,6 +393,25 @@ public sealed class TracedGrid
     public void Set(int r, int c, int value, [CallerLineNumber] int line = 0)
     {
         _v[r, c] = value;
+        _real[r, c] = value;
+        _t.Emit("grid.set", line, ("id", _id), ("r", r), ("c", c), ("value", value));
+    }
+
+    /// <summary>Read a cell that holds a real number.</summary>
+    public double GetReal(int r, int c, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("grid.get", line, ("id", _id), ("r", r), ("c", c));
+        return _real[r, c];
+    }
+
+    /// <summary>The cell's real value, untraced.</summary>
+    public double RealValue(int r, int c) => _real[r, c];
+
+    /// <summary>Write a real number into a cell.</summary>
+    public void SetReal(int r, int c, double value, [CallerLineNumber] int line = 0)
+    {
+        _real[r, c] = value;
+        _v[r, c] = (int)value;
         _t.Emit("grid.set", line, ("id", _id), ("r", r), ("c", c), ("value", value));
     }
 

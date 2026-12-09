@@ -239,7 +239,7 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return `Read ${cellName(g, e.r, e.c)} = ${g.values[e.r * g.cols + e.c] ?? 'empty'}`;
     }
     case 'grid.set':
-      return `Set ${cellName(s as GridState, e.r, e.c)} to ${e.value}`;
+      return `Set ${cellName(s as GridState, e.r, e.c)} to ${formatNumber(e.value)}`;
     case 'grid.mark': {
       const name = cellName(s as GridState, e.r, e.c);
       const phrase = CELL_PHRASES[e.state];

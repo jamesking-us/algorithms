@@ -142,8 +142,11 @@ label; cells show nothing until they are set.
 | `g.set(r, c, value)` | a write | |
 | `g.mark(r, c, state)` | a persistent mark | |
 | `g.set_cell(cell, value)`, `g.mark_cell(cell, state)` | as `set` and `mark` | |
+| `g.get_real(r, c)`, `g.real_value(r, c)`, `g.set_real(r, c, value)` | as `get`, `value`, `set` | for cells that hold real numbers; the player shows four significant figures |
 
-C# uses properties `Rows`, `Cols`, `Size`; Java uses `isWall`, `setCell`, `markCell`. Pass
+C# uses properties `Rows`, `Cols`, `Size` and `GetReal`, `RealValue`, `SetReal`; Java uses `isWall`,
+`setCell`, `markCell`, `getReal`, `realValue`, `setReal`. A table's initial `values` may hold real
+numbers; read them with `get_real`. Pass
 `of="grid"` to a queue or priority queue of cell numbers and its panel shows `(r, c)`.
 
 ### Linked nodes

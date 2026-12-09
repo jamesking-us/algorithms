@@ -53,3 +53,22 @@ def test_disabled_tracer_still_works():
     a = Tracer.none().array("a", [2, 1])
     a.swap(0, 1)
     assert a.to_list() == [1, 2]
+
+
+def test_grid_cells_can_hold_real_numbers():
+    import io
+    import json
+
+    from algoviz import Tracer
+
+    out = io.StringIO()
+    t = Tracer(out)
+    g = t.grid("m", {"values": [[1, 2.5], [0, 0]], "row_labels": ["a", "b"], "col_labels": ["x", "y"]})
+    assert g.get_real(0, 1) == 2.5
+    g.set_real(1, 0, 1 / 3)
+    assert g.real_value(1, 0) == 1 / 3
+    g.set(1, 1, 4)
+    assert g.get_real(1, 1) == 4.0
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+    sets = [e for e in events if e["op"] == "grid.set"]
+    assert sets[0]["value"] == 1 / 3

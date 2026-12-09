@@ -13,6 +13,7 @@ public final class TracedGrid {
     private final int cols;
     private final boolean[][] wall;
     private final int[][] v;
+    private final double[][] real;
 
     TracedGrid(Tracer t, String id, Json spec) {
         this.t = t;
@@ -31,6 +32,7 @@ public final class TracedGrid {
         }
         wall = new boolean[rows][cols];
         v = new int[rows][cols];
+        real = new double[rows][cols];
         List<Object> walls = new ArrayList<>();
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -40,6 +42,7 @@ public final class TracedGrid {
                 }
                 if (!values.isNull() && !values.get(r).get(c).isNull()) {
                     v[r][c] = values.get(r).get(c).asInt();
+                    real[r][c] = values.get(r).get(c).asDouble();
                 }
             }
         }
@@ -54,6 +57,7 @@ public final class TracedGrid {
         cols = colLabels.size();
         wall = new boolean[rows][cols];
         v = new int[rows][cols];
+        real = new double[rows][cols];
         t.emit("grid.new", "id", id, "rows", rows, "cols", cols, "walls", List.of(), "values", null,
                 "row_labels", rowLabels, "col_labels", colLabels);
     }
@@ -127,6 +131,25 @@ public final class TracedGrid {
 
     public void set(int r, int c, int value) {
         v[r][c] = value;
+        real[r][c] = value;
+        t.emit("grid.set", "id", id, "r", r, "c", c, "value", value);
+    }
+
+    /** Read a cell that holds a real number. */
+    public double getReal(int r, int c) {
+        t.emit("grid.get", "id", id, "r", r, "c", c);
+        return real[r][c];
+    }
+
+    /** The cell's real value, untraced. */
+    public double realValue(int r, int c) {
+        return real[r][c];
+    }
+
+    /** Write a real number into a cell. */
+    public void setReal(int r, int c, double value) {
+        real[r][c] = value;
+        v[r][c] = (int) value;
         t.emit("grid.set", "id", id, "r", r, "c", c, "value", value);
     }
 

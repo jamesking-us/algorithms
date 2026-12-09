@@ -7,6 +7,7 @@ import type { GridState, Structure } from '../model';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
+import { formatNumber } from '../plane';
 import { label, removeLabel, setText } from './labels';
 
 const TILE = 0.92;
@@ -146,7 +147,7 @@ export class GridView implements SceneView {
         this.group.add(cell.value);
       }
       if (cell.value) {
-        const text = value === null ? '' : String(value);
+        const text = value === null ? '' : formatNumber(value);
         setText(cell.value, text);
         // A number of four or more characters is set smaller so that it stays inside its tile.
         cell.value.element.style.setProperty('--fit', String(Math.min(1, 3.1 / text.length)));

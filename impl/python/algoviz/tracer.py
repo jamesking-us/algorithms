@@ -258,7 +258,10 @@ class TracedGraph:
 
 
 class TracedGrid:
-    """A rectangle of integer cells, used as a map with walls or as a table."""
+    """A rectangle of cells, used as a map with walls or as a table.
+
+    Cells hold integers through `get` and `set`, and real numbers through `get_real` and `set_real`.
+    """
 
     def __init__(self, tracer: Tracer, id: str, spec: dict) -> None:
         self._t = tracer
@@ -328,6 +331,20 @@ class TracedGrid:
     def set(self, r: int, c: int, value: int) -> None:
         self._v[r][c] = value
         self._t.emit("grid.set", id=self._id, r=r, c=c, value=value)
+
+    def get_real(self, r: int, c: int) -> float:
+        """Read a cell that holds a real number."""
+        self._t.emit("grid.get", id=self._id, r=r, c=c)
+        return float(self._v[r][c])
+
+    def real_value(self, r: int, c: int) -> float:
+        """The cell's real value, untraced."""
+        return float(self._v[r][c])
+
+    def set_real(self, r: int, c: int, value: float) -> None:
+        """Write a real number into a cell."""
+        self._v[r][c] = float(value)
+        self._t.emit("grid.set", id=self._id, r=r, c=c, value=float(value))
 
     def mark(self, r: int, c: int, state: str) -> None:
         self._t.emit("grid.mark", id=self._id, r=r, c=c, state=state)
