@@ -25,3 +25,66 @@ def landscape_and_settings(prng: Prng) -> dict:
         "mutation_spread": [0.05, 0.5][prng.next_int(2)],
         "seed": prng.next_int(1_000_000),
     }
+
+
+@generator("optimization/hill-climbing")
+def climb_and_restarts(prng: Prng) -> dict:
+    """Starts anywhere, sometimes on an edge, with steps coarse enough that neighbours fall off the map."""
+    return {
+        "plane": UNIT_SQUARE,
+        "hills": random_hills(prng),
+        "start": [
+            [0.0, 1.0, prng.next_double(), prng.next_double()][prng.next_int(4)],
+            [0.0, 1.0, prng.next_double(), prng.next_double()][prng.next_int(4)],
+        ],
+        "step": [0.05, 0.11, 0.3][prng.next_int(3)],
+        "directions": [4, 8][prng.next_int(2)],
+        "restarts": prng.next_int(3),
+        "seed": prng.next_int(1_000_000),
+    }
+
+
+@generator("optimization/gradient-descent")
+def bowl_and_rate(prng: Prng) -> dict:
+    """Round and long bowls, some centred off the map, with rates from crawling to diverging and few steps."""
+    return {
+        "plane": {"x_min": -2, "x_max": 2, "y_min": -2, "y_max": 2},
+        "bowl": [
+            5.0 * prng.next_double() - 2.5, 5.0 * prng.next_double() - 2.5,
+            0.1 + 2.9 * prng.next_double(), 0.1 + 2.9 * prng.next_double(),
+        ],
+        "start": [4.0 * prng.next_double() - 2.0, 4.0 * prng.next_double() - 2.0],
+        "rate": [0.01, 0.1, 0.3, 0.6, 1.2][prng.next_int(5)],
+        "tolerance": [0.01, 0.5][prng.next_int(2)],
+        "max_steps": prng.next_int(26),
+    }
+
+
+@generator("optimization/simulated-annealing")
+def walk_and_schedule(prng: Prng) -> dict:
+    """Short walks, cold, warm and hot, with strides long enough that some proposals are held at the edge."""
+    return {
+        "plane": UNIT_SQUARE,
+        "hills": random_hills(prng),
+        "start": [prng.next_double(), prng.next_double()],
+        "spread": [0.05, 0.2, 0.8][prng.next_int(3)],
+        "temperature": [0.01, 0.3, 2.0][prng.next_int(3)],
+        "cooling": [0.5, 0.9, 1.0][prng.next_int(3)],
+        "steps": prng.next_int(31),
+        "seed": prng.next_int(1_000_000),
+    }
+
+
+@generator("optimization/particle-swarm")
+def swarm_and_pulls(prng: Prng) -> dict:
+    """Small swarms, down to a single particle, with pulls from none to violent so particles hit the edges."""
+    return {
+        "plane": UNIT_SQUARE,
+        "hills": random_hills(prng),
+        "particles": 1 + prng.next_int(8),
+        "iterations": prng.next_int(9),
+        "inertia": [0.0, 0.7, 1.1][prng.next_int(3)],
+        "cognitive": [0.0, 1.5, 2.5][prng.next_int(3)],
+        "social": [0.0, 1.5, 2.5][prng.next_int(3)],
+        "seed": prng.next_int(1_000_000),
+    }
