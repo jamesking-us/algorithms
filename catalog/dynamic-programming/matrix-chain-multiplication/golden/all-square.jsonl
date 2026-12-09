@@ -1,0 +1,40 @@
+{"trace": 1, "topic": "dynamic-programming/matrix-chain-multiplication", "input": "all-square"}
+{"op": "grid.new", "id": "dp", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["A 3x3", "B 3x3", "C 3x3", "D 3x3"], "col_labels": ["A", "B", "C", "D"]}
+{"op": "grid.set", "id": "dp", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "dp", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "dp", "r": 2, "c": 2, "value": 0}
+{"op": "grid.set", "id": "dp", "r": 3, "c": 3, "value": 0}
+{"op": "var", "name": "chain length", "value": 2}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 0}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 1}
+{"op": "grid.set", "id": "dp", "r": 0, "c": 1, "value": 27}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 1}
+{"op": "grid.get", "id": "dp", "r": 2, "c": 2}
+{"op": "grid.set", "id": "dp", "r": 1, "c": 2, "value": 27}
+{"op": "grid.get", "id": "dp", "r": 2, "c": 2}
+{"op": "grid.get", "id": "dp", "r": 3, "c": 3}
+{"op": "grid.set", "id": "dp", "r": 2, "c": 3, "value": 27}
+{"op": "var", "name": "chain length", "value": 3}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 0}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 2}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 1}
+{"op": "grid.get", "id": "dp", "r": 2, "c": 2}
+{"op": "grid.set", "id": "dp", "r": 0, "c": 2, "value": 54}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 1}
+{"op": "grid.get", "id": "dp", "r": 2, "c": 3}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 2}
+{"op": "grid.get", "id": "dp", "r": 3, "c": 3}
+{"op": "grid.set", "id": "dp", "r": 1, "c": 3, "value": 54}
+{"op": "var", "name": "chain length", "value": 4}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 0}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 3}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 1}
+{"op": "grid.get", "id": "dp", "r": 2, "c": 3}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 2}
+{"op": "grid.get", "id": "dp", "r": 3, "c": 3}
+{"op": "grid.set", "id": "dp", "r": 0, "c": 3, "value": 81}
+{"op": "var", "name": "cost", "value": 81}
+{"op": "grid.mark", "id": "dp", "r": 0, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "dp", "r": 1, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "dp", "r": 2, "c": 3, "state": "path"}
+{"op": "var", "name": "order", "value": "(A (B (C D)))"}

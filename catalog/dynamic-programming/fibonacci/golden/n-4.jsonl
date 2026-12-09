@@ -1,0 +1,73 @@
+{"trace": 1, "topic": "dynamic-programming/fibonacci", "input": "n-4"}
+{"op": "array.new", "id": "calls", "values": [0, 0, 0, 0, 0]}
+{"op": "call", "name": "fib", "args": {"n": 4}}
+{"op": "array.set", "id": "calls", "i": 4, "value": 1}
+{"op": "call", "name": "fib", "args": {"n": 3}}
+{"op": "array.set", "id": "calls", "i": 3, "value": 1}
+{"op": "call", "name": "fib", "args": {"n": 2}}
+{"op": "array.set", "id": "calls", "i": 2, "value": 1}
+{"op": "call", "name": "fib", "args": {"n": 1}}
+{"op": "array.set", "id": "calls", "i": 1, "value": 1}
+{"op": "return"}
+{"op": "call", "name": "fib", "args": {"n": 0}}
+{"op": "array.set", "id": "calls", "i": 0, "value": 1}
+{"op": "return"}
+{"op": "return"}
+{"op": "call", "name": "fib", "args": {"n": 1}}
+{"op": "array.set", "id": "calls", "i": 1, "value": 2}
+{"op": "return"}
+{"op": "return"}
+{"op": "call", "name": "fib", "args": {"n": 2}}
+{"op": "array.set", "id": "calls", "i": 2, "value": 2}
+{"op": "call", "name": "fib", "args": {"n": 1}}
+{"op": "array.set", "id": "calls", "i": 1, "value": 3}
+{"op": "return"}
+{"op": "call", "name": "fib", "args": {"n": 0}}
+{"op": "array.set", "id": "calls", "i": 0, "value": 2}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "note", "text": "Plain recursion is done. Next: the same recursion, but every answer is kept in a memo."}
+{"op": "array.new", "id": "memo", "values": [-1, -1, -1, -1, -1]}
+{"op": "call", "name": "fib_memo", "args": {"n": 4}}
+{"op": "array.get", "id": "memo", "i": 4}
+{"op": "call", "name": "fib_memo", "args": {"n": 3}}
+{"op": "array.get", "id": "memo", "i": 3}
+{"op": "call", "name": "fib_memo", "args": {"n": 2}}
+{"op": "array.get", "id": "memo", "i": 2}
+{"op": "call", "name": "fib_memo", "args": {"n": 1}}
+{"op": "array.get", "id": "memo", "i": 1}
+{"op": "array.set", "id": "memo", "i": 1, "value": 1}
+{"op": "return"}
+{"op": "call", "name": "fib_memo", "args": {"n": 0}}
+{"op": "array.get", "id": "memo", "i": 0}
+{"op": "array.set", "id": "memo", "i": 0, "value": 0}
+{"op": "return"}
+{"op": "array.set", "id": "memo", "i": 2, "value": 1}
+{"op": "return"}
+{"op": "call", "name": "fib_memo", "args": {"n": 1}}
+{"op": "array.get", "id": "memo", "i": 1}
+{"op": "return"}
+{"op": "array.set", "id": "memo", "i": 3, "value": 2}
+{"op": "return"}
+{"op": "call", "name": "fib_memo", "args": {"n": 2}}
+{"op": "array.get", "id": "memo", "i": 2}
+{"op": "return"}
+{"op": "array.set", "id": "memo", "i": 4, "value": 3}
+{"op": "return"}
+{"op": "note", "text": "Last: no recursion at all. Fill a table from the smallest subproblem up."}
+{"op": "array.new", "id": "table", "values": [0, 0, 0, 0, 0]}
+{"op": "array.set", "id": "table", "i": 0, "value": 0}
+{"op": "array.set", "id": "table", "i": 1, "value": 1}
+{"op": "array.get", "id": "table", "i": 1}
+{"op": "array.get", "id": "table", "i": 0}
+{"op": "array.set", "id": "table", "i": 2, "value": 1}
+{"op": "array.get", "id": "table", "i": 2}
+{"op": "array.get", "id": "table", "i": 1}
+{"op": "array.set", "id": "table", "i": 3, "value": 2}
+{"op": "array.get", "id": "table", "i": 3}
+{"op": "array.get", "id": "table", "i": 2}
+{"op": "array.set", "id": "table", "i": 4, "value": 3}
+{"op": "array.get", "id": "table", "i": 4}
+{"op": "array.mark", "id": "table", "i": 4, "state": "path"}
+{"op": "var", "name": "answer", "value": 3}
