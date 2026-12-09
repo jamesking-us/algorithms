@@ -136,3 +136,10 @@ suite('legend', () => {
     expect(describe(mark as unknown as TraceEvent, state, state)).toBe('Cell (1, 0): alive');
   });
 });
+
+suite('table cells', () => {
+  test('show real numbers briefly', async () => {
+    const { cellNumber } = await import('../src/scenes/grid');
+    expect([0.03875, 0.7784, 4.5, 12.345, 153.6, -0.25, 7].map(cellNumber)).toEqual(['.039', '.78', '4.5', '12.3', '154', '-.25', '7']);
+  });
+});

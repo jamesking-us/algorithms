@@ -7,7 +7,6 @@ import type { GridState, Structure } from '../model';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
-import { formatNumber } from '../plane';
 import { label, removeLabel, setText } from './labels';
 
 const TILE = 0.92;
@@ -147,7 +146,7 @@ export class GridView implements SceneView {
         this.group.add(cell.value);
       }
       if (cell.value) {
-        const text = value === null ? '' : formatNumber(value);
+        const text = value === null ? '' : cellNumber(value);
         setText(cell.value, text);
         // A number of four or more characters is set smaller so that it stays inside its tile.
         cell.value.element.style.setProperty('--fit', String(Math.min(1, 3.1 / text.length)));
@@ -183,4 +182,17 @@ export class GridView implements SceneView {
     for (const header of this.headers) removeLabel(header);
     this.box.dispose();
   }
+}
+
+/**
+ * A real number short enough to read inside a tile: two significant figures below 1, without
+ * the leading zero (.039, .78), three up to 100 (4.5, 12.3), whole numbers above. The caption
+ * gives it in full.
+ */
+export function cellNumber(value: number): string {
+  if (Number.isInteger(value)) return String(value);
+  const size = Math.abs(value);
+  if (size >= 100) return String(Math.round(value));
+  const text = String(parseFloat(value.toPrecision(size < 1 ? 2 : 3)));
+  return size < 1 ? text.replace(/^(-?)0\./, '$1.') : text;
 }
