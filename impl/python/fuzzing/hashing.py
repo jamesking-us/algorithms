@@ -66,3 +66,11 @@ def filter_operations(prng: Prng) -> dict:
     names = ["add", "query", "query"]
     operations = [[names[prng.next_int(len(names))], random_word(prng)] for _ in range(prng.next_int(20))]
     return {"bits": 1 + prng.next_int(16), "operations": operations}
+
+
+@generator("hashing/robin-hood-hashing")
+def robin_hood_operations(prng: Prng) -> dict:
+    """Operations on few buckets and a small range of keys, so swaps, shifts, wrapping and a full table occur."""
+    names = ["add", "add", "add", "contains", "remove", "remove"]
+    operations = [[names[prng.next_int(len(names))], prng.next_int(30)] for _ in range(prng.next_int(30))]
+    return {"buckets": 1 + prng.next_int(10), "operations": operations}

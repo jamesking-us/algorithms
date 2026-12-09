@@ -248,3 +248,42 @@ def test_bloom_filter_has_no_false_negatives(size, operations):
         assert all(words.might_contain(word) for word in added)
         expected = {position for word in added for position in words.positions(word)}
         assert words.to_list() == [int(position in expected) for position in range(size)]
+
+
+# -- Robin Hood hashing ----------------------------------------------------------------
+
+from topics.hashing.robin_hood_hashing import RobinHoodHashSet  # noqa: E402
+
+
+@given(
+    st.integers(1, 9),
+    st.lists(st.tuples(st.sampled_from(["add", "add", "contains", "remove"]), st.integers(0, 40)), max_size=80),
+)
+def test_robin_hood_set_matches_a_set(buckets, operations):
+    keys = RobinHoodHashSet(Tracer.none(), buckets)
+    model: set[int] = set()
+    for name, key in operations:
+        if name == "add":
+            full = len(model) == buckets
+            assert keys.add(key) == (key not in model and not full)
+            if not full:
+                model.add(key)
+        elif name == "contains":
+            assert keys.contains(key) == (key in model)
+        else:
+            assert keys.remove(key) == (key in model)
+            model.discard(key)
+        assert sorted(keys.to_list()) == sorted(model)
+        table = keys.table
+        for bucket in range(buckets):
+            if table.size(bucket) == 0:
+                continue
+            assert table.size(bucket) == 1
+            key, distance = table.peek_key(bucket, 0), table.value(bucket, 0)
+            # The stored distance is the true one, and no bucket on the way from home is empty.
+            assert (keys.home(key) + distance) % buckets == bucket
+            assert all(table.size((keys.home(key) + step) % buckets) == 1 for step in range(distance))
+            # The key before is never more than one step nearer its home: homes stay in order.
+            before = (bucket - 1) % buckets
+            if distance > 0:
+                assert table.value(before, 0) >= distance - 1
