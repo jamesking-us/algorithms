@@ -1,0 +1,124 @@
+{"trace": 1, "topic": "optimization/golden-section-search", "input": "lopsided"}
+{"op": "plane.new", "id": "function", "x_min": -1.0, "x_max": 2.0, "y_min": -1.5, "y_max": 5.5, "x_label": "x", "y_label": "f(x)"}
+{"op": "plane.path", "id": "function", "name": "f(x)", "points": [[-1.0, 3.5], [-0.9375, 3.2612380981445312], [-0.875, 3.0430908203125], [-0.8125, 2.8429031372070312], [-0.75, 2.658203125], [-0.6875, 2.4867019653320312], [-0.625, 2.3262939453125], [-0.5625, 2.1750564575195312], [-0.5, 2.03125], [-0.4375, 1.8933181762695312], [-0.375, 1.7598876953125], [-0.3125, 1.6297683715820312], [-0.25, 1.501953125], [-0.1875, 1.3756179809570312], [-0.125, 1.2501220703125], [-0.0625, 1.1250076293945312], [0.0, 1.0], [0.0625, 0.8750076293945312], [0.125, 0.7501220703125], [0.1875, 0.6256179809570312], [0.25, 0.501953125], [0.3125, 0.37976837158203125], [0.375, 0.2598876953125], [0.4375, 0.14331817626953125], [0.5, 0.03125], [0.5625, -0.07494354248046875], [0.625, -0.1737060546875], [0.6875, -0.26329803466796875], [0.75, -0.341796875], [0.8125, -0.40709686279296875], [0.875, -0.4569091796875], [0.9375, -0.48876190185546875], [1.0, -0.5], [1.0625, -0.48778533935546875], [1.125, -0.4490966796875], [1.1875, -0.38072967529296875], [1.25, -0.279296875], [1.3125, -0.14122772216796875], [1.375, 0.0372314453125], [1.4375, 0.26001739501953125], [1.5, 0.53125], [1.5625, 0.8552322387695312], [1.625, 1.2364501953125], [1.6875, 1.6795730590820312], [1.75, 2.189453125], [1.8125, 2.7711257934570312], [1.875, 3.4298095703125], [1.9375, 4.170906066894531], [2.0, 5.0]], "closed": false, "state": null}
+{"op": "plot.new", "id": "bracket", "series": ["width"], "x_label": "step", "y_label": "width of the bracket"}
+{"op": "plane.add", "id": "function", "point": 0, "x": -1, "y": -1.5, "label": "a", "shape": "diamond"}
+{"op": "plane.add", "id": "function", "point": 1, "x": 2, "y": -1.5, "label": "b", "shape": "diamond"}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[-1, -1.5], [2, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "function", "point": 2, "x": 0.1458980337503153, "y": 0.7084304844262619, "label": "c", "shape": "dot"}
+{"op": "plane.probe", "id": "function", "point": 2}
+{"op": "plane.add", "id": "function", "point": 3, "x": 0.8541019662496847, "y": -0.4421259793467669, "label": "d", "shape": "dot"}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 2}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 0, "y": 3}
+{"op": "var", "name": "step", "value": 1}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 0, "x": 0.1458980337503153, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.8541019662496847, "y": -0.4421259793467669}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.291796067500631, "y": -0.1912504139009532}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 3}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.1458980337503153, -1.5], [2, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 1, "y": 1.8541019662496847}
+{"op": "var", "name": "step", "value": 2}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 1, "x": 1.291796067500631, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 3, "x": 0.8541019662496847, "y": -0.4421259793467669}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.5835921350012617, "y": -0.10918697671806621}
+{"op": "plane.probe", "id": "function", "point": 2}
+{"op": "var", "name": "evaluations", "value": 4}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.1458980337503153, -1.5], [1.291796067500631, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 2, "y": 1.1458980337503157}
+{"op": "var", "name": "step", "value": 3}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 0, "x": 0.5835921350012617, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.8541019662496847, "y": -0.4421259793467669}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.0212862362522084, "y": -0.4986212960357377}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 5}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.5835921350012617, -1.5], [1.291796067500631, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 3, "y": 0.7082039324993693}
+{"op": "var", "name": "step", "value": 4}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 0, "x": 0.8541019662496847, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 2, "x": 1.0212862362522084, "y": -0.4986212960357377}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.1246117974981074, "y": -0.4494251699025622}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 6}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.8541019662496847, -1.5], [1.291796067500631, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 4, "y": 0.4376941012509463}
+{"op": "var", "name": "step", "value": 5}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 1, "x": 1.1246117974981074, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.0212862362522084, "y": -0.4986212960357377}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.9574275274955837, "y": -0.49471542934061885}
+{"op": "plane.probe", "id": "function", "point": 2}
+{"op": "var", "name": "evaluations", "value": 7}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.8541019662496847, -1.5], [1.1246117974981074, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 5, "y": 0.27050983124842265}
+{"op": "var", "name": "step", "value": 6}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 0, "x": 0.9574275274955837, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 2, "x": 1.0212862362522084, "y": -0.4986212960357377}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.0607530887414829, "y": -0.4884719033718292}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 8}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.9574275274955837, -1.5], [1.1246117974981074, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 6, "y": 0.16718427000252367}
+{"op": "var", "name": "step", "value": 7}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 1, "x": 1.0607530887414829, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.0212862362522084, "y": -0.4986212960357377}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.9968943799848582, "y": -0.49997112523309073}
+{"op": "plane.probe", "id": "function", "point": 2}
+{"op": "var", "name": "evaluations", "value": 9}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.9574275274955837, -1.5], [1.0607530887414829, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 7, "y": 0.1033255612458992}
+{"op": "var", "name": "step", "value": 8}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 1, "x": 1.0212862362522084, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 3, "x": 0.9968943799848582, "y": -0.49997112523309073}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.9818193837629338, "y": -0.49902035960604163}
+{"op": "plane.probe", "id": "function", "point": 2}
+{"op": "var", "name": "evaluations", "value": 10}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.9574275274955837, -1.5], [1.0212862362522084, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 8, "y": 0.0638587087566247}
+{"op": "var", "name": "step", "value": 9}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 0, "x": 0.9818193837629338, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.9968943799848582, "y": -0.49997112523309073}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.0062112400302838, "y": -0.49988378149456625}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 11}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.9818193837629338, -1.5], [1.0212862362522084, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 9, "y": 0.03946685248927462}
+{"op": "var", "name": "step", "value": 10}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 1, "x": 1.0062112400302838, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 3, "x": 0.9968943799848582, "y": -0.49997112523309073}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.9911362438083593, "y": -0.499765691175023}
+{"op": "plane.probe", "id": "function", "point": 2}
+{"op": "var", "name": "evaluations", "value": 12}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.9818193837629338, -1.5], [1.0062112400302838, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 10, "y": 0.024391856267350076}
+{"op": "var", "name": "step", "value": 11}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 0, "x": 0.9911362438083593, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 2, "x": 0.9968943799848582, "y": -0.49997112523309073}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.000453103853785, "y": -0.49999938390462484}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 13}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.9911362438083593, -1.5], [1.0062112400302838, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 11, "y": 0.015074996221924541}
+{"op": "var", "name": "step", "value": 12}
+{"op": "plane.pair", "id": "function", "a": 2, "b": 3}
+{"op": "plane.move", "id": "function", "point": 0, "x": 0.9968943799848582, "y": -1.5}
+{"op": "plane.move", "id": "function", "point": 2, "x": 1.000453103853785, "y": -0.49999938390462484}
+{"op": "plane.move", "id": "function", "point": 3, "x": 1.002652516161357, "y": -0.4999788551239206}
+{"op": "plane.probe", "id": "function", "point": 3}
+{"op": "var", "name": "evaluations", "value": 14}
+{"op": "plane.path", "id": "function", "name": "bracket", "points": [[0.9968943799848582, -1.5], [1.0062112400302838, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "bracket", "series": "width", "x": 12, "y": 0.009316860045425646}
+{"op": "plane.add", "id": "function", "point": 4, "x": 1.001552810007571, "y": -0.49999275885200456, "label": "minimum", "shape": "diamond"}
+{"op": "plane.mark", "id": "function", "points": [4], "state": "path"}
+{"op": "var", "name": "minimum at", "value": 1.001552810007571}

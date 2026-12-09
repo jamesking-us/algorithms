@@ -1,0 +1,33 @@
+{
+  "id": "optimization/coordinate-descent",
+  "title": "Coordinate descent",
+  "module": "L",
+  "tier": 3,
+  "summary": "Minimise along one coordinate axis at a time, jumping to the lowest point of each line, and compare with gradient descent.",
+  "complexity": {
+    "best": "one sweep when the axes are the bowl's own",
+    "average": "O(κ · log(1/ε)) sweeps",
+    "worst": "stalls on non-smooth functions",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "aligned",
+      "title": "A bowl aligned with the axes: one sweep"
+    },
+    {
+      "id": "tilted",
+      "title": "A tilted bowl: a staircase"
+    },
+    {
+      "id": "narrow-diagonal",
+      "title": "A narrow diagonal valley: tiny stairs"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/coordinate_descent.py",
+    "cpp": "impl/cpp/topics/optimization/coordinate_descent.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/CoordinateDescent.cs",
+    "java": "impl/java/src/main/java/topics/optimization/CoordinateDescent.java"
+  }
+}

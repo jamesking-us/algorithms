@@ -1,0 +1,133 @@
+{"trace": 1, "topic": "optimization/branch-and-bound", "input": "greedy-falls-short"}
+{"op": "grid.new", "id": "items", "rows": 6, "cols": 3, "walls": [], "values": null, "row_labels": ["C", "B", "F", "D", "A", "E"], "col_labels": ["weight", "value", "value per weight"]}
+{"op": "grid.set", "id": "items", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "items", "r": 0, "c": 1, "value": 25}
+{"op": "grid.set", "id": "items", "r": 0, "c": 2, "value": 12.5}
+{"op": "grid.set", "id": "items", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "items", "r": 1, "c": 1, "value": 17}
+{"op": "grid.set", "id": "items", "r": 1, "c": 2, "value": 8.5}
+{"op": "grid.set", "id": "items", "r": 2, "c": 0, "value": 5}
+{"op": "grid.set", "id": "items", "r": 2, "c": 1, "value": 29}
+{"op": "grid.set", "id": "items", "r": 2, "c": 2, "value": 5.8}
+{"op": "grid.set", "id": "items", "r": 3, "c": 0, "value": 4}
+{"op": "grid.set", "id": "items", "r": 3, "c": 1, "value": 22}
+{"op": "grid.set", "id": "items", "r": 3, "c": 2, "value": 5.5}
+{"op": "grid.set", "id": "items", "r": 4, "c": 0, "value": 7}
+{"op": "grid.set", "id": "items", "r": 4, "c": 1, "value": 15}
+{"op": "grid.set", "id": "items", "r": 4, "c": 2, "value": 2.142857142857143}
+{"op": "grid.set", "id": "items", "r": 5, "c": 0, "value": 5}
+{"op": "grid.set", "id": "items", "r": 5, "c": 1, "value": 6}
+{"op": "grid.set", "id": "items", "r": 5, "c": 2, "value": 1.2}
+{"op": "var", "name": "capacity", "value": 11}
+{"op": "legend", "state": "rejected", "name": "Pruned"}
+{"op": "legend", "state": "path", "name": "Best packing"}
+{"op": "nodes.new", "id": "search tree", "layout": "tree"}
+{"op": "var", "name": "best", "value": 0}
+{"op": "nodes.add", "id": "search tree", "node": 0, "value": 0, "label": "start 0"}
+{"op": "nodes.mark", "id": "search tree", "node": 0, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 0, "text": "≤82"}
+{"op": "grid.mark", "id": "items", "r": 0, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 1, "value": 25, "label": "+C 25"}
+{"op": "nodes.link", "id": "search tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.mark", "id": "search tree", "node": 1, "state": "active"}
+{"op": "var", "name": "best", "value": 25}
+{"op": "nodes.note", "id": "search tree", "node": 1, "text": "≤82"}
+{"op": "grid.mark", "id": "items", "r": 1, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 2, "value": 42, "label": "+B 42"}
+{"op": "nodes.link", "id": "search tree", "node": 1, "field": "left", "to": 2}
+{"op": "nodes.mark", "id": "search tree", "node": 2, "state": "active"}
+{"op": "var", "name": "best", "value": 42}
+{"op": "nodes.note", "id": "search tree", "node": 2, "text": "≤82"}
+{"op": "grid.mark", "id": "items", "r": 2, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 3, "value": 71, "label": "+F 71"}
+{"op": "nodes.link", "id": "search tree", "node": 2, "field": "left", "to": 3}
+{"op": "nodes.mark", "id": "search tree", "node": 3, "state": "active"}
+{"op": "var", "name": "best", "value": 71}
+{"op": "nodes.note", "id": "search tree", "node": 3, "text": "≤82"}
+{"op": "grid.mark", "id": "items", "r": 3, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 4, "value": 71, "label": "+D over"}
+{"op": "nodes.link", "id": "search tree", "node": 3, "field": "left", "to": 4}
+{"op": "nodes.mark", "id": "search tree", "node": 4, "state": "rejected"}
+{"op": "nodes.add", "id": "search tree", "node": 5, "value": 71, "label": "-D 71"}
+{"op": "nodes.link", "id": "search tree", "node": 3, "field": "right", "to": 5}
+{"op": "nodes.mark", "id": "search tree", "node": 5, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 5, "text": "≤75"}
+{"op": "grid.mark", "id": "items", "r": 4, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 6, "value": 71, "label": "+A over"}
+{"op": "nodes.link", "id": "search tree", "node": 5, "field": "left", "to": 6}
+{"op": "nodes.mark", "id": "search tree", "node": 6, "state": "rejected"}
+{"op": "nodes.add", "id": "search tree", "node": 7, "value": 71, "label": "-A 71"}
+{"op": "nodes.link", "id": "search tree", "node": 5, "field": "right", "to": 7}
+{"op": "nodes.mark", "id": "search tree", "node": 7, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 7, "text": "≤73"}
+{"op": "grid.mark", "id": "items", "r": 5, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 8, "value": 71, "label": "+E over"}
+{"op": "nodes.link", "id": "search tree", "node": 7, "field": "left", "to": 8}
+{"op": "nodes.mark", "id": "search tree", "node": 8, "state": "rejected"}
+{"op": "nodes.add", "id": "search tree", "node": 9, "value": 71, "label": "-E 71"}
+{"op": "nodes.link", "id": "search tree", "node": 7, "field": "right", "to": 9}
+{"op": "nodes.mark", "id": "search tree", "node": 9, "state": "active"}
+{"op": "nodes.mark", "id": "search tree", "node": 9, "state": "visited"}
+{"op": "grid.mark", "id": "items", "r": 5, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 7, "state": "visited"}
+{"op": "grid.mark", "id": "items", "r": 4, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 5, "state": "visited"}
+{"op": "grid.mark", "id": "items", "r": 3, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 3, "state": "visited"}
+{"op": "nodes.add", "id": "search tree", "node": 10, "value": 42, "label": "-F 42"}
+{"op": "nodes.link", "id": "search tree", "node": 2, "field": "right", "to": 10}
+{"op": "nodes.mark", "id": "search tree", "node": 10, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 10, "text": "≤70"}
+{"op": "note", "text": "Bound 70 cannot beat the best packing, 71: prune"}
+{"op": "nodes.mark", "id": "search tree", "node": 10, "state": "rejected"}
+{"op": "grid.mark", "id": "items", "r": 2, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 2, "state": "visited"}
+{"op": "nodes.add", "id": "search tree", "node": 11, "value": 25, "label": "-B 25"}
+{"op": "nodes.link", "id": "search tree", "node": 1, "field": "right", "to": 11}
+{"op": "nodes.mark", "id": "search tree", "node": 11, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 11, "text": "≤76"}
+{"op": "grid.mark", "id": "items", "r": 2, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 12, "value": 54, "label": "+F 54"}
+{"op": "nodes.link", "id": "search tree", "node": 11, "field": "left", "to": 12}
+{"op": "nodes.mark", "id": "search tree", "node": 12, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 12, "text": "≤76"}
+{"op": "grid.mark", "id": "items", "r": 3, "c": 0, "state": "active"}
+{"op": "nodes.add", "id": "search tree", "node": 13, "value": 76, "label": "+D 76"}
+{"op": "nodes.link", "id": "search tree", "node": 12, "field": "left", "to": 13}
+{"op": "nodes.mark", "id": "search tree", "node": 13, "state": "active"}
+{"op": "var", "name": "best", "value": 76}
+{"op": "nodes.note", "id": "search tree", "node": 13, "text": "≤76"}
+{"op": "note", "text": "Nothing more fits below this node: its packing is complete"}
+{"op": "nodes.mark", "id": "search tree", "node": 13, "state": "visited"}
+{"op": "nodes.add", "id": "search tree", "node": 14, "value": 54, "label": "-D 54"}
+{"op": "nodes.link", "id": "search tree", "node": 12, "field": "right", "to": 14}
+{"op": "nodes.mark", "id": "search tree", "node": 14, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 14, "text": "≤62"}
+{"op": "note", "text": "Bound 62 cannot beat the best packing, 76: prune"}
+{"op": "nodes.mark", "id": "search tree", "node": 14, "state": "rejected"}
+{"op": "grid.mark", "id": "items", "r": 3, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 12, "state": "visited"}
+{"op": "nodes.add", "id": "search tree", "node": 15, "value": 25, "label": "-F 25"}
+{"op": "nodes.link", "id": "search tree", "node": 11, "field": "right", "to": 15}
+{"op": "nodes.mark", "id": "search tree", "node": 15, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 15, "text": "≤57"}
+{"op": "note", "text": "Bound 57 cannot beat the best packing, 76: prune"}
+{"op": "nodes.mark", "id": "search tree", "node": 15, "state": "rejected"}
+{"op": "grid.mark", "id": "items", "r": 2, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 11, "state": "visited"}
+{"op": "grid.mark", "id": "items", "r": 1, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 1, "state": "visited"}
+{"op": "nodes.add", "id": "search tree", "node": 16, "value": 0, "label": "-C 0"}
+{"op": "nodes.link", "id": "search tree", "node": 0, "field": "right", "to": 16}
+{"op": "nodes.mark", "id": "search tree", "node": 16, "state": "active"}
+{"op": "nodes.note", "id": "search tree", "node": 16, "text": "≤68"}
+{"op": "note", "text": "Bound 68 cannot beat the best packing, 76: prune"}
+{"op": "nodes.mark", "id": "search tree", "node": 16, "state": "rejected"}
+{"op": "grid.mark", "id": "items", "r": 0, "c": 0, "state": "idle"}
+{"op": "nodes.mark", "id": "search tree", "node": 0, "state": "visited"}
+{"op": "nodes.mark", "id": "search tree", "node": 0, "state": "path"}
+{"op": "nodes.mark", "id": "search tree", "node": 1, "state": "path"}
+{"op": "nodes.mark", "id": "search tree", "node": 11, "state": "path"}
+{"op": "nodes.mark", "id": "search tree", "node": 12, "state": "path"}
+{"op": "nodes.mark", "id": "search tree", "node": 13, "state": "path"}
+{"op": "note", "text": "Best packing: value 76"}

@@ -1,0 +1,33 @@
+{
+  "id": "optimization/branch-and-bound",
+  "title": "Branch and bound",
+  "module": "L",
+  "tier": 2,
+  "summary": "Search the tree of take-or-skip choices for a knapsack, pruning every branch whose optimistic bound cannot beat the best packing found so far.",
+  "complexity": {
+    "best": "O(n²) with a tight bound",
+    "average": "far fewer than 2ⁿ nodes",
+    "worst": "O(n · 2ⁿ)",
+    "space": "O(n) for the depth-first search"
+  },
+  "inputs": [
+    {
+      "id": "greedy-falls-short",
+      "title": "Greedy by value per weight falls short"
+    },
+    {
+      "id": "strong-bounds",
+      "title": "Strong bounds: most of the tree is pruned"
+    },
+    {
+      "id": "similar-ratios",
+      "title": "Similar ratios: weak bounds, a bigger tree"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/branch_and_bound.py",
+    "cpp": "impl/cpp/topics/optimization/branch_and_bound.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/BranchAndBound.cs",
+    "java": "impl/java/src/main/java/topics/optimization/BranchAndBound.java"
+  }
+}

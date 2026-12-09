@@ -1,0 +1,33 @@
+{
+  "id": "optimization/tabu-search",
+  "title": "Tabu search",
+  "module": "L",
+  "tier": 3,
+  "summary": "Local search that always takes the best neighbouring move, even a worsening one, and forbids undoing recent moves for a while.",
+  "complexity": {
+    "best": "O(n) per move with incremental gains",
+    "average": "O(n + deg) per move",
+    "worst": "no optimality guarantee",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "escape",
+      "title": "Tenure 2: climb out of a local optimum"
+    },
+    {
+      "id": "no-memory",
+      "title": "Tenure 0: no memory, so it cycles"
+    },
+    {
+      "id": "aspiration",
+      "title": "Tenure 4: a tabu move allowed by aspiration"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/tabu_search.py",
+    "cpp": "impl/cpp/topics/optimization/tabu_search.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/TabuSearch.cs",
+    "java": "impl/java/src/main/java/topics/optimization/TabuSearch.java"
+  }
+}
