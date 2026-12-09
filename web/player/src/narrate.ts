@@ -1,6 +1,7 @@
 // Plain-language captions for trace events.
 
 import { findEdge, type ArrayState, type GraphState, type GridState, type SeqState, type State } from './model';
+import { findNode, nodeText, type NodesState } from './nodes';
 import type { TraceEvent } from './trace';
 
 function cell(a: ArrayState, i: number): string {
@@ -145,6 +146,36 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
+
+    case 'nodes.new':
+      return e.layout === 'tree' ? 'Start with an empty tree' : 'Start with an empty list';
+    case 'nodes.add':
+      return `Create a node holding ${e.label ?? e.value}`;
+    case 'nodes.read':
+      return `Read node ${nodeText(findNode(s as NodesState, e.node))}`;
+    case 'nodes.value':
+      return `Write ${e.value} into node ${nodeText(findNode(sBefore as NodesState, e.node))}`;
+    case 'nodes.link': {
+      const n = s as NodesState;
+      const from = nodeText(findNode(n, e.node));
+      return e.to === null
+        ? `Node ${from}: ${e.field} now points to nothing`
+        : `Node ${from}: ${e.field} now points to node ${nodeText(findNode(n, e.to))}`;
+    }
+    case 'nodes.mark': {
+      const name = `node ${nodeText(findNode(s as NodesState, e.node))}`;
+      const phrase = NODE_PHRASES[e.state];
+      const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+    case 'nodes.pointer':
+      return e.node === null
+        ? `${e.name} is null: it points to nothing`
+        : `${e.name} points to node ${nodeText(findNode(s as NodesState, e.node))}`;
+    case 'nodes.drop':
+      return `Done with ${e.name}`;
+    case 'nodes.free':
+      return `Release node ${nodeText(findNode(sBefore as NodesState, e.node))}`;
 
     case 'seq.new':
       return `Create an empty ${e.kind === 'priority' ? 'priority queue' : e.kind}`;

@@ -73,6 +73,11 @@ public final class Tracer {
         return new TracedGrid(this, id, rowLabels, colLabels);
     }
 
+    /** A pool of linked nodes drawn as a "list" or as a "tree". */
+    public TracedNodes nodes(String id, String layout) {
+        return new TracedNodes(this, id, layout);
+    }
+
     public TracedQueue queue(String id) {
         return new TracedQueue(this, id, null);
     }

@@ -8,6 +8,7 @@
 
 #include <initializer_list>
 #include <map>
+#include <memory>
 #include <optional>
 #include <ostream>
 #include <source_location>
@@ -25,6 +26,7 @@ using Fields = std::initializer_list<std::pair<std::string_view, Json>>;
 
 class TracedArray;
 class TracedGraph;
+class TracedNodes;
 class TracedGrid;
 class TracedQueue;
 class TracedStack;
@@ -62,6 +64,8 @@ class Tracer {
   // An empty table with one row and one column per label.
   inline TracedGrid table(std::string id, const std::vector<std::string>& row_labels,
                           const std::vector<std::string>& col_labels, Where at = Where::current());
+  // A pool of linked nodes drawn as a "list" or as a "tree".
+  inline TracedNodes nodes(std::string id, std::string_view layout, Where at = Where::current());
   inline TracedQueue queue(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedStack stack(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
@@ -507,6 +511,111 @@ class TracedPriorityQueue {
   std::vector<std::pair<double, int>> items_;  // sorted by (priority, value), stable
 };
 
+// One node of a linked structure. Create nodes with TracedNodes::create; the pool owns them.
+class TracedNode {
+ public:
+  // The node's number, in order of creation.
+  int id() const { return id_; }
+
+  int value(Where at = Where::current()) {
+    t_->emit("nodes.read", {{"id", *pool_}, {"node", id_}}, at);
+    return value_;
+  }
+  void set_value(int value, Where at = Where::current()) {
+    value_ = value;
+    t_->emit("nodes.value", {{"id", *pool_}, {"node", id_}, {"value", value}}, at);
+  }
+  // The node's value, untraced.
+  int peek() const { return value_; }
+
+  // The node that link `field` points to, or nullptr.
+  TracedNode* child(std::string_view field) const {
+    for (const auto& [name, node] : links_) {
+      if (name == field) return node;
+    }
+    return nullptr;
+  }
+  void set_child(std::string_view field, TracedNode* node, Where at = Where::current()) {
+    bool found = false;
+    for (auto& [name, target] : links_) {
+      if (name == field) {
+        target = node;
+        found = true;
+      }
+    }
+    if (!found) links_.emplace_back(std::string(field), node);
+    t_->emit("nodes.link", {{"id", *pool_}, {"node", id_}, {"field", field}, {"to", node ? Json(node->id_) : Json()}}, at);
+  }
+
+  TracedNode* next() const { return child("next"); }
+  TracedNode* prev() const { return child("prev"); }
+  TracedNode* left() const { return child("left"); }
+  TracedNode* right() const { return child("right"); }
+  TracedNode* parent() const { return child("parent"); }
+  void set_next(TracedNode* node, Where at = Where::current()) { set_child("next", node, at); }
+  void set_prev(TracedNode* node, Where at = Where::current()) { set_child("prev", node, at); }
+  void set_left(TracedNode* node, Where at = Where::current()) { set_child("left", node, at); }
+  void set_right(TracedNode* node, Where at = Where::current()) { set_child("right", node, at); }
+  void set_parent(TracedNode* node, Where at = Where::current()) { set_child("parent", node, at); }
+
+  void mark(std::string_view state, Where at = Where::current()) {
+    t_->emit("nodes.mark", {{"id", *pool_}, {"node", id_}, {"state", state}}, at);
+  }
+
+ private:
+  friend class TracedNodes;
+  TracedNode(Tracer* t, const std::string* pool, int id, int value) : t_(t), pool_(pool), id_(id), value_(value) {}
+
+  Tracer* t_;
+  const std::string* pool_;
+  int id_;
+  int value_;
+  std::vector<std::pair<std::string, TracedNode*>> links_;
+};
+
+// A pool of separately allocated nodes joined by links: a linked list or a tree.
+class TracedNodes {
+ public:
+  TracedNodes(Tracer& t, std::string id, std::string_view layout, const Where& at)
+      : t_(&t), id_(std::make_unique<std::string>(std::move(id))) {
+    t_->emit("nodes.new", {{"id", *id_}, {"layout", layout}}, at);
+  }
+
+  // Allocate a node. The pool keeps it alive, so algorithms hold plain pointers.
+  TracedNode* create(int value, Where at = Where::current()) { return add(value, Json(), at); }
+  // Allocate a node that shows `label` instead of its value.
+  TracedNode* create(int value, std::string_view label, Where at = Where::current()) {
+    return add(value, Json(label), at);
+  }
+
+  // Release a node that nothing links to any more.
+  void free(TracedNode* node, Where at = Where::current()) {
+    t_->emit("nodes.free", {{"id", *id_}, {"node", node->id_}}, at);
+  }
+
+  // Show a named reference to a node. nullptr shows it pointing at nothing.
+  void pointer(std::string_view name, TracedNode* node, Where at = Where::current()) {
+    t_->emit("nodes.pointer", {{"id", *id_}, {"name", name}, {"node", node ? Json(node->id_) : Json()}}, at);
+  }
+
+  // Stop showing a named reference.
+  void drop(std::string_view name, Where at = Where::current()) {
+    t_->emit("nodes.drop", {{"id", *id_}, {"name", name}}, at);
+  }
+
+ private:
+  TracedNode* add(int value, Json label, const Where& at) {
+    int node = static_cast<int>(nodes_.size());
+    nodes_.emplace_back(new TracedNode(t_, id_.get(), node, value));
+    t_->emit("nodes.add", {{"id", *id_}, {"node", node}, {"value", value}, {"label", std::move(label)}}, at);
+    return nodes_.back().get();
+  }
+
+  Tracer* t_;
+  std::unique_ptr<std::string> id_;  // on the heap so nodes can refer to it after a move
+  std::vector<std::unique_ptr<TracedNode>> nodes_;
+};
+
 inline TracedArray Tracer::array(std::string id, const Json& values, Where at) {
   return TracedArray(*this, std::move(id), values.as_int_vector(), at);
 }
@@ -520,6 +629,9 @@ inline TracedGrid Tracer::table(std::string id, const std::vector<std::string>& 
                                 const std::vector<std::string>& col_labels, Where at) {
   Json spec(Json::Object{{"row_labels", Json(row_labels)}, {"col_labels", Json(col_labels)}});
   return TracedGrid(*this, std::move(id), spec, at);
+}
+inline TracedNodes Tracer::nodes(std::string id, std::string_view layout, Where at) {
+  return TracedNodes(*this, std::move(id), layout, at);
 }
 inline TracedQueue Tracer::queue(std::string id, std::optional<std::string> of, Where at) {
   return TracedQueue(*this, std::move(id), of, at);

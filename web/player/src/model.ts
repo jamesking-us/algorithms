@@ -3,7 +3,10 @@
 // State is plain data, so it can be cloned for keyframes and compared in tests. The state
 // "at step k" is the result of applying the first k events; step 0 is before anything ran.
 
+import { applyNodes, emptyNodes, type NodesState } from './nodes';
 import type { TraceEvent } from './trace';
+
+export type { LinkedNode, NodesState } from './nodes';
 
 export interface Item {
   /** Stable identity, so a value can be followed as it moves between positions. */
@@ -71,7 +74,7 @@ export interface SeqState {
   items: Item[];
 }
 
-export type Structure = ArrayState | GraphState | GridState | SeqState;
+export type Structure = ArrayState | GraphState | GridState | NodesState | SeqState;
 
 export interface Frame {
   name: string;
@@ -96,6 +99,9 @@ export const COUNTER_LABELS: Record<string, string> = {
   writes: 'Writes',
   inspections: 'Edges examined',
   cells: 'Cells examined',
+  allocations: 'Nodes created',
+  links: 'Links changed',
+  frees: 'Nodes freed',
   pushes: 'Pushes',
   pops: 'Pops',
   calls: 'Calls',
@@ -242,6 +248,11 @@ export function apply(state: State, e: TraceEvent): void {
       if (s?.kind === 'grid') s.marks[e.r * s.cols + e.c] = e.state === 'idle' ? null : e.state;
       break;
 
+    case 'nodes.new':
+      state.order.push(e.id);
+      state.structures[e.id] = emptyNodes(e.id, e.layout);
+      break;
+
     case 'seq.new':
       state.order.push(e.id);
       state.structures[e.id] = { kind: 'seq', id: e.id, seqKind: e.kind, of: e.of ?? null, items: [] };
@@ -280,6 +291,13 @@ export function apply(state: State, e: TraceEvent): void {
       if (s?.kind === 'seq') {
         s.items.splice(e.i, 1);
         count(state, 'pops');
+      }
+      break;
+
+    default:
+      if (s?.kind === 'nodes') {
+        const counter = applyNodes(s, e);
+        if (counter) count(state, counter);
       }
       break;
 

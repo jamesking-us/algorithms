@@ -130,6 +130,28 @@ numbers, rows and columns have labels).
 A cell can also be named by a single number, `r * cols + c`, so that cells fit in queues.
 A sequence whose `of` names a grid shows its values as `(r, c)`.
 
+### Linked nodes (`nodes.*`)
+
+Separately allocated nodes joined by named links: linked lists and trees. Nodes are numbered
+from 0 in the order they are created, and a number is never reused.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `nodes.new` | `id`, `layout` | `layout` is `list` (nodes in a row, following `next`) or `tree` (children below their parent). |
+| `nodes.add` | `id`, `node`, `value`, `label` | A node was created holding this integer. `label` is a string shown instead of the value, or `null`. |
+| `nodes.read` | `id`, `node` | The node's value was read. Transient highlight. |
+| `nodes.value` | `id`, `node`, `value` | The node now holds this integer. |
+| `nodes.link` | `id`, `node`, `field`, `to` | The node's link `field` now points to node `to`, or nowhere if `to` is `null`. |
+| `nodes.mark` | `id`, `node`, `state` | The node has this state until marked again. |
+| `nodes.pointer` | `id`, `name`, `node` | A named reference held by the algorithm (`head`, `cur`). `node` is `null` when it refers to nothing. |
+| `nodes.drop` | `id`, `name` | The named reference went out of use and is no longer shown. |
+| `nodes.free` | `id`, `node` | The node was released. Its links and any links to it disappear. |
+
+Link fields with a fixed meaning are `next` and `prev` (lists), `left` and `right` (binary
+trees) and `parent`. Any other field name is a child, and children are ordered by name.
+Reading a link is not recorded; an algorithm shows where it is by reading values or moving
+a named pointer.
+
 ### Sequence (`seq.*`)
 
 A queue, stack, priority queue or list of integers, drawn as a side panel.

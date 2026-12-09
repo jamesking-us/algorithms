@@ -139,6 +139,36 @@ label; cells show nothing until they are set.
 C# uses properties `Rows`, `Cols`, `Size`; Java uses `isWall`, `setCell`, `markCell`. Pass
 `of="grid"` to a queue or priority queue of cell numbers and its panel shows `(r, c)`.
 
+### Linked nodes
+
+Separately allocated nodes joined by named links, for linked lists and trees.
+`t.nodes("list", "list")` draws them in a row following `next`; `t.nodes("tree", "tree")`
+draws children below their parent.
+
+| Operation | Python | C++ | C# | Java | Records |
+|---|---|---|---|---|---|
+| New node | `nodes.create(5)` | `nodes.create(5)` | `nodes.Create(5)` | `nodes.create(5)` | the node appearing |
+| Read the value | `n.value` | `n->value()` | `n.Value()` | `n.value()` | a read (the node flashes) |
+| Write the value | `n.value = 7` | `n->set_value(7)` | `n.SetValue(7)` | `n.setValue(7)` | a write |
+| Value, untraced | `n.peek()` | `n->peek()` | `n.Peek()` | `n.peek()` | nothing |
+| Follow a link | `n.next` | `n->next()` | `n.Next` | `n.next()` | nothing |
+| Change a link | `n.next = m` | `n->set_next(m)` | `n.SetNext(m)` | `n.setNext(m)` | the link moving |
+| Mark | `n.mark("done")` | `n->mark("done")` | `n.Mark("done")` | `n.mark("done")` | a persistent mark |
+| Release | `nodes.free(n)` | `nodes.free(n)` | `nodes.Free(n)` | `nodes.free(n)` | the node disappearing |
+| Show a variable | `nodes.pointer("cur", n)` | same | `nodes.Pointer("cur", n)` | same | a tag under the node |
+| Stop showing it | `nodes.drop("cur")` | same | `nodes.Drop("cur")` | same | the tag disappearing |
+
+The built-in links are `next`, `prev`, `left`, `right` and `parent`, each with the getter and
+setter shown for `next`. Any other link is `n.child("a")` and `n.set_child("a", m)`
+(`Child`, `SetChild`, `setChild`): use it for tries and other nodes with many children,
+which are drawn in order of field name. `create(value, label)` shows a string in the node
+instead of the number.
+
+Following a link records nothing, so a walk is shown by reading values or by moving a
+pointer tag. Call `nodes.free` in every language, including the garbage-collected ones: it
+is what removes the node from the picture. In C++ the pool owns the nodes and algorithms
+hold plain `TracedNode*`.
+
 ### Queue, stack, priority queue
 
 | Method | Queue | Stack | Priority queue |

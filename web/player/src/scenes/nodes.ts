@@ -1,0 +1,466 @@
+// Linked nodes: a linked list drawn as boxes in a row, or a tree drawn as discs in levels.
+//
+// The model decides where each node belongs (see ../nodes.ts). This view creates and removes
+// the pieces as nodes and links come and go, and glides everything to its place.
+
+import * as THREE from 'three';
+import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+import type { Structure } from '../model';
+import { nodeText, type LinkedNode, type NodesState } from '../nodes';
+import { damp, dampColor, type SceneView } from '../stage';
+import type { Theme } from '../theme';
+import type { TraceEvent } from '../trace';
+import { label, removeLabel, setText } from './labels';
+
+const BORDER = 0.075;
+/** List: column spacing, box size, how far an unspliced node floats above the row. */
+const LIST = { dx: 2.25, width: 1.3, height: 1.1, raise: 1.9, row: 0.5 };
+/** Tree: column and level spacing, disc radius. */
+const TREE = { dx: 1.32, dy: 1.8, radius: 0.58 };
+const SEGMENTS = 20;
+const ARROW = 0.3;
+/** Pointers that name a fixed end of the structure rather than a position in a walk. */
+const ANCHORS = new Set(['head', 'tail', 'root', 'front', 'back', 'top']);
+/** Stands for the list's terminating null as the target of a link. */
+const TO_NULL = -1;
+const STANDARD_FIELDS = new Set(['next', 'prev', 'left', 'right', 'parent']);
+
+interface NodeVisual {
+  id: number;
+  group: THREE.Group;
+  stroke: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  fill: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  text: CSS2DObject;
+  target: THREE.Vector3;
+  strokeColor: THREE.Color;
+  fillColor: THREE.Color;
+  scale: number;
+  targetScale: number;
+  pop: number;
+  leaving: boolean;
+}
+
+interface EdgeVisual {
+  from: number;
+  to: number;
+  field: string;
+  /** Columns from source to target, and whether either end floats above the row. */
+  span: number;
+  floating: boolean;
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  arrow: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> | null;
+  key: CSS2DObject | null;
+  color: THREE.Color;
+  thickness: number;
+  targetThickness: number;
+}
+
+interface PointerVisual {
+  tag: CSS2DObject;
+  position: THREE.Vector3;
+  target: THREE.Vector3;
+  placed: boolean;
+}
+
+function roundedRect(width: number, height: number, radius: number): THREE.ShapeGeometry {
+  const [w, h] = [width / 2, height / 2];
+  const shape = new THREE.Shape();
+  shape.moveTo(-w + radius, -h);
+  shape.lineTo(w - radius, -h);
+  shape.quadraticCurveTo(w, -h, w, -h + radius);
+  shape.lineTo(w, h - radius);
+  shape.quadraticCurveTo(w, h, w - radius, h);
+  shape.lineTo(-w + radius, h);
+  shape.quadraticCurveTo(-w, h, -w, h - radius);
+  shape.lineTo(-w, -h + radius);
+  shape.quadraticCurveTo(-w, -h, -w + radius, -h);
+  return new THREE.ShapeGeometry(shape, 6);
+}
+
+/** A flat strip along a curve, rebuilt in place every frame. */
+function ribbonGeometry(): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array((SEGMENTS + 1) * 6), 3));
+  const index: number[] = [];
+  for (let k = 0; k < SEGMENTS; k++) {
+    const a = k * 2;
+    index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+  geometry.setIndex(index);
+  return geometry;
+}
+
+const scratch = { a: new THREE.Vector2(), b: new THREE.Vector2(), c: new THREE.Vector2(), d: new THREE.Vector2() };
+
+export class NodesView implements SceneView {
+  readonly group = new THREE.Group();
+  private readonly isList: boolean;
+  private readonly extent: { width: number; height: number };
+  private readonly outer: THREE.BufferGeometry;
+  private readonly inner: THREE.BufferGeometry;
+  private readonly triangle = new THREE.CircleGeometry(ARROW * 0.62, 3);
+  private readonly nodes = new Map<number, NodeVisual>();
+  private readonly edges = new Map<string, EdgeVisual>();
+  private readonly pointers = new Map<string, PointerVisual>();
+  private readonly terminal: CSS2DObject | null;
+  private readonly terminalAt = new THREE.Vector3();
+  private readonly terminalTarget = new THREE.Vector3();
+  private theme!: Theme;
+  private last: { s: NodesState; focus: TraceEvent | null } | null = null;
+
+  /** `final` is the structure at the end of the trace; its largest extent fixes the frame. */
+  constructor(final: NodesState) {
+    this.isList = final.layout === 'list';
+    this.extent = { ...final.extent };
+    if (this.isList) {
+      this.outer = roundedRect(LIST.width, LIST.height, 0.2);
+      this.inner = roundedRect(LIST.width - 2 * BORDER, LIST.height - 2 * BORDER, 0.14);
+      this.terminal = label('ap-null', 'null');
+      this.group.add(this.terminal);
+    } else {
+      this.outer = new THREE.CircleGeometry(TREE.radius, 48);
+      this.inner = new THREE.CircleGeometry(TREE.radius - BORDER, 48);
+      this.terminal = null;
+    }
+  }
+
+  size(): { width: number; height: number } {
+    if (this.isList) return { width: Math.max(4, this.extent.width) * LIST.dx + 1, height: 7.6 };
+    return { width: Math.max(5, this.extent.width) * TREE.dx + 2, height: Math.max(3, this.extent.height) * TREE.dy + 2.4 };
+  }
+
+  setTheme(theme: Theme): void {
+    this.theme = theme;
+    if (this.last) this.sync(this.last.s, this.last.focus);
+  }
+
+  /** Where a node at layout position (x, y) is drawn. `width` is the current number of columns. */
+  private place(out: THREE.Vector3, x: number, y: number, raised: boolean, width: number): THREE.Vector3 {
+    if (this.isList) {
+      return out.set((x - (this.extent.width - 1) / 2) * LIST.dx, LIST.row + (raised ? LIST.raise : 0), 0);
+    }
+    return out.set((x - (width - 1) / 2) * TREE.dx, ((this.extent.height - 1) / 2 - y) * TREE.dy + 0.35, 0);
+  }
+
+  private addNode(node: LinkedNode, at: THREE.Vector3): NodeVisual {
+    const group = new THREE.Group();
+    const stroke = new THREE.Mesh(this.outer, new THREE.MeshBasicMaterial());
+    const fill = new THREE.Mesh(this.inner, new THREE.MeshBasicMaterial());
+    fill.position.z = 0.01;
+    const text = label('ap-node');
+    group.add(stroke, fill, text);
+    group.position.copy(at);
+    group.scale.setScalar(0.001);
+    this.group.add(group);
+    const visual: NodeVisual = {
+      id: node.id, group, stroke, fill, text, target: at.clone(),
+      strokeColor: new THREE.Color(this.theme.idleHigh), fillColor: new THREE.Color(this.theme.nodeFill),
+      scale: 0, targetScale: 1, pop: 0, leaving: false,
+    };
+    stroke.material.color.copy(visual.strokeColor);
+    fill.material.color.copy(visual.fillColor);
+    this.nodes.set(node.id, visual);
+    return visual;
+  }
+
+  private removeNode(visual: NodeVisual): void {
+    removeLabel(visual.text);
+    visual.stroke.material.dispose();
+    visual.fill.material.dispose();
+    visual.group.removeFromParent();
+    this.nodes.delete(visual.id);
+  }
+
+  private addEdge(key: string, from: number, to: number, field: string): EdgeVisual {
+    const mesh = new THREE.Mesh(ribbonGeometry(), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+    mesh.frustumCulled = false;
+    mesh.position.z = -0.05;
+    this.group.add(mesh);
+    let arrow: EdgeVisual['arrow'] = null;
+    if (this.isList) {
+      arrow = new THREE.Mesh(this.triangle, new THREE.MeshBasicMaterial());
+      arrow.position.z = -0.04;
+      this.group.add(arrow);
+    }
+    let keyLabel: CSS2DObject | null = null;
+    if (!STANDARD_FIELDS.has(field) && !/^\d+$/.test(field)) {
+      keyLabel = label('ap-weight', field);
+      this.group.add(keyLabel);
+    }
+    const edge: EdgeVisual = {
+      from, to, field, span: 1, floating: false, mesh, arrow, key: keyLabel,
+      color: new THREE.Color(this.theme.edge), thickness: 0, targetThickness: 0.07,
+    };
+    mesh.material.color.copy(edge.color);
+    this.edges.set(key, edge);
+    return edge;
+  }
+
+  private removeEdge(key: string): void {
+    const edge = this.edges.get(key);
+    if (!edge) return;
+    edge.mesh.geometry.dispose();
+    edge.mesh.material.dispose();
+    edge.mesh.removeFromParent();
+    if (edge.arrow) {
+      edge.arrow.material.dispose();
+      edge.arrow.removeFromParent();
+    }
+    if (edge.key) removeLabel(edge.key);
+    this.edges.delete(key);
+  }
+
+  sync(structure: Structure, focus: TraceEvent | null): void {
+    const s = structure as NodesState;
+    const fresh = this.last?.focus !== focus;
+    this.last = { s, focus };
+    const mine = focus && focus.id === s.id ? focus : null;
+    const theme = this.theme;
+    const boost = theme.bloom > 0 ? 1.35 : 1;
+    const width = s.nodes.reduce((most, node) => Math.max(most, node.x + 1), 1);
+    const walking = new Set(s.pointers.filter((p) => p.node !== null && !ANCHORS.has(p.name)).map((p) => p.node));
+
+    // Nodes.
+    const live = new Set<number>();
+    const at = new THREE.Vector3();
+    for (const node of s.nodes) {
+      live.add(node.id);
+      this.place(at, node.x, node.y, node.raised, width);
+      let visual = this.nodes.get(node.id);
+      if (!visual) {
+        // A new node appears where it belongs, a little high, and drops into place.
+        visual = this.addNode(node, at.clone().setY(at.y + 0.8));
+      }
+      visual.leaving = false;
+      visual.target.copy(at);
+      visual.targetScale = 1;
+      setText(visual.text, nodeText(node));
+      visual.text.element.dataset.state = node.state ?? '';
+
+      const touched = mine && mine.node === node.id;
+      const color = node.state ? theme.states[node.state] ?? theme.idleHigh : walking.has(node.id) ? theme.states.active : null;
+      if (touched && mine.op === 'nodes.read') {
+        visual.strokeColor.set(theme.focus.read).multiplyScalar(boost);
+        visual.fillColor.set(theme.nodeFill).lerp(new THREE.Color(theme.focus.read), 0.4);
+      } else if (touched && mine.op === 'nodes.value') {
+        visual.strokeColor.set(theme.focus.write).multiplyScalar(boost);
+        visual.fillColor.set(theme.nodeFill).lerp(new THREE.Color(theme.focus.write), 0.4);
+      } else if (color) {
+        visual.strokeColor.set(color).multiplyScalar(boost);
+        visual.fillColor.set(theme.nodeFill).lerp(new THREE.Color(color), node.state ? 0.42 : 0.18);
+      } else {
+        visual.strokeColor.set(theme.idleHigh);
+        visual.fillColor.set(theme.nodeFill);
+      }
+      if (fresh && touched && (mine.op === 'nodes.read' || mine.op === 'nodes.value' || mine.op === 'nodes.mark')) visual.pop = 1;
+    }
+    for (const visual of this.nodes.values()) {
+      if (!live.has(visual.id)) {
+        visual.leaving = true;
+        visual.targetScale = 0;
+        visual.strokeColor.set(theme.states.rejected);
+      }
+    }
+
+    // Links.
+    const wanted = new Set<string>();
+    const byId = new Map(s.nodes.map((node) => [node.id, node]));
+    for (const node of s.nodes) {
+      for (const [field, to] of Object.entries(node.links)) {
+        const target = byId.get(to);
+        if (!target) continue;
+        // In a tree, a parent link that mirrors a child link would only draw the edge twice.
+        if (!this.isList && field === 'parent' && Object.values(target.links).includes(node.id)) continue;
+        const key = `${node.id}:${field}`;
+        wanted.add(key);
+        let edge = this.edges.get(key);
+        if (edge && edge.to !== to) {
+          this.removeEdge(key);
+          edge = undefined;
+        }
+        edge ??= this.addEdge(key, node.id, to, field);
+        edge.span = target.x - node.x;
+        edge.floating = node.raised || target.raised;
+        const changed = mine?.op === 'nodes.link' && mine.node === node.id && mine.field === field;
+        if (changed) {
+          edge.color.set(theme.focus.inspect).multiplyScalar(boost);
+          edge.targetThickness = 0.13;
+        } else {
+          edge.color.set(theme.name === 'stage' ? theme.idleHigh : theme.idleLow);
+          edge.targetThickness = 0.075;
+        }
+      }
+    }
+    // The "null" that ends a list sits one column past the last node, which points to it
+    // unless its link has been turned elsewhere.
+    if (this.terminal) {
+      this.place(this.terminalTarget, s.order.length, 0, false, width);
+      const lastNode = byId.get(s.order[s.order.length - 1]);
+      if (lastNode && lastNode.links.next === undefined && !lastNode.raised) {
+        const key = `${lastNode.id}:null`;
+        wanted.add(key);
+        const edge = this.edges.get(key) ?? this.addEdge(key, lastNode.id, TO_NULL, 'next');
+        edge.color.set(theme.edge);
+        edge.targetThickness = 0.06;
+      }
+    }
+    for (const key of [...this.edges.keys()]) if (!wanted.has(key)) this.removeEdge(key);
+
+    // Named pointers: tags under the node they refer to, stacked when several share one.
+    const names = new Set<string>();
+    const stack = new Map<number | null, number>();
+    for (const pointer of s.pointers) {
+      names.add(pointer.name);
+      let visual = this.pointers.get(pointer.name);
+      if (!visual) {
+        const tag = label('ap-pointer', pointer.name);
+        this.group.add(tag);
+        visual = { tag, position: new THREE.Vector3(), target: new THREE.Vector3(), placed: false };
+        this.pointers.set(pointer.name, visual);
+      }
+      const node = pointer.node === null ? undefined : byId.get(pointer.node);
+      const level = stack.get(pointer.node) ?? 0;
+      stack.set(pointer.node, level + 1);
+      const below = (this.isList ? LIST.height / 2 : TREE.radius) + 0.42 + level * 0.62;
+      if (node) this.place(visual.target, node.x, node.y, node.raised, width);
+      else visual.target.copy(this.terminalTarget);
+      visual.target.y -= node ? below : 0.6 + level * 0.62;
+      visual.tag.element.classList.toggle('ap-hidden', !node && !this.terminal);
+      if (!visual.placed) {
+        visual.position.copy(visual.target);
+        visual.placed = true;
+      }
+    }
+    for (const [name, visual] of this.pointers) {
+      if (!names.has(name)) {
+        removeLabel(visual.tag);
+        this.pointers.delete(name);
+      }
+    }
+  }
+
+  /** Write a ribbon from `a` to `b` bulging towards control point `c`; returns the end direction in `d`. */
+  private drawEdge(edge: EdgeVisual, a: THREE.Vector2, c: THREE.Vector2, b: THREE.Vector2): void {
+    const positions = edge.mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
+    const half = edge.thickness / 2;
+    for (let k = 0; k <= SEGMENTS; k++) {
+      const t = k / SEGMENTS;
+      const u = 1 - t;
+      const x = u * u * a.x + 2 * u * t * c.x + t * t * b.x;
+      const y = u * u * a.y + 2 * u * t * c.y + t * t * b.y;
+      let tx = 2 * u * (c.x - a.x) + 2 * t * (b.x - c.x);
+      let ty = 2 * u * (c.y - a.y) + 2 * t * (b.y - c.y);
+      const length = Math.hypot(tx, ty) || 1;
+      tx /= length;
+      ty /= length;
+      positions.setXYZ(k * 2, x - ty * half, y + tx * half, 0);
+      positions.setXYZ(k * 2 + 1, x + ty * half, y - tx * half, 0);
+    }
+    positions.needsUpdate = true;
+  }
+
+  private routeEdge(edge: EdgeVisual): void {
+    const from = this.nodes.get(edge.from);
+    const to = this.nodes.get(edge.to);
+    if (!from || (!to && edge.to !== TO_NULL)) return;
+    const { a, b, c, d } = scratch;
+    const p = from.group.position;
+    const q = to ? to.group.position : this.terminalAt;
+    const head = edge.arrow ? ARROW * 0.75 : 0;
+
+    if (!to) {
+      a.set(p.x + LIST.width / 2 + 0.06, p.y);
+      b.set(Math.max(a.x + 0.1, q.x - 0.62), p.y);
+      c.copy(a).add(b).multiplyScalar(0.5);
+    } else if (this.isList && !edge.floating && Math.abs(edge.span) === 1) {
+      // Neighbours: a straight arrow. `next` runs just above the centre line and `prev` just below.
+      const side = Math.sign(edge.span);
+      const lift = edge.field === 'prev' ? -0.2 : edge.field === 'next' ? 0.2 : 0;
+      a.set(p.x + side * (LIST.width / 2 + 0.06), p.y + lift);
+      b.set(q.x - side * (LIST.width / 2 + 0.1), q.y + lift);
+      c.copy(a).add(b).multiplyScalar(0.5);
+    } else if (this.isList && !edge.floating) {
+      // Further apart: an arc over the row going right, under it going left.
+      const side = edge.span >= 0 ? 1 : -1;
+      const edgeY = side * (LIST.height / 2 + 0.06);
+      a.set(p.x + side * 0.3, p.y + edgeY);
+      b.set(q.x - side * 0.3, q.y + edgeY + side * 0.06);
+      const rise = 1.0 + 0.32 * Math.min(6, Math.abs(edge.span));
+      c.set((a.x + b.x) / 2, (a.y + b.y) / 2 + side * rise * (edge.span === 0 ? 2 : 1));
+      if (edge.span === 0) {
+        a.x = p.x - 0.35;
+        b.x = p.x + 0.35;
+      }
+    } else {
+      // Anything else: straight between the two shapes, stopping at their outlines.
+      d.set(q.x - p.x, q.y - p.y);
+      const length = d.length() || 1;
+      d.multiplyScalar(1 / length);
+      const reach = this.isList
+        ? Math.min(LIST.width / 2 / Math.max(0.001, Math.abs(d.x)), LIST.height / 2 / Math.max(0.001, Math.abs(d.y)))
+        : TREE.radius;
+      const trim = Math.min(reach + 0.05, length / 2);
+      a.set(p.x + d.x * trim, p.y + d.y * trim);
+      b.set(q.x - d.x * trim, q.y - d.y * trim);
+      c.copy(a).add(b).multiplyScalar(0.5);
+    }
+
+    // The arrowhead takes the last stretch, so the ribbon stops short of the target.
+    d.set(b.x - c.x, b.y - c.y);
+    if (d.lengthSq() < 1e-8) d.set(b.x - a.x, b.y - a.y);
+    d.normalize();
+    if (edge.arrow) {
+      edge.arrow.position.set(b.x - d.x * head * 0.45, b.y - d.y * head * 0.45, -0.04);
+      edge.arrow.rotation.z = Math.atan2(d.y, d.x);
+      edge.arrow.scale.setScalar(Math.min(1, edge.thickness / 0.07) * (0.85 + edge.thickness * 2));
+      edge.arrow.material.color.copy(edge.mesh.material.color);
+      b.set(b.x - d.x * head, b.y - d.y * head);
+    }
+    this.drawEdge(edge, a, c, b);
+    if (edge.key) edge.key.position.set((a.x + b.x) / 2 - d.y * 0.34, (a.y + b.y) / 2 + d.x * 0.34 + 0.05, 0);
+  }
+
+  update(dt: number, rate: number): void {
+    const lambda = 9 * rate;
+    const glide = 7 * rate;
+    for (const node of [...this.nodes.values()]) {
+      const position = node.group.position;
+      position.x = damp(position.x, node.target.x, glide, dt);
+      position.y = damp(position.y, node.target.y, glide, dt);
+      node.scale = damp(node.scale, node.targetScale, lambda, dt);
+      node.pop = damp(node.pop, 0, 5 * Math.min(rate, 4), dt);
+      node.group.scale.setScalar(Math.max(0.001, node.scale + node.pop * 0.18));
+      dampColor(node.stroke.material.color, node.strokeColor, lambda, dt);
+      dampColor(node.fill.material.color, node.fillColor, lambda, dt);
+      node.text.element.style.opacity = node.scale < 0.5 ? '0' : '';
+      if (node.leaving && node.scale < 0.03) this.removeNode(node);
+    }
+    for (const edge of this.edges.values()) {
+      dampColor(edge.mesh.material.color, edge.color, lambda, dt);
+      edge.thickness = damp(edge.thickness, edge.targetThickness, lambda, dt);
+      this.routeEdge(edge);
+    }
+    if (this.terminal) {
+      this.terminalAt.x = damp(this.terminalAt.x, this.terminalTarget.x, glide, dt);
+      this.terminalAt.y = damp(this.terminalAt.y, this.terminalTarget.y, glide, dt);
+      this.terminal.position.copy(this.terminalAt);
+    }
+    for (const pointer of this.pointers.values()) {
+      pointer.position.x = damp(pointer.position.x, pointer.target.x, glide, dt);
+      pointer.position.y = damp(pointer.position.y, pointer.target.y, glide, dt);
+      pointer.tag.position.copy(pointer.position);
+    }
+  }
+
+  dispose(): void {
+    for (const node of [...this.nodes.values()]) this.removeNode(node);
+    for (const key of [...this.edges.keys()]) this.removeEdge(key);
+    for (const pointer of this.pointers.values()) removeLabel(pointer.tag);
+    this.pointers.clear();
+    if (this.terminal) removeLabel(this.terminal);
+    this.outer.dispose();
+    this.inner.dispose();
+    this.triangle.dispose();
+  }
+}

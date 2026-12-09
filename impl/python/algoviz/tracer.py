@@ -61,6 +61,10 @@ class Tracer:
         """An empty table with one row and one column per label."""
         return TracedGrid(self, id, {"row_labels": row_labels, "col_labels": col_labels})
 
+    def nodes(self, id: str, layout: str) -> "TracedNodes":
+        """A pool of linked nodes drawn as a `list` or as a `tree`."""
+        return TracedNodes(self, id, layout)
+
     def queue(self, id: str, of: str | None = None) -> "TracedQueue":
         return TracedQueue(self, id, of)
 
@@ -289,6 +293,84 @@ class TracedGrid:
 
     def mark_cell(self, cell: int, state: str) -> None:
         self.mark(self.row(cell), self.col(cell), state)
+
+
+class TracedNode:
+    """One node of a linked structure. Create nodes with `TracedNodes.create`."""
+
+    def __init__(self, pool: "TracedNodes", id: int, value: int) -> None:
+        self._pool = pool
+        self._id = id
+        self._value = value
+        self._links: dict[str, TracedNode | None] = {}
+
+    @property
+    def id(self) -> int:
+        """The node's number, in order of creation."""
+        return self._id
+
+    @property
+    def value(self) -> int:
+        self._pool._emit("nodes.read", node=self._id)
+        return self._value
+
+    @value.setter
+    def value(self, value: int) -> None:
+        self._value = value
+        self._pool._emit("nodes.value", node=self._id, value=value)
+
+    def peek(self) -> int:
+        """The node's value, untraced."""
+        return self._value
+
+    def child(self, field: str) -> "TracedNode | None":
+        """The node that link `field` points to, or None."""
+        return self._links.get(field)
+
+    def set_child(self, field: str, node: "TracedNode | None") -> None:
+        self._links[field] = node
+        self._pool._emit("nodes.link", node=self._id, field=field, to=None if node is None else node._id)
+
+    next = property(lambda self: self.child("next"), lambda self, node: self.set_child("next", node))
+    prev = property(lambda self: self.child("prev"), lambda self, node: self.set_child("prev", node))
+    left = property(lambda self: self.child("left"), lambda self, node: self.set_child("left", node))
+    right = property(lambda self: self.child("right"), lambda self, node: self.set_child("right", node))
+    parent = property(lambda self: self.child("parent"), lambda self, node: self.set_child("parent", node))
+
+    def mark(self, state: str) -> None:
+        self._pool._emit("nodes.mark", node=self._id, state=state)
+
+
+class TracedNodes:
+    """A pool of separately allocated nodes joined by links: a linked list or a tree."""
+
+    def __init__(self, tracer: Tracer, id: str, layout: str) -> None:
+        self._t = tracer
+        self._id = id
+        self._count = 0
+        tracer.emit("nodes.new", id=id, layout=layout)
+
+    def _emit(self, op: str, **fields: Any) -> None:
+        self._t.emit(op, id=self._id, **fields)
+
+    def create(self, value: int, label: str | None = None) -> TracedNode:
+        """Allocate a node. `label` is shown instead of the value if given."""
+        node = TracedNode(self, self._count, value)
+        self._count += 1
+        self._emit("nodes.add", node=node._id, value=value, label=label)
+        return node
+
+    def free(self, node: TracedNode) -> None:
+        """Release a node that nothing links to any more."""
+        self._emit("nodes.free", node=node._id)
+
+    def pointer(self, name: str, node: TracedNode | None) -> None:
+        """Show a named reference to a node. None shows it pointing at nothing."""
+        self._emit("nodes.pointer", name=name, node=None if node is None else node._id)
+
+    def drop(self, name: str) -> None:
+        """Stop showing a named reference."""
+        self._emit("nodes.drop", name=name)
 
 
 class _TracedSeq:

@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+
+import { apply, emptyState, type NodesState } from '../src/model';
+import type { TraceEvent } from '../src/trace';
+
+function run(layout: string, events: Record<string, unknown>[]): NodesState {
+  const state = emptyState();
+  apply(state, { op: 'nodes.new', id: 'n', layout } as TraceEvent);
+  for (const event of events) apply(state, { id: 'n', ...event } as unknown as TraceEvent);
+  return state.structures.n as NodesState;
+}
+
+const add = (node: number, value: number) => ({ op: 'nodes.add', node, value, label: null });
+const link = (node: number, field: string, to: number | null) => ({ op: 'nodes.link', node, field, to });
+
+describe('list layout', () => {
+  it('keeps appended nodes in order', () => {
+    const s = run('list', [add(0, 5), add(1, 6), link(0, 'next', 1), add(2, 7), link(1, 'next', 2)]);
+    expect(s.order).toEqual([0, 1, 2]);
+    expect(s.nodes.map((node) => node.raised)).toEqual([false, false, false]);
+  });
+
+  it('puts a node pushed at the front before the old head', () => {
+    const s = run('list', [add(0, 5), add(1, 6), link(0, 'next', 1), add(2, 4), link(2, 'next', 0)]);
+    expect(s.order).toEqual([2, 0, 1]);
+    expect(s.nodes.find((node) => node.id === 2)!.raised).toBe(false);
+  });
+
+  it('floats a node being inserted until the list links to it', () => {
+    const before = [add(0, 1), add(1, 3), link(0, 'next', 1), add(2, 2), link(2, 'next', 1)];
+    const half = run('list', before);
+    expect(half.order).toEqual([0, 2, 1]);
+    expect(half.nodes.find((node) => node.id === 2)!.raised).toBe(true);
+    const done = run('list', [...before, link(0, 'next', 2)]);
+    expect(done.nodes.find((node) => node.id === 2)!.raised).toBe(false);
+  });
+
+  it('leaves nodes where they are when links are reversed', () => {
+    const s = run('list', [
+      add(0, 1), add(1, 2), link(0, 'next', 1), add(2, 3), link(1, 'next', 2),
+      link(0, 'next', null), link(1, 'next', 0), link(2, 'next', 1),
+    ]);
+    expect(s.order).toEqual([0, 1, 2]);
+    expect(s.nodes.some((node) => node.raised)).toBe(false);
+  });
+
+  it('forgets a freed node, its links and pointers to it', () => {
+    const s = run('list', [
+      add(0, 1), add(1, 2), link(0, 'next', 1), { op: 'nodes.pointer', name: 'cur', node: 1 },
+      link(0, 'next', null), { op: 'nodes.free', node: 1 },
+    ]);
+    expect(s.order).toEqual([0]);
+    expect(s.pointers).toEqual([]);
+    expect(s.extent.width).toBe(3);
+  });
+});
+
+describe('tree layout', () => {
+  it('places binary nodes in key order from left to right', () => {
+    const s = run('tree', [
+      add(0, 50), add(1, 30), link(0, 'left', 1), add(2, 70), link(0, 'right', 2),
+      add(3, 40), link(1, 'right', 3), add(4, 60), link(2, 'left', 4),
+    ]);
+    const columns = [...s.nodes].sort((a, b) => a.x - b.x).map((node) => node.value);
+    expect(columns).toEqual([30, 40, 50, 60, 70]);
+    expect(s.nodes.map((node) => node.y)).toEqual([0, 1, 1, 2, 2]);
+    expect(s.extent).toEqual({ width: 5, height: 3 });
+  });
+
+  it('centres a parent over children with other field names, ordered by name', () => {
+    const s = run('tree', [add(0, 0), add(1, 1), add(2, 2), add(3, 3), link(0, 'c', 1), link(0, 'a', 2), link(0, 'b', 3)]);
+    const x = (id: number) => s.nodes.find((node) => node.id === id)!.x;
+    expect([x(2), x(3), x(1)]).toEqual([0, 1, 2]);
+    expect(x(0)).toBe(1);
+  });
+
+  it('hangs children under parents when only parent links exist', () => {
+    const s = run('tree', [add(0, 0), add(1, 1), add(2, 2), link(1, 'parent', 0), link(2, 'parent', 0)]);
+    expect(s.nodes.map((node) => node.y)).toEqual([0, 1, 1]);
+  });
+
+  it('survives a cycle', () => {
+    const s = run('tree', [add(0, 0), add(1, 1), link(0, 'left', 1), link(1, 'left', 0)]);
+    expect(s.nodes.every((node) => Number.isFinite(node.x))).toBe(true);
+  });
+});

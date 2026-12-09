@@ -47,6 +47,9 @@ public sealed class Tracer(TextWriter? output)
     public TracedGrid Table(string id, IReadOnlyList<string> rowLabels, IReadOnlyList<string> colLabels,
         [CallerLineNumber] int line = 0) => new(this, id, rowLabels, colLabels, line);
 
+    /// <summary>A pool of linked nodes drawn as a "list" or as a "tree".</summary>
+    public TracedNodes Nodes(string id, string layout, [CallerLineNumber] int line = 0) => new(this, id, layout, line);
+
     public TracedQueue Queue(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
 
     public TracedStack Stack(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
@@ -387,6 +390,96 @@ public sealed class TracedQueue
         _t.Emit("seq.pop_front", line, ("id", _id));
         return value;
     }
+}
+
+/// <summary>One node of a linked structure. Create nodes with <see cref="TracedNodes.Create"/>.</summary>
+public sealed class TracedNode
+{
+    private readonly Tracer _t;
+    private readonly string _pool;
+    private readonly Dictionary<string, TracedNode?> _links = [];
+    private int _value;
+
+    internal TracedNode(Tracer t, string pool, int id, int value)
+    {
+        (_t, _pool, Id, _value) = (t, pool, id, value);
+    }
+
+    /// <summary>The node's number, in order of creation.</summary>
+    public int Id { get; }
+
+    public int Value([CallerLineNumber] int line = 0)
+    {
+        _t.Emit("nodes.read", line, ("id", _pool), ("node", Id));
+        return _value;
+    }
+
+    public void SetValue(int value, [CallerLineNumber] int line = 0)
+    {
+        _value = value;
+        _t.Emit("nodes.value", line, ("id", _pool), ("node", Id), ("value", value));
+    }
+
+    /// <summary>The node's value, untraced.</summary>
+    public int Peek() => _value;
+
+    /// <summary>The node that link <paramref name="field"/> points to, or null.</summary>
+    public TracedNode? Child(string field) => _links.GetValueOrDefault(field);
+
+    public void SetChild(string field, TracedNode? node, [CallerLineNumber] int line = 0)
+    {
+        _links[field] = node;
+        _t.Emit("nodes.link", line, ("id", _pool), ("node", Id), ("field", field), ("to", node?.Id));
+    }
+
+    public TracedNode? Next => Child("next");
+    public TracedNode? Prev => Child("prev");
+    public TracedNode? Left => Child("left");
+    public TracedNode? Right => Child("right");
+    public TracedNode? Parent => Child("parent");
+
+    public void SetNext(TracedNode? node, [CallerLineNumber] int line = 0) => SetChild("next", node, line);
+    public void SetPrev(TracedNode? node, [CallerLineNumber] int line = 0) => SetChild("prev", node, line);
+    public void SetLeft(TracedNode? node, [CallerLineNumber] int line = 0) => SetChild("left", node, line);
+    public void SetRight(TracedNode? node, [CallerLineNumber] int line = 0) => SetChild("right", node, line);
+    public void SetParent(TracedNode? node, [CallerLineNumber] int line = 0) => SetChild("parent", node, line);
+
+    public void Mark(string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("nodes.mark", line, ("id", _pool), ("node", Id), ("state", state));
+}
+
+/// <summary>A pool of separately allocated nodes joined by links: a linked list or a tree.</summary>
+public sealed class TracedNodes
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private int _count;
+
+    internal TracedNodes(Tracer t, string id, string layout, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("nodes.new", line, ("id", id), ("layout", layout));
+    }
+
+    /// <summary>Allocate a node. <paramref name="label"/> is shown instead of the value if given.</summary>
+    public TracedNode Create(int value, string? label = null, [CallerLineNumber] int line = 0)
+    {
+        var node = new TracedNode(_t, _id, _count++, value);
+        _t.Emit("nodes.add", line, ("id", _id), ("node", node.Id), ("value", value), ("label", label));
+        return node;
+    }
+
+    /// <summary>Release a node that nothing links to any more.</summary>
+    public void Free(TracedNode node, [CallerLineNumber] int line = 0) =>
+        _t.Emit("nodes.free", line, ("id", _id), ("node", node.Id));
+
+    /// <summary>Show a named reference to a node. Null shows it pointing at nothing.</summary>
+    public void Pointer(string name, TracedNode? node, [CallerLineNumber] int line = 0) =>
+        _t.Emit("nodes.pointer", line, ("id", _id), ("name", name), ("node", node?.Id));
+
+    /// <summary>Stop showing a named reference.</summary>
+    public void Drop(string name, [CallerLineNumber] int line = 0) =>
+        _t.Emit("nodes.drop", line, ("id", _id), ("name", name));
 }
 
 /// <summary>A growing list of integers, for showing output such as a visiting order.</summary>
