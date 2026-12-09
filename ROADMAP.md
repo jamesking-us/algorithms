@@ -12,10 +12,10 @@ what has to be true before each phase is called done.
 | Phase | State |
 |---|---|
 | 0. Foundations and vertical slice | **Done.** Trace format, four tracer libraries, conformance and fuzz tooling, player, site, CI. |
-| 1. Platform and classic core | **Done, bar a few topics.** Every Tier 1 topic of modules A to J is in the catalog except the dynamic array, the binary heap, the priority queue and graph representations, which are in progress. Scenes: bars, heap tree, graph, grid and table, linked nodes, buckets, text, pegs. |
-| 2. AI and optimization showcase | **In progress.** Plane, chart and network scenes are in. Done: genetic algorithm, hill climbing, gradient descent, simulated annealing, particle swarm, perceptron, multilayer perceptron, k-means, linear and logistic regression, k-nearest neighbours. Game search is being written. |
-| 3. The full standard curriculum | **In progress.** Tier 2 topics are being added module by module (strings, geometry, graphs, trees). |
-| 4. Advanced topics and the long tail | Not started, apart from the Tier 3 topics that arrive with their module's batch. Live execution in the browser (section 2.3) is not started. |
+| 1. Platform and classic core | **Done.** Every Tier 1 topic of modules A to J is in the catalog. Scenes: bars, heap tree, graph, grid and table, linked nodes (lists, binary trees, coloured nodes, nodes of several keys, express lanes), buckets, text, pegs. |
+| 2. AI and optimization showcase | **Done bar game search, which is being written.** Plane, chart and network scenes are in. Genetic algorithm, hill climbing, gradient descent, simulated annealing, particle swarm, two-opt, perceptron, multilayer perceptron, k-means, linear and logistic regression, k-nearest neighbours. |
+| 3. The full standard curriculum | **Mostly done.** Tier 2 is complete for linear structures, trees, sorting, searching, graphs, strings, geometry and mathematics; the remaining Tier 2 topics (a handful in dynamic programming, optimization, game search and machine learning, and the ordered set) are being written. |
+| 4. Advanced topics and the long tail | **In progress.** About a third of the Tier 3 topics are in (red-black tree, B-tree, skip list, Robin Hood hashing, segment and Fenwick trees, max flow, bridges, Eulerian paths, PageRank, Manacher, LZ77 and others). Live execution in the browser (section 2.3) is not started. |
 
 The catalog is the source of truth for what exists: `python3 tools/algoviz.py coverage` lists
 every topic and the languages it is implemented in, and `python3 tools/algoviz.py check`
