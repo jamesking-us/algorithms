@@ -37,3 +37,26 @@ def map_and_colours(prng: Prng) -> dict:
         "ac3": prng.next_int(2) == 1,
         "map": borders,
     }
+
+
+def grid_world(prng: Prng) -> dict:
+    """A small walled map with a start, a goal and a pit on three different open cells."""
+    rows, cols = 1 + prng.next_int(5), 3 + prng.next_int(5)
+    cells = [["#" if prng.next_int(4) == 0 else "." for _ in range(cols)] for _ in range(rows)]
+    places = list(range(rows * cols))
+    prng.shuffle(places)
+    start, goal, pit = ([place // cols, place % cols] for place in places[:3])
+    for r, c in (start, goal, pit):
+        cells[r][c] = "."
+    return {"world": {"cells": ["".join(row) for row in cells]}, "start": start, "goal": goal, "pit": pit}
+
+
+@generator("game-search/value-iteration")
+def world_and_rewards(prng: Prng) -> dict:
+    """A grid world with free, cheap, costly or even paid steps, with and without a discount."""
+    world = grid_world(prng)
+    world["step_reward"] = [0.0, -0.04, -0.3, 0.05][prng.next_int(4)]
+    world["discount"] = [0.5, 0.9, 1.0][prng.next_int(3)]
+    world["tolerance"] = 0.001
+    world["max_sweeps"] = 3 + prng.next_int(20)
+    return world
