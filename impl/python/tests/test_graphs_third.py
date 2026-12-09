@@ -1,6 +1,7 @@
 """A third batch of graph topics, checked against brute force and independent references."""
 
 import json
+from fractions import Fraction
 from pathlib import Path
 
 from hypothesis import given
@@ -9,17 +10,23 @@ from hypothesis import strategies as st
 from algoviz import Prng, Tracer
 from fuzzing.graphs_third import (
     blank_grid_and_seed,
+    graph_and_colouring_order,
     graph_and_two_ends,
+    graph_drawn_in_one_stroke,
     graph_with_questions,
     graph_with_weak_points,
     network_and_two_ends,
+    small_web,
 )
 from topics.graphs import (
     bidirectional_search,
     bridges_and_articulation_points,
     edmonds_karp_max_flow,
+    eulerian_path,
+    graph_colouring,
     graph_representations,
     maze_generation,
+    pagerank,
 )
 
 CATALOG = Path(__file__).resolve().parents[3] / "catalog" / "graphs"
@@ -312,3 +319,161 @@ def test_flow_presets():
         total, _, _ = edmonds_karp_max_flow.max_flow(t.graph("g", input["graph"]), t, input["source"], input["sink"])
         assert total == value
         assert any("backwards" in note for note in t.notes) == (name == "undo")
+
+
+# -- Eulerian path ---------------------------------------------------------------------
+
+
+def some_walk_uses_every_edge(n: int, edges: list[tuple[int, int]]) -> bool:
+    """Try every walk: from each start, go on along any unused edge at the current node."""
+    full = (1 << len(edges)) - 1
+    hopeless = set()
+
+    def extend(at: int, used: int) -> bool:
+        if used == full:
+            return True
+        if (at, used) in hopeless:
+            return False
+        for k, (u, v) in enumerate(edges):
+            if not used >> k & 1 and at in (u, v) and extend(u + v - at, used | 1 << k):
+                return True
+        hopeless.add((at, used))
+        return False
+
+    return any(extend(start, 0) for start in range(n))
+
+
+@given(seed=st.integers(0, 2**32))
+def test_eulerian_trail_uses_every_edge_once_exactly_when_some_walk_can(seed):
+    spec = graph_drawn_in_one_stroke(Prng(seed))["graph"]
+    edges = [(e[0], e[1]) for e in spec["edges"]]
+    t = Tracer.none()
+    trail = eulerian_path.eulerian_trail(t.graph("g", spec), t)
+    if not some_walk_uses_every_edge(len(spec["nodes"]), edges):
+        assert trail == []
+        return
+    assert len(trail) == len(edges) + 1
+    assert sorted(sorted(step) for step in zip(trail, trail[1:])) == sorted(sorted(e) for e in edges)
+
+
+def test_eulerian_presets():
+    labels = {}
+    odd = {}
+    for name in ("circuit", "house", "konigsberg"):
+        t = Watching()
+        g = t.graph("g", preset("eulerian-path", name)["graph"])
+        labels[name] = "".join(g.label(u) for u in eulerian_path.eulerian_trail(g, t))
+        odd[name] = t.vars["odd nodes"]
+    assert labels == {"circuit": "ACEDCBGFBA", "house": "BDECADCBA", "konigsberg": ""}
+    assert odd == {"circuit": 0, "house": 2, "konigsberg": 4}
+
+
+# -- graph colouring -------------------------------------------------------------------
+
+
+def fewest_colours(n: int, arcs: set[tuple[int, int]]) -> int:
+    """The chromatic number, by trying every assignment of 1, 2, 3, ... colours in turn."""
+    colour = [0] * n
+
+    def place(u: int, limit: int) -> bool:
+        if u == n:
+            return True
+        for c in range(1, limit + 1):
+            if all(colour[v] != c for v in range(u) if (u, v) in arcs):
+                colour[u] = c
+                if place(u + 1, limit):
+                    return True
+        return False
+
+    return next(limit for limit in range(1, n + 1) if place(0, limit))
+
+
+@given(seed=st.integers(0, 2**32))
+def test_greedy_colouring_is_proper_and_never_skips_a_free_colour(seed):
+    input = graph_and_colouring_order(Prng(seed))
+    spec = input["graph"]
+    n = len(spec["nodes"])
+    arcs = arcs_of(spec)
+    best = fewest_colours(n, arcs)
+    t = Tracer.none()
+    g = t.graph("g", spec)
+    by_degree = graph_colouring.largest_degree_first(g)
+    degree = [sum(1 for a, _ in arcs if a == u) for u in range(n)]
+    assert sorted(by_degree) == list(range(n))
+    assert all((-degree[a], a) < (-degree[b], b) for a, b in zip(by_degree, by_degree[1:]))
+
+    for k, order in enumerate((input["order"], by_degree)):
+        colour = graph_colouring.greedy_colouring(g, t, order, f"order {k}")
+        assert all(colour[u] != colour[v] for u, v in arcs)
+        assert best <= max(colour) <= max(degree) + 1
+        placed = set()
+        for u in order:
+            earlier = {colour[v] for v in placed if (u, v) in arcs}
+            assert colour[u] == min(c for c in range(1, n + 1) if c not in earlier)
+            placed.add(u)
+
+
+def test_colouring_presets_show_that_the_order_matters():
+    expected = {"hubs": (3, 2, 2), "crown": (4, 2, 2), "beaten": (3, 4, 3)}
+    for name, (given_order, degree_order, best) in expected.items():
+        input = preset("graph-colouring", name)
+        t = Watching()
+        graph_colouring.run(input, t)
+        assert t.vars["colours, given order"] == given_order
+        assert t.vars["colours, degree order"] == degree_order
+        assert fewest_colours(len(input["graph"]["nodes"]), arcs_of(input["graph"])) == best
+
+
+# -- PageRank --------------------------------------------------------------------------
+
+
+def exact_ranks(spec: dict, damping: Fraction) -> list[Fraction]:
+    """The ranks that power iteration converges to, by solving the equations exactly with fractions."""
+    n = len(spec["nodes"])
+    links = [[e[1] for e in spec["edges"] if e[0] == u] for u in range(n)]
+    # rank[v] = (1 - d)/n + d * sum over u of rank[u] * (share of u's rank that goes to v)
+    rows = [[Fraction(int(u == v)) for u in range(n)] + [(1 - damping) / n] for v in range(n)]
+    for u in range(n):
+        targets = links[u] or list(range(n))  # a page with no links gives to every page
+        for v in targets:
+            rows[v][u] -= damping / len(targets)
+    for k in range(n):  # Gauss-Jordan elimination
+        pivot = next(r for r in range(k, n) if rows[r][k] != 0)
+        rows[k], rows[pivot] = rows[pivot], rows[k]
+        rows[k] = [x / rows[k][k] for x in rows[k]]
+        for r in range(n):
+            if r != k:
+                rows[r] = [x - rows[r][k] * y for x, y in zip(rows[r], rows[k])]
+    return [rows[v][n] for v in range(n)]
+
+
+@given(seed=st.integers(0, 2**32))
+def test_pagerank_settles_on_the_exact_solution(seed):
+    spec = small_web(Prng(seed))["graph"]
+    t = Watching()
+    rank = pagerank.pagerank(t.graph("g", spec), t)
+    exact = exact_ranks(spec, Fraction(85, 100))
+    assert all(r > 0 for r in rank)
+    assert abs(sum(rank) - 1) < 1e-9
+    assert t.vars["round"] < pagerank.MAX_ROUNDS
+    # A round shrinks the distance to the answer by the damping factor, so the last change bounds what is left.
+    bound = pagerank.TOLERANCE * pagerank.DAMPING / (1 - pagerank.DAMPING)
+    assert sum(abs(r - float(e)) for r, e in zip(rank, exact)) <= bound
+
+
+def test_pagerank_presets():
+    ranks = {}
+    rounds = {}
+    for name in ("hub", "cycle", "dangling", "link-farm"):
+        t = Watching()
+        g = t.graph("g", preset("pagerank", name)["graph"])
+        rank = pagerank.pagerank(g, t)
+        ranks[name] = {g.label(u): rank[u] for u in range(g.size())}
+        rounds[name] = t.vars["round"]
+    assert rounds == {"hub": 16, "cycle": 1, "dangling": 8, "link-farm": 12}
+    assert set(ranks["cycle"].values()) == {0.2}
+    hub = ranks["hub"]
+    assert hub["H"] > hub["A"] > hub["B"] > hub["C"] == hub["D"] == hub["E"]
+    assert sorted(ranks["dangling"], key=ranks["dangling"].get, reverse=True) == ["A", "C", "B", "D"]
+    farm = ranks["link-farm"]
+    assert max(farm, key=farm.get) == "S" and min(farm[p] for p in "pqrs") > farm["B"]
