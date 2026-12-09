@@ -2,6 +2,7 @@ from algoviz import Prng
 from algoviz.generate import random_graph
 
 from . import generator
+from .graphs import open_cell
 
 
 @generator("graphs/dinic-max-flow")
@@ -25,3 +26,30 @@ def two_sided_graph(prng: Prng) -> dict:
     prng.shuffle(edges)
     nodes = [{"label": "abcdef"[u]} for u in range(left)] + [{"label": str(v + 1)} for v in range(right)]
     return {"left": left, "graph": {"directed": False, "nodes": nodes, "edges": edges}}
+
+
+@generator("graphs/johnson-all-pairs")
+def graph_with_negative_edges(prng: Prng) -> dict:
+    """A directed graph of up to 6 nodes. Usually some edges are negative and no cycle is; now and then one is."""
+    graph = random_graph(prng, max_nodes=6, directed=True, weighted=True)
+    n = len(graph["nodes"])
+    kind = prng.next_int(5)
+    if kind != 0:
+        # Shift each edge by the difference of two random heights: cycles keep their totals, single edges do not.
+        height = [prng.next_int(7) for _ in range(n)]
+        for edge in graph["edges"]:
+            edge[2] += height[edge[1]] - height[edge[0]]
+    if kind == 1 and graph["edges"]:
+        graph["edges"][prng.next_int(len(graph["edges"]))][2] = -(1 + prng.next_int(9))  # may close a negative cycle
+    return {"new_node": {"label": "q"}, "graph": graph}
+
+
+@generator("graphs/jump-point-search")
+def map_with_scattered_walls(prng: Prng) -> dict:
+    """A map of up to 9 by 12 cells with a tenth to a third of them walled, and an open start and goal."""
+    rows, cols = 1 + prng.next_int(9), 1 + prng.next_int(12)
+    one_in = 3 + prng.next_int(8)
+    cells = ["".join("#" if prng.next_int(one_in) == 0 else "." for _ in range(cols)) for _ in range(rows)]
+    start = open_cell(prng, cells)
+    goal = open_cell(prng, cells)
+    return {"grid": {"cells": cells}, "start": start, "goal": goal}

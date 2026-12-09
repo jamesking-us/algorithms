@@ -1,0 +1,278 @@
+{"trace": 1, "topic": "graphs/jump-point-search", "input": "rooms"}
+{"op": "grid.new", "id": "grid", "rows": 9, "cols": 15, "walls": [[1, 4], [1, 10], [2, 4], [2, 10], [3, 4], [4, 0], [4, 1], [4, 3], [4, 4], [4, 5], [4, 6], [4, 8], [4, 9], [4, 10], [4, 11], [4, 13], [4, 14], [5, 10], [6, 4], [6, 10], [7, 4], [7, 10], [8, 4]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "seq.new", "id": "open", "kind": "priority", "of": "grid"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 13, "state": "target"}
+{"op": "grid.set", "id": "grid", "r": 1, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 16, "priority": 144}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 1}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "active"}
+{"op": "var", "name": "scan", "value": "north"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 1, "state": "visited"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 3, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 1, "state": "visited"}
+{"op": "var", "name": "scan", "value": "west"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 0, "state": "visited"}
+{"op": "var", "name": "scan", "value": "north-east"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 4, "state": "visited"}
+{"op": "note", "text": "The diagonal scan stops at (0, 2): a straight scan from it reaches the goal or a cell where a path may turn, so a best path may leave the diagonal here"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 2, "value": 14}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 2, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 2, "priority": 152}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 4, "c": 2, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 2, "value": 14}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 2, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 32, "priority": 144}
+{"op": "var", "name": "scan", "value": "south-west"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 0, "state": "visited"}
+{"op": "var", "name": "scan", "value": "north-west"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 2}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "note", "text": "The scan stops at (5, 2): a wall hides the cell beside it from the cells behind, so a best path to that cell may have to turn here"}
+{"op": "grid.set", "id": "grid", "r": 5, "c": 2, "value": 44}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 2, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 1, "value": 77, "priority": 162}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 3, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 3}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 2, "state": "active"}
+{"op": "var", "name": "scan", "value": "north"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 5, "value": 44}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 5, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 5, "priority": 152}
+{"op": "var", "name": "scan", "value": "north-east"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 4}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 5, "state": "active"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 6, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 7, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 8, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 9, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 10, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 0, "c": 11, "value": 104}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 11, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 1, "value": 11, "priority": 182}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 5, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 6, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 6, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 7, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 8, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 9, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 6, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 7, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 4, "c": 7, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 2, "c": 7, "value": 72}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 37, "priority": 152}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 5, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 5}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 7, "state": "active"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.set", "id": "grid", "r": 5, "c": 7, "value": 102}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 1, "value": 82, "priority": 170}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 8, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 9, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 9, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 10, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 3, "c": 8, "value": 86}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 8, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 53, "priority": 152}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 7, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 6}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 8, "state": "active"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.set", "id": "grid", "r": 3, "c": 11, "value": 116}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 11, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 1, "value": 56, "priority": 164}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 8, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 7}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 2, "state": "active"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 2, "state": "visited"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 4, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 5, "c": 5, "value": 74}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 5, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 80, "priority": 162}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 3, "state": "visited"}
+{"op": "var", "name": "scan", "value": "west"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 0, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-west"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 8}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 5, "state": "active"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 6, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 5, "c": 7, "value": 94}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 82, "priority": 162}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 5, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 6, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 6, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 7, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 8, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 9, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 6, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 7, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 8, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 9, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 7, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 9, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 10, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 8, "c": 8, "value": 116}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 8, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 3, "value": 128, "priority": 170}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 5, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 9}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 7, "state": "active"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 8, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 9, "state": "visited"}
+{"op": "var", "name": "scan", "value": "north"}
+{"op": "grid.set", "id": "grid", "r": 3, "c": 7, "value": 114}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 7, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 4, "value": 52, "priority": 190}
+{"op": "var", "name": "scan", "value": "north-east"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 7, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 10}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 11, "state": "active"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.set", "id": "grid", "r": 3, "c": 12, "value": 126}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 12, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 57, "priority": 170}
+{"op": "var", "name": "scan", "value": "north"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 11, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 11, "state": "visited"}
+{"op": "var", "name": "scan", "value": "north-east"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 12, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 12, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 13, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 14, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 12, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 13, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 14, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 13, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 14, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 11, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 11}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 12, "state": "active"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 13, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 14, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.mark", "id": "grid", "r": 4, "c": 12, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 5, "c": 12, "value": 146}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 12, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 1, "value": 87, "priority": 170}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 12, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 12}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 12, "state": "active"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 12, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 12, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 12, "state": "visited"}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 13, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 14, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.set", "id": "grid", "r": 6, "c": 13, "value": 160}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 13, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 103, "priority": 170}
+{"op": "var", "name": "scan", "value": "west"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 11, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-west"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 11, "state": "visited"}
+{"op": "grid.set", "id": "grid", "r": 6, "c": 11, "value": 160}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 11, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 3, "value": 101, "priority": 184}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 12, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 13}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 13, "state": "active"}
+{"op": "var", "name": "scan", "value": "south"}
+{"op": "grid.set", "id": "grid", "r": 7, "c": 13, "value": 170}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 13, "state": "frontier"}
+{"op": "seq.insert", "id": "open", "i": 0, "value": 118, "priority": 170}
+{"op": "var", "name": "scan", "value": "east"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 14, "state": "visited"}
+{"op": "var", "name": "scan", "value": "south-east"}
+{"op": "grid.mark", "id": "grid", "r": 8, "c": 14, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 14, "state": "visited"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 13, "state": "done"}
+{"op": "seq.pop_front", "id": "open"}
+{"op": "var", "name": "expanded", "value": 14}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 13, "state": "active"}
+{"op": "var", "name": "path cost", "value": 170}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 0, "c": 5, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 1, "c": 6, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 2, "c": 7, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 8, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 9, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 10, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 11, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 3, "c": 12, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 4, "c": 12, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 5, "c": 12, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 6, "c": 13, "state": "path"}
+{"op": "grid.mark", "id": "grid", "r": 7, "c": 13, "state": "path"}
+{"op": "note", "text": "Jump point search took 14 cells off its queue and scanned 93. A* on the same map takes 66 cells off its queue"}
