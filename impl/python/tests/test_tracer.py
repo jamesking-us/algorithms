@@ -106,3 +106,18 @@ def test_grid_cells_can_be_cleared():
     assert g.value(0, 1) == 0
     last = json.loads(out.getvalue().splitlines()[-1])
     assert last["op"] == "grid.set" and last["value"] is None
+
+
+def test_buckets_can_be_labelled():
+    import io
+    import json
+
+    from algoviz import Tracer
+
+    out = io.StringIO()
+    t = Tracer(out)
+    t.buckets("plain", 2)
+    t.buckets("holes", 2, ["30", "31"])
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+    assert "labels" not in events[0]
+    assert events[1]["labels"] == ["30", "31"]

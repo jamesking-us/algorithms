@@ -9,11 +9,15 @@ public final class TracedBuckets {
     private final String id;
     private List<List<int[]>> b;
 
-    TracedBuckets(Tracer t, String id, int count) {
+    TracedBuckets(Tracer t, String id, int count, List<String> labels) {
         this.t = t;
         this.id = id;
         this.b = empty(count);
-        t.emit("buckets.new", "id", id, "count", count);
+        if (labels == null) {
+            t.emit("buckets.new", "id", id, "count", count);
+        } else {
+            t.emit("buckets.new", "id", id, "count", count, "labels", new ArrayList<Object>(labels));
+        }
     }
 
     private static List<List<int[]>> empty(int count) {

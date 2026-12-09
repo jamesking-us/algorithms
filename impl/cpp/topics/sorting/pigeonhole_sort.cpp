@@ -1,5 +1,7 @@
 // Pigeonhole sort: one hole for every value in the range, each value dropped into its own hole, then the holes emptied in order.
 #include <algorithm>
+#include <string>
+#include <vector>
 
 #include "algoviz/topic.hpp"
 
@@ -22,7 +24,10 @@ void pigeonhole_sort(TracedArray& a, Tracer& t) {
   }
   t.set("min", smallest);
   t.set("max", largest);
-  TracedBuckets holes = t.buckets("holes", largest - smallest + 1);  // hole h is for the value smallest + h
+  // Hole h is for the value smallest + h, and is headed by that value.
+  std::vector<std::string> values;
+  for (int h = 0; h <= largest - smallest; h++) values.push_back(std::to_string(smallest + h));
+  TracedBuckets holes = t.buckets("holes", largest - smallest + 1, values);
 
   t.note("Drop each value into its hole");
   for (int i = 0; i < n; ++i) {

@@ -105,9 +105,9 @@ export class BucketsView implements SceneView {
     const x = (bucket: number) => (bucket - (count - 1) / 2) * PITCH;
 
     // Bucket headers. Ones beyond the current size shrink away but are kept for scrubbing back.
+    // Each is named afresh, since a resize goes back to numbers.
     for (let k = this.heads.length; k < count; k++) {
       const head = this.tile(this.headOuter, this.headInner, 'ap-bucket', at.set(x(k), this.top, 0));
-      setText(head.text, String(k));
       this.heads.push(head);
       const mesh = new THREE.Mesh(this.quad, new THREE.MeshBasicMaterial());
       mesh.position.z = -0.03;
@@ -116,6 +116,7 @@ export class BucketsView implements SceneView {
     }
     this.heads.forEach((head, k) => {
       const bucket = s.buckets[k];
+      setText(head.text, s.labels?.[k] ?? String(k));
       head.targetScale = bucket ? 1 : 0;
       head.target.set(x(Math.min(k, count - 1)), this.top, 0);
       this.chains[k].target = bucket ? bucket.entries.length : 0;

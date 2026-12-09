@@ -107,7 +107,7 @@ function nodes(s: NodesState): string {
 function buckets(s: BucketsState): string {
   const parts = s.buckets.map((bucket, k) => {
     const entries = bucket.entries.map((entry) => entry.label ?? (entry.value === null ? String(entry.key) : `${entry.key} to ${entry.value}`));
-    return `bucket ${k}: ${entries.length ? entries.join(' then ') : 'empty'}`;
+    return `bucket ${s.labels?.[k] ?? k}: ${entries.length ? entries.join(' then ') : 'empty'}`;
   });
   return `Table ${s.id}: ${listed(parts, 'buckets')}.`;
 }

@@ -90,7 +90,12 @@ public final class Tracer {
 
     /** A hash table of {@code count} empty buckets. */
     public TracedBuckets buckets(String id, int count) {
-        return new TracedBuckets(this, id, count);
+        return new TracedBuckets(this, id, count, null);
+    }
+
+    /** Buckets headed by {@code labels} rather than 0, 1, 2, ... */
+    public TracedBuckets buckets(String id, int count, List<String> labels) {
+        return new TracedBuckets(this, id, count, labels);
     }
 
     /** A pool of linked nodes drawn as a "list" or as a "tree". */

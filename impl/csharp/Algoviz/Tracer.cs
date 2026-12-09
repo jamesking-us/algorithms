@@ -60,7 +60,11 @@ public sealed class Tracer(TextWriter? output)
         [CallerLineNumber] int line = 0) => new(this, id, rowLabels, colLabels, line);
 
     /// <summary>A hash table of <paramref name="count"/> empty buckets.</summary>
-    public TracedBuckets Buckets(string id, int count, [CallerLineNumber] int line = 0) => new(this, id, count, line);
+    public TracedBuckets Buckets(string id, int count, [CallerLineNumber] int line = 0) => new(this, id, count, null, line);
+
+    /// <summary>Buckets headed by <paramref name="labels"/> rather than 0, 1, 2, ...</summary>
+    public TracedBuckets Buckets(string id, int count, IReadOnlyList<string> labels, [CallerLineNumber] int line = 0) =>
+        new(this, id, count, labels, line);
 
     /// <summary>A pool of linked nodes drawn as a "list" or as a "tree".</summary>
     public TracedNodes Nodes(string id, string layout, [CallerLineNumber] int line = 0) => new(this, id, layout, line);
@@ -750,11 +754,14 @@ public sealed class TracedBuckets
     private readonly string _id;
     private List<List<(int Key, int Value)>> _b;
 
-    internal TracedBuckets(Tracer t, string id, int count, int line)
+    internal TracedBuckets(Tracer t, string id, int count, IReadOnlyList<string>? labels, int line)
     {
         (_t, _id) = (t, id);
         _b = Empty(count);
-        _t.Emit("buckets.new", line, ("id", id), ("count", count));
+        if (labels is null)
+            _t.Emit("buckets.new", line, ("id", id), ("count", count));
+        else
+            _t.Emit("buckets.new", line, ("id", id), ("count", count), ("labels", labels.Cast<object?>().ToList()));
     }
 
     private static List<List<(int Key, int Value)>> Empty(int count) =>

@@ -71,9 +71,9 @@ class Tracer:
         """A pool of linked nodes drawn as a `list` or as a `tree`."""
         return TracedNodes(self, id, layout)
 
-    def buckets(self, id: str, count: int) -> "TracedBuckets":
-        """A hash table of `count` empty buckets."""
-        return TracedBuckets(self, id, count)
+    def buckets(self, id: str, count: int, labels: list[str] | None = None) -> "TracedBuckets":
+        """A hash table of `count` empty buckets, headed by `labels` if given rather than 0, 1, 2, ..."""
+        return TracedBuckets(self, id, count, labels)
 
     def plane(self, id: str, spec: dict) -> "TracedPlane":
         """Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max."""
@@ -605,11 +605,14 @@ class TracedText:
 class TracedBuckets:
     """The storage of a hash table: numbered buckets, each a list of (key, value) entries."""
 
-    def __init__(self, tracer: Tracer, id: str, count: int) -> None:
+    def __init__(self, tracer: Tracer, id: str, count: int, labels: list[str] | None = None) -> None:
         self._t = tracer
         self._id = id
         self._b: list[list[list]] = [[] for _ in range(count)]
-        tracer.emit("buckets.new", id=id, count=count)
+        if labels is None:
+            tracer.emit("buckets.new", id=id, count=count)
+        else:
+            tracer.emit("buckets.new", id=id, count=count, labels=list(labels))
 
     def count(self) -> int:
         """The number of buckets."""

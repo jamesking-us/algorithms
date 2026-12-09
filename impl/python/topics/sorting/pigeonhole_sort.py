@@ -15,7 +15,8 @@ def pigeonhole_sort(a: TracedArray, t: Tracer) -> None:
         largest = max(largest, v)
     t.set("min", smallest)
     t.set("max", largest)
-    holes = t.buckets("holes", largest - smallest + 1)  # hole h is for the value smallest + h
+    # Hole h is for the value smallest + h, and is headed by that value.
+    holes = t.buckets("holes", largest - smallest + 1, [str(smallest + h) for h in range(largest - smallest + 1)])
 
     t.note("Drop each value into its hole")
     for i in range(n):

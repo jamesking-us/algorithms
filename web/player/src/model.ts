@@ -103,6 +103,8 @@ export interface BucketsState {
   kind: 'buckets';
   id: string;
   buckets: { state: string | null; entries: BucketEntry[] }[];
+  /** What each bucket's header says, when the trace names them; otherwise they are numbered. */
+  labels: string[] | null;
   /** The most buckets and the longest chain there have been so far. */
   extent: { count: number; depth: number };
 }
@@ -324,6 +326,7 @@ export function apply(state: State, e: TraceEvent): void {
         kind: 'buckets',
         id: e.id,
         buckets: Array.from({ length: e.count }, () => ({ state: null, entries: [] })),
+        labels: Array.isArray(e.labels) ? e.labels.map(String) : null,
         extent: { count: e.count, depth: 1 },
       };
       break;
@@ -356,6 +359,7 @@ export function apply(state: State, e: TraceEvent): void {
     case 'buckets.resize':
       if (s?.kind === 'buckets') {
         s.buckets = Array.from({ length: e.count }, () => ({ state: null, entries: [] }));
+        s.labels = null;
         s.extent.count = Math.max(s.extent.count, e.count);
       }
       break;

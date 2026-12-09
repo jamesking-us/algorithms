@@ -86,6 +86,9 @@ class Tracer {
                           const std::vector<std::string>& col_labels, Where at = Where::current());
   // A hash table of `count` empty buckets.
   inline TracedBuckets buckets(std::string id, int count, Where at = Where::current());
+  // Buckets headed by `labels` rather than 0, 1, 2, ...
+  inline TracedBuckets buckets(std::string id, int count, const std::vector<std::string>& labels,
+                               Where at = Where::current());
   // A pool of linked nodes drawn as a "list" or as a "tree".
   inline TracedNodes nodes(std::string id, std::string_view layout, Where at = Where::current());
   // Points in two dimensions. `spec` gives x_min, x_max, y_min and y_max.
@@ -886,6 +889,13 @@ class TracedBuckets {
     t_->emit("buckets.new", {{"id", id_}, {"count", count}}, at);
   }
 
+  TracedBuckets(Tracer& t, std::string id, int count, const std::vector<std::string>& labels, const Where& at)
+      : t_(&t), id_(std::move(id)), b_(static_cast<std::size_t>(count)) {
+    Json::Array shown;
+    for (const std::string& text : labels) shown.push_back(Json(text));
+    t_->emit("buckets.new", {{"id", id_}, {"count", count}, {"labels", Json(std::move(shown))}}, at);
+  }
+
   // The number of buckets.
   int count() const { return static_cast<int>(b_.size()); }
   // The number of entries in a bucket.
@@ -1131,6 +1141,10 @@ inline TracedGrid Tracer::table(std::string id, const std::vector<std::string>& 
   Json spec(Json::Object{{"row_labels", Json(row_labels)}, {"col_labels", Json(col_labels)}});
   return TracedGrid(*this, std::move(id), spec, at);
 }
+inline TracedBuckets Tracer::buckets(std::string id, int count, const std::vector<std::string>& labels, Where at) {
+  return TracedBuckets(*this, std::move(id), count, labels, at);
+}
+
 inline TracedBuckets Tracer::buckets(std::string id, int count, Where at) {
   return TracedBuckets(*this, std::move(id), count, at);
 }

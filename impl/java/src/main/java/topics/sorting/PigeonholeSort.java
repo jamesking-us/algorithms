@@ -5,6 +5,8 @@ import algoviz.Json;
 import algoviz.TracedArray;
 import algoviz.TracedBuckets;
 import algoviz.Tracer;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class PigeonholeSort {
     private PigeonholeSort() {}
@@ -24,7 +26,12 @@ public final class PigeonholeSort {
         }
         t.set("min", smallest);
         t.set("max", largest);
-        TracedBuckets holes = t.buckets("holes", largest - smallest + 1); // hole h is for the value smallest + h
+        // Hole h is for the value smallest + h, and is headed by that value.
+        List<String> values = new ArrayList<>();
+        for (int h = 0; h <= largest - smallest; h++) {
+            values.add(Integer.toString(smallest + h));
+        }
+        TracedBuckets holes = t.buckets("holes", largest - smallest + 1, values);
 
         t.note("Drop each value into its hole");
         for (int i = 0; i < n; i++) {

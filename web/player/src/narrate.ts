@@ -1,6 +1,6 @@
 // Plain-language captions for trace events.
 
-import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State } from './model';
+import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State, type Structure } from './model';
 import { findNode, nodeText, type NodesState } from './nodes';
 import { layerName, type NetState } from './net';
 import { findPoint, formatNumber, type PlaneState } from './plane';
@@ -119,6 +119,11 @@ function letter(text: TextState, i: number): string {
 function renamed(state: State, mark: string): ((what: string) => string) | undefined {
   const name = state.legend?.[mark];
   return name ? (what) => `${what}: ${name.toLowerCase()}` : undefined;
+}
+
+/** A bucket by its header: the trace's label for it, or its number. */
+function bucketName(s: Structure | undefined, k: number): string {
+  return (s as BucketsState | undefined)?.labels?.[k] ?? String(k);
 }
 
 /**
@@ -269,21 +274,21 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'buckets.new':
       return `Start with ${e.count} empty buckets`;
     case 'buckets.probe':
-      return `Go to bucket ${e.bucket}`;
+      return `Go to bucket ${bucketName(s, e.bucket)}`;
     case 'buckets.read':
       return `Compare with ${entryText((s as BucketsState).buckets[e.bucket].entries[e.i])}`;
     case 'buckets.put': {
       const entries = (s as BucketsState).buckets[e.bucket].entries;
-      return `Put ${entryText(entries[entries.length - 1])} in bucket ${e.bucket}`;
+      return `Put ${entryText(entries[entries.length - 1])} in bucket ${bucketName(s, e.bucket)}`;
     }
     case 'buckets.value':
-      return `Bucket ${e.bucket}: the value becomes ${e.value}`;
+      return `Bucket ${bucketName(s, e.bucket)}: the value becomes ${e.value}`;
     case 'buckets.remove':
-      return `Remove ${entryText((sBefore as BucketsState).buckets[e.bucket].entries[e.i])} from bucket ${e.bucket}`;
+      return `Remove ${entryText((sBefore as BucketsState).buckets[e.bucket].entries[e.i])} from bucket ${bucketName(s, e.bucket)}`;
     case 'buckets.mark':
       return e.state === 'rejected'
-        ? `Leave a tombstone in bucket ${e.bucket}`
-        : e.state === 'idle' ? `Clear bucket ${e.bucket}` : `Mark bucket ${e.bucket} as ${e.state}`;
+        ? `Leave a tombstone in bucket ${bucketName(s, e.bucket)}`
+        : e.state === 'idle' ? `Clear bucket ${bucketName(s, e.bucket)}` : `Mark bucket ${bucketName(s, e.bucket)} as ${e.state}`;
     case 'buckets.resize':
       return `Replace the table with ${e.count} empty buckets`;
 

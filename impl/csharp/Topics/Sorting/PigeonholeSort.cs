@@ -1,4 +1,5 @@
 // Pigeonhole sort: one hole for every value in the range, each value dropped into its own hole, then the holes emptied in order.
+using System.Globalization;
 using System.Text.Json;
 using Algoviz;
 
@@ -24,7 +25,9 @@ public static class PigeonholeSort
         }
         t.Set("min", smallest);
         t.Set("max", largest);
-        TracedBuckets holes = t.Buckets("holes", largest - smallest + 1); // hole h is for the value smallest + h
+        // Hole h is for the value smallest + h, and is headed by that value.
+        var values = Enumerable.Range(smallest, largest - smallest + 1).Select(v => v.ToString(CultureInfo.InvariantCulture)).ToList();
+        TracedBuckets holes = t.Buckets("holes", largest - smallest + 1, values);
 
         t.Note("Drop each value into its hole");
         for (int i = 0; i < n; i++)

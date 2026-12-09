@@ -143,3 +143,16 @@ suite('table cells', () => {
     expect([0.03875, 0.7784, 4.5, 12.345, 153.6, -0.25, 7].map(cellNumber)).toEqual(['.039', '.78', '4.5', '12.3', '154', '-.25', '7']);
   });
 });
+
+suite('bucket labels', () => {
+  test('name the buckets in captions until a resize', () => {
+    const state = emptyState();
+    const step = (event: Record<string, unknown>) => apply(state, event as unknown as TraceEvent);
+    step({ op: 'buckets.new', id: 'holes', count: 3, labels: ['-1', '0', '1'] });
+    const put = { op: 'buckets.put', id: 'holes', bucket: 2, key: 1, value: null };
+    step(put);
+    expect(describe(put as unknown as TraceEvent, state, state)).toBe('Put 1 in bucket 1');
+    step({ op: 'buckets.resize', id: 'holes', count: 2 });
+    expect(describe({ op: 'buckets.probe', id: 'holes', bucket: 1 } as unknown as TraceEvent, state, state)).toBe('Go to bucket 1');
+  });
+});

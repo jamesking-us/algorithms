@@ -197,7 +197,10 @@ hold plain `TracedNode*`.
 The storage of a hash table: `t.buckets("table", 8)` makes eight empty buckets, drawn in a
 row with each bucket's entries stacked beneath it. An entry has an integer key, an optional
 integer value and an optional label shown in place of the key. Separate chaining puts
-several entries in a bucket; open addressing puts at most one.
+several entries in a bucket; open addressing puts at most one. Buckets are numbered 0, 1, 2, …
+unless a third argument names them: `t.buckets("holes", 5, ["30", "31", "32", "33", "34"])`
+heads each bucket with the value it stands for, in the picture and in captions (a resize goes
+back to numbers).
 
 | Method | Records | Returns |
 |---|---|---|
