@@ -1,0 +1,74 @@
+{"trace": 1, "topic": "geometry/segment-intersection-test", "input": "near-misses"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "var", "name": "case", "value": "PQ stops short of RS"}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 1, "y": 12, "label": "P", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 4, "y": 15, "label": "Q", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 5, "y": 19, "label": "R", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 9, "y": 13, "label": "S", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 1", "points": [[1, 12], [4, 15]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 1", "points": [[5, 19], [9, 13]], "closed": false, "state": null}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "var", "name": "PQR", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 3}
+{"op": "var", "name": "PQS", "value": "right turn"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 0}
+{"op": "var", "name": "RSP", "value": "right turn"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 1}
+{"op": "var", "name": "RSQ", "value": "right turn"}
+{"op": "note", "text": "Neither segment crosses the other or has an end on it: the segments do not intersect"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 1", "points": [[1, 12], [4, 15]], "closed": false, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 1", "points": [[5, 19], [9, 13]], "closed": false, "state": "rejected"}
+{"op": "var", "name": "case", "value": "parallel"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 12, "y": 12, "label": "P", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 18, "y": 15, "label": "Q", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 12, "y": 15, "label": "R", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 18, "y": 18, "label": "S", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 2", "points": [[12, 12], [18, 15]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 2", "points": [[12, 15], [18, 18]], "closed": false, "state": null}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 6}
+{"op": "var", "name": "PQR", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 7}
+{"op": "var", "name": "PQS", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 7, "b": 4}
+{"op": "var", "name": "RSP", "value": "right turn"}
+{"op": "plane.pair", "id": "plane", "a": 7, "b": 5}
+{"op": "var", "name": "RSQ", "value": "right turn"}
+{"op": "note", "text": "Neither segment crosses the other or has an end on it: the segments do not intersect"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 2", "points": [[12, 12], [18, 15]], "closed": false, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 2", "points": [[12, 15], [18, 18]], "closed": false, "state": "rejected"}
+{"op": "var", "name": "case", "value": "on the line, past the end"}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 2, "y": 2, "label": "P", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 6, "y": 4, "label": "Q", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 8, "y": 5, "label": "R", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 5, "y": 9, "label": "S", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 3", "points": [[2, 2], [6, 4]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 3", "points": [[8, 5], [5, 9]], "closed": false, "state": null}
+{"op": "plane.pair", "id": "plane", "a": 9, "b": 10}
+{"op": "var", "name": "PQR", "value": "collinear"}
+{"op": "plane.pair", "id": "plane", "a": 9, "b": 11}
+{"op": "var", "name": "PQS", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 11, "b": 8}
+{"op": "var", "name": "RSP", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 11, "b": 9}
+{"op": "var", "name": "RSQ", "value": "left turn"}
+{"op": "note", "text": "Neither segment crosses the other or has an end on it: the segments do not intersect"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 3", "points": [[2, 2], [6, 4]], "closed": false, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 3", "points": [[8, 5], [5, 9]], "closed": false, "state": "rejected"}
+{"op": "var", "name": "case", "value": "one step short of touching"}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 12, "y": 3, "label": "P", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 19, "y": 3, "label": "Q", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 14, "x": 15, "y": 4, "label": "R", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 15, "x": 15, "y": 9, "label": "S", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 4", "points": [[12, 3], [19, 3]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 4", "points": [[15, 4], [15, 9]], "closed": false, "state": null}
+{"op": "plane.pair", "id": "plane", "a": 13, "b": 14}
+{"op": "var", "name": "PQR", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 13, "b": 15}
+{"op": "var", "name": "PQS", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 12}
+{"op": "var", "name": "RSP", "value": "left turn"}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 13}
+{"op": "var", "name": "RSQ", "value": "right turn"}
+{"op": "note", "text": "Neither segment crosses the other or has an end on it: the segments do not intersect"}
+{"op": "plane.path", "id": "plane", "name": "segment PQ of pair 4", "points": [[12, 3], [19, 3]], "closed": false, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "segment RS of pair 4", "points": [[15, 4], [15, 9]], "closed": false, "state": "rejected"}

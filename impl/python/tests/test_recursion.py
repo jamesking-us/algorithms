@@ -163,3 +163,102 @@ def test_subsets_like_itertools(values):
     found = permutations_and_subsets.subsets(t.array("a", values), t)
     expected = [list(c) for size in range(len(values) + 1) for c in combinations(values, size)]
     assert sorted(found) == sorted(expected)
+
+
+# -- closest pair of points --------------------------------------------------------------
+
+import io
+import json
+import math
+from itertools import pairwise
+
+from fuzzing.recursion import scattered_points
+from topics.recursion import closest_pair_of_points
+
+coordinate = st.one_of(st.integers(0, 30), st.integers(0, 300).map(lambda k: k / 10))
+plane_points = st.lists(st.tuples(coordinate, coordinate), min_size=2, max_size=40)
+
+
+def squared_distance(a, b) -> float:
+    dx = b[0] - a[0]
+    dy = b[1] - a[1]
+    return dx * dx + dy * dy
+
+
+def closest_by_brute_force(points) -> float:
+    """The smallest squared distance, by measuring every pair."""
+    return min(squared_distance(a, b) for a, b in combinations(points, 2))
+
+
+def run_closest_pair(points) -> tuple[float, list[dict]]:
+    """Return the squared distance between the two points found, and the trace."""
+    out = io.StringIO()
+    t = Tracer(out)
+    plane = t.plane("plane", {"x_min": 0, "x_max": 30, "y_min": 0, "y_max": 30})
+    for x, y in sorted(points):
+        plane.add(x, y)
+    a, b = closest_pair_of_points.closest_pair(plane, t, len(points))
+    found = squared_distance((plane.x(a), plane.y(a)), (plane.x(b), plane.y(b)))
+    return found, [json.loads(line) for line in out.getvalue().splitlines()]
+
+
+@settings(deadline=None)
+@given(points=plane_points)
+def test_closest_pair_matches_brute_force(points):
+    found, events = run_closest_pair(points)
+    assert found == closest_by_brute_force(points)
+
+    # The best distance only ever improves, and ends at the answer.
+    best = [e["value"] for e in events if e["op"] == "var" and e["name"] == "best squared distance"]
+    assert all(later < earlier for earlier, later in pairwise(best))
+    assert best[-1] == found
+
+    # Far fewer measurements than every pair: at most 3 in each smallest slab, and in each of the
+    # log n levels of strips at most 7 for each point.
+    n = len(points)
+    measured = sum(1 for e in events if e["op"] == "plane.pair")
+    assert measured <= 1.5 * n + 7 * n * math.ceil(math.log2(n))
+
+
+@given(seed=st.integers(0, 2**32))
+def test_closest_pair_trace_is_well_formed(seed):
+    input = scattered_points(Prng(seed))
+    out = io.StringIO()
+    closest_pair_of_points.run(input, Tracer(out))
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+
+    # The points go onto the plane from left to right.
+    placed = [(e["x"], e["y"]) for e in events if e["op"] == "plane.add"]
+    assert placed == sorted(tuple(point) for point in input["points"])
+
+    # Every call returns, and nothing is left drawn except the answer.
+    depth = 0
+    for e in events:
+        depth += {"call": 1, "return": -1}.get(e["op"], 0)
+        assert depth >= 0
+    assert depth == 0
+    answer = [e["points"][0] for e in events if e["op"] == "plane.mark" and e["state"] == "path"]
+    if len(placed) < 2:
+        assert answer == []
+    else:
+        assert len(answer) == 2
+        assert squared_distance(placed[answer[0]], placed[answer[1]]) == closest_by_brute_force(placed)
+        assert [e["points"] for e in events if e["op"] == "plane.path"][-2:] == [[], []]
+
+
+def test_closest_pair_found_only_in_the_strip():
+    """Each half is spread out, and the two nearest points face each other across the dividing line."""
+    left = [(1, 2), (4, 11), (2, 20), (6, 27), (9, 6), (13, 16)]
+    right = [(17, 15), (21, 4), (24, 22), (28, 10), (20, 28), (27, 1)]
+    found, events = run_closest_pair(left + right)
+    assert found == 17  # (13, 16) and (17, 15)
+    calls = [e for e in events if e["op"] in ("call", "return")]
+    last_improvement = max(k for k, e in enumerate(events) if e["op"] == "var")
+    # By then both halves have returned: only the outermost call is still open.
+    open_calls = sum(1 if e["op"] == "call" else -1 for e in events[:last_improvement] if e in calls)
+    assert open_calls == 1
+
+
+@given(value=st.floats(1e-12, 1e12))
+def test_closest_pair_square_root_agrees_with_the_library(value):
+    assert math.isclose(closest_pair_of_points.square_root(value), math.sqrt(value), rel_tol=1e-14)

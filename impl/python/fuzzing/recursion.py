@@ -53,3 +53,16 @@ def few_distinct_values(prng: Prng) -> dict:
     values = list(range(1, 10))
     prng.shuffle(values)
     return {"values": values[: prng.next_int(5)]}
+
+
+@generator("recursion/closest-pair-of-points")
+def scattered_points(prng: Prng) -> dict:
+    """0 to 20 points on a grid. On the coarse grids many share an x or are equally close; some coincide."""
+    size = [3, 10, 30][prng.next_int(3)]
+    step = [1, 1, 10][prng.next_int(3)]  # one time in three the coordinates are tenths
+    points = []
+    for _ in range(prng.next_int(21)):
+        points.append([prng.next_int(size * step + 1) / step, prng.next_int(size * step + 1) / step])
+    if prng.next_int(5) == 0:
+        points = [[size / 2, y] for _, y in points]  # a vertical column: every point is in every strip
+    return {"plane": {"x_min": 0, "x_max": size, "y_min": 0, "y_max": size}, "points": points}
