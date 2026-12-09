@@ -1,0 +1,25 @@
+{
+  "id": "mathematics/diffie-hellman",
+  "title": "Diffie-Hellman key exchange",
+  "module": "J",
+  "tier": 2,
+  "summary": "Two people agree on a secret over an open line: each raises a public g to a private exponent modulo a prime p and sends the result. Raising what the other sent to one's own exponent gives both g^(a·b); an eavesdropper sees only g^a and g^b.",
+  "complexity": {
+    "best": "O(log p)",
+    "average": "O(log p)",
+    "worst": "O(log p)",
+    "space": "O(log p)"
+  },
+  "inputs": [
+    {"id": "textbook", "title": "p = 23, g = 5: both arrive at 18"},
+    {"id": "eavesdropper", "title": "p = 23 is small enough to break by trying every exponent"},
+    {"id": "weak-generator", "title": "g = 22 has only two powers: the secret is 1 or 22"},
+    {"id": "large", "title": "p = 2^31 − 1 with 31-bit secrets"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/diffie_hellman.py",
+    "cpp": "impl/cpp/topics/mathematics/diffie_hellman.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/DiffieHellman.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/DiffieHellman.java"
+  }
+}
