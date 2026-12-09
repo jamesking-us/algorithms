@@ -1,0 +1,236 @@
+{"trace": 1, "topic": "trees/kd-tree", "input": "nearest-crosses"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 40.0, "y_min": 0.0, "y_max": 40.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 7, "y": 30, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 18, "y": 6, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 31, "y": 35, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 4, "y": 12, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 25, "y": 21, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 36, "y": 9, "label": "F", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 13, "y": 18, "label": "G", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 22, "y": 33, "label": "H", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 33, "y": 25, "label": "I", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 9, "y": 4, "label": "J", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 28, "y": 14, "label": "K", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 15, "y": 37, "label": "L", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 2, "y": 24, "label": "M", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 38, "y": 18, "label": "N", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 14, "x": 20, "y": 27, "label": "O", "shape": "dot"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split O", "points": [[20, 0], [20, 40]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 14, "label": "O"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "x"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [12, 3, 0, 9, 6, 11, 1], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split G", "points": [[0, 18], [20, 18]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 6, "label": "G"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [9, 1, 3], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split J", "points": [[9, 0], [9, 18]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 9, "label": "J"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "x"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 2}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split D", "points": [[0, 12], [9, 12]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 3, "label": "D"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 3}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split B", "points": [[9, 6], [20, 6]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 1, "label": "B"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 4}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [12, 0, 11], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split A", "points": [[7, 18], [7, 40]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 0, "label": "A"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "x"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 5}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split M", "points": [[0, 24], [7, 24]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 12, "label": "M"}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 6}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split L", "points": [[7, 37], [20, 37]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 11, "label": "L"}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "right", "to": 7}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [7, 4, 10, 2, 8, 5, 13], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split E", "points": [[20, 21], [40, 21]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 4, "label": "E"}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 8}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [5, 10, 13], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split F", "points": [[36, 0], [36, 21]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 5, "label": "F"}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "x"}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "left", "to": 9}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split K", "points": [[20, 14], [36, 14]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 10, "label": "K"}
+{"op": "nodes.note", "id": "tree", "node": 10, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "left", "to": 10}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split N", "points": [[36, 18], [40, 18]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 11, "value": 13, "label": "N"}
+{"op": "nodes.note", "id": "tree", "node": 11, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "right", "to": 11}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [8, 7, 2], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split C", "points": [[31, 21], [31, 40]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 12, "value": 2, "label": "C"}
+{"op": "nodes.note", "id": "tree", "node": 12, "text": "x"}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "right", "to": 12}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split H", "points": [[20, 33], [31, 33]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 13, "value": 7, "label": "H"}
+{"op": "nodes.note", "id": "tree", "node": 13, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "left", "to": 13}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "split I", "points": [[31, 25], [40, 25]], "closed": false, "state": null}
+{"op": "nodes.add", "id": "tree", "node": 14, "value": 8, "label": "I"}
+{"op": "nodes.note", "id": "tree", "node": 14, "text": "y"}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "right", "to": 14}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "done"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "var", "name": "points", "value": 15}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "state": "idle"}
+{"op": "plane.add", "id": "plane", "point": 15, "x": 19, "y": 21, "label": "q", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [15], "state": "target"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 14}
+{"op": "var", "name": "measured", "value": 1}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "best", "points": [[19, 21], [20, 27]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "reach", "points": [[20.0, 27.0], [18.942918687010625, 27.082494695740177], [17.887571760831896, 26.98017586804112], [16.86602540378444, 26.696152422706632], [15.909318784999742, 26.23905426840041], [15.04652095097267, 25.622770101238213], [14.303847577293368, 24.86602540378444], [13.70386441861022, 23.99181348073992], [13.264801659593683, 23.02669681901379], [13.0, 22.0], [12.917505304259823, 20.942918687010625], [13.019824131958881, 19.887571760831896], [13.303847577293368, 18.86602540378444], [13.760945731599591, 17.90931878499974], [14.377229898761785, 17.04652095097267], [15.133974596215563, 16.303847577293368], [16.00818651926008, 15.70386441861022], [16.973303180986207, 15.264801659593683], [18.0, 15.0], [19.05708131298937, 14.917505304259821], [20.112428239168104, 15.019824131958881], [21.13397459621556, 15.303847577293368], [22.09068121500026, 15.760945731599591], [22.95347904902733, 16.377229898761783], [23.696152422706632, 17.13397459621556], [24.29613558138978, 18.008186519260075], [24.735198340406317, 18.97330318098621], [25.0, 20.0], [25.08249469574018, 21.05708131298937], [24.98017586804112, 22.1124282391681], [24.696152422706632, 23.133974596215563], [24.23905426840041, 24.090681215000256], [23.622770101238217, 24.95347904902733], [22.86602540378444, 25.696152422706632], [21.991813480739925, 26.29613558138978], [21.02669681901379, 26.735198340406317]], "closed": true, "state": "frontier"}
+{"op": "var", "name": "best", "value": "O"}
+{"op": "var", "name": "best d²", "value": 37}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 6}
+{"op": "var", "name": "measured", "value": 2}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 0}
+{"op": "var", "name": "measured", "value": 3}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 11}
+{"op": "var", "name": "measured", "value": 4}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "plane.path", "id": "plane", "name": "split A", "points": [[7, 18], [7, 40]], "closed": false, "state": "active"}
+{"op": "note", "text": "The line through A is 12 away: 12² = 144 ≥ 37, the best d², so skip everything beyond it"}
+{"op": "plane.path", "id": "plane", "name": "split A", "points": [[7, 18], [7, 40]], "closed": false, "state": null}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "rejected"}
+{"op": "var", "name": "skipped", "value": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "plane.path", "id": "plane", "name": "split G", "points": [[0, 18], [20, 18]], "closed": false, "state": "active"}
+{"op": "note", "text": "The line through G is 3 away: 3² = 9 < 37, the best d², so a nearer point may lie beyond it"}
+{"op": "plane.path", "id": "plane", "name": "split G", "points": [[0, 18], [20, 18]], "closed": false, "state": null}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 9}
+{"op": "var", "name": "measured", "value": 5}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 1}
+{"op": "var", "name": "measured", "value": 6}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "plane.path", "id": "plane", "name": "split J", "points": [[9, 0], [9, 18]], "closed": false, "state": "active"}
+{"op": "note", "text": "The line through J is 10 away: 10² = 100 ≥ 37, the best d², so skip everything beyond it"}
+{"op": "plane.path", "id": "plane", "name": "split J", "points": [[9, 0], [9, 18]], "closed": false, "state": null}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "rejected"}
+{"op": "var", "name": "skipped", "value": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "plane.path", "id": "plane", "name": "split O", "points": [[20, 0], [20, 40]], "closed": false, "state": "active"}
+{"op": "note", "text": "The line through O is 1 away: 1² = 1 < 37, the best d², so a nearer point may lie beyond it"}
+{"op": "plane.path", "id": "plane", "name": "split O", "points": [[20, 0], [20, 40]], "closed": false, "state": null}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 8}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 4}
+{"op": "var", "name": "measured", "value": 7}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "visited"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "best", "points": [[19, 21], [25, 21]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "reach", "points": [[25.0, 21.0], [24.908846518073247, 22.04188906600158], [24.63815572471545, 23.052120859954012], [24.196152422706632, 24.0], [23.59626665871387, 24.856725658119235], [22.856725658119238, 25.59626665871387], [22.0, 26.196152422706632], [21.052120859954012, 26.63815572471545], [20.041889066001584, 26.908846518073247], [19.0, 27.0], [17.95811093399842, 26.908846518073247], [16.947879140045988, 26.63815572471545], [16.0, 26.196152422706632], [15.143274341880765, 25.59626665871387], [14.403733341286133, 24.856725658119238], [13.803847577293368, 24.0], [13.36184427528455, 23.052120859954012], [13.091153481926753, 22.041889066001584], [13.0, 21.0], [13.091153481926751, 19.95811093399842], [13.36184427528455, 18.947879140045988], [13.803847577293368, 18.0], [14.40373334128613, 17.143274341880765], [15.143274341880764, 16.403733341286134], [15.999999999999996, 15.80384757729337], [16.947879140045984, 15.36184427528455], [17.95811093399842, 15.091153481926753], [19.0, 15.0], [20.04188906600158, 15.091153481926751], [21.05212085995401, 15.361844275284549], [22.0, 15.803847577293368], [22.856725658119235, 16.40373334128613], [23.596266658713866, 17.143274341880762], [24.196152422706632, 17.999999999999996], [24.63815572471545, 18.947879140045984], [24.908846518073247, 19.958110933998416]], "closed": true, "state": "frontier"}
+{"op": "var", "name": "best", "value": "E"}
+{"op": "var", "name": "best d²", "value": 36}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 12}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 2}
+{"op": "var", "name": "measured", "value": 8}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 12, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 13}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 7}
+{"op": "var", "name": "measured", "value": 9}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 13, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 12}
+{"op": "plane.path", "id": "plane", "name": "split C", "points": [[31, 21], [31, 40]], "closed": false, "state": "active"}
+{"op": "note", "text": "The line through C is 12 away: 12² = 144 ≥ 36, the best d², so skip everything beyond it"}
+{"op": "plane.path", "id": "plane", "name": "split C", "points": [[31, 21], [31, 40]], "closed": false, "state": null}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 14}
+{"op": "nodes.mark", "id": "tree", "node": 14, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "rejected"}
+{"op": "var", "name": "skipped", "value": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 8}
+{"op": "plane.path", "id": "plane", "name": "split E", "points": [[20, 21], [40, 21]], "closed": false, "state": "active"}
+{"op": "note", "text": "The line through E is 0 away: 0² = 0 < 36, the best d², so a nearer point may lie beyond it"}
+{"op": "plane.path", "id": "plane", "name": "split E", "points": [[20, 21], [40, 21]], "closed": false, "state": null}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 9}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 5}
+{"op": "var", "name": "measured", "value": 10}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 10}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 10}
+{"op": "var", "name": "measured", "value": 11}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "visited"}
+{"op": "nodes.mark", "id": "tree", "node": 10, "state": "visited"}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 9}
+{"op": "plane.path", "id": "plane", "name": "split F", "points": [[36, 0], [36, 21]], "closed": false, "state": "active"}
+{"op": "note", "text": "The line through F is 17 away: 17² = 289 ≥ 36, the best d², so skip everything beyond it"}
+{"op": "plane.path", "id": "plane", "name": "split F", "points": [[36, 0], [36, 21]], "closed": false, "state": null}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 11}
+{"op": "nodes.mark", "id": "tree", "node": 11, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "rejected"}
+{"op": "var", "name": "skipped", "value": 4}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}

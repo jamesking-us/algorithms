@@ -1,0 +1,122 @@
+{"trace": 1, "topic": "geometry/sweep-line-intersections", "input": "no-crossings"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 40.0, "y_min": 0.0, "y_max": 40.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 2, "y": 5, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 30, "y": 9, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 5, "y": 12, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 34, "y": 15, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 3, "y": 20, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 28, "y": 22, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 8, "y": 27, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 38, "y": 30, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 1, "y": 33, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 25, "y": 36, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 10, "y": 38, "label": "F", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 36, "y": 37, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "F", "points": [[10, 38], [36, 37]], "closed": false, "state": null}
+{"op": "var", "name": "brute force", "value": 15}
+{"op": "var", "name": "pairs tested", "value": 0}
+{"op": "var", "name": "crossings", "value": 0}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[1.0, 0.0], [1.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "active"}
+{"op": "var", "name": "status", "value": "E"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[2.0, 0.0], [2.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "active"}
+{"op": "var", "name": "status", "value": "A, E"}
+{"op": "var", "name": "pairs tested", "value": 1}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[3.0, 0.0], [3.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "active"}
+{"op": "var", "name": "status", "value": "A, C, E"}
+{"op": "var", "name": "pairs tested", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "active"}
+{"op": "var", "name": "pairs tested", "value": 3}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[5.0, 0.0], [5.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "active"}
+{"op": "var", "name": "status", "value": "A, B, C, E"}
+{"op": "var", "name": "pairs tested", "value": 4}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "active"}
+{"op": "var", "name": "pairs tested", "value": 5}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[8.0, 0.0], [8.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "active"}
+{"op": "var", "name": "status", "value": "A, B, C, D, E"}
+{"op": "var", "name": "pairs tested", "value": 6}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "active"}
+{"op": "var", "name": "pairs tested", "value": 7}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[10.0, 0.0], [10.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "F", "points": [[10, 38], [36, 37]], "closed": false, "state": "active"}
+{"op": "var", "name": "status", "value": "A, B, C, D, E, F"}
+{"op": "var", "name": "pairs tested", "value": 8}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "F", "points": [[10, 38], [36, 37]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "F", "points": [[10, 38], [36, 37]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[25.0, 0.0], [25.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "E", "points": [[1, 33], [25, 36]], "closed": false, "state": "done"}
+{"op": "var", "name": "status", "value": "A, B, C, D, F"}
+{"op": "var", "name": "pairs tested", "value": 9}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "F", "points": [[10, 38], [36, 37]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "F", "points": [[10, 38], [36, 37]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[28.0, 0.0], [28.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "C", "points": [[3, 20], [28, 22]], "closed": false, "state": "done"}
+{"op": "var", "name": "status", "value": "A, B, D, F"}
+{"op": "var", "name": "pairs tested", "value": 10}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[30.0, 0.0], [30.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "A", "points": [[2, 5], [30, 9]], "closed": false, "state": "done"}
+{"op": "var", "name": "status", "value": "B, D, F"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[34.0, 0.0], [34.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "B", "points": [[5, 12], [34, 15]], "closed": false, "state": "done"}
+{"op": "var", "name": "status", "value": "D, F"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[36.0, 0.0], [36.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "F", "points": [[10, 38], [36, 37]], "closed": false, "state": "done"}
+{"op": "var", "name": "status", "value": "D"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [[38.0, 0.0], [38.0, 40.0]], "closed": false, "state": "pivot"}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "D", "points": [[8, 27], [38, 30]], "closed": false, "state": "done"}
+{"op": "var", "name": "status", "value": "empty"}
+{"op": "plane.path", "id": "plane", "name": "sweep", "points": [], "closed": false, "state": null}

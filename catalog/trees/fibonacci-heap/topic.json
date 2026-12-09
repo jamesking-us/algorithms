@@ -1,0 +1,33 @@
+{
+  "id": "trees/fibonacci-heap",
+  "title": "Fibonacci heap",
+  "module": "C",
+  "tier": 3,
+  "summary": "A lazy min-heap: inserts just add a root, extract-min consolidates, and decrease-key cuts a node loose.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) amortized; O(log n) for extract-min",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "lazy-then-consolidate",
+      "title": "Nine lazy inserts, then one extract-min consolidates"
+    },
+    {
+      "id": "decrease-key-cut",
+      "title": "Decrease-key: no cut, then a cut that marks the parent"
+    },
+    {
+      "id": "cascading-cut",
+      "title": "A cascading cut: marked parents are cut too"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/fibonacci_heap.py",
+    "cpp": "impl/cpp/topics/trees/fibonacci_heap.cpp",
+    "csharp": "impl/csharp/Topics/Trees/FibonacciHeap.cs",
+    "java": "impl/java/src/main/java/topics/trees/FibonacciHeap.java"
+  }
+}

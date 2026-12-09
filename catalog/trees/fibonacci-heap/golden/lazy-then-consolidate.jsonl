@@ -1,0 +1,120 @@
+{"trace": 1, "topic": "trees/fibonacci-heap", "input": "lazy-then-consolidate"}
+{"op": "nodes.new", "id": "heap", "layout": "tree"}
+{"op": "nodes.add", "id": "heap", "node": 0, "value": 0, "label": "H"}
+{"op": "nodes.add", "id": "heap", "node": 1, "value": 23, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1]}
+{"op": "nodes.pointer", "id": "heap", "name": "min", "node": 1}
+{"op": "var", "name": "size", "value": 1}
+{"op": "var", "name": "roots", "value": 1}
+{"op": "nodes.add", "id": "heap", "node": 2, "value": 7, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2]}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "nodes.read", "id": "heap", "node": 1}
+{"op": "nodes.pointer", "id": "heap", "name": "min", "node": 2}
+{"op": "var", "name": "size", "value": 2}
+{"op": "var", "name": "roots", "value": 2}
+{"op": "nodes.add", "id": "heap", "node": 3, "value": 35, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3]}
+{"op": "nodes.read", "id": "heap", "node": 3}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "var", "name": "roots", "value": 3}
+{"op": "nodes.add", "id": "heap", "node": 4, "value": 18, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3, 4]}
+{"op": "nodes.read", "id": "heap", "node": 4}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "var", "name": "size", "value": 4}
+{"op": "var", "name": "roots", "value": 4}
+{"op": "nodes.add", "id": "heap", "node": 5, "value": 52, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3, 4, 5]}
+{"op": "nodes.read", "id": "heap", "node": 5}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "var", "name": "size", "value": 5}
+{"op": "var", "name": "roots", "value": 5}
+{"op": "nodes.add", "id": "heap", "node": 6, "value": 3, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3, 4, 5, 6]}
+{"op": "nodes.read", "id": "heap", "node": 6}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "nodes.pointer", "id": "heap", "name": "min", "node": 6}
+{"op": "var", "name": "size", "value": 6}
+{"op": "var", "name": "roots", "value": 6}
+{"op": "nodes.add", "id": "heap", "node": 7, "value": 41, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3, 4, 5, 6, 7]}
+{"op": "nodes.read", "id": "heap", "node": 7}
+{"op": "nodes.read", "id": "heap", "node": 6}
+{"op": "var", "name": "size", "value": 7}
+{"op": "var", "name": "roots", "value": 7}
+{"op": "nodes.add", "id": "heap", "node": 8, "value": 29, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3, 4, 5, 6, 7, 8]}
+{"op": "nodes.read", "id": "heap", "node": 8}
+{"op": "nodes.read", "id": "heap", "node": 6}
+{"op": "var", "name": "size", "value": 8}
+{"op": "var", "name": "roots", "value": 8}
+{"op": "nodes.add", "id": "heap", "node": 9, "value": 46, "label": null}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+{"op": "nodes.read", "id": "heap", "node": 9}
+{"op": "nodes.read", "id": "heap", "node": 6}
+{"op": "var", "name": "size", "value": 9}
+{"op": "var", "name": "roots", "value": 9}
+{"op": "var", "name": "extracted", "value": 3}
+{"op": "nodes.children", "id": "heap", "node": 6, "children": []}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [1, 2, 3, 4, 5, 7, 8, 9]}
+{"op": "nodes.free", "id": "heap", "node": 6}
+{"op": "note", "text": "Consolidate: link roots of the same degree until no two are left"}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 1}
+{"op": "nodes.pointer", "id": "heap", "name": "A[0]", "node": 1}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 2}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "nodes.read", "id": "heap", "node": 1}
+{"op": "nodes.children", "id": "heap", "node": 2, "children": [1]}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [2, 3, 4, 5, 7, 8, 9]}
+{"op": "nodes.drop", "id": "heap", "name": "A[0]"}
+{"op": "nodes.pointer", "id": "heap", "name": "A[1]", "node": 2}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 3}
+{"op": "nodes.pointer", "id": "heap", "name": "A[0]", "node": 3}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 4}
+{"op": "nodes.read", "id": "heap", "node": 4}
+{"op": "nodes.read", "id": "heap", "node": 3}
+{"op": "nodes.children", "id": "heap", "node": 4, "children": [3]}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [2, 4, 5, 7, 8, 9]}
+{"op": "nodes.drop", "id": "heap", "name": "A[0]"}
+{"op": "nodes.read", "id": "heap", "node": 4}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "nodes.children", "id": "heap", "node": 2, "children": [1, 4]}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [2, 5, 7, 8, 9]}
+{"op": "nodes.drop", "id": "heap", "name": "A[1]"}
+{"op": "nodes.pointer", "id": "heap", "name": "A[2]", "node": 2}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 5}
+{"op": "nodes.pointer", "id": "heap", "name": "A[0]", "node": 5}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 7}
+{"op": "nodes.read", "id": "heap", "node": 7}
+{"op": "nodes.read", "id": "heap", "node": 5}
+{"op": "nodes.children", "id": "heap", "node": 7, "children": [5]}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [2, 7, 8, 9]}
+{"op": "nodes.drop", "id": "heap", "name": "A[0]"}
+{"op": "nodes.pointer", "id": "heap", "name": "A[1]", "node": 7}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 8}
+{"op": "nodes.pointer", "id": "heap", "name": "A[0]", "node": 8}
+{"op": "nodes.pointer", "id": "heap", "name": "w", "node": 9}
+{"op": "nodes.read", "id": "heap", "node": 9}
+{"op": "nodes.read", "id": "heap", "node": 8}
+{"op": "nodes.children", "id": "heap", "node": 8, "children": [9]}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [2, 7, 8]}
+{"op": "nodes.drop", "id": "heap", "name": "A[0]"}
+{"op": "nodes.read", "id": "heap", "node": 8}
+{"op": "nodes.read", "id": "heap", "node": 7}
+{"op": "nodes.children", "id": "heap", "node": 8, "children": [9, 7]}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [2, 8]}
+{"op": "nodes.drop", "id": "heap", "name": "A[1]"}
+{"op": "nodes.read", "id": "heap", "node": 8}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "nodes.children", "id": "heap", "node": 2, "children": [1, 4, 8]}
+{"op": "nodes.children", "id": "heap", "node": 0, "children": [2]}
+{"op": "nodes.drop", "id": "heap", "name": "A[2]"}
+{"op": "nodes.pointer", "id": "heap", "name": "A[3]", "node": 2}
+{"op": "nodes.drop", "id": "heap", "name": "w"}
+{"op": "nodes.drop", "id": "heap", "name": "A[3]"}
+{"op": "nodes.read", "id": "heap", "node": 2}
+{"op": "nodes.pointer", "id": "heap", "name": "min", "node": 2}
+{"op": "var", "name": "size", "value": 8}
+{"op": "var", "name": "roots", "value": 1}

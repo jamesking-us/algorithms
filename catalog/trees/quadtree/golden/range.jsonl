@@ -1,0 +1,151 @@
+{"trace": 1, "topic": "trees/quadtree", "input": "range"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 64.0, "y_min": 0.0, "y_max": 64.0, "x_label": null, "y_label": null}
+{"op": "var", "name": "capacity", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 8, "y": 52, "label": "A", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 27, "y": 40, "label": "B", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 49, "y": 57, "label": "C", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": "active"}
+{"op": "note", "text": "The square at (0, 0) is full: split it into four of side 32"}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 3", "points": [[0, 32], [32, 32], [32, 64], [0, 64]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": null}
+{"op": "var", "name": "squares", "value": 5}
+{"op": "var", "name": "depth", "value": 1}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 14, "y": 22, "label": "D", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 37, "y": 14, "label": "E", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 56, "y": 31, "label": "F", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 22, "y": 6, "label": "G", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 44, "y": 44, "label": "H", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 5, "y": 35, "label": "I", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 3", "points": [[0, 32], [32, 32], [32, 64], [0, 64]], "closed": true, "state": "active"}
+{"op": "note", "text": "The square at (0, 32) is full: split it into four of side 16"}
+{"op": "plane.path", "id": "plane", "name": "square 5", "points": [[0, 32], [16, 32], [16, 48], [0, 48]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 6", "points": [[16, 32], [32, 32], [32, 48], [16, 48]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 7", "points": [[0, 48], [16, 48], [16, 64], [0, 64]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 8", "points": [[16, 48], [32, 48], [32, 64], [16, 64]], "closed": true, "state": null}
+{"op": "var", "name": "squares", "value": 9}
+{"op": "var", "name": "depth", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "square 3", "points": [[0, 32], [32, 32], [32, 64], [0, 64]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 5", "points": [[0, 32], [16, 32], [16, 48], [0, 48]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 5", "points": [[0, 32], [16, 32], [16, 48], [0, 48]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 59, "y": 8, "label": "J", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": "active"}
+{"op": "note", "text": "The square at (32, 0) is full: split it into four of side 16"}
+{"op": "plane.path", "id": "plane", "name": "square 9", "points": [[32, 0], [48, 0], [48, 16], [32, 16]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 10", "points": [[48, 0], [64, 0], [64, 16], [48, 16]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 11", "points": [[32, 16], [48, 16], [48, 32], [32, 32]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 12", "points": [[48, 16], [64, 16], [64, 32], [48, 32]], "closed": true, "state": null}
+{"op": "var", "name": "squares", "value": 13}
+{"op": "var", "name": "depth", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 10", "points": [[48, 0], [64, 0], [64, 16], [48, 16]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 10", "points": [[48, 0], [64, 0], [64, 16], [48, 16]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 30, "y": 26, "label": "K", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": "active"}
+{"op": "note", "text": "The square at (0, 0) is full: split it into four of side 16"}
+{"op": "plane.path", "id": "plane", "name": "square 13", "points": [[0, 0], [16, 0], [16, 16], [0, 16]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 14", "points": [[16, 0], [32, 0], [32, 16], [16, 16]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 15", "points": [[0, 16], [16, 16], [16, 32], [0, 32]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 16", "points": [[16, 16], [32, 16], [32, 32], [16, 32]], "closed": true, "state": null}
+{"op": "var", "name": "squares", "value": 17}
+{"op": "var", "name": "depth", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 16", "points": [[16, 16], [32, 16], [32, 32], [16, 32]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 16", "points": [[16, 16], [32, 16], [32, 32], [16, 32]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 19, "y": 60, "label": "L", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 8", "points": [[16, 48], [32, 48], [32, 64], [16, 64]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 8", "points": [[16, 48], [32, 48], [32, 64], [16, 64]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 52, "y": 20, "label": "M", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 12", "points": [[48, 16], [64, 16], [64, 32], [48, 32]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 12", "points": [[48, 16], [64, 16], [64, 32], [48, 32]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 40, "y": 33, "label": "N", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": "active"}
+{"op": "note", "text": "The square at (32, 32) is full: split it into four of side 16"}
+{"op": "plane.path", "id": "plane", "name": "square 17", "points": [[32, 32], [48, 32], [48, 48], [32, 48]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 18", "points": [[48, 32], [64, 32], [64, 48], [48, 48]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 19", "points": [[32, 48], [48, 48], [48, 64], [32, 64]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 20", "points": [[48, 48], [64, 48], [64, 64], [48, 64]], "closed": true, "state": null}
+{"op": "var", "name": "squares", "value": 21}
+{"op": "var", "name": "depth", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": null}
+{"op": "plane.path", "id": "plane", "name": "square 17", "points": [[32, 32], [48, 32], [48, 48], [32, 48]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "square 17", "points": [[32, 32], [48, 32], [48, 48], [32, 48]], "closed": true, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "range", "points": [[18, 14], [46, 14], [46, 40], [18, 40]], "closed": true, "state": "target"}
+{"op": "plane.path", "id": "plane", "name": "square 0", "points": [[0, 0], [64, 0], [64, 64], [0, 64]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "square 1", "points": [[0, 0], [32, 0], [32, 32], [0, 32]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "square 13", "points": [[0, 0], [16, 0], [16, 16], [0, 16]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 14", "points": [[16, 0], [32, 0], [32, 16], [16, 16]], "closed": true, "state": "active"}
+{"op": "var", "name": "points tested", "value": 1}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "visited"}
+{"op": "plane.path", "id": "plane", "name": "square 15", "points": [[0, 16], [16, 16], [16, 32], [0, 32]], "closed": true, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 16", "points": [[16, 16], [32, 16], [32, 32], [16, 32]], "closed": true, "state": "active"}
+{"op": "var", "name": "points tested", "value": 2}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "path"}
+{"op": "var", "name": "found", "value": 1}
+{"op": "plane.path", "id": "plane", "name": "square 2", "points": [[32, 0], [64, 0], [64, 32], [32, 32]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "square 9", "points": [[32, 0], [48, 0], [48, 16], [32, 16]], "closed": true, "state": "active"}
+{"op": "var", "name": "points tested", "value": 3}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "path"}
+{"op": "var", "name": "found", "value": 2}
+{"op": "plane.path", "id": "plane", "name": "square 10", "points": [[48, 0], [64, 0], [64, 16], [48, 16]], "closed": true, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 11", "points": [[32, 16], [48, 16], [48, 32], [32, 32]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "square 12", "points": [[48, 16], [64, 16], [64, 32], [48, 32]], "closed": true, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [5, 12], "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 3", "points": [[0, 32], [32, 32], [32, 64], [0, 64]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "square 5", "points": [[0, 32], [16, 32], [16, 48], [0, 48]], "closed": true, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 6", "points": [[16, 32], [32, 32], [32, 48], [16, 48]], "closed": true, "state": "active"}
+{"op": "var", "name": "points tested", "value": 4}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "path"}
+{"op": "var", "name": "found", "value": 3}
+{"op": "plane.path", "id": "plane", "name": "square 7", "points": [[0, 48], [16, 48], [16, 64], [0, 64]], "closed": true, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 8", "points": [[16, 48], [32, 48], [32, 64], [16, 64]], "closed": true, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 4", "points": [[32, 32], [64, 32], [64, 64], [32, 64]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "square 17", "points": [[32, 32], [48, 32], [48, 48], [32, 48]], "closed": true, "state": "active"}
+{"op": "var", "name": "points tested", "value": 5}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "visited"}
+{"op": "var", "name": "points tested", "value": 6}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "path"}
+{"op": "var", "name": "found", "value": 4}
+{"op": "plane.path", "id": "plane", "name": "square 18", "points": [[48, 32], [64, 32], [64, 48], [48, 48]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 19", "points": [[32, 48], [48, 48], [48, 64], [32, 64]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "square 20", "points": [[48, 48], [64, 48], [64, 64], [48, 64]], "closed": true, "state": "rejected"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "rejected"}
