@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/adaboost",
+  "title": "AdaBoost",
+  "module": "N",
+  "tier": 3,
+  "summary": "Train one-question classifiers in turn, each on reweighted points that make the last one's mistakes count for more, and classify by their weighted vote.",
+  "complexity": {
+    "best": "O(n\u00b2) per round here",
+    "average": "O(n\u00b2 \u00b7 rounds)",
+    "worst": "O(n\u00b2 \u00b7 rounds)",
+    "space": "O(n + rounds)"
+  },
+  "inputs": [
+    {
+      "id": "diagonal",
+      "title": "A diagonal boundary built from stumps"
+    },
+    {
+      "id": "centre-box",
+      "title": "A box in the middle: slow, but the vote gets there"
+    },
+    {
+      "id": "mislabelled",
+      "title": "One mislabelled point gathers the weight"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/adaboost.py",
+    "cpp": "impl/cpp/topics/machine_learning/adaboost.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Adaboost.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Adaboost.java"
+  }
+}

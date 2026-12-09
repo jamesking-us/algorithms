@@ -1,0 +1,169 @@
+{"trace": 1, "topic": "machine-learning/gradient-boosting", "input": "wave"}
+{"op": "legend", "state": "path", "name": "Model"}
+{"op": "legend", "state": "active", "name": "Stump"}
+{"op": "plane.new", "id": "data", "x_min": 0.0, "x_max": 10.0, "y_min": 0.0, "y_max": 10.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "data", "point": 0, "x": 0.4, "y": 6.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 1, "x": 1.2, "y": 6.6, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 2, "x": 2.0, "y": 7.7, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 3, "x": 2.8, "y": 7.7, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 4, "x": 3.6, "y": 5.8, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 5, "x": 4.4, "y": 4.7, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 6, "x": 5.2, "y": 2.8, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 7, "x": 6.0, "y": 3.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 8, "x": 6.8, "y": 2.5, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 9, "x": 7.6, "y": 3.9, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 10, "x": 8.4, "y": 4.9, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 11, "x": 9.2, "y": 6.6, "label": null, "shape": "dot"}
+{"op": "plane.new", "id": "residuals", "x_min": 0.0, "x_max": 10.0, "y_min": -4.0, "y_max": 4.0, "x_label": "x", "y_label": "residual"}
+{"op": "plot.new", "id": "error", "series": ["error"], "x_label": "round", "y_label": "mean squared error"}
+{"op": "var", "name": "learning rate", "value": 0.5}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 5.183333333333333], [10.0, 5.183333333333333]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "residuals", "point": 0, "x": 0.4, "y": 0.8166666666666673, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 1, "x": 1.2, "y": 1.416666666666667, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 2, "x": 2.0, "y": 2.5166666666666675, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 3, "x": 2.8, "y": 2.5166666666666675, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 4, "x": 3.6, "y": 0.6166666666666671, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 5, "x": 4.4, "y": -0.4833333333333325, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 6, "x": 5.2, "y": -2.383333333333333, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 7, "x": 6.0, "y": -2.1833333333333327, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 8, "x": 6.8, "y": -2.6833333333333327, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 9, "x": 7.6, "y": -1.2833333333333328, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 10, "x": 8.4, "y": -0.2833333333333323, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "residuals", "point": 11, "x": 9.2, "y": 1.416666666666667, "label": null, "shape": "dot"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 0, "y": 3.111388888888889}
+{"op": "var", "name": "round", "value": 1}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, 1.5766666666666673], [4.0, 1.5766666666666673], [4.0, -1.1261904761904757], [10.0, -1.1261904761904757]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 4.0}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": 0.02833333333333332}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": 0.628333333333333}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 1.7283333333333335}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 1.7283333333333335}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": -0.17166666666666686}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.07976190476190492}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -1.8202380952380954}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -1.6202380952380953}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -2.1202380952380953}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": -0.7202380952380953}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.2797619047619051}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 1.9797619047619044}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 5.971666666666667], [4.0, 5.971666666666667], [4.0, 4.620238095238095], [10.0, 4.620238095238095]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 1, "y": 1.779668650793651}
+{"op": "var", "name": "round", "value": 2}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, 1.0283333333333333], [3.2, 1.0283333333333333], [3.2, -0.5141666666666667], [10.0, -0.5141666666666667]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 3.2}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": -0.4858333333333338}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": 0.11416666666666586}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 1.2141666666666664}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 1.2141666666666664}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": 0.08541666666666625}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.33684523809523803}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -1.5631547619047623}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -1.3631547619047621}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -1.8631547619047621}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": -0.46315476190476224}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.5368452380952382}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 2.2368452380952375}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 6.485833333333334], [3.2, 6.485833333333334], [3.2, 5.714583333333334], [4.0, 5.714583333333334], [4.0, 4.363154761904762], [10.0, 4.363154761904762]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 2, "y": 1.3831176091269841}
+{"op": "var", "name": "round", "value": 3}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, -0.20334956709956742], [8.8, -0.20334956709956742], [8.8, 2.2368452380952375], [10.0, 2.2368452380952375]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 8.8}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": -0.38415854978355046}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": 0.21584145021644918}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 1.3158414502164497}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 1.3158414502164497}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": 0.18709145021644957}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.43852002164502135}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -1.461479978354979}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -1.2614799783549788}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -1.7614799783549788}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": -0.3614799783549789}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.6385200216450215}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 1.1184226190476192}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 6.3841585497835505], [3.2, 6.3841585497835505], [3.2, 5.61290854978355], [4.0, 5.61290854978355], [4.0, 4.261479978354979], [8.8, 4.261479978354979], [8.8, 5.4815773809523805], [10.0, 5.4815773809523805]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 3, "y": 1.0419714760004382}
+{"op": "var", "name": "round", "value": 4}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, 0.5148295454545448], [4.800000000000001, 0.5148295454545448], [4.800000000000001, -0.5148295454545458], [10.0, -0.5148295454545458]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 4.800000000000001}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": -0.6415733225108227}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": -0.04157332251082302}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 1.0584266774891775}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 1.0584266774891775}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": -0.07032332251082263}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.18110524891774915}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -1.204065205627706}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -1.0040652056277057}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -1.5040652056277057}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": -0.10406520562770583}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.8959347943722946}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 1.3758373917748923}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 6.641573322510823], [3.2, 6.641573322510823], [3.2, 5.8703233225108225], [4.0, 5.8703233225108225], [4.0, 4.518894751082251], [4.800000000000001, 4.518894751082251], [4.800000000000001, 4.004065205627706], [8.8, 4.004065205627706], [8.8, 5.224162608225107], [10.0, 5.224162608225107]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 4, "y": 0.843184380345738}
+{"op": "var", "name": "round", "value": 5}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, -0.22717721861471873], [8.0, -0.22717721861471873], [8.0, 1.1358860930735935], [10.0, 1.1358860930735935]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 8.0}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": -0.5279847132034634}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": 0.07201528679653624}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 1.1720152867965368}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 1.1720152867965368}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": 0.04326528679653663}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.2946938582251084}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -1.0904765963203467}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -0.8904765963203465}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -1.3904765963203465}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": 0.00952340367965343}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.32799174783549745}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 0.8078943452380951}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 6.527984713203463], [3.2, 6.527984713203463], [3.2, 5.756734713203463], [4.0, 5.756734713203463], [4.0, 4.405306141774892], [4.800000000000001, 4.405306141774892], [4.800000000000001, 3.8904765963203465], [8.0, 3.8904765963203465], [8.0, 4.572008252164503], [8.8, 4.572008252164503], [8.8, 5.7921056547619045], [10.0, 5.7921056547619045]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 5, "y": 0.649648797880039}
+{"op": "var", "name": "round", "value": 6}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, 0.3710033820346319], [4.800000000000001, 0.3710033820346319], [4.800000000000001, -0.3710033820346323], [10.0, -0.3710033820346323]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 4.800000000000001}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": -0.7134864042207791}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": -0.11348640422077949}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 0.986513595779221}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 0.986513595779221}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": -0.1422364042207791}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.10919216720779268}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -0.9049749053030305}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -0.7049749053030303}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -1.2049749053030303}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": 0.1950250946969696}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.5134934388528132}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 0.9933960362554108}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 6.713486404220779], [3.2, 6.713486404220779], [3.2, 5.942236404220779], [4.0, 5.942236404220779], [4.0, 4.5908078327922075], [4.800000000000001, 4.5908078327922075], [4.800000000000001, 3.7049749053030303], [8.0, 3.7049749053030303], [8.0, 4.386506561147187], [8.8, 4.386506561147187], [8.8, 5.606603963744589], [10.0, 5.606603963744589]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 6, "y": 0.5464161657691876}
+{"op": "var", "name": "round", "value": 7}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, -0.15068894751082246], [8.0, -0.15068894751082246], [8.0, 0.753444737554112], [10.0, 0.753444737554112]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 8.0}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": -0.6381419304653679}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": -0.03814193046536829}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 1.0618580695346322}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 1.0618580695346322}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": -0.0668919304653679}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.18453664096320388}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -0.8296304315476193}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -0.6296304315476191}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -1.129630431547619}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": 0.2703695684523808}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.13677107007575717}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 0.6166736674783548}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 6.638141930465368], [3.2, 6.638141930465368], [3.2, 5.866891930465368], [4.0, 5.866891930465368], [4.0, 4.515463359036796], [4.800000000000001, 4.515463359036796], [4.800000000000001, 3.629630431547619], [8.0, 3.629630431547619], [8.0, 4.763228929924243], [8.8, 4.763228929924243], [8.8, 5.983326332521645], [10.0, 5.983326332521645]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 7, "y": 0.4612643198869899}
+{"op": "var", "name": "round", "value": 8}
+{"op": "plane.path", "id": "residuals", "name": "stump", "points": [[0.0, 0.2608461647727274], [4.800000000000001, 0.2608461647727274], [4.800000000000001, -0.26084616477272743], [10.0, -0.26084616477272743]], "closed": false, "state": "active"}
+{"op": "var", "name": "threshold", "value": 4.800000000000001}
+{"op": "plane.move", "id": "residuals", "point": 0, "x": 0.4, "y": -0.7685650128517318}
+{"op": "plane.move", "id": "residuals", "point": 1, "x": 1.2, "y": -0.1685650128517322}
+{"op": "plane.move", "id": "residuals", "point": 2, "x": 2.0, "y": 0.9314349871482683}
+{"op": "plane.move", "id": "residuals", "point": 3, "x": 2.8, "y": 0.9314349871482683}
+{"op": "plane.move", "id": "residuals", "point": 4, "x": 3.6, "y": -0.1973150128517318}
+{"op": "plane.move", "id": "residuals", "point": 5, "x": 4.4, "y": 0.05411355857683997}
+{"op": "plane.move", "id": "residuals", "point": 6, "x": 5.2, "y": -0.6992073491612554}
+{"op": "plane.move", "id": "residuals", "point": 7, "x": 6.0, "y": -0.4992073491612552}
+{"op": "plane.move", "id": "residuals", "point": 8, "x": 6.8, "y": -0.9992073491612552}
+{"op": "plane.move", "id": "residuals", "point": 9, "x": 7.6, "y": 0.4007926508387447}
+{"op": "plane.move", "id": "residuals", "point": 10, "x": 8.4, "y": 0.2671941524621211}
+{"op": "plane.move", "id": "residuals", "point": 11, "x": 9.2, "y": 0.7470967498647187}
+{"op": "plane.path", "id": "data", "name": "model", "points": [[0.0, 6.768565012851732], [3.2, 6.768565012851732], [3.2, 5.997315012851732], [4.0, 5.997315012851732], [4.0, 4.64588644142316], [4.800000000000001, 4.64588644142316], [4.800000000000001, 3.499207349161255], [8.0, 3.499207349161255], [8.0, 4.632805847537879], [8.8, 4.632805847537879], [8.8, 5.852903250135281], [10.0, 5.852903250135281]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "error", "series": "error", "x": 8, "y": 0.41023377862950916}

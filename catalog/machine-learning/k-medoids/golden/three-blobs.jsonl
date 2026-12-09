@@ -1,0 +1,232 @@
+{"trace": 1, "topic": "machine-learning/k-medoids", "input": "three-blobs"}
+{"op": "plane.new", "id": "data", "x_min": 0.0, "x_max": 10.0, "y_min": 0.0, "y_max": 10.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "data", "point": 0, "x": 1.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 1, "x": 2.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 2, "x": 2.0, "y": 3.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 3, "x": 3.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 4, "x": 1.0, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 5, "x": 7.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 6, "x": 8.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 7, "x": 8.0, "y": 3.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 8, "x": 9.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 9, "x": 4.0, "y": 8.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 10, "x": 5.0, "y": 7.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 11, "x": 5.0, "y": 9.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 12, "x": 6.0, "y": 8.0, "label": null, "shape": "dot"}
+{"op": "plot.new", "id": "cost", "series": ["cost"], "x_label": "swap", "y_label": "total distance"}
+{"op": "plane.add", "id": "data", "point": 13, "x": 2.0, "y": 1.0, "label": "medoid 1", "shape": "diamond"}
+{"op": "plane.group", "id": "data", "point": 13, "group": 0}
+{"op": "plane.add", "id": "data", "point": 14, "x": 4.0, "y": 8.0, "label": "medoid 2", "shape": "diamond"}
+{"op": "plane.group", "id": "data", "point": 14, "group": 1}
+{"op": "plane.add", "id": "data", "point": 15, "x": 1.0, "y": 4.0, "label": "medoid 3", "shape": "diamond"}
+{"op": "plane.group", "id": "data", "point": 15, "group": 2}
+{"op": "plane.group", "id": "data", "point": 0, "group": 0}
+{"op": "plane.group", "id": "data", "point": 1, "group": 0}
+{"op": "plane.group", "id": "data", "point": 2, "group": 0}
+{"op": "plane.group", "id": "data", "point": 3, "group": 0}
+{"op": "plane.group", "id": "data", "point": 4, "group": 2}
+{"op": "plane.group", "id": "data", "point": 5, "group": 0}
+{"op": "plane.group", "id": "data", "point": 6, "group": 0}
+{"op": "plane.group", "id": "data", "point": 7, "group": 0}
+{"op": "plane.group", "id": "data", "point": 8, "group": 0}
+{"op": "plane.group", "id": "data", "point": 9, "group": 1}
+{"op": "plane.group", "id": "data", "point": 10, "group": 1}
+{"op": "plane.group", "id": "data", "point": 11, "group": 1}
+{"op": "plane.group", "id": "data", "point": 12, "group": 1}
+{"op": "var", "name": "cost", "value": 40.0}
+{"op": "plot.add", "id": "cost", "series": "cost", "x": 0, "y": 40.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 0}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 40.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 34.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 5}
+{"op": "var", "name": "candidate cost", "value": 24.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 24.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 24.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 24.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 48.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 52.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 48.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 0}
+{"op": "var", "name": "candidate cost", "value": 64.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 62.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 58.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 5}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 40.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 0}
+{"op": "var", "name": "candidate cost", "value": 40.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 38.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 36.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 5}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 41.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 4, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 41.0}
+{"op": "var", "name": "candidate cost", "value": null}
+{"op": "plane.move", "id": "data", "point": 15, "x": 7.0, "y": 2.0}
+{"op": "plane.group", "id": "data", "point": 4, "group": 0}
+{"op": "plane.group", "id": "data", "point": 5, "group": 2}
+{"op": "plane.group", "id": "data", "point": 6, "group": 2}
+{"op": "plane.group", "id": "data", "point": 7, "group": 2}
+{"op": "plane.group", "id": "data", "point": 8, "group": 2}
+{"op": "var", "name": "cost", "value": 22.0}
+{"op": "plot.add", "id": "cost", "series": "cost", "x": 1, "y": 22.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 0}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 4}
+{"op": "var", "name": "candidate cost", "value": 24.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 1, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 0}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 4}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 46.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 46.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 46.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 0}
+{"op": "var", "name": "candidate cost", "value": 40.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 38.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 36.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 4}
+{"op": "var", "name": "candidate cost", "value": 40.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 41.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 41.0}
+{"op": "var", "name": "candidate cost", "value": null}
+{"op": "plane.move", "id": "data", "point": 13, "x": 1.0, "y": 2.0}
+{"op": "var", "name": "cost", "value": 20.0}
+{"op": "plot.add", "id": "cost", "series": "cost", "x": 2, "y": 20.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 1}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 22.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 4}
+{"op": "var", "name": "candidate cost", "value": 24.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 0, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 39.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 1}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 4}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 44.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 9, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 1}
+{"op": "var", "name": "candidate cost", "value": 40.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 2}
+{"op": "var", "name": "candidate cost", "value": 40.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 3}
+{"op": "var", "name": "candidate cost", "value": 34.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 4}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 6}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 7}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 8}
+{"op": "var", "name": "candidate cost", "value": 20.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 10}
+{"op": "var", "name": "candidate cost", "value": 41.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 11}
+{"op": "var", "name": "candidate cost", "value": 42.0}
+{"op": "plane.pair", "id": "data", "a": 5, "b": 12}
+{"op": "var", "name": "candidate cost", "value": 41.0}
+{"op": "var", "name": "candidate cost", "value": null}
+{"op": "note", "text": "No swap lowers the total distance: finished"}
