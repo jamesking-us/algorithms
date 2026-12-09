@@ -312,8 +312,12 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       if (count === 0) return `Node ${name} has no children: it is a leaf`;
       return `Node ${name} points to ${count === 1 ? 'one child' : `${count} children`}`;
     }
-    case 'nodes.value':
-      return `Write ${e.value} into node ${nodeText(findNode(sBefore as NodesState, e.node))}`;
+    case 'nodes.value': {
+      // A node named by its value would otherwise read as "write 18 into node 24".
+      const node = findNode(sBefore as NodesState, e.node);
+      if (node && !node.keys && node.label == null) return `Change node ${node.value} to ${e.value}`;
+      return `Write ${e.value} into node ${nodeText(node)}`;
+    }
     case 'nodes.link': {
       const n = s as NodesState;
       const from = nodeText(findNode(n, e.node));
