@@ -1,0 +1,91 @@
+{"trace": 1, "topic": "dynamic-programming/huffman-coding", "input": "skewed"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "seq.new", "id": "pending", "kind": "priority", "of": null}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 45, "label": "a"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "45"}
+{"op": "seq.insert", "id": "pending", "i": 0, "value": 0, "priority": 45}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 13, "label": "b"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "13"}
+{"op": "seq.insert", "id": "pending", "i": 0, "value": 1, "priority": 13}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 12, "label": "c"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "12"}
+{"op": "seq.insert", "id": "pending", "i": 0, "value": 2, "priority": 12}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 16, "label": "d"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "16"}
+{"op": "seq.insert", "id": "pending", "i": 2, "value": 3, "priority": 16}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 9, "label": "e"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "9"}
+{"op": "seq.insert", "id": "pending", "i": 0, "value": 4, "priority": 9}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 5, "label": "f"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "5"}
+{"op": "seq.insert", "id": "pending", "i": 0, "value": 5, "priority": 5}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 14, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "left", "to": 5}
+{"op": "nodes.link", "id": "tree", "node": 6, "field": "right", "to": 4}
+{"op": "seq.insert", "id": "pending", "i": 2, "value": 6, "priority": 14}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 25, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": 2}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "right", "to": 1}
+{"op": "seq.insert", "id": "pending", "i": 2, "value": 7, "priority": 25}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 30, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "left", "to": 6}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "right", "to": 3}
+{"op": "seq.insert", "id": "pending", "i": 1, "value": 8, "priority": 30}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 55, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "left", "to": 7}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "right", "to": 8}
+{"op": "seq.insert", "id": "pending", "i": 1, "value": 9, "priority": 55}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.read", "id": "tree", "node": 9}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 100, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 10, "field": "left", "to": 0}
+{"op": "nodes.link", "id": "tree", "node": 10, "field": "right", "to": 9}
+{"op": "seq.insert", "id": "pending", "i": 0, "value": 10, "priority": 100}
+{"op": "seq.pop_front", "id": "pending"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 10}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "0"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "done"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "100"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "done"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "101"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "done"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "1100"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "done"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "1101"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "done"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "111"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "done"}
+{"op": "var", "name": "bits", "value": 224}
+{"op": "var", "name": "fixed-length bits", "value": 300}
+{"op": "text.new", "id": "text", "text": "facade"}
+{"op": "text.new", "id": "code", "text": ""}
+{"op": "text.get", "id": "text", "i": 0}
+{"op": "text.append", "id": "code", "text": "1100"}
+{"op": "text.get", "id": "text", "i": 1}
+{"op": "text.append", "id": "code", "text": "0"}
+{"op": "text.get", "id": "text", "i": 2}
+{"op": "text.append", "id": "code", "text": "100"}
+{"op": "text.get", "id": "text", "i": 3}
+{"op": "text.append", "id": "code", "text": "0"}
+{"op": "text.get", "id": "text", "i": 4}
+{"op": "text.append", "id": "code", "text": "111"}
+{"op": "text.get", "id": "text", "i": 5}
+{"op": "text.append", "id": "code", "text": "1101"}

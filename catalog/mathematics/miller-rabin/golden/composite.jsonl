@@ -1,0 +1,31 @@
+{"trace": 1, "topic": "mathematics/miller-rabin", "input": "composite"}
+{"op": "var", "name": "d", "value": 120}
+{"op": "var", "name": "s", "value": 0}
+{"op": "var", "name": "d", "value": 60}
+{"op": "var", "name": "s", "value": 1}
+{"op": "var", "name": "d", "value": 30}
+{"op": "var", "name": "s", "value": 2}
+{"op": "var", "name": "d", "value": 15}
+{"op": "var", "name": "s", "value": 3}
+{"op": "note", "text": "121 − 1 = 15 × 8, and 15 is odd"}
+{"op": "grid.new", "id": "powers", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["2", "3", "5", "7"], "col_labels": ["15", "30", "60"]}
+{"op": "seq.new", "id": "witnesses", "kind": "list", "of": null}
+{"op": "grid.set", "id": "powers", "r": 0, "c": 0, "value": 98}
+{"op": "grid.set", "id": "powers", "r": 0, "c": 1, "value": 45}
+{"op": "grid.set", "id": "powers", "r": 0, "c": 2, "value": 89}
+{"op": "grid.mark", "id": "powers", "r": 0, "c": 2, "state": "rejected"}
+{"op": "seq.push_back", "id": "witnesses", "value": 2}
+{"op": "grid.set", "id": "powers", "r": 1, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "powers", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "powers", "r": 2, "c": 0, "value": 56}
+{"op": "grid.set", "id": "powers", "r": 2, "c": 1, "value": 111}
+{"op": "grid.set", "id": "powers", "r": 2, "c": 2, "value": 100}
+{"op": "grid.mark", "id": "powers", "r": 2, "c": 2, "state": "rejected"}
+{"op": "seq.push_back", "id": "witnesses", "value": 5}
+{"op": "grid.set", "id": "powers", "r": 3, "c": 0, "value": 87}
+{"op": "grid.set", "id": "powers", "r": 3, "c": 1, "value": 67}
+{"op": "grid.set", "id": "powers", "r": 3, "c": 2, "value": 12}
+{"op": "grid.mark", "id": "powers", "r": 3, "c": 2, "state": "rejected"}
+{"op": "seq.push_back", "id": "witnesses", "value": 7}
+{"op": "var", "name": "prime", "value": "no"}
+{"op": "note", "text": "One witness is proof enough: 121 is composite"}

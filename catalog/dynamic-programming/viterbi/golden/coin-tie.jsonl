@@ -1,0 +1,51 @@
+{"trace": 1, "topic": "dynamic-programming/viterbi", "input": "coin-tie"}
+{"op": "var", "name": "observations", "value": "heads heads tails heads tails"}
+{"op": "grid.new", "id": "cost", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["0 F", "1 L"], "col_labels": ["h", "h", "t", "h", "t"]}
+{"op": "grid.new", "id": "from", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["0 F", "1 L"], "col_labels": ["h", "h", "t", "h", "t"]}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 0, "value": 20}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 0, "value": 16}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 1, "value": 32}
+{"op": "grid.set", "id": "from", "r": 0, "c": 1, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 1, "value": 24}
+{"op": "grid.set", "id": "from", "r": 1, "c": 1, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 2, "value": 44}
+{"op": "grid.set", "id": "from", "r": 0, "c": 2, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 2, "value": 42}
+{"op": "grid.set", "id": "from", "r": 1, "c": 2, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 3, "value": 56}
+{"op": "grid.set", "id": "from", "r": 0, "c": 3, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 3, "value": 50}
+{"op": "grid.set", "id": "from", "r": 1, "c": 3, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 4, "value": 68}
+{"op": "grid.set", "id": "from", "r": 0, "c": 4, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 4, "value": 68}
+{"op": "grid.set", "id": "from", "r": 1, "c": 4, "value": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "var", "name": "total cost", "value": 68}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 4, "state": "path"}
+{"op": "grid.get", "id": "from", "r": 0, "c": 4}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 3, "state": "path"}
+{"op": "grid.get", "id": "from", "r": 0, "c": 3}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.get", "id": "from", "r": 0, "c": 2}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.get", "id": "from", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "states", "value": "Fair Fair Fair Fair Fair"}
