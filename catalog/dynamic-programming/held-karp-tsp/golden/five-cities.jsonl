@@ -1,0 +1,160 @@
+{"trace": 1, "topic": "dynamic-programming/held-karp-tsp", "input": "five-cities"}
+{"op": "graph.new", "id": "cities", "directed": false, "nodes": [{"label": "A", "x": 0.9, "y": 0.8}, {"label": "B", "x": 0.5, "y": 0.3}, {"label": "C", "x": 0.6, "y": 0.9}, {"label": "D", "x": 0.1, "y": 0.1}, {"label": "E", "x": 0.1, "y": 0.9}], "edges": [[0, 1, 6], [0, 2, 3], [0, 3, 11], [0, 4, 8], [1, 2, 6], [1, 3, 4], [1, 4, 7], [2, 3, 9], [2, 4, 5], [3, 4, 8]]}
+{"op": "grid.new", "id": "cost", "rows": 4, "cols": 15, "walls": [], "values": null, "row_labels": ["B", "C", "D", "E"], "col_labels": ["B", "C", "D", "E", "BC", "BD", "CD", "BE", "CE", "DE", "BCD", "BCE", "BDE", "CDE", "all"]}
+{"op": "graph.inspect", "id": "cities", "u": 0, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 0, "value": 6}
+{"op": "graph.inspect", "id": "cities", "u": 0, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 1, "value": 3}
+{"op": "graph.inspect", "id": "cities", "u": 0, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 2, "value": 11}
+{"op": "graph.inspect", "id": "cities", "u": 0, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 3, "value": 8}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 4, "value": 9}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 4, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 5, "value": 15}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 5, "value": 10}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 6, "value": 20}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 6, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 7, "value": 15}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 7, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 8, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 8, "value": 8}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 9, "value": 16}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 9, "value": 19}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 6}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 1}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 6}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 10, "value": 16}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 5}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 2}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 5}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 10, "value": 19}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 10, "value": 13}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 8}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 1}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 8}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 11, "value": 15}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 7}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 2}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 7}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 11, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 11, "value": 16}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 9}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 1}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 9}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 12, "value": 20}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 7}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 3}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 7}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 12, "value": 19}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 5}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 5}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 12, "value": 18}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 9}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 2}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 9}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 13, "value": 24}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 8}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 3}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 8}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 13, "value": 16}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 6}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 6}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 13, "value": 20}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 13}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 1}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 13}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 1}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 13}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 14, "value": 20}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 12}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 2}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 12}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 2}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 12}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 14, "value": 23}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 11}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 11}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 3}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 11}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 14, "value": 19}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 10}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 10}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 10}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 14, "value": 21}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 14}
+{"op": "graph.inspect", "id": "cities", "u": 1, "v": 0}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 14}
+{"op": "graph.inspect", "id": "cities", "u": 2, "v": 0}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 14}
+{"op": "graph.inspect", "id": "cities", "u": 3, "v": 0}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 14}
+{"op": "graph.inspect", "id": "cities", "u": 4, "v": 0}
+{"op": "var", "name": "tour length", "value": 26}
+{"op": "graph.edge", "id": "cities", "u": 1, "v": 0, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 14, "state": "path"}
+{"op": "graph.edge", "id": "cities", "u": 3, "v": 1, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 2, "c": 13, "state": "path"}
+{"op": "graph.edge", "id": "cities", "u": 4, "v": 3, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 3, "c": 8, "state": "path"}
+{"op": "graph.edge", "id": "cities", "u": 2, "v": 4, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 1, "c": 1, "state": "path"}
+{"op": "graph.edge", "id": "cities", "u": 0, "v": 2, "state": "path"}
+{"op": "seq.new", "id": "tour", "kind": "list", "of": "cities"}
+{"op": "seq.push_back", "id": "tour", "value": 0}
+{"op": "seq.push_back", "id": "tour", "value": 2}
+{"op": "seq.push_back", "id": "tour", "value": 4}
+{"op": "seq.push_back", "id": "tour", "value": 3}
+{"op": "seq.push_back", "id": "tour", "value": 1}
+{"op": "seq.push_back", "id": "tour", "value": 0}
