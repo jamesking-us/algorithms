@@ -1,0 +1,62 @@
+{"trace": 1, "topic": "geometry/quickhull", "input": "collinear"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 12, "y": 6, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 3, "y": 10, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 10, "y": 10, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 17, "y": 17, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 8, "y": 5, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 5, "y": 3, "label": "F", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 9, "y": 3, "label": "G", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 7, "y": 13, "label": "H", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 15, "y": 9, "label": "I", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 3, "y": 3, "label": "J", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 13, "y": 13, "label": "K", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 10, "y": 17, "label": "L", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 17, "y": 11, "label": "M", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 7, "y": 7, "label": "N", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 14, "x": 3, "y": 17, "label": "O", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "hull", "points": [[3, 3], [17, 17]], "closed": true, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [2, 10, 13], "state": "rejected"}
+{"op": "var", "name": "discarded", "value": 3}
+{"op": "call", "name": "find", "args": {"p": "J", "q": "D"}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[3, 3], [17, 17]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 4}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 5}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 6}
+{"op": "plane.pair", "id": "plane", "a": 6, "b": 8}
+{"op": "plane.pair", "id": "plane", "a": 6, "b": 12}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "hull", "points": [[3, 3], [9, 3], [17, 17]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[3, 3], [9, 3], [17, 17]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [4, 5], "state": "rejected"}
+{"op": "var", "name": "discarded", "value": 5}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [], "closed": false, "state": null}
+{"op": "call", "name": "find", "args": {"p": "G", "q": "D"}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[9, 3], [17, 17]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 8}
+{"op": "plane.pair", "id": "plane", "a": 8, "b": 12}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "hull", "points": [[3, 3], [9, 3], [17, 11], [17, 17]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[9, 3], [17, 11], [17, 17]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0, 8], "state": "rejected"}
+{"op": "var", "name": "discarded", "value": 7}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [], "closed": false, "state": null}
+{"op": "return"}
+{"op": "return"}
+{"op": "call", "name": "find", "args": {"p": "D", "q": "J"}}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [[17, 17], [3, 3]], "closed": false, "state": "pivot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 7}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 11}
+{"op": "plane.pair", "id": "plane", "a": 11, "b": 14}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "hull", "points": [[3, 3], [9, 3], [17, 11], [17, 17], [3, 17]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [[17, 17], [3, 17], [3, 3]], "closed": true, "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 7, 11], "state": "rejected"}
+{"op": "var", "name": "discarded", "value": 10}
+{"op": "plane.path", "id": "plane", "name": "triangle", "points": [], "closed": false, "state": null}
+{"op": "return"}
+{"op": "plane.path", "id": "plane", "name": "dividing line", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "hull", "points": [[3, 3], [9, 3], [17, 11], [17, 17], [3, 17]], "closed": true, "state": "done"}
+{"op": "var", "name": "corners", "value": 5}

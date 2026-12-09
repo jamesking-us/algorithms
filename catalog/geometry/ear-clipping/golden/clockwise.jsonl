@@ -1,0 +1,54 @@
+{"trace": 1, "topic": "geometry/ear-clipping", "input": "clockwise"}
+{"op": "legend", "state": "done", "name": "Clipped"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 2, "y": 8, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 2, "y": 12, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 11, "y": 12, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 11, "y": 17, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 18, "y": 10, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 11, "y": 3, "label": "F", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 11, "y": 8, "label": "G", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[2, 8], [2, 12], [11, 12], [11, 17], [18, 10], [11, 3], [11, 8]], "closed": true, "state": null}
+{"op": "note", "text": "The corners run clockwise: walk them the other way, so that the inside is on the left"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "candidate", "points": [[2, 8], [11, 8], [11, 3]], "closed": true, "state": "active"}
+{"op": "var", "name": "test", "value": "G is a reflex corner"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "candidate", "points": [[11, 8], [11, 3], [18, 10]], "closed": true, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 2}
+{"op": "var", "name": "test", "value": "F is an ear"}
+{"op": "plane.path", "id": "plane", "name": "triangle GFE", "points": [[11, 8], [11, 3], [18, 10]], "closed": true, "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[11, 8], [18, 10], [11, 17], [11, 12], [2, 12], [2, 8]], "closed": true, "state": null}
+{"op": "var", "name": "triangles", "value": 1}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "candidate", "points": [[11, 8], [18, 10], [11, 17]], "closed": true, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 2}
+{"op": "var", "name": "test", "value": "C is inside"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "candidate", "points": [[18, 10], [11, 17], [11, 12]], "closed": true, "state": "active"}
+{"op": "var", "name": "test", "value": "D is an ear"}
+{"op": "plane.path", "id": "plane", "name": "triangle EDC", "points": [[18, 10], [11, 17], [11, 12]], "closed": true, "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[11, 8], [18, 10], [11, 12], [2, 12], [2, 8]], "closed": true, "state": null}
+{"op": "var", "name": "triangles", "value": 2}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "candidate", "points": [[18, 10], [11, 12], [2, 12]], "closed": true, "state": "active"}
+{"op": "var", "name": "test", "value": "C is an ear"}
+{"op": "plane.path", "id": "plane", "name": "triangle ECB", "points": [[18, 10], [11, 12], [2, 12]], "closed": true, "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[11, 8], [18, 10], [2, 12], [2, 8]], "closed": true, "state": null}
+{"op": "var", "name": "triangles", "value": 3}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "candidate", "points": [[18, 10], [2, 12], [2, 8]], "closed": true, "state": "active"}
+{"op": "var", "name": "test", "value": "B is an ear"}
+{"op": "plane.path", "id": "plane", "name": "triangle EBA", "points": [[18, 10], [2, 12], [2, 8]], "closed": true, "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "done"}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[11, 8], [18, 10], [2, 8]], "closed": true, "state": null}
+{"op": "var", "name": "triangles", "value": 4}
+{"op": "plane.path", "id": "plane", "name": "candidate", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "triangle GEA", "points": [[11, 8], [18, 10], [2, 8]], "closed": true, "state": "done"}
+{"op": "var", "name": "triangles", "value": 5}
+{"op": "plane.path", "id": "plane", "name": "polygon", "points": [[2, 8], [2, 12], [11, 12], [11, 17], [18, 10], [11, 3], [11, 8]], "closed": true, "state": null}

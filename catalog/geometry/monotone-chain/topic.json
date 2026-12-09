@@ -1,0 +1,37 @@
+{
+  "id": "geometry/monotone-chain",
+  "title": "Monotone chain hull",
+  "module": "K",
+  "tier": 2,
+  "summary": "Find the convex hull by sorting the points from left to right, then walking along them twice, keeping only left turns: once for the lower hull and once, backwards, for the upper hull.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "cloud",
+      "title": "A scattered cloud"
+    },
+    {
+      "id": "collinear",
+      "title": "Points in rows: collinear runs"
+    },
+    {
+      "id": "columns",
+      "title": "Columns: ties in x, broken by y"
+    },
+    {
+      "id": "ring",
+      "title": "Every point is a corner"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/monotone_chain.py",
+    "cpp": "impl/cpp/topics/geometry/monotone_chain.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/MonotoneChain.cs",
+    "java": "impl/java/src/main/java/topics/geometry/MonotoneChain.java"
+  }
+}
