@@ -1,10 +1,11 @@
-"""Hashing topics checked against Python's own set."""
+"""Hashing and set topics checked against independent reference implementations."""
 
 from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Tracer
 from topics.hashing.hash_table_chaining import ChainedHashSet
+from topics.hashing.union_find import UnionFind
 
 
 @given(
@@ -29,3 +30,75 @@ def test_chained_hash_set_matches_a_set(buckets, operations):
         for bucket in range(keys.table.count()):
             for i in range(keys.table.size(bucket)):
                 assert keys.bucket_of(keys.table.peek_key(bucket, i)) == bucket
+
+
+def root_of(parents: list[int | None], x: int) -> int:
+    while parents[x] is not None:
+        x = parents[x]
+    return x
+
+
+def depth(parents: list[int | None], x: int) -> int:
+    """How many links lie between x and the root of its tree."""
+    steps = 0
+    while parents[x] is not None:
+        x = parents[x]
+        steps += 1
+    return steps
+
+
+@given(st.data())
+def test_union_find_matches_a_list_of_set_labels(data):
+    size = data.draw(st.integers(1, 12))
+    by_size = data.draw(st.booleans())
+    compress = data.draw(st.booleans())
+    element = st.integers(0, size - 1)
+    operations = data.draw(st.lists(st.tuples(st.sampled_from(["union", "union", "find"]), element, element), max_size=40))
+
+    sets = UnionFind(Tracer.none(), size, by_size, compress)
+    label = list(range(size))  # the naive structure: every element carries the name of its set
+    for name, a, b in operations:
+        if name == "union":
+            assert sets.union(a, b) == (label[a] != label[b])
+            old, new = label[b], label[a]
+            label = [new if x == old else x for x in label]
+        else:
+            before = sets.parents()
+            root = sets.find(a)
+            assert root == root_of(before, a)
+            after = sets.parents()
+            if compress:
+                # Every node that was on the path from a now points straight at the root,
+                # and nothing else moved.
+                path = []
+                x = a
+                while x != root:
+                    path.append(x)
+                    x = before[x]
+                assert after == [root if x in path else before[x] for x in range(size)]
+            else:
+                assert after == before
+
+        # Same tree exactly when same label, and every root knows the size of its tree.
+        parents = sets.parents()
+        roots = [root_of(parents, x) for x in range(size)]
+        for x in range(size):
+            assert label[roots[x]] == label[x]
+            for y in range(size):
+                assert (roots[x] == roots[y]) == (label[x] == label[y])
+        for r in set(roots):
+            assert sets.size_of(r) == roots.count(r)
+            if by_size:
+                # Union by size: a tree in which some node is h links deep holds at least 2^h elements.
+                deepest = max(depth(parents, x) for x in range(size) if roots[x] == r)
+                assert 2**deepest <= sets.size_of(r)
+
+
+@given(st.integers(2, 40))
+def test_path_compression_flattens_a_chain(size):
+    sets = UnionFind(Tracer.none(), size, by_size=False, compress=True)
+    for x in range(size - 1):
+        sets.union(x, x + 1)  # both are roots when they are joined, so nothing is compressed yet
+    assert depth(sets.parents(), 0) == size - 1
+    assert sets.find(0) == size - 1
+    assert sets.parents() == [size - 1] * (size - 1) + [None]
