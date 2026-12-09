@@ -1,0 +1,37 @@
+{
+  "id": "linear/rope",
+  "title": "Rope",
+  "module": "A",
+  "tier": 3,
+  "summary": "A long string kept as a binary tree of short pieces: joining two strings adds one node, and finding a character, cutting, inserting and deleting follow one path down the tree instead of copying the text.",
+  "complexity": {
+    "best": "O(1) to concatenate",
+    "average": "O(log n) while the tree is balanced",
+    "worst": "O(n) when it is not",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "index",
+      "title": "Find a character: the weights steer the walk"
+    },
+    {
+      "id": "concat",
+      "title": "Concatenate: one new root, no text copied"
+    },
+    {
+      "id": "insert",
+      "title": "Insert in the middle: one split and two concatenations"
+    },
+    {
+      "id": "delete",
+      "title": "Delete a range: two splits and one concatenation"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/rope.py",
+    "cpp": "impl/cpp/topics/linear/rope.cpp",
+    "csharp": "impl/csharp/Topics/Linear/Rope.cs",
+    "java": "impl/java/src/main/java/topics/linear/Rope.java"
+  }
+}

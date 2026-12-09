@@ -1,0 +1,60 @@
+{"trace": 1, "topic": "hashing/cuckoo-hashing", "input": "remove"}
+{"op": "buckets.new", "id": "first table", "count": 5}
+{"op": "buckets.new", "id": "second table", "count": 5}
+{"op": "var", "name": "h1", "value": "13 mod 5 = 3"}
+{"op": "var", "name": "h2", "value": "(13 div 5) mod 5 = 2"}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.probe", "id": "second table", "bucket": 2}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.put", "id": "first table", "bucket": 3, "key": 13, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "23 mod 5 = 3"}
+{"op": "var", "name": "h2", "value": "(23 div 5) mod 5 = 4"}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.read", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "second table", "bucket": 4}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.read", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "first table", "bucket": 3, "key": 23, "value": null, "label": null}
+{"op": "note", "text": "13 is pushed out and goes to its home in the second table"}
+{"op": "var", "name": "h1", "value": "13 mod 5 = 3"}
+{"op": "var", "name": "h2", "value": "(13 div 5) mod 5 = 2"}
+{"op": "buckets.probe", "id": "second table", "bucket": 2}
+{"op": "buckets.put", "id": "second table", "bucket": 2, "key": 13, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "11 mod 5 = 1"}
+{"op": "var", "name": "h2", "value": "(11 div 5) mod 5 = 2"}
+{"op": "buckets.probe", "id": "first table", "bucket": 1}
+{"op": "buckets.probe", "id": "second table", "bucket": 2}
+{"op": "buckets.read", "id": "second table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "first table", "bucket": 1}
+{"op": "buckets.put", "id": "first table", "bucket": 1, "key": 11, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "13 mod 5 = 3"}
+{"op": "var", "name": "h2", "value": "(13 div 5) mod 5 = 2"}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.read", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "second table", "bucket": 2}
+{"op": "buckets.read", "id": "second table", "bucket": 2, "i": 0}
+{"op": "buckets.remove", "id": "second table", "bucket": 2, "i": 0}
+{"op": "var", "name": "h1", "value": "13 mod 5 = 3"}
+{"op": "var", "name": "h2", "value": "(13 div 5) mod 5 = 2"}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.read", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "second table", "bucket": 2}
+{"op": "var", "name": "h1", "value": "99 mod 5 = 4"}
+{"op": "var", "name": "h2", "value": "(99 div 5) mod 5 = 4"}
+{"op": "buckets.probe", "id": "first table", "bucket": 4}
+{"op": "buckets.probe", "id": "second table", "bucket": 4}
+{"op": "var", "name": "h1", "value": "13 mod 5 = 3"}
+{"op": "var", "name": "h2", "value": "(13 div 5) mod 5 = 2"}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.read", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "second table", "bucket": 2}
+{"op": "buckets.probe", "id": "first table", "bucket": 3}
+{"op": "buckets.read", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "first table", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "first table", "bucket": 3, "key": 13, "value": null, "label": null}
+{"op": "note", "text": "23 is pushed out and goes to its home in the second table"}
+{"op": "var", "name": "h1", "value": "23 mod 5 = 3"}
+{"op": "var", "name": "h2", "value": "(23 div 5) mod 5 = 4"}
+{"op": "buckets.probe", "id": "second table", "bucket": 4}
+{"op": "buckets.put", "id": "second table", "bucket": 4, "key": 23, "value": null, "label": null}

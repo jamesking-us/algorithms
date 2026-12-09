@@ -1,0 +1,37 @@
+{
+  "id": "hashing/count-min-sketch",
+  "title": "Count-Min sketch",
+  "module": "B",
+  "tier": 3,
+  "summary": "A small table of counters with one hash function per row that estimates how often each item of a stream has occurred: never too low, and too high only when other items share its counter in every row.",
+  "complexity": {
+    "best": "O(d)",
+    "average": "O(d) per add or estimate",
+    "worst": "O(d)",
+    "space": "O(d × w) counters"
+  },
+  "inputs": [
+    {
+      "id": "heavy-items",
+      "title": "A stream with a few heavy items"
+    },
+    {
+      "id": "exact",
+      "title": "Collisions in two rows, but one clean counter: the estimate is exact"
+    },
+    {
+      "id": "too-high",
+      "title": "A collision in every row: the estimate is too high, never too low"
+    },
+    {
+      "id": "narrow",
+      "title": "The same stream in a narrower table: worse estimates"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/count_min_sketch.py",
+    "cpp": "impl/cpp/topics/hashing/count_min_sketch.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/CountMinSketch.cs",
+    "java": "impl/java/src/main/java/topics/hashing/CountMinSketch.java"
+  }
+}

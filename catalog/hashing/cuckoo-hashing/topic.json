@@ -1,0 +1,37 @@
+{
+  "id": "hashing/cuckoo-hashing",
+  "title": "Cuckoo hashing",
+  "module": "B",
+  "tier": 3,
+  "summary": "A hash table with two tables and two hash functions in which every key sits in one of its two home buckets, so a lookup reads at most two buckets; an insert makes room by pushing the resident key to its other home.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) expected",
+    "worst": "O(1) lookup, O(n) insert",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "eviction-chain",
+      "title": "A chain of evictions that ends"
+    },
+    {
+      "id": "two-reads",
+      "title": "A lookup reads at most two buckets"
+    },
+    {
+      "id": "cycle",
+      "title": "Three keys share both homes: a cycle forces a rebuild"
+    },
+    {
+      "id": "remove",
+      "title": "A removal empties one bucket and leaves no tombstone"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/cuckoo_hashing.py",
+    "cpp": "impl/cpp/topics/hashing/cuckoo_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/CuckooHashing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/CuckooHashing.java"
+  }
+}
