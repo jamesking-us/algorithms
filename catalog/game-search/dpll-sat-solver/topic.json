@@ -1,0 +1,37 @@
+{
+  "id": "game-search/dpll-sat-solver",
+  "title": "DPLL SAT solver",
+  "module": "M",
+  "tier": 3,
+  "summary": "Decide whether a formula in conjunctive normal form can be made true: make every assignment the clauses force, guess when none is forced, and take guesses back when a clause fails.",
+  "complexity": {
+    "best": "O(n · m)",
+    "average": "O(2^n · n · m)",
+    "worst": "O(2^n · n · m)",
+    "space": "O(n + m)"
+  },
+  "inputs": [
+    {
+      "id": "one-guess",
+      "title": "One guess, and unit propagation does the rest"
+    },
+    {
+      "id": "backtrack",
+      "title": "The first guess leads to a conflict and is taken back"
+    },
+    {
+      "id": "pure-literals",
+      "title": "Pure literals settle the formula without a single guess"
+    },
+    {
+      "id": "unsatisfiable",
+      "title": "All eight clauses over three variables: every guess fails"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/dpll_sat_solver.py",
+    "cpp": "impl/cpp/topics/game_search/dpll_sat_solver.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/DpllSatSolver.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/DpllSatSolver.java"
+  }
+}

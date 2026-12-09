@@ -1,0 +1,33 @@
+{
+  "id": "game-search/policy-iteration",
+  "title": "Policy iteration",
+  "module": "M",
+  "tier": 3,
+  "summary": "Start from any plan for a grid world, work out exactly what it is worth from every cell, then point every arrow at the best neighbour; repeat until no arrow changes.",
+  "complexity": {
+    "best": "O(k · (m · S + S · A))",
+    "average": "O(k · (m · S + S · A))",
+    "worst": "O(k · (m · S + S · A))",
+    "space": "O(S)"
+  },
+  "inputs": [
+    {
+      "id": "classic",
+      "title": "A 3 by 4 world, starting with every arrow pointing left"
+    },
+    {
+      "id": "good-start",
+      "title": "The same world, starting with every arrow pointing up: two rounds suffice"
+    },
+    {
+      "id": "long-way",
+      "title": "A pit on the short way: the arrows learn to go round"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/policy_iteration.py",
+    "cpp": "impl/cpp/topics/game_search/policy_iteration.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/PolicyIteration.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/PolicyIteration.java"
+  }
+}

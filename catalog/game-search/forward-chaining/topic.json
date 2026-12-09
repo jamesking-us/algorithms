@@ -1,0 +1,37 @@
+{
+  "id": "game-search/forward-chaining",
+  "title": "Forward and backward chaining",
+  "module": "M",
+  "tier": 2,
+  "summary": "Derive a goal from facts and if-then rules: forward chaining fires every rule whose premises are known until the goal appears; backward chaining starts from the goal and works down to the facts.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "forward",
+      "title": "Forward from facts A and B: the rules fire until Q is derived"
+    },
+    {
+      "id": "forward-no-proof",
+      "title": "Forward chaining runs out of rules before the goal"
+    },
+    {
+      "id": "backward",
+      "title": "Backward from Q, through a loop, down to the facts"
+    },
+    {
+      "id": "backward-no-proof",
+      "title": "Backward chaining finds no rule that holds"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/forward_chaining.py",
+    "cpp": "impl/cpp/topics/game_search/forward_chaining.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/ForwardChaining.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/ForwardChaining.java"
+  }
+}

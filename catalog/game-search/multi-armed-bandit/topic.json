@@ -1,0 +1,37 @@
+{
+  "id": "game-search/multi-armed-bandit",
+  "title": "Multi-armed bandits (UCB1)",
+  "module": "M",
+  "tier": 2,
+  "summary": "Choose again and again between slot machines whose payout rates are unknown: epsilon-greedy explores at random, UCB1 tries whichever arm could still be best, and regret measures what the exploring cost.",
+  "complexity": {
+    "best": "O(k) per pull",
+    "average": "O(k) per pull",
+    "worst": "O(k) per pull",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "epsilon-greedy",
+      "title": "Epsilon-greedy, exploring one pull in ten"
+    },
+    {
+      "id": "ucb1",
+      "title": "UCB1 on the same four arms: an optimism bonus instead of coin flips"
+    },
+    {
+      "id": "greedy",
+      "title": "Never exploring: the first arm keeps getting pulled"
+    },
+    {
+      "id": "close-arms",
+      "title": "UCB1 on three arms that pay almost the same"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/multi_armed_bandit.py",
+    "cpp": "impl/cpp/topics/game_search/multi_armed_bandit.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/MultiArmedBandit.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/MultiArmedBandit.java"
+  }
+}
