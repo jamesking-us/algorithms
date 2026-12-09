@@ -1,0 +1,37 @@
+{
+  "id": "sorting/msd-radix-sort",
+  "title": "MSD radix sort",
+  "module": "D",
+  "tier": 3,
+  "summary": "Split the values by their leading digit, then sort each group on its own by the next digit, and so on.",
+  "complexity": {
+    "best": "O(n + b)",
+    "average": "O(d(n + b))",
+    "worst": "O(d(n + b))",
+    "space": "O(n + b)"
+  },
+  "inputs": [
+    {
+      "id": "three-digit-8",
+      "title": "Three-digit values"
+    },
+    {
+      "id": "mixed-widths-8",
+      "title": "One to three digits: short values have leading zeros"
+    },
+    {
+      "id": "common-prefix-8",
+      "title": "Same leading digit: one group, split again"
+    },
+    {
+      "id": "repeats-8",
+      "title": "Repeated values: groups that no digit can split"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/sorting/msd_radix_sort.py",
+    "cpp": "impl/cpp/topics/sorting/msd_radix_sort.cpp",
+    "csharp": "impl/csharp/Topics/Sorting/MsdRadixSort.cs",
+    "java": "impl/java/src/main/java/topics/sorting/MsdRadixSort.java"
+  }
+}

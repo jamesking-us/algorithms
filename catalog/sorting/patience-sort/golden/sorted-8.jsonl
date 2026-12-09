@@ -1,0 +1,117 @@
+{"trace": 1, "topic": "sorting/patience-sort", "input": "sorted-8"}
+{"op": "array.new", "id": "a", "values": [10, 20, 30, 40, 50, 60, 70, 80]}
+{"op": "buckets.new", "id": "piles", "count": 8}
+{"op": "note", "text": "Deal: each value goes on the leftmost pile whose top is at least as large, or starts a new pile"}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 0}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 0, "key": 10, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 0, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 1}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 1}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "buckets.read", "id": "piles", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 1, "key": 20, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 1, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 2}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 2}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "buckets.read", "id": "piles", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 2, "key": 30, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 2, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 3}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 3}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "buckets.read", "id": "piles", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "piles", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 3, "key": 40, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 3, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 4}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 4}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "buckets.read", "id": "piles", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "piles", "bucket": 3, "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 4, "key": 50, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 4, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 5}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 5}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "buckets.read", "id": "piles", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "piles", "bucket": 4, "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 5, "key": 60, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 5, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 6}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 6}
+{"op": "array.get", "id": "a", "i": 6}
+{"op": "buckets.read", "id": "piles", "bucket": 3, "i": 0}
+{"op": "buckets.read", "id": "piles", "bucket": 5, "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 6, "key": 70, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 6, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 7}
+{"op": "array.pointer", "id": "a", "name": "next", "i": 7}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "buckets.read", "id": "piles", "bucket": 3, "i": 0}
+{"op": "buckets.read", "id": "piles", "bucket": 5, "i": 0}
+{"op": "buckets.read", "id": "piles", "bucket": 6, "i": 0}
+{"op": "buckets.put", "id": "piles", "bucket": 7, "key": 80, "value": null, "label": null}
+{"op": "array.mark", "id": "a", "i": 7, "state": "visited"}
+{"op": "var", "name": "pile count", "value": 8}
+{"op": "array.pointer", "id": "a", "name": "next", "i": -1}
+{"op": "note", "text": "Piles: 8, the length of the longest increasing subsequence; one is marked"}
+{"op": "array.mark", "id": "a", "i": 7, "state": "path"}
+{"op": "array.mark", "id": "a", "i": 6, "state": "path"}
+{"op": "array.mark", "id": "a", "i": 5, "state": "path"}
+{"op": "array.mark", "id": "a", "i": 4, "state": "path"}
+{"op": "array.mark", "id": "a", "i": 3, "state": "path"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "path"}
+{"op": "array.mark", "id": "a", "i": 1, "state": "path"}
+{"op": "array.mark", "id": "a", "i": 0, "state": "path"}
+{"op": "note", "text": "Merge: the smallest value left is on top of some pile; a priority queue of the tops finds it"}
+{"op": "seq.new", "id": "pile tops", "kind": "priority", "of": null}
+{"op": "buckets.read", "id": "piles", "bucket": 0, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 0, "value": 0, "priority": 10}
+{"op": "buckets.read", "id": "piles", "bucket": 1, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 1, "value": 1, "priority": 20}
+{"op": "buckets.read", "id": "piles", "bucket": 2, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 2, "value": 2, "priority": 30}
+{"op": "buckets.read", "id": "piles", "bucket": 3, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 3, "value": 3, "priority": 40}
+{"op": "buckets.read", "id": "piles", "bucket": 4, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 4, "value": 4, "priority": 50}
+{"op": "buckets.read", "id": "piles", "bucket": 5, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 5, "value": 5, "priority": 60}
+{"op": "buckets.read", "id": "piles", "bucket": 6, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 6, "value": 6, "priority": 70}
+{"op": "buckets.read", "id": "piles", "bucket": 7, "i": 0}
+{"op": "seq.insert", "id": "pile tops", "i": 7, "value": 7, "priority": 80}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 0, "i": 0}
+{"op": "array.set", "id": "a", "i": 0, "value": 10}
+{"op": "array.mark", "id": "a", "i": 0, "state": "done"}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 1, "i": 0}
+{"op": "array.set", "id": "a", "i": 1, "value": 20}
+{"op": "array.mark", "id": "a", "i": 1, "state": "done"}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 2, "i": 0}
+{"op": "array.set", "id": "a", "i": 2, "value": 30}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 3, "i": 0}
+{"op": "array.set", "id": "a", "i": 3, "value": 40}
+{"op": "array.mark", "id": "a", "i": 3, "state": "done"}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 4, "i": 0}
+{"op": "array.set", "id": "a", "i": 4, "value": 50}
+{"op": "array.mark", "id": "a", "i": 4, "state": "done"}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 5, "i": 0}
+{"op": "array.set", "id": "a", "i": 5, "value": 60}
+{"op": "array.mark", "id": "a", "i": 5, "state": "done"}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 6, "i": 0}
+{"op": "array.set", "id": "a", "i": 6, "value": 70}
+{"op": "array.mark", "id": "a", "i": 6, "state": "done"}
+{"op": "seq.pop_front", "id": "pile tops"}
+{"op": "buckets.remove", "id": "piles", "bucket": 7, "i": 0}
+{"op": "array.set", "id": "a", "i": 7, "value": 80}
+{"op": "array.mark", "id": "a", "i": 7, "state": "done"}

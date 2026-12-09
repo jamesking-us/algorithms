@@ -1,0 +1,147 @@
+{"trace": 1, "topic": "sorting/strand-sort", "input": "random-10"}
+{"op": "array.new", "id": "a", "values": [41, 7, 88, 23, 64, 15, 97, 52, 30, 76]}
+{"op": "array.new", "id": "strand", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.extent", "id": "strand", "size": 0, "capacity": 10}
+{"op": "note", "text": "Pull an increasing strand out of the unsorted front of a, then merge it into the sorted back"}
+{"op": "var", "name": "strands", "value": 1}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 0}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "array.set", "id": "strand", "i": 0, "value": 41}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 1}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "array.set", "id": "a", "i": 0, "value": 7}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 2}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "array.set", "id": "strand", "i": 1, "value": 88}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 3}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "array.set", "id": "a", "i": 1, "value": 23}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 4}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.set", "id": "a", "i": 2, "value": 64}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 5}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "array.set", "id": "a", "i": 3, "value": 15}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 6}
+{"op": "array.get", "id": "a", "i": 6}
+{"op": "array.set", "id": "strand", "i": 2, "value": 97}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 7}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "array.set", "id": "a", "i": 4, "value": 52}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 8}
+{"op": "array.get", "id": "a", "i": 8}
+{"op": "array.set", "id": "a", "i": 5, "value": 30}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 9}
+{"op": "array.get", "id": "a", "i": 9}
+{"op": "array.set", "id": "a", "i": 6, "value": 76}
+{"op": "array.pointer", "id": "a", "name": "read", "i": -1}
+{"op": "array.range", "id": "a", "name": "unsorted", "lo": 0, "hi": 6}
+{"op": "array.range", "id": "a", "name": "sorted", "lo": 7, "hi": 9}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.set", "id": "a", "i": 7, "value": 41}
+{"op": "array.get", "id": "strand", "i": 1}
+{"op": "array.set", "id": "a", "i": 8, "value": 88}
+{"op": "array.get", "id": "strand", "i": 2}
+{"op": "array.set", "id": "a", "i": 9, "value": 97}
+{"op": "array.extent", "id": "strand", "size": 0, "capacity": 10}
+{"op": "var", "name": "strands", "value": 2}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 0}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "array.set", "id": "strand", "i": 0, "value": 7}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 1}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "array.set", "id": "strand", "i": 1, "value": 23}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 2}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "array.set", "id": "strand", "i": 2, "value": 64}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 3}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "array.set", "id": "a", "i": 0, "value": 15}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 4}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.set", "id": "a", "i": 1, "value": 52}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 5}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "array.set", "id": "a", "i": 2, "value": 30}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 6}
+{"op": "array.get", "id": "a", "i": 6}
+{"op": "array.set", "id": "strand", "i": 3, "value": 76}
+{"op": "array.pointer", "id": "a", "name": "read", "i": -1}
+{"op": "array.range", "id": "a", "name": "unsorted", "lo": 0, "hi": 2}
+{"op": "array.range", "id": "a", "name": "sorted", "lo": 3, "hi": 9}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "array.set", "id": "a", "i": 3, "value": 7}
+{"op": "array.get", "id": "strand", "i": 1}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "array.set", "id": "a", "i": 4, "value": 23}
+{"op": "array.get", "id": "strand", "i": 2}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "array.set", "id": "a", "i": 5, "value": 41}
+{"op": "array.get", "id": "strand", "i": 2}
+{"op": "array.get", "id": "a", "i": 8}
+{"op": "array.set", "id": "a", "i": 6, "value": 64}
+{"op": "array.get", "id": "strand", "i": 3}
+{"op": "array.get", "id": "a", "i": 8}
+{"op": "array.set", "id": "a", "i": 7, "value": 76}
+{"op": "array.extent", "id": "strand", "size": 0, "capacity": 10}
+{"op": "var", "name": "strands", "value": 3}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 0}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "array.set", "id": "strand", "i": 0, "value": 15}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 1}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "array.set", "id": "strand", "i": 1, "value": 52}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 2}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "array.set", "id": "a", "i": 0, "value": 30}
+{"op": "array.pointer", "id": "a", "name": "read", "i": -1}
+{"op": "array.range", "id": "a", "name": "unsorted", "lo": 0, "hi": 0}
+{"op": "array.range", "id": "a", "name": "sorted", "lo": 1, "hi": 9}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "array.set", "id": "a", "i": 1, "value": 7}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.set", "id": "a", "i": 2, "value": 15}
+{"op": "array.get", "id": "strand", "i": 1}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.set", "id": "a", "i": 3, "value": 23}
+{"op": "array.get", "id": "strand", "i": 1}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "array.set", "id": "a", "i": 4, "value": 41}
+{"op": "array.get", "id": "strand", "i": 1}
+{"op": "array.get", "id": "a", "i": 6}
+{"op": "array.set", "id": "a", "i": 5, "value": 52}
+{"op": "array.extent", "id": "strand", "size": 0, "capacity": 10}
+{"op": "var", "name": "strands", "value": 4}
+{"op": "array.pointer", "id": "a", "name": "read", "i": 0}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "array.set", "id": "strand", "i": 0, "value": 30}
+{"op": "array.pointer", "id": "a", "name": "read", "i": -1}
+{"op": "array.range", "id": "a", "name": "unsorted", "lo": 0, "hi": -1}
+{"op": "array.range", "id": "a", "name": "sorted", "lo": 0, "hi": 9}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "array.set", "id": "a", "i": 0, "value": 7}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "array.set", "id": "a", "i": 1, "value": 15}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "array.set", "id": "a", "i": 2, "value": 23}
+{"op": "array.get", "id": "strand", "i": 0}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.set", "id": "a", "i": 3, "value": 30}
+{"op": "array.extent", "id": "strand", "size": 0, "capacity": 10}
+{"op": "array.mark", "id": "a", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 4, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 5, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 6, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 7, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 8, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 9, "state": "done"}
+{"op": "array.range", "id": "a", "name": "sorted", "lo": 0, "hi": -1}
