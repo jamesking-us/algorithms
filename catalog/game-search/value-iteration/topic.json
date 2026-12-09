@@ -1,0 +1,20 @@
+{
+  "id": "game-search/value-iteration",
+  "title": "Value iteration",
+  "module": "M",
+  "tier": 3,
+  "summary": "Work out how much every cell of a grid world is worth by sweeping one update over all of them until the numbers stop changing; the best move is then towards the most valuable neighbour.",
+  "complexity": {"best": "O(k · S · A)", "average": "O(k · S · A)", "worst": "O(k · S · A)", "space": "O(S)"},
+  "inputs": [
+    {"id": "classic", "title": "A 3 by 4 world: value spreads out from the goal"},
+    {"id": "fading", "title": "Discount 0.5: a reward eight steps away is worth almost nothing"},
+    {"id": "long-way", "title": "A pit on the short way: the best path goes round"},
+    {"id": "sealed-room", "title": "A sealed room and no discount: the values there never settle"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/value_iteration.py",
+    "cpp": "impl/cpp/topics/game_search/value_iteration.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/ValueIteration.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/ValueIteration.java"
+  }
+}

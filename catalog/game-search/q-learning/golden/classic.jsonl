@@ -1,0 +1,189 @@
+{"trace": 1, "topic": "game-search/q-learning", "input": "classic"}
+{"op": "grid.new", "id": "world", "rows": 3, "cols": 4, "walls": [[1, 1]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.new", "id": "q", "rows": 9, "cols": 4, "walls": [], "values": null, "row_labels": ["0,0", "0,1", "0,2", "1,0", "1,2", "2,0", "2,1", "2,2", "2,3"], "col_labels": ["↑", "→", "↓", "←"]}
+{"op": "grid.set", "id": "world", "r": 0, "c": 3, "value": 100}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.set", "id": "world", "r": 1, "c": 3, "value": -100}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 3, "state": "rejected"}
+{"op": "plot.new", "id": "length", "series": ["steps"], "x_label": "episode", "y_label": "steps per episode"}
+{"op": "var", "name": "episode", "value": 1}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "q", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "target", "value": -4}
+{"op": "grid.set", "id": "q", "r": 5, "c": 0, "value": -2}
+{"op": "grid.mark", "id": "q", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "q", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "target", "value": -4}
+{"op": "grid.set", "id": "q", "r": 3, "c": 0, "value": -2}
+{"op": "grid.mark", "id": "q", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "q", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "target", "value": -4}
+{"op": "grid.set", "id": "q", "r": 0, "c": 0, "value": -2}
+{"op": "grid.mark", "id": "q", "r": 0, "c": 0, "state": "idle"}
+{"op": "note", "text": "A random move this time, to explore"}
+{"op": "grid.mark", "id": "q", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 1, "state": "active"}
+{"op": "var", "name": "target", "value": -4}
+{"op": "grid.set", "id": "q", "r": 0, "c": 1, "value": -2}
+{"op": "grid.mark", "id": "q", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "q", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "target", "value": -4}
+{"op": "grid.set", "id": "q", "r": 1, "c": 0, "value": -2}
+{"op": "grid.mark", "id": "q", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "q", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 2, "state": "active"}
+{"op": "var", "name": "target", "value": -4}
+{"op": "grid.set", "id": "q", "r": 1, "c": 1, "value": -2}
+{"op": "grid.mark", "id": "q", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "q", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "target", "value": -4}
+{"op": "grid.set", "id": "q", "r": 2, "c": 0, "value": -2}
+{"op": "grid.mark", "id": "q", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "q", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 2, "state": "idle"}
+{"op": "var", "name": "target", "value": 86}
+{"op": "grid.set", "id": "q", "r": 2, "c": 1, "value": 43}
+{"op": "grid.set", "id": "world", "r": 0, "c": 2, "value": 43}
+{"op": "grid.mark", "id": "q", "r": 2, "c": 1, "state": "idle"}
+{"op": "var", "name": "target", "value": null}
+{"op": "plot.add", "id": "length", "series": "steps", "x": 1, "y": 8.0}
+{"op": "note", "text": "Later episodes repeat exactly these steps. From here on the tables are brought up to date after episodes 2, 4, 8 and so on"}
+{"op": "var", "name": "episode", "value": 2}
+{"op": "grid.set", "id": "q", "r": 2, "c": 1, "value": 65}
+{"op": "grid.set", "id": "world", "r": 0, "c": 2, "value": 65}
+{"op": "grid.set", "id": "q", "r": 4, "c": 0, "value": 17}
+{"op": "grid.set", "id": "world", "r": 1, "c": 2, "value": 17}
+{"op": "grid.set", "id": "q", "r": 5, "c": 1, "value": -2}
+{"op": "grid.set", "id": "q", "r": 6, "c": 0, "value": -2}
+{"op": "grid.set", "id": "q", "r": 6, "c": 1, "value": -2}
+{"op": "grid.set", "id": "q", "r": 7, "c": 0, "value": -2}
+{"op": "plot.add", "id": "length", "series": "steps", "x": 2, "y": 6.0}
+{"op": "var", "name": "episode", "value": 4}
+{"op": "grid.set", "id": "q", "r": 0, "c": 0, "value": -4}
+{"op": "grid.set", "id": "q", "r": 0, "c": 1, "value": -4}
+{"op": "grid.set", "id": "q", "r": 0, "c": 2, "value": -5}
+{"op": "grid.set", "id": "q", "r": 0, "c": 3, "value": -4}
+{"op": "grid.set", "id": "world", "r": 0, "c": 0, "value": -4}
+{"op": "grid.set", "id": "q", "r": 1, "c": 0, "value": -4}
+{"op": "grid.set", "id": "q", "r": 1, "c": 1, "value": 26}
+{"op": "grid.set", "id": "q", "r": 1, "c": 2, "value": -2}
+{"op": "grid.set", "id": "q", "r": 1, "c": 3, "value": -3}
+{"op": "grid.set", "id": "world", "r": 0, "c": 1, "value": 26}
+{"op": "grid.set", "id": "q", "r": 2, "c": 1, "value": 75}
+{"op": "grid.set", "id": "q", "r": 2, "c": 2, "value": 6}
+{"op": "grid.set", "id": "world", "r": 0, "c": 2, "value": 75}
+{"op": "grid.set", "id": "q", "r": 3, "c": 0, "value": -4}
+{"op": "grid.set", "id": "q", "r": 3, "c": 1, "value": -4}
+{"op": "grid.set", "id": "q", "r": 3, "c": 2, "value": -5}
+{"op": "grid.set", "id": "q", "r": 3, "c": 3, "value": -4}
+{"op": "grid.set", "id": "world", "r": 1, "c": 0, "value": -4}
+{"op": "grid.set", "id": "q", "r": 4, "c": 0, "value": 36}
+{"op": "grid.set", "id": "world", "r": 1, "c": 2, "value": 36}
+{"op": "grid.set", "id": "q", "r": 5, "c": 0, "value": -5}
+{"op": "grid.set", "id": "q", "r": 5, "c": 1, "value": -4}
+{"op": "grid.set", "id": "q", "r": 5, "c": 2, "value": -4}
+{"op": "grid.set", "id": "q", "r": 5, "c": 3, "value": -4}
+{"op": "grid.set", "id": "world", "r": 2, "c": 0, "value": -4}
+{"op": "grid.set", "id": "q", "r": 6, "c": 0, "value": -4}
+{"op": "grid.set", "id": "q", "r": 6, "c": 1, "value": -3}
+{"op": "grid.set", "id": "q", "r": 6, "c": 2, "value": -2}
+{"op": "grid.set", "id": "q", "r": 6, "c": 3, "value": -3}
+{"op": "grid.set", "id": "world", "r": 2, "c": 1, "value": -2}
+{"op": "grid.set", "id": "q", "r": 7, "c": 1, "value": -2}
+{"op": "grid.set", "id": "q", "r": 8, "c": 0, "value": -47}
+{"op": "plot.add", "id": "length", "series": "steps", "x": 4, "y": 19.0}
+{"op": "var", "name": "episode", "value": 8}
+{"op": "grid.set", "id": "q", "r": 0, "c": 0, "value": -6}
+{"op": "grid.set", "id": "q", "r": 0, "c": 1, "value": 23}
+{"op": "grid.set", "id": "q", "r": 0, "c": 2, "value": -6}
+{"op": "grid.set", "id": "q", "r": 0, "c": 3, "value": -6}
+{"op": "grid.set", "id": "world", "r": 0, "c": 0, "value": 23}
+{"op": "grid.set", "id": "q", "r": 1, "c": 1, "value": 60}
+{"op": "grid.set", "id": "world", "r": 0, "c": 1, "value": 60}
+{"op": "grid.set", "id": "q", "r": 2, "c": 1, "value": 85}
+{"op": "grid.set", "id": "world", "r": 0, "c": 2, "value": 85}
+{"op": "grid.set", "id": "q", "r": 3, "c": 0, "value": -2}
+{"op": "grid.set", "id": "q", "r": 3, "c": 1, "value": -7}
+{"op": "grid.set", "id": "q", "r": 3, "c": 2, "value": -7}
+{"op": "grid.set", "id": "q", "r": 3, "c": 3, "value": -7}
+{"op": "grid.set", "id": "world", "r": 1, "c": 0, "value": -2}
+{"op": "grid.set", "id": "q", "r": 4, "c": 0, "value": 60}
+{"op": "grid.set", "id": "world", "r": 1, "c": 2, "value": 60}
+{"op": "grid.set", "id": "q", "r": 5, "c": 0, "value": -8}
+{"op": "grid.set", "id": "q", "r": 5, "c": 1, "value": -8}
+{"op": "grid.set", "id": "q", "r": 5, "c": 2, "value": -9}
+{"op": "grid.set", "id": "q", "r": 5, "c": 3, "value": -9}
+{"op": "grid.set", "id": "world", "r": 2, "c": 0, "value": -8}
+{"op": "grid.set", "id": "q", "r": 6, "c": 0, "value": -6}
+{"op": "grid.set", "id": "q", "r": 6, "c": 1, "value": 1}
+{"op": "grid.set", "id": "q", "r": 6, "c": 2, "value": -6}
+{"op": "grid.set", "id": "q", "r": 6, "c": 3, "value": -7}
+{"op": "grid.set", "id": "world", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "q", "r": 7, "c": 0, "value": 27}
+{"op": "grid.set", "id": "q", "r": 7, "c": 2, "value": -4}
+{"op": "grid.set", "id": "q", "r": 7, "c": 3, "value": -6}
+{"op": "grid.set", "id": "world", "r": 2, "c": 2, "value": 27}
+{"op": "plot.add", "id": "length", "series": "steps", "x": 8, "y": 12.25}
+{"op": "var", "name": "episode", "value": 16}
+{"op": "grid.set", "id": "q", "r": 2, "c": 1, "value": 86}
+{"op": "grid.set", "id": "world", "r": 0, "c": 2, "value": 86}
+{"op": "grid.set", "id": "q", "r": 4, "c": 0, "value": 73}
+{"op": "grid.set", "id": "q", "r": 4, "c": 1, "value": -47}
+{"op": "grid.set", "id": "q", "r": 4, "c": 2, "value": 22}
+{"op": "grid.set", "id": "world", "r": 1, "c": 2, "value": 73}
+{"op": "grid.set", "id": "q", "r": 5, "c": 1, "value": 36}
+{"op": "grid.set", "id": "q", "r": 5, "c": 2, "value": -10}
+{"op": "grid.set", "id": "q", "r": 5, "c": 3, "value": 6}
+{"op": "grid.set", "id": "world", "r": 2, "c": 0, "value": 36}
+{"op": "grid.set", "id": "q", "r": 6, "c": 1, "value": 50}
+{"op": "grid.set", "id": "world", "r": 2, "c": 1, "value": 50}
+{"op": "grid.set", "id": "q", "r": 7, "c": 0, "value": 61}
+{"op": "grid.set", "id": "q", "r": 7, "c": 1, "value": 5}
+{"op": "grid.set", "id": "q", "r": 7, "c": 2, "value": 8}
+{"op": "grid.set", "id": "world", "r": 2, "c": 2, "value": 61}
+{"op": "grid.set", "id": "q", "r": 8, "c": 1, "value": -2}
+{"op": "grid.set", "id": "q", "r": 8, "c": 2, "value": -2}
+{"op": "grid.set", "id": "q", "r": 8, "c": 3, "value": 34}
+{"op": "grid.set", "id": "world", "r": 2, "c": 3, "value": 34}
+{"op": "plot.add", "id": "length", "series": "steps", "x": 16, "y": 6.25}
+{"op": "var", "name": "episode", "value": 32}
+{"op": "grid.set", "id": "q", "r": 5, "c": 1, "value": 43}
+{"op": "grid.set", "id": "q", "r": 5, "c": 3, "value": 20}
+{"op": "grid.set", "id": "world", "r": 2, "c": 0, "value": 43}
+{"op": "grid.set", "id": "q", "r": 6, "c": 1, "value": 52}
+{"op": "grid.set", "id": "world", "r": 2, "c": 1, "value": 52}
+{"op": "grid.set", "id": "q", "r": 7, "c": 0, "value": 62}
+{"op": "grid.set", "id": "q", "r": 7, "c": 2, "value": 41}
+{"op": "grid.set", "id": "q", "r": 7, "c": 3, "value": 19}
+{"op": "grid.set", "id": "world", "r": 2, "c": 2, "value": 62}
+{"op": "plot.add", "id": "length", "series": "steps", "x": 32, "y": 5.3125}
+{"op": "var", "name": "episode", "value": 64}
+{"op": "grid.set", "id": "q", "r": 1, "c": 1, "value": 67}
+{"op": "grid.set", "id": "world", "r": 0, "c": 1, "value": 67}
+{"op": "grid.set", "id": "q", "r": 2, "c": 2, "value": 55}
+{"op": "grid.set", "id": "q", "r": 2, "c": 3, "value": 25}
+{"op": "grid.set", "id": "q", "r": 4, "c": 2, "value": 37}
+{"op": "grid.set", "id": "q", "r": 6, "c": 2, "value": 18}
+{"op": "grid.set", "id": "q", "r": 6, "c": 3, "value": 24}
+{"op": "grid.set", "id": "q", "r": 7, "c": 1, "value": 36}
+{"op": "grid.set", "id": "q", "r": 7, "c": 2, "value": 49}
+{"op": "grid.set", "id": "q", "r": 8, "c": 3, "value": 51}
+{"op": "grid.set", "id": "world", "r": 2, "c": 3, "value": 51}
+{"op": "plot.add", "id": "length", "series": "steps", "x": 64, "y": 5.78125}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "q", "r": 5, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "q", "r": 6, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "q", "r": 7, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "q", "r": 4, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "q", "r": 2, "c": 1, "state": "path"}
+{"op": "note", "text": "The best known moves from the start reach the goal in 5 steps"}

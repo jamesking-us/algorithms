@@ -1,0 +1,20 @@
+{
+  "id": "game-search/monte-carlo-tree-search",
+  "title": "Monte Carlo tree search",
+  "module": "M",
+  "tier": 3,
+  "summary": "Choose a move without an evaluation function: grow a tree of the moves tried so far, judge each new position by one random game, and spend the next tries where the results look best or the evidence is thinnest.",
+  "complexity": {"best": "O(n · d)", "average": "O(n · d)", "worst": "O(n · d)", "space": "O(n)"},
+  "inputs": [
+    {"id": "five-stones", "title": "Five stones: the search settles on the winning move"},
+    {"id": "ten-iterations", "title": "Ten iterations: too few games, and the wrong move"},
+    {"id": "no-exploration", "title": "No exploration bonus: stuck on the first move that won"},
+    {"id": "four-stones", "title": "Four stones: every move loses, and the visits stay spread out"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/monte_carlo_tree_search.py",
+    "cpp": "impl/cpp/topics/game_search/monte_carlo_tree_search.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/MonteCarloTreeSearch.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/MonteCarloTreeSearch.java"
+  }
+}

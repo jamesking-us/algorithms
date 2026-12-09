@@ -1,0 +1,256 @@
+{"trace": 1, "topic": "game-search/monte-carlo-tree-search", "input": "no-exploration"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 5, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "0/0"}
+{"op": "var", "name": "iteration", "value": 1}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 4, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "1", "to": 1}
+{"op": "note", "text": "A random game from here (4 left): B takes 2, A takes 1, B takes 1 and wins"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "0/1"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "1/1"}
+{"op": "var", "name": "iteration", "value": 2}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 3, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "2", "to": 2}
+{"op": "note", "text": "A random game from here (3 left): B takes 1, A takes 2 and wins"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "1/1"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "1/2"}
+{"op": "var", "name": "iteration", "value": 3}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 2, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "3", "to": 3}
+{"op": "note", "text": "A random game from here (2 left): B takes 2 and wins"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "0/1"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "2/3"}
+{"op": "var", "name": "iteration", "value": 4}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "score of taking 1", "value": 0.0}
+{"op": "var", "name": "score of taking 2", "value": 1.0}
+{"op": "var", "name": "score of taking 3", "value": 0.0}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "var", "name": "score of taking 1", "value": null}
+{"op": "var", "name": "score of taking 2", "value": null}
+{"op": "var", "name": "score of taking 3", "value": null}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 2, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "1", "to": 4}
+{"op": "note", "text": "A random game from here (2 left): A takes 1, B takes 1 and wins"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "1/1"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "1/2"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "3/4"}
+{"op": "var", "name": "iteration", "value": 5}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "score of taking 1", "value": 0.0}
+{"op": "var", "name": "score of taking 2", "value": 0.5}
+{"op": "var", "name": "score of taking 3", "value": 0.0}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "var", "name": "score of taking 1", "value": null}
+{"op": "var", "name": "score of taking 2", "value": null}
+{"op": "var", "name": "score of taking 3", "value": null}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 1, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "2", "to": 5}
+{"op": "note", "text": "A random game from here (1 left): A takes 1 and wins"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "0/1"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "2/3"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "3/5"}
+{"op": "var", "name": "iteration", "value": 6}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "score of taking 1", "value": 0.0}
+{"op": "var", "name": "score of taking 2", "value": 0.6666666666666666}
+{"op": "var", "name": "score of taking 3", "value": 0.0}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "var", "name": "score of taking 1", "value": null}
+{"op": "var", "name": "score of taking 2", "value": null}
+{"op": "var", "name": "score of taking 3", "value": null}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "3", "to": 6}
+{"op": "note", "text": "The game is over here: B took the last stone and wins"}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "1/1"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "2/4"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "4/6"}
+{"op": "note", "text": "Later iterations repeat these four steps. From here on only the new node and the counts that change are shown"}
+{"op": "var", "name": "iteration", "value": 7}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 1, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "1", "to": 7}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "0/1"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "2/2"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "2/5"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "5/7"}
+{"op": "var", "name": "iteration", "value": 8}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "2", "to": 8}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "1/1"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "2/3"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/6"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "5/8"}
+{"op": "var", "name": "iteration", "value": 9}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "2/2"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/7"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "6/9"}
+{"op": "var", "name": "iteration", "value": 10}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "3/3"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/8"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "7/10"}
+{"op": "var", "name": "iteration", "value": 11}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "4/4"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/9"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "8/11"}
+{"op": "var", "name": "iteration", "value": 12}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "5/5"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/10"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "9/12"}
+{"op": "var", "name": "iteration", "value": 13}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "6/6"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/11"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "10/13"}
+{"op": "var", "name": "iteration", "value": 14}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "7/7"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/12"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "11/14"}
+{"op": "var", "name": "iteration", "value": 15}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "8/8"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/13"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "12/15"}
+{"op": "var", "name": "iteration", "value": 16}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "9/9"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/14"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "13/16"}
+{"op": "var", "name": "iteration", "value": 17}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "10/10"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/15"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "14/17"}
+{"op": "var", "name": "iteration", "value": 18}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "11/11"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/16"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "15/18"}
+{"op": "var", "name": "iteration", "value": 19}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "12/12"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/17"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "16/19"}
+{"op": "var", "name": "iteration", "value": 20}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "13/13"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/18"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "17/20"}
+{"op": "var", "name": "iteration", "value": 21}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "14/14"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/19"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "18/21"}
+{"op": "var", "name": "iteration", "value": 22}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "15/15"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/20"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "19/22"}
+{"op": "var", "name": "iteration", "value": 23}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "16/16"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/21"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "20/23"}
+{"op": "var", "name": "iteration", "value": 24}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "17/17"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/22"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "21/24"}
+{"op": "var", "name": "iteration", "value": 25}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "18/18"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/23"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "22/25"}
+{"op": "var", "name": "iteration", "value": 26}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "19/19"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/24"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "23/26"}
+{"op": "var", "name": "iteration", "value": 27}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "20/20"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/25"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "24/27"}
+{"op": "var", "name": "iteration", "value": 28}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "21/21"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/26"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "25/28"}
+{"op": "var", "name": "iteration", "value": 29}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "22/22"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/27"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "26/29"}
+{"op": "var", "name": "iteration", "value": 30}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "23/23"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/28"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "27/30"}
+{"op": "var", "name": "iteration", "value": 31}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "24/24"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/29"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "28/31"}
+{"op": "var", "name": "iteration", "value": 32}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "25/25"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/30"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "29/32"}
+{"op": "var", "name": "iteration", "value": 33}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "26/26"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/31"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "30/33"}
+{"op": "var", "name": "iteration", "value": 34}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "27/27"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/32"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "31/34"}
+{"op": "var", "name": "iteration", "value": 35}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "28/28"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/33"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "32/35"}
+{"op": "var", "name": "iteration", "value": 36}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "29/29"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/34"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "33/36"}
+{"op": "var", "name": "iteration", "value": 37}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "30/30"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/35"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "34/37"}
+{"op": "var", "name": "iteration", "value": 38}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "31/31"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/36"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "35/38"}
+{"op": "var", "name": "iteration", "value": 39}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "32/32"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/37"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "36/39"}
+{"op": "var", "name": "iteration", "value": 40}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "33/33"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/38"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "37/40"}
+{"op": "var", "name": "iteration", "value": 41}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "34/34"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/39"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "38/41"}
+{"op": "var", "name": "iteration", "value": 42}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "35/35"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/40"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "39/42"}
+{"op": "var", "name": "iteration", "value": 43}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "36/36"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/41"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "40/43"}
+{"op": "var", "name": "iteration", "value": 44}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "37/37"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/42"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "41/44"}
+{"op": "var", "name": "iteration", "value": 45}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "38/38"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/43"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "42/45"}
+{"op": "var", "name": "iteration", "value": 46}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "39/39"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/44"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "43/46"}
+{"op": "var", "name": "iteration", "value": 47}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "40/40"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/45"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "44/47"}
+{"op": "var", "name": "iteration", "value": 48}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "41/41"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/46"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "45/48"}
+{"op": "var", "name": "iteration", "value": 49}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "42/42"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/47"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "46/49"}
+{"op": "var", "name": "iteration", "value": 50}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "43/43"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3/48"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "47/50"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "path"}
+{"op": "note", "text": "The search chooses to take 2: 48 of the 50 games started with that move, and A won 3 of them"}

@@ -1,0 +1,90 @@
+{"trace": 1, "topic": "game-search/value-iteration", "input": "classic"}
+{"op": "grid.new", "id": "world", "rows": 3, "cols": 4, "walls": [[1, 1]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "plot.new", "id": "change", "series": ["largest change"], "x_label": "sweep", "y_label": "largest change"}
+{"op": "grid.set", "id": "world", "r": 0, "c": 3, "value": 100}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.set", "id": "world", "r": 1, "c": 3, "value": -100}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 1}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 0}
+{"op": "grid.set", "id": "world", "r": 0, "c": 0, "value": -4}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 2}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 0}
+{"op": "grid.set", "id": "world", "r": 0, "c": 1, "value": -4}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 3}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 2}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 1}
+{"op": "grid.set", "id": "world", "r": 0, "c": 2, "value": 86}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 0}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 0}
+{"op": "grid.set", "id": "world", "r": 1, "c": 0, "value": -4}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 2}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 3}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 2}
+{"op": "grid.set", "id": "world", "r": 1, "c": 2, "value": 73}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 0}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 1}
+{"op": "grid.set", "id": "world", "r": 2, "c": 0, "value": -4}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 2}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 0}
+{"op": "grid.set", "id": "world", "r": 2, "c": 1, "value": -4}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 2}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 3}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 1}
+{"op": "grid.set", "id": "world", "r": 2, "c": 2, "value": 62}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 3, "state": "active"}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 3}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 2}
+{"op": "grid.set", "id": "world", "r": 2, "c": 3, "value": 52}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 3, "state": "idle"}
+{"op": "var", "name": "sweep", "value": 1}
+{"op": "plot.add", "id": "change", "series": "largest change", "x": 1, "y": 0.86}
+{"op": "note", "text": "Later sweeps repeat exactly these steps. From here on only the result of each sweep is shown"}
+{"op": "grid.set", "id": "world", "r": 0, "c": 0, "value": -8}
+{"op": "grid.set", "id": "world", "r": 0, "c": 1, "value": 73}
+{"op": "grid.set", "id": "world", "r": 1, "c": 0, "value": -8}
+{"op": "grid.set", "id": "world", "r": 2, "c": 0, "value": -8}
+{"op": "grid.set", "id": "world", "r": 2, "c": 1, "value": 52}
+{"op": "var", "name": "sweep", "value": 2}
+{"op": "plot.add", "id": "change", "series": "largest change", "x": 2, "y": 0.774}
+{"op": "grid.set", "id": "world", "r": 0, "c": 0, "value": 62}
+{"op": "grid.set", "id": "world", "r": 1, "c": 0, "value": 52}
+{"op": "grid.set", "id": "world", "r": 2, "c": 0, "value": 43}
+{"op": "var", "name": "sweep", "value": 3}
+{"op": "plot.add", "id": "change", "series": "largest change", "x": 3, "y": 0.6965999999999999}
+{"op": "var", "name": "sweep", "value": 4}
+{"op": "plot.add", "id": "change", "series": "largest change", "x": 4, "y": 0.0}
+{"op": "note", "text": "The largest change is below the tolerance: the values have settled after 4 sweeps"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "path"}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 0}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 1}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 0, "state": "path"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 0}
+{"op": "grid.inspect", "id": "world", "r": 2, "c": 0}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 1}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 0}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 2}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 3}
+{"op": "grid.inspect", "id": "world", "r": 1, "c": 2}
+{"op": "grid.inspect", "id": "world", "r": 0, "c": 1}
+{"op": "note", "text": "The best moves from the start reach the goal in 5 steps"}

@@ -1,0 +1,192 @@
+{"trace": 1, "topic": "game-search/alpha-beta-pruning", "input": "textbook"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 0, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "max"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "0", "to": 1}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "min"}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "0", "to": 2}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "max"}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 3, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "0", "to": 3}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 5, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "1", "to": 4}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "1", "to": 5}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "max"}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 6, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "0", "to": 6}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 9, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "1", "to": 7}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "1", "to": 8}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "min"}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "0", "to": 9}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "max"}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 1, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "0", "to": 10}
+{"op": "nodes.add", "id": "tree", "node": 11, "value": 2, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "1", "to": 11}
+{"op": "nodes.add", "id": "tree", "node": 12, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 8, "field": "1", "to": 12}
+{"op": "nodes.note", "id": "tree", "node": 12, "text": "max"}
+{"op": "nodes.add", "id": "tree", "node": 13, "value": 4, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "0", "to": 13}
+{"op": "nodes.add", "id": "tree", "node": 14, "value": 3, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 12, "field": "1", "to": 14}
+{"op": "nodes.add", "id": "tree", "node": 15, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "2", "to": 15}
+{"op": "nodes.note", "id": "tree", "node": 15, "text": "min"}
+{"op": "nodes.add", "id": "tree", "node": 16, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 15, "field": "0", "to": 16}
+{"op": "nodes.note", "id": "tree", "node": 16, "text": "max"}
+{"op": "nodes.add", "id": "tree", "node": 17, "value": 7, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 16, "field": "0", "to": 17}
+{"op": "nodes.add", "id": "tree", "node": 18, "value": 4, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 16, "field": "1", "to": 18}
+{"op": "nodes.add", "id": "tree", "node": 19, "value": 0, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 15, "field": "1", "to": 19}
+{"op": "nodes.note", "id": "tree", "node": 19, "text": "max"}
+{"op": "nodes.add", "id": "tree", "node": 20, "value": 8, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 19, "field": "0", "to": 20}
+{"op": "nodes.add", "id": "tree", "node": 21, "value": 2, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 19, "field": "1", "to": 21}
+{"op": "call", "name": "alphabeta", "args": {"turn": "max", "alpha": "-∞", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "α=-∞ β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "-∞", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "α=-∞ β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "max", "alpha": "-∞", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "α=-∞ β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "-∞", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "var", "name": "leaves evaluated", "value": 1}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 3}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "α=3 β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "3", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "var", "name": "leaves evaluated", "value": 2}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 2, "value": 5}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "α=5 β=+∞"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": ""}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 1, "value": 5}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "α=-∞ β=5"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "max", "alpha": "-∞", "beta": "5"}}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "α=-∞ β=5"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "-∞", "beta": "5"}}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "var", "name": "leaves evaluated", "value": 3}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 5, "value": 6}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "α=6 β=5"}
+{"op": "note", "text": "beta 5 ≤ alpha 6: Min already has a choice at least as good higher up and will not let play come here. The moves not yet tried are pruned"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "rejected"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "≥6"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": ""}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 5}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "α=5 β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "5", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "α=5 β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "max", "alpha": "5", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "α=5 β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "5", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 10, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 10}
+{"op": "var", "name": "leaves evaluated", "value": 4}
+{"op": "nodes.mark", "id": "tree", "node": 10, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 9, "value": 1}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "5", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 11, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 11}
+{"op": "var", "name": "leaves evaluated", "value": 5}
+{"op": "nodes.mark", "id": "tree", "node": 11, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 9, "value": 2}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "≤2"}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 8, "value": 2}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "α=5 β=2"}
+{"op": "note", "text": "beta 2 ≤ alpha 5: Max already has a choice at least as good higher up and will not let play come here. The moves not yet tried are pruned"}
+{"op": "nodes.mark", "id": "tree", "node": 12, "state": "rejected"}
+{"op": "nodes.mark", "id": "tree", "node": 13, "state": "rejected"}
+{"op": "nodes.mark", "id": "tree", "node": 14, "state": "rejected"}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "≤2"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "5", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 15, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 15, "text": "α=5 β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "max", "alpha": "5", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 16, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 16, "text": "α=5 β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "5", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 17, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 17}
+{"op": "var", "name": "leaves evaluated", "value": 6}
+{"op": "nodes.mark", "id": "tree", "node": 17, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 16, "value": 7}
+{"op": "nodes.note", "id": "tree", "node": 16, "text": "α=7 β=+∞"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "7", "beta": "+∞"}}
+{"op": "nodes.mark", "id": "tree", "node": 18, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 18}
+{"op": "var", "name": "leaves evaluated", "value": 7}
+{"op": "nodes.mark", "id": "tree", "node": 18, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.note", "id": "tree", "node": 16, "text": ""}
+{"op": "nodes.mark", "id": "tree", "node": 16, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 15, "value": 7}
+{"op": "nodes.note", "id": "tree", "node": 15, "text": "α=5 β=7"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "max", "alpha": "5", "beta": "7"}}
+{"op": "nodes.mark", "id": "tree", "node": 19, "state": "active"}
+{"op": "nodes.note", "id": "tree", "node": 19, "text": "α=5 β=7"}
+{"op": "call", "name": "alphabeta", "args": {"turn": "min", "alpha": "5", "beta": "7"}}
+{"op": "nodes.mark", "id": "tree", "node": 20, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 20}
+{"op": "var", "name": "leaves evaluated", "value": 8}
+{"op": "nodes.mark", "id": "tree", "node": 20, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 19, "value": 8}
+{"op": "nodes.note", "id": "tree", "node": 19, "text": "α=8 β=7"}
+{"op": "note", "text": "beta 7 ≤ alpha 8: Min already has a choice at least as good higher up and will not let play come here. The moves not yet tried are pruned"}
+{"op": "nodes.mark", "id": "tree", "node": 21, "state": "rejected"}
+{"op": "nodes.note", "id": "tree", "node": 19, "text": "≥8"}
+{"op": "nodes.mark", "id": "tree", "node": 19, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.note", "id": "tree", "node": 15, "text": ""}
+{"op": "nodes.mark", "id": "tree", "node": 15, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.value", "id": "tree", "node": 0, "value": 7}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "α=7 β=+∞"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": ""}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 15, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 16, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 17, "state": "path"}
+{"op": "note", "text": "Max should play move 3 for a score of 7. Alpha-beta looked at 8 of the 12 leaves; minimax looks at all 12 and gives the same answer"}

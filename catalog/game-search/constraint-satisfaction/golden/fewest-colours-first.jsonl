@@ -1,0 +1,65 @@
+{"trace": 1, "topic": "game-search/constraint-satisfaction", "input": "fewest-colours-first"}
+{"op": "graph.new", "id": "map", "directed": false, "nodes": [{"label": "WA", "x": 0.12, "y": 0.42}, {"label": "NT", "x": 0.4, "y": 0.16}, {"label": "NSW", "x": 0.8, "y": 0.56}, {"label": "T", "x": 0.84, "y": 0.9}, {"label": "V", "x": 0.62, "y": 0.8}, {"label": "SA", "x": 0.44, "y": 0.54}, {"label": "Q", "x": 0.72, "y": 0.22}], "edges": [[0, 1, 1], [0, 5, 1], [1, 5, 1], [1, 6, 1], [5, 6, 1], [5, 2, 1], [5, 4, 1], [6, 2, 1], [2, 4, 1]]}
+{"op": "grid.new", "id": "domains", "rows": 7, "cols": 3, "walls": [], "values": null, "row_labels": ["WA", "NT", "NSW", "T", "V", "SA", "Q"], "col_labels": ["1", "2", "3"]}
+{"op": "var", "name": "backtracks", "value": 0}
+{"op": "call", "name": "assign", "args": {"region": "WA"}}
+{"op": "graph.node", "id": "map", "node": 0, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 0, "value": 1}
+{"op": "graph.node", "id": "map", "node": 0, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 1}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 5}
+{"op": "grid.mark", "id": "domains", "r": 5, "c": 0, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "NT"}}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 1, "value": 2}
+{"op": "graph.node", "id": "map", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 5}
+{"op": "grid.mark", "id": "domains", "r": 5, "c": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 6}
+{"op": "grid.mark", "id": "domains", "r": 6, "c": 1, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "SA"}}
+{"op": "graph.node", "id": "map", "node": 5, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 5, "c": 2, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 5, "value": 3}
+{"op": "graph.node", "id": "map", "node": 5, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 5, "v": 6}
+{"op": "grid.mark", "id": "domains", "r": 6, "c": 2, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 5, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 5, "v": 4}
+{"op": "grid.mark", "id": "domains", "r": 4, "c": 2, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "Q"}}
+{"op": "graph.node", "id": "map", "node": 6, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 6, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 6, "value": 1}
+{"op": "graph.node", "id": "map", "node": 6, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 6, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "NSW"}}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 2, "value": 2}
+{"op": "graph.node", "id": "map", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 2, "v": 4}
+{"op": "grid.mark", "id": "domains", "r": 4, "c": 1, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "V"}}
+{"op": "graph.node", "id": "map", "node": 4, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 4, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 4, "value": 1}
+{"op": "graph.node", "id": "map", "node": 4, "state": "done"}
+{"op": "call", "name": "assign", "args": {"region": "T"}}
+{"op": "graph.node", "id": "map", "node": 3, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 3, "value": 1}
+{"op": "graph.node", "id": "map", "node": 3, "state": "done"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "note", "text": "Every region has a colour, and no border has the same colour on both sides"}
