@@ -1,0 +1,265 @@
+{"trace": 1, "topic": "strings/lzw-compression", "input": "to-be"}
+{"op": "legend", "state": "visited", "name": "Learned"}
+{"op": "text.new", "id": "input", "text": "TOBEORNOTTOBEORTOBEORNOT"}
+{"op": "nodes.new", "id": "dictionary", "layout": "tree"}
+{"op": "nodes.add", "id": "dictionary", "node": 0, "value": -1, "label": "·"}
+{"op": "nodes.add", "id": "dictionary", "node": 1, "value": 0, "label": "B"}
+{"op": "nodes.note", "id": "dictionary", "node": 1, "text": "0"}
+{"op": "nodes.link", "id": "dictionary", "node": 0, "field": "B", "to": 1}
+{"op": "nodes.add", "id": "dictionary", "node": 2, "value": 1, "label": "E"}
+{"op": "nodes.note", "id": "dictionary", "node": 2, "text": "1"}
+{"op": "nodes.link", "id": "dictionary", "node": 0, "field": "E", "to": 2}
+{"op": "nodes.add", "id": "dictionary", "node": 3, "value": 2, "label": "N"}
+{"op": "nodes.note", "id": "dictionary", "node": 3, "text": "2"}
+{"op": "nodes.link", "id": "dictionary", "node": 0, "field": "N", "to": 3}
+{"op": "nodes.add", "id": "dictionary", "node": 4, "value": 3, "label": "O"}
+{"op": "nodes.note", "id": "dictionary", "node": 4, "text": "3"}
+{"op": "nodes.link", "id": "dictionary", "node": 0, "field": "O", "to": 4}
+{"op": "nodes.add", "id": "dictionary", "node": 5, "value": 4, "label": "R"}
+{"op": "nodes.note", "id": "dictionary", "node": 5, "text": "4"}
+{"op": "nodes.link", "id": "dictionary", "node": 0, "field": "R", "to": 5}
+{"op": "nodes.add", "id": "dictionary", "node": 6, "value": 5, "label": "T"}
+{"op": "nodes.note", "id": "dictionary", "node": 6, "text": "5"}
+{"op": "nodes.link", "id": "dictionary", "node": 0, "field": "T", "to": 6}
+{"op": "seq.new", "id": "output", "kind": "list", "of": null}
+{"op": "text.get", "id": "input", "i": 0}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 6}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 0, "hi": 0}
+{"op": "text.get", "id": "input", "i": 1}
+{"op": "nodes.read", "id": "dictionary", "node": 6}
+{"op": "seq.push_back", "id": "output", "value": 5}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 0}
+{"op": "nodes.add", "id": "dictionary", "node": 7, "value": 6, "label": "TO"}
+{"op": "nodes.note", "id": "dictionary", "node": 7, "text": "6"}
+{"op": "nodes.link", "id": "dictionary", "node": 6, "field": "O", "to": 7}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 4}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 1, "hi": 1}
+{"op": "text.get", "id": "input", "i": 2}
+{"op": "nodes.read", "id": "dictionary", "node": 4}
+{"op": "seq.push_back", "id": "output", "value": 3}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 1}
+{"op": "nodes.add", "id": "dictionary", "node": 8, "value": 7, "label": "OB"}
+{"op": "nodes.note", "id": "dictionary", "node": 8, "text": "7"}
+{"op": "nodes.link", "id": "dictionary", "node": 4, "field": "B", "to": 8}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 1}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 2, "hi": 2}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "nodes.read", "id": "dictionary", "node": 1}
+{"op": "seq.push_back", "id": "output", "value": 0}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 2}
+{"op": "nodes.add", "id": "dictionary", "node": 9, "value": 8, "label": "BE"}
+{"op": "nodes.note", "id": "dictionary", "node": 9, "text": "8"}
+{"op": "nodes.link", "id": "dictionary", "node": 1, "field": "E", "to": 9}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 2}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 3, "hi": 3}
+{"op": "text.get", "id": "input", "i": 4}
+{"op": "nodes.read", "id": "dictionary", "node": 2}
+{"op": "seq.push_back", "id": "output", "value": 1}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 3}
+{"op": "nodes.add", "id": "dictionary", "node": 10, "value": 9, "label": "EO"}
+{"op": "nodes.note", "id": "dictionary", "node": 10, "text": "9"}
+{"op": "nodes.link", "id": "dictionary", "node": 2, "field": "O", "to": 10}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 4}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 4, "hi": 4}
+{"op": "text.get", "id": "input", "i": 5}
+{"op": "nodes.read", "id": "dictionary", "node": 4}
+{"op": "seq.push_back", "id": "output", "value": 3}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 4}
+{"op": "nodes.add", "id": "dictionary", "node": 11, "value": 10, "label": "OR"}
+{"op": "nodes.note", "id": "dictionary", "node": 11, "text": "10"}
+{"op": "nodes.link", "id": "dictionary", "node": 4, "field": "R", "to": 11}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 5}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 5, "hi": 5}
+{"op": "text.get", "id": "input", "i": 6}
+{"op": "nodes.read", "id": "dictionary", "node": 5}
+{"op": "seq.push_back", "id": "output", "value": 4}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 5}
+{"op": "nodes.add", "id": "dictionary", "node": 12, "value": 11, "label": "RN"}
+{"op": "nodes.note", "id": "dictionary", "node": 12, "text": "11"}
+{"op": "nodes.link", "id": "dictionary", "node": 5, "field": "N", "to": 12}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 3}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 6, "hi": 6}
+{"op": "text.get", "id": "input", "i": 7}
+{"op": "nodes.read", "id": "dictionary", "node": 3}
+{"op": "seq.push_back", "id": "output", "value": 2}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 6}
+{"op": "nodes.add", "id": "dictionary", "node": 13, "value": 12, "label": "NO"}
+{"op": "nodes.note", "id": "dictionary", "node": 13, "text": "12"}
+{"op": "nodes.link", "id": "dictionary", "node": 3, "field": "O", "to": 13}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 4}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 7, "hi": 7}
+{"op": "text.get", "id": "input", "i": 8}
+{"op": "nodes.read", "id": "dictionary", "node": 4}
+{"op": "seq.push_back", "id": "output", "value": 3}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 7}
+{"op": "nodes.add", "id": "dictionary", "node": 14, "value": 13, "label": "OT"}
+{"op": "nodes.note", "id": "dictionary", "node": 14, "text": "13"}
+{"op": "nodes.link", "id": "dictionary", "node": 4, "field": "T", "to": 14}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 6}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 8, "hi": 8}
+{"op": "text.get", "id": "input", "i": 9}
+{"op": "nodes.read", "id": "dictionary", "node": 6}
+{"op": "seq.push_back", "id": "output", "value": 5}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 8}
+{"op": "nodes.add", "id": "dictionary", "node": 15, "value": 14, "label": "TT"}
+{"op": "nodes.note", "id": "dictionary", "node": 15, "text": "14"}
+{"op": "nodes.link", "id": "dictionary", "node": 6, "field": "T", "to": 15}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 6}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 9, "hi": 9}
+{"op": "text.get", "id": "input", "i": 10}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 7}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 9, "hi": 10}
+{"op": "text.get", "id": "input", "i": 11}
+{"op": "nodes.read", "id": "dictionary", "node": 7}
+{"op": "seq.push_back", "id": "output", "value": 6}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 10}
+{"op": "nodes.add", "id": "dictionary", "node": 16, "value": 15, "label": "TOB"}
+{"op": "nodes.note", "id": "dictionary", "node": 16, "text": "15"}
+{"op": "nodes.link", "id": "dictionary", "node": 7, "field": "B", "to": 16}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 1}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 11, "hi": 11}
+{"op": "text.get", "id": "input", "i": 12}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 9}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 11, "hi": 12}
+{"op": "text.get", "id": "input", "i": 13}
+{"op": "nodes.read", "id": "dictionary", "node": 9}
+{"op": "seq.push_back", "id": "output", "value": 8}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 12}
+{"op": "nodes.add", "id": "dictionary", "node": 17, "value": 16, "label": "BEO"}
+{"op": "nodes.note", "id": "dictionary", "node": 17, "text": "16"}
+{"op": "nodes.link", "id": "dictionary", "node": 9, "field": "O", "to": 17}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 4}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 13, "hi": 13}
+{"op": "text.get", "id": "input", "i": 14}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 11}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 13, "hi": 14}
+{"op": "text.get", "id": "input", "i": 15}
+{"op": "nodes.read", "id": "dictionary", "node": 11}
+{"op": "seq.push_back", "id": "output", "value": 10}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 14}
+{"op": "nodes.add", "id": "dictionary", "node": 18, "value": 17, "label": "ORT"}
+{"op": "nodes.note", "id": "dictionary", "node": 18, "text": "17"}
+{"op": "nodes.link", "id": "dictionary", "node": 11, "field": "T", "to": 18}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 6}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 15, "hi": 15}
+{"op": "text.get", "id": "input", "i": 16}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 7}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 15, "hi": 16}
+{"op": "text.get", "id": "input", "i": 17}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 16}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 15, "hi": 17}
+{"op": "text.get", "id": "input", "i": 18}
+{"op": "nodes.read", "id": "dictionary", "node": 16}
+{"op": "seq.push_back", "id": "output", "value": 15}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 17}
+{"op": "nodes.add", "id": "dictionary", "node": 19, "value": 18, "label": "TOBE"}
+{"op": "nodes.note", "id": "dictionary", "node": 19, "text": "18"}
+{"op": "nodes.link", "id": "dictionary", "node": 16, "field": "E", "to": 19}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 2}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 18, "hi": 18}
+{"op": "text.get", "id": "input", "i": 19}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 10}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 18, "hi": 19}
+{"op": "text.get", "id": "input", "i": 20}
+{"op": "nodes.read", "id": "dictionary", "node": 10}
+{"op": "seq.push_back", "id": "output", "value": 9}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 19}
+{"op": "nodes.add", "id": "dictionary", "node": 20, "value": 19, "label": "EOR"}
+{"op": "nodes.note", "id": "dictionary", "node": 20, "text": "19"}
+{"op": "nodes.link", "id": "dictionary", "node": 10, "field": "R", "to": 20}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 5}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 20, "hi": 20}
+{"op": "text.get", "id": "input", "i": 21}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 12}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 20, "hi": 21}
+{"op": "text.get", "id": "input", "i": 22}
+{"op": "nodes.read", "id": "dictionary", "node": 12}
+{"op": "seq.push_back", "id": "output", "value": 11}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 21}
+{"op": "nodes.add", "id": "dictionary", "node": 21, "value": 20, "label": "RNO"}
+{"op": "nodes.note", "id": "dictionary", "node": 21, "text": "20"}
+{"op": "nodes.link", "id": "dictionary", "node": 12, "field": "O", "to": 21}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 4}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 22, "hi": 22}
+{"op": "text.get", "id": "input", "i": 23}
+{"op": "nodes.pointer", "id": "dictionary", "name": "phrase", "node": 14}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 22, "hi": 23}
+{"op": "nodes.read", "id": "dictionary", "node": 14}
+{"op": "seq.push_back", "id": "output", "value": 13}
+{"op": "text.range", "id": "input", "name": "sent", "lo": 0, "hi": 23}
+{"op": "text.range", "id": "input", "name": "phrase", "lo": 0, "hi": -1}
+{"op": "nodes.drop", "id": "dictionary", "name": "phrase"}
+{"op": "note", "text": "24 characters became 16 codes"}
+{"op": "text.new", "id": "decoded", "text": ""}
+{"op": "nodes.mark", "id": "dictionary", "node": 1, "state": "visited"}
+{"op": "nodes.mark", "id": "dictionary", "node": 2, "state": "visited"}
+{"op": "nodes.mark", "id": "dictionary", "node": 3, "state": "visited"}
+{"op": "nodes.mark", "id": "dictionary", "node": 4, "state": "visited"}
+{"op": "nodes.mark", "id": "dictionary", "node": 5, "state": "visited"}
+{"op": "nodes.mark", "id": "dictionary", "node": 6, "state": "visited"}
+{"op": "var", "name": "code", "value": 5}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 6}
+{"op": "text.append", "id": "decoded", "text": "T"}
+{"op": "var", "name": "code", "value": 3}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 4}
+{"op": "text.append", "id": "decoded", "text": "O"}
+{"op": "nodes.mark", "id": "dictionary", "node": 7, "state": "visited"}
+{"op": "var", "name": "code", "value": 0}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 1}
+{"op": "text.append", "id": "decoded", "text": "B"}
+{"op": "nodes.mark", "id": "dictionary", "node": 8, "state": "visited"}
+{"op": "var", "name": "code", "value": 1}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 2}
+{"op": "text.append", "id": "decoded", "text": "E"}
+{"op": "nodes.mark", "id": "dictionary", "node": 9, "state": "visited"}
+{"op": "var", "name": "code", "value": 3}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 4}
+{"op": "text.append", "id": "decoded", "text": "O"}
+{"op": "nodes.mark", "id": "dictionary", "node": 10, "state": "visited"}
+{"op": "var", "name": "code", "value": 4}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 5}
+{"op": "text.append", "id": "decoded", "text": "R"}
+{"op": "nodes.mark", "id": "dictionary", "node": 11, "state": "visited"}
+{"op": "var", "name": "code", "value": 2}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 3}
+{"op": "text.append", "id": "decoded", "text": "N"}
+{"op": "nodes.mark", "id": "dictionary", "node": 12, "state": "visited"}
+{"op": "var", "name": "code", "value": 3}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 4}
+{"op": "text.append", "id": "decoded", "text": "O"}
+{"op": "nodes.mark", "id": "dictionary", "node": 13, "state": "visited"}
+{"op": "var", "name": "code", "value": 5}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 6}
+{"op": "text.append", "id": "decoded", "text": "T"}
+{"op": "nodes.mark", "id": "dictionary", "node": 14, "state": "visited"}
+{"op": "var", "name": "code", "value": 6}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 7}
+{"op": "text.append", "id": "decoded", "text": "TO"}
+{"op": "nodes.mark", "id": "dictionary", "node": 15, "state": "visited"}
+{"op": "var", "name": "code", "value": 8}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 9}
+{"op": "text.append", "id": "decoded", "text": "BE"}
+{"op": "nodes.mark", "id": "dictionary", "node": 16, "state": "visited"}
+{"op": "var", "name": "code", "value": 10}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 11}
+{"op": "text.append", "id": "decoded", "text": "OR"}
+{"op": "nodes.mark", "id": "dictionary", "node": 17, "state": "visited"}
+{"op": "var", "name": "code", "value": 15}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 16}
+{"op": "text.append", "id": "decoded", "text": "TOB"}
+{"op": "nodes.mark", "id": "dictionary", "node": 18, "state": "visited"}
+{"op": "var", "name": "code", "value": 9}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 10}
+{"op": "text.append", "id": "decoded", "text": "EO"}
+{"op": "nodes.mark", "id": "dictionary", "node": 19, "state": "visited"}
+{"op": "var", "name": "code", "value": 11}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 12}
+{"op": "text.append", "id": "decoded", "text": "RN"}
+{"op": "nodes.mark", "id": "dictionary", "node": 20, "state": "visited"}
+{"op": "var", "name": "code", "value": 13}
+{"op": "nodes.pointer", "id": "dictionary", "name": "code", "node": 14}
+{"op": "text.append", "id": "decoded", "text": "OT"}
+{"op": "nodes.mark", "id": "dictionary", "node": 21, "state": "visited"}
+{"op": "nodes.drop", "id": "dictionary", "name": "code"}
+{"op": "var", "name": "code", "value": null}
+{"op": "note", "text": "The decoder rebuilt the text and learned the same 21 phrases"}

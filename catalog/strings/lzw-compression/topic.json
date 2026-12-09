@@ -1,0 +1,37 @@
+{
+  "id": "strings/lzw-compression",
+  "title": "LZW compression",
+  "module": "I",
+  "tier": 2,
+  "summary": "Read the longest phrase already in the dictionary, send its code and add that phrase plus the next character; the decoder rebuilds the same dictionary from the codes alone.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "to-be",
+      "title": "TOBEORNOTTOBEORTOBEORNOT: phrases get longer as they repeat"
+    },
+    {
+      "id": "abababa",
+      "title": "ABABABA: a code arrives before the decoder knows it"
+    },
+    {
+      "id": "run",
+      "title": "A run of As: every code after the first is new to the decoder"
+    },
+    {
+      "id": "no-repeats",
+      "title": "No repeats: one code per character"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/lzw_compression.py",
+    "cpp": "impl/cpp/topics/strings/lzw_compression.cpp",
+    "csharp": "impl/csharp/Topics/Strings/LzwCompression.cs",
+    "java": "impl/java/src/main/java/topics/strings/LzwCompression.java"
+  }
+}

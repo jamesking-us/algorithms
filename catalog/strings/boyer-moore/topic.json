@@ -1,0 +1,37 @@
+{
+  "id": "strings/boyer-moore",
+  "title": "Boyer-Moore (good suffix)",
+  "module": "I",
+  "tier": 3,
+  "summary": "Compare the pattern with the text from right to left; on a mismatch, slide by the larger of two precomputed shifts: one for the text character that failed, one for the part of the pattern that matched.",
+  "complexity": {
+    "best": "O(n / m)",
+    "average": "O(n)",
+    "worst": "O(n · m)",
+    "space": "O(m + alphabet)"
+  },
+  "inputs": [
+    {
+      "id": "sentence",
+      "title": "EXAMPLE in an English sentence: the good suffix MPLE jumps six"
+    },
+    {
+      "id": "dna",
+      "title": "GCAGAGAG in DNA: both tables at work"
+    },
+    {
+      "id": "run-of-as",
+      "title": "BAAA in a run of As: Horspool's worst case is linear here"
+    },
+    {
+      "id": "overlapping",
+      "title": "ABAB in ABABABABAB: after a match, slide by the period"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/boyer_moore.py",
+    "cpp": "impl/cpp/topics/strings/boyer_moore.cpp",
+    "csharp": "impl/csharp/Topics/Strings/BoyerMoore.cs",
+    "java": "impl/java/src/main/java/topics/strings/BoyerMoore.java"
+  }
+}
