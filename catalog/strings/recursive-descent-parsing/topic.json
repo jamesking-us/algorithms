@@ -1,0 +1,37 @@
+{
+  "id": "strings/recursive-descent-parsing",
+  "title": "Recursive descent parsing",
+  "module": "I",
+  "tier": 2,
+  "summary": "Write one function for each rule of the grammar and let them call one another: the call stack follows the structure of the input, and each call adds its node to the parse tree.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "precedence",
+      "title": "1+2*3: term binds the * first"
+    },
+    {
+      "id": "parentheses",
+      "title": "(1+2)*3: a factor that holds a whole expr"
+    },
+    {
+      "id": "left-to-right",
+      "title": "9-4-2: a loop keeps - grouping to the left"
+    },
+    {
+      "id": "error",
+      "title": "2*(3+4: a missing ) is found where it is due"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/recursive_descent_parsing.py",
+    "cpp": "impl/cpp/topics/strings/recursive_descent_parsing.cpp",
+    "csharp": "impl/csharp/Topics/Strings/RecursiveDescentParsing.cs",
+    "java": "impl/java/src/main/java/topics/strings/RecursiveDescentParsing.java"
+  }
+}

@@ -1,0 +1,116 @@
+{"trace": 1, "topic": "strings/shunting-yard", "input": "parentheses"}
+{"op": "legend", "state": "frontier", "name": "On the stack"}
+{"op": "legend", "state": "done", "name": "In the output"}
+{"op": "legend", "state": "rejected", "name": "Dropped"}
+{"op": "text.new", "id": "expression", "text": "(1+2)*(3+4)"}
+{"op": "note", "text": "Precedence: ^ binds tightest, then *, then + and -. Equal operators group to the left, except ^"}
+{"op": "text.new", "id": "output", "text": ""}
+{"op": "text.align", "id": "output", "under": "expression", "offset": 0}
+{"op": "nodes.new", "id": "operators", "layout": "list"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 0}
+{"op": "text.get", "id": "expression", "i": 0}
+{"op": "nodes.add", "id": "operators", "node": 0, "value": 0, "label": "("}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 0}
+{"op": "text.mark", "id": "expression", "i": 0, "state": "frontier"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 1}
+{"op": "text.get", "id": "expression", "i": 1}
+{"op": "text.append", "id": "output", "text": "1"}
+{"op": "text.mark", "id": "expression", "i": 1, "state": "done"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 2}
+{"op": "text.get", "id": "expression", "i": 2}
+{"op": "nodes.read", "id": "operators", "node": 0}
+{"op": "nodes.add", "id": "operators", "node": 1, "value": 1, "label": "+"}
+{"op": "nodes.link", "id": "operators", "node": 1, "field": "next", "to": 0}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 1}
+{"op": "text.mark", "id": "expression", "i": 2, "state": "frontier"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 3}
+{"op": "text.get", "id": "expression", "i": 3}
+{"op": "text.append", "id": "output", "text": "2"}
+{"op": "text.mark", "id": "expression", "i": 3, "state": "done"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 4}
+{"op": "text.get", "id": "expression", "i": 4}
+{"op": "nodes.read", "id": "operators", "node": 1}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 0}
+{"op": "nodes.free", "id": "operators", "node": 1}
+{"op": "text.append", "id": "output", "text": "+"}
+{"op": "text.mark", "id": "expression", "i": 2, "state": "done"}
+{"op": "nodes.read", "id": "operators", "node": 0}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": null}
+{"op": "nodes.free", "id": "operators", "node": 0}
+{"op": "text.mark", "id": "expression", "i": 0, "state": "rejected"}
+{"op": "text.mark", "id": "expression", "i": 4, "state": "rejected"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 5}
+{"op": "text.get", "id": "expression", "i": 5}
+{"op": "nodes.add", "id": "operators", "node": 2, "value": 2, "label": "*"}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 2}
+{"op": "text.mark", "id": "expression", "i": 5, "state": "frontier"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 6}
+{"op": "text.get", "id": "expression", "i": 6}
+{"op": "nodes.add", "id": "operators", "node": 3, "value": 0, "label": "("}
+{"op": "nodes.link", "id": "operators", "node": 3, "field": "next", "to": 2}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 3}
+{"op": "text.mark", "id": "expression", "i": 6, "state": "frontier"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 7}
+{"op": "text.get", "id": "expression", "i": 7}
+{"op": "text.append", "id": "output", "text": "3"}
+{"op": "text.mark", "id": "expression", "i": 7, "state": "done"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 8}
+{"op": "text.get", "id": "expression", "i": 8}
+{"op": "nodes.read", "id": "operators", "node": 3}
+{"op": "nodes.add", "id": "operators", "node": 4, "value": 1, "label": "+"}
+{"op": "nodes.link", "id": "operators", "node": 4, "field": "next", "to": 3}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 4}
+{"op": "text.mark", "id": "expression", "i": 8, "state": "frontier"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 9}
+{"op": "text.get", "id": "expression", "i": 9}
+{"op": "text.append", "id": "output", "text": "4"}
+{"op": "text.mark", "id": "expression", "i": 9, "state": "done"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": 10}
+{"op": "text.get", "id": "expression", "i": 10}
+{"op": "nodes.read", "id": "operators", "node": 4}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 3}
+{"op": "nodes.free", "id": "operators", "node": 4}
+{"op": "text.append", "id": "output", "text": "+"}
+{"op": "text.mark", "id": "expression", "i": 8, "state": "done"}
+{"op": "nodes.read", "id": "operators", "node": 3}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": 2}
+{"op": "nodes.free", "id": "operators", "node": 3}
+{"op": "text.mark", "id": "expression", "i": 6, "state": "rejected"}
+{"op": "text.mark", "id": "expression", "i": 10, "state": "rejected"}
+{"op": "text.pointer", "id": "expression", "name": "i", "i": -1}
+{"op": "nodes.pointer", "id": "operators", "name": "top", "node": null}
+{"op": "nodes.free", "id": "operators", "node": 2}
+{"op": "text.append", "id": "output", "text": "*"}
+{"op": "text.mark", "id": "expression", "i": 5, "state": "done"}
+{"op": "note", "text": "The postfix needs no parentheses and no precedence: evaluate it left to right with a stack of values"}
+{"op": "seq.new", "id": "values", "kind": "stack", "of": null}
+{"op": "text.pointer", "id": "output", "name": "i", "i": 0}
+{"op": "text.get", "id": "output", "i": 0}
+{"op": "seq.push_back", "id": "values", "value": 1}
+{"op": "text.pointer", "id": "output", "name": "i", "i": 1}
+{"op": "text.get", "id": "output", "i": 1}
+{"op": "seq.push_back", "id": "values", "value": 2}
+{"op": "text.pointer", "id": "output", "name": "i", "i": 2}
+{"op": "text.get", "id": "output", "i": 2}
+{"op": "seq.pop_back", "id": "values"}
+{"op": "seq.pop_back", "id": "values"}
+{"op": "seq.push_back", "id": "values", "value": 3}
+{"op": "text.pointer", "id": "output", "name": "i", "i": 3}
+{"op": "text.get", "id": "output", "i": 3}
+{"op": "seq.push_back", "id": "values", "value": 3}
+{"op": "text.pointer", "id": "output", "name": "i", "i": 4}
+{"op": "text.get", "id": "output", "i": 4}
+{"op": "seq.push_back", "id": "values", "value": 4}
+{"op": "text.pointer", "id": "output", "name": "i", "i": 5}
+{"op": "text.get", "id": "output", "i": 5}
+{"op": "seq.pop_back", "id": "values"}
+{"op": "seq.pop_back", "id": "values"}
+{"op": "seq.push_back", "id": "values", "value": 7}
+{"op": "text.pointer", "id": "output", "name": "i", "i": 6}
+{"op": "text.get", "id": "output", "i": 6}
+{"op": "seq.pop_back", "id": "values"}
+{"op": "seq.pop_back", "id": "values"}
+{"op": "seq.push_back", "id": "values", "value": 21}
+{"op": "text.pointer", "id": "output", "name": "i", "i": -1}
+{"op": "seq.pop_back", "id": "values"}
+{"op": "var", "name": "result", "value": 21}

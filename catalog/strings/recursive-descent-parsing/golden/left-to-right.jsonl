@@ -1,0 +1,88 @@
+{"trace": 1, "topic": "strings/recursive-descent-parsing", "input": "left-to-right"}
+{"op": "legend", "state": "active", "name": "Being parsed"}
+{"op": "legend", "state": "done", "name": "Parsed"}
+{"op": "legend", "state": "rejected", "name": "Failed"}
+{"op": "text.new", "id": "input", "text": "9-4-2"}
+{"op": "nodes.new", "id": "parse tree", "layout": "tree"}
+{"op": "text.pointer", "id": "input", "name": "pos", "i": 0}
+{"op": "call", "name": "expr", "args": {"pos": 0}}
+{"op": "nodes.add", "id": "parse tree", "node": 0, "value": 0, "label": "expr"}
+{"op": "nodes.mark", "id": "parse tree", "node": 0, "state": "active"}
+{"op": "call", "name": "term", "args": {"pos": 0}}
+{"op": "nodes.add", "id": "parse tree", "node": 1, "value": 0, "label": "term"}
+{"op": "nodes.children", "id": "parse tree", "node": 0, "children": [1]}
+{"op": "nodes.mark", "id": "parse tree", "node": 1, "state": "active"}
+{"op": "call", "name": "factor", "args": {"pos": 0}}
+{"op": "nodes.add", "id": "parse tree", "node": 2, "value": 0, "label": "factor"}
+{"op": "nodes.children", "id": "parse tree", "node": 1, "children": [2]}
+{"op": "nodes.mark", "id": "parse tree", "node": 2, "state": "active"}
+{"op": "text.get", "id": "input", "i": 0}
+{"op": "nodes.add", "id": "parse tree", "node": 3, "value": 0, "label": "9"}
+{"op": "nodes.children", "id": "parse tree", "node": 2, "children": [3]}
+{"op": "nodes.mark", "id": "parse tree", "node": 3, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 0, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "pos", "i": 1}
+{"op": "nodes.note", "id": "parse tree", "node": 2, "text": "=9"}
+{"op": "nodes.mark", "id": "parse tree", "node": 2, "state": "done"}
+{"op": "return"}
+{"op": "text.get", "id": "input", "i": 1}
+{"op": "nodes.note", "id": "parse tree", "node": 1, "text": "=9"}
+{"op": "nodes.mark", "id": "parse tree", "node": 1, "state": "done"}
+{"op": "return"}
+{"op": "text.get", "id": "input", "i": 1}
+{"op": "nodes.add", "id": "parse tree", "node": 4, "value": 0, "label": "-"}
+{"op": "nodes.children", "id": "parse tree", "node": 0, "children": [1, 4]}
+{"op": "nodes.mark", "id": "parse tree", "node": 4, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 1, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "pos", "i": 2}
+{"op": "call", "name": "term", "args": {"pos": 2}}
+{"op": "nodes.add", "id": "parse tree", "node": 5, "value": 0, "label": "term"}
+{"op": "nodes.children", "id": "parse tree", "node": 0, "children": [1, 4, 5]}
+{"op": "nodes.mark", "id": "parse tree", "node": 5, "state": "active"}
+{"op": "call", "name": "factor", "args": {"pos": 2}}
+{"op": "nodes.add", "id": "parse tree", "node": 6, "value": 0, "label": "factor"}
+{"op": "nodes.children", "id": "parse tree", "node": 5, "children": [6]}
+{"op": "nodes.mark", "id": "parse tree", "node": 6, "state": "active"}
+{"op": "text.get", "id": "input", "i": 2}
+{"op": "nodes.add", "id": "parse tree", "node": 7, "value": 0, "label": "4"}
+{"op": "nodes.children", "id": "parse tree", "node": 6, "children": [7]}
+{"op": "nodes.mark", "id": "parse tree", "node": 7, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 2, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "pos", "i": 3}
+{"op": "nodes.note", "id": "parse tree", "node": 6, "text": "=4"}
+{"op": "nodes.mark", "id": "parse tree", "node": 6, "state": "done"}
+{"op": "return"}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "nodes.note", "id": "parse tree", "node": 5, "text": "=4"}
+{"op": "nodes.mark", "id": "parse tree", "node": 5, "state": "done"}
+{"op": "return"}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "nodes.add", "id": "parse tree", "node": 8, "value": 0, "label": "-"}
+{"op": "nodes.children", "id": "parse tree", "node": 0, "children": [1, 4, 5, 8]}
+{"op": "nodes.mark", "id": "parse tree", "node": 8, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 3, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "pos", "i": 4}
+{"op": "call", "name": "term", "args": {"pos": 4}}
+{"op": "nodes.add", "id": "parse tree", "node": 9, "value": 0, "label": "term"}
+{"op": "nodes.children", "id": "parse tree", "node": 0, "children": [1, 4, 5, 8, 9]}
+{"op": "nodes.mark", "id": "parse tree", "node": 9, "state": "active"}
+{"op": "call", "name": "factor", "args": {"pos": 4}}
+{"op": "nodes.add", "id": "parse tree", "node": 10, "value": 0, "label": "factor"}
+{"op": "nodes.children", "id": "parse tree", "node": 9, "children": [10]}
+{"op": "nodes.mark", "id": "parse tree", "node": 10, "state": "active"}
+{"op": "text.get", "id": "input", "i": 4}
+{"op": "nodes.add", "id": "parse tree", "node": 11, "value": 0, "label": "2"}
+{"op": "nodes.children", "id": "parse tree", "node": 10, "children": [11]}
+{"op": "nodes.mark", "id": "parse tree", "node": 11, "state": "done"}
+{"op": "text.mark", "id": "input", "i": 4, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "pos", "i": 5}
+{"op": "nodes.note", "id": "parse tree", "node": 10, "text": "=2"}
+{"op": "nodes.mark", "id": "parse tree", "node": 10, "state": "done"}
+{"op": "return"}
+{"op": "nodes.note", "id": "parse tree", "node": 9, "text": "=2"}
+{"op": "nodes.mark", "id": "parse tree", "node": 9, "state": "done"}
+{"op": "return"}
+{"op": "nodes.note", "id": "parse tree", "node": 0, "text": "=3"}
+{"op": "nodes.mark", "id": "parse tree", "node": 0, "state": "done"}
+{"op": "return"}
+{"op": "var", "name": "value", "value": 3}

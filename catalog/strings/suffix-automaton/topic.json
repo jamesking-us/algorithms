@@ -1,0 +1,37 @@
+{
+  "id": "strings/suffix-automaton",
+  "title": "Suffix automaton",
+  "module": "I",
+  "tier": 3,
+  "summary": "Build, one character at a time, the smallest automaton that accepts every substring of a text. Suffix links say where to go when a transition is missing, and a state is cloned when it holds strings that stopped ending in the same places.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n·σ)",
+    "space": "O(n·σ)"
+  },
+  "inputs": [
+    {
+      "id": "abcbc",
+      "title": "\"abcbc\": two clones"
+    },
+    {
+      "id": "aaaa",
+      "title": "\"aaaa\": a chain, and no clone"
+    },
+    {
+      "id": "abab",
+      "title": "\"abab\": a repeat that the transitions already hold"
+    },
+    {
+      "id": "banana",
+      "title": "\"banana\": three clones and fifteen substrings"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/suffix_automaton.py",
+    "cpp": "impl/cpp/topics/strings/suffix_automaton.cpp",
+    "csharp": "impl/csharp/Topics/Strings/SuffixAutomaton.cs",
+    "java": "impl/java/src/main/java/topics/strings/SuffixAutomaton.java"
+  }
+}

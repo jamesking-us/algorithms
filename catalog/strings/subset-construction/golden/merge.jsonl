@@ -1,0 +1,85 @@
+{"trace": 1, "topic": "strings/subset-construction", "input": "merge"}
+{"op": "legend", "state": "target", "name": "Accepting"}
+{"op": "legend", "state": "done", "name": "Processed"}
+{"op": "graph.new", "id": "nfa", "directed": true, "nodes": [{"label": "0", "x": 0.08, "y": 0.5}, {"label": "1", "x": 0.32, "y": 0.25}, {"label": "2", "x": 0.58, "y": 0.25}, {"label": "3", "x": 0.88, "y": 0.25}, {"label": "4", "x": 0.32, "y": 0.75}, {"label": "5", "x": 0.58, "y": 0.75}, {"label": "6", "x": 0.88, "y": 0.75}], "edges": [[0, 1, 1], [0, 4, 1], [1, 2, 1], [2, 3, 1], [4, 5, 1], [5, 6, 1]]}
+{"op": "graph.label", "id": "nfa", "u": 0, "v": 1, "text": "ε"}
+{"op": "graph.label", "id": "nfa", "u": 0, "v": 4, "text": "ε"}
+{"op": "graph.label", "id": "nfa", "u": 1, "v": 2, "text": "a"}
+{"op": "graph.label", "id": "nfa", "u": 2, "v": 3, "text": "b"}
+{"op": "graph.label", "id": "nfa", "u": 4, "v": 5, "text": "a"}
+{"op": "graph.label", "id": "nfa", "u": 5, "v": 6, "text": "c"}
+{"op": "graph.node", "id": "nfa", "node": 3, "state": "target"}
+{"op": "graph.node", "id": "nfa", "node": 6, "state": "target"}
+{"op": "nodes.new", "id": "dfa", "layout": "tree"}
+{"op": "graph.node", "id": "nfa", "node": 0, "state": "frontier"}
+{"op": "graph.inspect", "id": "nfa", "u": 0, "v": 1}
+{"op": "graph.node", "id": "nfa", "node": 1, "state": "frontier"}
+{"op": "graph.inspect", "id": "nfa", "u": 0, "v": 4}
+{"op": "graph.node", "id": "nfa", "node": 4, "state": "frontier"}
+{"op": "nodes.add", "id": "dfa", "node": 0, "value": 0, "label": "A"}
+{"op": "var", "name": "A", "value": "{0,1,4}"}
+{"op": "nodes.mark", "id": "dfa", "node": 0, "state": "frontier"}
+{"op": "graph.node", "id": "nfa", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "nfa", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "nfa", "node": 4, "state": "idle"}
+{"op": "nodes.mark", "id": "dfa", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "nfa", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "nfa", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "nfa", "node": 4, "state": "active"}
+{"op": "var", "name": "letter", "value": "a"}
+{"op": "graph.inspect", "id": "nfa", "u": 1, "v": 2}
+{"op": "graph.node", "id": "nfa", "node": 2, "state": "frontier"}
+{"op": "graph.inspect", "id": "nfa", "u": 4, "v": 5}
+{"op": "graph.node", "id": "nfa", "node": 5, "state": "frontier"}
+{"op": "nodes.add", "id": "dfa", "node": 1, "value": 1, "label": "B"}
+{"op": "var", "name": "B", "value": "{2,5}"}
+{"op": "nodes.mark", "id": "dfa", "node": 1, "state": "frontier"}
+{"op": "nodes.link", "id": "dfa", "node": 0, "field": "a", "to": 1}
+{"op": "graph.node", "id": "nfa", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "nfa", "node": 5, "state": "idle"}
+{"op": "var", "name": "letter", "value": "b"}
+{"op": "var", "name": "letter", "value": "c"}
+{"op": "graph.node", "id": "nfa", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "nfa", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "nfa", "node": 4, "state": "idle"}
+{"op": "nodes.mark", "id": "dfa", "node": 0, "state": "done"}
+{"op": "nodes.mark", "id": "dfa", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "nfa", "node": 2, "state": "active"}
+{"op": "graph.node", "id": "nfa", "node": 5, "state": "active"}
+{"op": "var", "name": "letter", "value": "a"}
+{"op": "var", "name": "letter", "value": "b"}
+{"op": "graph.inspect", "id": "nfa", "u": 2, "v": 3}
+{"op": "graph.node", "id": "nfa", "node": 3, "state": "frontier"}
+{"op": "nodes.add", "id": "dfa", "node": 2, "value": 2, "label": "C"}
+{"op": "var", "name": "C", "value": "{3}"}
+{"op": "nodes.mark", "id": "dfa", "node": 2, "state": "frontier"}
+{"op": "nodes.link", "id": "dfa", "node": 1, "field": "b", "to": 2}
+{"op": "graph.node", "id": "nfa", "node": 3, "state": "target"}
+{"op": "var", "name": "letter", "value": "c"}
+{"op": "graph.inspect", "id": "nfa", "u": 5, "v": 6}
+{"op": "graph.node", "id": "nfa", "node": 6, "state": "frontier"}
+{"op": "nodes.add", "id": "dfa", "node": 3, "value": 3, "label": "D"}
+{"op": "var", "name": "D", "value": "{6}"}
+{"op": "nodes.mark", "id": "dfa", "node": 3, "state": "frontier"}
+{"op": "nodes.link", "id": "dfa", "node": 1, "field": "c", "to": 3}
+{"op": "graph.node", "id": "nfa", "node": 6, "state": "target"}
+{"op": "graph.node", "id": "nfa", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "nfa", "node": 5, "state": "idle"}
+{"op": "nodes.mark", "id": "dfa", "node": 1, "state": "done"}
+{"op": "nodes.mark", "id": "dfa", "node": 2, "state": "active"}
+{"op": "graph.node", "id": "nfa", "node": 3, "state": "active"}
+{"op": "var", "name": "letter", "value": "a"}
+{"op": "var", "name": "letter", "value": "b"}
+{"op": "var", "name": "letter", "value": "c"}
+{"op": "graph.node", "id": "nfa", "node": 3, "state": "target"}
+{"op": "nodes.mark", "id": "dfa", "node": 2, "state": "done"}
+{"op": "nodes.mark", "id": "dfa", "node": 3, "state": "active"}
+{"op": "graph.node", "id": "nfa", "node": 6, "state": "active"}
+{"op": "var", "name": "letter", "value": "a"}
+{"op": "var", "name": "letter", "value": "b"}
+{"op": "var", "name": "letter", "value": "c"}
+{"op": "graph.node", "id": "nfa", "node": 6, "state": "target"}
+{"op": "nodes.mark", "id": "dfa", "node": 3, "state": "done"}
+{"op": "var", "name": "letter", "value": null}
+{"op": "nodes.mark", "id": "dfa", "node": 2, "state": "target"}
+{"op": "nodes.mark", "id": "dfa", "node": 3, "state": "target"}

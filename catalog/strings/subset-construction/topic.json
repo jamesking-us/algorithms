@@ -1,0 +1,33 @@
+{
+  "id": "strings/subset-construction",
+  "title": "Subset construction (NFA to DFA)",
+  "module": "I",
+  "tier": 3,
+  "summary": "Turn a nondeterministic automaton into a deterministic one: each DFA state is a set of NFA states, closed under ε-moves, and its transition on a letter is the set the NFA reaches by reading that letter. Only the sets that can actually be reached are built.",
+  "complexity": {
+    "best": "O(n·σ)",
+    "average": "O(2ⁿ·n²·σ)",
+    "worst": "O(2ⁿ·n²·σ)",
+    "space": "O(2ⁿ·n)"
+  },
+  "inputs": [
+    {
+      "id": "merge",
+      "title": "ab|ac: two branches become one state"
+    },
+    {
+      "id": "abb",
+      "title": "(a|b)*abb: Thompson's eleven states become five"
+    },
+    {
+      "id": "blow-up",
+      "title": "Third letter from the end is a: four states become eight"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/subset_construction.py",
+    "cpp": "impl/cpp/topics/strings/subset_construction.cpp",
+    "csharp": "impl/csharp/Topics/Strings/SubsetConstruction.cs",
+    "java": "impl/java/src/main/java/topics/strings/SubsetConstruction.java"
+  }
+}
