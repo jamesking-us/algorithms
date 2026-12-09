@@ -1,0 +1,50 @@
+{"trace": 1, "topic": "trees/trie", "input": "word-in-word"}
+{"op": "nodes.new", "id": "trie", "layout": "tree"}
+{"op": "nodes.add", "id": "trie", "node": 0, "value": 0, "label": "·"}
+{"op": "note", "text": "Insert \"team\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.add", "id": "trie", "node": 1, "value": 0, "label": "t"}
+{"op": "nodes.link", "id": "trie", "node": 0, "field": "t", "to": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.add", "id": "trie", "node": 2, "value": 0, "label": "e"}
+{"op": "nodes.link", "id": "trie", "node": 1, "field": "e", "to": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.add", "id": "trie", "node": 3, "value": 0, "label": "a"}
+{"op": "nodes.link", "id": "trie", "node": 2, "field": "a", "to": 3}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.add", "id": "trie", "node": 4, "value": 0, "label": "m"}
+{"op": "nodes.link", "id": "trie", "node": 3, "field": "m", "to": 4}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 4}
+{"op": "nodes.mark", "id": "trie", "node": 4, "state": "done"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Insert \"tea\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.mark", "id": "trie", "node": 3, "state": "done"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Insert \"teams\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 4}
+{"op": "nodes.add", "id": "trie", "node": 5, "value": 0, "label": "s"}
+{"op": "nodes.link", "id": "trie", "node": 4, "field": "s", "to": 5}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 5}
+{"op": "nodes.mark", "id": "trie", "node": 5, "state": "done"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Insert \"tea\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "note", "text": "\"tea\" is already stored: nothing changes"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Search for the word \"te\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "note", "text": "No word ends here: \"te\" is only the start of longer words"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}

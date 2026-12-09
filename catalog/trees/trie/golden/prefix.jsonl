@@ -1,0 +1,64 @@
+{"trace": 1, "topic": "trees/trie", "input": "prefix"}
+{"op": "nodes.new", "id": "trie", "layout": "tree"}
+{"op": "nodes.add", "id": "trie", "node": 0, "value": 0, "label": "·"}
+{"op": "note", "text": "Insert \"car\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.add", "id": "trie", "node": 1, "value": 0, "label": "c"}
+{"op": "nodes.link", "id": "trie", "node": 0, "field": "c", "to": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.add", "id": "trie", "node": 2, "value": 0, "label": "a"}
+{"op": "nodes.link", "id": "trie", "node": 1, "field": "a", "to": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.add", "id": "trie", "node": 3, "value": 0, "label": "r"}
+{"op": "nodes.link", "id": "trie", "node": 2, "field": "r", "to": 3}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.mark", "id": "trie", "node": 3, "state": "done"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Insert \"card\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.add", "id": "trie", "node": 4, "value": 0, "label": "d"}
+{"op": "nodes.link", "id": "trie", "node": 3, "field": "d", "to": 4}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 4}
+{"op": "nodes.mark", "id": "trie", "node": 4, "state": "done"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Insert \"cat\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.add", "id": "trie", "node": 5, "value": 0, "label": "t"}
+{"op": "nodes.link", "id": "trie", "node": 2, "field": "t", "to": 5}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 5}
+{"op": "nodes.mark", "id": "trie", "node": 5, "state": "done"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Insert \"do\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.add", "id": "trie", "node": 6, "value": 0, "label": "d"}
+{"op": "nodes.link", "id": "trie", "node": 0, "field": "d", "to": 6}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 6}
+{"op": "nodes.add", "id": "trie", "node": 7, "value": 0, "label": "o"}
+{"op": "nodes.link", "id": "trie", "node": 6, "field": "o", "to": 7}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 7}
+{"op": "nodes.mark", "id": "trie", "node": 7, "state": "done"}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Search for the prefix \"ca\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "note", "text": "Every letter was matched: at least one word starts with \"ca\""}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Search for the prefix \"card\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 2}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 3}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 4}
+{"op": "note", "text": "Every letter was matched: at least one word starts with \"card\""}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "note", "text": "Search for the prefix \"co\""}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 0}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 1}
+{"op": "note", "text": "No \"o\" below this node: nothing stored starts with \"co\""}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}

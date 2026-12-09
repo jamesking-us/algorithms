@@ -1,0 +1,76 @@
+{"trace": 1, "topic": "trees/binary-tree-traversals", "input": "post-order"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "seq.new", "id": "order", "kind": "list", "of": null}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 50, "label": null}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 30, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 70, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 2}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 20, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 40, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 4}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 80, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 5}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 35, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 6}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 45, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "right", "to": 7}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 75, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 8}
+{"op": "note", "text": "Post-order: visit the left subtree, then the right subtree, then the node"}
+{"op": "call", "name": "postorder", "args": {"node": 50}}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "call", "name": "postorder", "args": {"node": 30}}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "active"}
+{"op": "call", "name": "postorder", "args": {"node": 20}}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "seq.push_back", "id": "order", "value": 20}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "postorder", "args": {"node": 40}}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "active"}
+{"op": "call", "name": "postorder", "args": {"node": 35}}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "seq.push_back", "id": "order", "value": 35}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "postorder", "args": {"node": 45}}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 7}
+{"op": "seq.push_back", "id": "order", "value": 45}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "seq.push_back", "id": "order", "value": 40}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "seq.push_back", "id": "order", "value": 30}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "visited"}
+{"op": "return"}
+{"op": "call", "name": "postorder", "args": {"node": 70}}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "active"}
+{"op": "call", "name": "postorder", "args": {"node": 80}}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "active"}
+{"op": "call", "name": "postorder", "args": {"node": 75}}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "active"}
+{"op": "nodes.read", "id": "tree", "node": 8}
+{"op": "seq.push_back", "id": "order", "value": 75}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "seq.push_back", "id": "order", "value": 80}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "seq.push_back", "id": "order", "value": 70}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "visited"}
+{"op": "return"}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "seq.push_back", "id": "order", "value": 50}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "visited"}
+{"op": "return"}
