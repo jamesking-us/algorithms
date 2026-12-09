@@ -32,6 +32,8 @@ export class GridView implements SceneView {
   private readonly rows: number;
   private readonly cols: number;
   private readonly labelled: boolean;
+  /** Room to the left of the cells for the row headings, as wide as the longest of them needs. */
+  private readonly left: number;
   private theme!: Theme;
   private last: { g: GridState; focus: TraceEvent | null } | null = null;
 
@@ -40,6 +42,8 @@ export class GridView implements SceneView {
     this.rows = final.rows;
     this.cols = final.cols;
     this.labelled = !!(final.rowLabels || final.colLabels);
+    const longest = Math.max(0, ...(final.rowLabels ?? []).map((text) => text.length));
+    this.left = this.labelled ? Math.max(HEADER, 0.27 * longest + 0.3) : 0;
     for (let r = 0; r < this.rows; r++) {
       for (let c = 0; c < this.cols; c++) {
         const wall = final.walls[r * this.cols + c];
@@ -54,8 +58,9 @@ export class GridView implements SceneView {
   }
 
   private header(text: string, c: number, r: number): void {
-    const object = label('ap-header', text);
-    object.position.set(this.x(c) - (c < 0 ? 0.05 : 0), this.y(r) + (r < 0 ? 0.05 : 0), 0);
+    // A row heading ends just before its first cell, however long it is; a column heading sits over its column.
+    const object = label(c < 0 ? 'ap-header ap-end' : 'ap-header', text);
+    object.position.set(c < 0 ? this.x(0) - 0.64 : this.x(c), this.y(r) + (r < 0 ? 0.05 : 0), 0);
     this.group.add(object);
     this.headers.push(object);
   }
@@ -65,11 +70,11 @@ export class GridView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: this.cols + this.margin + 0.6, height: this.rows + this.margin + 1.5 };
+    return { width: this.cols + this.left + 0.6, height: this.rows + this.margin + 1.5 };
   }
 
   private x(c: number): number {
-    return c - (this.cols - 1) / 2 + this.margin / 2;
+    return c - (this.cols - 1) / 2 + this.left / 2;
   }
 
   private y(r: number): number {
