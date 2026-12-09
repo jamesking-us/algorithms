@@ -20,6 +20,7 @@ class FlowNetwork:
         for k in range(len(self.capacity)):
             self.table.set(CAPACITY, k, self.capacity[k])
             self.table.set(FLOW, k, 0)
+            g.label_edge(self.tail[k], self.head[k], f"0/{self.capacity[k]}")
             self.touching[self.tail[k]].append(k)
             self.touching[self.head[k]].append(k)
 
@@ -53,6 +54,7 @@ class FlowNetwork:
         """Send `amount` more out of u along edge k. Against the edge's direction, that removes flow."""
         self.flow[k] += amount if self.tail[k] == u else -amount
         self.table.set(FLOW, k, self.flow[k])
+        self.g.label_edge(self.tail[k], self.head[k], f"{self.flow[k]}/{self.capacity[k]}")
         if self.flow[k] == self.capacity[k]:
             self.g.mark_edge(self.tail[k], self.head[k], "rejected")  # full: no room left forwards
         elif self.flow[k] > 0:

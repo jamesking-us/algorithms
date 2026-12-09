@@ -30,7 +30,7 @@ interface NodeVisual {
 interface EdgeVisual {
   line: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   arrow: THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial> | null;
-  weight: CSS2DObject | null;
+  weight: CSS2DObject;
   from: THREE.Vector3;
   to: THREE.Vector3;
   color: THREE.Color;
@@ -135,12 +135,10 @@ export class GraphView implements SceneView {
         arrow.rotation.z = line.rotation.z;
         this.group.add(arrow);
       }
-      let weight: CSS2DObject | null = null;
-      if (final.weighted) {
-        weight = label('ap-weight', String(edge.weight));
-        weight.position.copy(line.position).addScaledVector(normal, 0.42).setZ(0);
-        this.group.add(weight);
-      }
+      // Every edge gets a label; sync() hides it while there is neither a weight nor text to show.
+      const weight = label('ap-weight', formatNumber(edge.weight));
+      weight.position.copy(line.position).addScaledVector(normal, 0.42).setZ(0);
+      this.group.add(weight);
       this.group.add(line);
       this.edges.push({
         line, arrow, weight, from, to,
@@ -190,10 +188,15 @@ export class GraphView implements SceneView {
     });
 
     const inspected = mine?.op === 'graph.inspect' ? findEdge(g, mine.u, mine.v) : -1;
+    const changed = mine?.op === 'graph.weight' || mine?.op === 'graph.label' ? findEdge(g, mine.u, mine.v) : -1;
     g.edges.forEach((edge, k) => {
       const visual = this.edges[k];
       if (!visual) return;
-      if (k === inspected) {
+      const text = edge.text ?? (g.weighted ? formatNumber(edge.weight) : '');
+      setText(visual.weight, text);
+      visual.weight.element.classList.toggle('ap-hidden', text === '');
+      visual.weight.element.dataset.focus = k === changed ? 'true' : '';
+      if (k === inspected || k === changed) {
         visual.color.set(theme.focus.inspect).multiplyScalar(boost);
         visual.targetThickness = 0.13;
       } else if (edge.state) {

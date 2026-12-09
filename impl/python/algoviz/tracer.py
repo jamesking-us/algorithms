@@ -256,6 +256,21 @@ class TracedGraph:
         """Show a number beside a node. `None` clears it."""
         self._t.emit("graph.value", id=self._id, node=node, value=value)
 
+    def set_weight(self, u: int, v: int, weight: float) -> None:
+        """Change the weight of edge u-v (both ways if undirected), as weight() and edges() see it."""
+        self._weight[(u, v)] = weight
+        if not self.directed:
+            self._weight[(v, u)] = weight
+        for k, (a, b, _) in enumerate(self._edges):
+            if (a, b) == (u, v) or (not self.directed and (a, b) == (v, u)):
+                self._edges[k] = (a, b, weight)
+                break
+        self._t.emit("graph.weight", id=self._id, u=u, v=v, weight=weight)
+
+    def label_edge(self, u: int, v: int, text: str | None) -> None:
+        """Show text such as "3/5" on edge u-v in place of its weight. `None` clears it."""
+        self._t.emit("graph.label", id=self._id, u=u, v=v, text=text)
+
 
 class TracedGrid:
     """A rectangle of cells, used as a map with walls or as a table.

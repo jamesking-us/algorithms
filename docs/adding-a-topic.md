@@ -120,6 +120,8 @@ Built from the standard input shape (see the trace specification). Nodes are num
 | `g.mark_node(u, state)` | a persistent mark | |
 | `g.mark_edge(u, v, state)` | a persistent mark | |
 | `g.set_value(u, x)` | the number shown beside the node | |
+| `g.set_weight(u, v, w)` | a new weight, which `weight()` and `edges()` then return (both ways if undirected) | |
+| `g.label_edge(u, v, text)` | text such as `"3/5"` shown on the edge in place of its weight; `None` clears it (C++: `g.clear_edge_label(u, v)`) | |
 
 C# uses `g.Size`, `g.Edges`, `MarkNode`, `MarkEdge`, `SetValue`; Java uses `markNode`,
 `markEdge`, `setValue`.

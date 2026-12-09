@@ -117,4 +117,25 @@ public final class TracedGraph {
     public void clearValue(int node) {
         t.emit("graph.value", "id", id, "node", node, "value", null);
     }
+
+    /** Change the weight of edge u-v (both ways if undirected), as weight() and edges() see it. */
+    public void setWeight(int u, int v, double w) {
+        weight.put(key(u, v), w);
+        if (!directed) {
+            weight.put(key(v, u), w);
+        }
+        for (int k = 0; k < edges.size(); k++) {
+            Edge e = edges.get(k);
+            if ((e.u() == u && e.v() == v) || (!directed && e.u() == v && e.v() == u)) {
+                edges.set(k, new Edge(e.u(), e.v(), w));
+                break;
+            }
+        }
+        t.emit("graph.weight", "id", id, "u", u, "v", v, "weight", w);
+    }
+
+    /** Show text such as "3/5" on edge u-v in place of its weight. Null clears it. */
+    public void labelEdge(int u, int v, String text) {
+        t.emit("graph.label", "id", id, "u", u, "v", v, "text", text);
+    }
 }

@@ -42,6 +42,7 @@ public static class EdmondsKarpMaxFlow
             {
                 _table.Set(Capacity, k, CapacityOf[k]);
                 _table.Set(Flow, k, 0);
+                _g.LabelEdge(Tail[k], Head[k], $"0/{CapacityOf[k]}");
                 _touching[Tail[k]].Add(k);
                 _touching[Head[k]].Add(k);
             }
@@ -88,6 +89,7 @@ public static class EdmondsKarpMaxFlow
         {
             FlowOn[k] += Tail[k] == u ? amount : -amount;
             _table.Set(Flow, k, FlowOn[k]);
+            _g.LabelEdge(Tail[k], Head[k], $"{FlowOn[k]}/{CapacityOf[k]}");
             if (FlowOn[k] == CapacityOf[k])
             {
                 _g.MarkEdge(Tail[k], Head[k], "rejected"); // full: no room left forwards

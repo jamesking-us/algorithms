@@ -72,3 +72,22 @@ def test_grid_cells_can_hold_real_numbers():
     events = [json.loads(line) for line in out.getvalue().splitlines()]
     sets = [e for e in events if e["op"] == "grid.set"]
     assert sets[0]["value"] == 1 / 3
+
+
+def test_graph_edge_weights_can_change():
+    import io
+    import json
+
+    from algoviz import Tracer
+
+    out = io.StringIO()
+    t = Tracer(out)
+    g = t.graph("g", {"nodes": [{"label": "A"}, {"label": "B"}, {"label": "C"}], "edges": [[0, 1, 4], [1, 2, 2]]})
+    g.set_weight(2, 1, 7)
+    assert g.weight(1, 2) == 7 and g.weight(2, 1) == 7
+    assert g.edges() == [(0, 1, 4), (1, 2, 7)]
+    g.label_edge(0, 1, "1/4")
+    g.label_edge(0, 1, None)
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+    assert [e["op"] for e in events[1:]] == ["graph.weight", "graph.label", "graph.label"]
+    assert events[1]["weight"] == 7 and events[2]["text"] == "1/4" and events[3]["text"] is None

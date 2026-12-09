@@ -155,6 +155,8 @@ Nodes are numbered from 0. An undirected edge `(u, v)` is the same edge as `(v, 
 | `graph.node` | `id`, `node`, `state` | Node has this state until marked again. |
 | `graph.edge` | `id`, `u`, `v`, `state` | Edge has this state until marked again. |
 | `graph.value` | `id`, `node`, `value` | The number shown beside the node (a distance, a cost). `null` clears it. |
+| `graph.weight` | `id`, `u`, `v`, `weight` | The edge's weight changes (both ways if the graph is undirected). |
+| `graph.label` | `id`, `u`, `v`, `text` | Text shown on the edge in place of its weight, such as a flow `"3/5"`. `null` clears it. |
 
 ### Grid (`grid.*`)
 

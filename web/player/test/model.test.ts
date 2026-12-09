@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe as suite, expect, test } from 'vitest';
 
-import { apply, emptyState, Model, type ArrayState } from '../src/model';
+import { apply, emptyState, Model, type ArrayState, type GraphState } from '../src/model';
 import { describe } from '../src/narrate';
 import type { TraceEvent } from '../src/trace';
 
@@ -102,5 +102,25 @@ suite('array extent', () => {
     expect([a.size, a.capacity]).toEqual([1, 2]);
     expect(describe({ op: 'array.extent', id: 'a', size: 1, capacity: 2 }, state, state)).toBe('A uses 1 of its 2 slots');
     expect(describe({ op: 'array.extent', id: 'a', size: 0, capacity: 0 }, state, state)).toBe('A has no storage');
+  });
+});
+
+suite('graph edge weights', () => {
+  test('change after creation and can carry text', () => {
+    const state = emptyState();
+    const step = (event: Record<string, unknown>) => apply(state, event as unknown as TraceEvent);
+    step({ op: 'graph.new', id: 'g', directed: false, nodes: [{ label: 'A' }, { label: 'B' }], edges: [[0, 1, 1]] });
+    const g = state.structures.g as GraphState;
+    expect(g.weighted).toBe(false);
+    const change = { op: 'graph.weight', id: 'g', u: 1, v: 0, weight: 5 };
+    step(change);
+    expect([g.edges[0].weight, g.weighted]).toEqual([5, true]);
+    expect(describe(change as unknown as TraceEvent, state, state)).toBe('Set the weight of edge B – A to 5');
+    const label = { op: 'graph.label', id: 'g', u: 0, v: 1, text: '2/5' };
+    step(label);
+    expect(g.edges[0].text).toBe('2/5');
+    expect(describe(label as unknown as TraceEvent, state, state)).toBe('Label edge A – B 2/5');
+    step({ ...label, text: null });
+    expect(g.edges[0].text).toBe(null);
   });
 });

@@ -30,6 +30,7 @@ function cellName(g: GridState, r: number, c: number): string {
   if (!g.rowLabels || !g.colLabels) return `cell (${r}, ${c})`;
   const row = distinct(g.rowLabels) ? g.rowLabels[r] : r;
   const col = distinct(g.colLabels) ? g.colLabels[c] : c;
+  if (g.rows === 1) return `${g.id}[${col}]`;
   return `${g.id}[${row}][${col}]`;
 }
 
@@ -224,6 +225,15 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       if (e.state === 'path') return `Edge ${pair} is on the path`;
       if (e.state === 'rejected') return `Rule out edge ${pair}`;
       return `Mark edge ${pair} as ${e.state}`;
+    }
+    case 'graph.weight': {
+      const g = s as GraphState;
+      return `Set the weight of edge ${g.nodes[e.u].label} ${g.directed ? '→' : '–'} ${g.nodes[e.v].label} to ${formatNumber(e.weight)}`;
+    }
+    case 'graph.label': {
+      const g = s as GraphState;
+      const pair = `${g.nodes[e.u].label} ${g.directed ? '→' : '–'} ${g.nodes[e.v].label}`;
+      return e.text === null || e.text === undefined ? `Clear the label on edge ${pair}` : `Label edge ${pair} ${e.text}`;
     }
     case 'graph.value': {
       const name = (s as GraphState).nodes[e.node].label;

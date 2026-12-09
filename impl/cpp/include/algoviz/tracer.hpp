@@ -296,6 +296,28 @@ class TracedGraph {
     t_->emit("graph.value", {{"id", id_}, {"node", node}, {"value", nullptr}}, at);
   }
 
+  // Change the weight of edge u-v (both ways if undirected), as weight() and edges() see it.
+  void set_weight(int u, int v, double weight, Where at = Where::current()) {
+    weight_[{u, v}] = weight;
+    if (!directed_) weight_[{v, u}] = weight;
+    for (Edge& e : edges_) {
+      if ((e.u == u && e.v == v) || (!directed_ && e.u == v && e.v == u)) {
+        e.weight = weight;
+        break;
+      }
+    }
+    t_->emit("graph.weight", {{"id", id_}, {"u", u}, {"v", v}, {"weight", weight}}, at);
+  }
+
+  // Show text such as "3/5" on edge u-v in place of its weight.
+  void label_edge(int u, int v, std::string_view text, Where at = Where::current()) {
+    t_->emit("graph.label", {{"id", id_}, {"u", u}, {"v", v}, {"text", text}}, at);
+  }
+
+  void clear_edge_label(int u, int v, Where at = Where::current()) {
+    t_->emit("graph.label", {{"id", id_}, {"u", u}, {"v", v}, {"text", nullptr}}, at);
+  }
+
  private:
   Tracer* t_;
   std::string id_;

@@ -46,6 +46,7 @@ public final class EdmondsKarpMaxFlow {
         for (int k = 0; k < capacity.length; k++) {
             table.set(CAPACITY, k, capacity[k]);
             table.set(FLOW, k, 0);
+            g.labelEdge(tail[k], head[k], "0/" + capacity[k]);
             touching.get(tail[k]).add(k);
             touching.get(head[k]).add(k);
         }
@@ -90,6 +91,7 @@ public final class EdmondsKarpMaxFlow {
     private void push(int k, int u, int amount) {
         flow[k] += tail[k] == u ? amount : -amount;
         table.set(FLOW, k, flow[k]);
+        g.labelEdge(tail[k], head[k], flow[k] + "/" + capacity[k]);
         if (flow[k] == capacity[k]) {
             g.markEdge(tail[k], head[k], "rejected"); // full: no room left forwards
         } else if (flow[k] > 0) {

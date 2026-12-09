@@ -32,7 +32,9 @@ function array(s: ArrayState): string {
 
 function graph(s: GraphState): string {
   const nodes = s.nodes.map((node) => marked(node.value === null ? node.label : `${node.label} = ${formatNumber(node.value)}`, node.state));
-  const edges = s.edges.filter((edge) => edge.state).map((edge) => marked(`${s.nodes[edge.u].label} to ${s.nodes[edge.v].label}`, edge.state));
+  const edges = s.edges
+    .filter((edge) => edge.state || edge.text)
+    .map((edge) => marked(`${s.nodes[edge.u].label} to ${s.nodes[edge.v].label}${edge.text ? ` (${edge.text})` : ''}`, edge.state));
   return `Graph ${s.id} with ${s.nodes.length} nodes and ${s.edges.length} edges. Nodes: ${listed(nodes, 'nodes')}.${
     edges.length ? ` Edges: ${listed(edges, 'edges')}.` : ''
   }`;

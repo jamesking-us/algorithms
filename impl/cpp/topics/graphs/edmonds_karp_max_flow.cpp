@@ -42,6 +42,7 @@ struct FlowNetwork {
     for (int k = 0; k < static_cast<int>(capacity.size()); k++) {
       table.set(kCapacity, k, capacity[k]);
       table.set(kFlow, k, 0);
+      g.label_edge(tail[k], head[k], "0/" + std::to_string(capacity[k]));
       touching[tail[k]].push_back(k);
       touching[head[k]].push_back(k);
     }
@@ -79,6 +80,7 @@ struct FlowNetwork {
   void push(int k, int u, int amount) {
     flow[k] += tail[k] == u ? amount : -amount;
     table.set(kFlow, k, flow[k]);
+    g.label_edge(tail[k], head[k], std::to_string(flow[k]) + "/" + std::to_string(capacity[k]));
     if (flow[k] == capacity[k]) {
       g.mark_edge(tail[k], head[k], "rejected");  // full: no room left forwards
     } else if (flow[k] > 0) {

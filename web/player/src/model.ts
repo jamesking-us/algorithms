@@ -56,6 +56,8 @@ export interface GraphEdge {
   v: number;
   weight: number;
   state: string | null;
+  /** Text shown on the edge in place of its weight, such as a flow "3/5". */
+  text: string | null;
 }
 
 export interface GraphState {
@@ -244,7 +246,7 @@ export function apply(state: State, e: TraceEvent): void {
           state: null,
           value: null,
         })),
-        edges: edges.map(([u, v, weight]) => ({ u, v, weight, state: null })),
+        edges: edges.map(([u, v, weight]) => ({ u, v, weight, state: null, text: null })),
       };
       break;
     }
@@ -262,6 +264,19 @@ export function apply(state: State, e: TraceEvent): void {
       break;
     case 'graph.value':
       if (s?.kind === 'graph') s.nodes[e.node].value = e.value;
+      break;
+    case 'graph.weight':
+      if (s?.kind === 'graph') {
+        const k = findEdge(s, e.u, e.v);
+        if (k >= 0) s.edges[k].weight = e.weight;
+        s.weighted = true;
+      }
+      break;
+    case 'graph.label':
+      if (s?.kind === 'graph') {
+        const k = findEdge(s, e.u, e.v);
+        if (k >= 0) s.edges[k].text = e.text ?? null;
+      }
       break;
 
     case 'grid.new': {

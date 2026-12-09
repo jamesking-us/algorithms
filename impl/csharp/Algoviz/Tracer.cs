@@ -282,6 +282,27 @@ public sealed class TracedGraph
     /// <summary>Show a number beside a node. Null clears it.</summary>
     public void SetValue(int node, double? value, [CallerLineNumber] int line = 0) =>
         _t.Emit("graph.value", line, ("id", _id), ("node", node), ("value", value));
+
+    /// <summary>Change the weight of edge u-v (both ways if undirected), as Weight and Edges see it.</summary>
+    public void SetWeight(int u, int v, double weight, [CallerLineNumber] int line = 0)
+    {
+        _weight[(u, v)] = weight;
+        if (!Directed) _weight[(v, u)] = weight;
+        for (int k = 0; k < _edges.Count; k++)
+        {
+            var (a, b, _) = _edges[k];
+            if ((a == u && b == v) || (!Directed && a == v && b == u))
+            {
+                _edges[k] = (a, b, weight);
+                break;
+            }
+        }
+        _t.Emit("graph.weight", line, ("id", _id), ("u", u), ("v", v), ("weight", weight));
+    }
+
+    /// <summary>Show text such as "3/5" on edge u-v in place of its weight. Null clears it.</summary>
+    public void LabelEdge(int u, int v, string? text, [CallerLineNumber] int line = 0) =>
+        _t.Emit("graph.label", line, ("id", _id), ("u", u), ("v", v), ("text", text));
 }
 
 /// <summary>A rectangle of integer cells, used as a map with walls or as a table.</summary>

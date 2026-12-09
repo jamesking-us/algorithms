@@ -31,7 +31,7 @@ import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './tr
 const DURATIONS: Record<string, number> = {
   'array.compare': 520, 'array.swap': 640, 'array.set': 520, 'array.get': 400,
   'array.mark': 340, 'array.range': 300, 'array.pointer': 340, 'array.extent': 420,
-  'graph.inspect': 560, 'graph.node': 440, 'graph.edge': 400, 'graph.value': 340,
+  'graph.inspect': 560, 'graph.node': 440, 'graph.edge': 400, 'graph.value': 340, 'graph.weight': 520, 'graph.label': 420,
   'grid.inspect': 300, 'grid.get': 420, 'grid.set': 460, 'grid.mark': 300,
   'plane.field': 1400, 'plane.add': 420, 'plane.move': 520, 'plane.remove': 520, 'plane.mark': 300,
   'plane.probe': 340, 'plane.pair': 480, 'plane.group': 320, 'plane.path': 520, 'plane.extend': 380, 'plot.add': 300,
@@ -48,7 +48,7 @@ const CUSTOM = 'custom';
 /** Events that only annotate the picture. Lines that emit nothing else are instrumentation. */
 const ANNOTATIONS = new Set([
   'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer', 'array.extent',
-  'graph.node', 'graph.edge', 'graph.value', 'grid.mark', 'nodes.mark', 'nodes.note', 'nodes.colour', 'nodes.pointer', 'nodes.drop', 'buckets.mark',
+  'graph.node', 'graph.edge', 'graph.value', 'graph.label', 'grid.mark', 'nodes.mark', 'nodes.note', 'nodes.colour', 'nodes.pointer', 'nodes.drop', 'buckets.mark',
   'plane.mark', 'plane.probe', 'plane.pair', 'plane.path', 'plane.extend', 'plane.field', 'plot.add',
   'net.weights', 'net.activate', 'net.error', 'net.clear',
   'text.mark', 'text.range', 'text.pointer',
