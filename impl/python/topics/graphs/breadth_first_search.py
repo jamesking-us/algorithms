@@ -29,11 +29,3 @@ def breadth_first_search(g: TracedGraph, t: Tracer, source: int) -> list[int]:
 
 def run(input: dict, t: Tracer) -> None:
     breadth_first_search(t.graph("g", input["graph"]), t, input["source"])
-
-
-def generate(prng) -> dict:
-    """A random input, for cross-language fuzz testing."""
-    from algoviz.generate import random_graph
-
-    graph = random_graph(prng)
-    return {"graph": graph, "source": prng.next_int(len(graph["nodes"]))}

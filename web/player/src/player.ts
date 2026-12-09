@@ -1,0 +1,432 @@
+// <algo-player>: plays a trace on the stage, in step with the source code.
+//
+//   <algo-player topic="sorting/quicksort" traces="/traces" inputs='[{"id":"random-16","title":"Random"}]'>
+//     <div class="ap-source" data-lang="python"> ...highlighted source, one .line per line... </div>
+//   </algo-player>
+
+import './player.css';
+
+import { Model, type State } from './model';
+import { describe } from './narrate';
+import { Tray } from './panels';
+import { ArrayView } from './scenes/array';
+import { GraphView } from './scenes/graph';
+import { Stage, type SceneView } from './stage';
+import { STATE_NAMES, THEMES, type Theme } from './theme';
+import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
+
+/** Milliseconds each kind of event stays on screen at 1x speed. */
+const DURATIONS: Record<string, number> = {
+  'array.compare': 520, 'array.swap': 640, 'array.set': 520, 'array.get': 400,
+  'array.mark': 340, 'array.range': 300, 'array.pointer': 340,
+  'graph.inspect': 560, 'graph.node': 440, 'graph.edge': 400, 'graph.value': 340,
+  call: 320, return: 240, var: 280, note: 1100,
+};
+const DEFAULT_DURATION = 420;
+const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
+
+/** Events that only annotate the picture. Lines that emit nothing else are instrumentation. */
+const ANNOTATIONS = new Set([
+  'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer',
+  'graph.node', 'graph.edge', 'graph.value',
+]);
+
+const ICONS = {
+  start: '<rect x="5" y="5" width="2.6" height="14" rx="0.6"/><path d="M19 5l-9 7 9 7z"/>',
+  back: '<path d="M15 5l-8 7 8 7z"/>',
+  play: '<path d="M8 5l11 7-11 7z"/>',
+  pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>',
+  forward: '<path d="M9 5l8 7-8 7z"/>',
+  end: '<rect x="16.4" y="5" width="2.6" height="14" rx="0.6"/><path d="M5 5l9 7-9 7z"/>',
+  theme: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+
+function icon(name: keyof typeof ICONS): string {
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${ICONS[name]}</svg>`;
+}
+
+function currentTheme(): Theme {
+  return THEMES[document.documentElement.dataset.theme === 'projector' ? 'projector' : 'stage'];
+}
+
+export class AlgoPlayer extends HTMLElement {
+  private stage!: Stage;
+  private tray: Tray | null = null;
+  private model: Model | null = null;
+  private bundle: Bundle | null = null;
+  private views: { id: string; view: SceneView }[] = [];
+  private state!: State;
+  private step = 0;
+  private playing = false;
+  private speed = 1;
+  private elapsed = 0;
+  private lastFrame = 0;
+  private snap = true;
+  private language: Lang = 'python';
+  private input = '';
+  private sources = new Map<Lang, HTMLElement>();
+  private currentLine: HTMLElement | null = null;
+  private frameHandle = 0;
+  private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  private themeObserver: MutationObserver | null = null;
+
+  private el!: {
+    stage: HTMLElement; legend: HTMLElement; message: HTMLElement; stepNo: HTMLElement; caption: HTMLElement;
+    tray: HTMLElement; scrub: HTMLInputElement; play: HTMLButtonElement; input: HTMLSelectElement;
+    speed: HTMLSelectElement; tabs: HTMLElement; code: HTMLElement; dim: HTMLInputElement;
+  };
+
+  connectedCallback(): void {
+    if (this.el) return;
+    const inputs: { id: string; title: string }[] = JSON.parse(this.getAttribute('inputs') ?? '[]');
+    const adopted = Array.from(this.querySelectorAll<HTMLElement>('.ap-source'));
+
+    this.insertAdjacentHTML('afterbegin', `
+      <div class="ap-main">
+        <div class="ap-stage">
+          <div class="ap-legend"></div>
+          <div class="ap-message" role="status">Loading…</div>
+        </div>
+        <div class="ap-caption" aria-live="polite"><span class="ap-stepno"></span><span class="ap-text"></span></div>
+        <div class="ap-transport">
+          <div class="ap-buttons">
+            <button type="button" data-do="start" title="Back to the start (Home)">${icon('start')}</button>
+            <button type="button" data-do="back" title="Step back (←)">${icon('back')}</button>
+            <button type="button" data-do="play" class="ap-play" title="Play or pause (Space)">${icon('play')}</button>
+            <button type="button" data-do="forward" title="Step forward (→)">${icon('forward')}</button>
+            <button type="button" data-do="end" title="Jump to the end (End)">${icon('end')}</button>
+          </div>
+          <input class="ap-scrub" type="range" min="0" max="0" value="0" step="1" aria-label="Step">
+          <label class="ap-field">Speed
+            <select class="ap-speed">${SPEEDS.map((s) => `<option value="${s}"${s === 1 ? ' selected' : ''}>${s}×</option>`).join('')}</select>
+          </label>
+          <label class="ap-field">Input
+            <select class="ap-input">${inputs.map((i) => `<option value="${i.id}">${i.title}</option>`).join('')}</select>
+          </label>
+          <button type="button" data-do="theme" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
+          <button type="button" data-do="full" title="Lecture mode: full screen (F)">${icon('full')}</button>
+        </div>
+        <div class="ap-tray"></div>
+      </div>
+      <aside class="ap-code">
+        <div class="ap-code-head">
+          <div class="ap-tabs" role="tablist"></div>
+          <label class="ap-dim" title="Fade the lines that only annotate the picture"><input type="checkbox"> Fade instrumentation</label>
+        </div>
+        <div class="ap-sources"></div>
+      </aside>
+    `);
+
+    const q = <T extends HTMLElement>(selector: string) => this.querySelector<T>(selector)!;
+    this.el = {
+      stage: q('.ap-stage'), legend: q('.ap-legend'), message: q('.ap-message'), stepNo: q('.ap-stepno'),
+      caption: q('.ap-text'), tray: q('.ap-tray'), scrub: q<HTMLInputElement>('.ap-scrub'),
+      play: q<HTMLButtonElement>('.ap-play'), input: q<HTMLSelectElement>('.ap-input'),
+      speed: q<HTMLSelectElement>('.ap-speed'), tabs: q('.ap-tabs'), code: q('.ap-sources'),
+      dim: q<HTMLInputElement>('.ap-dim input'),
+    };
+
+    for (const source of adopted) {
+      const lang = source.dataset.lang as Lang;
+      this.sources.set(lang, source);
+      this.el.code.append(source);
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.role = 'tab';
+      tab.dataset.lang = lang;
+      tab.textContent = LANG_NAMES[lang];
+      tab.addEventListener('click', () => this.setLang(lang));
+      this.el.tabs.append(tab);
+    }
+
+    this.stage = new Stage(this.el.stage, currentTheme());
+    this.themeObserver = new MutationObserver(() => this.stage.setTheme(currentTheme()));
+    this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    this.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-do]');
+      if (button) this.command(button.dataset.do!);
+    });
+    this.el.scrub.addEventListener('input', () => {
+      this.pause();
+      this.goTo(Number(this.el.scrub.value), true);
+    });
+    this.el.speed.addEventListener('change', () => {
+      this.speed = Number(this.el.speed.value);
+      this.writeHash();
+    });
+    this.el.input.addEventListener('change', () => void this.load(this.el.input.value, 0));
+    this.el.dim.addEventListener('change', () => this.el.code.classList.toggle('ap-dimmed', this.el.dim.checked));
+    document.addEventListener('keydown', this.onKey);
+    window.addEventListener('hashchange', this.onHash);
+
+    const hash = this.readHash();
+    const stored = localStorage.getItem('algoviz.lang') as Lang | null;
+    this.setLang(hash.lang ?? (stored && this.sources.has(stored) ? stored : (this.sources.keys().next().value ?? 'python')));
+    if (hash.speed && SPEEDS.includes(hash.speed)) {
+      this.speed = hash.speed;
+      this.el.speed.value = String(hash.speed);
+    }
+    const first = inputs.some((i) => i.id === hash.input) ? hash.input! : inputs[0]?.id;
+    if (first) void this.load(first, hash.step ?? 0);
+
+    this.lastFrame = performance.now();
+    this.frameHandle = requestAnimationFrame(this.frame);
+  }
+
+  disconnectedCallback(): void {
+    cancelAnimationFrame(this.frameHandle);
+    document.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('hashchange', this.onHash);
+    this.themeObserver?.disconnect();
+  }
+
+  // -- loading ------------------------------------------------------------------------
+
+  private async load(input: string, step: number): Promise<void> {
+    this.pause();
+    this.input = input;
+    this.el.input.value = input;
+    this.el.message.textContent = 'Loading…';
+    this.el.message.hidden = false;
+    try {
+      const url = `${this.getAttribute('traces') ?? 'traces'}/${this.getAttribute('topic')}/${input}.json`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+      const bundle: Bundle = await response.json();
+      if (this.input !== input) return; // a newer request won
+      this.show(bundle, step);
+      this.el.message.hidden = true;
+    } catch (error) {
+      this.el.message.textContent = `Could not load this trace (${(error as Error).message}).`;
+    }
+  }
+
+  private show(bundle: Bundle, step: number): void {
+    this.bundle = bundle;
+    this.model = new Model(bundle.events);
+    const final = structuredClone(this.model.stateAt(this.model.length));
+
+    this.views = [];
+    for (const id of final.order) {
+      const structure = final.structures[id];
+      if (structure.kind === 'array') this.views.push({ id, view: new ArrayView(structure) });
+      else if (structure.kind === 'graph') this.views.push({ id, view: new GraphView(structure) });
+    }
+    this.stage.setViews(this.views.map((v) => v.view));
+    this.tray = new Tray(this.el.tray, final, bundle.events.some((e) => e.op === 'call'));
+    this.buildLegend(bundle.events);
+    this.markInstrumentation(bundle);
+
+    this.el.scrub.max = String(this.model.length);
+    this.step = -1;
+    this.goTo(step, true);
+  }
+
+  private buildLegend(events: TraceEvent[]): void {
+    const used = new Set<string>();
+    for (const e of events) if (typeof e.state === 'string') used.add(e.state);
+    const theme = currentTheme();
+    this.el.legend.replaceChildren(
+      ...Object.keys(STATE_NAMES).filter((s) => used.has(s)).map((s) => {
+        const chip = document.createElement('span');
+        chip.className = 'ap-legend-item';
+        chip.style.setProperty('--c', theme.states[s]);
+        chip.textContent = STATE_NAMES[s];
+        return chip;
+      }),
+    );
+  }
+
+  private markInstrumentation(bundle: Bundle): void {
+    for (const [lang, source] of this.sources) {
+      const lines = Array.from(source.querySelectorAll<HTMLElement>('.line'));
+      const numbers = bundle.lines[lang] ?? [];
+      const real = new Set<number>();
+      const seen = new Set<number>();
+      numbers.forEach((line, k) => {
+        seen.add(line);
+        if (!ANNOTATIONS.has(bundle.events[k].op)) real.add(line);
+      });
+      lines.forEach((element, k) => element.classList.toggle('ap-instr', seen.has(k + 1) && !real.has(k + 1)));
+    }
+  }
+
+  // -- playback -----------------------------------------------------------------------
+
+  private command(name: string): void {
+    if (!this.model) return;
+    switch (name) {
+      case 'start': this.pause(); this.goTo(0, true); break;
+      case 'back': this.pause(); this.goTo(this.step - 1); break;
+      case 'forward': this.pause(); this.goTo(this.step + 1); break;
+      case 'end': this.pause(); this.goTo(this.model.length, true); break;
+      case 'play': this.playing ? this.pause() : this.play(); break;
+      case 'theme': {
+        const next = document.documentElement.dataset.theme === 'projector' ? 'stage' : 'projector';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('algoviz.theme', next);
+        if (this.bundle) this.buildLegend(this.bundle.events);
+        break;
+      }
+      case 'full':
+        if (document.fullscreenElement) void document.exitFullscreen();
+        else void this.requestFullscreen();
+        break;
+    }
+  }
+
+  private play(): void {
+    if (!this.model) return;
+    if (this.step >= this.model.length) this.goTo(0, true);
+    this.playing = true;
+    this.elapsed = 0;
+    this.el.play.innerHTML = icon('pause');
+  }
+
+  private pause(): void {
+    if (!this.playing) return;
+    this.playing = false;
+    this.el.play.innerHTML = icon('play');
+    this.writeHash();
+  }
+
+  private goTo(step: number, snap = false): void {
+    const model = this.model;
+    if (!model) return;
+    step = Math.max(0, Math.min(model.length, Math.round(step)));
+    if (step === this.step) return;
+    const adjacent = Math.abs(step - this.step) === 1;
+    const before = step === this.step + 1 ? this.state : model.stateAt(step - 1);
+    const state = model.stateAt(step);
+    const event = model.eventAt(step);
+    this.step = step;
+    this.state = state;
+    if (snap || !adjacent) this.snap = true;
+
+    for (const { id, view } of this.views) {
+      const structure = state.structures[id];
+      view.group.visible = !!structure;
+      if (structure) view.sync(structure, event, state);
+    }
+    this.tray?.update(state);
+
+    this.el.scrub.value = String(step);
+    this.el.stepNo.textContent = `${step} / ${model.length}`;
+    this.el.caption.textContent = event
+      ? describe(event, before, state)
+      : 'Press play, or step forward with the → key.';
+    this.highlightLine();
+    if (!this.playing) this.writeHash();
+  }
+
+  private readonly frame = (now: number): void => {
+    this.frameHandle = requestAnimationFrame(this.frame);
+    const dt = Math.min(0.1, (now - this.lastFrame) / 1000);
+    this.lastFrame = now;
+
+    if (this.playing && this.model) {
+      this.elapsed += dt * 1000 * this.speed;
+      for (let guard = 0; guard < 64; guard++) {
+        const next = this.model.events[this.step];
+        if (!next) {
+          this.pause();
+          break;
+        }
+        const duration = DURATIONS[next.op] ?? DEFAULT_DURATION;
+        if (this.elapsed < duration) break;
+        this.elapsed -= duration;
+        this.goTo(this.step + 1);
+      }
+    }
+
+    const rate = this.snap || this.reducedMotion.matches ? Infinity : Math.max(1, Math.min(8, this.speed));
+    this.snap = false;
+    this.stage.render(dt, rate);
+  };
+
+  // -- code panel ---------------------------------------------------------------------
+
+  private setLang(lang: Lang): void {
+    if (!this.sources.has(lang)) return;
+    this.language = lang;
+    localStorage.setItem('algoviz.lang', lang);
+    for (const [name, source] of this.sources) source.hidden = name !== lang;
+    for (const tab of Array.from(this.el.tabs.children) as HTMLElement[]) {
+      tab.setAttribute('aria-selected', String(tab.dataset.lang === lang));
+    }
+    this.highlightLine();
+    if (this.model) this.writeHash();
+  }
+
+  private highlightLine(): void {
+    this.currentLine?.classList.remove('ap-current');
+    this.currentLine = null;
+    const source = this.sources.get(this.language);
+    const number = this.step >= 1 ? this.bundle?.lines[this.language]?.[this.step - 1] : undefined;
+    if (!source || !number) return;
+    const line = source.querySelectorAll<HTMLElement>('.line')[number - 1];
+    if (!line) return;
+    line.classList.add('ap-current');
+    this.currentLine = line;
+    // Keep the line in view without scrolling the page itself.
+    const scroller = source;
+    const top = line.offsetTop - scroller.offsetTop;
+    const margin = scroller.clientHeight * 0.25;
+    if (top < scroller.scrollTop + margin || top > scroller.scrollTop + scroller.clientHeight - margin) {
+      scroller.scrollTop = top - scroller.clientHeight / 2;
+    }
+  }
+
+  // -- deep links and keyboard --------------------------------------------------------
+
+  private readHash(): { input?: string; step?: number; lang?: Lang; speed?: number } {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const lang = params.get('lang') as Lang | null;
+    return {
+      input: params.get('input') ?? undefined,
+      step: params.has('step') ? Number(params.get('step')) : undefined,
+      lang: lang && LANGS.includes(lang) && this.sources.has(lang) ? lang : undefined,
+      speed: params.has('speed') ? Number(params.get('speed')) : undefined,
+    };
+  }
+
+  private writeHash(): void {
+    const params = new URLSearchParams({ input: this.input, step: String(this.step), lang: this.language });
+    if (this.speed !== 1) params.set('speed', String(this.speed));
+    history.replaceState(null, '', `#${params}`);
+  }
+
+  private readonly onHash = (): void => {
+    const hash = this.readHash();
+    if (hash.lang) this.setLang(hash.lang);
+    if (hash.input && hash.input !== this.input) void this.load(hash.input, hash.step ?? 0);
+    else if (hash.step !== undefined && hash.step !== this.step) this.goTo(hash.step, true);
+  };
+
+  private readonly onKey = (event: KeyboardEvent): void => {
+    const target = event.target as HTMLElement;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (target.closest('input:not([type=range]), textarea, select, [contenteditable]')) return;
+    const jump = event.shiftKey ? 10 : 1;
+    switch (event.key) {
+      case ' ': this.command('play'); break;
+      case 'ArrowRight': this.pause(); this.goTo(this.step + jump, jump > 1); break;
+      case 'ArrowLeft': this.pause(); this.goTo(this.step - jump, jump > 1); break;
+      case 'Home': this.command('start'); break;
+      case 'End': this.command('end'); break;
+      case 'f': case 'F': this.command('full'); break;
+      case 't': case 'T': this.command('theme'); break;
+      case '1': case '2': case '3': case '4': {
+        const lang = Array.from(this.sources.keys())[Number(event.key) - 1];
+        if (lang) this.setLang(lang);
+        break;
+      }
+      default: return;
+    }
+    event.preventDefault();
+  };
+}
+
+if (!customElements.get('algo-player')) customElements.define('algo-player', AlgoPlayer);

@@ -44,6 +44,9 @@ public sealed class Tracer(TextWriter? output)
 
     public TracedStack Stack(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
 
+    public TracedPriorityQueue PriorityQueue(string id, string? of = null, [CallerLineNumber] int line = 0) =>
+        new(this, id, of, line);
+
     public void Header(string topic, string input)
     {
         if (output is null) return;
@@ -255,6 +258,45 @@ public sealed class TracedQueue
     public int Pop([CallerLineNumber] int line = 0)
     {
         int value = _items.Dequeue();
+        _t.Emit("seq.pop_front", line, ("id", _id));
+        return value;
+    }
+}
+
+/// <summary>
+/// A queue that always pops the value with the smallest priority.
+/// Ties go to the smaller value, then to the earlier push, in every language.
+/// </summary>
+public sealed class TracedPriorityQueue
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly List<(double Priority, int Value)> _items = [];
+
+    internal TracedPriorityQueue(Tracer t, string id, string? of, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "priority"), ("of", of));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public double MinPriority => _items[0].Priority;
+
+    public void Push(int value, double priority, [CallerLineNumber] int line = 0)
+    {
+        int i = 0;
+        while (i < _items.Count && _items[i].CompareTo((priority, value)) <= 0) i++;
+        _items.Insert(i, (priority, value));
+        _t.Emit("seq.insert", line, ("id", _id), ("i", i), ("value", value), ("priority", priority));
+    }
+
+    public int Pop([CallerLineNumber] int line = 0)
+    {
+        int value = _items[0].Value;
+        _items.RemoveAt(0);
         _t.Emit("seq.pop_front", line, ("id", _id));
         return value;
     }

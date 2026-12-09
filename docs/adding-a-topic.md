@@ -1,0 +1,152 @@
+# Adding a topic
+
+A topic is one algorithm or data structure. It is finished when it meets the definition of
+done in the [roadmap](../ROADMAP.md#8-definition-of-done-for-a-topic). This page is the
+procedure and the rules.
+
+## Steps
+
+1. **Scaffold.** `tools/new_topic.py sorting/bubble-sort "Bubble sort" --module D --tier 1`
+   creates the catalog entry and a stub in each language. Use the id listed for the topic in
+   `catalog/modules.json`.
+2. **Write the Python implementation first.** It is the reference.
+3. **Write inputs.** Each `catalog/<id>/inputs/<name>.json` is one preset, listed in
+   `topic.json`. Choose inputs that teach: a typical case, the worst case, an awkward case.
+   Keep them small enough to watch (roughly 8 to 24 elements, up to a few hundred events).
+4. **Test Python against an oracle** in `impl/python/tests/`: the standard library, or a
+   deliberately different, obviously correct implementation. Use Hypothesis.
+5. **Add a fuzz generator** in `impl/python/fuzzing/<module>.py`.
+6. **Record the golden traces:** `tools/algoviz.py record <id>`. Read one. Does the sequence
+   of events tell the story of the algorithm?
+7. **Port to C++, C# and Java**, keeping the traced operations in the same order.
+8. **Check:** `tools/algoviz.py check <id>` and `tools/algoviz.py fuzz <id>` must pass for
+   all four languages.
+9. **Write the lesson** in `catalog/<id>/lesson.md`: the idea, why it works (the invariant),
+   cost, pitfalls, in practice. Refer to what the reader can see on screen.
+10. **Watch it.** Build the site and play every input in every language tab.
+
+## Rules for implementations
+
+**It is teaching code.** A reader should be able to follow it with the textbook open.
+Prefer clear names and the standard formulation over cleverness.
+
+**The four versions must do the same traced operations in the same order.** Everything
+between traced operations is free: write each language idiomatically.
+
+**Traced calls are made from the topic's own file.** The tracer records the line number of
+the call, and the code panel highlights that line.
+
+**Be deterministic.**
+
+- Randomness comes only from the tracer library's `Prng`.
+- Never iterate over a hash map or hash set in traced code.
+- Graph neighbours come in input order; do not sort or reorder them.
+- Break ties explicitly and identically in all four languages.
+
+**Keep instrumentation light.** Reads, writes, comparisons, swaps, pushes and pops are
+recorded by the traced structures themselves. Add `mark`, `range`, `pointer`, `enter`/`exit`
+and `note` only where they make the picture clearer. If a line exists only to annotate, it
+should be a single call.
+
+**The entry point is `run(input, tracer)`.** It builds the traced structures from the input
+and calls the algorithm. Keep it at the bottom of the file.
+
+## The tracer API
+
+The same operations exist in every language, named in that language's style.
+
+### Tracer
+
+| Python | C++ | C# | Java |
+|---|---|---|---|
+| `t.array("a", values)` | `t.array("a", json)` | `t.Array("a", json)` | `t.array("a", json)` |
+| `t.graph("g", spec)` | `t.graph("g", json)` | `t.Graph("g", json)` | `t.graph("g", json)` |
+| `t.queue("q", of="g")` | `t.queue("q", "g")` | `t.Queue("q", of: "g")` | `t.queue("q", "g")` |
+| `t.stack("s")` | `t.stack("s")` | `t.Stack("s")` | `t.stack("s")` |
+| `t.priority_queue("pq")` | `t.priority_queue("pq")` | `t.PriorityQueue("pq")` | `t.priorityQueue("pq")` |
+| `t.enter("sort", lo=lo, hi=hi)` | `t.enter("sort", {{"lo", lo}, {"hi", hi}})` | `t.Enter("sort", [("lo", lo), ("hi", hi)])` | `t.enter("sort", "lo", lo, "hi", hi)` |
+| `t.exit()` | `t.exit()` | `t.Exit()` | `t.exit()` |
+| `t.set("target", 7)` | `t.set("target", 7)` | `t.Set("target", 7)` | `t.set("target", 7)` |
+| `t.note("text")` | `t.note("text")` | `t.Note("text")` | `t.note("text")` |
+
+`of` names the graph whose node labels a queue's values refer to, so the panel shows `B`
+rather than `1`. `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
+
+### Array
+
+An array of integers. Methods, in Python spelling; C# capitalizes them, and uses `Length`
+for the size.
+
+| Method | Records | Returns |
+|---|---|---|
+| `a.size()` | nothing | the length |
+| `a.get(i)` | a read | the value |
+| `a.set(i, value)` | a write | |
+| `a.less(i, j)` | a comparison | whether `a[i] < a[j]` |
+| `a.swap(i, j)` | a swap | |
+| `a.mark(i, state)` | a persistent mark | |
+| `a.range(name, lo, hi)` | a named inclusive range; `lo > hi` removes it | |
+| `a.pointer(name, i)` | a named index pointer; `-1` removes it | |
+
+Bars outside every named range are dimmed, so a range is the way to show "the part being
+worked on". Create a second array (for example a merge buffer) with another call to
+`t.array` and a different id; it appears below the first.
+
+### Graph
+
+Built from the standard input shape (see the trace specification). Nodes are numbered from 0.
+
+| Method | Records | Returns |
+|---|---|---|
+| `g.size()` | nothing | the number of nodes |
+| `g.neighbors(u)` | an edge inspection as each neighbour is produced | neighbours in input order |
+| `g.weight(u, v)` | nothing | the edge weight (1 if the input gives none) |
+| `g.edges()` | nothing | all edges in input order |
+| `g.label(u)` | nothing | the node's label |
+| `g.mark_node(u, state)` | a persistent mark | |
+| `g.mark_edge(u, v, state)` | a persistent mark | |
+| `g.set_value(u, x)` | the number shown beside the node | |
+
+C# uses `g.Size`, `g.Edges`, `MarkNode`, `MarkEdge`, `SetValue`; Java uses `markNode`,
+`markEdge`, `setValue`.
+
+### Queue, stack, priority queue
+
+| Method | Queue | Stack | Priority queue |
+|---|---|---|---|
+| `push(value)` | to the back | on top | `push(value, priority)` |
+| `pop()` | from the front | from the top | the smallest priority |
+| `empty()` (`IsEmpty`, `isEmpty()`) | yes | yes | yes |
+| `size()` (`Count`) | yes | yes | yes |
+| peek | `front()` | `top()` | `min_priority()` |
+
+The priority queue breaks ties by smaller value, then earlier push. That order is part of
+the trace specification, so do not substitute a language's own heap in traced code.
+
+### States
+
+`mark` calls take one of: `idle` (clear), `active`, `frontier`, `visited`, `done`, `path`,
+`tree`, `pivot`, `rejected`. Their meanings are in the trace specification. Do not invent
+new ones in a topic; propose an addition to the specification instead.
+
+## Where things go
+
+| What | Where |
+|---|---|
+| Catalog entry, inputs, golden traces, lesson | `catalog/<module>/<topic>/` |
+| Python | `impl/python/topics/<module>/<topic>.py` |
+| C++ | `impl/cpp/topics/<module>/<topic>.cpp` |
+| C# | `impl/csharp/Topics/<Module>/<Topic>.cs` |
+| Java | `impl/java/src/main/java/topics/<module>/<Topic>.java` |
+| Python oracle tests | `impl/python/tests/test_<module>.py` |
+| Fuzz generators | `impl/python/fuzzing/<module>.py` |
+
+Runners find topics by name, so no registry needs editing. In C++ the file registers itself
+with `ALGOVIZ_TOPIC("<id>", run)`.
+
+## Extending the trace vocabulary
+
+If a topic needs a kind of event that does not exist: add it to `spec/trace-v1.md`, implement
+it in all four tracer libraries, teach the player's model (`web/player/src/model.ts`), the
+narration (`narrate.ts`) and a scene or panel to draw it, and add a tracer test in each
+language. Do this in a separate change from the topic that needs it.

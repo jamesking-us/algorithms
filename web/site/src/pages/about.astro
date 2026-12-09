@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { base } from '../lib/catalog';
+---
+
+<Base title="How it works · Algorithms, visible">
+  <article class="prose">
+    <h1>How it works</h1>
+    <p>
+      Nothing on this site is a hand-drawn animation. Every topic is ordinary code, written four times, in
+      C++, C#, Java and Python. When that code runs, a small library records what it does to its data: which
+      elements it compared, what it swapped, which edge it followed. The recording is called a
+      <strong>trace</strong>, and the player on each page replays it.
+    </p>
+
+    <h2>One recording, four languages</h2>
+    <p>
+      For the same input, all four implementations must produce the same trace, event for event. That is
+      checked automatically on every change, on hand-picked inputs and on randomly generated ones. It is what
+      lets you switch language tabs in the middle of a run and land on the corresponding line.
+    </p>
+
+    <h2>What you can do with it</h2>
+    <ul>
+      <li>Step forwards and backwards, or drag the slider to any point in the run.</li>
+      <li>Follow the highlighted source line in any of the four languages.</li>
+      <li>Choose inputs that show the best case, the worst case and the awkward cases.</li>
+      <li>Press <code>F</code> for lecture mode and <code>T</code> for a high-contrast projector theme.</li>
+      <li>Copy the address bar to link to the exact step you are looking at.</li>
+    </ul>
+
+    <h2>Colour means the same thing everywhere</h2>
+    <p>
+      Orange is what the code is looking at now. Yellow has been discovered and is waiting. Blue has been
+      processed. Green is final. The palette is chosen to stay distinguishable under the common forms of
+      colour blindness.
+    </p>
+
+    <h2>Read the code</h2>
+    <p>
+      Every implementation, the trace format and this site are in the
+      <a href="https://github.com/jamesking-us/algorithms">repository</a>. Start from the
+      <a href={base()}>catalog</a>.
+    </p>
+  </article>
+</Base>

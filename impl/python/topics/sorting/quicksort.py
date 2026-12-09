@@ -34,8 +34,3 @@ def partition(a: TracedArray, lo: int, hi: int) -> int:
 
 def run(input: dict, t: Tracer) -> None:
     quicksort(t.array("a", input["values"]), t)
-
-
-def generate(prng) -> dict:
-    """A random input, for cross-language fuzz testing."""
-    return {"values": [prng.next_int(100) for _ in range(prng.next_int(24))]}

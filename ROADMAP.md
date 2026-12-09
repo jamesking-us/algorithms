@@ -7,6 +7,19 @@ implementation can be *watched* executing in a high-quality, web-based rendering
 This document is the plan: what gets built, how it fits together, in what order, and
 what has to be true before each phase is called done.
 
+## Status
+
+| Phase | State |
+|---|---|
+| 0. Foundations and vertical slice | **Done.** Trace format, four tracer libraries, conformance and fuzz tooling, player, site, CI. |
+| 1. Platform and classic core | **In progress.** See the coverage matrix: `python3 tools/algoviz.py coverage`. |
+| 2. AI and optimization showcase | Not started |
+| 3. The full standard curriculum | Not started |
+| 4. Advanced topics and the long tail | Not started |
+
+Decisions taken (section 11): Three.js; a shared trace format with one web player;
+open source on GitHub Pages. How to add a topic: [docs/adding-a-topic.md](docs/adding-a-topic.md).
+
 ---
 
 ## 1. Goals
@@ -69,48 +82,56 @@ Consequences of this choice:
 
 Instrumentation must not bury the algorithm. The rules:
 
-1. Algorithms are written against each language's ordinary container interface
-   (`List<T>` in Java, `IList<T>` in C#, a template parameter in C++, duck typing in
-   Python). Passing a plain container runs the algorithm at full speed for tests and
-   benchmarks; passing a traced container emits read and write events automatically.
-2. Semantic operations go through a tiny, fixed vocabulary of helpers such as `less(a, i, j)`
-   and `swap(a, i, j)`. This is the same convention Sedgewick's textbooks use, so the code
-   still reads like a textbook.
-3. Anything else worth showing (a pivot choice, entering a recursive call, an invariant
-   holding) is a single-line `trace.note(...)` call. The code panel has a toggle that hides
-   these lines.
+1. Algorithms work on **traced structures**: an array, graph, queue, stack or priority
+   queue that behaves like an ordinary container and records what is done to it. Reads,
+   writes, pushes and pops need no extra code. Iterating a graph's neighbours records each
+   edge inspection.
+2. Array comparisons and exchanges go through `a.less(i, j)` and `a.swap(i, j)`. This is the
+   convention Sedgewick's textbooks use (`less` and `exch`), so the code still reads like a
+   textbook.
+3. Anything else worth showing (a pivot choice, a recursive call, a settled node) is a
+   single-line call such as `a.mark(i, "pivot")` or `t.enter("sort", lo=lo, hi=hi)`. The
+   code panel can fade these lines.
 4. Source line numbers are captured automatically at the call site
    (`std::source_location`, `[CallerLineNumber]`, `StackWalker`, Python frames). Nobody
    maintains line numbers by hand.
+5. A tracer created with `Tracer.none()` records nothing, so tests run the same code
+   untraced.
 
-A sketch of what an implementation looks like (Python shown; the other three have the same
+The partition step of quicksort, as shipped (Python shown; the other three have the same
 shape):
 
 ```python
-def bubble_sort(a, trace=NO_TRACE):
-    for end in range(len(a) - 1, 0, -1):
-        for i in range(end):
-            if less(a, i + 1, i):
-                swap(a, i, i + 1)
-        trace.note("settled", index=end)
+def partition(a: TracedArray, lo: int, hi: int) -> int:
+    a.mark(hi, "pivot")
+    i = lo
+    for j in range(lo, hi):
+        if a.less(j, hi):
+            a.swap(i, j)
+            i += 1
+    a.swap(i, hi)
+    a.mark(i, "done")
+    return i
 ```
 
-and the trace it produces:
+and the start of the trace it produces:
 
 ```json
-{"v": 1, "topic": "sorting/bubble-sort", "lang": "python", "input": "random-8", "seed": 42}
-{"t": 0, "op": "array.init", "id": "a", "values": [5, 2, 9, 1, 7, 3, 8, 4]}
-{"t": 1, "op": "array.compare", "id": "a", "i": 1, "j": 0, "result": true, "line": 4}
-{"t": 2, "op": "array.swap", "id": "a", "i": 0, "j": 1, "line": 5}
+{"trace": 1, "topic": "sorting/quicksort", "input": "random-16", "lang": "python"}
+{"op": "array.new", "id": "a", "values": [41, 7, 88, 23, 64, 15, 97, 52], "line": 36}
+{"op": "array.mark", "id": "a", "i": 7, "state": "pivot", "line": 24}
+{"op": "array.compare", "id": "a", "i": 0, "j": 7, "line": 27}
+{"op": "array.swap", "id": "a", "i": 0, "j": 0, "line": 28}
 ```
+
+The format is specified in [spec/trace-v1.md](spec/trace-v1.md).
 
 ### 2.2 Cross-language determinism
 
 Four languages must agree event for event. The trace specification therefore pins down:
 
-- **Randomness.** One specified PRNG (for example SplitMix64 or PCG32) implemented in all
-  four tracer libraries, with shared test vectors. No use of language-native RNGs in traced
-  code.
+- **Randomness.** One specified PRNG (SplitMix64) implemented in all four tracer libraries,
+  with shared test vectors. No use of language-native RNGs in traced code.
 - **Ordering.** No iteration over unordered containers in traced code; tie-breaking rules
   are explicit (for example, neighbours visited in ascending id order).
 - **Integers.** Fixed widths stated in the spec; Python masks where overflow matters.
@@ -147,9 +168,9 @@ golden traces and validated in CI.
 | Player language | TypeScript | Type-checked trace schema shared with the spec | — |
 | Site | Astro + MDX, player shipped as a `<algo-player>` web component | Static, content-first, embeddable anywhere | Next.js, Docusaurus |
 | Code panel | Shiki (highlighting), KaTeX (maths) | Accurate grammars for all four languages | CodeMirror (only needed once code is editable) |
-| C++ | C++20, CMake, Catch2 | `std::source_location`, concepts | — |
-| C# | Current .NET LTS, xUnit | — | — |
-| Java | Current Java LTS, Gradle, JUnit 5 | — | — |
+| C++ | C++20, CMake, CTest | `std::source_location`, concepts; no third-party dependencies | Catch2 |
+| C# | .NET 10, xUnit | — | — |
+| Java | Java 21, Gradle, JUnit 5 | — | — |
 | Python | 3.12+, pytest, Hypothesis, ruff | Property-based tests against the standard library | — |
 | Trace format | JSON Lines, described by JSON Schema, versioned; compact binary encoding added if size demands | Human-readable, diffable goldens | Protobuf from day one |
 | Web tests | Vitest, Playwright visual regression | Catches rendering regressions per scene | — |
@@ -253,8 +274,8 @@ algorithms/
 ├── spec/                  Trace schema, event vocabulary, PRNG spec and test vectors
 ├── catalog/
 │   └── sorting/quicksort/
-│       ├── topic.yaml     Id, tier, scene bindings, complexity, prerequisites, presets
-│       ├── lesson.mdx     Explanation, invariant, pitfalls, in-practice notes
+│       ├── topic.json     Id, tier, summary, complexity, presets, source paths
+│       ├── lesson.md      Explanation, invariant, pitfalls, in-practice notes
 │       ├── inputs/        Preset inputs
 │       └── golden/        Canonical traces per input
 ├── impl/
@@ -265,7 +286,7 @@ algorithms/
 ├── web/
 │   ├── player/            Timeline engine, scene kit, <algo-player> component
 │   └── site/              Astro site, generated from catalog/
-├── tools/                 Scaffolder, trace recorder, conformance runner, coverage report
+├── tools/                 Scaffolder, trace recorder, conformance and fuzz runner, coverage report
 └── .github/workflows/     Build, test, conformance, visual regression, deploy
 ```
 
@@ -277,9 +298,12 @@ A topic ships only when all of the following hold. CI publishes a topic × langu
 matrix so progress is always visible.
 
 1. Four implementations exist, pass lint, and follow the shared structure.
-2. Each has unit tests, including property-based tests against a standard-library oracle
-   where one exists.
-3. For every preset input, all four produce the golden trace (floats within tolerance).
+2. The Python reference has property-based tests against an oracle: the standard library,
+   or an independent and obviously correct implementation.
+3. For every preset input, all four produce the golden trace (floats within tolerance), and
+   all four agree with each other on randomly generated inputs (`tools/algoviz.py fuzz`).
+   Together with item 2 this tests every language on arbitrary input without writing each
+   test four times.
 4. Scene bindings, narration captions and operation counters are in place; a visual
    regression snapshot is recorded.
 5. The lesson page is complete: intuition, invariant, complexity, pitfalls, in practice,

@@ -1,0 +1,70 @@
+// The model and narration are checked against every golden trace in the catalog, so a new
+// topic is covered the moment its traces are recorded.
+
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe as suite, expect, test } from 'vitest';
+
+import { Model, type ArrayState } from '../src/model';
+import { describe } from '../src/narrate';
+import type { TraceEvent } from '../src/trace';
+
+const CATALOG = join(__dirname, '..', '..', '..', 'catalog');
+
+function goldens(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return goldens(path);
+    return path.endsWith('.jsonl') ? [path] : [];
+  });
+}
+
+function load(path: string): TraceEvent[] {
+  return readFileSync(path, 'utf-8').split('\n').filter(Boolean).slice(1).map((line) => JSON.parse(line));
+}
+
+const all = goldens(CATALOG);
+
+test('the catalog has golden traces', () => {
+  expect(all.length).toBeGreaterThan(0);
+});
+
+suite.each(all.map((path) => [path.slice(CATALOG.length + 1), path]))('%s', (_name, path) => {
+  const events = load(path);
+  const model = new Model(events);
+
+  test('random access matches stepping forward', () => {
+    const sequential = new Model(events);
+    const snapshots = Array.from({ length: events.length + 1 }, (_, k) => structuredClone(sequential.stateAt(k)));
+    const order = [events.length, 0, Math.floor(events.length / 2), 1, events.length - 1, 70, 3, 200, 65, 64, 63];
+    for (const step of order.filter((k) => k >= 0 && k <= events.length)) {
+      expect(model.stateAt(step)).toEqual(snapshots[step]);
+    }
+  });
+
+  test('every event has a caption', () => {
+    const walker = new Model(events);
+    let before = structuredClone(walker.stateAt(0));
+    events.forEach((event, k) => {
+      const after = walker.stateAt(k + 1);
+      const caption = describe(event, before, after);
+      expect(caption, `event ${k}: ${event.op}`).toBeTruthy();
+      expect(caption, `event ${k}: ${event.op}`).not.toMatch(/undefined|NaN|\[object/);
+      before = structuredClone(after);
+    });
+  });
+
+  test('the call stack is balanced', () => {
+    expect(model.stateAt(events.length).stack).toEqual([]);
+  });
+});
+
+test('quicksort leaves the array sorted with every position final', () => {
+  const events = load(join(CATALOG, 'sorting', 'quicksort', 'golden', 'random-16.jsonl'));
+  const final = new Model(events).stateAt(events.length);
+  const a = final.structures.a as ArrayState;
+  const values = a.items.map((item) => item.value);
+  expect(values).toEqual([...values].sort((x, y) => x - y));
+  expect(a.marks.every((mark) => mark === 'done')).toBe(true);
+  expect(new Set(a.items.map((item) => item.key)).size).toBe(values.length);
+});

@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * Writes trace events (spec/trace-v1.md) to a stream. Algorithms never build events by
  * hand: they use the traced structures created by {@link #array}, {@link #graph},
- * {@link #queue} and {@link #stack}, which behave like ordinary containers and record what
+ * {@link #queue}, {@link #stack} and {@link #priorityQueue}, which behave like ordinary containers and record what
  * is done to them. {@link #none()} records nothing.
  */
 public final class Tracer {
@@ -78,6 +78,15 @@ public final class Tracer {
     /** A stack whose values are node numbers of the graph with id {@code of}. */
     public TracedStack stack(String id, String of) {
         return new TracedStack(this, id, of);
+    }
+
+    public TracedPriorityQueue priorityQueue(String id) {
+        return new TracedPriorityQueue(this, id, null);
+    }
+
+    /** A priority queue whose values are node numbers of the graph with id {@code of}. */
+    public TracedPriorityQueue priorityQueue(String id, String of) {
+        return new TracedPriorityQueue(this, id, of);
     }
 
     public void header(String topic, String input) {

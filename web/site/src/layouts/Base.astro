@@ -1,0 +1,60 @@
+---
+import { base } from '../lib/catalog';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  bare?: boolean;
+}
+
+const { title, description = 'Watch algorithms and data structures run, in C++, C#, Java and Python.', bare = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="stage">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base()}favicon.svg`} />
+    <script is:inline>
+      document.documentElement.dataset.theme = localStorage.getItem('algoviz.theme') === 'projector' ? 'projector' : 'stage';
+    </script>
+  </head>
+  <body class:list={{ bare }}>
+    {
+      !bare && (
+        <header class="site-header">
+          <a class="brand" href={base()}>
+            <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+              <rect x="3" y="17" width="5" height="12" rx="1.5" fill="#56B4E9" />
+              <rect x="10" y="9" width="5" height="20" rx="1.5" fill="#E69F00" />
+              <rect x="17" y="13" width="5" height="16" rx="1.5" fill="#009E73" />
+              <rect x="24" y="4" width="5" height="25" rx="1.5" fill="#CC79A7" />
+            </svg>
+            <span>Algorithms, visible</span>
+          </a>
+          <nav>
+            <a href={base()}>Catalog</a>
+            <a href={`${base()}about/`}>How it works</a>
+            <a href="https://github.com/jamesking-us/algorithms">Source</a>
+          </nav>
+        </header>
+      )
+    }
+    <main>
+      <slot />
+    </main>
+    {
+      !bare && (
+        <footer class="site-footer">
+          Every animation on this site is a recording of real code. The same run is implemented in C++, C#, Java
+          and Python, and all four must produce identical traces.
+        </footer>
+      )
+    }
+  </body>
+</html>

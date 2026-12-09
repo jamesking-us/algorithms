@@ -1,0 +1,298 @@
+// Turns a list of trace events into the state of every structure at any step.
+//
+// State is plain data, so it can be cloned for keyframes and compared in tests. The state
+// "at step k" is the result of applying the first k events; step 0 is before anything ran.
+
+import type { TraceEvent } from './trace';
+
+export interface Item {
+  /** Stable identity, so a value can be followed as it moves between positions. */
+  key: number;
+  value: number;
+  /** Set for items in a priority queue. */
+  priority?: number | null;
+}
+
+export interface ArrayState {
+  kind: 'array';
+  id: string;
+  items: Item[];
+  marks: (string | null)[];
+  ranges: Record<string, { lo: number; hi: number }>;
+  pointers: Record<string, number>;
+  /** Smallest and largest value seen so far, for scaling. */
+  min: number;
+  max: number;
+}
+
+export interface GraphNode {
+  label: string;
+  x: number | null;
+  y: number | null;
+  state: string | null;
+  value: number | null;
+}
+
+export interface GraphEdge {
+  u: number;
+  v: number;
+  weight: number;
+  state: string | null;
+}
+
+export interface GraphState {
+  kind: 'graph';
+  id: string;
+  directed: boolean;
+  weighted: boolean;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}
+
+export interface SeqState {
+  kind: 'seq';
+  id: string;
+  seqKind: 'queue' | 'stack' | 'priority' | 'list';
+  /** Id of the graph whose node labels the values refer to, if any. */
+  of: string | null;
+  items: Item[];
+}
+
+export type Structure = ArrayState | GraphState | SeqState;
+
+export interface Frame {
+  name: string;
+  args: Record<string, unknown>;
+}
+
+export interface State {
+  /** Structure ids in the order they were created. */
+  order: string[];
+  structures: Record<string, Structure>;
+  vars: { name: string; value: unknown }[];
+  stack: Frame[];
+  counters: Record<string, number>;
+  nextKey: number;
+}
+
+/** Counter names, in display order. */
+export const COUNTER_LABELS: Record<string, string> = {
+  comparisons: 'Comparisons',
+  swaps: 'Swaps',
+  reads: 'Reads',
+  writes: 'Writes',
+  inspections: 'Edges examined',
+  pushes: 'Pushes',
+  pops: 'Pops',
+  calls: 'Calls',
+};
+
+export function emptyState(): State {
+  return { order: [], structures: {}, vars: [], stack: [], counters: {}, nextKey: 1 };
+}
+
+/** Index of the edge u-v in a graph, or -1. Undirected edges match either way round. */
+export function findEdge(g: GraphState, u: number, v: number): number {
+  for (let k = 0; k < g.edges.length; k++) {
+    const e = g.edges[k];
+    if ((e.u === u && e.v === v) || (!g.directed && e.u === v && e.v === u)) return k;
+  }
+  return -1;
+}
+
+function count(state: State, name: string): void {
+  state.counters[name] = (state.counters[name] ?? 0) + 1;
+}
+
+/** Apply one event to a state, in place. Unknown events are ignored, as the spec requires. */
+export function apply(state: State, e: TraceEvent): void {
+  const s = e.id !== undefined ? state.structures[e.id] : undefined;
+  switch (e.op) {
+    case 'array.new': {
+      const values: number[] = e.values;
+      state.order.push(e.id);
+      state.structures[e.id] = {
+        kind: 'array',
+        id: e.id,
+        items: values.map((value) => ({ key: state.nextKey++, value })),
+        marks: values.map(() => null),
+        ranges: {},
+        pointers: {},
+        min: values.length ? Math.min(...values) : 0,
+        max: values.length ? Math.max(...values) : 0,
+      };
+      break;
+    }
+    case 'array.get':
+      count(state, 'reads');
+      break;
+    case 'array.compare':
+      count(state, 'comparisons');
+      break;
+    case 'array.set':
+      if (s?.kind === 'array') {
+        s.items[e.i] = { key: s.items[e.i].key, value: e.value };
+        s.min = Math.min(s.min, e.value);
+        s.max = Math.max(s.max, e.value);
+        count(state, 'writes');
+      }
+      break;
+    case 'array.swap':
+      if (s?.kind === 'array') {
+        [s.items[e.i], s.items[e.j]] = [s.items[e.j], s.items[e.i]];
+        count(state, 'swaps');
+      }
+      break;
+    case 'array.mark':
+      if (s?.kind === 'array') s.marks[e.i] = e.state === 'idle' ? null : e.state;
+      break;
+    case 'array.range':
+      if (s?.kind === 'array') {
+        if (e.lo > e.hi) delete s.ranges[e.name];
+        else s.ranges[e.name] = { lo: e.lo, hi: e.hi };
+      }
+      break;
+    case 'array.pointer':
+      if (s?.kind === 'array') {
+        if (e.i < 0) delete s.pointers[e.name];
+        else s.pointers[e.name] = e.i;
+      }
+      break;
+
+    case 'graph.new': {
+      const edges: [number, number, number][] = e.edges;
+      state.order.push(e.id);
+      state.structures[e.id] = {
+        kind: 'graph',
+        id: e.id,
+        directed: !!e.directed,
+        weighted: edges.some((edge) => edge[2] !== 1),
+        nodes: e.nodes.map((n: { label: string; x: number | null; y: number | null }) => ({
+          label: String(n.label),
+          x: n.x ?? null,
+          y: n.y ?? null,
+          state: null,
+          value: null,
+        })),
+        edges: edges.map(([u, v, weight]) => ({ u, v, weight, state: null })),
+      };
+      break;
+    }
+    case 'graph.inspect':
+      count(state, 'inspections');
+      break;
+    case 'graph.node':
+      if (s?.kind === 'graph') s.nodes[e.node].state = e.state === 'idle' ? null : e.state;
+      break;
+    case 'graph.edge':
+      if (s?.kind === 'graph') {
+        const k = findEdge(s, e.u, e.v);
+        if (k >= 0) s.edges[k].state = e.state === 'idle' ? null : e.state;
+      }
+      break;
+    case 'graph.value':
+      if (s?.kind === 'graph') s.nodes[e.node].value = e.value;
+      break;
+
+    case 'seq.new':
+      state.order.push(e.id);
+      state.structures[e.id] = { kind: 'seq', id: e.id, seqKind: e.kind, of: e.of ?? null, items: [] };
+      break;
+    case 'seq.push_back':
+      if (s?.kind === 'seq') {
+        s.items.push({ key: state.nextKey++, value: e.value });
+        count(state, 'pushes');
+      }
+      break;
+    case 'seq.push_front':
+      if (s?.kind === 'seq') {
+        s.items.unshift({ key: state.nextKey++, value: e.value });
+        count(state, 'pushes');
+      }
+      break;
+    case 'seq.pop_back':
+      if (s?.kind === 'seq') {
+        s.items.pop();
+        count(state, 'pops');
+      }
+      break;
+    case 'seq.pop_front':
+      if (s?.kind === 'seq') {
+        s.items.shift();
+        count(state, 'pops');
+      }
+      break;
+    case 'seq.insert':
+      if (s?.kind === 'seq') {
+        s.items.splice(e.i, 0, { key: state.nextKey++, value: e.value, priority: e.priority ?? null });
+        count(state, 'pushes');
+      }
+      break;
+    case 'seq.remove':
+      if (s?.kind === 'seq') {
+        s.items.splice(e.i, 1);
+        count(state, 'pops');
+      }
+      break;
+
+    case 'var': {
+      const k = state.vars.findIndex((v) => v.name === e.name);
+      if (e.value === null) {
+        if (k >= 0) state.vars.splice(k, 1);
+      } else if (k >= 0) {
+        state.vars[k].value = e.value;
+      } else {
+        state.vars.push({ name: e.name, value: e.value });
+      }
+      break;
+    }
+    case 'call':
+      state.stack.push({ name: e.name, args: e.args ?? {} });
+      count(state, 'calls');
+      break;
+    case 'return':
+      state.stack.pop();
+      break;
+  }
+}
+
+/** Random access to the state at any step, using keyframes so scrubbing stays fast. */
+export class Model {
+  private static readonly KEYFRAME_EVERY = 64;
+  private readonly keyframes: State[] = [emptyState()];
+  private cursor: { step: number; state: State } = { step: 0, state: emptyState() };
+
+  constructor(readonly events: TraceEvent[]) {
+    const state = emptyState();
+    for (let k = 0; k < events.length; k++) {
+      apply(state, events[k]);
+      if ((k + 1) % Model.KEYFRAME_EVERY === 0) this.keyframes.push(structuredClone(state));
+    }
+  }
+
+  /** Number of steps: one per event. Valid steps are 0..length inclusive. */
+  get length(): number {
+    return this.events.length;
+  }
+
+  /** The state after the first `step` events. Treat the result as read-only. */
+  stateAt(step: number): State {
+    step = Math.max(0, Math.min(this.length, Math.floor(step)));
+    let { step: at, state } = this.cursor;
+    if (step < at || step - at > Model.KEYFRAME_EVERY) {
+      const frame = Math.floor(step / Model.KEYFRAME_EVERY);
+      at = frame * Model.KEYFRAME_EVERY;
+      state = structuredClone(this.keyframes[frame]);
+    } else if (step > at) {
+      state = structuredClone(state);
+    }
+    for (; at < step; at++) apply(state, this.events[at]);
+    this.cursor = { step, state };
+    return state;
+  }
+
+  /** The event that produced `step` (the last one applied), or null at step 0. */
+  eventAt(step: number): TraceEvent | null {
+    return step >= 1 && step <= this.length ? this.events[step - 1] : null;
+  }
+}

@@ -27,6 +27,7 @@ class TracedArray;
 class TracedGraph;
 class TracedQueue;
 class TracedStack;
+class TracedPriorityQueue;
 
 class Tracer {
  public:
@@ -56,6 +57,8 @@ class Tracer {
   inline TracedGraph graph(std::string id, const Json& spec, Where at = Where::current());
   inline TracedQueue queue(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
   inline TracedStack stack(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
+  inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
+                                            Where at = Where::current());
 
   void header(std::string_view topic, std::string_view input) {
     if (!out_) return;
@@ -306,6 +309,39 @@ class TracedStack {
   std::vector<int> items_;
 };
 
+// A queue that always pops the value with the smallest priority.
+// Ties go to the smaller value, then to the earlier push, in every language.
+class TracedPriorityQueue {
+ public:
+  TracedPriorityQueue(Tracer& t, std::string id, const std::optional<std::string>& of, const Where& at)
+      : t_(&t), id_(std::move(id)) {
+    t_->emit("seq.new", {{"id", id_}, {"kind", "priority"}, {"of", detail::optional_id(of)}}, at);
+  }
+
+  int size() const { return static_cast<int>(items_.size()); }
+  bool empty() const { return items_.empty(); }
+  double min_priority() const { return items_.front().first; }
+
+  void push(int value, double priority, Where at = Where::current()) {
+    std::size_t i = 0;
+    while (i < items_.size() && items_[i] <= std::pair{priority, value}) ++i;
+    items_.insert(items_.begin() + static_cast<std::ptrdiff_t>(i), {priority, value});
+    t_->emit("seq.insert", {{"id", id_}, {"i", i}, {"value", value}, {"priority", priority}}, at);
+  }
+
+  int pop(Where at = Where::current()) {
+    int value = items_.front().second;
+    items_.erase(items_.begin());
+    t_->emit("seq.pop_front", {{"id", id_}}, at);
+    return value;
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::vector<std::pair<double, int>> items_;  // sorted by (priority, value), stable
+};
+
 inline TracedArray Tracer::array(std::string id, const Json& values, Where at) {
   return TracedArray(*this, std::move(id), values.as_int_vector(), at);
 }
@@ -317,6 +353,9 @@ inline TracedQueue Tracer::queue(std::string id, std::optional<std::string> of, 
 }
 inline TracedStack Tracer::stack(std::string id, std::optional<std::string> of, Where at) {
   return TracedStack(*this, std::move(id), of, at);
+}
+inline TracedPriorityQueue Tracer::priority_queue(std::string id, std::optional<std::string> of, Where at) {
+  return TracedPriorityQueue(*this, std::move(id), of, at);
 }
 
 }  // namespace algoviz

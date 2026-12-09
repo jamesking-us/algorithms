@@ -1,0 +1,43 @@
+---
+import { getEntry, render } from 'astro:content';
+import Player from '../../components/Player.astro';
+import Base from '../../layouts/Base.astro';
+import { base, modules, topics, type Topic } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return topics().map((topic) => ({ params: { id: topic.id }, props: { topic } }));
+}
+
+interface Props {
+  topic: Topic;
+}
+
+const { topic } = Astro.props;
+const module = modules().find((m) => m.letter === topic.module);
+const lesson = await getEntry('lessons', topic.id);
+const Lesson = lesson ? (await render(lesson)).Content : null;
+const complexity = Object.entries(topic.complexity ?? {});
+---
+
+<Base title={`${topic.title} · Algorithms, visible`} description={topic.summary}>
+  <div class="topic-head">
+    <div>
+      <div class="crumb"><a href={base()}>Catalog</a> / {module?.name}</div>
+      <h1>{topic.title}</h1>
+      <p>{topic.summary}</p>
+    </div>
+    <ul class="complexity">
+      {complexity.map(([name, value]) => <li><span>{name}</span>{value}</li>)}
+    </ul>
+  </div>
+
+  <Player topic={topic} />
+
+  <p class="keys">
+    <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> ten steps ·
+    <kbd>Home</kbd> <kbd>End</kbd> · <kbd>1</kbd>–<kbd>4</kbd> language · <kbd>T</kbd> projector theme · <kbd>F</kbd> lecture mode.
+    The address bar always links to the exact step on screen.
+  </p>
+
+  {Lesson && <article class="lesson"><Lesson /></article>}
+</Base>

@@ -1,0 +1,26 @@
+// Types for trace bundles. The format itself is specified in spec/trace-v1.md.
+
+export type Lang = 'python' | 'cpp' | 'csharp' | 'java';
+
+export const LANGS: Lang[] = ['python', 'cpp', 'csharp', 'java'];
+
+export const LANG_NAMES: Record<Lang, string> = {
+  python: 'Python',
+  cpp: 'C++',
+  csharp: 'C#',
+  java: 'Java',
+};
+
+export interface TraceEvent {
+  op: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [field: string]: any;
+}
+
+/** What the site ships for one topic and input: the events plus each language's line numbers. */
+export interface Bundle {
+  topic: string;
+  input: string;
+  events: TraceEvent[];
+  lines: Partial<Record<Lang, number[]>>;
+}

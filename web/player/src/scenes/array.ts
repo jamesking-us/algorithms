@@ -1,0 +1,331 @@
+// An array drawn as a row of bars. Each bar follows its value as it moves between
+// positions, so swaps read as two bars trading places.
+
+import * as THREE from 'three';
+import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+import type { ArrayState, Structure } from '../model';
+import { damp, dampColor, type SceneView } from '../stage';
+import type { Theme } from '../theme';
+import type { TraceEvent } from '../trace';
+import { label, removeLabel, setText } from './labels';
+
+const PITCH = 1.25;
+const BAR = 1;
+const BELOW = 2.1; // room under the floor for indices, ranges and pointers
+const ABOVE = 1.0; // room over the tallest bar for its value
+
+const MIRROR_VERTEX = /* glsl */ `
+  varying float vDepth;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vDepth = world.y;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
+const MIRROR_FRAGMENT = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uFloor;
+  uniform float uOpacity;
+  varying float vDepth;
+  void main() {
+    float fade = 1.0 - smoothstep(0.0, 2.2, uFloor - vDepth);
+    gl_FragColor = vec4(uColor, uOpacity * fade * fade);
+    #include <colorspace_fragment>
+  }
+`;
+
+interface Bar {
+  mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
+  mirror: THREE.Mesh<THREE.BoxGeometry, THREE.ShaderMaterial>;
+  value: CSS2DObject;
+  x: number;
+  height: number;
+  lift: number;
+  glow: number;
+  opacity: number;
+  target: { x: number; height: number; lift: number; glow: number; opacity: number; color: THREE.Color };
+  seen: boolean;
+}
+
+interface RangeBar {
+  mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
+  name: CSS2DObject;
+  lo: number;
+  hi: number;
+  target: { lo: number; hi: number };
+}
+
+const RANGE_COLORS = ['#56B4E9', '#E69F00', '#CC79A7', '#009E73'];
+
+export class ArrayView implements SceneView {
+  readonly group = new THREE.Group();
+  private readonly box = new THREE.BoxGeometry(1, 1, 1);
+  private readonly bars = new Map<number, Bar>();
+  private readonly indices: CSS2DObject[] = [];
+  private readonly ranges = new Map<string, RangeBar>();
+  private readonly pointers = new Map<string, { object: CSS2DObject; x: number; row: number; targetX: number; targetRow: number }>();
+  private readonly floor: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
+  private theme!: Theme;
+  private readonly n: number;
+  private readonly tallest: number;
+  private last: { a: ArrayState; focus: TraceEvent | null } | null = null;
+  private pointerRows = 0;
+
+  /** `final` is the array at the end of the trace; its length fixes the layout. */
+  constructor(final: ArrayState) {
+    this.n = Math.max(1, final.items.length);
+    this.tallest = Math.max(4, this.n * PITCH * 0.4);
+    this.floor = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5 }));
+    this.floor.scale.set(this.n * PITCH + 0.6, 0.03, 0.03);
+    this.floor.position.set(0, this.floorY, BAR / 2);
+    this.group.add(this.floor);
+    for (let i = 0; i < this.n; i++) {
+      const index = label('ap-index', String(i));
+      index.position.set(this.slotX(i), this.floorY - 0.5, BAR / 2);
+      this.group.add(index);
+      this.indices.push(index);
+    }
+  }
+
+  size(): { width: number; height: number } {
+    return { width: this.n * PITCH + 1.5, height: this.tallest + ABOVE + BELOW };
+  }
+
+  private get floorY(): number {
+    return -(this.tallest + ABOVE + BELOW) / 2 + BELOW;
+  }
+
+  private slotX(i: number): number {
+    return (i - (this.n - 1) / 2) * PITCH;
+  }
+
+  private barHeight(a: ArrayState, value: number): number {
+    const span = a.max - a.min;
+    const t = span > 0 ? (value - a.min) / span : 0.5;
+    return 0.5 + t * (this.tallest - 0.5);
+  }
+
+  setTheme(theme: Theme): void {
+    this.theme = theme;
+    this.floor.material.color.set(theme.idleHigh);
+    if (this.last) this.sync(this.last.a, this.last.focus);
+  }
+
+  sync(structure: Structure, focus: TraceEvent | null): void {
+    const a = structure as ArrayState;
+    this.last = { a, focus };
+    const mine = focus && focus.id === a.id ? focus : null;
+    const theme = this.theme;
+
+    // Bars outside every named range are dimmed, which shows where the work is happening.
+    const ranges = Object.values(a.ranges);
+    const inRange = (i: number) => ranges.length === 0 || ranges.some((r) => i >= r.lo && i <= r.hi);
+
+    for (const bar of this.bars.values()) bar.seen = false;
+    a.items.forEach((item, i) => {
+      let bar = this.bars.get(item.key);
+      const height = this.barHeight(a, item.value);
+      if (!bar) {
+        bar = this.createBar(this.slotX(i), height);
+        this.bars.set(item.key, bar);
+      }
+      bar.seen = true;
+      const target = bar.target;
+      target.x = this.slotX(i);
+      target.height = height;
+      target.lift = 0;
+      target.opacity = inRange(i) ? 1 : 0.28;
+
+      const span = a.max - a.min;
+      const t = span > 0 ? (item.value - a.min) / span : 0.5;
+      const mark = a.marks[i];
+      if (mark) {
+        target.color.set(theme.states[mark] ?? theme.idleHigh);
+        target.glow = 0.45;
+        if (mark === 'done' || mark === 'rejected') target.opacity = Math.max(target.opacity, mark === 'done' ? 1 : 0.5);
+      } else {
+        target.color.set(theme.idleLow).lerp(new THREE.Color(theme.idleHigh), t);
+        target.glow = 0.06;
+      }
+
+      if (mine && (mine.i === i || mine.j === i)) {
+        if (mine.op === 'array.compare' || mine.op === 'array.get') {
+          target.color.set(mine.op === 'array.compare' ? theme.focus.compare : theme.focus.read);
+          target.lift = 0.45;
+          target.glow = 0.95;
+          target.opacity = 1;
+        } else if (mine.op === 'array.swap' || mine.op === 'array.set') {
+          target.color.set(mine.op === 'array.swap' ? theme.focus.swap : theme.focus.write);
+          target.glow = 0.95;
+          target.opacity = 1;
+        } else if (mine.op === 'array.mark') {
+          target.glow = 1.1;
+        }
+      }
+      setText(bar.value, String(item.value));
+    });
+    for (const [key, bar] of this.bars) {
+      if (!bar.seen) {
+        this.group.remove(bar.mesh, bar.mirror);
+        removeLabel(bar.value);
+        bar.mesh.material.dispose();
+        bar.mirror.material.dispose();
+        this.bars.delete(key);
+      }
+    }
+
+    this.syncRanges(a);
+    this.syncPointers(a);
+    const dense = this.n > 40;
+    for (const index of this.indices) index.element.classList.toggle('ap-hidden', dense);
+    for (const bar of this.bars.values()) bar.value.element.classList.toggle('ap-hidden', dense);
+  }
+
+  private createBar(x: number, height: number): Bar {
+    const mesh = new THREE.Mesh(
+      this.box,
+      new THREE.MeshStandardMaterial({ roughness: 0.32, metalness: 0.05, transparent: true }),
+    );
+    const mirror = new THREE.Mesh(
+      this.box,
+      new THREE.ShaderMaterial({
+        vertexShader: MIRROR_VERTEX,
+        fragmentShader: MIRROR_FRAGMENT,
+        transparent: true,
+        depthWrite: false,
+        uniforms: { uColor: { value: new THREE.Color() }, uFloor: { value: 0 }, uOpacity: { value: 0.3 } },
+      }),
+    );
+    const value = label('ap-value');
+    this.group.add(mesh, mirror, value);
+    return {
+      mesh, mirror, value, x, height, lift: 0, glow: 0, opacity: 1, seen: true,
+      target: { x, height, lift: 0, glow: 0, opacity: 1, color: new THREE.Color() },
+    };
+  }
+
+  private syncRanges(a: ArrayState): void {
+    const names = Object.keys(a.ranges);
+    for (const [name, range] of this.ranges) {
+      if (!(name in a.ranges)) {
+        this.group.remove(range.mesh);
+        removeLabel(range.name);
+        range.mesh.material.dispose();
+        this.ranges.delete(name);
+      }
+    }
+    names.forEach((name, k) => {
+      const { lo, hi } = a.ranges[name];
+      let range = this.ranges.get(name);
+      if (!range) {
+        const mesh = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ color: RANGE_COLORS[k % RANGE_COLORS.length] }));
+        const text = label('ap-range', name);
+        text.element.style.color = RANGE_COLORS[k % RANGE_COLORS.length];
+        this.group.add(mesh, text);
+        range = { mesh, name: text, lo, hi, target: { lo, hi } };
+        this.ranges.set(name, range);
+      }
+      range.target.lo = lo;
+      range.target.hi = hi;
+    });
+  }
+
+  private syncPointers(a: ArrayState): void {
+    for (const [name, pointer] of this.pointers) {
+      if (!(name in a.pointers)) {
+        removeLabel(pointer.object);
+        this.pointers.delete(name);
+      }
+    }
+    // Pointers at the same index stack downwards instead of overlapping.
+    const rows = new Map<number, number>();
+    this.pointerRows = 0;
+    for (const name of Object.keys(a.pointers).sort()) {
+      const i = a.pointers[name];
+      const row = rows.get(i) ?? 0;
+      rows.set(i, row + 1);
+      this.pointerRows = Math.max(this.pointerRows, row + 1);
+      let pointer = this.pointers.get(name);
+      if (!pointer) {
+        const object = label('ap-pointer', name);
+        this.group.add(object);
+        pointer = { object, x: this.slotX(i), row, targetX: 0, targetRow: 0 };
+        this.pointers.set(name, pointer);
+      }
+      pointer.targetX = this.slotX(Math.min(i, this.n));
+      pointer.targetRow = row;
+    }
+  }
+
+  update(dt: number, rate: number): void {
+    const lambda = 9 * rate;
+    const floorY = this.floorY;
+    for (const bar of this.bars.values()) {
+      const target = bar.target;
+      const travel = target.x - bar.x;
+      bar.x = damp(bar.x, target.x, lambda, dt);
+      bar.height = damp(bar.height, target.height, lambda, dt);
+      bar.lift = damp(bar.lift, target.lift, lambda * 1.4, dt);
+      bar.glow = damp(bar.glow, target.glow, lambda, dt);
+      bar.opacity = damp(bar.opacity, target.opacity, lambda, dt);
+      dampColor(bar.mesh.material.color, target.color, lambda * 1.5, dt);
+
+      // A bar in transit rises and swings towards or away from the viewer, so two bars
+      // trading places pass around each other instead of through each other.
+      const distance = Math.abs(travel);
+      const hop = Math.min(1.4, distance * 0.3);
+      const swing = THREE.MathUtils.clamp(travel * 0.35, -1.1, 1.1);
+      const y = floorY + bar.lift + hop;
+
+      bar.mesh.scale.set(BAR, bar.height, BAR);
+      bar.mesh.position.set(bar.x, y + bar.height / 2, swing);
+      bar.mesh.material.emissive.copy(bar.mesh.material.color);
+      bar.mesh.material.emissiveIntensity = bar.glow;
+      bar.mesh.material.opacity = bar.opacity;
+
+      bar.mirror.scale.copy(bar.mesh.scale);
+      bar.mirror.position.set(bar.x, floorY - bar.lift - hop - bar.height / 2, swing);
+      const uniforms = bar.mirror.material.uniforms;
+      uniforms.uColor.value.copy(bar.mesh.material.color);
+      uniforms.uFloor.value = this.group.position.y + floorY;
+      uniforms.uOpacity.value = 0.32 * bar.opacity;
+
+      bar.value.position.set(bar.x, y + bar.height + 0.42, swing);
+      bar.value.element.style.opacity = String(Math.max(0.35, bar.opacity));
+    }
+
+    for (const range of this.ranges.values()) {
+      range.lo = damp(range.lo, range.target.lo, lambda, dt);
+      range.hi = damp(range.hi, range.target.hi, lambda, dt);
+      const left = this.slotX(range.lo) - PITCH / 2 + 0.08;
+      const right = this.slotX(range.hi) + PITCH / 2 - 0.08;
+      range.mesh.scale.set(Math.max(0.05, right - left), 0.08, 0.08);
+      range.mesh.position.set((left + right) / 2, floorY - 0.14, BAR / 2);
+      range.name.position.set((left + right) / 2, floorY - 1.0 - this.pointerRows * 0.48, BAR / 2);
+    }
+
+    for (const pointer of this.pointers.values()) {
+      pointer.x = damp(pointer.x, pointer.targetX, lambda, dt);
+      pointer.row = damp(pointer.row, pointer.targetRow, lambda, dt);
+      pointer.object.position.set(pointer.x, floorY - 1.0 - pointer.row * 0.48, BAR / 2);
+    }
+  }
+
+  dispose(): void {
+    for (const bar of this.bars.values()) {
+      removeLabel(bar.value);
+      bar.mesh.material.dispose();
+      bar.mirror.material.dispose();
+    }
+    for (const range of this.ranges.values()) {
+      removeLabel(range.name);
+      range.mesh.material.dispose();
+    }
+    for (const pointer of this.pointers.values()) removeLabel(pointer.object);
+    for (const index of this.indices) removeLabel(index);
+    this.floor.material.dispose();
+    this.box.dispose();
+  }
+}

@@ -213,24 +213,24 @@ def cmd_check(args) -> None:
 
 
 def cmd_fuzz(args) -> None:
-    """Generate inputs with each topic's Python `generate(prng)` and compare all languages."""
+    """Generate inputs with impl/python/fuzzing/ and require identical traces from all languages."""
     sys.path.insert(0, str(ROOT / "impl" / "python"))
     from algoviz import Prng
-    from runner import load_topic
+    from fuzzing import GENERATORS
 
     selected = topics(args.filter)
     fuzz_dir = BUILD / "fuzz-inputs"
     jobs_by_topic: dict[str, list[tuple[str, str, Path]]] = {}
+    missing = [topic["id"] for topic in selected if topic["id"] not in GENERATORS]
+    if missing:
+        sys.exit("no fuzz generator in impl/python/fuzzing/ for: " + ", ".join(missing))
     for topic in selected:
-        module = load_topic(topic["id"])
-        if not hasattr(module, "generate"):
-            continue
         prng = Prng(args.seed)
         jobs = []
         for index in range(args.runs):
             path = fuzz_dir / topic["id"] / f"fuzz-{index}.json"
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(module.generate(prng)), encoding="utf-8")
+            path.write_text(json.dumps(GENERATORS[topic["id"]](prng)), encoding="utf-8")
             jobs.append((topic["id"], f"fuzz-{index}", path))
         jobs_by_topic[topic["id"]] = jobs
 

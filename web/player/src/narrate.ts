@@ -1,0 +1,144 @@
+// Plain-language captions for trace events.
+
+import { findEdge, type ArrayState, type GraphState, type SeqState, type State } from './model';
+import type { TraceEvent } from './trace';
+
+function cell(a: ArrayState, i: number): string {
+  return `${a.id}[${i}] = ${a.items[i]?.value}`;
+}
+
+function nodeName(state: State, graphId: string | null, node: number): string {
+  const g = graphId ? state.structures[graphId] : undefined;
+  return g?.kind === 'graph' ? g.nodes[node]?.label ?? String(node) : String(node);
+}
+
+function formatArgs(args: Record<string, unknown>): string {
+  return Object.entries(args)
+    .map(([name, value]) => `${name}=${value}`)
+    .join(', ');
+}
+
+const NODE_PHRASES: Record<string, (name: string) => string> = {
+  active: (n) => `Process ${n}`,
+  frontier: (n) => `Discover ${n}`,
+  visited: (n) => `${n} is finished`,
+  done: (n) => `${n} is settled`,
+  path: (n) => `${n} is on the path`,
+  rejected: (n) => `Rule out ${n}`,
+  idle: (n) => `Clear ${n}`,
+};
+
+const ARRAY_PHRASES: Record<string, (what: string) => string> = {
+  pivot: (w) => `Choose the pivot: ${w}`,
+  done: (w) => `${w} is in its final position`,
+  active: (w) => `Look at ${w}`,
+  rejected: (w) => `Rule out ${w}`,
+  path: (w) => `${w} is part of the answer`,
+  idle: (w) => `Clear ${w}`,
+};
+
+/**
+ * Describe an event. `before` is the state the event was applied to and `after` the result.
+ */
+export function describe(e: TraceEvent, before: State, after: State): string {
+  const s = e.id !== undefined ? after.structures[e.id] : undefined;
+  const sBefore = e.id !== undefined ? before.structures[e.id] : undefined;
+  switch (e.op) {
+    case 'note':
+      return e.text;
+    case 'var':
+      return e.value === null ? `${e.name} is no longer needed` : `${e.name} = ${e.value}`;
+    case 'call':
+      return `Call ${e.name}(${formatArgs(e.args ?? {})})`;
+    case 'return': {
+      const frame = before.stack[before.stack.length - 1];
+      return frame ? `Return from ${frame.name}(${formatArgs(frame.args)})` : 'Return';
+    }
+
+    case 'array.new':
+      return `Start with ${e.values.length} value${e.values.length === 1 ? '' : 's'}`;
+    case 'array.get':
+      return `Read ${cell(s as ArrayState, e.i)}`;
+    case 'array.set':
+      return `Write ${e.value} into ${e.id}[${e.i}]`;
+    case 'array.compare': {
+      const a = s as ArrayState;
+      const [x, y] = [a.items[e.i].value, a.items[e.j].value];
+      const verdict = x < y ? 'smaller' : x > y ? 'larger' : 'equal';
+      return `Compare ${cell(a, e.i)} with ${cell(a, e.j)}: ${verdict}`;
+    }
+    case 'array.swap': {
+      if (e.i === e.j) return `${e.id}[${e.i}] stays where it is`;
+      const a = sBefore as ArrayState;
+      return `Swap ${cell(a, e.i)} with ${cell(a, e.j)}`;
+    }
+    case 'array.mark': {
+      const phrase = ARRAY_PHRASES[e.state];
+      return phrase ? phrase(cell(s as ArrayState, e.i)) : `Mark ${e.id}[${e.i}] as ${e.state}`;
+    }
+    case 'array.range':
+      if (e.lo > e.hi) return `Done with the ${e.name}`;
+      return e.lo === e.hi
+        ? `The ${e.name} is the single position ${e.lo}`
+        : `The ${e.name} is positions ${e.lo} to ${e.hi}`;
+    case 'array.pointer':
+      return e.i < 0 ? `Drop pointer ${e.name}` : `Move ${e.name} to position ${e.i}`;
+
+    case 'graph.new':
+      return `Start with a graph of ${e.nodes.length} nodes and ${e.edges.length} edges`;
+    case 'graph.inspect': {
+      const g = s as GraphState;
+      const arrow = g.directed ? '→' : '–';
+      const weight = g.weighted ? ` (weight ${g.edges[findEdge(g, e.u, e.v)]?.weight})` : '';
+      return `Examine edge ${g.nodes[e.u].label} ${arrow} ${g.nodes[e.v].label}${weight}`;
+    }
+    case 'graph.node': {
+      const name = (s as GraphState).nodes[e.node].label;
+      const phrase = NODE_PHRASES[e.state];
+      return phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
+    }
+    case 'graph.edge': {
+      const g = s as GraphState;
+      const pair = `${g.nodes[e.u].label} – ${g.nodes[e.v].label}`;
+      if (e.state === 'tree') return `Reach ${g.nodes[e.v].label} from ${g.nodes[e.u].label}`;
+      if (e.state === 'path') return `Edge ${pair} is on the path`;
+      if (e.state === 'rejected') return `Rule out edge ${pair}`;
+      return `Mark edge ${pair} as ${e.state}`;
+    }
+    case 'graph.value': {
+      const name = (s as GraphState).nodes[e.node].label;
+      return e.value === null ? `Clear the value at ${name}` : `Set ${name} to ${e.value}`;
+    }
+
+    case 'seq.new':
+      return `Create an empty ${e.kind}`;
+    case 'seq.push_back':
+    case 'seq.push_front': {
+      const q = s as SeqState;
+      const verb = q.seqKind === 'queue' ? 'Enqueue' : q.seqKind === 'stack' ? 'Push' : 'Add';
+      return `${verb} ${nodeName(after, q.of, e.value)}`;
+    }
+    case 'seq.insert': {
+      const q = s as SeqState;
+      const name = nodeName(after, q.of, e.value);
+      return e.priority === null || e.priority === undefined
+        ? `Insert ${name} at position ${e.i}`
+        : `Add ${name} with priority ${e.priority}`;
+    }
+    case 'seq.remove': {
+      const q = sBefore as SeqState;
+      const item = q.items[e.i];
+      return `Remove ${item ? nodeName(before, q.of, item.value) : `item ${e.i}`}`;
+    }
+    case 'seq.pop_back':
+    case 'seq.pop_front': {
+      const q = sBefore as SeqState;
+      const item = e.op === 'seq.pop_back' ? q.items[q.items.length - 1] : q.items[0];
+      const name = item ? nodeName(before, q.of, item.value) : '';
+      if (q.seqKind === 'priority') return `Take ${name}, which has the smallest priority`;
+      const verb = q.seqKind === 'queue' ? 'Dequeue' : q.seqKind === 'stack' ? 'Pop' : 'Remove';
+      return `${verb} ${name}`.trim();
+    }
+  }
+  return e.op;
+}

@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build
+          python -m pip install --quiet pytest hypothesis
+
+      - name: Python tests
+        run: python -m pytest impl/python -q
+      - name: C++ tests
+        run: |
+          cmake -S impl/cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/cpp
+          ctest --test-dir build/cpp --output-on-failure
+      - name: C# tests
+        run: dotnet test impl/csharp/Algoviz.Tests --nologo
+      - name: Java tests
+        run: gradle -p impl/java test
+
+      - name: Conformance (all languages match the golden traces)
+        run: python tools/algoviz.py check
+      - name: Fuzz (all languages agree on generated inputs)
+        run: python tools/algoviz.py fuzz
+      - name: Coverage matrix
+        run: python tools/algoviz.py coverage >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Web install
+        run: npm ci
+        working-directory: web
+      - name: Web type check and tests
+        run: |
+          npm run typecheck
+          npm test
+        working-directory: web
+      - name: Export traces and build the site
+        run: |
+          python tools/algoviz.py export web/site/public/traces
+          npm --prefix web run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  # Publishes the site. Runs only on main, and only once the repository variable
+  # DEPLOY_PAGES is set to "true" (Settings > Pages must use "GitHub Actions" as the source).
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_PAGES == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

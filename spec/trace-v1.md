@@ -114,15 +114,21 @@ Nodes are numbered from 0. An undirected edge `(u, v)` is the same edge as `(v, 
 
 ### Sequence (`seq.*`)
 
-A queue, stack or list of integers, drawn as a side panel.
+A queue, stack, priority queue or list of integers, drawn as a side panel.
 
 | op | Fields | Meaning |
 |---|---|---|
-| `seq.new` | `id`, `kind`, `of` | `kind` is `queue`, `stack` or `list`. `of` is the id of a graph whose node labels the values refer to, or `null`. |
+| `seq.new` | `id`, `kind`, `of` | `kind` is `queue`, `stack`, `priority` or `list`. `of` is the id of a graph whose node labels the values refer to, or `null`. |
 | `seq.push_back` | `id`, `value` | Appended at the back. |
 | `seq.push_front` | `id`, `value` | Inserted at the front. |
 | `seq.pop_back` | `id` | Removed from the back. |
 | `seq.pop_front` | `id` | Removed from the front. |
+| `seq.insert` | `id`, `i`, `value`, `priority` | Inserted so that it is now at position `i`. `priority` is a number or `null`. |
+| `seq.remove` | `id`, `i` | The item at position `i` was removed. |
+
+A **priority queue** is kept in order of increasing priority, so the next item to leave is
+always at the front. Ties are broken by smaller value, then by earlier insertion. Every
+tracer library implements exactly this order, so all four languages pop in the same sequence.
 
 ## Standard input shapes
 

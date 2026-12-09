@@ -59,6 +59,9 @@ class Tracer:
     def stack(self, id: str, of: str | None = None) -> "TracedStack":
         return TracedStack(self, id, of)
 
+    def priority_queue(self, id: str, of: str | None = None) -> "TracedPriorityQueue":
+        return TracedPriorityQueue(self, id, of)
+
     # -- plumbing ------------------------------------------------------------------
 
     def header(self, topic: str, input: str) -> None:
@@ -223,6 +226,36 @@ class TracedQueue(_TracedSeq):
 
     def front(self) -> int:
         return self._items[0]
+
+
+class TracedPriorityQueue(_TracedSeq):
+    """A queue that always pops the value with the smallest priority.
+
+    Ties go to the smaller value, then to the earlier push, in every language.
+    """
+
+    _kind = "priority"
+
+    def __init__(self, tracer: Tracer, id: str, of: str | None) -> None:
+        super().__init__(tracer, id, of)
+        self._priorities: list[float] = []
+
+    def push(self, value: int, priority: float) -> None:
+        i = 0
+        while i < len(self._items) and (self._priorities[i], self._items[i]) <= (priority, value):
+            i += 1
+        self._items.insert(i, value)
+        self._priorities.insert(i, priority)
+        self._t.emit("seq.insert", id=self._id, i=i, value=value, priority=priority)
+
+    def pop(self) -> int:
+        self._priorities.pop(0)
+        value = self._items.pop(0)
+        self._t.emit("seq.pop_front", id=self._id)
+        return value
+
+    def min_priority(self) -> float:
+        return self._priorities[0]
 
 
 class TracedStack(_TracedSeq):

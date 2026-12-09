@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { base, modules, topics } from '../lib/catalog';
+
+const available = new Map(topics().map((topic) => [topic.id, topic]));
+const all = modules();
+const planned = all.reduce((sum, m) => sum + m.topics.length, 0);
+const featured = topics().slice(0, 12);
+---
+
+<Base title="Algorithms, visible">
+  <section class="hero">
+    <h1>Watch the code think.</h1>
+    <p>
+      A visual guide to the algorithms and data structures every computer science course teaches. Each one is
+      real, tested code in C++, C#, Java and Python, and every animation is a recording of that code running.
+    </p>
+    <div class="progress">
+      <div><strong>{available.size}</strong><span>topics ready</span></div>
+      <div><strong>{planned}</strong><span>planned</span></div>
+      <div><strong>4</strong><span>languages each</span></div>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <>
+        <h2 class="section">Ready to watch</h2>
+        <div class="featured">
+          {featured.map((topic) => (
+            <a class="card" href={`${base()}topics/${topic.id}/`}>
+              <span class="tag">{all.find((m) => m.letter === topic.module)?.name}</span>
+              <h3>{topic.title}</h3>
+              <p>{topic.summary}</p>
+            </a>
+          ))}
+        </div>
+      </>
+    )
+  }
+
+  <h2 class="section">The full catalog</h2>
+  <div class="modules">
+    {
+      all.map((module) => (
+        <section class="module">
+          <h3>
+            {module.name}
+            <small>{module.topics.filter((t) => available.has(t.id)).length} / {module.topics.length}</small>
+          </h3>
+          <ul>
+            {module.topics.map((topic) => (
+              <li>
+                {available.has(topic.id)
+                  ? <a href={`${base()}topics/${topic.id}/`}>{topic.title}</a>
+                  : <span data-tier={topic.tier}>{topic.title}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
