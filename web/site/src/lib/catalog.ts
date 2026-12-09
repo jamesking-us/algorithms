@@ -54,6 +54,12 @@ export function modules(): Module[] {
   return JSON.parse(readFileSync(join(CATALOG, 'modules.json'), 'utf-8')).modules;
 }
 
+/** Other names people search for, by topic id. */
+export function keywords(): Record<string, string> {
+  const path = join(CATALOG, 'keywords.json');
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : {};
+}
+
 export function source(topic: Topic, lang: Lang): string | null {
   const path = topic.sources[lang];
   return path && existsSync(join(ROOT, path)) ? readFileSync(join(ROOT, path), 'utf-8').trimEnd() : null;

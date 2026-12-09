@@ -1,9 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { base, modules, topics } from '../lib/catalog';
+import { base, keywords, modules, topics } from '../lib/catalog';
 
 const available = new Map(topics().map((topic) => [topic.id, topic]));
 const all = modules();
+const also = keywords();
+/** Lower-case words separated by single spaces, with a space in front, so a search matches the start of a word. */
+const findable = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9*+]+/g, ' ').trim()}`;
 const planned = all.reduce((sum, m) => sum + m.topics.length, 0);
 const featured = topics().slice(0, 12);
 ---
@@ -39,7 +42,15 @@ const featured = topics().slice(0, 12);
     )
   }
 
-  <h2 class="section">The full catalog</h2>
+  <div class="catalog-head">
+    <h2 class="section">The full catalog</h2>
+    <label class="search">
+      <span class="visually-hidden">Find a topic</span>
+      <input id="find" type="search" placeholder="Find a topic: heap, shortest path, hashing…" autocomplete="off" spellcheck="false" />
+      <kbd>/</kbd>
+    </label>
+  </div>
+  <p id="found" class="found" aria-live="polite" hidden></p>
   <div class="modules">
     {
       all.map((module) => (
@@ -50,9 +61,9 @@ const featured = topics().slice(0, 12);
           </h3>
           <ul>
             {module.topics.map((topic) => (
-              <li>
+              <li data-find={findable(`${topic.title} ${available.get(topic.id)?.summary ?? ''} ${module.name} ${also[topic.id] ?? ''}`)}>
                 {available.has(topic.id)
-                  ? <a href={`${base()}topics/${topic.id}/`}>{topic.title}</a>
+                  ? <a href={`${base()}topics/${topic.id}/`} title={available.get(topic.id)?.summary}>{topic.title}</a>
                   : <span data-tier={topic.tier}>{topic.title}</span>}
               </li>
             ))}
@@ -61,4 +72,48 @@ const featured = topics().slice(0, 12);
       ))
     }
   </div>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('find');
+      const found = document.getElementById('found');
+      const sections = [...document.querySelectorAll('.module')];
+      const apply = () => {
+        const words = input.value.toLowerCase().split(/[^a-z0-9*+]+/).filter(Boolean);
+        let shown = 0;
+        let first = null;
+        for (const section of sections) {
+          let any = false;
+          for (const item of section.querySelectorAll('li')) {
+            const hit = words.every((word) => item.dataset.find.includes(' ' + word));
+            item.hidden = !hit;
+            any ||= hit;
+            if (hit) {
+              shown++;
+              first ??= item.querySelector('a');
+            }
+          }
+          section.hidden = !any;
+        }
+        found.hidden = words.length === 0;
+        found.textContent = shown === 0 ? 'No topic matches.' : shown === 1 ? '1 topic. Press Enter to open it.' : `${shown} topics`;
+        input.dataset.first = first && shown > 0 ? first.href : '';
+      };
+      input.addEventListener('input', apply);
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && input.dataset.first) location.href = input.dataset.first;
+        if (event.key === 'Escape') {
+          input.value = '';
+          apply();
+          input.blur();
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === '/' && document.activeElement !== input) {
+          event.preventDefault();
+          input.focus();
+        }
+      });
+    })();
+  </script>
 </Base>
