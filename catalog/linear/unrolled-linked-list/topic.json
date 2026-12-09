@@ -1,0 +1,37 @@
+{
+  "id": "linear/unrolled-linked-list",
+  "title": "Unrolled linked list",
+  "module": "A",
+  "tier": 3,
+  "summary": "A linked list whose nodes each hold a small array of values: fewer links and better locality than one value per node, with full nodes splitting and thin ones borrowing or merging.",
+  "complexity": {
+    "best": "O(1) at the head",
+    "average": "O(n / b) to find a position, plus O(b) inside the node",
+    "worst": "O(n / b + b)",
+    "space": "O(n), at least half of each node used"
+  },
+  "inputs": [
+    {
+      "id": "build",
+      "title": "Appending: a full node splits in half"
+    },
+    {
+      "id": "insert-middle",
+      "title": "Inserting into full nodes in the middle"
+    },
+    {
+      "id": "delete",
+      "title": "Deleting: borrow from the next node, merge with it, free an empty one"
+    },
+    {
+      "id": "get",
+      "title": "Finding a position: skip whole nodes by their counts"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/unrolled_linked_list.py",
+    "cpp": "impl/cpp/topics/linear/unrolled_linked_list.cpp",
+    "csharp": "impl/csharp/Topics/Linear/UnrolledLinkedList.cs",
+    "java": "impl/java/src/main/java/topics/linear/UnrolledLinkedList.java"
+  }
+}

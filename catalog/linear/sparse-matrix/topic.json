@@ -1,0 +1,33 @@
+{
+  "id": "linear/sparse-matrix",
+  "title": "Sparse matrix (CSR)",
+  "module": "A",
+  "tier": 3,
+  "summary": "A matrix stored as its nonzero entries only, row by row, with an array of row starts: built from triples by counting, it reads a row and multiplies by a vector in time proportional to the entries.",
+  "complexity": {
+    "best": "O(1) to find where a row starts",
+    "average": "O(nnz + rows) to build or multiply",
+    "worst": "O(nnz + rows)",
+    "space": "O(nnz + rows)"
+  },
+  "inputs": [
+    {
+      "id": "build",
+      "title": "Building from triples in any order: count, add up, place"
+    },
+    {
+      "id": "rows",
+      "title": "Reading a row: one slice of the arrays, empty rows included"
+    },
+    {
+      "id": "multiply",
+      "title": "Matrix times vector: work only where entries are"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/sparse_matrix.py",
+    "cpp": "impl/cpp/topics/linear/sparse_matrix.cpp",
+    "csharp": "impl/csharp/Topics/Linear/SparseMatrix.cs",
+    "java": "impl/java/src/main/java/topics/linear/SparseMatrix.java"
+  }
+}

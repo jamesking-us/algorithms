@@ -1,0 +1,95 @@
+{"trace": 1, "topic": "linear/sparse-matrix", "input": "build"}
+{"op": "grid.new", "id": "matrix", "rows": 4, "cols": 6, "walls": [], "values": [[5, null, 6, null, 3, null], [null, null, null, null, null, null], [null, 7, null, null, 1, null], [8, null, null, 4, null, 2]], "row_labels": ["0", "1", "2", "3"], "col_labels": ["0", "1", "2", "3", "4", "5"]}
+{"op": "var", "name": "entries", "value": 8}
+{"op": "array.new", "id": "row start", "values": [0, 0, 0, 0, 0]}
+{"op": "array.new", "id": "columns", "values": [0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.new", "id": "values", "values": [0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "note", "text": "Count the entries in each row"}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.set", "id": "row start", "i": 3, "value": 1}
+{"op": "array.get", "id": "row start", "i": 1}
+{"op": "array.set", "id": "row start", "i": 1, "value": 1}
+{"op": "array.get", "id": "row start", "i": 4}
+{"op": "array.set", "id": "row start", "i": 4, "value": 1}
+{"op": "array.get", "id": "row start", "i": 1}
+{"op": "array.set", "id": "row start", "i": 1, "value": 2}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.set", "id": "row start", "i": 3, "value": 2}
+{"op": "array.get", "id": "row start", "i": 4}
+{"op": "array.set", "id": "row start", "i": 4, "value": 2}
+{"op": "array.get", "id": "row start", "i": 1}
+{"op": "array.set", "id": "row start", "i": 1, "value": 3}
+{"op": "array.get", "id": "row start", "i": 4}
+{"op": "array.set", "id": "row start", "i": 4, "value": 3}
+{"op": "note", "text": "Add up the counts: each row starts where the rows above it end"}
+{"op": "array.get", "id": "row start", "i": 0}
+{"op": "array.get", "id": "row start", "i": 1}
+{"op": "array.set", "id": "row start", "i": 1, "value": 3}
+{"op": "array.get", "id": "row start", "i": 1}
+{"op": "array.get", "id": "row start", "i": 2}
+{"op": "array.set", "id": "row start", "i": 2, "value": 3}
+{"op": "array.get", "id": "row start", "i": 2}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.set", "id": "row start", "i": 3, "value": 5}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.get", "id": "row start", "i": 4}
+{"op": "array.set", "id": "row start", "i": 4, "value": 8}
+{"op": "note", "text": "Place each entry in the next free slot of its row"}
+{"op": "grid.mark", "id": "matrix", "r": 2, "c": 1, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 2}
+{"op": "array.set", "id": "columns", "i": 3, "value": 1}
+{"op": "array.set", "id": "values", "i": 3, "value": 7}
+{"op": "array.set", "id": "row start", "i": 2, "value": 4}
+{"op": "grid.mark", "id": "matrix", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "matrix", "r": 0, "c": 4, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 0}
+{"op": "array.set", "id": "columns", "i": 0, "value": 4}
+{"op": "array.set", "id": "values", "i": 0, "value": 3}
+{"op": "array.set", "id": "row start", "i": 0, "value": 1}
+{"op": "grid.mark", "id": "matrix", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "matrix", "r": 3, "c": 5, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.set", "id": "columns", "i": 5, "value": 5}
+{"op": "array.set", "id": "values", "i": 5, "value": 2}
+{"op": "array.set", "id": "row start", "i": 3, "value": 6}
+{"op": "grid.mark", "id": "matrix", "r": 3, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "matrix", "r": 0, "c": 0, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 0}
+{"op": "array.set", "id": "columns", "i": 1, "value": 0}
+{"op": "array.set", "id": "values", "i": 1, "value": 5}
+{"op": "array.set", "id": "row start", "i": 0, "value": 2}
+{"op": "grid.mark", "id": "matrix", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "matrix", "r": 2, "c": 4, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 2}
+{"op": "array.set", "id": "columns", "i": 4, "value": 4}
+{"op": "array.set", "id": "values", "i": 4, "value": 1}
+{"op": "array.set", "id": "row start", "i": 2, "value": 5}
+{"op": "grid.mark", "id": "matrix", "r": 2, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "matrix", "r": 3, "c": 0, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.set", "id": "columns", "i": 6, "value": 0}
+{"op": "array.set", "id": "values", "i": 6, "value": 8}
+{"op": "array.set", "id": "row start", "i": 3, "value": 7}
+{"op": "grid.mark", "id": "matrix", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "matrix", "r": 0, "c": 2, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 0}
+{"op": "array.set", "id": "columns", "i": 2, "value": 2}
+{"op": "array.set", "id": "values", "i": 2, "value": 6}
+{"op": "array.set", "id": "row start", "i": 0, "value": 3}
+{"op": "grid.mark", "id": "matrix", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "matrix", "r": 3, "c": 3, "state": "active"}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.set", "id": "columns", "i": 7, "value": 3}
+{"op": "array.set", "id": "values", "i": 7, "value": 4}
+{"op": "array.set", "id": "row start", "i": 3, "value": 8}
+{"op": "grid.mark", "id": "matrix", "r": 3, "c": 3, "state": "done"}
+{"op": "note", "text": "Each cursor now points where the next row starts: shift them back by one"}
+{"op": "array.get", "id": "row start", "i": 3}
+{"op": "array.set", "id": "row start", "i": 4, "value": 8}
+{"op": "array.get", "id": "row start", "i": 2}
+{"op": "array.set", "id": "row start", "i": 3, "value": 5}
+{"op": "array.get", "id": "row start", "i": 1}
+{"op": "array.set", "id": "row start", "i": 2, "value": 3}
+{"op": "array.get", "id": "row start", "i": 0}
+{"op": "array.set", "id": "row start", "i": 1, "value": 3}
+{"op": "array.set", "id": "row start", "i": 0, "value": 0}
