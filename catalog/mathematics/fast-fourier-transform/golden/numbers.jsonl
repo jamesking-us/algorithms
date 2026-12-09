@@ -1,0 +1,497 @@
+{"trace": 1, "topic": "mathematics/fast-fourier-transform", "input": "numbers"}
+{"op": "plane.new", "id": "a", "x_min": -39.0, "x_max": 39.0, "y_min": -39.0, "y_max": 39.0, "x_label": "real", "y_label": "imaginary"}
+{"op": "plane.add", "id": "a", "point": 0, "x": 6.0, "y": 0.0, "label": "a0", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 1, "x": 2.0, "y": 0.0, "label": "a1", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 2, "x": 9.0, "y": 0.0, "label": "a2", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 3, "x": 5.0, "y": 0.0, "label": "a3", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 4, "x": 1.0, "y": 0.0, "label": "a4", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 5, "x": 4.0, "y": 0.0, "label": "a5", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 6, "x": 1.0, "y": 0.0, "label": "a6", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 7, "x": 3.0, "y": 0.0, "label": "a7", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 8, "x": 0.0, "y": 0.0, "label": "a8", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 9, "x": 0.0, "y": 0.0, "label": "a9", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 10, "x": 0.0, "y": 0.0, "label": "a10", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 11, "x": 0.0, "y": 0.0, "label": "a11", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 12, "x": 0.0, "y": 0.0, "label": "a12", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 13, "x": 0.0, "y": 0.0, "label": "a13", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 14, "x": 0.0, "y": 0.0, "label": "a14", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 15, "x": 0.0, "y": 0.0, "label": "a15", "shape": "dot"}
+{"op": "plane.new", "id": "b", "x_min": -47.0, "x_max": 47.0, "y_min": -47.0, "y_max": 47.0, "x_label": "real", "y_label": "imaginary"}
+{"op": "plane.add", "id": "b", "point": 0, "x": 8.0, "y": 0.0, "label": "b0", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 1, "x": 1.0, "y": 0.0, "label": "b1", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 2, "x": 8.0, "y": 0.0, "label": "b2", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 3, "x": 2.0, "y": 0.0, "label": "b3", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 4, "x": 8.0, "y": 0.0, "label": "b4", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 5, "x": 1.0, "y": 0.0, "label": "b5", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 6, "x": 7.0, "y": 0.0, "label": "b6", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 7, "x": 2.0, "y": 0.0, "label": "b7", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 8, "x": 0.0, "y": 0.0, "label": "b8", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 9, "x": 0.0, "y": 0.0, "label": "b9", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 10, "x": 0.0, "y": 0.0, "label": "b10", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 11, "x": 0.0, "y": 0.0, "label": "b11", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 12, "x": 0.0, "y": 0.0, "label": "b12", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 13, "x": 0.0, "y": 0.0, "label": "b13", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 14, "x": 0.0, "y": 0.0, "label": "b14", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 15, "x": 0.0, "y": 0.0, "label": "b15", "shape": "dot"}
+{"op": "note", "text": "The product has 16 coefficients, so both are padded with zeros to 16, a power of two"}
+{"op": "note", "text": "Transform a: reorder by reversed binary index, then combine pairs, stage by stage"}
+{"op": "plane.move", "id": "a", "point": 1, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 8, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 2, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 4, "x": 9.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 12, "x": 5.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 5, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 10, "x": 4.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 7, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 14, "x": 3.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 11, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 13, "x": 0.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/2)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 1}
+{"op": "plane.move", "id": "a", "point": 0, "x": 6.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 1, "x": 6.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 2, "b": 3}
+{"op": "plane.move", "id": "a", "point": 2, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": 1.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 4, "b": 5}
+{"op": "plane.move", "id": "a", "point": 4, "x": 9.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 5, "x": 9.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 6, "b": 7}
+{"op": "plane.move", "id": "a", "point": 6, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 7, "x": 1.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 8, "b": 9}
+{"op": "plane.move", "id": "a", "point": 8, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 9, "x": 2.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 10, "b": 11}
+{"op": "plane.move", "id": "a", "point": 10, "x": 4.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 11, "x": 4.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 12, "b": 13}
+{"op": "plane.move", "id": "a", "point": 12, "x": 5.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 13, "x": 5.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 14, "b": 15}
+{"op": "plane.move", "id": "a", "point": 14, "x": 3.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 15, "x": 3.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/4)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 2}
+{"op": "plane.move", "id": "a", "point": 0, "x": 7.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 2, "x": 5.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 4, "b": 6}
+{"op": "plane.move", "id": "a", "point": 4, "x": 10.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 6, "x": 8.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 8, "b": 10}
+{"op": "plane.move", "id": "a", "point": 8, "x": 6.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 10, "x": -2.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 12, "b": 14}
+{"op": "plane.move", "id": "a", "point": 12, "x": 8.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 14, "x": 2.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/4)"}
+{"op": "plane.pair", "id": "a", "a": 1, "b": 3}
+{"op": "plane.move", "id": "a", "point": 1, "x": 6.0, "y": 1.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": 6.0, "y": -1.0}
+{"op": "plane.pair", "id": "a", "a": 5, "b": 7}
+{"op": "plane.move", "id": "a", "point": 5, "x": 9.0, "y": 1.0}
+{"op": "plane.move", "id": "a", "point": 7, "x": 9.0, "y": -1.0}
+{"op": "plane.pair", "id": "a", "a": 9, "b": 11}
+{"op": "plane.move", "id": "a", "point": 9, "x": 2.0000000000000004, "y": 4.0}
+{"op": "plane.move", "id": "a", "point": 11, "x": 1.9999999999999998, "y": -4.0}
+{"op": "plane.pair", "id": "a", "a": 13, "b": 15}
+{"op": "plane.move", "id": "a", "point": 13, "x": 5.0, "y": 3.0}
+{"op": "plane.move", "id": "a", "point": 15, "x": 5.0, "y": -3.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/8)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 4}
+{"op": "plane.move", "id": "a", "point": 0, "x": 17.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 4, "x": -3.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 8, "b": 12}
+{"op": "plane.move", "id": "a", "point": 8, "x": 14.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 12, "x": -2.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/8)"}
+{"op": "plane.pair", "id": "a", "a": 1, "b": 5}
+{"op": "plane.move", "id": "a", "point": 1, "x": 11.65685424949238, "y": 8.071067811865476}
+{"op": "plane.move", "id": "a", "point": 5, "x": 0.3431457505076203, "y": -6.0710678118654755}
+{"op": "plane.pair", "id": "a", "a": 9, "b": 13}
+{"op": "plane.move", "id": "a", "point": 9, "x": 3.4142135623730954, "y": 9.65685424949238}
+{"op": "plane.move", "id": "a", "point": 13, "x": 0.5857864376269055, "y": -1.6568542494923797}
+{"op": "var", "name": "w", "value": "e^(2πi·2/8)"}
+{"op": "plane.pair", "id": "a", "a": 2, "b": 6}
+{"op": "plane.move", "id": "a", "point": 2, "x": 5.000000000000001, "y": 8.0}
+{"op": "plane.move", "id": "a", "point": 6, "x": 4.999999999999999, "y": -8.0}
+{"op": "plane.pair", "id": "a", "a": 10, "b": 14}
+{"op": "plane.move", "id": "a", "point": 10, "x": -1.9999999999999998, "y": 2.0}
+{"op": "plane.move", "id": "a", "point": 14, "x": -2.0, "y": -2.0}
+{"op": "var", "name": "w", "value": "e^(2πi·3/8)"}
+{"op": "plane.pair", "id": "a", "a": 3, "b": 7}
+{"op": "plane.move", "id": "a", "point": 3, "x": 0.3431457505076203, "y": 6.0710678118654755}
+{"op": "plane.move", "id": "a", "point": 7, "x": 11.65685424949238, "y": -8.071067811865476}
+{"op": "plane.pair", "id": "a", "a": 11, "b": 15}
+{"op": "plane.move", "id": "a", "point": 11, "x": 0.5857864376269049, "y": 1.6568542494923797}
+{"op": "plane.move", "id": "a", "point": 15, "x": 3.414213562373095, "y": -9.65685424949238}
+{"op": "var", "name": "w", "value": "e^(2πi·0/16)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 8}
+{"op": "plane.move", "id": "a", "point": 0, "x": 31.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 8, "x": 3.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/16)"}
+{"op": "plane.pair", "id": "a", "a": 1, "b": 9}
+{"op": "plane.move", "id": "a", "point": 1, "x": 11.115658149346183, "y": 18.299400766292504}
+{"op": "plane.move", "id": "a", "point": 9, "x": 12.198050349638576, "y": -2.1572651425615526}
+{"op": "var", "name": "w", "value": "e^(2πi·2/16)"}
+{"op": "plane.pair", "id": "a", "a": 2, "b": 10}
+{"op": "plane.move", "id": "a", "point": 2, "x": 2.171572875253811, "y": 8.0}
+{"op": "plane.move", "id": "a", "point": 10, "x": 7.828427124746191, "y": 8.0}
+{"op": "var", "name": "w", "value": "e^(2πi·3/16)"}
+{"op": "plane.pair", "id": "a", "a": 3, "b": 11}
+{"op": "plane.move", "id": "a", "point": 3, "x": -0.9634172143687558, "y": 7.246314583136101}
+{"op": "plane.move", "id": "a", "point": 11, "x": 1.6497087153839964, "y": 4.89582104059485}
+{"op": "var", "name": "w", "value": "e^(2πi·4/16)"}
+{"op": "plane.pair", "id": "a", "a": 4, "b": 12}
+{"op": "plane.move", "id": "a", "point": 4, "x": -3.0, "y": -2.0}
+{"op": "plane.move", "id": "a", "point": 12, "x": -3.0, "y": 2.0}
+{"op": "var", "name": "w", "value": "e^(2πi·5/16)"}
+{"op": "plane.pair", "id": "a", "a": 5, "b": 13}
+{"op": "plane.move", "id": "a", "point": 5, "x": 1.6497087153839962, "y": -4.89582104059485}
+{"op": "plane.move", "id": "a", "point": 13, "x": -0.9634172143687556, "y": -7.246314583136101}
+{"op": "var", "name": "w", "value": "e^(2πi·6/16)"}
+{"op": "plane.pair", "id": "a", "a": 6, "b": 14}
+{"op": "plane.move", "id": "a", "point": 6, "x": 7.828427124746189, "y": -8.0}
+{"op": "plane.move", "id": "a", "point": 14, "x": 2.1715728752538093, "y": -8.0}
+{"op": "var", "name": "w", "value": "e^(2πi·7/16)"}
+{"op": "plane.pair", "id": "a", "a": 7, "b": 15}
+{"op": "plane.move", "id": "a", "point": 7, "x": 12.198050349638578, "y": 2.1572651425615543}
+{"op": "plane.move", "id": "a", "point": 15, "x": 11.115658149346181, "y": -18.299400766292507}
+{"op": "var", "name": "w", "value": null}
+{"op": "note", "text": "Transform b in the same way"}
+{"op": "plane.move", "id": "b", "point": 1, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 8, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 2, "x": 8.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 4, "x": 8.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 3, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 12, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 5, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 10, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 7, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 14, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 11, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 13, "x": 0.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/2)"}
+{"op": "plane.pair", "id": "b", "a": 0, "b": 1}
+{"op": "plane.move", "id": "b", "point": 0, "x": 8.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 1, "x": 8.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 2, "b": 3}
+{"op": "plane.move", "id": "b", "point": 2, "x": 8.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 3, "x": 8.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 4, "b": 5}
+{"op": "plane.move", "id": "b", "point": 4, "x": 8.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 5, "x": 8.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 6, "b": 7}
+{"op": "plane.move", "id": "b", "point": 6, "x": 7.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 7, "x": 7.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 8, "b": 9}
+{"op": "plane.move", "id": "b", "point": 8, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 9, "x": 1.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 10, "b": 11}
+{"op": "plane.move", "id": "b", "point": 10, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 11, "x": 1.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 12, "b": 13}
+{"op": "plane.move", "id": "b", "point": 12, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 13, "x": 2.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 14, "b": 15}
+{"op": "plane.move", "id": "b", "point": 14, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 15, "x": 2.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/4)"}
+{"op": "plane.pair", "id": "b", "a": 0, "b": 2}
+{"op": "plane.move", "id": "b", "point": 0, "x": 16.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 2, "x": 0.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 4, "b": 6}
+{"op": "plane.move", "id": "b", "point": 4, "x": 15.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 6, "x": 1.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 8, "b": 10}
+{"op": "plane.move", "id": "b", "point": 8, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 10, "x": 0.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 12, "b": 14}
+{"op": "plane.move", "id": "b", "point": 12, "x": 4.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 14, "x": 0.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/4)"}
+{"op": "plane.pair", "id": "b", "a": 1, "b": 3}
+{"op": "plane.move", "id": "b", "point": 1, "x": 8.0, "y": 8.0}
+{"op": "plane.move", "id": "b", "point": 3, "x": 7.999999999999999, "y": -8.0}
+{"op": "plane.pair", "id": "b", "a": 5, "b": 7}
+{"op": "plane.move", "id": "b", "point": 5, "x": 8.0, "y": 7.0}
+{"op": "plane.move", "id": "b", "point": 7, "x": 8.0, "y": -7.0}
+{"op": "plane.pair", "id": "b", "a": 9, "b": 11}
+{"op": "plane.move", "id": "b", "point": 9, "x": 1.0, "y": 1.0}
+{"op": "plane.move", "id": "b", "point": 11, "x": 0.9999999999999999, "y": -1.0}
+{"op": "plane.pair", "id": "b", "a": 13, "b": 15}
+{"op": "plane.move", "id": "b", "point": 13, "x": 2.0, "y": 2.0}
+{"op": "plane.move", "id": "b", "point": 15, "x": 1.9999999999999998, "y": -2.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/8)"}
+{"op": "plane.pair", "id": "b", "a": 0, "b": 4}
+{"op": "plane.move", "id": "b", "point": 0, "x": 31.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 4, "x": 1.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 8, "b": 12}
+{"op": "plane.move", "id": "b", "point": 8, "x": 6.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 12, "x": -2.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/8)"}
+{"op": "plane.pair", "id": "b", "a": 1, "b": 5}
+{"op": "plane.move", "id": "b", "point": 1, "x": 8.707106781186548, "y": 18.606601717798213}
+{"op": "plane.move", "id": "b", "point": 5, "x": 7.292893218813452, "y": -2.6066017177982115}
+{"op": "plane.pair", "id": "b", "a": 9, "b": 13}
+{"op": "plane.move", "id": "b", "point": 9, "x": 1.0, "y": 3.82842712474619}
+{"op": "plane.move", "id": "b", "point": 13, "x": 1.0, "y": -1.8284271247461898}
+{"op": "var", "name": "w", "value": "e^(2πi·2/8)"}
+{"op": "plane.pair", "id": "b", "a": 2, "b": 6}
+{"op": "plane.move", "id": "b", "point": 2, "x": 6.12323399538461e-17, "y": 1.0}
+{"op": "plane.move", "id": "b", "point": 6, "x": -6.12323399538461e-17, "y": -1.0}
+{"op": "plane.pair", "id": "b", "a": 10, "b": 14}
+{"op": "plane.move", "id": "b", "point": 10, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 14, "x": 0.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·3/8)"}
+{"op": "plane.pair", "id": "b", "a": 3, "b": 7}
+{"op": "plane.move", "id": "b", "point": 3, "x": 7.292893218813451, "y": 2.6066017177982115}
+{"op": "plane.move", "id": "b", "point": 7, "x": 8.707106781186546, "y": -18.606601717798213}
+{"op": "plane.pair", "id": "b", "a": 11, "b": 15}
+{"op": "plane.move", "id": "b", "point": 11, "x": 1.0, "y": 1.8284271247461898}
+{"op": "plane.move", "id": "b", "point": 15, "x": 0.9999999999999997, "y": -3.82842712474619}
+{"op": "var", "name": "w", "value": "e^(2πi·0/16)"}
+{"op": "plane.pair", "id": "b", "a": 0, "b": 8}
+{"op": "plane.move", "id": "b", "point": 0, "x": 37.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 8, "x": 25.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/16)"}
+{"op": "plane.pair", "id": "b", "a": 1, "b": 9}
+{"op": "plane.move", "id": "b", "point": 1, "x": 8.165910681040351, "y": 22.526290612427342}
+{"op": "plane.move", "id": "b", "point": 9, "x": 9.248302881332744, "y": 14.686912823169084}
+{"op": "var", "name": "w", "value": "e^(2πi·2/16)"}
+{"op": "plane.pair", "id": "b", "a": 2, "b": 10}
+{"op": "plane.move", "id": "b", "point": 2, "x": 6.12323399538461e-17, "y": 1.0}
+{"op": "plane.move", "id": "b", "point": 10, "x": 6.12323399538461e-17, "y": 1.0}
+{"op": "var", "name": "w", "value": "e^(2πi·3/16)"}
+{"op": "plane.pair", "id": "b", "a": 3, "b": 11}
+{"op": "plane.move", "id": "b", "point": 3, "x": 5.986330253937075, "y": 4.230190018236803}
+{"op": "plane.move", "id": "b", "point": 11, "x": 8.599456183689828, "y": 0.9830134173596206}
+{"op": "var", "name": "w", "value": "e^(2πi·4/16)"}
+{"op": "plane.pair", "id": "b", "a": 4, "b": 12}
+{"op": "plane.move", "id": "b", "point": 4, "x": 0.9999999999999999, "y": -2.0}
+{"op": "plane.move", "id": "b", "point": 12, "x": 1.0000000000000002, "y": 2.0}
+{"op": "var", "name": "w", "value": "e^(2πi·5/16)"}
+{"op": "plane.pair", "id": "b", "a": 5, "b": 13}
+{"op": "plane.move", "id": "b", "point": 5, "x": 8.599456183689828, "y": -0.9830134173596208}
+{"op": "plane.move", "id": "b", "point": 13, "x": 5.986330253937076, "y": -4.230190018236803}
+{"op": "var", "name": "w", "value": "e^(2πi·6/16)"}
+{"op": "plane.pair", "id": "b", "a": 6, "b": 14}
+{"op": "plane.move", "id": "b", "point": 6, "x": -6.12323399538461e-17, "y": -1.0}
+{"op": "plane.move", "id": "b", "point": 14, "x": -6.12323399538461e-17, "y": -1.0}
+{"op": "var", "name": "w", "value": "e^(2πi·7/16)"}
+{"op": "plane.pair", "id": "b", "a": 7, "b": 15}
+{"op": "plane.move", "id": "b", "point": 7, "x": 9.248302881332744, "y": -14.686912823169084}
+{"op": "plane.move", "id": "b", "point": 15, "x": 8.165910681040348, "y": -22.526290612427342}
+{"op": "var", "name": "w", "value": null}
+{"op": "note", "text": "Multiply value by value: these are the values of the product at the same points"}
+{"op": "plane.new", "id": "c", "x_min": -1434.0, "x_max": 1434.0, "y_min": -1434.0, "y_max": 1434.0, "x_label": "real", "y_label": "imaginary"}
+{"op": "plane.add", "id": "c", "point": 0, "x": 1147.0, "y": 0.0, "label": "c0", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 1, "x": -321.4481480862413, "y": 399.82581799467437, "label": "c1", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 2, "x": -8.0, "y": 2.1715728752538115, "label": "c2", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 3, "x": -36.42062123612558, "y": 39.30339433495285, "label": "c3", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 4, "x": -7.0, "y": 4.0, "label": "c4", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 5, "x": 9.37394004189963, "y": -43.72308432373973, "label": "c5", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 6, "x": -8.0, "y": -7.828427124746188, "label": "c6", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 7, "x": 144.49482928046731, "y": -159.20066066401824, "label": "c7", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 8, "x": 75.0, "y": 0.0, "label": "c8", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 9, "x": 144.4948292804673, "y": 159.20066066401824, "label": "c9", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 10, "x": -7.999999999999999, "y": 7.828427124746192, "label": "c10", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 11, "x": 9.373940041899633, "y": 43.72308432373973, "label": "c11", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 12, "x": -7.000000000000001, "y": -3.9999999999999996, "label": "c12", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 13, "x": -36.42062123612558, "y": -39.303394334952856, "label": "c13", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 14, "x": -8.0, "y": -2.171572875253809, "label": "c14", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 15, "x": -321.4481480862415, "y": -399.82581799467425, "label": "c15", "shape": "dot"}
+{"op": "note", "text": "Transform c back: w turns the other way, and every butterfly halves, which divides by n in the end"}
+{"op": "plane.move", "id": "c", "point": 1, "x": 75.0, "y": 0.0}
+{"op": "plane.move", "id": "c", "point": 8, "x": -321.4481480862413, "y": 399.82581799467437}
+{"op": "plane.move", "id": "c", "point": 2, "x": -7.0, "y": 4.0}
+{"op": "plane.move", "id": "c", "point": 4, "x": -8.0, "y": 2.1715728752538115}
+{"op": "plane.move", "id": "c", "point": 3, "x": -7.000000000000001, "y": -3.9999999999999996}
+{"op": "plane.move", "id": "c", "point": 12, "x": -36.42062123612558, "y": 39.30339433495285}
+{"op": "plane.move", "id": "c", "point": 5, "x": -7.999999999999999, "y": 7.828427124746192}
+{"op": "plane.move", "id": "c", "point": 10, "x": 9.37394004189963, "y": -43.72308432373973}
+{"op": "plane.move", "id": "c", "point": 7, "x": -8.0, "y": -2.171572875253809}
+{"op": "plane.move", "id": "c", "point": 14, "x": 144.49482928046731, "y": -159.20066066401824}
+{"op": "plane.move", "id": "c", "point": 11, "x": -36.42062123612558, "y": -39.303394334952856}
+{"op": "plane.move", "id": "c", "point": 13, "x": 9.373940041899633, "y": 43.72308432373973}
+{"op": "var", "name": "w", "value": "e^(-2πi·0/2)"}
+{"op": "plane.pair", "id": "c", "a": 0, "b": 1}
+{"op": "plane.move", "id": "c", "point": 0, "x": 611.0, "y": 0.0}
+{"op": "plane.move", "id": "c", "point": 1, "x": 536.0, "y": 0.0}
+{"op": "plane.pair", "id": "c", "a": 2, "b": 3}
+{"op": "plane.move", "id": "c", "point": 2, "x": -7.0, "y": 2.220446049250313e-16}
+{"op": "plane.move", "id": "c", "point": 3, "x": 4.440892098500626e-16, "y": 4.0}
+{"op": "plane.pair", "id": "c", "a": 4, "b": 5}
+{"op": "plane.move", "id": "c", "point": 4, "x": -8.0, "y": 5.000000000000002}
+{"op": "plane.move", "id": "c", "point": 5, "x": -4.440892098500626e-16, "y": -2.82842712474619}
+{"op": "plane.pair", "id": "c", "a": 6, "b": 7}
+{"op": "plane.move", "id": "c", "point": 6, "x": -8.0, "y": -4.999999999999998}
+{"op": "plane.move", "id": "c", "point": 7, "x": 0.0, "y": -2.82842712474619}
+{"op": "plane.pair", "id": "c", "a": 8, "b": 9}
+{"op": "plane.move", "id": "c", "point": 8, "x": -88.47665940288701, "y": 279.51323932934633}
+{"op": "plane.move", "id": "c", "point": 9, "x": -232.9714886833543, "y": 120.31257866532806}
+{"op": "plane.pair", "id": "c", "a": 10, "b": 11}
+{"op": "plane.move", "id": "c", "point": 10, "x": -13.523340597112973, "y": -41.51323932934629}
+{"op": "plane.move", "id": "c", "point": 11, "x": 22.897280639012603, "y": -2.2098449943934355}
+{"op": "plane.pair", "id": "c", "a": 12, "b": 13}
+{"op": "plane.move", "id": "c", "point": 12, "x": -13.523340597112972, "y": 41.51323932934629}
+{"op": "plane.move", "id": "c", "point": 13, "x": -22.897280639012607, "y": -2.209844994393439}
+{"op": "plane.pair", "id": "c", "a": 14, "b": 15}
+{"op": "plane.move", "id": "c", "point": 14, "x": -88.47665940288708, "y": -279.5132393293462}
+{"op": "plane.move", "id": "c", "point": 15, "x": 232.97148868335438, "y": 120.312578665328}
+{"op": "var", "name": "w", "value": "e^(-2πi·0/4)"}
+{"op": "plane.pair", "id": "c", "a": 0, "b": 2}
+{"op": "plane.move", "id": "c", "point": 0, "x": 302.0, "y": 1.1102230246251565e-16}
+{"op": "plane.move", "id": "c", "point": 2, "x": 309.0, "y": -1.1102230246251565e-16}
+{"op": "plane.pair", "id": "c", "a": 4, "b": 6}
+{"op": "plane.move", "id": "c", "point": 4, "x": -8.0, "y": 1.7763568394002505e-15}
+{"op": "plane.move", "id": "c", "point": 6, "x": 0.0, "y": 5.0}
+{"op": "plane.pair", "id": "c", "a": 8, "b": 10}
+{"op": "plane.move", "id": "c", "point": 8, "x": -50.99999999999999, "y": 119.00000000000003}
+{"op": "plane.move", "id": "c", "point": 10, "x": -37.476659402887016, "y": 160.5132393293463}
+{"op": "plane.pair", "id": "c", "a": 12, "b": 14}
+{"op": "plane.move", "id": "c", "point": 12, "x": -51.00000000000003, "y": -118.99999999999997}
+{"op": "plane.move", "id": "c", "point": 14, "x": 37.47665940288705, "y": 160.51323932934625}
+{"op": "var", "name": "w", "value": "e^(-2πi·1/4)"}
+{"op": "plane.pair", "id": "c", "a": 1, "b": 3}
+{"op": "plane.move", "id": "c", "point": 1, "x": 270.0, "y": -9.957992501733911e-17}
+{"op": "plane.move", "id": "c", "point": 3, "x": 266.0, "y": 9.957992501733911e-17}
+{"op": "plane.pair", "id": "c", "a": 5, "b": 7}
+{"op": "plane.move", "id": "c", "point": 5, "x": -1.4142135623730951, "y": -1.414213562373095}
+{"op": "plane.move", "id": "c", "point": 7, "x": 1.4142135623730947, "y": -1.414213562373095}
+{"op": "plane.pair", "id": "c", "a": 9, "b": 11}
+{"op": "plane.move", "id": "c", "point": 9, "x": -117.59066683887386, "y": 48.70764901315773}
+{"op": "plane.move", "id": "c", "point": 11, "x": -115.38082184448044, "y": 71.60492965217033}
+{"op": "plane.pair", "id": "c", "a": 13, "b": 15}
+{"op": "plane.move", "id": "c", "point": 13, "x": 48.707649013157706, "y": -117.59066683887391}
+{"op": "plane.move", "id": "c", "point": 15, "x": -71.60492965217031, "y": 115.38082184448047}
+{"op": "var", "name": "w", "value": "e^(-2πi·0/8)"}
+{"op": "plane.pair", "id": "c", "a": 0, "b": 4}
+{"op": "plane.move", "id": "c", "point": 0, "x": 147.0, "y": 9.43689570931383e-16}
+{"op": "plane.move", "id": "c", "point": 4, "x": 155.0, "y": -8.326672684688674e-16}
+{"op": "plane.pair", "id": "c", "a": 8, "b": 12}
+{"op": "plane.move", "id": "c", "point": 8, "x": -51.000000000000014, "y": 2.842170943040401e-14}
+{"op": "plane.move", "id": "c", "point": 12, "x": 1.7763568394002505e-14, "y": 119.0}
+{"op": "var", "name": "w", "value": "e^(-2πi·1/8)"}
+{"op": "plane.pair", "id": "c", "a": 1, "b": 5}
+{"op": "plane.move", "id": "c", "point": 1, "x": 134.0, "y": -4.9789962508669555e-17}
+{"op": "plane.move", "id": "c", "point": 5, "x": 136.0, "y": -4.9789962508669555e-17}
+{"op": "plane.pair", "id": "c", "a": 9, "b": 13}
+{"op": "plane.move", "id": "c", "point": 9, "x": -83.1491579260158, "y": -34.44150891285808}
+{"op": "plane.move", "id": "c", "point": 13, "x": -34.441508912858055, "y": 83.1491579260158}
+{"op": "var", "name": "w", "value": "e^(-2πi·2/8)"}
+{"op": "plane.pair", "id": "c", "a": 2, "b": 6}
+{"op": "plane.move", "id": "c", "point": 2, "x": 157.0, "y": 9.756969865335742e-17}
+{"op": "plane.move", "id": "c", "point": 6, "x": 152.0, "y": -2.0859200111587307e-16}
+{"op": "plane.pair", "id": "c", "a": 10, "b": 14}
+{"op": "plane.move", "id": "c", "point": 10, "x": 61.51828996322962, "y": 61.518289963229634}
+{"op": "plane.move", "id": "c", "point": 14, "x": -98.99494936611663, "y": 98.99494936611667}
+{"op": "var", "name": "w", "value": "e^(-2πi·3/8)"}
+{"op": "plane.pair", "id": "c", "a": 3, "b": 7}
+{"op": "plane.move", "id": "c", "point": 3, "x": 132.0, "y": -1.1674349118510393e-16}
+{"op": "plane.move", "id": "c", "point": 7, "x": 134.0, "y": 2.1632341620244304e-16}
+{"op": "plane.pair", "id": "c", "a": 11, "b": 15}
+{"op": "plane.move", "id": "c", "point": 11, "x": 8.419035512031982, "y": 20.325349715248304}
+{"op": "plane.move", "id": "c", "point": 15, "x": -123.79985735651242, "y": 51.27957993692202}
+{"op": "var", "name": "w", "value": "e^(-2πi·0/16)"}
+{"op": "plane.pair", "id": "c", "a": 0, "b": 8}
+{"op": "plane.move", "id": "c", "point": 0, "x": 47.99999999999999, "y": 1.4682699500667695e-14}
+{"op": "plane.move", "id": "c", "point": 8, "x": 99.0, "y": -1.3739009929736312e-14}
+{"op": "var", "name": "w", "value": "e^(-2πi·1/16)"}
+{"op": "plane.pair", "id": "c", "a": 1, "b": 9}
+{"op": "plane.move", "id": "c", "point": 1, "x": 22.0, "y": -1.8012518206545852e-15}
+{"op": "plane.move", "id": "c", "point": 9, "x": 112.0, "y": 1.7514618581459157e-15}
+{"op": "var", "name": "w", "value": "e^(-2πi·2/16)"}
+{"op": "plane.pair", "id": "c", "a": 2, "b": 10}
+{"op": "plane.move", "id": "c", "point": 2, "x": 122.0, "y": 7.15421220692768e-15}
+{"op": "plane.move", "id": "c", "point": 10, "x": 35.00000000000001, "y": -7.056642508274323e-15}
+{"op": "var", "name": "w", "value": "e^(-2πi·3/16)"}
+{"op": "plane.pair", "id": "c", "a": 3, "b": 11}
+{"op": "plane.move", "id": "c", "point": 3, "x": 77.0, "y": -3.611085424393053e-15}
+{"op": "plane.move", "id": "c", "point": 11, "x": 55.0, "y": 3.494341933207949e-15}
+{"op": "var", "name": "w", "value": "e^(-2πi·4/16)"}
+{"op": "plane.pair", "id": "c", "a": 4, "b": 12}
+{"op": "plane.move", "id": "c", "point": 4, "x": 137.0, "y": -5.654793603981843e-15}
+{"op": "plane.move", "id": "c", "point": 12, "x": 18.0, "y": 4.822126335512976e-15}
+{"op": "var", "name": "w", "value": "e^(-2πi·5/16)"}
+{"op": "plane.pair", "id": "c", "a": 5, "b": 13}
+{"op": "plane.move", "id": "c", "point": 5, "x": 113.0, "y": -8.906679178255587e-15}
+{"op": "plane.move", "id": "c", "point": 13, "x": 23.000000000000007, "y": 8.856889215746918e-15}
+{"op": "var", "name": "w", "value": "e^(-2πi·6/16)"}
+{"op": "plane.pair", "id": "c", "a": 6, "b": 14}
+{"op": "plane.move", "id": "c", "point": 6, "x": 146.0, "y": -1.0429600055793654e-16}
+{"op": "plane.move", "id": "c", "point": 14, "x": 6.0, "y": -1.0429600055793654e-16}
+{"op": "var", "name": "w", "value": "e^(-2πi·7/16)"}
+{"op": "plane.pair", "id": "c", "a": 7, "b": 15}
+{"op": "plane.move", "id": "c", "point": 7, "x": 134.0, "y": 1.0766302744502724e-14}
+{"op": "plane.move", "id": "c", "point": 15, "x": 0.0, "y": -1.0549979328300281e-14}
+{"op": "var", "name": "w", "value": null}
+{"op": "note", "text": "Every value now lies on the real axis, up to rounding error: round each to a whole number"}
+{"op": "array.new", "id": "product", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.set", "id": "product", "i": 0, "value": 48}
+{"op": "array.set", "id": "product", "i": 1, "value": 22}
+{"op": "array.set", "id": "product", "i": 2, "value": 122}
+{"op": "array.set", "id": "product", "i": 3, "value": 77}
+{"op": "array.set", "id": "product", "i": 4, "value": 137}
+{"op": "array.set", "id": "product", "i": 5, "value": 113}
+{"op": "array.set", "id": "product", "i": 6, "value": 146}
+{"op": "array.set", "id": "product", "i": 7, "value": 134}
+{"op": "array.set", "id": "product", "i": 8, "value": 99}
+{"op": "array.set", "id": "product", "i": 9, "value": 112}
+{"op": "array.set", "id": "product", "i": 10, "value": 35}
+{"op": "array.set", "id": "product", "i": 11, "value": 55}
+{"op": "array.set", "id": "product", "i": 12, "value": 18}
+{"op": "array.set", "id": "product", "i": 13, "value": 23}
+{"op": "array.set", "id": "product", "i": 14, "value": 6}
+{"op": "array.set", "id": "product", "i": 15, "value": 0}
+{"op": "note", "text": "Each coefficient is a sum of digit products. Carry the tens upwards to get the digits"}
+{"op": "array.get", "id": "product", "i": 0}
+{"op": "array.set", "id": "product", "i": 0, "value": 8}
+{"op": "var", "name": "carry", "value": 4}
+{"op": "array.get", "id": "product", "i": 1}
+{"op": "array.set", "id": "product", "i": 1, "value": 6}
+{"op": "var", "name": "carry", "value": 2}
+{"op": "array.get", "id": "product", "i": 2}
+{"op": "array.set", "id": "product", "i": 2, "value": 4}
+{"op": "var", "name": "carry", "value": 12}
+{"op": "array.get", "id": "product", "i": 3}
+{"op": "array.set", "id": "product", "i": 3, "value": 9}
+{"op": "var", "name": "carry", "value": 8}
+{"op": "array.get", "id": "product", "i": 4}
+{"op": "array.set", "id": "product", "i": 4, "value": 5}
+{"op": "var", "name": "carry", "value": 14}
+{"op": "array.get", "id": "product", "i": 5}
+{"op": "array.set", "id": "product", "i": 5, "value": 7}
+{"op": "var", "name": "carry", "value": 12}
+{"op": "array.get", "id": "product", "i": 6}
+{"op": "array.set", "id": "product", "i": 6, "value": 8}
+{"op": "var", "name": "carry", "value": 15}
+{"op": "array.get", "id": "product", "i": 7}
+{"op": "array.set", "id": "product", "i": 7, "value": 9}
+{"op": "var", "name": "carry", "value": 14}
+{"op": "array.get", "id": "product", "i": 8}
+{"op": "array.set", "id": "product", "i": 8, "value": 3}
+{"op": "var", "name": "carry", "value": 11}
+{"op": "array.get", "id": "product", "i": 9}
+{"op": "array.set", "id": "product", "i": 9, "value": 3}
+{"op": "var", "name": "carry", "value": 12}
+{"op": "array.get", "id": "product", "i": 10}
+{"op": "array.set", "id": "product", "i": 10, "value": 7}
+{"op": "var", "name": "carry", "value": 4}
+{"op": "array.get", "id": "product", "i": 11}
+{"op": "array.set", "id": "product", "i": 11, "value": 9}
+{"op": "var", "name": "carry", "value": 5}
+{"op": "array.get", "id": "product", "i": 12}
+{"op": "array.set", "id": "product", "i": 12, "value": 3}
+{"op": "var", "name": "carry", "value": 2}
+{"op": "array.get", "id": "product", "i": 13}
+{"op": "array.set", "id": "product", "i": 13, "value": 5}
+{"op": "var", "name": "carry", "value": 2}
+{"op": "array.get", "id": "product", "i": 14}
+{"op": "array.set", "id": "product", "i": 14, "value": 8}
+{"op": "var", "name": "carry", "value": 0}
+{"op": "array.get", "id": "product", "i": 15}
+{"op": "array.set", "id": "product", "i": 15, "value": 0}
+{"op": "var", "name": "carry", "value": 0}
+{"op": "var", "name": "product", "value": 853973398759468}

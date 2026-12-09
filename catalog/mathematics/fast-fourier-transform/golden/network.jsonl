@@ -1,0 +1,109 @@
+{"trace": 1, "topic": "mathematics/fast-fourier-transform", "input": "network"}
+{"op": "plane.new", "id": "a", "x_min": -6.0, "x_max": 6.0, "y_min": -6.0, "y_max": 6.0, "x_label": "real", "y_label": "imaginary"}
+{"op": "plane.add", "id": "a", "point": 0, "x": 1.0, "y": 0.0, "label": "a0", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 1, "x": 1.0, "y": 0.0, "label": "a1", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 2, "x": 1.0, "y": 0.0, "label": "a2", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 3, "x": 1.0, "y": 0.0, "label": "a3", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 4, "x": 0.0, "y": 0.0, "label": "a4", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 5, "x": 0.0, "y": 0.0, "label": "a5", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 6, "x": 0.0, "y": 0.0, "label": "a6", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 7, "x": 0.0, "y": 0.0, "label": "a7", "shape": "dot"}
+{"op": "graph.new", "id": "network", "directed": true, "nodes": [{"label": "0", "x": 0.08, "y": 0.1}, {"label": "1", "x": 0.08, "y": 0.2142857142857143}, {"label": "2", "x": 0.08, "y": 0.3285714285714286}, {"label": "3", "x": 0.08, "y": 0.44285714285714295}, {"label": "4", "x": 0.08, "y": 0.5571428571428572}, {"label": "5", "x": 0.08, "y": 0.6714285714285714}, {"label": "6", "x": 0.08, "y": 0.7857142857142858}, {"label": "7", "x": 0.08, "y": 0.9}, {"label": "0", "x": 0.36, "y": 0.1}, {"label": "1", "x": 0.36, "y": 0.2142857142857143}, {"label": "2", "x": 0.36, "y": 0.3285714285714286}, {"label": "3", "x": 0.36, "y": 0.44285714285714295}, {"label": "4", "x": 0.36, "y": 0.5571428571428572}, {"label": "5", "x": 0.36, "y": 0.6714285714285714}, {"label": "6", "x": 0.36, "y": 0.7857142857142858}, {"label": "7", "x": 0.36, "y": 0.9}, {"label": "0", "x": 0.6399999999999999, "y": 0.1}, {"label": "1", "x": 0.6399999999999999, "y": 0.2142857142857143}, {"label": "2", "x": 0.6399999999999999, "y": 0.3285714285714286}, {"label": "3", "x": 0.6399999999999999, "y": 0.44285714285714295}, {"label": "4", "x": 0.6399999999999999, "y": 0.5571428571428572}, {"label": "5", "x": 0.6399999999999999, "y": 0.6714285714285714}, {"label": "6", "x": 0.6399999999999999, "y": 0.7857142857142858}, {"label": "7", "x": 0.6399999999999999, "y": 0.9}, {"label": "0", "x": 0.9199999999999999, "y": 0.1}, {"label": "1", "x": 0.9199999999999999, "y": 0.2142857142857143}, {"label": "2", "x": 0.9199999999999999, "y": 0.3285714285714286}, {"label": "3", "x": 0.9199999999999999, "y": 0.44285714285714295}, {"label": "4", "x": 0.9199999999999999, "y": 0.5571428571428572}, {"label": "5", "x": 0.9199999999999999, "y": 0.6714285714285714}, {"label": "6", "x": 0.9199999999999999, "y": 0.7857142857142858}, {"label": "7", "x": 0.9199999999999999, "y": 0.9}], "edges": [[0, 8, 1], [1, 8, 1], [1, 9, 1], [0, 9, 1], [2, 10, 1], [3, 10, 1], [3, 11, 1], [2, 11, 1], [4, 12, 1], [5, 12, 1], [5, 13, 1], [4, 13, 1], [6, 14, 1], [7, 14, 1], [7, 15, 1], [6, 15, 1], [8, 16, 1], [10, 16, 1], [9, 17, 1], [11, 17, 1], [10, 18, 1], [8, 18, 1], [11, 19, 1], [9, 19, 1], [12, 20, 1], [14, 20, 1], [13, 21, 1], [15, 21, 1], [14, 22, 1], [12, 22, 1], [15, 23, 1], [13, 23, 1], [16, 24, 1], [20, 24, 1], [17, 25, 1], [21, 25, 1], [18, 26, 1], [22, 26, 1], [19, 27, 1], [23, 27, 1], [20, 28, 1], [16, 28, 1], [21, 29, 1], [17, 29, 1], [22, 30, 1], [18, 30, 1], [23, 31, 1], [19, 31, 1]]}
+{"op": "note", "text": "Each column of the network is the array after one more stage; each pair of crossing wires is a butterfly"}
+{"op": "plane.move", "id": "a", "point": 1, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 4, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 6, "x": 1.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/2)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 1}
+{"op": "plane.move", "id": "a", "point": 0, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 1, "x": 1.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 0, "v": 8, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 1, "v": 8, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 0, "v": 9, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 1, "v": 9, "state": "tree"}
+{"op": "plane.pair", "id": "a", "a": 2, "b": 3}
+{"op": "plane.move", "id": "a", "point": 2, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": 1.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 2, "v": 10, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 3, "v": 10, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 2, "v": 11, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 3, "v": 11, "state": "tree"}
+{"op": "plane.pair", "id": "a", "a": 4, "b": 5}
+{"op": "plane.move", "id": "a", "point": 4, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 5, "x": 1.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 4, "v": 12, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 5, "v": 12, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 4, "v": 13, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 5, "v": 13, "state": "tree"}
+{"op": "plane.pair", "id": "a", "a": 6, "b": 7}
+{"op": "plane.move", "id": "a", "point": 6, "x": 1.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 7, "x": 1.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 6, "v": 14, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 7, "v": 14, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 6, "v": 15, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 7, "v": 15, "state": "tree"}
+{"op": "var", "name": "w", "value": "e^(2πi·0/4)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 2}
+{"op": "plane.move", "id": "a", "point": 0, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 2, "x": 0.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 8, "v": 16, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 10, "v": 16, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 8, "v": 18, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 10, "v": 18, "state": "tree"}
+{"op": "plane.pair", "id": "a", "a": 4, "b": 6}
+{"op": "plane.move", "id": "a", "point": 4, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 6, "x": 0.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 12, "v": 20, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 14, "v": 20, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 12, "v": 22, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 14, "v": 22, "state": "tree"}
+{"op": "var", "name": "w", "value": "e^(2πi·1/4)"}
+{"op": "plane.pair", "id": "a", "a": 1, "b": 3}
+{"op": "plane.move", "id": "a", "point": 1, "x": 1.0, "y": 1.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": 0.9999999999999999, "y": -1.0}
+{"op": "graph.edge", "id": "network", "u": 9, "v": 17, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 11, "v": 17, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 9, "v": 19, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 11, "v": 19, "state": "tree"}
+{"op": "plane.pair", "id": "a", "a": 5, "b": 7}
+{"op": "plane.move", "id": "a", "point": 5, "x": 1.0, "y": 1.0}
+{"op": "plane.move", "id": "a", "point": 7, "x": 0.9999999999999999, "y": -1.0}
+{"op": "graph.edge", "id": "network", "u": 13, "v": 21, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 15, "v": 21, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 13, "v": 23, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 15, "v": 23, "state": "tree"}
+{"op": "var", "name": "w", "value": "e^(2πi·0/8)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 4}
+{"op": "plane.move", "id": "a", "point": 0, "x": 4.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 4, "x": 0.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 16, "v": 24, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 20, "v": 24, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 16, "v": 28, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 20, "v": 28, "state": "tree"}
+{"op": "var", "name": "w", "value": "e^(2πi·1/8)"}
+{"op": "plane.pair", "id": "a", "a": 1, "b": 5}
+{"op": "plane.move", "id": "a", "point": 1, "x": 1.0, "y": 2.414213562373095}
+{"op": "plane.move", "id": "a", "point": 5, "x": 1.0, "y": -0.4142135623730949}
+{"op": "graph.edge", "id": "network", "u": 17, "v": 25, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 21, "v": 25, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 17, "v": 29, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 21, "v": 29, "state": "tree"}
+{"op": "var", "name": "w", "value": "e^(2πi·2/8)"}
+{"op": "plane.pair", "id": "a", "a": 2, "b": 6}
+{"op": "plane.move", "id": "a", "point": 2, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 6, "x": 0.0, "y": 0.0}
+{"op": "graph.edge", "id": "network", "u": 18, "v": 26, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 22, "v": 26, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 18, "v": 30, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 22, "v": 30, "state": "tree"}
+{"op": "var", "name": "w", "value": "e^(2πi·3/8)"}
+{"op": "plane.pair", "id": "a", "a": 3, "b": 7}
+{"op": "plane.move", "id": "a", "point": 3, "x": 1.0, "y": 0.4142135623730949}
+{"op": "plane.move", "id": "a", "point": 7, "x": 0.9999999999999998, "y": -2.414213562373095}
+{"op": "graph.edge", "id": "network", "u": 19, "v": 27, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 23, "v": 27, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 19, "v": 31, "state": "tree"}
+{"op": "graph.edge", "id": "network", "u": 23, "v": 31, "state": "tree"}
+{"op": "var", "name": "w", "value": null}
+{"op": "note", "text": "Entry k now holds the value of the polynomial at the k-th of the 8 roots of 1"}

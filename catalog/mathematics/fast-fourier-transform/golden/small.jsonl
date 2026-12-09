@@ -1,0 +1,81 @@
+{"trace": 1, "topic": "mathematics/fast-fourier-transform", "input": "small"}
+{"op": "plane.new", "id": "a", "x_min": -8.0, "x_max": 8.0, "y_min": -8.0, "y_max": 8.0, "x_label": "real", "y_label": "imaginary"}
+{"op": "plane.add", "id": "a", "point": 0, "x": 1.0, "y": 0.0, "label": "a0", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 1, "x": 2.0, "y": 0.0, "label": "a1", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 2, "x": 3.0, "y": 0.0, "label": "a2", "shape": "dot"}
+{"op": "plane.add", "id": "a", "point": 3, "x": 0.0, "y": 0.0, "label": "a3", "shape": "dot"}
+{"op": "plane.new", "id": "b", "x_min": -12.0, "x_max": 12.0, "y_min": -12.0, "y_max": 12.0, "x_label": "real", "y_label": "imaginary"}
+{"op": "plane.add", "id": "b", "point": 0, "x": 4.0, "y": 0.0, "label": "b0", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 1, "x": 5.0, "y": 0.0, "label": "b1", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 2, "x": 0.0, "y": 0.0, "label": "b2", "shape": "dot"}
+{"op": "plane.add", "id": "b", "point": 3, "x": 0.0, "y": 0.0, "label": "b3", "shape": "dot"}
+{"op": "note", "text": "The product has 4 coefficients, so both are padded with zeros to 4, a power of two"}
+{"op": "note", "text": "Transform a: reorder by reversed binary index, then combine pairs, stage by stage"}
+{"op": "plane.move", "id": "a", "point": 1, "x": 3.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 2, "x": 2.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/2)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 1}
+{"op": "plane.move", "id": "a", "point": 0, "x": 4.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 1, "x": -2.0, "y": 0.0}
+{"op": "plane.pair", "id": "a", "a": 2, "b": 3}
+{"op": "plane.move", "id": "a", "point": 2, "x": 2.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": 2.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/4)"}
+{"op": "plane.pair", "id": "a", "a": 0, "b": 2}
+{"op": "plane.move", "id": "a", "point": 0, "x": 6.0, "y": 0.0}
+{"op": "plane.move", "id": "a", "point": 2, "x": 2.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/4)"}
+{"op": "plane.pair", "id": "a", "a": 1, "b": 3}
+{"op": "plane.move", "id": "a", "point": 1, "x": -1.9999999999999998, "y": 2.0}
+{"op": "plane.move", "id": "a", "point": 3, "x": -2.0, "y": -2.0}
+{"op": "var", "name": "w", "value": null}
+{"op": "note", "text": "Transform b in the same way"}
+{"op": "plane.move", "id": "b", "point": 1, "x": 0.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 2, "x": 5.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/2)"}
+{"op": "plane.pair", "id": "b", "a": 0, "b": 1}
+{"op": "plane.move", "id": "b", "point": 0, "x": 4.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 1, "x": 4.0, "y": 0.0}
+{"op": "plane.pair", "id": "b", "a": 2, "b": 3}
+{"op": "plane.move", "id": "b", "point": 2, "x": 5.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 3, "x": 5.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·0/4)"}
+{"op": "plane.pair", "id": "b", "a": 0, "b": 2}
+{"op": "plane.move", "id": "b", "point": 0, "x": 9.0, "y": 0.0}
+{"op": "plane.move", "id": "b", "point": 2, "x": -1.0, "y": 0.0}
+{"op": "var", "name": "w", "value": "e^(2πi·1/4)"}
+{"op": "plane.pair", "id": "b", "a": 1, "b": 3}
+{"op": "plane.move", "id": "b", "point": 1, "x": 4.0, "y": 5.0}
+{"op": "plane.move", "id": "b", "point": 3, "x": 3.9999999999999996, "y": -5.0}
+{"op": "var", "name": "w", "value": null}
+{"op": "note", "text": "Multiply value by value: these are the values of the product at the same points"}
+{"op": "plane.new", "id": "c", "x_min": -68.0, "x_max": 68.0, "y_min": -68.0, "y_max": 68.0, "x_label": "real", "y_label": "imaginary"}
+{"op": "plane.add", "id": "c", "point": 0, "x": 54.0, "y": 0.0, "label": "c0", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 1, "x": -18.0, "y": -1.9999999999999982, "label": "c1", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 2, "x": -2.0, "y": 0.0, "label": "c2", "shape": "dot"}
+{"op": "plane.add", "id": "c", "point": 3, "x": -18.0, "y": 2.000000000000001, "label": "c3", "shape": "dot"}
+{"op": "note", "text": "Transform c back: w turns the other way, and every butterfly halves, which divides by n in the end"}
+{"op": "plane.move", "id": "c", "point": 1, "x": -2.0, "y": 0.0}
+{"op": "plane.move", "id": "c", "point": 2, "x": -18.0, "y": -1.9999999999999982}
+{"op": "var", "name": "w", "value": "e^(-2πi·0/2)"}
+{"op": "plane.pair", "id": "c", "a": 0, "b": 1}
+{"op": "plane.move", "id": "c", "point": 0, "x": 26.0, "y": 0.0}
+{"op": "plane.move", "id": "c", "point": 1, "x": 28.0, "y": 0.0}
+{"op": "plane.pair", "id": "c", "a": 2, "b": 3}
+{"op": "plane.move", "id": "c", "point": 2, "x": -18.0, "y": 1.3322676295501878e-15}
+{"op": "plane.move", "id": "c", "point": 3, "x": 0.0, "y": -1.9999999999999996}
+{"op": "var", "name": "w", "value": "e^(-2πi·0/4)"}
+{"op": "plane.pair", "id": "c", "a": 0, "b": 2}
+{"op": "plane.move", "id": "c", "point": 0, "x": 4.0, "y": 6.661338147750939e-16}
+{"op": "plane.move", "id": "c", "point": 2, "x": 22.0, "y": -6.661338147750939e-16}
+{"op": "var", "name": "w", "value": "e^(-2πi·1/4)"}
+{"op": "plane.pair", "id": "c", "a": 1, "b": 3}
+{"op": "plane.move", "id": "c", "point": 1, "x": 13.0, "y": -6.123233995384609e-17}
+{"op": "plane.move", "id": "c", "point": 3, "x": 15.0, "y": 6.123233995384609e-17}
+{"op": "var", "name": "w", "value": null}
+{"op": "note", "text": "Every value now lies on the real axis, up to rounding error: round each to a whole number"}
+{"op": "array.new", "id": "product", "values": [0, 0, 0, 0]}
+{"op": "array.set", "id": "product", "i": 0, "value": 4}
+{"op": "array.set", "id": "product", "i": 1, "value": 13}
+{"op": "array.set", "id": "product", "i": 2, "value": 22}
+{"op": "array.set", "id": "product", "i": 3, "value": 15}

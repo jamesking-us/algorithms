@@ -57,6 +57,23 @@ def regex_and_text(prng: Prng) -> dict:
     return {"regex": random_regex(prng, alphabet, 2), "text": random_string(prng, alphabet, prng.next_int(8))}
 
 
+@generator("mathematics/fast-fourier-transform")
+def polynomials_numbers_or_values(prng: Prng) -> dict:
+    """Two polynomials of up to 8 terms, two numbers of up to 8 digits, or 1 to 16 values to transform.
+
+    Coefficients are small or up to 100 in size, and may be negative."""
+    choice = prng.next_int(3)
+    if choice == 0:
+        return {"x": prng.next_int(100_000_000), "y": prng.next_int(100_000_000)}
+    limit = [3, 9, 100][prng.next_int(3)]
+    if choice == 1:
+        n = 1 << prng.next_int(5)
+        return {"values": [prng.next_int(2 * limit + 1) - limit for _ in range(n)]}
+    a = [prng.next_int(2 * limit + 1) - limit for _ in range(1 + prng.next_int(8))]
+    b = [prng.next_int(2 * limit + 1) - limit for _ in range(1 + prng.next_int(8))]
+    return {"a": a, "b": b}
+
+
 def next_prime(n: int) -> int:
     """The smallest prime at least n, found by trial division."""
     while n < 2 or any(n % k == 0 for k in range(2, int(n**0.5) + 1)):

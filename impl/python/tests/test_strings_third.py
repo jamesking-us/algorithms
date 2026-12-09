@@ -1,5 +1,6 @@
 """Aho-Corasick, suffix arrays, regular expressions, the fast transform and RSA, each checked against an independent reference."""
 
+import cmath
 import math
 import re
 
@@ -7,6 +8,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Tracer
+from topics.mathematics import fast_fourier_transform as fft
 from topics.mathematics import rsa
 from topics.strings import aho_corasick, suffix_array, thompson_nfa
 
@@ -130,6 +132,62 @@ def test_thompson_nfa_examples():
     for regex, text, expected in cases:
         t = Tracer.none()
         assert thompson_nfa.Nfa(t.text("regex", regex), t).matches(t.text("text", text), t) == expected
+
+
+# -- fast Fourier transform ----------------------------------------------------------------
+
+coefficient_lists = st.lists(st.integers(-100, 100), min_size=1, max_size=12)
+power_of_two_lists = st.integers(0, 5).flatmap(lambda k: st.lists(st.integers(-100, 100), min_size=1 << k, max_size=1 << k))
+
+
+def schoolbook(a: list[int], b: list[int]) -> list[int]:
+    product = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            product[i + j] += x * y
+    return product
+
+
+@given(power_of_two_lists)
+def test_transform_gives_the_values_at_the_roots_of_one(given_values):
+    t = Tracer.none()
+    n = len(given_values)
+    values = fft.coefficients("a", given_values, n, t)
+    fft.transform(values, False, t)
+    for k in range(n):
+        root = cmath.exp(2j * cmath.pi * k / n)
+        expected = sum(c * root**j for j, c in enumerate(given_values))
+        assert abs(complex(values.re[k], values.im[k]) - expected) < 1e-9 * (1 + sum(map(abs, given_values)))
+
+
+@given(power_of_two_lists)
+def test_inverse_transform_undoes_transform(given_values):
+    t = Tracer.none()
+    values = fft.coefficients("a", given_values, len(given_values), t)
+    fft.transform(values, False, t)
+    fft.transform(values, True, t)
+    assert all(abs(values.re[k] - c) < 1e-9 * (1 + abs(c)) for k, c in enumerate(given_values))
+    assert all(abs(y) < 1e-9 * (1 + sum(map(abs, given_values))) for y in values.im)
+
+
+@given(coefficient_lists, coefficient_lists)
+def test_multiply_agrees_with_schoolbook_multiplication(a, b):
+    assert fft.multiply(a, b, Tracer.none()).to_list() == schoolbook(a, b)
+
+
+@given(st.integers(0, 2**31 - 1), st.integers(0, 2**31 - 1))
+def test_multiply_numbers_is_multiplication(x, y):
+    assert fft.multiply_numbers(x, y, Tracer.none()) == x * y
+
+
+def test_fast_fourier_transform_examples():
+    t = Tracer.none()
+    assert fft.multiply([1, 2, 3], [4, 5], t).to_list() == [4, 13, 22, 15]
+    assert fft.multiply([1, 3, 3, 1], [1, 3, 3, 1], t).to_list() == [1, 6, 15, 20, 15, 6, 1]
+    assert fft.multiply_numbers(31415926, 27182818, t) == 853973398759468
+    delta = fft.coefficients("a", [1, 0, 0, 0, 0, 0, 0, 0], 8, t)
+    fft.transform(delta, False, t)
+    assert delta.re == [1.0] * 8 and delta.im == [0.0] * 8
 
 
 # -- RSA -----------------------------------------------------------------------------------
