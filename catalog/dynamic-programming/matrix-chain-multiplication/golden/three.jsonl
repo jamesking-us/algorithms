@@ -1,0 +1,22 @@
+{"trace": 1, "topic": "dynamic-programming/matrix-chain-multiplication", "input": "three"}
+{"op": "grid.new", "id": "dp", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["A 4x10", "B 10x3", "C 3x12"], "col_labels": ["A", "B", "C"]}
+{"op": "grid.set", "id": "dp", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "dp", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "dp", "r": 2, "c": 2, "value": 0}
+{"op": "var", "name": "chain length", "value": 2}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 0}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 1}
+{"op": "grid.set", "id": "dp", "r": 0, "c": 1, "value": 120}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 1}
+{"op": "grid.get", "id": "dp", "r": 2, "c": 2}
+{"op": "grid.set", "id": "dp", "r": 1, "c": 2, "value": 360}
+{"op": "var", "name": "chain length", "value": 3}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 0}
+{"op": "grid.get", "id": "dp", "r": 1, "c": 2}
+{"op": "grid.get", "id": "dp", "r": 0, "c": 1}
+{"op": "grid.get", "id": "dp", "r": 2, "c": 2}
+{"op": "grid.set", "id": "dp", "r": 0, "c": 2, "value": 264}
+{"op": "var", "name": "cost", "value": 264}
+{"op": "grid.mark", "id": "dp", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "dp", "r": 0, "c": 1, "state": "path"}
+{"op": "var", "name": "order", "value": "((A B) C)"}

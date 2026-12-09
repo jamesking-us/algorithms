@@ -33,3 +33,186 @@ def test_longest_common_subsequence(a, b):
     answer = lcs.longest_common_subsequence(a, b, Tracer.none())
     assert is_subsequence(answer, a) and is_subsequence(answer, b)
     assert len(answer) == reference_lcs_length(a, b)
+
+
+# -- The rest of the module: each topic against brute force or plain recursion ----------
+
+import itertools  # noqa: E402
+
+from topics.dynamic_programming import (  # noqa: E402
+    coin_change,
+    edit_distance,
+    fibonacci,
+    kadane,
+    knapsack_01,
+    matrix_chain_multiplication,
+    rod_cutting,
+    subset_sum,
+)
+from topics.dynamic_programming import longest_increasing_subsequence as lis  # noqa: E402
+
+
+def subsets(n: int):
+    """Every set of indices below n, each in increasing order."""
+    return itertools.chain.from_iterable(itertools.combinations(range(n), size) for size in range(n + 1))
+
+
+@given(n=st.integers(0, 15))
+def test_fibonacci(n):
+    t = Tracer.none()
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    calls = t.array("calls", [0] * (n + 1))
+    assert fibonacci.fib_naive(n, calls, t) == a
+    assert sum(calls.to_list()) == 2 * b - 1  # the size of the recursion tree
+    assert fibonacci.fib_memo(n, t.array("memo", [fibonacci.UNKNOWN] * (n + 1)), t) == a
+    assert fibonacci.fib_table(n, t) == a
+
+
+@given(coins=st.lists(st.integers(1, 9), min_size=1, max_size=4, unique=True), amount=st.integers(0, 12))
+def test_coin_change(coins, amount):
+    t = Tracer.none()
+    answer = coin_change.coin_change(t.array("coins", coins), amount, t)
+    # Brute force: every multiset of coins, the smallest ones first.
+    fewest = None
+    for count in range(amount + 1):
+        if any(sum(pick) == amount for pick in itertools.combinations_with_replacement(coins, count)):
+            fewest = count
+            break
+    if fewest is None:
+        assert answer is None
+    else:
+        assert answer is not None and all(coin in coins for coin in answer)
+        assert sum(answer) == amount and len(answer) == fewest
+
+
+@given(
+    items=st.lists(st.tuples(st.integers(1, 8), st.integers(1, 20)), max_size=8),
+    capacity=st.integers(0, 15),
+)
+def test_knapsack(items, capacity):
+    weights = [weight for weight, _ in items]
+    values = [value for _, value in items]
+    taken = knapsack_01.knapsack(weights, values, capacity, Tracer.none())
+    assert taken == sorted(set(taken)) and all(0 <= k < len(items) for k in taken)
+    assert sum(weights[k] for k in taken) <= capacity
+    best = max(
+        sum(values[k] for k in chosen)
+        for chosen in subsets(len(items))
+        if sum(weights[k] for k in chosen) <= capacity
+    )
+    assert sum(values[k] for k in taken) == best
+
+
+def reference_edit_distance(a: str, b: str) -> int:
+    """Top-down recursion on suffixes that always tries all three edits."""
+
+    @lru_cache(maxsize=None)
+    def cost(i: int, j: int) -> int:
+        if i == len(a):
+            return len(b) - j
+        if j == len(b):
+            return len(a) - i
+        return min(cost(i + 1, j) + 1, cost(i, j + 1) + 1, cost(i + 1, j + 1) + (a[i] != b[j]))
+
+    return cost(0, 0)
+
+
+@given(a=st.text("ABCD", max_size=10), b=st.text("ABCD", max_size=10))
+def test_edit_distance(a, b):
+    top, bottom = edit_distance.edit_distance(a, b, Tracer.none())
+    gap = edit_distance.GAP
+    assert top.replace(gap, "") == a and bottom.replace(gap, "") == b
+    assert len(top) == len(bottom) and (gap, gap) not in zip(top, bottom)
+    assert sum(x != y for x, y in zip(top, bottom)) == reference_edit_distance(a, b)
+
+
+@given(values=st.lists(st.integers(0, 12), max_size=10))
+def test_longest_increasing_subsequence(values):
+    t = Tracer.none()
+    indices = lis.longest_increasing_subsequence(t.array("a", values), t)
+    assert all(0 <= k < len(values) for k in indices)
+    assert all(i < j and values[i] < values[j] for i, j in zip(indices, indices[1:]))
+    longest = max(
+        len(chosen)
+        for chosen in subsets(len(values))
+        if all(values[i] < values[j] for i, j in zip(chosen, chosen[1:]))
+    )
+    assert len(indices) == longest
+
+
+@given(values=st.lists(st.integers(-20, 20), min_size=1, max_size=30))
+def test_kadane(values):
+    t = Tracer.none()
+    lo, hi, total = kadane.max_subarray(t.array("a", values), t)
+    assert 0 <= lo <= hi < len(values) and sum(values[lo : hi + 1]) == total
+    assert total == max(sum(values[i : j + 1]) for i in range(len(values)) for j in range(i, len(values)))
+
+
+@given(prices=st.lists(st.integers(1, 30), max_size=10))
+def test_rod_cutting(prices):
+    t = Tracer.none()
+    n = len(prices)
+    pieces = rod_cutting.rod_cutting(t.array("price", [0] + prices), t)
+    assert all(1 <= piece <= n for piece in pieces) and sum(pieces) == n
+    # Brute force: every choice of which of the n - 1 marks to cut at.
+    best = 0
+    for cuts in subsets(n - 1):
+        ends = [0] + [mark + 1 for mark in cuts] + [n]
+        best = max(best, sum(prices[hi - lo - 1] for lo, hi in zip(ends, ends[1:])))
+    assert sum(prices[piece - 1] for piece in pieces) == best
+
+
+@given(values=st.lists(st.integers(1, 12), max_size=8), target=st.integers(0, 20))
+def test_subset_sum(values, target):
+    chosen = subset_sum.subset_sum(values, target, Tracer.none())
+    possible = any(sum(values[k] for k in picked) == target for picked in subsets(len(values)))
+    if not possible:
+        assert chosen is None
+    else:
+        assert chosen is not None and chosen == sorted(set(chosen))
+        assert all(0 <= k < len(values) for k in chosen)
+        assert sum(values[k] for k in chosen) == target
+
+
+def cheapest_chain(dims: list[int], i: int, j: int) -> int:
+    """Plain recursion over every place to make the last multiplication of matrices i..j."""
+    if i == j:
+        return 0
+    return min(
+        cheapest_chain(dims, i, k) + cheapest_chain(dims, k + 1, j) + dims[i] * dims[k + 1] * dims[j + 1]
+        for k in range(i, j)
+    )
+
+
+def multiply_out(order: str, dims: list[int]) -> tuple[int, list[int]]:
+    """Carry out a bracketed order such as "((A B) C)": return its cost and the matrices it uses."""
+    tokens = order.replace("(", " ( ").replace(")", " ) ").split()
+    position = 0
+
+    def product() -> tuple[int, int, int, list[int]]:
+        nonlocal position
+        token = tokens[position]
+        position += 1
+        if token != "(":
+            k = ord(token) - ord("A")
+            return dims[k], dims[k + 1], 0, [k]
+        rows, inner, left_cost, left_used = product()
+        inner_again, cols, right_cost, right_used = product()
+        assert inner == inner_again and tokens[position] == ")"
+        position += 1
+        return rows, cols, left_cost + right_cost + rows * inner * cols, left_used + right_used
+
+    _, _, cost, used = product()
+    assert position == len(tokens)
+    return cost, used
+
+
+@given(dims=st.lists(st.integers(1, 9), min_size=2, max_size=8))
+def test_matrix_chain_multiplication(dims):
+    n = len(dims) - 1
+    cost, order = matrix_chain_multiplication.matrix_chain(dims, Tracer.none())
+    order_cost, used = multiply_out(order, dims)
+    assert used == list(range(n))
+    assert cost == order_cost == cheapest_chain(dims, 0, n - 1)
