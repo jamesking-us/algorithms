@@ -32,3 +32,22 @@ def ring_operations(prng: Prng) -> dict:
         else:
             operations.append(["put", short_word(prng)])
     return {"replicas": 1 + prng.next_int(3), "servers": servers, "operations": operations}
+
+
+@generator("hashing/count-min-sketch")
+def sketch_operations(prng: Prng) -> dict:
+    """Words added to and looked up in a table of one to four rows, narrow enough for collisions in every row."""
+    operations = []
+    for _ in range(prng.next_int(24)):
+        name = "estimate" if prng.next_int(4) == 0 else "add"
+        operations.append([name, short_word(prng)])
+    return {"rows": 1 + prng.next_int(4), "columns": 1 + prng.next_int(10), "operations": operations}
+
+
+@generator("hashing/hyperloglog")
+def distinct_streams(prng: Prng) -> dict:
+    """One to three streams of numbers below 200 with repeats, counted in 16, 32 or 64 registers."""
+    streams = []
+    for _ in range(1 + prng.next_int(3)):
+        streams.append([prng.next_int(200) for _ in range(prng.next_int(25))])
+    return {"index_bits": 4 + prng.next_int(3), "shown": prng.next_int(12), "streams": streams}

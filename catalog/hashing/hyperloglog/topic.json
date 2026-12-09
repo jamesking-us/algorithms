@@ -1,0 +1,37 @@
+{
+  "id": "hashing/hyperloglog",
+  "title": "HyperLogLog",
+  "module": "B",
+  "tier": 3,
+  "summary": "Estimates how many different items a stream holds from a handful of small registers: each item's hash picks a register, and the register remembers the longest run of leading zeros it has seen.",
+  "complexity": {
+    "best": "O(1) per item",
+    "average": "O(1) per item",
+    "worst": "O(1) per item, O(m) per estimate",
+    "space": "O(m) registers"
+  },
+  "inputs": [
+    {
+      "id": "duplicates",
+      "title": "Items seen before change nothing"
+    },
+    {
+      "id": "sixteen-registers",
+      "title": "100 different items in 16 registers"
+    },
+    {
+      "id": "sixty-four-registers",
+      "title": "The same stream in 64 registers: a closer estimate"
+    },
+    {
+      "id": "tiny-stream",
+      "title": "Four items: too few for the registers alone"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/hyperloglog.py",
+    "cpp": "impl/cpp/topics/hashing/hyperloglog.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/Hyperloglog.cs",
+    "java": "impl/java/src/main/java/topics/hashing/Hyperloglog.java"
+  }
+}

@@ -10,6 +10,10 @@ from hypothesis import strategies as st
 from algoviz import Tracer
 from topics.hashing.consistent_hashing import RING, HashRing, hash_of, in_arc, position_of
 from topics.hashing.cuckoo_hashing import CuckooHashSet
+from topics.hashing import count_min_sketch as sketch_module
+from topics.hashing.count_min_sketch import CountMinSketch
+from topics.hashing.hyperloglog import HyperLogLog
+from topics.hashing.hyperloglog import hash_of as hyperloglog_hash
 
 
 def events_of(out: io.StringIO) -> list[dict]:
@@ -158,3 +162,176 @@ def test_in_arc_matches_stepping_round(position, before, upto):
         if at == upto:
             break
     assert in_arc(position, before, upto) == (position in steps)
+
+
+# -- Count-Min sketch ------------------------------------------------------------------
+
+SKETCH_WORDS = [a + b for a in "abcxyz" for b in ["", "a", "b", "x", "y"]]  # 30 short words
+
+
+def column_by_definition(row: int, word: str, columns: int) -> int:
+    """The row's hash function worked out again from its definition, with Python's big integers."""
+    code = 0
+    for letter in word:
+        code = (code * 31 + ord(letter)) % 2**31
+    return (sketch_module.A[row] * code + sketch_module.B[row]) % (2**31 - 1) % columns
+
+
+# Narrow tables and few words, so that collisions in every row are common.
+@given(
+    st.integers(1, 4),
+    st.integers(1, 10),
+    st.lists(st.tuples(st.sampled_from(["add", "add", "add", "estimate"]), st.sampled_from(SKETCH_WORDS)), max_size=60),
+)
+# One column: every word shares every counter, and each estimate is the length of the stream.
+@example(3, 1, [("add", "a"), ("add", "b"), ("add", "a"), ("estimate", "a"), ("estimate", "x")])
+def test_count_min_sketch_matches_exact_counters(rows, columns, operations):
+    out = io.StringIO()
+    sketch = CountMinSketch(Tracer(out), rows, columns)
+    truth: dict[str, int] = {}
+    model = [[0] * columns for _ in range(rows)]  # each counter is the sum of the counts of the words sent to it
+    added = 0
+    for name, word in operations:
+        events_of(out)
+        where = [column_by_definition(row, word, columns) for row in range(rows)]
+        assert [sketch.column(row, word) for row in range(rows)] == where
+        if name == "add":
+            sketch.add(word)
+            truth[word] = truth.get(word, 0) + 1
+            added += 1
+            for row in range(rows):
+                model[row][where[row]] += 1
+            written = [(e["r"], e["c"]) for e in events_of(out) if e["op"] == "grid.set"]
+            assert written == [(row, where[row]) for row in range(rows)]  # one counter in each row, no others
+        else:
+            estimate = sketch.estimate(word)
+            ops = [e["op"] for e in events_of(out)]
+            assert ops.count("grid.get") == rows and "grid.set" not in ops
+            assert estimate == min(model[row][where[row]] for row in range(rows))
+            count = truth.get(word, 0)
+            assert count <= estimate <= added  # never too low; at worst the whole stream
+            # Too high by no more than the occurrences of the other words in its least crowded counter.
+            others = [
+                sum(n for other, n in truth.items() if other != word and column_by_definition(row, other, columns) == where[row])
+                for row in range(rows)
+            ]
+            assert estimate - count == min(others)
+        assert sketch.to_lists() == model
+        assert all(sum(counters) == added for counters in sketch.to_lists())  # every add counts once in each row
+
+
+def test_count_min_rows_use_different_hash_functions():
+    # If two rows agreed on which words collide, the second row would add nothing. Over 30 words in
+    # 8 columns each row has dozens of colliding pairs; few pairs collide in two rows, and none in all four.
+    columns = 8
+    pairs = [(v, w) for i, v in enumerate(SKETCH_WORDS) for w in SKETCH_WORDS[i + 1 :]]
+    colliding = [
+        {pair for pair in pairs if column_by_definition(row, pair[0], columns) == column_by_definition(row, pair[1], columns)}
+        for row in range(4)
+    ]
+    for row in range(4):
+        assert 35 <= len(colliding[row]) <= 75  # 435 pairs, one in eight expected: about 54
+        counts = [0] * columns
+        for word in SKETCH_WORDS:
+            counts[column_by_definition(row, word, columns)] += 1
+        assert max(counts) <= 6  # no column takes much more than its share of 30 / 8
+        for other in range(row + 1, 4):
+            assert len(colliding[row] & colliding[other]) <= 10  # about 54 / 8 expected of independent rows
+    assert not (colliding[0] & colliding[1] & colliding[2] & colliding[3])
+
+
+def test_count_min_narrower_table_is_never_better():
+    # The catalog's stream: every estimate from 4 columns is at least the estimate from 8, and some are worse.
+    stream = "cat dog cat owl ant cat dog fox cat owl hen dog cat rat owl dog elk cat".split()
+    wide = CountMinSketch(Tracer(io.StringIO()), 3, 8)
+    narrow = CountMinSketch(Tracer(io.StringIO()), 3, 4)
+    for word in stream:
+        wide.add(word)
+        narrow.add(word)
+    wide_estimates = [wide.estimate(word) for word in sorted(set(stream))]
+    narrow_estimates = [narrow.estimate(word) for word in sorted(set(stream))]
+    exact = [stream.count(word) for word in sorted(set(stream))]
+    assert all(e <= w <= n for e, w, n in zip(exact, wide_estimates, narrow_estimates))
+    assert sum(wide_estimates) - sum(exact) < sum(narrow_estimates) - sum(exact)
+
+
+# -- HyperLogLog -----------------------------------------------------------------------
+
+
+def registers_by_definition(items: list[int], index_bits: int) -> list[int]:
+    """The registers worked out from the binary digits of each hash, written as text."""
+    registers = [0] * 2**index_bits
+    for item in items:
+        digits = format(hyperloglog_hash(item), "016b")
+        index = int(digits[:index_bits], 2)
+        rest = digits[index_bits:]
+        rank = rest.index("1") + 1 if "1" in rest else len(rest) + 1
+        registers[index] = max(registers[index], rank)
+    return registers
+
+
+@given(st.integers(4, 6), st.lists(st.integers(0, 5000), max_size=80))
+def test_hyperloglog_registers_hold_the_largest_rank_seen(index_bits, items):
+    out = io.StringIO()
+    counter = HyperLogLog(Tracer(out), index_bits)
+    for count, item in enumerate(items):
+        before = counter.to_list()
+        expected = counter.raises(item)
+        events_of(out)
+        counter.add(item)
+        writes = [e for e in events_of(out) if e["op"] == "array.set"]
+        assert (len(writes) == 1) == expected
+        assert counter.to_list() == registers_by_definition(items[: count + 1], index_bits)
+        assert all(new >= old for old, new in zip(before, counter.to_list()))  # a register never goes down
+    # The registers depend on which items were seen, not on their order or on how often each came.
+    again = HyperLogLog(Tracer(io.StringIO()), index_bits)
+    for item in sorted(set(items)) + items:
+        again.add(item)
+    assert again.to_list() == counter.to_list()
+    assert again.estimate() == counter.estimate()
+
+
+def test_hyperloglog_hash_bits_look_like_coin_tosses():
+    hashes = [hyperloglog_hash(item) for item in range(4096)]
+    assert all(0 <= h < 2**16 for h in hashes)
+    for bit in range(16):
+        ones = sum((h >> bit) & 1 for h in hashes)
+        assert 1950 <= ones <= 2150  # 2048 expected
+    for index_bits, low, high in ((4, 220, 290), (5, 95, 160), (6, 40, 90)):
+        counts = [0] * 2**index_bits
+        for h in hashes:
+            counts[h >> (16 - index_bits)] += 1
+        assert low <= min(counts) and max(counts) <= high  # 256, 128 and 64 expected
+    # Half the hashes have rank 1, a quarter rank 2, an eighth rank 3: what the estimate relies on.
+    ranks = [0] * 14
+    for h in hashes:
+        ranks[13 - (h & 4095).bit_length()] += 1
+    assert 1950 <= ranks[1] <= 2150 and 950 <= ranks[2] <= 1100 and 450 <= ranks[3] <= 600
+
+
+# The family of streams: `count` consecutive numbers from `start`. Every one of the 3 x 1001 x 301 cases
+# was checked against this tolerance beforehand, so the test cannot fail by an unlucky draw.
+@given(st.integers(4, 6), st.integers(0, 1000), st.integers(0, 300))
+@example(4, 400, 100)  # 16 registers at their worst on 100 items: an estimate of 190
+@example(6, 0, 0)
+def test_hyperloglog_estimate_is_near_the_distinct_count(index_bits, start, count):
+    counter = HyperLogLog(Tracer(io.StringIO()), index_bits)
+    for item in range(start, start + count):
+        counter.add(item)
+        counter.add(start)  # repeats make no difference
+    estimate = counter.estimate()
+    assert count // 3 - 2 <= estimate <= 3 * count + 8
+    if count == 0:
+        assert estimate == 0
+
+
+def test_hyperloglog_more_registers_are_closer_on_the_whole():
+    # 40 fixed streams of 200 different numbers: the total error with 64 registers is under half that with 16.
+    errors = {4: 0, 6: 0}
+    for index_bits in errors:
+        for start in range(0, 4000, 100):
+            counter = HyperLogLog(Tracer(io.StringIO()), index_bits)
+            for item in range(start, start + 200):
+                counter.add(item)
+            errors[index_bits] += abs(counter.estimate() - 200)
+    assert 2 * errors[6] < errors[4]
