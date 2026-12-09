@@ -1,0 +1,21 @@
+{
+  "id": "game-search/constraint-satisfaction",
+  "title": "Constraint satisfaction (backtracking + AC-3)",
+  "module": "M",
+  "tier": 2,
+  "summary": "Colour a map so that no two neighbours match: choose one region's colour at a time, cross that colour off the neighbours' lists, and go back as soon as a region has no colour left.",
+  "complexity": {"best": "O(n + e)", "average": "depends on the order", "worst": "O(d^n)", "space": "O(n · d)"},
+  "inputs": [
+    {"id": "australia", "title": "Australia in three colours: no dead ends"},
+    {"id": "unlucky-order", "title": "The same map in an unlucky order: 13 choices undone"},
+    {"id": "fewest-colours-first", "title": "Unlucky order, but most constrained region first: none undone"},
+    {"id": "ac-3", "title": "Unlucky order with AC-3: two choices settle the map"},
+    {"id": "four-neighbours", "title": "Four countries that all touch: three colours cannot work"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/constraint_satisfaction.py",
+    "cpp": "impl/cpp/topics/game_search/constraint_satisfaction.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/ConstraintSatisfaction.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/ConstraintSatisfaction.java"
+  }
+}

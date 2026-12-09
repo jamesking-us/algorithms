@@ -1,0 +1,252 @@
+{"trace": 1, "topic": "game-search/constraint-satisfaction", "input": "four-neighbours"}
+{"op": "graph.new", "id": "map", "directed": false, "nodes": [{"label": "BE", "x": 0.18, "y": 0.22}, {"label": "DE", "x": 0.84, "y": 0.22}, {"label": "FR", "x": 0.36, "y": 0.88}, {"label": "LU", "x": 0.52, "y": 0.5}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [1, 2, 1], [1, 3, 1], [2, 3, 1]]}
+{"op": "grid.new", "id": "domains", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["BE", "DE", "FR", "LU"], "col_labels": ["1", "2", "3"]}
+{"op": "var", "name": "backtracks", "value": 0}
+{"op": "call", "name": "assign", "args": {"region": "BE"}}
+{"op": "graph.node", "id": "map", "node": 0, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 0, "value": 1}
+{"op": "graph.node", "id": "map", "node": 0, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 1}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "DE"}}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 1, "value": 2}
+{"op": "graph.node", "id": "map", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "FR"}}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 2, "value": 3}
+{"op": "graph.node", "id": "map", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 2, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "rejected"}
+{"op": "note", "text": "LU has no colour left: this choice cannot be completed"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 2, "value": null}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 1}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 1, "value": null}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 2}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 1, "value": 3}
+{"op": "graph.node", "id": "map", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "FR"}}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 2, "value": 2}
+{"op": "graph.node", "id": "map", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 2, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "rejected"}
+{"op": "note", "text": "LU has no colour left: this choice cannot be completed"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 2, "value": null}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 3}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 1, "value": null}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 4}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 1, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 0, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 0, "value": null}
+{"op": "graph.node", "id": "map", "node": 0, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 5}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 1, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 0, "value": 2}
+{"op": "graph.node", "id": "map", "node": 0, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 1}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "DE"}}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 1, "value": 1}
+{"op": "graph.node", "id": "map", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "FR"}}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 2, "value": 3}
+{"op": "graph.node", "id": "map", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 2, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "rejected"}
+{"op": "note", "text": "LU has no colour left: this choice cannot be completed"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 2, "value": null}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 6}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 1, "value": null}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 7}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 1, "value": 3}
+{"op": "graph.node", "id": "map", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "FR"}}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 2, "value": 1}
+{"op": "graph.node", "id": "map", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 2, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "rejected"}
+{"op": "note", "text": "LU has no colour left: this choice cannot be completed"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 2, "value": null}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 8}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 1, "value": null}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 9}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 1, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 1, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 0, "value": null}
+{"op": "graph.node", "id": "map", "node": 0, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 10}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 2, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 0, "value": 3}
+{"op": "graph.node", "id": "map", "node": 0, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 1}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 0, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "DE"}}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 1, "value": 1}
+{"op": "graph.node", "id": "map", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "FR"}}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 2, "value": 2}
+{"op": "graph.node", "id": "map", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 2, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "rejected"}
+{"op": "note", "text": "LU has no colour left: this choice cannot be completed"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 2, "value": null}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 11}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 1, "value": null}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 12}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 1, "value": 2}
+{"op": "graph.node", "id": "map", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 2}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "rejected"}
+{"op": "graph.inspect", "id": "map", "u": 1, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "rejected"}
+{"op": "call", "name": "assign", "args": {"region": "FR"}}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "done"}
+{"op": "graph.value", "id": "map", "node": 2, "value": 1}
+{"op": "graph.node", "id": "map", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "map", "u": 2, "v": 3}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "rejected"}
+{"op": "note", "text": "LU has no colour left: this choice cannot be completed"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 2, "value": null}
+{"op": "graph.node", "id": "map", "node": 2, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 13}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 0, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 1, "value": null}
+{"op": "graph.node", "id": "map", "node": 1, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 14}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 1, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 1, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "domains", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 2, "state": "rejected"}
+{"op": "graph.value", "id": "map", "node": 0, "value": null}
+{"op": "graph.node", "id": "map", "node": 0, "state": "active"}
+{"op": "var", "name": "backtracks", "value": 15}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "domains", "r": 0, "c": 2, "state": "idle"}
+{"op": "graph.node", "id": "map", "node": 0, "state": "idle"}
+{"op": "return"}
+{"op": "note", "text": "Every choice has been tried: 3 colours are not enough for this map"}
