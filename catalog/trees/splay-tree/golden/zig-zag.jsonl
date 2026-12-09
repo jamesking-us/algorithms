@@ -1,0 +1,85 @@
+{"trace": 1, "topic": "trees/splay-tree", "input": "zig-zag"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 30, "label": null}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "var", "name": "height", "value": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "depth", "value": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 10, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "note", "text": "Zig: 10 is one level below the top: a single rotation, right at 30"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 1}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "depth", "value": 1}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 20, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "note", "text": "Zig-zag: 20 is a left child and its parent 30 a right child: rotate right at 30, then left at 10"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 0}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 2}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 2}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "depth", "value": 1}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 50, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "note", "text": "Zig-zig: 50 and its parent 30 are both right children: rotate left at 20, then left at 30"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "var", "name": "depth", "value": 1}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 40, "label": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "note", "text": "Zig-zag: 40 is a right child and its parent 30 a left child: rotate left at 30, then right at 50"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 0}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": 4}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "right", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 4}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "var", "name": "depth", "value": 2}
+{"op": "note", "text": "25 is not in the tree: splay the last node on the way, 20"}
+{"op": "note", "text": "Zig-zig: 20 and its parent 30 are both left children: rotate right at 40, then right at 30"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 2}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}

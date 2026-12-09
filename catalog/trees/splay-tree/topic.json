@@ -1,0 +1,37 @@
+{
+  "id": "trees/splay-tree",
+  "title": "Splay tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "A binary search tree that keeps no balance information: every search, insert and delete rotates the node it reached up to the root, which keeps recently used keys near the top.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n) amortized",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "chain",
+      "title": "Zig-zig: walking a chain of eight folds it to half its depth"
+    },
+    {
+      "id": "zig-zag",
+      "title": "Zig-zag: an inside grandchild is rotated twice, in opposite directions"
+    },
+    {
+      "id": "working-set",
+      "title": "The same three keys again and again: they stay near the root"
+    },
+    {
+      "id": "delete",
+      "title": "Delete: splay the key to the root, cut it out, join the two subtrees"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/splay_tree.py",
+    "cpp": "impl/cpp/topics/trees/splay_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/SplayTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/SplayTree.java"
+  }
+}

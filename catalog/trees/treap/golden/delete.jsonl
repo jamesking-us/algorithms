@@ -1,0 +1,130 @@
+{"trace": 1, "topic": "trees/treap", "input": "delete"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 40, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "p=81"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "var", "name": "height", "value": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 20, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "p=24"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 60, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "p=77"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 10, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "p=45"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "note", "text": "10 has priority 45, higher than 24 of its parent 20: rotate right at 20"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "right", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 3}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 1}
+{"op": "nodes.read", "id": "tree", "node": 1}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 30, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "p=46"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "note", "text": "30 has priority 46, higher than 24 of its parent 20: rotate left at 20"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "right", "to": 4}
+{"op": "note", "text": "30 has priority 46, higher than 45 of its parent 10: rotate left at 10"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "right", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 3}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 4}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 50, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "p=28"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 5}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 70, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "p=35"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "right", "to": 6}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 5}
+{"op": "nodes.read", "id": "tree", "node": 5}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 45, "label": null}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "p=29"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": 7}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 7}
+{"op": "note", "text": "45 has priority 29, higher than 28 of its parent 50: rotate right at 50"}
+{"op": "nodes.link", "id": "tree", "node": 5, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "right", "to": 5}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 7}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "tree", "node": 0}
+{"op": "note", "text": "Remove 40: lift 60, the child with the higher priority (46 on the left, 77 on the right)"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 7}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 2}
+{"op": "note", "text": "Remove 40: lift 30, the child with the higher priority (46 on the left, 29 on the right)"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "right", "to": 0}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "left", "to": 4}
+{"op": "note", "text": "Remove 40: lift 45, its only child"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": 0}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "right", "to": 7}
+{"op": "nodes.link", "id": "tree", "node": 7, "field": "left", "to": null}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.free", "id": "tree", "node": 0}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 4}
+{"op": "nodes.read", "id": "tree", "node": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 3}
+{"op": "nodes.read", "id": "tree", "node": 3}
+{"op": "note", "text": "Remove 10: lift 20, its only child"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "right", "to": null}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 3}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 1}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": null}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "nodes.free", "id": "tree", "node": 3}
+{"op": "var", "name": "height", "value": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "tree", "node": 2}
+{"op": "nodes.pointer", "id": "tree", "name": "cur", "node": 6}
+{"op": "nodes.read", "id": "tree", "node": 6}
+{"op": "nodes.drop", "id": "tree", "name": "cur"}
+{"op": "var", "name": "height", "value": 4}
