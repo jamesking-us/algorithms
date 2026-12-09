@@ -1,0 +1,33 @@
+{
+  "id": "systems/clock-page-replacement",
+  "title": "Clock page replacement",
+  "module": "O",
+  "tier": 2,
+  "summary": "Approximate LRU cheaply: a hand sweeps round the frames, giving each recently used page a second chance by clearing its reference bit, and evicts the first page whose bit is clear.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(k)",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "textbook",
+      "title": "The textbook reference string in three frames"
+    },
+    {
+      "id": "hot-page",
+      "title": "One hot page among passing ones: the clock keeps it, as LRU does"
+    },
+    {
+      "id": "loop",
+      "title": "A loop over four pages in three frames: every bit is set, so each fault sweeps the whole circle"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/clock_page_replacement.py",
+    "cpp": "impl/cpp/topics/systems/clock_page_replacement.cpp",
+    "csharp": "impl/csharp/Topics/Systems/ClockPageReplacement.cs",
+    "java": "impl/java/src/main/java/topics/systems/ClockPageReplacement.java"
+  }
+}

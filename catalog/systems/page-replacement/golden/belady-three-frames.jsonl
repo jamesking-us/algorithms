@@ -1,0 +1,192 @@
+{"trace": 1, "topic": "systems/page-replacement", "input": "belady-three-frames"}
+{"op": "grid.new", "id": "FIFO", "rows": 3, "cols": 12, "walls": [], "values": null, "row_labels": ["frame 0", "frame 1", "frame 2"], "col_labels": ["1", "2", "3", "4", "1", "2", "5", "1", "2", "3", "4", "5"]}
+{"op": "seq.new", "id": "FIFO queue", "kind": "queue", "of": null}
+{"op": "var", "name": "FIFO faults", "value": 1}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "FIFO", "r": 0, "c": 0, "state": "frontier"}
+{"op": "var", "name": "FIFO faults", "value": 2}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 2}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "FIFO", "r": 1, "c": 1, "state": "frontier"}
+{"op": "var", "name": "FIFO faults", "value": 3}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 3}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "FIFO", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "FIFO faults", "value": 4}
+{"op": "seq.pop_front", "id": "FIFO queue"}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 4}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 3, "value": 4}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 3, "value": 2}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "FIFO", "r": 0, "c": 3, "state": "frontier"}
+{"op": "var", "name": "FIFO faults", "value": 5}
+{"op": "seq.pop_front", "id": "FIFO queue"}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 4, "value": 4}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 4, "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 4, "value": 3}
+{"op": "grid.mark", "id": "FIFO", "r": 1, "c": 4, "state": "frontier"}
+{"op": "var", "name": "FIFO faults", "value": 6}
+{"op": "seq.pop_front", "id": "FIFO queue"}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 2}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 5, "value": 4}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 5, "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 5, "value": 2}
+{"op": "grid.mark", "id": "FIFO", "r": 2, "c": 5, "state": "frontier"}
+{"op": "var", "name": "FIFO faults", "value": 7}
+{"op": "seq.pop_front", "id": "FIFO queue"}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 5}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 6, "value": 5}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 6, "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 6, "value": 2}
+{"op": "grid.mark", "id": "FIFO", "r": 0, "c": 6, "state": "frontier"}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 7, "value": 5}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 7, "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 7, "value": 2}
+{"op": "grid.mark", "id": "FIFO", "r": 1, "c": 7, "state": "target"}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 8, "value": 5}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 8, "value": 1}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 8, "value": 2}
+{"op": "grid.mark", "id": "FIFO", "r": 2, "c": 8, "state": "target"}
+{"op": "var", "name": "FIFO faults", "value": 8}
+{"op": "seq.pop_front", "id": "FIFO queue"}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 3}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 9, "value": 5}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 9, "value": 3}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 9, "value": 2}
+{"op": "grid.mark", "id": "FIFO", "r": 1, "c": 9, "state": "frontier"}
+{"op": "var", "name": "FIFO faults", "value": 9}
+{"op": "seq.pop_front", "id": "FIFO queue"}
+{"op": "seq.push_back", "id": "FIFO queue", "value": 4}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 10, "value": 5}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 10, "value": 3}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 10, "value": 4}
+{"op": "grid.mark", "id": "FIFO", "r": 2, "c": 10, "state": "frontier"}
+{"op": "grid.set", "id": "FIFO", "r": 0, "c": 11, "value": 5}
+{"op": "grid.set", "id": "FIFO", "r": 1, "c": 11, "value": 3}
+{"op": "grid.set", "id": "FIFO", "r": 2, "c": 11, "value": 4}
+{"op": "grid.mark", "id": "FIFO", "r": 0, "c": 11, "state": "target"}
+{"op": "grid.new", "id": "LRU", "rows": 3, "cols": 12, "walls": [], "values": null, "row_labels": ["frame 0", "frame 1", "frame 2"], "col_labels": ["1", "2", "3", "4", "1", "2", "5", "1", "2", "3", "4", "5"]}
+{"op": "var", "name": "LRU faults", "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "LRU", "r": 0, "c": 0, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 2}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "LRU", "r": 1, "c": 1, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 3}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "LRU", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 4}
+{"op": "note", "text": "Evict page 1: its last use, at reference 0, is the oldest"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 3, "value": 4}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 3, "value": 2}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "LRU", "r": 0, "c": 3, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 5}
+{"op": "note", "text": "Evict page 2: its last use, at reference 1, is the oldest"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 4, "value": 4}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 4, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 4, "value": 3}
+{"op": "grid.mark", "id": "LRU", "r": 1, "c": 4, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 6}
+{"op": "note", "text": "Evict page 3: its last use, at reference 2, is the oldest"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 5, "value": 4}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 5, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 5, "value": 2}
+{"op": "grid.mark", "id": "LRU", "r": 2, "c": 5, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 7}
+{"op": "note", "text": "Evict page 4: its last use, at reference 3, is the oldest"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 6, "value": 5}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 6, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 6, "value": 2}
+{"op": "grid.mark", "id": "LRU", "r": 0, "c": 6, "state": "frontier"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 7, "value": 5}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 7, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 7, "value": 2}
+{"op": "grid.mark", "id": "LRU", "r": 1, "c": 7, "state": "target"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 8, "value": 5}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 8, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 8, "value": 2}
+{"op": "grid.mark", "id": "LRU", "r": 2, "c": 8, "state": "target"}
+{"op": "var", "name": "LRU faults", "value": 8}
+{"op": "note", "text": "Evict page 5: its last use, at reference 6, is the oldest"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 9, "value": 3}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 9, "value": 1}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 9, "value": 2}
+{"op": "grid.mark", "id": "LRU", "r": 0, "c": 9, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 9}
+{"op": "note", "text": "Evict page 1: its last use, at reference 7, is the oldest"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 10, "value": 3}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 10, "value": 4}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 10, "value": 2}
+{"op": "grid.mark", "id": "LRU", "r": 1, "c": 10, "state": "frontier"}
+{"op": "var", "name": "LRU faults", "value": 10}
+{"op": "note", "text": "Evict page 2: its last use, at reference 8, is the oldest"}
+{"op": "grid.set", "id": "LRU", "r": 0, "c": 11, "value": 3}
+{"op": "grid.set", "id": "LRU", "r": 1, "c": 11, "value": 4}
+{"op": "grid.set", "id": "LRU", "r": 2, "c": 11, "value": 5}
+{"op": "grid.mark", "id": "LRU", "r": 2, "c": 11, "state": "frontier"}
+{"op": "grid.new", "id": "optimal", "rows": 3, "cols": 12, "walls": [], "values": null, "row_labels": ["frame 0", "frame 1", "frame 2"], "col_labels": ["1", "2", "3", "4", "1", "2", "5", "1", "2", "3", "4", "5"]}
+{"op": "var", "name": "optimal faults", "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "optimal", "r": 0, "c": 0, "state": "frontier"}
+{"op": "var", "name": "optimal faults", "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "optimal", "r": 1, "c": 1, "state": "frontier"}
+{"op": "var", "name": "optimal faults", "value": 3}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "optimal", "r": 2, "c": 2, "state": "frontier"}
+{"op": "var", "name": "optimal faults", "value": 4}
+{"op": "note", "text": "Evict page 3: it is next needed at reference 9, the furthest ahead"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 3, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 3, "value": 4}
+{"op": "grid.mark", "id": "optimal", "r": 2, "c": 3, "state": "frontier"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 4, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 4, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 4, "value": 4}
+{"op": "grid.mark", "id": "optimal", "r": 0, "c": 4, "state": "target"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 5, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 5, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 5, "value": 4}
+{"op": "grid.mark", "id": "optimal", "r": 1, "c": 5, "state": "target"}
+{"op": "var", "name": "optimal faults", "value": 5}
+{"op": "note", "text": "Evict page 4: it is next needed at reference 10, the furthest ahead"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 6, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 6, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 6, "value": 5}
+{"op": "grid.mark", "id": "optimal", "r": 2, "c": 6, "state": "frontier"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 7, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 7, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 7, "value": 5}
+{"op": "grid.mark", "id": "optimal", "r": 0, "c": 7, "state": "target"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 8, "value": 1}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 8, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 8, "value": 5}
+{"op": "grid.mark", "id": "optimal", "r": 1, "c": 8, "state": "target"}
+{"op": "var", "name": "optimal faults", "value": 6}
+{"op": "note", "text": "Evict page 1: it is never needed again"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 9, "value": 3}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 9, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 9, "value": 5}
+{"op": "grid.mark", "id": "optimal", "r": 0, "c": 9, "state": "frontier"}
+{"op": "var", "name": "optimal faults", "value": 7}
+{"op": "note", "text": "Evict page 3: it is never needed again"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 10, "value": 4}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 10, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 10, "value": 5}
+{"op": "grid.mark", "id": "optimal", "r": 0, "c": 10, "state": "frontier"}
+{"op": "grid.set", "id": "optimal", "r": 0, "c": 11, "value": 4}
+{"op": "grid.set", "id": "optimal", "r": 1, "c": 11, "value": 2}
+{"op": "grid.set", "id": "optimal", "r": 2, "c": 11, "value": 5}
+{"op": "grid.mark", "id": "optimal", "r": 2, "c": 11, "state": "target"}

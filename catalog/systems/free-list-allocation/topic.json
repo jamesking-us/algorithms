@@ -1,0 +1,37 @@
+{
+  "id": "systems/free-list-allocation",
+  "title": "Free-list allocation (first, best, worst fit)",
+  "module": "O",
+  "tier": 1,
+  "summary": "Hand out blocks of a heap from a list of free blocks, taking the first, the smallest or the largest that fits, and merge freed blocks with free neighbours.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(f)",
+    "worst": "O(f)",
+    "space": "O(f)"
+  },
+  "inputs": [
+    {
+      "id": "first-fit",
+      "title": "First fit: the first big enough block; a request fails until a free merges two holes"
+    },
+    {
+      "id": "best-fit",
+      "title": "Best fit on the same requests: the tightest block, leaving one-unit splinters"
+    },
+    {
+      "id": "worst-fit",
+      "title": "Worst fit on the same requests: the largest block, so no large block survives"
+    },
+    {
+      "id": "checkerboard",
+      "title": "Every other block freed: half the heap is free but 6 units cannot be found"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/free_list_allocation.py",
+    "cpp": "impl/cpp/topics/systems/free_list_allocation.cpp",
+    "csharp": "impl/csharp/Topics/Systems/FreeListAllocation.cs",
+    "java": "impl/java/src/main/java/topics/systems/FreeListAllocation.java"
+  }
+}

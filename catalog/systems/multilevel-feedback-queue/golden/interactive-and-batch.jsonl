@@ -1,0 +1,74 @@
+{"trace": 1, "topic": "systems/multilevel-feedback-queue", "input": "interactive-and-batch"}
+{"op": "var", "name": "quanta", "value": "1 2 4"}
+{"op": "var", "name": "boost every", "value": "never"}
+{"op": "grid.new", "id": "gantt", "rows": 2, "cols": 17, "walls": [], "values": null, "row_labels": ["P1", "P2"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]}
+{"op": "seq.new", "id": "queue 0", "kind": "queue", "of": null}
+{"op": "seq.new", "id": "queue 1", "kind": "queue", "of": null}
+{"op": "seq.new", "id": "queue 2", "kind": "queue", "of": null}
+{"op": "seq.push_back", "id": "queue 0", "value": 1}
+{"op": "seq.pop_front", "id": "queue 0"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 0, "state": "visited"}
+{"op": "note", "text": "P1 used its whole quantum of 1: down to queue 1"}
+{"op": "seq.push_back", "id": "queue 1", "value": 1}
+{"op": "seq.pop_front", "id": "queue 1"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 1, "state": "visited"}
+{"op": "seq.push_back", "id": "queue 0", "value": 2}
+{"op": "note", "text": "A job is waiting in queue 0, above P1: preempt P1"}
+{"op": "seq.push_back", "id": "queue 1", "value": 1}
+{"op": "seq.pop_front", "id": "queue 0"}
+{"op": "grid.set", "id": "gantt", "r": 1, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "gantt", "r": 1, "c": 2, "state": "visited"}
+{"op": "note", "text": "P2 stops to wait for I/O, so it stays in queue 0"}
+{"op": "seq.pop_front", "id": "queue 1"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 4, "state": "visited"}
+{"op": "note", "text": "P1 used its whole quantum of 2: down to queue 2"}
+{"op": "seq.push_back", "id": "queue 2", "value": 1}
+{"op": "seq.push_back", "id": "queue 0", "value": 2}
+{"op": "seq.pop_front", "id": "queue 0"}
+{"op": "grid.set", "id": "gantt", "r": 1, "c": 5, "value": 0}
+{"op": "grid.mark", "id": "gantt", "r": 1, "c": 5, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue 2"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 6, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 6, "state": "visited"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 7, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 7, "state": "visited"}
+{"op": "seq.push_back", "id": "queue 0", "value": 2}
+{"op": "note", "text": "A job is waiting in queue 0, above P1: preempt P1"}
+{"op": "seq.push_back", "id": "queue 2", "value": 1}
+{"op": "seq.pop_front", "id": "queue 0"}
+{"op": "grid.set", "id": "gantt", "r": 1, "c": 8, "value": 0}
+{"op": "grid.mark", "id": "gantt", "r": 1, "c": 8, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue 2"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 9, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 9, "state": "visited"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 10, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 10, "state": "visited"}
+{"op": "seq.push_back", "id": "queue 0", "value": 2}
+{"op": "note", "text": "A job is waiting in queue 0, above P1: preempt P1"}
+{"op": "seq.push_back", "id": "queue 2", "value": 1}
+{"op": "seq.pop_front", "id": "queue 0"}
+{"op": "grid.set", "id": "gantt", "r": 1, "c": 11, "value": 0}
+{"op": "grid.mark", "id": "gantt", "r": 1, "c": 11, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue 2"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 12, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 12, "state": "visited"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 13, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 13, "state": "visited"}
+{"op": "seq.push_back", "id": "queue 0", "value": 2}
+{"op": "note", "text": "A job is waiting in queue 0, above P1: preempt P1"}
+{"op": "seq.push_back", "id": "queue 2", "value": 1}
+{"op": "seq.pop_front", "id": "queue 0"}
+{"op": "grid.set", "id": "gantt", "r": 1, "c": 14, "value": 0}
+{"op": "grid.mark", "id": "gantt", "r": 1, "c": 14, "state": "visited"}
+{"op": "grid.mark", "id": "gantt", "r": 1, "c": 14, "state": "done"}
+{"op": "seq.pop_front", "id": "queue 2"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 15, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 15, "state": "visited"}
+{"op": "grid.set", "id": "gantt", "r": 0, "c": 16, "value": 2}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 16, "state": "visited"}
+{"op": "grid.mark", "id": "gantt", "r": 0, "c": 16, "state": "done"}

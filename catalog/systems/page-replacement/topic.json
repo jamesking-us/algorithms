@@ -1,0 +1,37 @@
+{
+  "id": "systems/page-replacement",
+  "title": "Page replacement (FIFO, LRU, optimal)",
+  "module": "O",
+  "tier": 1,
+  "summary": "When a page is needed and memory is full, choose a page to evict: the one loaded first (FIFO), the one used least recently (LRU), or the one needed furthest in the future (optimal).",
+  "complexity": {
+    "best": "O(nk)",
+    "average": "O(nk)",
+    "worst": "O(n²k)",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "textbook",
+      "title": "The textbook reference string in three frames"
+    },
+    {
+      "id": "belady-three-frames",
+      "title": "Belady's string in three frames: FIFO faults 9 times"
+    },
+    {
+      "id": "belady-four-frames",
+      "title": "The same string in four frames: FIFO faults 10 times"
+    },
+    {
+      "id": "loop",
+      "title": "A loop over four pages in three frames: FIFO and LRU fault every time"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/page_replacement.py",
+    "cpp": "impl/cpp/topics/systems/page_replacement.cpp",
+    "csharp": "impl/csharp/Topics/Systems/PageReplacement.cs",
+    "java": "impl/java/src/main/java/topics/systems/PageReplacement.java"
+  }
+}
