@@ -1,0 +1,33 @@
+{
+  "id": "trees/r-tree",
+  "title": "R-tree",
+  "module": "C",
+  "tier": 3,
+  "summary": "Rectangles grouped into nodes of bounded size, each with the bounding box of its group, so that a search opens only the nodes whose box meets the query.",
+  "complexity": {
+    "best": "O(log n)",
+    "average": "O(log n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "build",
+      "title": "Nine rectangles, three to a node: leaves split and the root splits"
+    },
+    {
+      "id": "search",
+      "title": "Two searches: whole nodes are skipped by their boxes"
+    },
+    {
+      "id": "diagonal",
+      "title": "Rectangles along a diagonal, four to a node"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/r_tree.py",
+    "cpp": "impl/cpp/topics/trees/r_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/RTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/RTree.java"
+  }
+}

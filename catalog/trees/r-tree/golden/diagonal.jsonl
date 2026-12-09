@@ -1,0 +1,112 @@
+{"trace": 1, "topic": "trees/r-tree", "input": "diagonal"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 40.0, "y_min": 0.0, "y_max": 40.0, "x_label": null, "y_label": null}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 0, "label": "N1"}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 0}
+{"op": "legend", "state": "frontier", "name": "Node box"}
+{"op": "plane.path", "id": "plane", "name": "R1", "points": [[0, 0], [5, 0], [5, 5], [0, 5]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 2.5, "y": 2.5, "label": "R1", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": "R1"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N1", "points": [[0, 0], [5, 0], [5, 5], [0, 5]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "R2", "points": [[4, 4], [9, 4], [9, 9], [4, 9]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 6.5, "y": 6.5, "label": "R2", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 1, "label": "R2"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N1", "points": [[0, 0], [9, 0], [9, 9], [0, 9]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1, 2]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "R3", "points": [[8, 8], [13, 8], [13, 13], [8, 13]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 10.5, "y": 10.5, "label": "R3", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 2, "label": "R3"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N1", "points": [[0, 0], [13, 0], [13, 13], [0, 13]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1, 2, 3]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "R4", "points": [[12, 12], [17, 12], [17, 17], [12, 17]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 14.5, "y": 14.5, "label": "R4", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 3, "label": "R4"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N1", "points": [[0, 0], [17, 0], [17, 17], [0, 17]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1, 2, 3, 4]}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "R5", "points": [[16, 16], [21, 16], [21, 21], [16, 21]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 18.5, "y": 18.5, "label": "R5", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 4, "label": "R5"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N1", "points": [[0, 0], [21, 0], [21, 21], [0, 21]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1, 2, 3, 4, 5]}
+{"op": "note", "text": "N1 has 5 entries, one too many: split it. R1 and R5 would waste the most area in one box (391): they start the two groups"}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 1, "label": "N2"}
+{"op": "plane.path", "id": "plane", "name": "N1", "points": [[0, 0], [13, 0], [13, 13], [0, 13]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 0, "children": [1, 2, 3]}
+{"op": "plane.path", "id": "plane", "name": "N2", "points": [[12, 12], [21, 12], [21, 21], [12, 21]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [5, 4]}
+{"op": "note", "text": "The root split: a new root holds the two halves, and every leaf is one level deeper"}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 2, "label": "N3"}
+{"op": "plane.path", "id": "plane", "name": "N3", "points": [[0, 0], [21, 0], [21, 21], [0, 21]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 7, "children": [0, 6]}
+{"op": "nodes.pointer", "id": "tree", "name": "root", "node": 7}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "R6", "points": [[20, 20], [25, 20], [25, 25], [20, 25]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 22.5, "y": 22.5, "label": "R6", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 5, "label": "R6"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "active"}
+{"op": "note", "text": "Choose a child of N3 by growth in area: N1 +456, N2 +88"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N2", "points": [[12, 12], [25, 12], [25, 25], [12, 25]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [5, 4, 8]}
+{"op": "plane.path", "id": "plane", "name": "N3", "points": [[0, 0], [25, 0], [25, 25], [0, 25]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 7, "children": [0, 6]}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "R7", "points": [[24, 24], [29, 24], [29, 29], [24, 29]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 26.5, "y": 26.5, "label": "R7", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 6, "label": "R7"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "active"}
+{"op": "note", "text": "Choose a child of N3 by growth in area: N1 +672, N2 +120"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N2", "points": [[12, 12], [29, 12], [29, 29], [12, 29]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [5, 4, 8, 9]}
+{"op": "plane.path", "id": "plane", "name": "N3", "points": [[0, 0], [29, 0], [29, 29], [0, 29]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 7, "children": [0, 6]}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "R8", "points": [[28, 28], [33, 28], [33, 33], [28, 33]], "closed": true, "state": null}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 30.5, "y": 30.5, "label": "R8", "shape": "dot"}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 7, "label": "R8"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "active"}
+{"op": "note", "text": "Choose a child of N3 by growth in area: N1 +920, N2 +152"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "N2", "points": [[12, 12], [33, 12], [33, 33], [12, 33]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [5, 4, 8, 9, 10]}
+{"op": "note", "text": "N2 has 5 entries, one too many: split it. R4 and R8 would waste the most area in one box (391): they start the two groups"}
+{"op": "nodes.add", "id": "tree", "node": 11, "value": 3, "label": "N4"}
+{"op": "plane.path", "id": "plane", "name": "N2", "points": [[12, 12], [25, 12], [25, 25], [12, 25]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [4, 5, 8]}
+{"op": "plane.path", "id": "plane", "name": "N4", "points": [[24, 24], [33, 24], [33, 33], [24, 33]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 11, "children": [10, 9]}
+{"op": "plane.path", "id": "plane", "name": "N3", "points": [[0, 0], [33, 0], [33, 33], [0, 33]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "tree", "node": 7, "children": [0, 6, 11]}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "idle"}
+{"op": "note", "text": "Search: open only the nodes whose box meets the query"}
+{"op": "plane.path", "id": "plane", "name": "query", "points": [[14, 2], [22, 2], [22, 30], [14, 30]], "closed": true, "state": "target"}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "active"}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "N1", "points": [[0, 0], [13, 0], [13, 13], [0, 13]], "closed": true, "state": "rejected"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "active"}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "path"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "R4", "points": [[12, 12], [17, 12], [17, 17], [12, 17]], "closed": true, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "path"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "R5", "points": [[16, 16], [21, 16], [21, 21], [16, 21]], "closed": true, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "path"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "R6", "points": [[20, 20], [25, 20], [25, 25], [20, 25]], "closed": true, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 11, "state": "rejected"}
+{"op": "plane.path", "id": "plane", "name": "N4", "points": [[24, 24], [33, 24], [33, 33], [24, 33]], "closed": true, "state": "rejected"}
+{"op": "var", "name": "found", "value": 3}

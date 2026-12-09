@@ -1,0 +1,37 @@
+{
+  "id": "trees/tournament-tree",
+  "title": "Tournament tree",
+  "module": "C",
+  "tier": 2,
+  "summary": "Merge k sorted runs by playing matches up a binary tree: the root holds the smallest head, and after each output only the matches on one path are replayed.",
+  "complexity": {
+    "best": "O(n log k)",
+    "average": "O(n log k)",
+    "worst": "O(n log k)",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "four-runs",
+      "title": "Four runs of four: every output replays two matches"
+    },
+    {
+      "id": "uneven-runs",
+      "title": "Runs of different lengths: a used-up run loses every match"
+    },
+    {
+      "id": "five-runs",
+      "title": "Five runs in a tree of eight leaves"
+    },
+    {
+      "id": "ties",
+      "title": "Equal values: the left run wins a tie, so the merge is stable"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/trees/tournament_tree.py",
+    "cpp": "impl/cpp/topics/trees/tournament_tree.cpp",
+    "csharp": "impl/csharp/Topics/Trees/TournamentTree.cs",
+    "java": "impl/java/src/main/java/topics/trees/TournamentTree.java"
+  }
+}

@@ -1,0 +1,296 @@
+{"trace": 1, "topic": "trees/tournament-tree", "input": "four-runs"}
+{"op": "array.new", "id": "run A", "values": [3, 9, 14, 20]}
+{"op": "array.new", "id": "run B", "values": [1, 8, 15, 22]}
+{"op": "array.new", "id": "run C", "values": [5, 6, 17, 19]}
+{"op": "array.new", "id": "run D", "values": [2, 11, 12, 25]}
+{"op": "array.new", "id": "tree", "values": [0, 0, 0, 0, 0, 0, 0], "layout": "heap"}
+{"op": "array.range", "id": "tree", "name": "heap", "lo": 0, "hi": 6}
+{"op": "array.new", "id": "output", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.extent", "id": "output", "size": 0, "capacity": 16}
+{"op": "note", "text": "Each leaf takes the head of its run"}
+{"op": "array.pointer", "id": "run A", "name": "head", "i": 0}
+{"op": "array.get", "id": "run A", "i": 0}
+{"op": "array.set", "id": "tree", "i": 3, "value": 3}
+{"op": "array.pointer", "id": "run B", "name": "head", "i": 0}
+{"op": "array.get", "id": "run B", "i": 0}
+{"op": "array.set", "id": "tree", "i": 4, "value": 1}
+{"op": "array.pointer", "id": "run C", "name": "head", "i": 0}
+{"op": "array.get", "id": "run C", "i": 0}
+{"op": "array.set", "id": "tree", "i": 5, "value": 5}
+{"op": "array.pointer", "id": "run D", "name": "head", "i": 0}
+{"op": "array.get", "id": "run D", "i": 0}
+{"op": "array.set", "id": "tree", "i": 6, "value": 2}
+{"op": "note", "text": "Play every match, from the last inner node back to the root: the smaller value wins"}
+{"op": "array.compare", "id": "tree", "i": 6, "j": 5}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.set", "id": "tree", "i": 2, "value": 2}
+{"op": "array.compare", "id": "tree", "i": 4, "j": 3}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 1, "value": 1}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 1}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 0, "value": 1}
+{"op": "array.mark", "id": "run B", "i": 0, "state": "done"}
+{"op": "var", "name": "winner", "value": "run B"}
+{"op": "array.pointer", "id": "run B", "name": "head", "i": 1}
+{"op": "array.get", "id": "run B", "i": 1}
+{"op": "array.set", "id": "tree", "i": 4, "value": 8}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 4, "j": 3}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.set", "id": "tree", "i": 1, "value": 3}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 2}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 1, "value": 2}
+{"op": "array.mark", "id": "run D", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run D"}
+{"op": "array.pointer", "id": "run D", "name": "head", "i": 1}
+{"op": "array.get", "id": "run D", "i": 1}
+{"op": "array.set", "id": "tree", "i": 6, "value": 11}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 6, "j": 5}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.set", "id": "tree", "i": 2, "value": 5}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 3}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 2, "value": 3}
+{"op": "array.mark", "id": "run A", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run A"}
+{"op": "array.pointer", "id": "run A", "name": "head", "i": 1}
+{"op": "array.get", "id": "run A", "i": 1}
+{"op": "array.set", "id": "tree", "i": 3, "value": 9}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 4, "j": 3}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 1, "value": 8}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 5}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 3, "value": 5}
+{"op": "array.mark", "id": "run C", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run C"}
+{"op": "array.pointer", "id": "run C", "name": "head", "i": 1}
+{"op": "array.get", "id": "run C", "i": 1}
+{"op": "array.set", "id": "tree", "i": 5, "value": 6}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 6, "j": 5}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.set", "id": "tree", "i": 2, "value": 6}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 6}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 4, "value": 6}
+{"op": "array.mark", "id": "run C", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run C"}
+{"op": "array.pointer", "id": "run C", "name": "head", "i": 2}
+{"op": "array.get", "id": "run C", "i": 2}
+{"op": "array.set", "id": "tree", "i": 5, "value": 17}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 6, "j": 5}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.set", "id": "tree", "i": 2, "value": 11}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 8}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 5, "value": 8}
+{"op": "array.mark", "id": "run B", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run B"}
+{"op": "array.pointer", "id": "run B", "name": "head", "i": 2}
+{"op": "array.get", "id": "run B", "i": 2}
+{"op": "array.set", "id": "tree", "i": 4, "value": 15}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 4, "j": 3}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.set", "id": "tree", "i": 1, "value": 9}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 9}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 6, "value": 9}
+{"op": "array.mark", "id": "run A", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run A"}
+{"op": "array.pointer", "id": "run A", "name": "head", "i": 2}
+{"op": "array.get", "id": "run A", "i": 2}
+{"op": "array.set", "id": "tree", "i": 3, "value": 14}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 4, "j": 3}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.set", "id": "tree", "i": 1, "value": 14}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 11}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 7, "value": 11}
+{"op": "array.mark", "id": "run D", "i": 1, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run D"}
+{"op": "array.pointer", "id": "run D", "name": "head", "i": 2}
+{"op": "array.get", "id": "run D", "i": 2}
+{"op": "array.set", "id": "tree", "i": 6, "value": 12}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 6, "j": 5}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.set", "id": "tree", "i": 2, "value": 12}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 12}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 8, "value": 12}
+{"op": "array.mark", "id": "run D", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run D"}
+{"op": "array.pointer", "id": "run D", "name": "head", "i": 3}
+{"op": "array.get", "id": "run D", "i": 3}
+{"op": "array.set", "id": "tree", "i": 6, "value": 25}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 6, "j": 5}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.set", "id": "tree", "i": 2, "value": 17}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 14}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 9, "value": 14}
+{"op": "array.mark", "id": "run A", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run A"}
+{"op": "array.pointer", "id": "run A", "name": "head", "i": 3}
+{"op": "array.get", "id": "run A", "i": 3}
+{"op": "array.set", "id": "tree", "i": 3, "value": 20}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 4, "j": 3}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 1, "value": 15}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 15}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 10, "value": 15}
+{"op": "array.mark", "id": "run B", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run B"}
+{"op": "array.pointer", "id": "run B", "name": "head", "i": 3}
+{"op": "array.get", "id": "run B", "i": 3}
+{"op": "array.set", "id": "tree", "i": 4, "value": 22}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 4, "j": 3}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.set", "id": "tree", "i": 1, "value": 20}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 17}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 11, "value": 17}
+{"op": "array.mark", "id": "run C", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run C"}
+{"op": "array.pointer", "id": "run C", "name": "head", "i": 3}
+{"op": "array.get", "id": "run C", "i": 3}
+{"op": "array.set", "id": "tree", "i": 5, "value": 19}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 6, "j": 5}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.set", "id": "tree", "i": 2, "value": 19}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 19}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 12, "value": 19}
+{"op": "array.mark", "id": "run C", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run C"}
+{"op": "array.pointer", "id": "run C", "name": "head", "i": -1}
+{"op": "array.set", "id": "tree", "i": 5, "value": 0}
+{"op": "array.mark", "id": "tree", "i": 5, "state": "rejected"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.set", "id": "tree", "i": 2, "value": 25}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 20}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 13, "value": 20}
+{"op": "array.mark", "id": "run A", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run A"}
+{"op": "array.pointer", "id": "run A", "name": "head", "i": -1}
+{"op": "array.set", "id": "tree", "i": 3, "value": 0}
+{"op": "array.mark", "id": "tree", "i": 3, "state": "rejected"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 1, "value": 22}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.compare", "id": "tree", "i": 2, "j": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.set", "id": "tree", "i": 0, "value": 22}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 14, "value": 22}
+{"op": "array.mark", "id": "run B", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run B"}
+{"op": "array.pointer", "id": "run B", "name": "head", "i": -1}
+{"op": "array.set", "id": "tree", "i": 4, "value": 0}
+{"op": "array.mark", "id": "tree", "i": 4, "state": "rejected"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.set", "id": "tree", "i": 1, "value": 0}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "rejected"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 25}
+{"op": "array.get", "id": "tree", "i": 0}
+{"op": "array.set", "id": "output", "i": 15, "value": 25}
+{"op": "array.mark", "id": "run D", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "var", "name": "winner", "value": "run D"}
+{"op": "array.pointer", "id": "run D", "name": "head", "i": -1}
+{"op": "array.set", "id": "tree", "i": 6, "value": 0}
+{"op": "array.mark", "id": "tree", "i": 6, "state": "rejected"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.set", "id": "tree", "i": 2, "value": 0}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "rejected"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.set", "id": "tree", "i": 0, "value": 0}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "rejected"}
+{"op": "note", "text": "Every run is used up: the merge is complete"}
