@@ -1,0 +1,37 @@
+{
+  "id": "hashing/cuckoo-filter",
+  "title": "Cuckoo filter",
+  "module": "B",
+  "tier": 3,
+  "summary": "A compact set that answers \"definitely not\" or \"probably\" from short fingerprints, each kept in one of two buckets found from each other, and that can delete as well as add.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) expected",
+    "worst": "O(1) lookup, O(k) insert with k kicks",
+    "space": "O(n) fingerprints"
+  },
+  "inputs": [
+    {
+      "id": "add-and-query",
+      "title": "Add four words, then query: owl is a false positive"
+    },
+    {
+      "id": "kicks",
+      "title": "Both buckets full: fingerprints are pushed to their other buckets"
+    },
+    {
+      "id": "remove",
+      "title": "Removing a word deletes one copy of its fingerprint"
+    },
+    {
+      "id": "full",
+      "title": "Five words for four slots: the last fingerprint waits in the stash"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/cuckoo_filter.py",
+    "cpp": "impl/cpp/topics/hashing/cuckoo_filter.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/CuckooFilter.cs",
+    "java": "impl/java/src/main/java/topics/hashing/CuckooFilter.java"
+  }
+}

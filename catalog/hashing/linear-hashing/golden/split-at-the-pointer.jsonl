@@ -1,0 +1,61 @@
+{"trace": 1, "topic": "hashing/linear-hashing", "input": "split-at-the-pointer"}
+{"op": "buckets.new", "id": "table", "count": 4}
+{"op": "legend", "state": "pivot", "name": "Next to split"}
+{"op": "buckets.mark", "id": "table", "bucket": 0, "state": "pivot"}
+{"op": "var", "name": "level", "value": 0}
+{"op": "var", "name": "split pointer", "value": 0}
+{"op": "var", "name": "buckets in use", "value": 2}
+{"op": "var", "name": "hash", "value": "4 mod 2 = 0"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "buckets.put", "id": "table", "bucket": 0, "key": 4, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "1 mod 2 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 1, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "3 mod 2 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 3, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "5 mod 2 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 1}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 5, "value": null, "label": null}
+{"op": "note", "text": "Bucket 1 holds more than 2 keys: 5 goes on its overflow chain"}
+{"op": "note", "text": "Split bucket 0, the one at the split pointer: its keys are rehashed mod 4, into 0 or 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.mark", "id": "table", "bucket": 0, "state": "idle"}
+{"op": "buckets.mark", "id": "table", "bucket": 1, "state": "pivot"}
+{"op": "var", "name": "level", "value": 0}
+{"op": "var", "name": "split pointer", "value": 1}
+{"op": "var", "name": "buckets in use", "value": 3}
+{"op": "var", "name": "hash", "value": "7 mod 2 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 2}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 7, "value": null, "label": null}
+{"op": "note", "text": "Bucket 1 holds more than 2 keys: 7 goes on its overflow chain"}
+{"op": "note", "text": "Split bucket 1, the one at the split pointer: its keys are rehashed mod 4, into 1 or 3"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 1}
+{"op": "buckets.remove", "id": "table", "bucket": 1, "i": 1}
+{"op": "buckets.put", "id": "table", "bucket": 3, "key": 3, "value": null, "label": null}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 2}
+{"op": "buckets.remove", "id": "table", "bucket": 1, "i": 2}
+{"op": "buckets.put", "id": "table", "bucket": 3, "key": 7, "value": null, "label": null}
+{"op": "buckets.mark", "id": "table", "bucket": 1, "state": "idle"}
+{"op": "note", "text": "Every bucket of the round is split: the table has 4 buckets and the pointer goes back to 0"}
+{"op": "buckets.mark", "id": "table", "bucket": 0, "state": "pivot"}
+{"op": "var", "name": "level", "value": 1}
+{"op": "var", "name": "split pointer", "value": 0}
+{"op": "var", "name": "buckets in use", "value": 4}
+{"op": "var", "name": "hash", "value": "5 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 1}
+{"op": "var", "name": "hash", "value": "3 mod 4 = 3"}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.read", "id": "table", "bucket": 3, "i": 0}

@@ -1,0 +1,39 @@
+{"trace": 1, "topic": "hashing/cuckoo-filter", "input": "add-and-query"}
+{"op": "buckets.new", "id": "filter", "count": 8}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 6, i2 = 6 xor 3 = 5"}
+{"op": "buckets.probe", "id": "filter", "bucket": 6}
+{"op": "buckets.put", "id": "filter", "bucket": 6, "key": 7, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "dog: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 3 = 7"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.put", "id": "filter", "bucket": 4, "key": 6, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "hen: 4"}
+{"op": "var", "name": "buckets", "value": "i1 = 1, i2 = 1 xor 2 = 3"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 4, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "bee: 1"}
+{"op": "var", "name": "buckets", "value": "i1 = 2, i2 = 2 xor 2 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 2}
+{"op": "buckets.put", "id": "filter", "bucket": 2, "key": 1, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 6, i2 = 6 xor 3 = 5"}
+{"op": "buckets.probe", "id": "filter", "bucket": 6}
+{"op": "buckets.read", "id": "filter", "bucket": 6, "i": 0}
+{"op": "note", "text": "cat: probably added, because fingerprint 7 is in one of its buckets"}
+{"op": "var", "name": "fingerprint", "value": "fox: 1"}
+{"op": "var", "name": "buckets", "value": "i1 = 7, i2 = 7 xor 2 = 5"}
+{"op": "buckets.probe", "id": "filter", "bucket": 7}
+{"op": "buckets.probe", "id": "filter", "bucket": 5}
+{"op": "note", "text": "fox: definitely not added, because neither bucket holds fingerprint 1"}
+{"op": "var", "name": "fingerprint", "value": "owl: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 3 = 7"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.read", "id": "filter", "bucket": 4, "i": 0}
+{"op": "note", "text": "owl: probably added, because fingerprint 6 is in one of its buckets"}
+{"op": "var", "name": "fingerprint", "value": "elk: 8"}
+{"op": "var", "name": "buckets", "value": "i1 = 4, i2 = 4 xor 4 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 4}
+{"op": "buckets.read", "id": "filter", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "note", "text": "elk: definitely not added, because neither bucket holds fingerprint 8"}

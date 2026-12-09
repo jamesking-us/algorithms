@@ -1,0 +1,55 @@
+{"trace": 1, "topic": "hashing/extendible-hashing", "input": "double-the-directory"}
+{"op": "buckets.new", "id": "directory", "count": 2}
+{"op": "buckets.new", "id": "pages", "count": 3, "labels": ["A", "B", "C"]}
+{"op": "buckets.put", "id": "directory", "bucket": 0, "key": 0, "value": 1, "label": "A"}
+{"op": "buckets.put", "id": "directory", "bucket": 1, "key": 1, "value": 1, "label": "B"}
+{"op": "var", "name": "global depth", "value": 1}
+{"op": "var", "name": "hash", "value": "4 = 100, last 1 bit 0 -> slot 0"}
+{"op": "buckets.probe", "id": "directory", "bucket": 0}
+{"op": "buckets.probe", "id": "pages", "bucket": 0}
+{"op": "buckets.put", "id": "pages", "bucket": 0, "key": 4, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "9 = 1001, last 1 bit 1 -> slot 1"}
+{"op": "buckets.probe", "id": "directory", "bucket": 1}
+{"op": "buckets.probe", "id": "pages", "bucket": 1}
+{"op": "buckets.put", "id": "pages", "bucket": 1, "key": 9, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "12 = 1100, last 1 bit 0 -> slot 0"}
+{"op": "buckets.probe", "id": "directory", "bucket": 0}
+{"op": "buckets.probe", "id": "pages", "bucket": 0}
+{"op": "buckets.read", "id": "pages", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "pages", "bucket": 0, "key": 12, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "6 = 110, last 1 bit 0 -> slot 0"}
+{"op": "buckets.probe", "id": "directory", "bucket": 0}
+{"op": "buckets.probe", "id": "pages", "bucket": 0}
+{"op": "buckets.read", "id": "pages", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "pages", "bucket": 0, "i": 1}
+{"op": "note", "text": "The page's local depth equals the global depth: double the directory to 4 slots"}
+{"op": "buckets.resize", "id": "directory", "count": 4}
+{"op": "buckets.put", "id": "directory", "bucket": 0, "key": 0, "value": 1, "label": "A"}
+{"op": "buckets.put", "id": "directory", "bucket": 1, "key": 1, "value": 1, "label": "B"}
+{"op": "buckets.put", "id": "directory", "bucket": 2, "key": 0, "value": 1, "label": "A"}
+{"op": "buckets.put", "id": "directory", "bucket": 3, "key": 1, "value": 1, "label": "B"}
+{"op": "var", "name": "global depth", "value": 2}
+{"op": "note", "text": "Split page A: keys with bit 1 set move to page C, and both have local depth 2"}
+{"op": "buckets.read", "id": "pages", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "pages", "bucket": 0, "i": 1}
+{"op": "buckets.value", "id": "directory", "bucket": 0, "i": 0, "value": 2}
+{"op": "buckets.remove", "id": "directory", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "directory", "bucket": 2, "key": 2, "value": 2, "label": "C"}
+{"op": "var", "name": "hash", "value": "6 = 110, last 2 bits 10 -> slot 2"}
+{"op": "buckets.probe", "id": "directory", "bucket": 2}
+{"op": "buckets.probe", "id": "pages", "bucket": 2}
+{"op": "buckets.put", "id": "pages", "bucket": 2, "key": 6, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "21 = 10101, last 2 bits 01 -> slot 1"}
+{"op": "buckets.probe", "id": "directory", "bucket": 1}
+{"op": "buckets.probe", "id": "pages", "bucket": 1}
+{"op": "buckets.read", "id": "pages", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "pages", "bucket": 1, "key": 21, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "6 = 110, last 2 bits 10 -> slot 2"}
+{"op": "buckets.probe", "id": "directory", "bucket": 2}
+{"op": "buckets.probe", "id": "pages", "bucket": 2}
+{"op": "buckets.read", "id": "pages", "bucket": 2, "i": 0}
+{"op": "var", "name": "hash", "value": "5 = 101, last 2 bits 01 -> slot 1"}
+{"op": "buckets.probe", "id": "directory", "bucket": 1}
+{"op": "buckets.probe", "id": "pages", "bucket": 1}
+{"op": "buckets.read", "id": "pages", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "pages", "bucket": 1, "i": 1}

@@ -1,0 +1,33 @@
+{
+  "id": "hashing/perfect-hashing",
+  "title": "Perfect hashing (FKS)",
+  "module": "B",
+  "tier": 3,
+  "summary": "A static set in linear space with lookups that read two places: a first hash into n buckets, then for each bucket of b keys a table of b^2 slots with a hash drawn until nothing collides.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(n) expected to build, O(1) lookup",
+    "worst": "O(1) lookup",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "build-and-look-up",
+      "title": "Six keys, every table right first time, then three lookups"
+    },
+    {
+      "id": "collision-retry",
+      "title": "Second-level tables that collide and draw a new hash"
+    },
+    {
+      "id": "uneven-first-level",
+      "title": "Keys ten apart: the first hash is too uneven and is drawn again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/perfect_hashing.py",
+    "cpp": "impl/cpp/topics/hashing/perfect_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/PerfectHashing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/PerfectHashing.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "hashing/extendible-hashing",
+  "title": "Extendible hashing",
+  "module": "B",
+  "tier": 3,
+  "summary": "A hash table on disk pages with a directory of 2^g pointers: a full page splits in two, and the directory doubles only when that page had a slot of its own.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) page reads",
+    "worst": "O(1) page reads, O(2^g) to double",
+    "space": "O(n) pages plus a directory of 2^g slots"
+  },
+  "inputs": [
+    {
+      "id": "double-the-directory",
+      "title": "A full page whose local depth equals the global depth: the directory doubles"
+    },
+    {
+      "id": "split-without-doubling",
+      "title": "A page shared by two slots splits and the directory stays the same size"
+    },
+    {
+      "id": "shared-low-bits",
+      "title": "Keys that agree in their last bits: the directory doubles three times for one insert"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/extendible_hashing.py",
+    "cpp": "impl/cpp/topics/hashing/extendible_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/ExtendibleHashing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/ExtendibleHashing.java"
+  }
+}

@@ -1,0 +1,80 @@
+{"trace": 1, "topic": "hashing/cuckoo-filter", "input": "full"}
+{"op": "buckets.new", "id": "filter", "count": 2}
+{"op": "var", "name": "fingerprint", "value": "cat: 7"}
+{"op": "var", "name": "buckets", "value": "i1 = 0, i2 = 0 xor 1 = 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 7, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "dog: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 0, i2 = 0 xor 1 = 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 6, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "owl: 6"}
+{"op": "var", "name": "buckets", "value": "i1 = 0, i2 = 0 xor 1 = 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 6, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "fox: 1"}
+{"op": "var", "name": "buckets", "value": "i1 = 1, i2 = 1 xor 1 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 1, "value": null, "label": null}
+{"op": "var", "name": "fingerprint", "value": "bee: 1"}
+{"op": "var", "name": "buckets", "value": "i1 = 0, i2 = 0 xor 1 = 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 0}
+{"op": "buckets.remove", "id": "filter", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 1, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 7 is pushed out and goes to its other bucket, 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.read", "id": "filter", "bucket": 1, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 1, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 7, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 1 is pushed out and goes to its other bucket, 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 1, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 1 is pushed out and goes to its other bucket, 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.read", "id": "filter", "bucket": 1, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 1, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 1, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 7 is pushed out and goes to its other bucket, 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 0}
+{"op": "buckets.remove", "id": "filter", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 7, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 6 is pushed out and goes to its other bucket, 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.read", "id": "filter", "bucket": 1, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 1, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 6, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 1 is pushed out and goes to its other bucket, 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.remove", "id": "filter", "bucket": 0, "i": 1}
+{"op": "buckets.put", "id": "filter", "bucket": 0, "key": 1, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 7 is pushed out and goes to its other bucket, 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.read", "id": "filter", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "filter", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "filter", "bucket": 1, "key": 7, "value": null, "label": null}
+{"op": "note", "text": "Fingerprint 6 is pushed out and goes to its other bucket, 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "note", "text": "8 fingerprints moved and 6 still has no room: keep it in the stash"}
+{"op": "var", "name": "stash", "value": "6 (bucket 0)"}
+{"op": "var", "name": "fingerprint", "value": "bee: 1"}
+{"op": "var", "name": "buckets", "value": "i1 = 0, i2 = 0 xor 1 = 1"}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 0}
+{"op": "note", "text": "bee: probably added, because fingerprint 1 is in one of its buckets"}
+{"op": "note", "text": "The filter is full: a fingerprint is already waiting in the stash"}
+{"op": "var", "name": "fingerprint", "value": "ant: 15"}
+{"op": "var", "name": "buckets", "value": "i1 = 1, i2 = 1 xor 1 = 0"}
+{"op": "buckets.probe", "id": "filter", "bucket": 1}
+{"op": "buckets.read", "id": "filter", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 1, "i": 1}
+{"op": "buckets.probe", "id": "filter", "bucket": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 0}
+{"op": "buckets.read", "id": "filter", "bucket": 0, "i": 1}
+{"op": "note", "text": "ant: definitely not added, because neither bucket holds fingerprint 15"}

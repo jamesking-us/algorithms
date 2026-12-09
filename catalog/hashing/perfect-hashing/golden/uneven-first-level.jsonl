@@ -1,0 +1,85 @@
+{"trace": 1, "topic": "hashing/perfect-hashing", "input": "uneven-first-level"}
+{"op": "buckets.new", "id": "first level", "count": 6}
+{"op": "var", "name": "h", "value": "((79*x + 91) mod 101) mod 6"}
+{"op": "buckets.put", "id": "first level", "bucket": 1, "key": 10, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 1, "key": 20, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 1, "key": 30, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 1, "key": 40, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 1, "key": 50, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 0, "key": 60, "value": null, "label": null}
+{"op": "var", "name": "second-level slots", "value": "sum of squares = 26, at most 24"}
+{"op": "note", "text": "The buckets are too uneven: 26 slots would be more than 24. Draw another first hash"}
+{"op": "buckets.resize", "id": "first level", "count": 6}
+{"op": "var", "name": "h", "value": "((48*x + 84) mod 101) mod 6"}
+{"op": "buckets.put", "id": "first level", "bucket": 5, "key": 10, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 4, "key": 20, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 3, "key": 30, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 1, "key": 40, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 0, "key": 50, "value": null, "label": null}
+{"op": "buckets.put", "id": "first level", "bucket": 5, "key": 60, "value": null, "label": null}
+{"op": "var", "name": "second-level slots", "value": "sum of squares = 8, at most 24"}
+{"op": "grid.new", "id": "second-level hashes", "rows": 6, "cols": 5, "walls": [], "values": null, "row_labels": ["0", "1", "2", "3", "4", "5"], "col_labels": ["keys", "slots", "a", "b", "tries"]}
+{"op": "buckets.new", "id": "second level", "count": 8, "labels": ["0.0", "1.0", "3.0", "4.0", "5.0", "5.1", "5.2", "5.3"]}
+{"op": "grid.set", "id": "second-level hashes", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 0, "c": 2, "value": 42}
+{"op": "grid.set", "id": "second-level hashes", "r": 0, "c": 3, "value": 52}
+{"op": "grid.set", "id": "second-level hashes", "r": 0, "c": 4, "value": 1}
+{"op": "var", "name": "h", "value": "((42*x + 52) mod 101) mod 1"}
+{"op": "buckets.read", "id": "first level", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "second level", "bucket": 0}
+{"op": "buckets.put", "id": "second level", "bucket": 0, "key": 50, "value": null, "label": null}
+{"op": "grid.set", "id": "second-level hashes", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 1, "c": 2, "value": 15}
+{"op": "grid.set", "id": "second-level hashes", "r": 1, "c": 3, "value": 72}
+{"op": "grid.set", "id": "second-level hashes", "r": 1, "c": 4, "value": 1}
+{"op": "var", "name": "h", "value": "((15*x + 72) mod 101) mod 1"}
+{"op": "buckets.read", "id": "first level", "bucket": 1, "i": 0}
+{"op": "buckets.probe", "id": "second level", "bucket": 1}
+{"op": "buckets.put", "id": "second level", "bucket": 1, "key": 40, "value": null, "label": null}
+{"op": "grid.set", "id": "second-level hashes", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "second-level hashes", "r": 2, "c": 1, "value": 0}
+{"op": "grid.set", "id": "second-level hashes", "r": 3, "c": 0, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 3, "c": 2, "value": 90}
+{"op": "grid.set", "id": "second-level hashes", "r": 3, "c": 3, "value": 77}
+{"op": "grid.set", "id": "second-level hashes", "r": 3, "c": 4, "value": 1}
+{"op": "var", "name": "h", "value": "((90*x + 77) mod 101) mod 1"}
+{"op": "buckets.read", "id": "first level", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "second level", "bucket": 2}
+{"op": "buckets.put", "id": "second level", "bucket": 2, "key": 30, "value": null, "label": null}
+{"op": "grid.set", "id": "second-level hashes", "r": 4, "c": 0, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 4, "c": 1, "value": 1}
+{"op": "grid.set", "id": "second-level hashes", "r": 4, "c": 2, "value": 95}
+{"op": "grid.set", "id": "second-level hashes", "r": 4, "c": 3, "value": 55}
+{"op": "grid.set", "id": "second-level hashes", "r": 4, "c": 4, "value": 1}
+{"op": "var", "name": "h", "value": "((95*x + 55) mod 101) mod 1"}
+{"op": "buckets.read", "id": "first level", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "second level", "bucket": 3}
+{"op": "buckets.put", "id": "second level", "bucket": 3, "key": 20, "value": null, "label": null}
+{"op": "grid.set", "id": "second-level hashes", "r": 5, "c": 0, "value": 2}
+{"op": "grid.set", "id": "second-level hashes", "r": 5, "c": 1, "value": 4}
+{"op": "grid.set", "id": "second-level hashes", "r": 5, "c": 2, "value": 65}
+{"op": "grid.set", "id": "second-level hashes", "r": 5, "c": 3, "value": 37}
+{"op": "grid.set", "id": "second-level hashes", "r": 5, "c": 4, "value": 1}
+{"op": "var", "name": "h", "value": "((65*x + 37) mod 101) mod 4"}
+{"op": "buckets.read", "id": "first level", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "second level", "bucket": 5}
+{"op": "buckets.put", "id": "second level", "bucket": 5, "key": 10, "value": null, "label": null}
+{"op": "buckets.read", "id": "first level", "bucket": 5, "i": 1}
+{"op": "buckets.probe", "id": "second level", "bucket": 7}
+{"op": "buckets.put", "id": "second level", "bucket": 7, "key": 60, "value": null, "label": null}
+{"op": "var", "name": "h", "value": "((48*40 + 84) mod 101) mod 6 = 1"}
+{"op": "grid.get", "id": "second-level hashes", "r": 1, "c": 2}
+{"op": "grid.get", "id": "second-level hashes", "r": 1, "c": 3}
+{"op": "var", "name": "h", "value": "((15*40 + 72) mod 101) mod 1 = 0"}
+{"op": "buckets.probe", "id": "second level", "bucket": 1}
+{"op": "buckets.read", "id": "second level", "bucket": 1, "i": 0}
+{"op": "var", "name": "h", "value": "((48*45 + 84) mod 101) mod 6 = 4"}
+{"op": "grid.get", "id": "second-level hashes", "r": 4, "c": 2}
+{"op": "grid.get", "id": "second-level hashes", "r": 4, "c": 3}
+{"op": "var", "name": "h", "value": "((95*45 + 55) mod 101) mod 1 = 0"}
+{"op": "buckets.probe", "id": "second level", "bucket": 3}
+{"op": "buckets.read", "id": "second level", "bucket": 3, "i": 0}
+{"op": "note", "text": "45 is not in the set: slot 4.0 is the only place it could be"}
