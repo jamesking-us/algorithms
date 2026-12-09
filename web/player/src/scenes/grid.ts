@@ -13,6 +13,8 @@ const TILE = 0.92;
 const FLOOR_DEPTH = 0.14;
 const WALL_DEPTH = 0.75;
 const HEADER = 0.9;
+/** Room above the table for its name, when it shares the stage with other structures. */
+const TITLE = 0.9;
 
 interface Cell {
   mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
@@ -34,16 +36,27 @@ export class GridView implements SceneView {
   private readonly labelled: boolean;
   /** Room to the left of the cells for the row headings, as wide as the longest of them needs. */
   private readonly left: number;
+  private readonly top: number;
   private theme!: Theme;
   private last: { g: GridState; focus: TraceEvent | null } | null = null;
 
-  /** `final` is the grid at the end of the trace; its shape fixes the layout. */
-  constructor(final: GridState) {
+  /**
+   * `final` is the grid at the end of the trace; its shape fixes the layout. `titled` says the grid
+   * shares the stage with other structures, so its name is shown above it.
+   */
+  constructor(final: GridState, options: { titled?: boolean } = {}) {
     this.rows = final.rows;
     this.cols = final.cols;
     this.labelled = !!(final.rowLabels || final.colLabels);
     const longest = Math.max(0, ...(final.rowLabels ?? []).map((text) => text.length));
     this.left = this.labelled ? Math.max(HEADER, 0.27 * longest + 0.3) : 0;
+    this.top = options.titled ? TITLE : 0;
+    if (options.titled) {
+      const title = label('ap-title', final.id);
+      title.position.set(this.x((this.cols - 1) / 2), this.y(final.colLabels ? -1 : 0) + 0.85, 0);
+      this.group.add(title);
+      this.headers.push(title);
+    }
     for (let r = 0; r < this.rows; r++) {
       for (let c = 0; c < this.cols; c++) {
         const wall = final.walls[r * this.cols + c];
@@ -73,7 +86,7 @@ export class GridView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: this.cols + this.left + 0.6, height: this.rows + this.margin + 1.5 };
+    return { width: this.cols + this.left + 0.6, height: this.rows + this.margin + this.top + 1.5 };
   }
 
   private x(c: number): number {
@@ -81,7 +94,7 @@ export class GridView implements SceneView {
   }
 
   private y(r: number): number {
-    return (this.rows - 1) / 2 - r - this.margin / 2;
+    return (this.rows - 1) / 2 - r - (this.margin + this.top) / 2;
   }
 
   setTheme(theme: Theme): void {

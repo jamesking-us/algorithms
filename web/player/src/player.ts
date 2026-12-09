@@ -272,7 +272,11 @@ export class AlgoPlayer extends HTMLElement {
         this.views.push({ id, view: structure.layout === 'heap' ? new HeapView(structure, { titled }) : new ArrayView(structure, { titled }) });
       }
       else if (structure.kind === 'graph') this.views.push({ id, view: new GraphView(structure) });
-      else if (structure.kind === 'grid') this.views.push({ id, view: new GridView(structure) });
+      else if (structure.kind === 'grid') {
+        // Queues and stacks live in the tray; anything else on the stage makes a table worth naming.
+        const titled = final.order.filter((other) => other !== id && final.structures[other].kind !== 'seq').length > 0;
+        this.views.push({ id, view: new GridView(structure, { titled }) });
+      }
       else if (structure.kind === 'buckets') this.views.push({ id, view: new BucketsView(structure) });
       else if (structure.kind === 'nodes') this.views.push({ id, view: new NodesView(structure) });
       else if (structure.kind === 'net') this.views.push({ id, view: new NetView(structure) });
