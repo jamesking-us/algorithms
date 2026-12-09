@@ -108,6 +108,17 @@
           ]
         },
         {
+          "title": "Searching techniques",
+          "topics": [
+            ["searching/prefix-sums", "Precompute once, answer every range in constant time."],
+            ["searching/two-pointers", "Two indices that only move forward."],
+            ["searching/binary-search-the-answer", "Binary search over answers, not over an array."],
+            ["searching/floyd-cycle-finding", "Constant memory, and a neat proof of where the pointers meet."],
+            ["searching/boyer-moore-majority-vote", "A one-pass vote with one counter."],
+            ["searching/dutch-national-flag", "The three-way partition inside quicksort, alone."]
+          ]
+        },
+        {
           "title": "Graphs: traversal",
           "topics": [
             ["graphs/graph-representations", "Matrix against lists, with the costs counted."],
@@ -347,6 +358,102 @@
             ["graphs/pagerank", "Ranking by link structure."],
             ["graphs/edmonds-karp-max-flow", "Capacity planning and matching."],
             ["linear/circular-buffer", "Queues between threads and devices."]
+          ]
+        },
+        {
+          "title": "Scheduling the processor",
+          "topics": [
+            ["systems/cpu-scheduling", "Compare average waiting time across FCFS, SJF and SRTF on the same jobs: the convoy effect is visible."],
+            ["systems/round-robin-scheduling", "Vary the quantum: too short and switching dominates, too long and it is FCFS."],
+            ["systems/multilevel-feedback-queue", "How a scheduler learns which jobs are interactive without being told."]
+          ]
+        },
+        {
+          "title": "Memory: pages, allocation and garbage",
+          "topics": [
+            ["systems/page-replacement", "Run Belady's anomaly input: FIFO with more frames faults more."],
+            ["systems/clock-page-replacement", "The approximation of LRU that real kernels use."],
+            ["systems/arc-cache", "Balances recency and frequency by watching its own ghosts."],
+            ["systems/free-list-allocation", "First, best and worst fit on the same request stream: watch fragmentation grow."],
+            ["systems/buddy-allocator", "Splitting and coalescing powers of two."],
+            ["systems/reference-counting", "Cheap and immediate, and blind to cycles: show the leaked cycle."],
+            ["systems/mark-and-sweep", "Reachability from the roots; the pause is the whole heap."],
+            ["systems/copying-collector", "Cheney's queue is a breadth-first search in to-space."],
+            ["systems/tri-colour-marking", "The invariant behind every concurrent collector."]
+          ]
+        },
+        {
+          "title": "Concurrency and deadlock",
+          "topics": [
+            ["systems/bakery-algorithm", "Mutual exclusion with nothing but reads and writes."],
+            ["systems/bankers-algorithm", "Grant a request only if a safe order still exists."],
+            ["systems/deadlock-detection", "A cycle in the wait-for graph."]
+          ]
+        },
+        {
+          "title": "Distributed systems",
+          "topics": [
+            ["systems/lamport-clocks", "Happened-before without a shared clock."],
+            ["systems/vector-clocks", "Detects concurrency that Lamport clocks cannot."],
+            ["systems/two-phase-commit", "Show the blocking case: the coordinator fails after prepare."],
+            ["systems/raft-leader-election", "Randomised timeouts break the tie."],
+            ["systems/gossip-protocol", "Infection spreads in O(log n) rounds."],
+            ["systems/rendezvous-hashing", "Consistent hashing's simpler cousin."]
+          ]
+        },
+        {
+          "title": "Networks and storage engines",
+          "topics": [
+            ["systems/sliding-window-protocol", "Go-Back-N against selective repeat under loss."],
+            ["systems/tcp-congestion-control", "Slow start, additive increase, multiplicative decrease: the sawtooth."],
+            ["systems/distance-vector-routing", "Run the count-to-infinity input."],
+            ["systems/token-bucket", "Bursts allowed up to the bucket, rate held over time."],
+            ["systems/lsm-tree", "Writes to memory, sorted runs on disk, compaction in the background."],
+            ["systems/elevator-disk-scheduling", "SCAN against shortest-seek-first: starvation and fairness."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "title": "Emergence and simulation",
+      "audience": "A general-education or first-year course, and anyone teaching complex systems.",
+      "summary": "Simple local rules, repeated, give rise to structure no single rule describes.",
+      "units": [
+        {
+          "title": "Cellular automata",
+          "topics": [
+            ["simulation/game-of-life", "Gliders and oscillators from four rules."],
+            ["simulation/elementary-cellular-automaton", "Rule 30 looks random; rule 110 can compute anything."],
+            ["simulation/langtons-ant", "Ten thousand steps of chaos, then a highway."],
+            ["simulation/abelian-sandpile", "Self-organised criticality: avalanches of every size."]
+          ]
+        },
+        {
+          "title": "Randomness and phase transitions",
+          "topics": [
+            ["simulation/random-walk", "Distance grows like the square root of time."],
+            ["simulation/percolation", "A sharp threshold, found with union-find."],
+            ["simulation/diffusion-limited-aggregation", "Random walkers grow a fractal."],
+            ["simulation/ising-model", "Magnetisation appears below a critical temperature."]
+          ]
+        },
+        {
+          "title": "Agents and physics",
+          "topics": [
+            ["simulation/boids", "Three steering rules make a flock."],
+            ["simulation/verlet-integration", "Positions from accelerations, stable enough for games."],
+            ["simulation/barnes-hut", "A quadtree turns n² forces into n log n."]
+          ]
+        },
+        {
+          "title": "Procedural generation",
+          "topics": [
+            ["simulation/perlin-noise", "Smooth randomness for terrain and texture."],
+            ["simulation/l-system", "Rewriting strings draws plants."],
+            ["simulation/poisson-disc-sampling", "Points that never crowd."],
+            ["simulation/wave-function-collapse", "Constraint propagation that paints tiles."],
+            ["graphs/maze-generation", "A spanning tree is a maze."]
           ]
         }
       ]
