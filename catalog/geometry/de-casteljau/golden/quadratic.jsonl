@@ -1,0 +1,130 @@
+{"trace": 1, "topic": "geometry/de-casteljau", "input": "quadratic"}
+{"op": "legend", "state": "tree", "name": "Control polygon"}
+{"op": "legend", "state": "frontier", "name": "Level 1"}
+{"op": "legend", "state": "active", "name": "Level 2"}
+{"op": "legend", "state": "pivot", "name": "Level 3"}
+{"op": "legend", "state": "visited", "name": "Level 4"}
+{"op": "legend", "state": "path", "name": "Point on the curve"}
+{"op": "legend", "state": "done", "name": "Curve"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 2.0, "y": 3.0, "label": "P0", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 10.0, "y": 17.0, "label": "P1", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 18.0, "y": 3.0, "label": "P2", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "control polygon", "points": [[2.0, 3.0], [10.0, 17.0], [18.0, 3.0]], "closed": false, "state": "tree"}
+{"op": "var", "name": "t", "value": 0.0}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 2.0, "y": 3.0, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 10.0, "y": 17.0, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [3, 4], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[2.0, 3.0], [10.0, 17.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 4}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 2.0, "y": 3.0, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [3, 4, 5]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "curve", "points": [[2.0, 3.0]], "closed": false, "state": "done"}
+{"op": "var", "name": "t", "value": 0.125}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 3.0, "y": 4.75, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 11.0, "y": 15.25, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [6, 7], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[3.0, 4.75], [11.0, 15.25]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 6, "b": 7}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 4.0, "y": 6.0625, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [6, 7, 8]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 4.0, "y": 6.0625}
+{"op": "var", "name": "t", "value": 0.25}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 4.0, "y": 6.5, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 12.0, "y": 13.5, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [9, 10], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[4.0, 6.5], [12.0, 13.5]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 9, "b": 10}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 6.0, "y": 8.25, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [9, 10, 11]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 6.0, "y": 8.25}
+{"op": "var", "name": "t", "value": 0.375}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 5.0, "y": 8.25, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 13.0, "y": 11.75, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [12, 13], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[5.0, 8.25], [13.0, 11.75]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 12, "b": 13}
+{"op": "plane.add", "id": "plane", "point": 14, "x": 8.0, "y": 9.5625, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [12, 13, 14]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 8.0, "y": 9.5625}
+{"op": "var", "name": "t", "value": 0.5}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 15, "x": 6.0, "y": 10.0, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 16, "x": 14.0, "y": 10.0, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [15, 16], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[6.0, 10.0], [14.0, 10.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 15, "b": 16}
+{"op": "plane.add", "id": "plane", "point": 17, "x": 10.0, "y": 10.0, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [17], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [15, 16, 17]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 10.0, "y": 10.0}
+{"op": "var", "name": "t", "value": 0.625}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 18, "x": 7.0, "y": 11.75, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 19, "x": 15.0, "y": 8.25, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [18, 19], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[7.0, 11.75], [15.0, 8.25]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 18, "b": 19}
+{"op": "plane.add", "id": "plane", "point": 20, "x": 12.0, "y": 9.5625, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [20], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [18, 19, 20]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 12.0, "y": 9.5625}
+{"op": "var", "name": "t", "value": 0.75}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 21, "x": 8.0, "y": 13.5, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 22, "x": 16.0, "y": 6.5, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [21, 22], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[8.0, 13.5], [16.0, 6.5]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 21, "b": 22}
+{"op": "plane.add", "id": "plane", "point": 23, "x": 14.0, "y": 8.25, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [23], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [21, 22, 23]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 14.0, "y": 8.25}
+{"op": "var", "name": "t", "value": 0.875}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 24, "x": 9.0, "y": 15.25, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 25, "x": 17.0, "y": 4.75, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [24, 25], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[9.0, 15.25], [17.0, 4.75]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 24, "b": 25}
+{"op": "plane.add", "id": "plane", "point": 26, "x": 16.0, "y": 6.0625, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [26], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [24, 25, 26]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 16.0, "y": 6.0625}
+{"op": "var", "name": "t", "value": 1.0}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 1}
+{"op": "plane.add", "id": "plane", "point": 27, "x": 10.0, "y": 17.0, "label": "Q0", "shape": "dot"}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 2}
+{"op": "plane.add", "id": "plane", "point": 28, "x": 18.0, "y": 3.0, "label": "Q1", "shape": "dot"}
+{"op": "plane.mark", "id": "plane", "points": [27, 28], "state": "frontier"}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [[10.0, 17.0], [18.0, 3.0]], "closed": false, "state": "frontier"}
+{"op": "plane.pair", "id": "plane", "a": 27, "b": 28}
+{"op": "plane.add", "id": "plane", "point": 29, "x": 18.0, "y": 3.0, "label": "B", "shape": "diamond"}
+{"op": "plane.mark", "id": "plane", "points": [29], "state": "path"}
+{"op": "plane.remove", "id": "plane", "points": [27, 28, 29]}
+{"op": "plane.path", "id": "plane", "name": "level 1", "points": [], "closed": false, "state": null}
+{"op": "plane.extend", "id": "plane", "name": "curve", "x": 18.0, "y": 3.0}

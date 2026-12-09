@@ -1,0 +1,37 @@
+{
+  "id": "geometry/sutherland-hodgman-clipping",
+  "title": "Sutherland-Hodgman polygon clipping",
+  "module": "K",
+  "tier": 3,
+  "summary": "Clip a polygon to a convex window one window edge at a time: each pass keeps the vertices inside that edge's line and adds a vertex wherever the polygon crosses it.",
+  "complexity": {
+    "best": "O(m n)",
+    "average": "O(m n)",
+    "worst": "O(m (n + m))",
+    "space": "O(n + m)"
+  },
+  "inputs": [
+    {
+      "id": "arrow",
+      "title": "An arrow through a rectangle"
+    },
+    {
+      "id": "pentagon-window",
+      "title": "A triangle over a pentagon"
+    },
+    {
+      "id": "already-inside",
+      "title": "Already inside: nothing to cut"
+    },
+    {
+      "id": "u-shape",
+      "title": "A U cut in two: a bridge along the edge"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/sutherland_hodgman_clipping.py",
+    "cpp": "impl/cpp/topics/geometry/sutherland_hodgman_clipping.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/SutherlandHodgmanClipping.cs",
+    "java": "impl/java/src/main/java/topics/geometry/SutherlandHodgmanClipping.java"
+  }
+}

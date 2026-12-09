@@ -1,0 +1,61 @@
+{"trace": 1, "topic": "geometry/cohen-sutherland-clipping", "input": "one-end-outside"}
+{"op": "legend", "state": "target", "name": "Window"}
+{"op": "legend", "state": "pivot", "name": "Clip line"}
+{"op": "legend", "state": "active", "name": "Being clipped"}
+{"op": "legend", "state": "done", "name": "Kept"}
+{"op": "legend", "state": "rejected", "name": "Cut off"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "plane", "name": "window", "points": [[5.0, 4.0], [15.0, 4.0], [15.0, 13.0], [5.0, 13.0]], "closed": true, "state": "target"}
+{"op": "grid.new", "id": "outcodes", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["P", "Q"], "col_labels": ["top", "bottom", "right", "left"]}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 10.0, "y": 8.0, "label": "P1", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 18.0, "y": 10.0, "label": "Q1", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "segment 1", "points": [[10.0, 8.0], [18.0, 10.0]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 3, "value": 0}
+{"op": "var", "name": "clip against", "value": "right"}
+{"op": "grid.mark", "id": "outcodes", "r": 1, "c": 2, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [[15.0, 0.0], [15.0, 20.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "piece cut off at Q1", "points": [[18.0, 10.0], [15.0, 9.25]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "plane", "point": 1, "x": 15.0, "y": 9.25}
+{"op": "plane.path", "id": "plane", "name": "segment 1", "points": [[10.0, 8.0], [15.0, 9.25]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [], "closed": false, "state": null}
+{"op": "grid.mark", "id": "outcodes", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 3, "value": 0}
+{"op": "note", "text": "Both outcodes are 0000: the whole segment is inside. Keep it."}
+{"op": "plane.path", "id": "plane", "name": "segment 1", "points": [[10.0, 8.0], [15.0, 9.25]], "closed": false, "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1], "state": "done"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 8.0, "y": 10.0, "label": "P2", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 6.0, "y": 18.0, "label": "Q2", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "segment 2", "points": [[8.0, 10.0], [6.0, 18.0]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 3, "value": 0}
+{"op": "var", "name": "clip against", "value": "top"}
+{"op": "grid.mark", "id": "outcodes", "r": 1, "c": 0, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [[0.0, 13.0], [20.0, 13.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "piece cut off at Q2", "points": [[6.0, 18.0], [7.25, 13.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "plane", "point": 3, "x": 7.25, "y": 13.0}
+{"op": "plane.path", "id": "plane", "name": "segment 2", "points": [[8.0, 10.0], [7.25, 13.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "clip line", "points": [], "closed": false, "state": null}
+{"op": "grid.mark", "id": "outcodes", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "outcodes", "r": 1, "c": 3, "value": 0}
+{"op": "note", "text": "Both outcodes are 0000: the whole segment is inside. Keep it."}
+{"op": "plane.path", "id": "plane", "name": "segment 2", "points": [[8.0, 10.0], [7.25, 13.0]], "closed": false, "state": "done"}
+{"op": "plane.mark", "id": "plane", "points": [2, 3], "state": "done"}
