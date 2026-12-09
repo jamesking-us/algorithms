@@ -1,0 +1,184 @@
+{"trace": 1, "topic": "machine-learning/decision-tree", "input": "xor"}
+{"op": "plane.new", "id": "data", "x_min": 0.0, "x_max": 10.0, "y_min": 0.0, "y_max": 10.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "data", "point": 0, "x": 1.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 0, "group": 0}
+{"op": "plane.add", "id": "data", "point": 1, "x": 2.0, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 1, "group": 0}
+{"op": "plane.add", "id": "data", "point": 2, "x": 3.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 2, "group": 0}
+{"op": "plane.add", "id": "data", "point": 3, "x": 4.0, "y": 3.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 3, "group": 0}
+{"op": "plane.add", "id": "data", "point": 4, "x": 2.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 4, "group": 0}
+{"op": "plane.add", "id": "data", "point": 5, "x": 3.0, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 5, "group": 0}
+{"op": "plane.add", "id": "data", "point": 6, "x": 1.0, "y": 3.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 6, "group": 0}
+{"op": "plane.add", "id": "data", "point": 7, "x": 1.0, "y": 8.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 7, "group": 1}
+{"op": "plane.add", "id": "data", "point": 8, "x": 3.0, "y": 7.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 8, "group": 1}
+{"op": "plane.add", "id": "data", "point": 9, "x": 2.0, "y": 9.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 9, "group": 1}
+{"op": "plane.add", "id": "data", "point": 10, "x": 7.0, "y": 8.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 10, "group": 0}
+{"op": "plane.add", "id": "data", "point": 11, "x": 9.0, "y": 7.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 11, "group": 0}
+{"op": "plane.add", "id": "data", "point": 12, "x": 8.0, "y": 9.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 12, "group": 0}
+{"op": "plane.add", "id": "data", "point": 13, "x": 6.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 13, "group": 1}
+{"op": "plane.add", "id": "data", "point": 14, "x": 8.0, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 14, "group": 1}
+{"op": "plane.add", "id": "data", "point": 15, "x": 9.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 15, "group": 1}
+{"op": "plane.add", "id": "data", "point": 16, "x": 7.0, "y": 3.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 16, "group": 1}
+{"op": "plane.add", "id": "data", "point": 17, "x": 8.0, "y": 2.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 17, "group": 1}
+{"op": "plane.add", "id": "data", "point": 18, "x": 6.0, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 18, "group": 1}
+{"op": "plane.add", "id": "data", "point": 19, "x": 9.0, "y": 3.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "data", "point": 19, "group": 1}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "var", "name": "depth limit", "value": 4}
+{"op": "call", "name": "grow", "args": {"depth": 0, "points": 20}}
+{"op": "plane.path", "id": "data", "name": "region", "points": [[0.0, 0.0], [10.0, 0.0], [10.0, 10.0], [0.0, 10.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[1.5, 0.0], [1.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4901960784313725}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[1.5, 0.0], [1.5, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[2.5, 0.0], [2.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4761904761904763}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[2.5, 0.0], [2.5, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[3.5, 0.0], [3.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4545454545454545}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[3.5, 0.0], [3.5, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[5.0, 0.0], [5.0, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4200000000000001}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[5.0, 0.0], [5.0, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[6.5, 0.0], [6.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.47916666666666663}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[7.5, 0.0], [7.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4761904761904763}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[8.5, 0.0], [8.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4901960784313725}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 1.5], [10.0, 1.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4901960784313725}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 2.5], [10.0, 2.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.5}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 3.5], [10.0, 3.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.5}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 5.5], [10.0, 5.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.5}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 7.5], [10.0, 7.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.5}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 8.5], [10.0, 8.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.5}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4200000000000001}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 20, "label": "x < 5"}
+{"op": "plane.path", "id": "data", "name": "split 1: x < 5", "points": [[5.0, 0.0], [5.0, 10.0]], "closed": false, "state": null}
+{"op": "call", "name": "grow", "args": {"depth": 1, "points": 10}}
+{"op": "plane.path", "id": "data", "name": "region", "points": [[0.0, 0.0], [5.0, 0.0], [5.0, 10.0], [0.0, 10.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[1.5, 0.0], [1.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.41904761904761906}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[1.5, 0.0], [1.5, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[2.5, 0.0], [2.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4166666666666667}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[2.5, 0.0], [2.5, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[3.5, 0.0], [3.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[3.5, 0.0], [3.5, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 1.5], [5.0, 1.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.375}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[0.0, 1.5], [5.0, 1.5]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 2.5], [5.0, 2.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.3428571428571429}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[0.0, 2.5], [5.0, 2.5]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 3.5], [5.0, 3.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.24}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[0.0, 3.5], [5.0, 3.5]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 5.5], [5.0, 5.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.0}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[0.0, 5.5], [5.0, 5.5]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 7.5], [5.0, 7.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.175}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[0.0, 8.5], [5.0, 8.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.31111111111111106}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.0}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 10, "label": "y < 5.5"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "left", "to": 1}
+{"op": "plane.path", "id": "data", "name": "split 2: y < 5.5", "points": [[0.0, 5.5], [5.0, 5.5]], "closed": false, "state": null}
+{"op": "call", "name": "grow", "args": {"depth": 2, "points": 7}}
+{"op": "plane.path", "id": "data", "name": "region", "points": [[0.0, 0.0], [5.0, 0.0], [5.0, 5.5], [0.0, 5.5]], "closed": true, "state": "active"}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 7, "label": "1"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "7 of 7"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "done"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "left", "to": 2}
+{"op": "return"}
+{"op": "call", "name": "grow", "args": {"depth": 2, "points": 3}}
+{"op": "plane.path", "id": "data", "name": "region", "points": [[0.0, 5.5], [5.0, 5.5], [5.0, 10.0], [0.0, 10.0]], "closed": true, "state": "active"}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 3, "label": "2"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "3 of 3"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "done"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "right", "to": 3}
+{"op": "return"}
+{"op": "return"}
+{"op": "call", "name": "grow", "args": {"depth": 1, "points": 10}}
+{"op": "plane.path", "id": "data", "name": "region", "points": [[5.0, 0.0], [10.0, 0.0], [10.0, 10.0], [5.0, 10.0]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[6.5, 0.0], [6.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.375}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[6.5, 0.0], [6.5, 10.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[7.5, 0.0], [7.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.41666666666666663}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[8.5, 0.0], [8.5, 10.0]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.41904761904761906}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[5.0, 1.5], [10.0, 1.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.4}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[5.0, 2.5], [10.0, 2.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.34285714285714286}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[5.0, 2.5], [10.0, 2.5]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[5.0, 3.5], [10.0, 3.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.24}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[5.0, 3.5], [10.0, 3.5]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[5.0, 5.5], [10.0, 5.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.0}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [[5.0, 5.5], [10.0, 5.5]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[5.0, 7.5], [10.0, 7.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.175}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [[5.0, 8.5], [10.0, 8.5]], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.31111111111111106}
+{"op": "plane.path", "id": "data", "name": "candidate", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "best so far", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": 0.0}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 10, "label": "y < 5.5"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "right", "to": 4}
+{"op": "plane.path", "id": "data", "name": "split 3: y < 5.5", "points": [[5.0, 5.5], [10.0, 5.5]], "closed": false, "state": null}
+{"op": "call", "name": "grow", "args": {"depth": 2, "points": 7}}
+{"op": "plane.path", "id": "data", "name": "region", "points": [[5.0, 0.0], [10.0, 0.0], [10.0, 5.5], [5.0, 5.5]], "closed": true, "state": "active"}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 7, "label": "2"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "7 of 7"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "done"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "left", "to": 5}
+{"op": "return"}
+{"op": "call", "name": "grow", "args": {"depth": 2, "points": 3}}
+{"op": "plane.path", "id": "data", "name": "region", "points": [[5.0, 5.5], [10.0, 5.5], [10.0, 10.0], [5.0, 10.0]], "closed": true, "state": "active"}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 3, "label": "1"}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "3 of 3"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "done"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "right", "to": 6}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "plane.path", "id": "data", "name": "region", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "impurity", "value": null}
+{"op": "var", "name": "training errors", "value": 0}
+{"op": "plane.add", "id": "data", "point": 20, "x": 8.0, "y": 8.0, "label": "query", "shape": "diamond"}
+{"op": "nodes.pointer", "id": "tree", "name": "query", "node": 0}
+{"op": "nodes.pointer", "id": "tree", "name": "query", "node": 4}
+{"op": "nodes.pointer", "id": "tree", "name": "query", "node": 6}
+{"op": "plane.group", "id": "data", "point": 20, "group": 0}
+{"op": "nodes.drop", "id": "tree", "name": "query"}

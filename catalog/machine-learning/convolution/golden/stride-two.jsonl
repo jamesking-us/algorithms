@@ -1,0 +1,203 @@
+{"trace": 1, "topic": "machine-learning/convolution", "input": "stride-two"}
+{"op": "grid.new", "id": "image", "rows": 7, "cols": 7, "walls": [], "values": [[8, 8, 8, 8, 8, 8, 8], [8, 8, 8, 8, 8, 8, 8], [8, 8, 8, 8, 8, 8, 8], [8, 8, 8, 2, 2, 2, 2], [8, 8, 8, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2]], "row_labels": ["0", "1", "2", "3", "4", "5", "6"], "col_labels": ["0", "1", "2", "3", "4", "5", "6"]}
+{"op": "grid.new", "id": "kernel", "rows": 3, "cols": 3, "walls": [], "values": [[1, 2, 1], [0, 0, 0], [-1, -2, -1]], "row_labels": ["0", "1", "2"], "col_labels": ["0", "1", "2"]}
+{"op": "grid.new", "id": "output", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["0", "1", "2"], "col_labels": ["0", "1", "2"]}
+{"op": "var", "name": "stride", "value": 2}
+{"op": "var", "name": "padding", "value": 0}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "image", "r": 0, "c": 0}
+{"op": "grid.get", "id": "kernel", "r": 0, "c": 0}
+{"op": "var", "name": "sum", "value": 8}
+{"op": "grid.get", "id": "image", "r": 0, "c": 1}
+{"op": "grid.get", "id": "kernel", "r": 0, "c": 1}
+{"op": "var", "name": "sum", "value": 24}
+{"op": "grid.get", "id": "image", "r": 0, "c": 2}
+{"op": "grid.get", "id": "kernel", "r": 0, "c": 2}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 1, "c": 0}
+{"op": "grid.get", "id": "kernel", "r": 1, "c": 0}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 1, "c": 1}
+{"op": "grid.get", "id": "kernel", "r": 1, "c": 1}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 1, "c": 2}
+{"op": "grid.get", "id": "kernel", "r": 1, "c": 2}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 2, "c": 0}
+{"op": "grid.get", "id": "kernel", "r": 2, "c": 0}
+{"op": "var", "name": "sum", "value": 24}
+{"op": "grid.get", "id": "image", "r": 2, "c": 1}
+{"op": "grid.get", "id": "kernel", "r": 2, "c": 1}
+{"op": "var", "name": "sum", "value": 8}
+{"op": "grid.get", "id": "image", "r": 2, "c": 2}
+{"op": "grid.get", "id": "kernel", "r": 2, "c": 2}
+{"op": "var", "name": "sum", "value": 0}
+{"op": "grid.set", "id": "output", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 4, "state": "active"}
+{"op": "grid.get", "id": "image", "r": 0, "c": 2}
+{"op": "grid.get", "id": "kernel", "r": 0, "c": 0}
+{"op": "var", "name": "sum", "value": 8}
+{"op": "grid.get", "id": "image", "r": 0, "c": 3}
+{"op": "grid.get", "id": "kernel", "r": 0, "c": 1}
+{"op": "var", "name": "sum", "value": 24}
+{"op": "grid.get", "id": "image", "r": 0, "c": 4}
+{"op": "grid.get", "id": "kernel", "r": 0, "c": 2}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 1, "c": 2}
+{"op": "grid.get", "id": "kernel", "r": 1, "c": 0}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 1, "c": 3}
+{"op": "grid.get", "id": "kernel", "r": 1, "c": 1}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 1, "c": 4}
+{"op": "grid.get", "id": "kernel", "r": 1, "c": 2}
+{"op": "var", "name": "sum", "value": 32}
+{"op": "grid.get", "id": "image", "r": 2, "c": 2}
+{"op": "grid.get", "id": "kernel", "r": 2, "c": 0}
+{"op": "var", "name": "sum", "value": 24}
+{"op": "grid.get", "id": "image", "r": 2, "c": 3}
+{"op": "grid.get", "id": "kernel", "r": 2, "c": 1}
+{"op": "var", "name": "sum", "value": 8}
+{"op": "grid.get", "id": "image", "r": 2, "c": 4}
+{"op": "grid.get", "id": "kernel", "r": 2, "c": 2}
+{"op": "var", "name": "sum", "value": 0}
+{"op": "grid.set", "id": "output", "r": 0, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 6, "state": "active"}
+{"op": "note", "text": "The remaining windows work the same way: only their sums are shown"}
+{"op": "var", "name": "sum", "value": 0}
+{"op": "grid.set", "id": "output", "r": 0, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 0, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 1, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 2, "state": "active"}
+{"op": "var", "name": "sum", "value": 0}
+{"op": "grid.set", "id": "output", "r": 1, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 4, "state": "active"}
+{"op": "var", "name": "sum", "value": 18}
+{"op": "grid.set", "id": "output", "r": 1, "c": 1, "value": 18}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 6, "state": "active"}
+{"op": "var", "name": "sum", "value": 24}
+{"op": "grid.set", "id": "output", "r": 1, "c": 2, "value": 24}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 2, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 3, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 2, "state": "active"}
+{"op": "var", "name": "sum", "value": 24}
+{"op": "grid.set", "id": "output", "r": 2, "c": 0, "value": 24}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 4, "state": "active"}
+{"op": "var", "name": "sum", "value": 6}
+{"op": "grid.set", "id": "output", "r": 2, "c": 1, "value": 6}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 6, "state": "active"}
+{"op": "var", "name": "sum", "value": 0}
+{"op": "grid.set", "id": "output", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 4, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 5, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "image", "r": 6, "c": 6, "state": "idle"}

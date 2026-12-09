@@ -1,0 +1,74 @@
+{"trace": 1, "topic": "machine-learning/naive-bayes", "input": "prior-decides"}
+{"op": "grid.new", "id": "counts", "rows": 5, "cols": 2, "walls": [], "values": null, "row_labels": ["all", "fever", "none", "cough", "clear"], "col_labels": ["cold", "flu"]}
+{"op": "var", "name": "smoothing", "value": 1}
+{"op": "note", "text": "Count the examples: how often does each value occur with each class?"}
+{"op": "note", "text": "Example 1 (cold): none, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 1}
+{"op": "note", "text": "Example 2 (flu): fever, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 1}
+{"op": "note", "text": "Example 3 (cold): none, clear"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 1}
+{"op": "note", "text": "Example 4 (cold): none, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 2}
+{"op": "note", "text": "Example 5 (cold): fever, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 3}
+{"op": "note", "text": "Example 6 (cold): none, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 4}
+{"op": "note", "text": "Example 7 (flu): fever, clear"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 1, "value": 1}
+{"op": "note", "text": "Example 8 (cold): fever, clear"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 2}
+{"op": "note", "text": "Example 9 (cold): none, clear"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 7}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 3}
+{"op": "note", "text": "Example 10 (cold): none, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 8}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 5}
+{"op": "note", "text": "Example 11 (flu): fever, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 2}
+{"op": "note", "text": "Example 12 (cold): fever, cough"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 9}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 1, "value": 0}
+{"op": "note", "text": "Classify: fever, cough"}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "log score for cold", "value": -0.2876820724517809}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.36363636363636365}
+{"op": "var", "name": "log score for cold", "value": -1.2992829841302607}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.6363636363636364}
+{"op": "var", "name": "log score for cold", "value": -1.7512681078733179}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 1}
+{"op": "var", "name": "log score for flu", "value": -1.3862943611198906}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.8}
+{"op": "var", "name": "log score for flu", "value": -1.6094379124341003}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.6}
+{"op": "var", "name": "log score for flu", "value": -2.120263536200091}
+{"op": "var", "name": "P(cold)", "value": 0.5912162162162162}
+{"op": "var", "name": "P(flu)", "value": 0.4087837837837837}
+{"op": "var", "name": "answer", "value": "cold"}
+{"op": "grid.mark", "id": "counts", "r": 0, "c": 0, "state": "done"}

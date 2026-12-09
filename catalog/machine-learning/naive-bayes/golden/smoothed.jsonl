@@ -1,0 +1,88 @@
+{"trace": 1, "topic": "machine-learning/naive-bayes", "input": "smoothed"}
+{"op": "grid.new", "id": "counts", "rows": 8, "cols": 2, "walls": [], "values": null, "row_labels": ["all", "offer", "bill", "hello", "known", "new", "link", "plain"], "col_labels": ["ham", "spam"]}
+{"op": "var", "name": "smoothing", "value": 1}
+{"op": "note", "text": "Count the examples: how often does each value occur with each class?"}
+{"op": "note", "text": "Example 1 (ham): hello, known, plain"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 1}
+{"op": "note", "text": "Example 2 (spam): offer, new, link"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 1, "value": 1}
+{"op": "note", "text": "Example 3 (ham): bill, known, link"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 0, "value": 1}
+{"op": "note", "text": "Example 4 (ham): hello, known, link"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 0, "value": 2}
+{"op": "note", "text": "Example 5 (spam): offer, new, plain"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 1, "value": 1}
+{"op": "note", "text": "Example 6 (ham): bill, known, plain"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 2}
+{"op": "note", "text": "Example 7 (spam): offer, known, link"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 1, "value": 2}
+{"op": "note", "text": "Example 8 (ham): hello, new, plain"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 3}
+{"op": "note", "text": "Example 9 (spam): hello, new, link"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 1, "value": 3}
+{"op": "note", "text": "Example 10 (ham): hello, known, plain"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 4}
+{"op": "note", "text": "Example 11 (spam): offer, new, link"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 1, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 1, "value": 4}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 1, "value": 0}
+{"op": "note", "text": "Classify: offer, known, plain"}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "log score for ham", "value": -0.6061358035703156}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.1111111111111111}
+{"op": "var", "name": "log score for ham", "value": -2.8033603809065353}
+{"op": "grid.get", "id": "counts", "r": 4, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.75}
+{"op": "var", "name": "log score for ham", "value": -3.091042453358316}
+{"op": "grid.get", "id": "counts", "r": 7, "c": 0}
+{"op": "var", "name": "likelihood", "value": 0.625}
+{"op": "var", "name": "log score for ham", "value": -3.5610460826040518}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 1}
+{"op": "var", "name": "log score for spam", "value": -0.7884573603642702}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.625}
+{"op": "var", "name": "log score for spam", "value": -1.2584609896100059}
+{"op": "grid.get", "id": "counts", "r": 4, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.2857142857142857}
+{"op": "var", "name": "log score for spam", "value": -2.511223958105374}
+{"op": "grid.get", "id": "counts", "r": 7, "c": 1}
+{"op": "var", "name": "likelihood", "value": 0.2857142857142857}
+{"op": "var", "name": "log score for spam", "value": -3.763986926600742}
+{"op": "var", "name": "P(ham)", "value": 0.550561797752809}
+{"op": "var", "name": "P(spam)", "value": 0.449438202247191}
+{"op": "var", "name": "answer", "value": "ham"}
+{"op": "grid.mark", "id": "counts", "r": 0, "c": 0, "state": "done"}
