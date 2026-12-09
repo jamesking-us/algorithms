@@ -1,0 +1,20 @@
+{
+  "id": "graphs/hopcroft-karp-matching",
+  "title": "Hopcroft-Karp matching",
+  "module": "F",
+  "tier": 3,
+  "summary": "Find a largest matching in a bipartite graph in phases: a breadth-first search layers the graph from every free left node, and depth-first searches then flip a whole set of shortest augmenting paths that share no node.",
+  "complexity": {"best": "O(E)", "average": "O(E · √V)", "worst": "O(E · √V)", "space": "O(V + E)"},
+  "inputs": [
+    {"id": "two-phases", "title": "A perfect matching in two phases"},
+    {"id": "undo", "title": "Two greedy choices undone by one path"},
+    {"id": "no-perfect", "title": "Three nodes that share two neighbours"},
+    {"id": "six-by-six", "title": "Six and six"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/hopcroft_karp_matching.py",
+    "cpp": "impl/cpp/topics/graphs/hopcroft_karp_matching.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/HopcroftKarpMatching.cs",
+    "java": "impl/java/src/main/java/topics/graphs/HopcroftKarpMatching.java"
+  }
+}
