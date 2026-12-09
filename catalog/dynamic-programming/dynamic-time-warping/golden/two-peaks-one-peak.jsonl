@@ -1,0 +1,130 @@
+{"trace": 1, "topic": "dynamic-programming/dynamic-time-warping", "input": "two-peaks-one-peak"}
+{"op": "plane.new", "id": "series", "x_min": 0.0, "x_max": 5.0, "y_min": 0.0, "y_max": 17.0, "x_label": "time", "y_label": null}
+{"op": "plane.add", "id": "series", "point": 0, "x": 0.0, "y": 10.0, "label": "a", "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 1, "x": 1.0, "y": 16.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 2, "x": 2.0, "y": 10.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 3, "x": 3.0, "y": 16.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 4, "x": 4.0, "y": 10.0, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "series", "name": "a", "points": [[0.0, 10.0], [1.0, 16.0], [2.0, 10.0], [3.0, 16.0], [4.0, 10.0]], "closed": false, "state": null}
+{"op": "plane.add", "id": "series", "point": 5, "x": 0.0, "y": 1.0, "label": "b", "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 6, "x": 1.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 7, "x": 2.0, "y": 7.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 8, "x": 3.0, "y": 7.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 9, "x": 4.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "series", "point": 10, "x": 5.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "series", "name": "b", "points": [[0.0, 1.0], [1.0, 1.0], [2.0, 7.0], [3.0, 7.0], [4.0, 1.0], [5.0, 1.0]], "closed": false, "state": null}
+{"op": "grid.new", "id": "cost", "rows": 5, "cols": 6, "walls": [], "values": null, "row_labels": ["1", "7", "1", "7", "1"], "col_labels": ["1", "1", "7", "7", "1", "1"]}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 0, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 1, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 2, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 3, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 4, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 5, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 0, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 1, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 2, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 3, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 4, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 0, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 5, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 0, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 1, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 2, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 3, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 4, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 1, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 2, "c": 5, "value": 0}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 0, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 1, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 2, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 3, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 4, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 2, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 3, "c": 5, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 0, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 0}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 0}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 1, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 1}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 1}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 2, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 2}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 2}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 3, "value": 12}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 3}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 3}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 4, "value": 6}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 4}
+{"op": "grid.get", "id": "cost", "r": 3, "c": 5}
+{"op": "grid.get", "id": "cost", "r": 4, "c": 4}
+{"op": "grid.set", "id": "cost", "r": 4, "c": 5, "value": 6}
+{"op": "var", "name": "distance", "value": 6}
+{"op": "grid.mark", "id": "cost", "r": 4, "c": 5, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a4-b5", "points": [[4.0, 10.0], [5.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 3, "c": 4, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a3-b4", "points": [[3.0, 16.0], [4.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 2, "c": 4, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a2-b4", "points": [[2.0, 10.0], [4.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 1, "c": 3, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a1-b3", "points": [[1.0, 16.0], [3.0, 7.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 1, "c": 2, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a1-b2", "points": [[1.0, 16.0], [2.0, 7.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 1, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a0-b1", "points": [[0.0, 10.0], [1.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "cost", "r": 0, "c": 0, "state": "path"}
+{"op": "plane.path", "id": "series", "name": "a0-b0", "points": [[0.0, 10.0], [0.0, 1.0]], "closed": false, "state": "path"}

@@ -1,0 +1,63 @@
+{"trace": 1, "topic": "dynamic-programming/job-sequencing", "input": "seven-jobs"}
+{"op": "grid.new", "id": "jobs", "rows": 7, "cols": 3, "walls": [], "values": null, "row_labels": ["F", "B", "E", "A", "C", "D", "G"], "col_labels": ["deadline", "profit", "slot"]}
+{"op": "grid.set", "id": "jobs", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "jobs", "r": 0, "c": 1, "value": 35}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 1, "value": 30}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 0, "value": 4}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 1, "value": 25}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 0, "value": 2}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 1, "value": 20}
+{"op": "grid.set", "id": "jobs", "r": 4, "c": 0, "value": 3}
+{"op": "grid.set", "id": "jobs", "r": 4, "c": 1, "value": 15}
+{"op": "grid.set", "id": "jobs", "r": 5, "c": 0, "value": 1}
+{"op": "grid.set", "id": "jobs", "r": 5, "c": 1, "value": 12}
+{"op": "grid.set", "id": "jobs", "r": 6, "c": 0, "value": 2}
+{"op": "grid.set", "id": "jobs", "r": 6, "c": 1, "value": 5}
+{"op": "grid.new", "id": "slots", "rows": 1, "cols": 4, "walls": [], "values": null, "row_labels": ["profit"], "col_labels": ["1", "2", "3", "4"]}
+{"op": "grid.get", "id": "jobs", "r": 0, "c": 0}
+{"op": "grid.get", "id": "jobs", "r": 0, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 2}
+{"op": "grid.set", "id": "slots", "r": 0, "c": 2, "value": 35}
+{"op": "grid.set", "id": "jobs", "r": 0, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "jobs", "r": 0, "c": 1, "state": "path"}
+{"op": "var", "name": "profit", "value": 35}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 0}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "grid.set", "id": "slots", "r": 0, "c": 3, "value": 30}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "jobs", "r": 1, "c": 1, "state": "path"}
+{"op": "var", "name": "profit", "value": 65}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 0}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 1}
+{"op": "grid.set", "id": "slots", "r": 0, "c": 1, "value": 25}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "jobs", "r": 2, "c": 1, "state": "path"}
+{"op": "var", "name": "profit", "value": 90}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 0}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 0}
+{"op": "grid.set", "id": "slots", "r": 0, "c": 0, "value": 20}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "jobs", "r": 3, "c": 1, "state": "path"}
+{"op": "var", "name": "profit", "value": 110}
+{"op": "grid.get", "id": "jobs", "r": 4, "c": 0}
+{"op": "grid.get", "id": "jobs", "r": 4, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "jobs", "r": 4, "c": 1, "state": "rejected"}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 0}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "jobs", "r": 5, "c": 1, "state": "rejected"}
+{"op": "grid.get", "id": "jobs", "r": 6, "c": 0}
+{"op": "grid.get", "id": "jobs", "r": 6, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 1}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "jobs", "r": 6, "c": 1, "state": "rejected"}

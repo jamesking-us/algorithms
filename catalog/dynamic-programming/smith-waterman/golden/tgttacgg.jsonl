@@ -1,0 +1,344 @@
+{"trace": 1, "topic": "dynamic-programming/smith-waterman", "input": "tgttacgg"}
+{"op": "legend", "state": "done", "name": "Match"}
+{"op": "legend", "state": "rejected", "name": "Mismatch"}
+{"op": "grid.new", "id": "score", "rows": 9, "cols": 10, "walls": [], "values": null, "row_labels": ["", "T", "G", "T", "T", "A", "C", "G", "G"], "col_labels": ["", "G", "G", "T", "T", "G", "A", "C", "T", "A"]}
+{"op": "grid.set", "id": "score", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 4, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 5, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 6, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 7, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 8, "c": 0, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 4, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 5, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 6, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 7, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 8, "value": 0}
+{"op": "grid.set", "id": "score", "r": 0, "c": 9, "value": 0}
+{"op": "var", "name": "best", "value": 0}
+{"op": "grid.get", "id": "score", "r": 0, "c": 0}
+{"op": "grid.get", "id": "score", "r": 0, "c": 1}
+{"op": "grid.get", "id": "score", "r": 1, "c": 0}
+{"op": "grid.set", "id": "score", "r": 1, "c": 1, "value": 0}
+{"op": "grid.get", "id": "score", "r": 0, "c": 1}
+{"op": "grid.get", "id": "score", "r": 0, "c": 2}
+{"op": "grid.get", "id": "score", "r": 1, "c": 1}
+{"op": "grid.set", "id": "score", "r": 1, "c": 2, "value": 0}
+{"op": "grid.get", "id": "score", "r": 0, "c": 2}
+{"op": "grid.get", "id": "score", "r": 0, "c": 3}
+{"op": "grid.get", "id": "score", "r": 1, "c": 2}
+{"op": "grid.set", "id": "score", "r": 1, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "score", "r": 1, "c": 3, "state": "target"}
+{"op": "var", "name": "best", "value": 3}
+{"op": "grid.get", "id": "score", "r": 0, "c": 3}
+{"op": "grid.get", "id": "score", "r": 0, "c": 4}
+{"op": "grid.get", "id": "score", "r": 1, "c": 3}
+{"op": "grid.set", "id": "score", "r": 1, "c": 4, "value": 3}
+{"op": "grid.get", "id": "score", "r": 0, "c": 4}
+{"op": "grid.get", "id": "score", "r": 0, "c": 5}
+{"op": "grid.get", "id": "score", "r": 1, "c": 4}
+{"op": "grid.set", "id": "score", "r": 1, "c": 5, "value": 1}
+{"op": "grid.get", "id": "score", "r": 0, "c": 5}
+{"op": "grid.get", "id": "score", "r": 0, "c": 6}
+{"op": "grid.get", "id": "score", "r": 1, "c": 5}
+{"op": "grid.set", "id": "score", "r": 1, "c": 6, "value": 0}
+{"op": "grid.get", "id": "score", "r": 0, "c": 6}
+{"op": "grid.get", "id": "score", "r": 0, "c": 7}
+{"op": "grid.get", "id": "score", "r": 1, "c": 6}
+{"op": "grid.set", "id": "score", "r": 1, "c": 7, "value": 0}
+{"op": "grid.get", "id": "score", "r": 0, "c": 7}
+{"op": "grid.get", "id": "score", "r": 0, "c": 8}
+{"op": "grid.get", "id": "score", "r": 1, "c": 7}
+{"op": "grid.set", "id": "score", "r": 1, "c": 8, "value": 3}
+{"op": "grid.get", "id": "score", "r": 0, "c": 8}
+{"op": "grid.get", "id": "score", "r": 0, "c": 9}
+{"op": "grid.get", "id": "score", "r": 1, "c": 8}
+{"op": "grid.set", "id": "score", "r": 1, "c": 9, "value": 1}
+{"op": "grid.get", "id": "score", "r": 1, "c": 0}
+{"op": "grid.get", "id": "score", "r": 1, "c": 1}
+{"op": "grid.get", "id": "score", "r": 2, "c": 0}
+{"op": "grid.set", "id": "score", "r": 2, "c": 1, "value": 3}
+{"op": "grid.get", "id": "score", "r": 1, "c": 1}
+{"op": "grid.get", "id": "score", "r": 1, "c": 2}
+{"op": "grid.get", "id": "score", "r": 2, "c": 1}
+{"op": "grid.set", "id": "score", "r": 2, "c": 2, "value": 3}
+{"op": "grid.get", "id": "score", "r": 1, "c": 2}
+{"op": "grid.get", "id": "score", "r": 1, "c": 3}
+{"op": "grid.get", "id": "score", "r": 2, "c": 2}
+{"op": "grid.set", "id": "score", "r": 2, "c": 3, "value": 1}
+{"op": "grid.get", "id": "score", "r": 1, "c": 3}
+{"op": "grid.get", "id": "score", "r": 1, "c": 4}
+{"op": "grid.get", "id": "score", "r": 2, "c": 3}
+{"op": "grid.set", "id": "score", "r": 2, "c": 4, "value": 1}
+{"op": "grid.get", "id": "score", "r": 1, "c": 4}
+{"op": "grid.get", "id": "score", "r": 1, "c": 5}
+{"op": "grid.get", "id": "score", "r": 2, "c": 4}
+{"op": "grid.set", "id": "score", "r": 2, "c": 5, "value": 6}
+{"op": "grid.mark", "id": "score", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "score", "r": 2, "c": 5, "state": "target"}
+{"op": "var", "name": "best", "value": 6}
+{"op": "grid.get", "id": "score", "r": 1, "c": 5}
+{"op": "grid.get", "id": "score", "r": 1, "c": 6}
+{"op": "grid.get", "id": "score", "r": 2, "c": 5}
+{"op": "grid.set", "id": "score", "r": 2, "c": 6, "value": 4}
+{"op": "grid.get", "id": "score", "r": 1, "c": 6}
+{"op": "grid.get", "id": "score", "r": 1, "c": 7}
+{"op": "grid.get", "id": "score", "r": 2, "c": 6}
+{"op": "grid.set", "id": "score", "r": 2, "c": 7, "value": 2}
+{"op": "grid.get", "id": "score", "r": 1, "c": 7}
+{"op": "grid.get", "id": "score", "r": 1, "c": 8}
+{"op": "grid.get", "id": "score", "r": 2, "c": 7}
+{"op": "grid.set", "id": "score", "r": 2, "c": 8, "value": 1}
+{"op": "grid.get", "id": "score", "r": 1, "c": 8}
+{"op": "grid.get", "id": "score", "r": 1, "c": 9}
+{"op": "grid.get", "id": "score", "r": 2, "c": 8}
+{"op": "grid.set", "id": "score", "r": 2, "c": 9, "value": 0}
+{"op": "grid.get", "id": "score", "r": 2, "c": 0}
+{"op": "grid.get", "id": "score", "r": 2, "c": 1}
+{"op": "grid.get", "id": "score", "r": 3, "c": 0}
+{"op": "grid.set", "id": "score", "r": 3, "c": 1, "value": 1}
+{"op": "grid.get", "id": "score", "r": 2, "c": 1}
+{"op": "grid.get", "id": "score", "r": 2, "c": 2}
+{"op": "grid.get", "id": "score", "r": 3, "c": 1}
+{"op": "grid.set", "id": "score", "r": 3, "c": 2, "value": 1}
+{"op": "grid.get", "id": "score", "r": 2, "c": 2}
+{"op": "grid.get", "id": "score", "r": 2, "c": 3}
+{"op": "grid.get", "id": "score", "r": 3, "c": 2}
+{"op": "grid.set", "id": "score", "r": 3, "c": 3, "value": 6}
+{"op": "grid.get", "id": "score", "r": 2, "c": 3}
+{"op": "grid.get", "id": "score", "r": 2, "c": 4}
+{"op": "grid.get", "id": "score", "r": 3, "c": 3}
+{"op": "grid.set", "id": "score", "r": 3, "c": 4, "value": 4}
+{"op": "grid.get", "id": "score", "r": 2, "c": 4}
+{"op": "grid.get", "id": "score", "r": 2, "c": 5}
+{"op": "grid.get", "id": "score", "r": 3, "c": 4}
+{"op": "grid.set", "id": "score", "r": 3, "c": 5, "value": 4}
+{"op": "grid.get", "id": "score", "r": 2, "c": 5}
+{"op": "grid.get", "id": "score", "r": 2, "c": 6}
+{"op": "grid.get", "id": "score", "r": 3, "c": 5}
+{"op": "grid.set", "id": "score", "r": 3, "c": 6, "value": 3}
+{"op": "grid.get", "id": "score", "r": 2, "c": 6}
+{"op": "grid.get", "id": "score", "r": 2, "c": 7}
+{"op": "grid.get", "id": "score", "r": 3, "c": 6}
+{"op": "grid.set", "id": "score", "r": 3, "c": 7, "value": 1}
+{"op": "grid.get", "id": "score", "r": 2, "c": 7}
+{"op": "grid.get", "id": "score", "r": 2, "c": 8}
+{"op": "grid.get", "id": "score", "r": 3, "c": 7}
+{"op": "grid.set", "id": "score", "r": 3, "c": 8, "value": 5}
+{"op": "grid.get", "id": "score", "r": 2, "c": 8}
+{"op": "grid.get", "id": "score", "r": 2, "c": 9}
+{"op": "grid.get", "id": "score", "r": 3, "c": 8}
+{"op": "grid.set", "id": "score", "r": 3, "c": 9, "value": 3}
+{"op": "grid.get", "id": "score", "r": 3, "c": 0}
+{"op": "grid.get", "id": "score", "r": 3, "c": 1}
+{"op": "grid.get", "id": "score", "r": 4, "c": 0}
+{"op": "grid.set", "id": "score", "r": 4, "c": 1, "value": 0}
+{"op": "grid.get", "id": "score", "r": 3, "c": 1}
+{"op": "grid.get", "id": "score", "r": 3, "c": 2}
+{"op": "grid.get", "id": "score", "r": 4, "c": 1}
+{"op": "grid.set", "id": "score", "r": 4, "c": 2, "value": 0}
+{"op": "grid.get", "id": "score", "r": 3, "c": 2}
+{"op": "grid.get", "id": "score", "r": 3, "c": 3}
+{"op": "grid.get", "id": "score", "r": 4, "c": 2}
+{"op": "grid.set", "id": "score", "r": 4, "c": 3, "value": 4}
+{"op": "grid.get", "id": "score", "r": 3, "c": 3}
+{"op": "grid.get", "id": "score", "r": 3, "c": 4}
+{"op": "grid.get", "id": "score", "r": 4, "c": 3}
+{"op": "grid.set", "id": "score", "r": 4, "c": 4, "value": 9}
+{"op": "grid.mark", "id": "score", "r": 2, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "score", "r": 4, "c": 4, "state": "target"}
+{"op": "var", "name": "best", "value": 9}
+{"op": "grid.get", "id": "score", "r": 3, "c": 4}
+{"op": "grid.get", "id": "score", "r": 3, "c": 5}
+{"op": "grid.get", "id": "score", "r": 4, "c": 4}
+{"op": "grid.set", "id": "score", "r": 4, "c": 5, "value": 7}
+{"op": "grid.get", "id": "score", "r": 3, "c": 5}
+{"op": "grid.get", "id": "score", "r": 3, "c": 6}
+{"op": "grid.get", "id": "score", "r": 4, "c": 5}
+{"op": "grid.set", "id": "score", "r": 4, "c": 6, "value": 5}
+{"op": "grid.get", "id": "score", "r": 3, "c": 6}
+{"op": "grid.get", "id": "score", "r": 3, "c": 7}
+{"op": "grid.get", "id": "score", "r": 4, "c": 6}
+{"op": "grid.set", "id": "score", "r": 4, "c": 7, "value": 3}
+{"op": "grid.get", "id": "score", "r": 3, "c": 7}
+{"op": "grid.get", "id": "score", "r": 3, "c": 8}
+{"op": "grid.get", "id": "score", "r": 4, "c": 7}
+{"op": "grid.set", "id": "score", "r": 4, "c": 8, "value": 4}
+{"op": "grid.get", "id": "score", "r": 3, "c": 8}
+{"op": "grid.get", "id": "score", "r": 3, "c": 9}
+{"op": "grid.get", "id": "score", "r": 4, "c": 8}
+{"op": "grid.set", "id": "score", "r": 4, "c": 9, "value": 2}
+{"op": "grid.get", "id": "score", "r": 4, "c": 0}
+{"op": "grid.get", "id": "score", "r": 4, "c": 1}
+{"op": "grid.get", "id": "score", "r": 5, "c": 0}
+{"op": "grid.set", "id": "score", "r": 5, "c": 1, "value": 0}
+{"op": "grid.get", "id": "score", "r": 4, "c": 1}
+{"op": "grid.get", "id": "score", "r": 4, "c": 2}
+{"op": "grid.get", "id": "score", "r": 5, "c": 1}
+{"op": "grid.set", "id": "score", "r": 5, "c": 2, "value": 0}
+{"op": "grid.get", "id": "score", "r": 4, "c": 2}
+{"op": "grid.get", "id": "score", "r": 4, "c": 3}
+{"op": "grid.get", "id": "score", "r": 5, "c": 2}
+{"op": "grid.set", "id": "score", "r": 5, "c": 3, "value": 2}
+{"op": "grid.get", "id": "score", "r": 4, "c": 3}
+{"op": "grid.get", "id": "score", "r": 4, "c": 4}
+{"op": "grid.get", "id": "score", "r": 5, "c": 3}
+{"op": "grid.set", "id": "score", "r": 5, "c": 4, "value": 7}
+{"op": "grid.get", "id": "score", "r": 4, "c": 4}
+{"op": "grid.get", "id": "score", "r": 4, "c": 5}
+{"op": "grid.get", "id": "score", "r": 5, "c": 4}
+{"op": "grid.set", "id": "score", "r": 5, "c": 5, "value": 6}
+{"op": "grid.get", "id": "score", "r": 4, "c": 5}
+{"op": "grid.get", "id": "score", "r": 4, "c": 6}
+{"op": "grid.get", "id": "score", "r": 5, "c": 5}
+{"op": "grid.set", "id": "score", "r": 5, "c": 6, "value": 10}
+{"op": "grid.mark", "id": "score", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "score", "r": 5, "c": 6, "state": "target"}
+{"op": "var", "name": "best", "value": 10}
+{"op": "grid.get", "id": "score", "r": 4, "c": 6}
+{"op": "grid.get", "id": "score", "r": 4, "c": 7}
+{"op": "grid.get", "id": "score", "r": 5, "c": 6}
+{"op": "grid.set", "id": "score", "r": 5, "c": 7, "value": 8}
+{"op": "grid.get", "id": "score", "r": 4, "c": 7}
+{"op": "grid.get", "id": "score", "r": 4, "c": 8}
+{"op": "grid.get", "id": "score", "r": 5, "c": 7}
+{"op": "grid.set", "id": "score", "r": 5, "c": 8, "value": 6}
+{"op": "grid.get", "id": "score", "r": 4, "c": 8}
+{"op": "grid.get", "id": "score", "r": 4, "c": 9}
+{"op": "grid.get", "id": "score", "r": 5, "c": 8}
+{"op": "grid.set", "id": "score", "r": 5, "c": 9, "value": 7}
+{"op": "grid.get", "id": "score", "r": 5, "c": 0}
+{"op": "grid.get", "id": "score", "r": 5, "c": 1}
+{"op": "grid.get", "id": "score", "r": 6, "c": 0}
+{"op": "grid.set", "id": "score", "r": 6, "c": 1, "value": 0}
+{"op": "grid.get", "id": "score", "r": 5, "c": 1}
+{"op": "grid.get", "id": "score", "r": 5, "c": 2}
+{"op": "grid.get", "id": "score", "r": 6, "c": 1}
+{"op": "grid.set", "id": "score", "r": 6, "c": 2, "value": 0}
+{"op": "grid.get", "id": "score", "r": 5, "c": 2}
+{"op": "grid.get", "id": "score", "r": 5, "c": 3}
+{"op": "grid.get", "id": "score", "r": 6, "c": 2}
+{"op": "grid.set", "id": "score", "r": 6, "c": 3, "value": 0}
+{"op": "grid.get", "id": "score", "r": 5, "c": 3}
+{"op": "grid.get", "id": "score", "r": 5, "c": 4}
+{"op": "grid.get", "id": "score", "r": 6, "c": 3}
+{"op": "grid.set", "id": "score", "r": 6, "c": 4, "value": 5}
+{"op": "grid.get", "id": "score", "r": 5, "c": 4}
+{"op": "grid.get", "id": "score", "r": 5, "c": 5}
+{"op": "grid.get", "id": "score", "r": 6, "c": 4}
+{"op": "grid.set", "id": "score", "r": 6, "c": 5, "value": 4}
+{"op": "grid.get", "id": "score", "r": 5, "c": 5}
+{"op": "grid.get", "id": "score", "r": 5, "c": 6}
+{"op": "grid.get", "id": "score", "r": 6, "c": 5}
+{"op": "grid.set", "id": "score", "r": 6, "c": 6, "value": 8}
+{"op": "grid.get", "id": "score", "r": 5, "c": 6}
+{"op": "grid.get", "id": "score", "r": 5, "c": 7}
+{"op": "grid.get", "id": "score", "r": 6, "c": 6}
+{"op": "grid.set", "id": "score", "r": 6, "c": 7, "value": 13}
+{"op": "grid.mark", "id": "score", "r": 5, "c": 6, "state": "idle"}
+{"op": "grid.mark", "id": "score", "r": 6, "c": 7, "state": "target"}
+{"op": "var", "name": "best", "value": 13}
+{"op": "grid.get", "id": "score", "r": 5, "c": 7}
+{"op": "grid.get", "id": "score", "r": 5, "c": 8}
+{"op": "grid.get", "id": "score", "r": 6, "c": 7}
+{"op": "grid.set", "id": "score", "r": 6, "c": 8, "value": 11}
+{"op": "grid.get", "id": "score", "r": 5, "c": 8}
+{"op": "grid.get", "id": "score", "r": 5, "c": 9}
+{"op": "grid.get", "id": "score", "r": 6, "c": 8}
+{"op": "grid.set", "id": "score", "r": 6, "c": 9, "value": 9}
+{"op": "grid.get", "id": "score", "r": 6, "c": 0}
+{"op": "grid.get", "id": "score", "r": 6, "c": 1}
+{"op": "grid.get", "id": "score", "r": 7, "c": 0}
+{"op": "grid.set", "id": "score", "r": 7, "c": 1, "value": 3}
+{"op": "grid.get", "id": "score", "r": 6, "c": 1}
+{"op": "grid.get", "id": "score", "r": 6, "c": 2}
+{"op": "grid.get", "id": "score", "r": 7, "c": 1}
+{"op": "grid.set", "id": "score", "r": 7, "c": 2, "value": 3}
+{"op": "grid.get", "id": "score", "r": 6, "c": 2}
+{"op": "grid.get", "id": "score", "r": 6, "c": 3}
+{"op": "grid.get", "id": "score", "r": 7, "c": 2}
+{"op": "grid.set", "id": "score", "r": 7, "c": 3, "value": 1}
+{"op": "grid.get", "id": "score", "r": 6, "c": 3}
+{"op": "grid.get", "id": "score", "r": 6, "c": 4}
+{"op": "grid.get", "id": "score", "r": 7, "c": 3}
+{"op": "grid.set", "id": "score", "r": 7, "c": 4, "value": 3}
+{"op": "grid.get", "id": "score", "r": 6, "c": 4}
+{"op": "grid.get", "id": "score", "r": 6, "c": 5}
+{"op": "grid.get", "id": "score", "r": 7, "c": 4}
+{"op": "grid.set", "id": "score", "r": 7, "c": 5, "value": 8}
+{"op": "grid.get", "id": "score", "r": 6, "c": 5}
+{"op": "grid.get", "id": "score", "r": 6, "c": 6}
+{"op": "grid.get", "id": "score", "r": 7, "c": 5}
+{"op": "grid.set", "id": "score", "r": 7, "c": 6, "value": 6}
+{"op": "grid.get", "id": "score", "r": 6, "c": 6}
+{"op": "grid.get", "id": "score", "r": 6, "c": 7}
+{"op": "grid.get", "id": "score", "r": 7, "c": 6}
+{"op": "grid.set", "id": "score", "r": 7, "c": 7, "value": 11}
+{"op": "grid.get", "id": "score", "r": 6, "c": 7}
+{"op": "grid.get", "id": "score", "r": 6, "c": 8}
+{"op": "grid.get", "id": "score", "r": 7, "c": 7}
+{"op": "grid.set", "id": "score", "r": 7, "c": 8, "value": 10}
+{"op": "grid.get", "id": "score", "r": 6, "c": 8}
+{"op": "grid.get", "id": "score", "r": 6, "c": 9}
+{"op": "grid.get", "id": "score", "r": 7, "c": 8}
+{"op": "grid.set", "id": "score", "r": 7, "c": 9, "value": 8}
+{"op": "grid.get", "id": "score", "r": 7, "c": 0}
+{"op": "grid.get", "id": "score", "r": 7, "c": 1}
+{"op": "grid.get", "id": "score", "r": 8, "c": 0}
+{"op": "grid.set", "id": "score", "r": 8, "c": 1, "value": 3}
+{"op": "grid.get", "id": "score", "r": 7, "c": 1}
+{"op": "grid.get", "id": "score", "r": 7, "c": 2}
+{"op": "grid.get", "id": "score", "r": 8, "c": 1}
+{"op": "grid.set", "id": "score", "r": 8, "c": 2, "value": 6}
+{"op": "grid.get", "id": "score", "r": 7, "c": 2}
+{"op": "grid.get", "id": "score", "r": 7, "c": 3}
+{"op": "grid.get", "id": "score", "r": 8, "c": 2}
+{"op": "grid.set", "id": "score", "r": 8, "c": 3, "value": 4}
+{"op": "grid.get", "id": "score", "r": 7, "c": 3}
+{"op": "grid.get", "id": "score", "r": 7, "c": 4}
+{"op": "grid.get", "id": "score", "r": 8, "c": 3}
+{"op": "grid.set", "id": "score", "r": 8, "c": 4, "value": 2}
+{"op": "grid.get", "id": "score", "r": 7, "c": 4}
+{"op": "grid.get", "id": "score", "r": 7, "c": 5}
+{"op": "grid.get", "id": "score", "r": 8, "c": 4}
+{"op": "grid.set", "id": "score", "r": 8, "c": 5, "value": 6}
+{"op": "grid.get", "id": "score", "r": 7, "c": 5}
+{"op": "grid.get", "id": "score", "r": 7, "c": 6}
+{"op": "grid.get", "id": "score", "r": 8, "c": 5}
+{"op": "grid.set", "id": "score", "r": 8, "c": 6, "value": 5}
+{"op": "grid.get", "id": "score", "r": 7, "c": 6}
+{"op": "grid.get", "id": "score", "r": 7, "c": 7}
+{"op": "grid.get", "id": "score", "r": 8, "c": 6}
+{"op": "grid.set", "id": "score", "r": 8, "c": 7, "value": 9}
+{"op": "grid.get", "id": "score", "r": 7, "c": 7}
+{"op": "grid.get", "id": "score", "r": 7, "c": 8}
+{"op": "grid.get", "id": "score", "r": 8, "c": 7}
+{"op": "grid.set", "id": "score", "r": 8, "c": 8, "value": 8}
+{"op": "grid.get", "id": "score", "r": 7, "c": 8}
+{"op": "grid.get", "id": "score", "r": 7, "c": 9}
+{"op": "grid.get", "id": "score", "r": 8, "c": 8}
+{"op": "grid.set", "id": "score", "r": 8, "c": 9, "value": 7}
+{"op": "grid.mark", "id": "score", "r": 6, "c": 7, "state": "path"}
+{"op": "grid.mark", "id": "score", "r": 5, "c": 6, "state": "path"}
+{"op": "grid.mark", "id": "score", "r": 4, "c": 5, "state": "path"}
+{"op": "grid.mark", "id": "score", "r": 4, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "score", "r": 3, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "score", "r": 2, "c": 2, "state": "path"}
+{"op": "text.new", "id": "aligned a", "text": "GTT-AC"}
+{"op": "text.new", "id": "aligned b", "text": "GTTGAC"}
+{"op": "text.align", "id": "aligned b", "under": "aligned a", "offset": 0}
+{"op": "text.mark", "id": "aligned a", "i": 0, "state": "done"}
+{"op": "text.mark", "id": "aligned b", "i": 0, "state": "done"}
+{"op": "text.mark", "id": "aligned a", "i": 1, "state": "done"}
+{"op": "text.mark", "id": "aligned b", "i": 1, "state": "done"}
+{"op": "text.mark", "id": "aligned a", "i": 2, "state": "done"}
+{"op": "text.mark", "id": "aligned b", "i": 2, "state": "done"}
+{"op": "text.mark", "id": "aligned a", "i": 4, "state": "done"}
+{"op": "text.mark", "id": "aligned b", "i": 4, "state": "done"}
+{"op": "text.mark", "id": "aligned a", "i": 5, "state": "done"}
+{"op": "text.mark", "id": "aligned b", "i": 5, "state": "done"}

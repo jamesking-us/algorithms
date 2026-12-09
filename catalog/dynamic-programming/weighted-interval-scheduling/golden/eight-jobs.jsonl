@@ -1,0 +1,149 @@
+{"trace": 1, "topic": "dynamic-programming/weighted-interval-scheduling", "input": "eight-jobs"}
+{"op": "grid.new", "id": "jobs", "rows": 9, "cols": 5, "walls": [], "values": null, "row_labels": ["none", "B", "C", "A", "E", "D", "F", "G", "H"], "col_labels": ["from", "to", "value", "p", "best"]}
+{"op": "plane.new", "id": "timeline", "x_min": 0.0, "x_max": 11.0, "y_min": 0.0, "y_max": 9.0, "x_label": "time", "y_label": null}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 2, "value": 5}
+{"op": "plane.add", "id": "timeline", "point": 0, "x": 1.0, "y": 8.0, "label": "B", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "B", "points": [[1.0, 8.0], [4.0, 8.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 1, "value": 5}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 2, "value": 1}
+{"op": "plane.add", "id": "timeline", "point": 1, "x": 3.0, "y": 7.0, "label": "C", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "C", "points": [[3.0, 7.0], [5.0, 7.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 1, "value": 6}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 2, "value": 3}
+{"op": "plane.add", "id": "timeline", "point": 2, "x": 0.0, "y": 6.0, "label": "A", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "A", "points": [[0.0, 6.0], [6.0, 6.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 4, "c": 0, "value": 4}
+{"op": "grid.set", "id": "jobs", "r": 4, "c": 1, "value": 7}
+{"op": "grid.set", "id": "jobs", "r": 4, "c": 2, "value": 2}
+{"op": "plane.add", "id": "timeline", "point": 3, "x": 4.0, "y": 5.0, "label": "E", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "E", "points": [[4.0, 5.0], [7.0, 5.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 5, "c": 0, "value": 3}
+{"op": "grid.set", "id": "jobs", "r": 5, "c": 1, "value": 8}
+{"op": "grid.set", "id": "jobs", "r": 5, "c": 2, "value": 8}
+{"op": "plane.add", "id": "timeline", "point": 4, "x": 3.0, "y": 4.0, "label": "D", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "D", "points": [[3.0, 4.0], [8.0, 4.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 6, "c": 0, "value": 5}
+{"op": "grid.set", "id": "jobs", "r": 6, "c": 1, "value": 9}
+{"op": "grid.set", "id": "jobs", "r": 6, "c": 2, "value": 4}
+{"op": "plane.add", "id": "timeline", "point": 5, "x": 5.0, "y": 3.0, "label": "F", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "F", "points": [[5.0, 3.0], [9.0, 3.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 7, "c": 0, "value": 6}
+{"op": "grid.set", "id": "jobs", "r": 7, "c": 1, "value": 10}
+{"op": "grid.set", "id": "jobs", "r": 7, "c": 2, "value": 6}
+{"op": "plane.add", "id": "timeline", "point": 6, "x": 6.0, "y": 2.0, "label": "G", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "G", "points": [[6.0, 2.0], [10.0, 2.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 8, "c": 0, "value": 8}
+{"op": "grid.set", "id": "jobs", "r": 8, "c": 1, "value": 11}
+{"op": "grid.set", "id": "jobs", "r": 8, "c": 2, "value": 3}
+{"op": "plane.add", "id": "timeline", "point": 7, "x": 8.0, "y": 1.0, "label": "H", "shape": "dot"}
+{"op": "plane.path", "id": "timeline", "name": "H", "points": [[8.0, 1.0], [11.0, 1.0]], "closed": false, "state": null}
+{"op": "grid.set", "id": "jobs", "r": 0, "c": 4, "value": 0}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "B", "points": [[1.0, 8.0], [4.0, 8.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[1.0, 0.0], [1.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 3, "value": 0}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 0, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 0, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 1, "c": 4, "value": 5}
+{"op": "plane.path", "id": "timeline", "name": "B", "points": [[1.0, 8.0], [4.0, 8.0]], "closed": false, "state": null}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "C", "points": [[3.0, 7.0], [5.0, 7.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[3.0, 0.0], [3.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 1}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 3, "value": 0}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 0, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 2, "c": 4, "value": 5}
+{"op": "plane.path", "id": "timeline", "name": "C", "points": [[3.0, 7.0], [5.0, 7.0]], "closed": false, "state": null}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "A", "points": [[0.0, 6.0], [6.0, 6.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[0.0, 0.0], [0.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 1}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 3, "value": 0}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 0, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 3, "c": 4, "value": 5}
+{"op": "plane.path", "id": "timeline", "name": "A", "points": [[0.0, 6.0], [6.0, 6.0]], "closed": false, "state": null}
+{"op": "grid.get", "id": "jobs", "r": 4, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "E", "points": [[4.0, 5.0], [7.0, 5.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[4.0, 0.0], [4.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 1}
+{"op": "grid.set", "id": "jobs", "r": 4, "c": 3, "value": 1}
+{"op": "grid.get", "id": "jobs", "r": 4, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 4, "c": 4, "value": 7}
+{"op": "plane.path", "id": "timeline", "name": "E", "points": [[4.0, 5.0], [7.0, 5.0]], "closed": false, "state": null}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "D", "points": [[3.0, 4.0], [8.0, 4.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[3.0, 0.0], [3.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 1}
+{"op": "grid.set", "id": "jobs", "r": 5, "c": 3, "value": 0}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 0, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 4, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 5, "c": 4, "value": 8}
+{"op": "plane.path", "id": "timeline", "name": "D", "points": [[3.0, 4.0], [8.0, 4.0]], "closed": false, "state": null}
+{"op": "grid.get", "id": "jobs", "r": 6, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "F", "points": [[5.0, 3.0], [9.0, 3.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[5.0, 0.0], [5.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 1, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 1}
+{"op": "grid.set", "id": "jobs", "r": 6, "c": 3, "value": 2}
+{"op": "grid.get", "id": "jobs", "r": 6, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 2, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 6, "c": 4, "value": 9}
+{"op": "plane.path", "id": "timeline", "name": "F", "points": [[5.0, 3.0], [9.0, 3.0]], "closed": false, "state": null}
+{"op": "grid.get", "id": "jobs", "r": 7, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "G", "points": [[6.0, 2.0], [10.0, 2.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[6.0, 0.0], [6.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 4, "c": 1}
+{"op": "grid.set", "id": "jobs", "r": 7, "c": 3, "value": 3}
+{"op": "grid.get", "id": "jobs", "r": 7, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 3, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 6, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 7, "c": 4, "value": 11}
+{"op": "plane.path", "id": "timeline", "name": "G", "points": [[6.0, 2.0], [10.0, 2.0]], "closed": false, "state": null}
+{"op": "grid.get", "id": "jobs", "r": 8, "c": 0}
+{"op": "plane.path", "id": "timeline", "name": "H", "points": [[8.0, 1.0], [11.0, 1.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [[8.0, 0.0], [8.0, 9.0]], "closed": false, "state": "pivot"}
+{"op": "grid.get", "id": "jobs", "r": 4, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 6, "c": 1}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 1}
+{"op": "grid.set", "id": "jobs", "r": 8, "c": 3, "value": 5}
+{"op": "grid.get", "id": "jobs", "r": 8, "c": 2}
+{"op": "grid.get", "id": "jobs", "r": 5, "c": 4}
+{"op": "grid.get", "id": "jobs", "r": 7, "c": 4}
+{"op": "grid.set", "id": "jobs", "r": 8, "c": 4, "value": 11}
+{"op": "plane.path", "id": "timeline", "name": "H", "points": [[8.0, 1.0], [11.0, 1.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "timeline", "name": "start", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "best", "value": 11}
+{"op": "grid.mark", "id": "jobs", "r": 8, "c": 4, "state": "path"}
+{"op": "plane.path", "id": "timeline", "name": "H", "points": [[8.0, 1.0], [11.0, 1.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "jobs", "r": 7, "c": 4, "state": "rejected"}
+{"op": "plane.path", "id": "timeline", "name": "G", "points": [[6.0, 2.0], [10.0, 2.0]], "closed": false, "state": "rejected"}
+{"op": "grid.mark", "id": "jobs", "r": 6, "c": 4, "state": "rejected"}
+{"op": "plane.path", "id": "timeline", "name": "F", "points": [[5.0, 3.0], [9.0, 3.0]], "closed": false, "state": "rejected"}
+{"op": "grid.mark", "id": "jobs", "r": 5, "c": 4, "state": "path"}
+{"op": "plane.path", "id": "timeline", "name": "D", "points": [[3.0, 4.0], [8.0, 4.0]], "closed": false, "state": "path"}
+{"op": "grid.mark", "id": "jobs", "r": 4, "c": 4, "state": "rejected"}
+{"op": "plane.path", "id": "timeline", "name": "E", "points": [[4.0, 5.0], [7.0, 5.0]], "closed": false, "state": "rejected"}
+{"op": "grid.mark", "id": "jobs", "r": 3, "c": 4, "state": "rejected"}
+{"op": "plane.path", "id": "timeline", "name": "A", "points": [[0.0, 6.0], [6.0, 6.0]], "closed": false, "state": "rejected"}
+{"op": "grid.mark", "id": "jobs", "r": 2, "c": 4, "state": "rejected"}
+{"op": "plane.path", "id": "timeline", "name": "C", "points": [[3.0, 7.0], [5.0, 7.0]], "closed": false, "state": "rejected"}
+{"op": "grid.mark", "id": "jobs", "r": 1, "c": 4, "state": "rejected"}
+{"op": "plane.path", "id": "timeline", "name": "B", "points": [[1.0, 8.0], [4.0, 8.0]], "closed": false, "state": "rejected"}
