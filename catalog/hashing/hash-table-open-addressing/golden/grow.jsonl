@@ -1,0 +1,39 @@
+{"trace": 1, "topic": "hashing/hash-table-open-addressing", "input": "grow"}
+{"op": "buckets.new", "id": "table", "count": 4}
+{"op": "var", "name": "hash", "value": "5 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 5, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "9 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 9, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "2 mod 4 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.put", "id": "table", "bucket": 3, "key": 2, "value": null, "label": null}
+{"op": "note", "text": "More than half used: double the buckets and rehash every key"}
+{"op": "buckets.resize", "id": "table", "count": 8}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 5, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 9, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 2, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "9 mod 8 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.remove", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.mark", "id": "table", "bucket": 1, "state": "rejected"}
+{"op": "var", "name": "hash", "value": "12 mod 8 = 4"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.put", "id": "table", "bucket": 4, "key": 12, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "7 mod 8 = 7"}
+{"op": "buckets.probe", "id": "table", "bucket": 7}
+{"op": "buckets.put", "id": "table", "bucket": 7, "key": 7, "value": null, "label": null}
+{"op": "note", "text": "More than half used: double the buckets and rehash every key"}
+{"op": "buckets.resize", "id": "table", "count": 16}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 2, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 12, "key": 12, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 5, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 7, "key": 7, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "9 mod 16 = 9"}
+{"op": "buckets.probe", "id": "table", "bucket": 9}

@@ -1,0 +1,45 @@
+{"trace": 1, "topic": "hashing/bloom-filter", "input": "false-positive"}
+{"op": "array.new", "id": "bits", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "var", "name": "hash", "value": "cat: bits 8, 6, 4"}
+{"op": "array.pointer", "id": "bits", "name": "h1", "i": 8}
+{"op": "array.pointer", "id": "bits", "name": "h2", "i": 6}
+{"op": "array.pointer", "id": "bits", "name": "h3", "i": 4}
+{"op": "array.set", "id": "bits", "i": 8, "value": 1}
+{"op": "array.set", "id": "bits", "i": 6, "value": 1}
+{"op": "array.set", "id": "bits", "i": 4, "value": 1}
+{"op": "var", "name": "hash", "value": "dog: bits 12, 8, 10"}
+{"op": "array.pointer", "id": "bits", "name": "h1", "i": 12}
+{"op": "array.pointer", "id": "bits", "name": "h2", "i": 8}
+{"op": "array.pointer", "id": "bits", "name": "h3", "i": 10}
+{"op": "array.set", "id": "bits", "i": 12, "value": 1}
+{"op": "array.set", "id": "bits", "i": 8, "value": 1}
+{"op": "array.set", "id": "bits", "i": 10, "value": 1}
+{"op": "var", "name": "hash", "value": "bee: bits 1, 5, 6"}
+{"op": "array.pointer", "id": "bits", "name": "h1", "i": 1}
+{"op": "array.pointer", "id": "bits", "name": "h2", "i": 5}
+{"op": "array.pointer", "id": "bits", "name": "h3", "i": 6}
+{"op": "array.set", "id": "bits", "i": 1, "value": 1}
+{"op": "array.set", "id": "bits", "i": 5, "value": 1}
+{"op": "array.set", "id": "bits", "i": 6, "value": 1}
+{"op": "var", "name": "hash", "value": "bee: bits 1, 5, 6"}
+{"op": "array.pointer", "id": "bits", "name": "h1", "i": 1}
+{"op": "array.pointer", "id": "bits", "name": "h2", "i": 5}
+{"op": "array.pointer", "id": "bits", "name": "h3", "i": 6}
+{"op": "array.get", "id": "bits", "i": 1}
+{"op": "array.get", "id": "bits", "i": 5}
+{"op": "array.get", "id": "bits", "i": 6}
+{"op": "note", "text": "bee: probably added, because all three bits are 1"}
+{"op": "var", "name": "hash", "value": "owl: bits 7, 2, 10"}
+{"op": "array.pointer", "id": "bits", "name": "h1", "i": 7}
+{"op": "array.pointer", "id": "bits", "name": "h2", "i": 2}
+{"op": "array.pointer", "id": "bits", "name": "h3", "i": 10}
+{"op": "array.get", "id": "bits", "i": 7}
+{"op": "note", "text": "owl: definitely not added, because bit 7 is 0"}
+{"op": "var", "name": "hash", "value": "rat: bits 6, 1, 12"}
+{"op": "array.pointer", "id": "bits", "name": "h1", "i": 6}
+{"op": "array.pointer", "id": "bits", "name": "h2", "i": 1}
+{"op": "array.pointer", "id": "bits", "name": "h3", "i": 12}
+{"op": "array.get", "id": "bits", "i": 6}
+{"op": "array.get", "id": "bits", "i": 1}
+{"op": "array.get", "id": "bits", "i": 12}
+{"op": "note", "text": "rat: probably added, because all three bits are 1"}

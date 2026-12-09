@@ -94,3 +94,14 @@ def static_array_operations(prng: Prng) -> dict:
         index = prng.next_int(capacity + 2) - 1
         operations.append([name, index, prng.next_int(20)] if name == "insert" else [name, index])
     return {"capacity": capacity, "values": values, "operations": operations}
+
+@generator("linear/lru-cache")
+def cache_operations(prng: Prng) -> dict:
+    """Gets and puts on a few keys in a small cache, so hits, updates, collisions and evictions occur."""
+    operations = []
+    for _ in range(prng.next_int(20)):
+        if prng.next_int(3) == 0:
+            operations.append(["get", prng.next_int(8)])
+        else:
+            operations.append(["put", prng.next_int(8), prng.next_int(100)])
+    return {"capacity": 1 + prng.next_int(4), "buckets": 1 + prng.next_int(6), "operations": operations}

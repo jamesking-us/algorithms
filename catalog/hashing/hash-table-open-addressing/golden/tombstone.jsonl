@@ -1,0 +1,49 @@
+{"trace": 1, "topic": "hashing/hash-table-open-addressing", "input": "tombstone"}
+{"op": "buckets.new", "id": "table", "count": 10}
+{"op": "var", "name": "hash", "value": "12 mod 10 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 12, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "22 mod 10 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.put", "id": "table", "bucket": 3, "key": 22, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "32 mod 10 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.read", "id": "table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.put", "id": "table", "bucket": 4, "key": 32, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "22 mod 10 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.read", "id": "table", "bucket": 3, "i": 0}
+{"op": "buckets.remove", "id": "table", "bucket": 3, "i": 0}
+{"op": "buckets.mark", "id": "table", "bucket": 3, "state": "rejected"}
+{"op": "var", "name": "hash", "value": "32 mod 10 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "note", "text": "A tombstone: a key was removed here, so the search goes on"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "var", "name": "hash", "value": "42 mod 10 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "note", "text": "A tombstone: a key was removed here, so the search goes on"}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.mark", "id": "table", "bucket": 3, "state": "idle"}
+{"op": "buckets.put", "id": "table", "bucket": 3, "key": 42, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "22 mod 10 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "buckets.read", "id": "table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
