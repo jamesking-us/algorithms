@@ -36,7 +36,7 @@ const STATES = {
   path: '#D55E00',
   tree: '#56B4E9',
   pivot: '#CC79A7',
-  target: '#CC79A7',
+  target: '#A98BFF',
   rejected: '#4a5060',
 };
 
@@ -83,7 +83,7 @@ export const THEMES: Record<Theme['name'], Theme> = {
     point: '#2b3350',
     groups: GROUPS,
     ramp: ['#f4f7fc', '#d6e2f3', '#a9c5e6', '#79a5d6', '#4d82bf'],
-    states: { ...STATES, frontier: '#d9c400', rejected: '#c3c8d2' },
+    states: { ...STATES, frontier: '#d9c400', rejected: '#c3c8d2', target: '#7a5cd6' },
     focus: { ...FOCUS, inspect: '#111111' },
     bloom: 0,
   },
