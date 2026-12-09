@@ -17,3 +17,80 @@ def list_operations(prng: Prng) -> dict:
         else:
             operations.append([name, prng.next_int(8)])
     return {"operations": operations}
+
+
+@generator("linear/doubly-linked-list")
+def doubly_linked_list_operations(prng: Prng) -> dict:
+    """Pushes, pops and edits on small values, so inserts and removals often hit and the list empties."""
+    names = ["push_back", "push_back", "push_front", "pop_front", "pop_back", "insert_after", "remove"]
+    operations = []
+    for _ in range(prng.next_int(14)):
+        name = names[prng.next_int(len(names))]
+        if name in ("pop_front", "pop_back"):
+            operations.append([name])
+        elif name == "insert_after":
+            operations.append([name, prng.next_int(8), prng.next_int(8)])
+        else:
+            operations.append([name, prng.next_int(8)])
+    return {"operations": operations}
+
+
+@generator("linear/queue")
+def queue_operations(prng: Prng) -> dict:
+    """Enqueues slightly ahead of dequeues, so the queue grows but still runs empty now and then."""
+    names = ["enqueue", "enqueue", "enqueue", "dequeue", "dequeue", "peek"]
+    operations = []
+    for _ in range(prng.next_int(14)):
+        name = names[prng.next_int(len(names))]
+        operations.append([name, prng.next_int(20)] if name == "enqueue" else [name])
+    return {"operations": operations}
+
+
+@generator("linear/stack")
+def stack_operations(prng: Prng) -> dict:
+    """A small capacity, so pushes are often refused, and enough pops to run it empty."""
+    capacity = 1 + prng.next_int(4)
+    names = ["push", "push", "push", "pop", "pop", "peek"]
+    operations = []
+    for _ in range(prng.next_int(16)):
+        name = names[prng.next_int(len(names))]
+        operations.append([name, prng.next_int(20)] if name == "push" else [name])
+    return {"capacity": capacity, "operations": operations}
+
+
+@generator("linear/circular-buffer")
+def circular_buffer_operations(prng: Prng) -> dict:
+    """A small ring and enough operations to wrap around it, fill it and drain it."""
+    capacity = 1 + prng.next_int(4)
+    names = ["enqueue", "enqueue", "enqueue", "dequeue", "dequeue"]
+    operations = []
+    for _ in range(prng.next_int(18)):
+        name = names[prng.next_int(len(names))]
+        operations.append([name, prng.next_int(20)] if name == "enqueue" else [name])
+    return {"capacity": capacity, "operations": operations}
+
+
+@generator("linear/deque")
+def deque_operations(prng: Prng) -> dict:
+    """Pushes and pops at both ends of a small ring, so both ends wrap and it fills and drains."""
+    capacity = 1 + prng.next_int(4)
+    names = ["push_front", "push_back", "push_front", "push_back", "pop_front", "pop_back", "pop_back"]
+    operations = []
+    for _ in range(prng.next_int(18)):
+        name = names[prng.next_int(len(names))]
+        operations.append([name, prng.next_int(20)] if name.startswith("push") else [name])
+    return {"capacity": capacity, "operations": operations}
+
+
+@generator("linear/static-array")
+def static_array_operations(prng: Prng) -> dict:
+    """A partly filled small array; indices run from -1 to the capacity, so some are out of range."""
+    capacity = 1 + prng.next_int(6)
+    values = [prng.next_int(20) for _ in range(prng.next_int(capacity + 1))]
+    names = ["get", "insert", "insert", "remove"]
+    operations = []
+    for _ in range(prng.next_int(10)):
+        name = names[prng.next_int(len(names))]
+        index = prng.next_int(capacity + 2) - 1
+        operations.append([name, index, prng.next_int(20)] if name == "insert" else [name, index])
+    return {"capacity": capacity, "values": values, "operations": operations}
