@@ -1,0 +1,126 @@
+{"trace": 1, "topic": "graphs/two-sat", "input": "forced-values"}
+{"op": "var", "name": "formula", "value": "(¬x1 ∨ x2) ∧ (¬x2 ∨ x3) ∧ (¬x3 ∨ ¬x1) ∧ (x1 ∨ x4) ∧ (¬x4 ∨ x3)"}
+{"op": "graph.new", "id": "g", "directed": true, "nodes": [{"label": "x1", "x": 0.1, "y": 0.18}, {"label": "¬x1", "x": 0.1, "y": 0.82}, {"label": "x2", "x": 0.37, "y": 0.18}, {"label": "¬x2", "x": 0.37, "y": 0.82}, {"label": "x3", "x": 0.63, "y": 0.18}, {"label": "¬x3", "x": 0.63, "y": 0.82}, {"label": "x4", "x": 0.9, "y": 0.18}, {"label": "¬x4", "x": 0.9, "y": 0.82}], "edges": [[0, 2, 1], [3, 1, 1], [2, 4, 1], [5, 3, 1], [4, 1, 1], [0, 5, 1], [1, 6, 1], [7, 0, 1], [6, 4, 1], [5, 7, 1]]}
+{"op": "seq.new", "id": "finished", "kind": "stack", "of": "g"}
+{"op": "var", "name": "pass", "value": 1}
+{"op": "call", "name": "explore", "args": {"node": "x1"}}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "call", "name": "explore", "args": {"node": "x2"}}
+{"op": "graph.node", "id": "g", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 4}
+{"op": "call", "name": "explore", "args": {"node": "x3"}}
+{"op": "graph.node", "id": "g", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 1}
+{"op": "call", "name": "explore", "args": {"node": "¬x1"}}
+{"op": "graph.node", "id": "g", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 6}
+{"op": "call", "name": "explore", "args": {"node": "x4"}}
+{"op": "graph.node", "id": "g", "node": 6, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 4}
+{"op": "graph.node", "id": "g", "node": 6, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 6}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 1}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 4}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 2}
+{"op": "return"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 5}
+{"op": "call", "name": "explore", "args": {"node": "¬x3"}}
+{"op": "graph.node", "id": "g", "node": 5, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 3}
+{"op": "call", "name": "explore", "args": {"node": "¬x2"}}
+{"op": "graph.node", "id": "g", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 1}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 3}
+{"op": "return"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 7}
+{"op": "call", "name": "explore", "args": {"node": "¬x4"}}
+{"op": "graph.node", "id": "g", "node": 7, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 0}
+{"op": "graph.node", "id": "g", "node": 7, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 7}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 5}
+{"op": "return"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "seq.push_back", "id": "finished", "value": 0}
+{"op": "return"}
+{"op": "var", "name": "pass", "value": 2}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "var", "name": "components", "value": 1}
+{"op": "call", "name": "collect", "args": {"node": "x1"}}
+{"op": "graph.value", "id": "g", "node": 0, "value": 1}
+{"op": "graph.node", "id": "g", "node": 0, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 0}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 0, "state": "tree"}
+{"op": "call", "name": "collect", "args": {"node": "¬x4"}}
+{"op": "graph.value", "id": "g", "node": 7, "value": 1}
+{"op": "graph.node", "id": "g", "node": 7, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 7}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 7, "state": "tree"}
+{"op": "call", "name": "collect", "args": {"node": "¬x3"}}
+{"op": "graph.value", "id": "g", "node": 5, "value": 1}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 5}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "var", "name": "components", "value": 2}
+{"op": "call", "name": "collect", "args": {"node": "¬x2"}}
+{"op": "graph.value", "id": "g", "node": 3, "value": 2}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 3}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "var", "name": "components", "value": 3}
+{"op": "call", "name": "collect", "args": {"node": "x2"}}
+{"op": "graph.value", "id": "g", "node": 2, "value": 3}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 2}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "var", "name": "components", "value": 4}
+{"op": "call", "name": "collect", "args": {"node": "x3"}}
+{"op": "graph.value", "id": "g", "node": 4, "value": 4}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 4}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 4, "state": "tree"}
+{"op": "call", "name": "collect", "args": {"node": "x4"}}
+{"op": "graph.value", "id": "g", "node": 6, "value": 4}
+{"op": "graph.node", "id": "g", "node": 6, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 6, "state": "tree"}
+{"op": "call", "name": "collect", "args": {"node": "¬x1"}}
+{"op": "graph.value", "id": "g", "node": 1, "value": 4}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 1}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "seq.pop_back", "id": "finished"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "rejected"}
+{"op": "var", "name": "x1", "value": "false"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "rejected"}
+{"op": "var", "name": "x2", "value": "true"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "rejected"}
+{"op": "var", "name": "x3", "value": "true"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "rejected"}
+{"op": "var", "name": "x4", "value": "true"}

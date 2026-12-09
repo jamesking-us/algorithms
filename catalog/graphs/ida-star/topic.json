@@ -1,0 +1,20 @@
+{
+  "id": "graphs/ida-star",
+  "title": "IDA*",
+  "module": "F",
+  "tier": 3,
+  "summary": "Find a cheapest route with the memory of depth-first search, by searching depth-first up to a bound on cost so far plus estimated cost to go, and raising the bound to the smallest value that went over it.",
+  "complexity": {"best": "O(d)", "average": "depends on the estimate", "worst": "O(b^d) per round", "space": "O(d)"},
+  "inputs": [
+    {"id": "rough-estimate", "title": "An estimate below the true cost"},
+    {"id": "exact-estimate", "title": "A perfect estimate"},
+    {"id": "no-estimate", "title": "No estimate at all"},
+    {"id": "estimate-too-high", "title": "An estimate that is sometimes too high"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/ida_star.py",
+    "cpp": "impl/cpp/topics/graphs/ida_star.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/IdaStar.cs",
+    "java": "impl/java/src/main/java/topics/graphs/IdaStar.java"
+  }
+}
