@@ -1,0 +1,124 @@
+{"trace": 1, "topic": "mathematics/bisection-method", "input": "three-roots"}
+{"op": "legend", "state": "frontier", "name": "Bracket"}
+{"op": "plane.new", "id": "curve", "x_min": -3.25, "x_max": 3.25, "y_min": -16.0, "y_max": 19.0, "x_label": "x", "y_label": "f(x)"}
+{"op": "plane.path", "id": "curve", "name": "curve", "points": [[-3.25, -22.265625], [-3.1145833333333335, -18.591022632740167], [-2.9791666666666665, -15.259105541087958], [-2.84375, -12.254974365234375], [-2.7083333333333335, -9.563729745370374], [-2.5729166666666665, -7.170472321686919], [-2.4375, -5.060302734375], [-2.3020833333333335, -3.21832162362558], [-2.166666666666667, -1.6296296296296324], [-2.03125, -0.279327392578125], [-1.8958333333333333, 0.8474844473379631], [-1.7604166666666667, 1.7657052499276613], [-1.625, 2.490234375], [-1.4895833333333333, 3.0359711823640048], [-1.3541666666666667, 3.4178150318287033], [-1.21875, 3.650665283203125], [-1.0833333333333335, 3.7494212962962963], [-0.9479166666666665, 3.7289824309172452], [-0.8125, 3.604248046875], [-0.6770833333333335, 3.3901175039785882], [-0.5416666666666665, 3.1014901620370368], [-0.40625, 2.753265380859375], [-0.2708333333333335, 2.36034252025463], [-0.13541666666666652, 1.9376209400318283], [0.0, 1.5], [0.13541666666666652, 1.0623790599681717], [0.2708333333333335, 0.6396574797453699], [0.40625, 0.246734619140625], [0.5416666666666665, -0.10149016203703676], [0.6770833333333335, -0.39011750397858824], [0.8125, -0.604248046875], [0.947916666666667, -0.7289824309172452], [1.083333333333333, -0.7494212962962963], [1.21875, -0.650665283203125], [1.354166666666667, -0.41781503182870305], [1.489583333333333, -0.03597118236400543], [1.625, 0.509765625], [1.760416666666667, 1.23429475007234], [1.895833333333333, 2.152515552662035], [2.03125, 3.279327392578125], [2.166666666666667, 4.629629629629632], [2.302083333333333, 6.218321623625575], [2.4375, 8.060302734375], [2.572916666666667, 10.170472321686926], [2.708333333333333, 12.563729745370365], [2.84375, 15.254974365234375], [2.979166666666667, 18.259105541087973], [3.114583333333333, 21.591022632740156], [3.25, 25.265625]], "closed": false, "state": null}
+{"op": "plane.path", "id": "curve", "name": "axis", "points": [[-3.25, 0.0], [3.25, 0.0]], "closed": false, "state": null}
+{"op": "plot.new", "id": "error", "series": ["error bound"], "x_label": "step", "y_label": "log10 error bound"}
+{"op": "plane.add", "id": "curve", "point": 0, "x": -3.0, "y": -15.75, "label": "a", "shape": "dot"}
+{"op": "plane.add", "id": "curve", "point": 1, "x": 3.0, "y": 18.75, "label": "b", "shape": "dot"}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-3.0, 0.0], [3.0, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "curve", "point": 2, "x": 0.0, "y": 1.5, "label": "m", "shape": "diamond"}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 1, "y": 0.47712125471966244}
+{"op": "var", "name": "m", "value": 0.0}
+{"op": "var", "name": "f(m)", "value": 1.5}
+{"op": "var", "name": "error bound", "value": 3.0}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[0.0, 0.0], [3.0, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 1, "x": 0.0, "y": 1.5}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-3.0, 0.0], [0.0, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -1.5, "y": 3.0}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 2, "y": 0.17609125905568124}
+{"op": "var", "name": "m", "value": -1.5}
+{"op": "var", "name": "f(m)", "value": 3.0}
+{"op": "var", "name": "error bound", "value": 1.5}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-1.5, 0.0], [0.0, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 1, "x": -1.5, "y": 3.0}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-3.0, 0.0], [-1.5, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -2.25, "y": -2.578125}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 3, "y": -0.12493873660829993}
+{"op": "var", "name": "m", "value": -2.25}
+{"op": "var", "name": "f(m)", "value": -2.578125}
+{"op": "var", "name": "error bound", "value": 0.75}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-3.0, 0.0], [-2.25, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 0, "x": -2.25, "y": -2.578125}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.25, 0.0], [-1.5, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -1.875, "y": 1.001953125}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 4, "y": -0.4259687322722811}
+{"op": "var", "name": "m", "value": -1.875}
+{"op": "var", "name": "f(m)", "value": 1.001953125}
+{"op": "var", "name": "error bound", "value": 0.375}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-1.875, 0.0], [-1.5, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 1, "x": -1.875, "y": 1.001953125}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.25, 0.0], [-1.875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -2.0625, "y": -0.570556640625}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 5, "y": -0.7269987279362623}
+{"op": "var", "name": "m", "value": -2.0625}
+{"op": "var", "name": "f(m)", "value": -0.570556640625}
+{"op": "var", "name": "error bound", "value": 0.1875}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-2.25, 0.0], [-2.0625, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 0, "x": -2.0625, "y": -0.570556640625}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.0625, 0.0], [-1.875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -1.96875, "y": 0.267608642578125}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 6, "y": -1.0280287236002434}
+{"op": "var", "name": "m", "value": -1.96875}
+{"op": "var", "name": "f(m)", "value": 0.267608642578125}
+{"op": "var", "name": "error bound", "value": 0.09375}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-1.96875, 0.0], [-1.875, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 1, "x": -1.96875, "y": 0.267608642578125}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.0625, 0.0], [-1.96875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -2.015625, "y": -0.13818740844726562}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 7, "y": -1.3290587192642247}
+{"op": "var", "name": "m", "value": -2.015625}
+{"op": "var", "name": "f(m)", "value": -0.13818740844726562}
+{"op": "var", "name": "error bound", "value": 0.046875}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-2.0625, 0.0], [-2.015625, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 0, "x": -2.015625, "y": -0.13818740844726562}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.015625, 0.0], [-1.96875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -1.9921875, "y": 0.0679936408996582}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 8, "y": -1.6300887149282057}
+{"op": "var", "name": "m", "value": -1.9921875}
+{"op": "var", "name": "f(m)", "value": 0.0679936408996582}
+{"op": "var", "name": "error bound", "value": 0.0234375}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-1.9921875, 0.0], [-1.96875, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 1, "x": -1.9921875, "y": 0.0679936408996582}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.015625, 0.0], [-1.9921875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -2.00390625, "y": -0.034271299839019775}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 9, "y": -1.9311187105921872}
+{"op": "var", "name": "m", "value": -2.00390625}
+{"op": "var", "name": "f(m)", "value": -0.034271299839019775}
+{"op": "var", "name": "error bound", "value": 0.01171875}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-2.015625, 0.0], [-2.00390625, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 0, "x": -2.00390625, "y": -0.034271299839019775}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.00390625, 0.0], [-1.9921875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -1.998046875, "y": 0.017066963016986847}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 10, "y": -2.232148706256168}
+{"op": "var", "name": "m", "value": -1.998046875}
+{"op": "var", "name": "f(m)", "value": 0.017066963016986847}
+{"op": "var", "name": "error bound", "value": 0.005859375}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-1.998046875, 0.0], [-1.9921875, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 1, "x": -1.998046875, "y": 0.017066963016986847}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.00390625, 0.0], [-1.998046875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -2.0009765625, "y": -0.008550644852221012}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 11, "y": -2.533178701920149}
+{"op": "var", "name": "m", "value": -2.0009765625}
+{"op": "var", "name": "f(m)", "value": -0.008550644852221012}
+{"op": "var", "name": "error bound", "value": 0.0029296875}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-2.00390625, 0.0], [-2.0009765625, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 0, "x": -2.0009765625, "y": -0.008550644852221012}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.0009765625, 0.0], [-1.998046875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -1.99951171875, "y": 0.0042710305424407125}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 12, "y": -2.8342086975841303}
+{"op": "var", "name": "m", "value": -1.99951171875}
+{"op": "var", "name": "f(m)", "value": 0.0042710305424407125}
+{"op": "var", "name": "error bound", "value": 0.00146484375}
+{"op": "plane.path", "id": "curve", "name": "dropped half", "points": [[-1.99951171875, 0.0], [-1.998046875, 0.0]], "closed": false, "state": "rejected"}
+{"op": "plane.move", "id": "curve", "point": 1, "x": -1.99951171875, "y": 0.0042710305424407125}
+{"op": "plane.path", "id": "curve", "name": "bracket", "points": [[-2.0009765625, 0.0], [-1.99951171875, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.move", "id": "curve", "point": 2, "x": -2.000244140625, "y": -0.0021365881111705676}
+{"op": "plane.probe", "id": "curve", "point": 2}
+{"op": "plot.add", "id": "error", "series": "error bound", "x": 13, "y": -3.1352386932481116}
+{"op": "var", "name": "m", "value": -2.000244140625}
+{"op": "var", "name": "f(m)", "value": -0.0021365881111705676}
+{"op": "var", "name": "error bound", "value": 0.000732421875}
+{"op": "plane.mark", "id": "curve", "points": [2], "state": "path"}

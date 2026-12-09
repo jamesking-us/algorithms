@@ -1,0 +1,94 @@
+{"trace": 1, "topic": "mathematics/lu-decomposition", "input": "row-swaps"}
+{"op": "grid.new", "id": "U", "rows": 3, "cols": 3, "walls": [], "values": [[2, 1, 1], [4, -6, 0], [-2, 7, 2]], "row_labels": ["1", "2", "3"], "col_labels": ["1", "2", "3"]}
+{"op": "grid.new", "id": "L", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["1", "2", "3"], "col_labels": ["1", "2", "3"]}
+{"op": "array.new", "id": "order", "values": [1, 2, 3]}
+{"op": "grid.new", "id": "vectors", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["1", "2", "3"], "col_labels": ["b", "Pb", "y", "x"]}
+{"op": "grid.set", "id": "vectors", "r": 0, "c": 0, "value": 5.0}
+{"op": "grid.set", "id": "vectors", "r": 1, "c": 0, "value": -2.0}
+{"op": "grid.set", "id": "vectors", "r": 2, "c": 0, "value": 9.0}
+{"op": "grid.set", "id": "L", "r": 0, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "L", "r": 1, "c": 1, "value": 1.0}
+{"op": "grid.set", "id": "L", "r": 2, "c": 2, "value": 1.0}
+{"op": "grid.get", "id": "U", "r": 0, "c": 0}
+{"op": "grid.get", "id": "U", "r": 1, "c": 0}
+{"op": "grid.get", "id": "U", "r": 2, "c": 0}
+{"op": "note", "text": "Swap rows 1 and 2, in U and in the part of L already filled"}
+{"op": "grid.set", "id": "U", "r": 0, "c": 0, "value": 4.0}
+{"op": "grid.set", "id": "U", "r": 1, "c": 0, "value": 2.0}
+{"op": "grid.set", "id": "U", "r": 0, "c": 1, "value": -6.0}
+{"op": "grid.set", "id": "U", "r": 1, "c": 1, "value": 1.0}
+{"op": "grid.set", "id": "U", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "U", "r": 1, "c": 2, "value": 1.0}
+{"op": "array.swap", "id": "order", "i": 0, "j": 1}
+{"op": "grid.mark", "id": "U", "r": 0, "c": 0, "state": "pivot"}
+{"op": "grid.get", "id": "U", "r": 1, "c": 0}
+{"op": "grid.set", "id": "L", "r": 1, "c": 0, "value": 0.5}
+{"op": "grid.get", "id": "U", "r": 0, "c": 1}
+{"op": "grid.get", "id": "U", "r": 1, "c": 1}
+{"op": "grid.set", "id": "U", "r": 1, "c": 1, "value": 4.0}
+{"op": "grid.get", "id": "U", "r": 0, "c": 2}
+{"op": "grid.get", "id": "U", "r": 1, "c": 2}
+{"op": "grid.set", "id": "U", "r": 1, "c": 2, "value": 1.0}
+{"op": "grid.set", "id": "U", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.get", "id": "U", "r": 2, "c": 0}
+{"op": "grid.set", "id": "L", "r": 2, "c": 0, "value": -0.5}
+{"op": "grid.get", "id": "U", "r": 0, "c": 1}
+{"op": "grid.get", "id": "U", "r": 2, "c": 1}
+{"op": "grid.set", "id": "U", "r": 2, "c": 1, "value": 4.0}
+{"op": "grid.get", "id": "U", "r": 0, "c": 2}
+{"op": "grid.get", "id": "U", "r": 2, "c": 2}
+{"op": "grid.set", "id": "U", "r": 2, "c": 2, "value": 2.0}
+{"op": "grid.set", "id": "U", "r": 2, "c": 0, "value": 0.0}
+{"op": "grid.mark", "id": "U", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "U", "r": 1, "c": 1}
+{"op": "grid.get", "id": "U", "r": 2, "c": 1}
+{"op": "grid.mark", "id": "U", "r": 1, "c": 1, "state": "pivot"}
+{"op": "grid.get", "id": "U", "r": 2, "c": 1}
+{"op": "grid.set", "id": "L", "r": 2, "c": 1, "value": 1.0}
+{"op": "grid.get", "id": "U", "r": 1, "c": 2}
+{"op": "grid.get", "id": "U", "r": 2, "c": 2}
+{"op": "grid.set", "id": "U", "r": 2, "c": 2, "value": 1.0}
+{"op": "grid.set", "id": "U", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "U", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.get", "id": "U", "r": 2, "c": 2}
+{"op": "grid.mark", "id": "U", "r": 2, "c": 2, "state": "pivot"}
+{"op": "grid.mark", "id": "U", "r": 2, "c": 2, "state": "done"}
+{"op": "array.get", "id": "order", "i": 0}
+{"op": "grid.get", "id": "vectors", "r": 1, "c": 0}
+{"op": "grid.set", "id": "vectors", "r": 0, "c": 1, "value": -2.0}
+{"op": "array.get", "id": "order", "i": 1}
+{"op": "grid.get", "id": "vectors", "r": 0, "c": 0}
+{"op": "grid.set", "id": "vectors", "r": 1, "c": 1, "value": 5.0}
+{"op": "array.get", "id": "order", "i": 2}
+{"op": "grid.get", "id": "vectors", "r": 2, "c": 0}
+{"op": "grid.set", "id": "vectors", "r": 2, "c": 1, "value": 9.0}
+{"op": "grid.get", "id": "vectors", "r": 0, "c": 1}
+{"op": "grid.set", "id": "vectors", "r": 0, "c": 2, "value": -2.0}
+{"op": "grid.get", "id": "vectors", "r": 1, "c": 1}
+{"op": "grid.get", "id": "L", "r": 1, "c": 0}
+{"op": "grid.get", "id": "vectors", "r": 0, "c": 2}
+{"op": "grid.set", "id": "vectors", "r": 1, "c": 2, "value": 6.0}
+{"op": "grid.get", "id": "vectors", "r": 2, "c": 1}
+{"op": "grid.get", "id": "L", "r": 2, "c": 0}
+{"op": "grid.get", "id": "vectors", "r": 0, "c": 2}
+{"op": "grid.get", "id": "L", "r": 2, "c": 1}
+{"op": "grid.get", "id": "vectors", "r": 1, "c": 2}
+{"op": "grid.set", "id": "vectors", "r": 2, "c": 2, "value": 2.0}
+{"op": "grid.get", "id": "vectors", "r": 2, "c": 2}
+{"op": "grid.get", "id": "U", "r": 2, "c": 2}
+{"op": "grid.set", "id": "vectors", "r": 2, "c": 3, "value": 2.0}
+{"op": "grid.mark", "id": "vectors", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.get", "id": "vectors", "r": 1, "c": 2}
+{"op": "grid.get", "id": "U", "r": 1, "c": 2}
+{"op": "grid.get", "id": "vectors", "r": 2, "c": 3}
+{"op": "grid.get", "id": "U", "r": 1, "c": 1}
+{"op": "grid.set", "id": "vectors", "r": 1, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "vectors", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.get", "id": "vectors", "r": 0, "c": 2}
+{"op": "grid.get", "id": "U", "r": 0, "c": 1}
+{"op": "grid.get", "id": "vectors", "r": 1, "c": 3}
+{"op": "grid.get", "id": "U", "r": 0, "c": 2}
+{"op": "grid.get", "id": "vectors", "r": 2, "c": 3}
+{"op": "grid.get", "id": "U", "r": 0, "c": 0}
+{"op": "grid.set", "id": "vectors", "r": 0, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "vectors", "r": 0, "c": 3, "state": "done"}

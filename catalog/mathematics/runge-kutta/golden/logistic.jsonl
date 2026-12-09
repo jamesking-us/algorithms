@@ -1,0 +1,109 @@
+{"trace": 1, "topic": "mathematics/runge-kutta", "input": "logistic"}
+{"op": "legend", "state": "rejected", "name": "Euler"}
+{"op": "legend", "state": "path", "name": "RK4"}
+{"op": "legend", "state": "active", "name": "RK4's four slopes"}
+{"op": "plane.new", "id": "solution", "x_min": -0.1, "x_max": 4.1, "y_min": -0.1, "y_max": 1.25, "x_label": "t", "y_label": "y"}
+{"op": "plane.path", "id": "solution", "name": "exact solution", "points": [[0.0, 0.05], [0.0625, 0.056282724766489114], [0.125, 0.06330229775946589], [0.1875, 0.07113136276255726], [0.25, 0.07984616815180759], [0.3125, 0.08952577812448329], [0.375, 0.100250983328467], [0.4375, 0.11210286807192169], [0.5, 0.12516099799833535], [0.5625, 0.13950120463010612], [0.625, 0.15519296277800054], [0.6875, 0.17229638439724512], [0.75, 0.19085888825601172], [0.8125, 0.2109116478676764], [0.875, 0.23246596809988726], [0.9375, 0.2555097894618739], [1.0, 0.2800045621650739], [1.0625, 0.30588276201885206], [1.125, 0.33304632880825347], [1.1875, 0.36136628755580974], [1.25, 0.3906837591648695], [1.3125, 0.4208124790088035], [1.375, 0.45154282551285857], [1.4375, 0.4826472272406853], [1.5, 0.5138866830116855], [1.5625, 0.5450180141150492], [1.625, 0.575801388533184], [1.6875, 0.6060076270662358], [1.75, 0.6354248253462379], [1.8125, 0.6638638999371594], [1.875, 0.6911627789644433], [1.9375, 0.7171890905948124], [2.0, 0.7418413371607367], [2.0625, 0.7650486618083627], [2.125, 0.7867694060370256], [2.1875, 0.806988714260216], [2.25, 0.8257154653278878], [2.3125, 0.8429788052294107], [2.375, 0.8588245271968454], [2.4375, 0.8733115033942435], [2.5, 0.886508324065742], [2.5625, 0.8984902517392543], [2.625, 0.9093365543045362], [2.6875, 0.919128244119925], [2.75, 0.9279462218018794], [2.8125, 0.9358698029058591], [2.875, 0.9429755924619602], [2.9375, 0.9493366650448638], [3.0, 0.955022005382484], [3.0625, 0.9600961651562653], [3.125, 0.9646190945034984], [3.1875, 0.968646110896637], [3.25, 0.9722279728607482], [3.3125, 0.9754110309076923], [3.375, 0.9782374327874283], [3.4375, 0.9807453644845072], [3.5, 0.9829693122183958], [3.5625, 0.9849403340042487], [3.625, 0.9866863321052394], [3.6875, 0.9882323199949999], [3.75, 0.9896006793002359], [3.8125, 0.9908114036661937], [3.875, 0.9918823276385758], [3.9375, 0.9928293395385607], [4.0, 0.9936665779714016]], "closed": false, "state": null}
+{"op": "plot.new", "id": "errors", "series": ["Euler", "RK4"], "x_label": "t", "y_label": "log10 error"}
+{"op": "plane.path", "id": "solution", "name": "Euler path", "points": [[0.0, 0.05]], "closed": false, "state": "rejected"}
+{"op": "plane.path", "id": "solution", "name": "RK4 path", "points": [[0.0, 0.05]], "closed": false, "state": "path"}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 0.5, "y": 0.0975}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[-0.125, 0.038125000000000006], [0.125, 0.061875]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[0.125, 0.05667226562500001], [0.375, 0.09082773437500001]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[0.125, 0.06488713729263307], [0.375, 0.10342380020736697]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[0.375, 0.09934190190644136], [0.625, 0.1548047497524942]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 0.5, "y": 0.12486570372517355}
+{"op": "var", "name": "t", "value": 0.5}
+{"op": "var", "name": "Euler", "value": 0.0975}
+{"op": "var", "name": "RK4", "value": 0.12486570372517355}
+{"op": "var", "name": "exact", "value": 0.12516099799833535}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 0.5, "y": -1.5581321547635487}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 0.5, "y": -3.529744975514928}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 1.0, "y": 0.18549375}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[0.375, 0.09754713878557587], [0.625, 0.15218426866477125]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[0.625, 0.1426824420212761], [0.875, 0.21632322518746172]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[0.625, 0.1587310715030067], [0.875, 0.23828190227971158]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[0.875, 0.2331348900947526], [1.125, 0.33479984046241407]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 1.0, "y": 0.27909413976938613}
+{"op": "var", "name": "t", "value": 1.0}
+{"op": "var", "name": "Euler", "value": 0.18549375}
+{"op": "var", "name": "RK4", "value": 0.27909413976938613}
+{"op": "var", "name": "exact", "value": 0.2800045621650739}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 1.0, "y": -1.0245185047709102}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 1.0, "y": -3.040757067508767}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 1.5, "y": 0.3365795687109375}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[0.875, 0.228793989540443], [1.125, 0.32939428999832926]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[1.125, 0.32081279715532973], [1.375, 0.43857608329921505]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[1.125, 0.3370170235605805], [1.375, 0.4566978282659624]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[1.375, 0.45604090284959997], [1.625, 0.5808705955106996]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 1.5, "y": 0.5125335313752262}
+{"op": "var", "name": "t", "value": 1.5}
+{"op": "var", "name": "Euler", "value": 0.3365795687109375}
+{"op": "var", "name": "RK4", "value": 0.5125335313752262}
+{"op": "var", "name": "exact", "value": 0.5138866830116855}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 1.5, "y": -0.7512738383439735}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 1.5, "y": -2.8686535329016385}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 2.0, "y": 0.5598733313482344}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[1.375, 0.4500728037274096], [1.625, 0.5749942590230427]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[1.625, 0.5796784550110309], [1.875, 0.6952315183306877]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[1.625, 0.569688138630016], [1.875, 0.6864850507597503]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[1.875, 0.6987720244326268], [2.125, 0.793482686836763]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 2.0, "y": 0.7406442209080768}
+{"op": "var", "name": "t", "value": 2.0}
+{"op": "var", "name": "Euler", "value": 0.5598733313482344}
+{"op": "var", "name": "RK4", "value": 0.7406442209080768}
+{"op": "var", "name": "exact", "value": 0.7418413371607367}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 2.0, "y": -0.7400049643255519}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 2.0, "y": -2.9218636729543346}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 2.5, "y": 0.8062885155414989}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[1.875, 0.6926216311721907], [2.125, 0.7886668106439629]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[2.125, 0.8025293384618848], [2.375, 0.8708494622978136]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[2.125, 0.7703290863247788], [2.375, 0.8475996031632324]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[2.375, 0.8717281009453338], [2.625, 0.9186424082246344]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 2.5, "y": 0.8853578102746894}
+{"op": "var", "name": "t", "value": 2.5}
+{"op": "var", "name": "Euler", "value": 0.8062885155414989}
+{"op": "var", "name": "RK4", "value": 0.8853578102746894}
+{"op": "var", "name": "exact", "value": 0.886508324065742}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 2.5, "y": -1.0957183789657394}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 2.5, "y": -2.939108171135158}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 3.0, "y": 0.9624758607888839}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[2.375, 0.8599829707596153], [2.625, 0.9107326497897635]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[2.625, 0.92115492486178], [2.875, 0.9510600537478954]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[2.625, 0.8958737663209224], [2.875, 0.9346521120006872]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[2.875, 0.9539869605900334], [3.125, 0.9718420426784048]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 3.0, "y": 0.9540150470247828}
+{"op": "var", "name": "t", "value": 3.0}
+{"op": "var", "name": "Euler", "value": 0.9624758607888839}
+{"op": "var", "name": "RK4", "value": 0.9540150470247828}
+{"op": "var", "name": "exact", "value": 0.955022005382484}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 3.0, "y": -2.1276190361611604}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 3.0, "y": -2.9969884891231446}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 3.5, "y": 0.9985919389764648}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[2.875, 0.9430474627560117], [3.125, 0.9649826312935539]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[3.125, 0.9700823674857809], [3.375, 0.981818063638869]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[3.125, 0.9574816818705558], [3.375, 0.9740198044851862]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[3.375, 0.983905774001472], [3.625, 0.9902768105066151]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 3.5, "y": 0.9822996612174902}
+{"op": "var", "name": "t", "value": 3.5}
+{"op": "var", "name": "Euler", "value": 0.9985919389764648}
+{"op": "var", "name": "RK4", "value": 0.9822996612174902}
+{"op": "var", "name": "exact", "value": 0.9829693122183958}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 3.5, "y": -1.8062459428899296}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 3.5, "y": -3.174151477702408}
+{"op": "plane.extend", "id": "solution", "name": "Euler path", "x": 4.0, "y": 0.999998017364154}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [[3.375, 0.9779529020201168], [3.625, 0.9866464204148637]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [[3.625, 0.988761755218671], [3.875, 0.9932246040058036]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [[3.625, 0.9834969452911231], [3.875, 0.9900280747181227]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [[3.875, 0.9942077780357178], [4.125, 0.9965160621072614]], "closed": false, "state": "active"}
+{"op": "plane.extend", "id": "solution", "name": "RK4 path", "x": 4.0, "y": 0.9932962475156754}
+{"op": "var", "name": "t", "value": 4.0}
+{"op": "var", "name": "Euler", "value": 0.999998017364154}
+{"op": "var", "name": "RK4", "value": 0.9932962475156754}
+{"op": "var", "name": "exact", "value": 0.9936665779714016}
+{"op": "plot.add", "id": "errors", "series": "Euler", "x": 4.0, "y": -2.198497546022665}
+{"op": "plot.add", "id": "errors", "series": "RK4", "x": 4.0, "y": -3.431410570397383}
+{"op": "plane.path", "id": "solution", "name": "slope k1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "solution", "name": "slope k2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "solution", "name": "slope k3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "solution", "name": "slope k4", "points": [], "closed": false, "state": null}

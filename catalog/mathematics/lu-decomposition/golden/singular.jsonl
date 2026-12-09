@@ -1,0 +1,47 @@
+{"trace": 1, "topic": "mathematics/lu-decomposition", "input": "singular"}
+{"op": "grid.new", "id": "U", "rows": 3, "cols": 3, "walls": [], "values": [[1, 2, 3], [2, 4, 7], [3, 6, 1]], "row_labels": ["1", "2", "3"], "col_labels": ["1", "2", "3"]}
+{"op": "grid.new", "id": "L", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["1", "2", "3"], "col_labels": ["1", "2", "3"]}
+{"op": "array.new", "id": "order", "values": [1, 2, 3]}
+{"op": "grid.new", "id": "vectors", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["1", "2", "3"], "col_labels": ["b", "Pb", "y", "x"]}
+{"op": "grid.set", "id": "vectors", "r": 0, "c": 0, "value": 6.0}
+{"op": "grid.set", "id": "vectors", "r": 1, "c": 0, "value": 13.0}
+{"op": "grid.set", "id": "vectors", "r": 2, "c": 0, "value": 10.0}
+{"op": "grid.set", "id": "L", "r": 0, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "L", "r": 1, "c": 1, "value": 1.0}
+{"op": "grid.set", "id": "L", "r": 2, "c": 2, "value": 1.0}
+{"op": "grid.get", "id": "U", "r": 0, "c": 0}
+{"op": "grid.get", "id": "U", "r": 1, "c": 0}
+{"op": "grid.get", "id": "U", "r": 2, "c": 0}
+{"op": "note", "text": "Swap rows 1 and 3, in U and in the part of L already filled"}
+{"op": "grid.set", "id": "U", "r": 0, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "U", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "U", "r": 0, "c": 1, "value": 6.0}
+{"op": "grid.set", "id": "U", "r": 2, "c": 1, "value": 2.0}
+{"op": "grid.set", "id": "U", "r": 0, "c": 2, "value": 1.0}
+{"op": "grid.set", "id": "U", "r": 2, "c": 2, "value": 3.0}
+{"op": "array.swap", "id": "order", "i": 0, "j": 2}
+{"op": "grid.mark", "id": "U", "r": 0, "c": 0, "state": "pivot"}
+{"op": "grid.get", "id": "U", "r": 1, "c": 0}
+{"op": "grid.set", "id": "L", "r": 1, "c": 0, "value": 0.6666666666666666}
+{"op": "grid.get", "id": "U", "r": 0, "c": 1}
+{"op": "grid.get", "id": "U", "r": 1, "c": 1}
+{"op": "grid.set", "id": "U", "r": 1, "c": 1, "value": 0.0}
+{"op": "grid.get", "id": "U", "r": 0, "c": 2}
+{"op": "grid.get", "id": "U", "r": 1, "c": 2}
+{"op": "grid.set", "id": "U", "r": 1, "c": 2, "value": 6.333333333333333}
+{"op": "grid.set", "id": "U", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.get", "id": "U", "r": 2, "c": 0}
+{"op": "grid.set", "id": "L", "r": 2, "c": 0, "value": 0.3333333333333333}
+{"op": "grid.get", "id": "U", "r": 0, "c": 1}
+{"op": "grid.get", "id": "U", "r": 2, "c": 1}
+{"op": "grid.set", "id": "U", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.get", "id": "U", "r": 0, "c": 2}
+{"op": "grid.get", "id": "U", "r": 2, "c": 2}
+{"op": "grid.set", "id": "U", "r": 2, "c": 2, "value": 2.6666666666666665}
+{"op": "grid.set", "id": "U", "r": 2, "c": 0, "value": 0.0}
+{"op": "grid.mark", "id": "U", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "U", "r": 1, "c": 1}
+{"op": "grid.get", "id": "U", "r": 2, "c": 1}
+{"op": "grid.mark", "id": "U", "r": 1, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "U", "r": 2, "c": 1, "state": "rejected"}
+{"op": "note", "text": "Column 2 has no usable pivot: the matrix is singular and has no LU factors with a nonzero diagonal"}

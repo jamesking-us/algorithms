@@ -1,0 +1,101 @@
+{"trace": 1, "topic": "mathematics/power-iteration", "input": "well-separated"}
+{"op": "legend", "state": "active", "name": "Vector v"}
+{"op": "legend", "state": "frontier", "name": "Image A v"}
+{"op": "plane.new", "id": "vectors", "x_min": -3.2, "x_max": 3.2, "y_min": -3.2, "y_max": 3.2, "x_label": "x", "y_label": "y"}
+{"op": "plane.path", "id": "vectors", "name": "unit circle", "points": [[1.0, 0.0], [0.9914448613738104, 0.13052619222005157], [0.9659258262890683, 0.25881904510252074], [0.9238795325112867, 0.3826834323650898], [0.8660254037844387, 0.49999999999999994], [0.7933533402912352, 0.6087614290087207], [0.7071067811865475, 0.7071067811865475], [0.6087614290087208, 0.793353340291235], [0.5000000000000001, 0.8660254037844386], [0.38268343236508984, 0.9238795325112867], [0.25881904510252074, 0.9659258262890683], [0.1305261922200517, 0.9914448613738104], [6.12323399538461e-17, 1.0], [-0.1305261922200516, 0.9914448613738104], [-0.25881904510252063, 0.9659258262890683], [-0.3826834323650895, 0.9238795325112868], [-0.4999999999999997, 0.8660254037844388], [-0.6087614290087207, 0.7933533402912352], [-0.7071067811865475, 0.7071067811865475], [-0.7933533402912349, 0.6087614290087209], [-0.8660254037844387, 0.49999999999999994], [-0.9238795325112867, 0.3826834323650899], [-0.9659258262890682, 0.258819045102521], [-0.9914448613738104, 0.130526192220052], [-1.0, 1.224646799076922e-16], [-0.9914448613738104, -0.13052619222005177], [-0.9659258262890683, -0.2588190451025208], [-0.9238795325112867, -0.38268343236508967], [-0.8660254037844388, -0.4999999999999997], [-0.7933533402912352, -0.6087614290087207], [-0.7071067811865479, -0.7071067811865471], [-0.6087614290087209, -0.7933533402912349], [-0.5000000000000004, -0.8660254037844384], [-0.3826834323650895, -0.9238795325112868], [-0.25881904510252063, -0.9659258262890683], [-0.13052619222005163, -0.9914448613738104], [-1.83697019874463e-16, -1.0], [0.13052619222005124, -0.9914448613738105], [0.2588190451025203, -0.9659258262890684], [0.38268343236508917, -0.923879532511287], [0.5, -0.8660254037844386], [0.6087614290087199, -0.7933533402912357], [0.7071067811865475, -0.7071067811865476], [0.7933533402912349, -0.6087614290087209], [0.8660254037844384, -0.5000000000000004], [0.9238795325112868, -0.38268343236508956], [0.9659258262890681, -0.2588190451025215], [0.9914448613738104, -0.13052619222005168]], "closed": true, "state": null}
+{"op": "grid.new", "id": "A", "rows": 2, "cols": 2, "walls": [], "values": [[2, 1], [1, 2]], "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "plot.new", "id": "estimates", "series": ["Rayleigh quotient", "dominant eigenvalue"], "x_label": "step", "y_label": "estimate"}
+{"op": "plot.add", "id": "estimates", "series": "dominant eigenvalue", "x": 1, "y": 3}
+{"op": "plot.add", "id": "estimates", "series": "dominant eigenvalue", "x": 30, "y": 3}
+{"op": "grid.get", "id": "A", "r": 0, "c": 0}
+{"op": "grid.get", "id": "A", "r": 0, "c": 1}
+{"op": "grid.get", "id": "A", "r": 1, "c": 0}
+{"op": "grid.get", "id": "A", "r": 1, "c": 1}
+{"op": "plane.add", "id": "vectors", "point": 0, "x": 1.0, "y": 0.0, "label": "v0", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [1.0, 0.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.0, 1.0]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 1, "y": 2.0}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.0}
+{"op": "plane.mark", "id": "vectors", "points": [0], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 1, "x": 0.8944271909999159, "y": 0.4472135954999579, "label": "v1", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.8944271909999159, 0.4472135954999579]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.23606797749979, 1.7888543819998317]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 2, "y": 2.8}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.8}
+{"op": "plane.mark", "id": "vectors", "points": [1], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 2, "x": 0.7808688094430303, "y": 0.6246950475544242, "label": "v2", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7808688094430303, 0.6246950475544242]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.186432666440485, 2.0302589045518786]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 3, "y": 2.975609756097561}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.975609756097561}
+{"op": "plane.mark", "id": "vectors", "points": [2], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 3, "x": 0.7327934916262993, "y": 0.6804510993672778, "label": "v3", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7327934916262993, 0.6804510993672778]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.146038082619876, 2.093695690360855]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 4, "y": 2.997260273972603}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.997260273972603}
+{"op": "plane.mark", "id": "vectors", "points": [3], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 4, "x": 0.7157819483772108, "y": 0.6983238520753277, "label": "v4", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7157819483772108, 0.6983238520753277]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.1298877488297494, 2.112429652527866]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 5, "y": 2.9996952148735145}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.9996952148735145}
+{"op": "plane.mark", "id": "vectors", "points": [4], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 5, "x": 0.7100106736147771, "y": 0.7041909139949838, "label": "v5", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7100106736147771, 0.7041909139949838]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.124212261224538, 2.1183925016047445]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 6, "y": 2.9999661303979686}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.9999661303979686}
+{"op": "plane.mark", "id": "vectors", "points": [5], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 6, "x": 0.708076083151601, "y": 0.7061361486772129, "label": "v6", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.708076083151601, 0.7061361486772129]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.122288314980415, 2.1203483805060266]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 7, "y": 2.9999962366542343}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.9999962366542343}
+{"op": "plane.mark", "id": "vectors", "points": [6], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 7, "x": 0.7074300299501207, "y": 0.7067833845845355, "label": "v7", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7074300299501207, 0.7067833845845355]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.1216434444847767, 2.1209967991191916]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 8, "y": 2.999999581849771}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.999999581849771}
+{"op": "plane.mark", "id": "vectors", "points": [7], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 8, "x": 0.7072145472109119, "y": 0.7069989987356876, "label": "v8", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7072145472109119, 0.7069989987356876]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.1214280931575114, 2.121212544682287]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 9, "y": 2.999999953538855}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.999999953538855}
+{"op": "plane.mark", "id": "vectors", "points": [8], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 9, "x": 0.707142705020206, "y": 0.7070708555277229, "label": "v9", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.707142705020206, 0.7070708555277229]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.121356265568135, 2.121284416075652]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 10, "y": 2.9999999948376512}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.9999999948376512}
+{"op": "plane.mark", "id": "vectors", "points": [9], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 10, "x": 0.707118756000577, "y": 0.7070948061697218, "label": "v10", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.707118756000577, 0.7070948061697218]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.121332318170876, 2.1213083683400207]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 11, "y": 2.999999999426406}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.999999999426406}
+{"op": "plane.mark", "id": "vectors", "points": [10], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 11, "x": 0.7071107728137574, "y": 0.7071027895368046, "label": "v11", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7071107728137574, 0.7071027895368046]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.1213243351643194, 2.1213163518873666]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 12, "y": 2.999999999936267}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.999999999936267}
+{"op": "plane.mark", "id": "vectors", "points": [11], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 12, "x": 0.7071081117314545, "y": 0.7071054506391369, "label": "v12", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7071081117314545, 0.7071054506391369]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.1213216741020458, 2.121319013009728]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 13, "y": 2.9999999999929186}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.9999999999929186}
+{"op": "plane.mark", "id": "vectors", "points": [12], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 13, "x": 0.7071072247017947, "y": 0.7071063376710222, "label": "v13", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7071072247017947, 0.7071063376710222]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [[0.0, 0.0], [2.1213207870746116, 2.121319900043839]], "closed": false, "state": "frontier"}
+{"op": "plot.add", "id": "estimates", "series": "Rayleigh quotient", "x": 14, "y": 2.999999999999213}
+{"op": "var", "name": "Rayleigh quotient", "value": 2.999999999999213}
+{"op": "plane.mark", "id": "vectors", "points": [13], "state": "visited"}
+{"op": "plane.add", "id": "vectors", "point": 14, "x": 0.7071069290249942, "y": 0.70710663334807, "label": "v14", "shape": "dot"}
+{"op": "plane.path", "id": "vectors", "name": "vector v", "points": [[0.0, 0.0], [0.7071069290249942, 0.70710663334807]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "vectors", "name": "image A v", "points": [], "closed": false, "state": null}
+{"op": "plane.mark", "id": "vectors", "points": [14], "state": "path"}
