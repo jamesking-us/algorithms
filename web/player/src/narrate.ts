@@ -147,7 +147,11 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return phrase ? phrase(cell(s as ArrayState, e.i)) : `Mark ${e.id}[${e.i}] as ${e.state}`;
     }
     case 'array.range':
-      if (e.lo > e.hi) return `Done with the ${e.name}`;
+      if (e.lo > e.hi) {
+        // An empty range that was never there starts something empty; one that was there ends it.
+        const had = (sBefore as ArrayState | undefined)?.ranges?.[e.name] !== undefined;
+        return had ? `Done with the ${e.name}` : `The ${e.name} is empty`;
+      }
       return e.lo === e.hi
         ? `The ${e.name} is the single position ${e.lo}`
         : `The ${e.name} is positions ${e.lo} to ${e.hi}`;

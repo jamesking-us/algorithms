@@ -340,7 +340,8 @@ def test_simulated_annealing_properties(hills, start, spread, temperature, cooli
     assert len(proposals) == steps
     assert [p for e in events if e["op"] == "plane.remove" for p in e["points"]] == proposals
     walker = [(e["x"], e["y"]) for e in events if e["op"] in ("plane.add", "plane.move") and e["point"] == 0]
-    assert walker[-1] == (x, y)
+    # It may stand somewhere else of exactly the same height: a level step is accepted but is not a new best.
+    assert sa.height(hills, *walker[-1]) == sa.height(hills, x, y)
 
 
 @settings(max_examples=40, deadline=None)
