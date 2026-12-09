@@ -1,0 +1,37 @@
+{
+  "id": "strings/shunting-yard",
+  "title": "Shunting-yard",
+  "module": "I",
+  "tier": 2,
+  "summary": "Read an infix expression once, sending numbers straight to the output and holding operators on a stack until one that binds less tightly arrives. The postfix that results needs no parentheses, and a second stack, of values, evaluates it.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "precedence",
+      "title": "3+4*2-1: * before + and -"
+    },
+    {
+      "id": "parentheses",
+      "title": "(1+2)*(3+4): parentheses override precedence"
+    },
+    {
+      "id": "associativity",
+      "title": "8-3-2+2^3^2: - groups left, ^ groups right"
+    },
+    {
+      "id": "everything",
+      "title": "3+4*2*(1-5)^2^3: every rule at once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/shunting_yard.py",
+    "cpp": "impl/cpp/topics/strings/shunting_yard.cpp",
+    "csharp": "impl/csharp/Topics/Strings/ShuntingYard.cs",
+    "java": "impl/java/src/main/java/topics/strings/ShuntingYard.java"
+  }
+}

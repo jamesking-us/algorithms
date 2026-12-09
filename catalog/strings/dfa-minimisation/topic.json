@@ -1,0 +1,33 @@
+{
+  "id": "strings/dfa-minimisation",
+  "title": "DFA minimisation",
+  "module": "I",
+  "tier": 3,
+  "summary": "Shrink a deterministic automaton to the fewest states that accept the same strings: drop the states no input reaches, then split the rest into blocks, accepting or not, and keep splitting until every letter leads all the states of a block into the same block. Each block becomes one state.",
+  "complexity": {
+    "best": "O(n·σ)",
+    "average": "O(n²·σ)",
+    "worst": "O(n²·σ)",
+    "space": "O(n·σ)"
+  },
+  "inputs": [
+    {
+      "id": "abb",
+      "title": "(a|b)*abb: three rounds, and two states merge"
+    },
+    {
+      "id": "unreachable",
+      "title": "An odd number of b's: two pairs merge, two states are never reached"
+    },
+    {
+      "id": "minimal",
+      "title": "Counting a's modulo 3: already minimal"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/dfa_minimisation.py",
+    "cpp": "impl/cpp/topics/strings/dfa_minimisation.cpp",
+    "csharp": "impl/csharp/Topics/Strings/DfaMinimisation.cs",
+    "java": "impl/java/src/main/java/topics/strings/DfaMinimisation.java"
+  }
+}

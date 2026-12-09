@@ -1,0 +1,37 @@
+{
+  "id": "strings/backtracking-regex",
+  "title": "Backtracking regular expressions",
+  "module": "I",
+  "tier": 3,
+  "summary": "Match a regular expression by trying one choice at a time, greedy first, and going back to the last choice when the rest fails. Simple and usually fast, but some expressions make it try exponentially many combinations.",
+  "complexity": {
+    "best": "O(m + n)",
+    "average": "O(m·n)",
+    "worst": "O(2ⁿ)",
+    "space": "O(m + n)"
+  },
+  "inputs": [
+    {
+      "id": "greedy",
+      "title": "ab*c on \"abbbc\": b* takes every b"
+    },
+    {
+      "id": "give-back",
+      "title": "b.+na on \"banana\": .+ takes too much and gives it back"
+    },
+    {
+      "id": "pathological",
+      "title": "a?a?a?aaa on \"aaa\": every combination is tried"
+    },
+    {
+      "id": "no-match",
+      "title": "a*a*b on \"aaaa\": every split fails"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/backtracking_regex.py",
+    "cpp": "impl/cpp/topics/strings/backtracking_regex.cpp",
+    "csharp": "impl/csharp/Topics/Strings/BacktrackingRegex.cs",
+    "java": "impl/java/src/main/java/topics/strings/BacktrackingRegex.java"
+  }
+}
