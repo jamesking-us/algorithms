@@ -1,0 +1,37 @@
+{
+  "id": "strings/suffix-array",
+  "title": "Suffix array",
+  "module": "I",
+  "tier": 3,
+  "summary": "List the suffixes of a text in sorted order by their starting positions: sort by one character, then by two, four, eight, each round reusing the ranks of the round before. Kasai's algorithm adds the common prefix of neighbours, and binary search over the array finds any pattern.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log² n)",
+    "worst": "O(n log² n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "banana",
+      "title": "banana: the suffix array, the LCP array, the longest repeat"
+    },
+    {
+      "id": "repeats",
+      "title": "abababab: long repeats need every round"
+    },
+    {
+      "id": "search-hits",
+      "title": "Search mississippi for ssi: two hits"
+    },
+    {
+      "id": "search-miss",
+      "title": "Search banana for nab: a miss"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/suffix_array.py",
+    "cpp": "impl/cpp/topics/strings/suffix_array.cpp",
+    "csharp": "impl/csharp/Topics/Strings/SuffixArray.cs",
+    "java": "impl/java/src/main/java/topics/strings/SuffixArray.java"
+  }
+}
