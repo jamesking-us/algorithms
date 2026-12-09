@@ -111,7 +111,8 @@ public sealed class Tracer(TextWriter? output)
             case long l: json.Append(l.ToString(CultureInfo.InvariantCulture)); break;
             case double d: json.Append(d.ToString("R", CultureInfo.InvariantCulture)); break;
             case string s: json.Append(JsonSerializer.Serialize(s)); break;
-            case JsonElement element: json.Append(element.GetRawText()); break;
+            // Written out afresh, on one line: the raw text of an input file may span several.
+            case JsonElement element: json.Append(JsonSerializer.Serialize(element)); break;
             case ValueTuple<string, object?>[] members:
                 json.Append('{');
                 for (int k = 0; k < members.Length; k++)

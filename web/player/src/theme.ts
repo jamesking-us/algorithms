@@ -96,7 +96,7 @@ export const STATE_NAMES: Record<string, string> = {
   visited: 'Processed',
   done: 'Final',
   path: 'Answer',
-  tree: 'Search tree',
+  tree: 'In the tree',
   pivot: 'Pivot',
   target: 'Target',
   rejected: 'Ruled out',

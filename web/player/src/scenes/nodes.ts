@@ -127,7 +127,7 @@ export class NodesView implements SceneView {
 
   size(): { width: number; height: number } {
     if (this.isList) return { width: Math.max(4, this.extent.width) * LIST.dx + 1, height: 7.6 };
-    return { width: Math.max(5, this.extent.width) * TREE.dx + 2, height: Math.max(3, this.extent.height) * TREE.dy + 2.4 };
+    return { width: Math.max(5, this.extent.width) * TREE.dx + 3, height: Math.max(3, this.extent.height) * TREE.dy + 2.4 };
   }
 
   setTheme(theme: Theme): void {
@@ -140,7 +140,7 @@ export class NodesView implements SceneView {
     if (this.isList) {
       return out.set((x - (this.extent.width - 1) / 2) * LIST.dx, LIST.row + (raised ? LIST.raise : 0), 0);
     }
-    return out.set((x - (width - 1) / 2) * TREE.dx, ((this.extent.height - 1) / 2 - y) * TREE.dy + 0.35, 0);
+    return out.set((x - (width - 1) / 2) * TREE.dx + 0.4, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1, 0);
   }
 
   private addNode(node: LinkedNode, at: THREE.Vector3): NodeVisual {
@@ -307,25 +307,31 @@ export class NodesView implements SceneView {
     }
     for (const key of [...this.edges.keys()]) if (!wanted.has(key)) this.removeEdge(key);
 
-    // Named pointers: tags under the node they refer to, stacked when several share one.
+    // Named pointers: tags beside the node they refer to, stacked when several share one.
+    // In a list they sit underneath. In a tree the links to the children run underneath,
+    // so the root's tag sits above it and a pointer that walks the tree sits to the left.
     const names = new Set<string>();
-    const stack = new Map<number | null, number>();
+    const stack = new Map<string, number>();
     for (const pointer of s.pointers) {
       names.add(pointer.name);
+      const side = this.isList ? 'below' : ANCHORS.has(pointer.name) ? 'above' : 'left';
       let visual = this.pointers.get(pointer.name);
       if (!visual) {
-        const tag = label('ap-pointer', pointer.name);
+        const tag = label(side === 'below' ? 'ap-pointer' : side === 'above' ? 'ap-pointer ap-above' : 'ap-pointer ap-side ap-end', pointer.name);
         this.group.add(tag);
         visual = { tag, position: new THREE.Vector3(), target: new THREE.Vector3(), placed: false };
         this.pointers.set(pointer.name, visual);
       }
       const node = pointer.node === null ? undefined : byId.get(pointer.node);
-      const level = stack.get(pointer.node) ?? 0;
-      stack.set(pointer.node, level + 1);
-      const below = (this.isList ? LIST.height / 2 : TREE.radius) + 0.42 + level * 0.62;
+      const slot = `${pointer.node}:${side}`;
+      const level = stack.get(slot) ?? 0;
+      stack.set(slot, level + 1);
       if (node) this.place(visual.target, node.x, node.y, node.raised, width);
       else visual.target.copy(this.terminalTarget);
-      visual.target.y -= node ? below : 0.6 + level * 0.62;
+      if (!node) visual.target.y -= 0.6 + level * 0.62;
+      else if (side === 'below') visual.target.y -= LIST.height / 2 + 0.42 + level * 0.62;
+      else if (side === 'above') visual.target.y += TREE.radius + 0.42 + level * 0.62;
+      else visual.target.set(visual.target.x - TREE.radius - 0.22, visual.target.y + 0.12 - level * 0.52, 0);
       visual.tag.element.classList.toggle('ap-hidden', !node && !this.terminal);
       if (!visual.placed) {
         visual.position.copy(visual.target);

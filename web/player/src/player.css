@@ -84,6 +84,23 @@ algo-player .ap-pointer::before {
   margin-bottom: 0.15em;
 }
 
+algo-player .ap-pointer.ap-above::before,
+algo-player .ap-pointer.ap-side::before { content: none; }
+
+algo-player .ap-pointer.ap-above::after {
+  content: '▼';
+  display: block;
+  text-align: center;
+  font-size: 0.7em;
+  margin-top: 0.15em;
+}
+
+algo-player .ap-pointer.ap-side::after {
+  content: '▶';
+  font-size: 0.7em;
+  margin-left: 0.35em;
+}
+
 algo-player .ap-node { font-size: clamp(10px, calc(var(--u) * 0.5px), 30px); }
 algo-player .ap-node[data-state='rejected'] { opacity: 0.5; }
 
