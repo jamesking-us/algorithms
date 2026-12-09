@@ -1,0 +1,114 @@
+{"trace": 1, "topic": "recursion/skyline-problem", "input": "shared-walls"}
+{"op": "plane.new", "id": "city", "x_min": 0.0, "x_max": 14.0, "y_min": 0.0, "y_max": 10.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "city", "name": "building 0", "points": [[1, 0], [5, 0], [5, 6], [1, 6]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "city", "name": "building 1", "points": [[5, 0], [9, 0], [9, 6], [5, 6]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "city", "name": "building 2", "points": [[5, 0], [7, 0], [7, 8], [5, 8]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "city", "name": "building 3", "points": [[9, 0], [12, 0], [12, 3], [9, 3]], "closed": true, "state": "rejected"}
+{"op": "plane.path", "id": "city", "name": "building 4", "points": [[9, 0], [12, 0], [12, 5], [9, 5]], "closed": true, "state": "rejected"}
+{"op": "call", "name": "skyline", "args": {"lo": 0, "hi": 4}}
+{"op": "call", "name": "skyline", "args": {"lo": 0, "hi": 2}}
+{"op": "call", "name": "skyline", "args": {"lo": 0, "hi": 1}}
+{"op": "call", "name": "skyline", "args": {"lo": 0, "hi": 0}}
+{"op": "return"}
+{"op": "call", "name": "skyline", "args": {"lo": 1, "hi": 1}}
+{"op": "return"}
+{"op": "plane.path", "id": "city", "name": "left skyline", "points": [[1, 0], [1, 6], [5, 6], [5, 0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "city", "name": "right skyline", "points": [[5, 0], [5, 6], [9, 6], [9, 0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "city", "name": "merged", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[1, 0.0], [1, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 6}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 1, "y": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 1, "y": 6}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[5, 0.0], [5, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 0}
+{"op": "var", "name": "right height", "value": 6}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[9, 0.0], [9, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 0}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 6}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 0}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [], "closed": false, "state": null}
+{"op": "return"}
+{"op": "call", "name": "skyline", "args": {"lo": 2, "hi": 2}}
+{"op": "return"}
+{"op": "plane.path", "id": "city", "name": "left skyline", "points": [[1, 0], [1, 6], [9, 6], [9, 0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "city", "name": "right skyline", "points": [[5, 0], [5, 8], [7, 8], [7, 0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "city", "name": "merged", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[1, 0.0], [1, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 6}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 1, "y": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 1, "y": 6}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[5, 0.0], [5, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 6}
+{"op": "var", "name": "right height", "value": 8}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 5, "y": 6}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 5, "y": 8}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[7, 0.0], [7, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 6}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 7, "y": 8}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 7, "y": 6}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[9, 0.0], [9, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 0}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 6}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 0}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [], "closed": false, "state": null}
+{"op": "return"}
+{"op": "call", "name": "skyline", "args": {"lo": 3, "hi": 4}}
+{"op": "call", "name": "skyline", "args": {"lo": 3, "hi": 3}}
+{"op": "return"}
+{"op": "call", "name": "skyline", "args": {"lo": 4, "hi": 4}}
+{"op": "return"}
+{"op": "plane.path", "id": "city", "name": "left skyline", "points": [[9, 0], [9, 3], [12, 3], [12, 0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "city", "name": "right skyline", "points": [[9, 0], [9, 5], [12, 5], [12, 0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "city", "name": "merged", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[9, 0.0], [9, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 3}
+{"op": "var", "name": "right height", "value": 5}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 5}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[12, 0.0], [12, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 0}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 12, "y": 5}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 12, "y": 0}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [], "closed": false, "state": null}
+{"op": "return"}
+{"op": "plane.path", "id": "city", "name": "left skyline", "points": [[1, 0], [1, 6], [5, 6], [5, 8], [7, 8], [7, 6], [9, 6], [9, 0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "city", "name": "right skyline", "points": [[9, 0], [9, 5], [12, 5], [12, 0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "city", "name": "merged", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[1, 0.0], [1, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 6}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 1, "y": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 1, "y": 6}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[5, 0.0], [5, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 8}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 5, "y": 6}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 5, "y": 8}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[7, 0.0], [7, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 6}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 7, "y": 8}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 7, "y": 6}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[9, 0.0], [9, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 0}
+{"op": "var", "name": "right height", "value": 5}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 6}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 9, "y": 5}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [[12, 0.0], [12, 10.0]], "closed": false, "state": "active"}
+{"op": "var", "name": "left height", "value": 0}
+{"op": "var", "name": "right height", "value": 0}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 12, "y": 5}
+{"op": "plane.extend", "id": "city", "name": "merged", "x": 12, "y": 0}
+{"op": "plane.path", "id": "city", "name": "sweep", "points": [], "closed": false, "state": null}
+{"op": "return"}
+{"op": "plane.path", "id": "city", "name": "left skyline", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "city", "name": "right skyline", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "city", "name": "merged", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "city", "name": "skyline", "points": [[1, 0], [1, 6], [5, 6], [5, 8], [7, 8], [7, 6], [9, 6], [9, 5], [12, 5], [12, 0]], "closed": false, "state": "path"}
+{"op": "var", "name": "key points", "value": 5}

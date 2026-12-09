@@ -1,0 +1,108 @@
+{"trace": 1, "topic": "recursion/integer-partitions", "input": "four"}
+{"op": "grid.new", "id": "counts", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": ["m=0", "m=1", "m=2", "m=3", "m=4"], "col_labels": ["k=0", "k=1", "k=2", "k=3", "k=4"]}
+{"op": "legend", "state": "path", "name": "p(n): the number of partitions"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 0}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 0}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 0}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 0}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 1, "value": 1}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 1}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 2, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 0}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 0}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 1}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 1}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 1}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 2, "value": 2}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 2}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 3, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 0}
+{"op": "grid.get", "id": "counts", "r": 4, "c": 0}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 1}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 1, "value": 1}
+{"op": "grid.get", "id": "counts", "r": 4, "c": 1}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 2, "value": 3}
+{"op": "grid.get", "id": "counts", "r": 4, "c": 2}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 3, "value": 4}
+{"op": "grid.get", "id": "counts", "r": 4, "c": 3}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 4, "value": 5}
+{"op": "grid.mark", "id": "counts", "r": 4, "c": 4, "state": "path"}
+{"op": "seq.new", "id": "parts", "kind": "stack", "of": null}
+{"op": "call", "name": "partitions", "args": {"rest": 4, "largest": 4}}
+{"op": "grid.get", "id": "counts", "r": 4, "c": 4}
+{"op": "seq.push_back", "id": "parts", "value": 4}
+{"op": "call", "name": "partitions", "args": {"rest": 0, "largest": 0}}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "partitions listed", "value": 1}
+{"op": "var", "name": "latest", "value": "4"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "seq.push_back", "id": "parts", "value": 3}
+{"op": "call", "name": "partitions", "args": {"rest": 1, "largest": 1}}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "seq.push_back", "id": "parts", "value": 1}
+{"op": "call", "name": "partitions", "args": {"rest": 0, "largest": 0}}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "partitions listed", "value": 2}
+{"op": "var", "name": "latest", "value": "3 + 1"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "seq.push_back", "id": "parts", "value": 2}
+{"op": "call", "name": "partitions", "args": {"rest": 2, "largest": 2}}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 2}
+{"op": "seq.push_back", "id": "parts", "value": 2}
+{"op": "call", "name": "partitions", "args": {"rest": 0, "largest": 0}}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "partitions listed", "value": 3}
+{"op": "var", "name": "latest", "value": "2 + 2"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "seq.push_back", "id": "parts", "value": 1}
+{"op": "call", "name": "partitions", "args": {"rest": 1, "largest": 1}}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "seq.push_back", "id": "parts", "value": 1}
+{"op": "call", "name": "partitions", "args": {"rest": 0, "largest": 0}}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "partitions listed", "value": 4}
+{"op": "var", "name": "latest", "value": "2 + 1 + 1"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "seq.push_back", "id": "parts", "value": 1}
+{"op": "call", "name": "partitions", "args": {"rest": 3, "largest": 1}}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 1}
+{"op": "seq.push_back", "id": "parts", "value": 1}
+{"op": "call", "name": "partitions", "args": {"rest": 2, "largest": 1}}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 1}
+{"op": "seq.push_back", "id": "parts", "value": 1}
+{"op": "call", "name": "partitions", "args": {"rest": 1, "largest": 1}}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "seq.push_back", "id": "parts", "value": 1}
+{"op": "call", "name": "partitions", "args": {"rest": 0, "largest": 0}}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "var", "name": "partitions listed", "value": 5}
+{"op": "var", "name": "latest", "value": "1 + 1 + 1 + 1"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "return"}
+{"op": "seq.pop_back", "id": "parts"}
+{"op": "return"}

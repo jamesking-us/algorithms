@@ -1,0 +1,161 @@
+{"trace": 1, "topic": "recursion/dancing-links", "input": "three-covers"}
+{"op": "grid.new", "id": "sizes", "rows": 1, "cols": 5, "walls": [], "values": null, "row_labels": ["size"], "col_labels": ["a", "b", "c", "d", "e"]}
+{"op": "grid.new", "id": "options", "rows": 6, "cols": 5, "walls": [], "values": [[1, 1, null, null, null], [null, null, 1, 1, 1], [1, null, 1, null, null], [null, 1, null, 1, null], [null, null, null, null, 1], [null, 1, null, 1, 1]], "row_labels": ["A", "B", "C", "D", "E", "F"], "col_labels": ["a", "b", "c", "d", "e"]}
+{"op": "legend", "state": "path", "name": "Chosen"}
+{"op": "legend", "state": "rejected", "name": "Covered"}
+{"op": "legend", "state": "active", "name": "No option left"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 2, "value": 2}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 3}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 3}
+{"op": "call", "name": "search", "args": {"depth": 0}}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 0}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 1}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 2}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 3}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 4}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 4, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 2}
+{"op": "call", "name": "search", "args": {"depth": 1}}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 2}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 3}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 4}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 4, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "rejected"}
+{"op": "call", "name": "search", "args": {"depth": 2}}
+{"op": "var", "name": "solutions", "value": 1}
+{"op": "var", "name": "cover", "value": "A, B"}
+{"op": "return"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 4, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 2, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 3}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 4, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 2}
+{"op": "call", "name": "search", "args": {"depth": 1}}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 1}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 3}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 4}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 4, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 3, "state": "rejected"}
+{"op": "call", "name": "search", "args": {"depth": 2}}
+{"op": "grid.get", "id": "sizes", "r": 0, "c": 4}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "path"}
+{"op": "call", "name": "search", "args": {"depth": 3}}
+{"op": "var", "name": "solutions", "value": 2}
+{"op": "var", "name": "cover", "value": "C, D, E"}
+{"op": "return"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 4, "state": "idle"}
+{"op": "return"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 4, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "rejected"}
+{"op": "call", "name": "search", "args": {"depth": 2}}
+{"op": "var", "name": "solutions", "value": 3}
+{"op": "var", "name": "cover", "value": "C, F"}
+{"op": "return"}
+{"op": "grid.mark", "id": "options", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 4, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 5, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 1, "state": "idle"}
+{"op": "return"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 4, "value": 3}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 1, "value": 3}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "options", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "sizes", "r": 0, "c": 0, "state": "idle"}
+{"op": "return"}
