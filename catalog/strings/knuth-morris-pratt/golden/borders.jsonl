@@ -1,0 +1,117 @@
+{"trace": 1, "topic": "strings/knuth-morris-pratt", "input": "borders"}
+{"op": "text.new", "id": "text", "text": "ABABABACABABABABAC"}
+{"op": "text.new", "id": "pattern", "text": "ABABAC"}
+{"op": "grid.new", "id": "failure", "rows": 1, "cols": 6, "walls": [], "values": null, "row_labels": ["border"], "col_labels": ["A", "B", "A", "B", "A", "C"]}
+{"op": "grid.set", "id": "failure", "r": 0, "c": 0, "value": 0}
+{"op": "text.compare", "id": "pattern", "i": 1, "other": "pattern", "j": 0}
+{"op": "grid.set", "id": "failure", "r": 0, "c": 1, "value": 0}
+{"op": "text.compare", "id": "pattern", "i": 2, "other": "pattern", "j": 0}
+{"op": "grid.set", "id": "failure", "r": 0, "c": 2, "value": 1}
+{"op": "text.range", "id": "pattern", "name": "prefix", "lo": 0, "hi": 0}
+{"op": "text.range", "id": "pattern", "name": "suffix", "lo": 2, "hi": 2}
+{"op": "text.compare", "id": "pattern", "i": 3, "other": "pattern", "j": 1}
+{"op": "grid.set", "id": "failure", "r": 0, "c": 3, "value": 2}
+{"op": "text.range", "id": "pattern", "name": "prefix", "lo": 0, "hi": 1}
+{"op": "text.range", "id": "pattern", "name": "suffix", "lo": 2, "hi": 3}
+{"op": "text.compare", "id": "pattern", "i": 4, "other": "pattern", "j": 2}
+{"op": "grid.set", "id": "failure", "r": 0, "c": 4, "value": 3}
+{"op": "text.range", "id": "pattern", "name": "prefix", "lo": 0, "hi": 2}
+{"op": "text.range", "id": "pattern", "name": "suffix", "lo": 2, "hi": 4}
+{"op": "text.compare", "id": "pattern", "i": 5, "other": "pattern", "j": 3}
+{"op": "grid.get", "id": "failure", "r": 0, "c": 2}
+{"op": "text.range", "id": "pattern", "name": "prefix", "lo": 0, "hi": 0}
+{"op": "text.range", "id": "pattern", "name": "suffix", "lo": 4, "hi": 4}
+{"op": "text.compare", "id": "pattern", "i": 5, "other": "pattern", "j": 1}
+{"op": "grid.get", "id": "failure", "r": 0, "c": 0}
+{"op": "text.range", "id": "pattern", "name": "prefix", "lo": 0, "hi": -1}
+{"op": "text.range", "id": "pattern", "name": "suffix", "lo": 5, "hi": 4}
+{"op": "text.compare", "id": "pattern", "i": 5, "other": "pattern", "j": 0}
+{"op": "grid.set", "id": "failure", "r": 0, "c": 5, "value": 0}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 0}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 0}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 0}
+{"op": "text.compare", "id": "text", "i": 0, "other": "pattern", "j": 0}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 1}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 1}
+{"op": "text.compare", "id": "text", "i": 1, "other": "pattern", "j": 1}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 2}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 2}
+{"op": "text.compare", "id": "text", "i": 2, "other": "pattern", "j": 2}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 3}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 3}
+{"op": "text.compare", "id": "text", "i": 3, "other": "pattern", "j": 3}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 4}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 4}
+{"op": "text.compare", "id": "text", "i": 4, "other": "pattern", "j": 4}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 5}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 5}
+{"op": "text.compare", "id": "text", "i": 5, "other": "pattern", "j": 5}
+{"op": "grid.get", "id": "failure", "r": 0, "c": 4}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 3}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 2}
+{"op": "text.compare", "id": "text", "i": 5, "other": "pattern", "j": 3}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 6}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 4}
+{"op": "text.compare", "id": "text", "i": 6, "other": "pattern", "j": 4}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 7}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 5}
+{"op": "text.compare", "id": "text", "i": 7, "other": "pattern", "j": 5}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 8}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 6}
+{"op": "text.mark", "id": "text", "i": 2, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 3, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 4, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 5, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 6, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 7, "state": "done"}
+{"op": "var", "name": "matches", "value": "2"}
+{"op": "grid.get", "id": "failure", "r": 0, "c": 5}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 0}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 8}
+{"op": "text.compare", "id": "text", "i": 8, "other": "pattern", "j": 0}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 9}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 1}
+{"op": "text.compare", "id": "text", "i": 9, "other": "pattern", "j": 1}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 10}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 2}
+{"op": "text.compare", "id": "text", "i": 10, "other": "pattern", "j": 2}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 11}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 3}
+{"op": "text.compare", "id": "text", "i": 11, "other": "pattern", "j": 3}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 12}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 4}
+{"op": "text.compare", "id": "text", "i": 12, "other": "pattern", "j": 4}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 13}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 5}
+{"op": "text.compare", "id": "text", "i": 13, "other": "pattern", "j": 5}
+{"op": "grid.get", "id": "failure", "r": 0, "c": 4}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 3}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 10}
+{"op": "text.compare", "id": "text", "i": 13, "other": "pattern", "j": 3}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 14}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 4}
+{"op": "text.compare", "id": "text", "i": 14, "other": "pattern", "j": 4}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 15}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 5}
+{"op": "text.compare", "id": "text", "i": 15, "other": "pattern", "j": 5}
+{"op": "grid.get", "id": "failure", "r": 0, "c": 4}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 3}
+{"op": "text.align", "id": "pattern", "under": "text", "offset": 12}
+{"op": "text.compare", "id": "text", "i": 15, "other": "pattern", "j": 3}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 16}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 4}
+{"op": "text.compare", "id": "text", "i": 16, "other": "pattern", "j": 4}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 17}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 5}
+{"op": "text.compare", "id": "text", "i": 17, "other": "pattern", "j": 5}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 18}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 6}
+{"op": "text.mark", "id": "text", "i": 12, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 13, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 14, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 15, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 16, "state": "done"}
+{"op": "text.mark", "id": "text", "i": 17, "state": "done"}
+{"op": "var", "name": "matches", "value": "2, 12"}
+{"op": "grid.get", "id": "failure", "r": 0, "c": 5}
+{"op": "text.pointer", "id": "pattern", "name": "j", "i": 0}

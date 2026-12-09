@@ -1,0 +1,37 @@
+{
+  "id": "strings/lz77-compression",
+  "title": "LZ77 compression",
+  "module": "I",
+  "tier": 3,
+  "summary": "Slide a window over the text and replace each stretch that already occurs in the window with its distance and length, followed by one new character.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n · w)",
+    "worst": "O(n · w · L)",
+    "space": "O(w)"
+  },
+  "inputs": [
+    {
+      "id": "repeats",
+      "title": "ABABCABABD: a short match, then a longer one"
+    },
+    {
+      "id": "run",
+      "title": "A run of As: the copy overlaps what it is copying"
+    },
+    {
+      "id": "sliding",
+      "title": "Sixteen characters: the window slides"
+    },
+    {
+      "id": "no-repeats",
+      "title": "No repeats: the output is longer than the input"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/lz77_compression.py",
+    "cpp": "impl/cpp/topics/strings/lz77_compression.cpp",
+    "csharp": "impl/csharp/Topics/Strings/Lz77Compression.cs",
+    "java": "impl/java/src/main/java/topics/strings/Lz77Compression.java"
+  }
+}
