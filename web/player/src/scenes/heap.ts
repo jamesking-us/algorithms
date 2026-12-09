@@ -57,16 +57,17 @@ export class HeapView implements SceneView {
   private theme!: Theme;
   private last: { a: ArrayState; focus: TraceEvent | null; state: State } | null = null;
 
-  constructor(final: ArrayState) {
-    this.row = new ArrayView(final, { tallest: ROW_TALLEST });
+  constructor(final: ArrayState, options: { titled?: boolean } = {}) {
+    this.row = new ArrayView(final, { tallest: ROW_TALLEST, titled: options.titled });
     const n = Math.max(1, final.items.length);
     const levels = Math.floor(Math.log2(n)) + 1;
     const rowSize = this.row.size();
-    this.width = Math.max(rowSize.width - 1.5, 2 ** (levels - 1) * (2 * RADIUS + 0.25));
+    this.width = Math.max(rowSize.width - 1.5 - 2 * this.row.shift, 2 ** (levels - 1) * (2 * RADIUS + 0.25));
     this.treeHeight = (levels - 1) * LEVEL + 2 * RADIUS + 2 * MARGIN;
     const total = this.treeHeight + rowSize.height;
     this.row.group.position.y = -total / 2 + rowSize.height / 2;
     this.tree.position.y = total / 2 - this.treeHeight / 2;
+    this.tree.position.x = this.row.shift;
     this.group.add(this.row.group, this.tree);
 
     const top = ((levels - 1) * LEVEL) / 2;
@@ -95,7 +96,10 @@ export class HeapView implements SceneView {
 
   size(): { width: number; height: number } {
     const rowSize = this.row.size();
-    return { width: Math.max(rowSize.width, this.width + 2 * RADIUS + 1.6), height: this.treeHeight + rowSize.height };
+    return {
+      width: Math.max(rowSize.width, this.width + 2 * RADIUS + 1.6 + 2 * this.row.shift),
+      height: this.treeHeight + rowSize.height,
+    };
   }
 
   setTheme(theme: Theme): void {

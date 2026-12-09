@@ -80,15 +80,21 @@ export class ArrayView implements SceneView {
   private pointerRows = 0;
 
   /** `final` is the array at the end of the trace; its length fixes the layout. */
-  constructor(final: ArrayState, options: { tallest?: number } = {}) {
+  /** How far the slots stand right of centre, to leave room on the left for the array's name. */
+  readonly shift: number;
+
+  /** `titled` says the array shares the stage with others, so its name is shown beside it. */
+  constructor(final: ArrayState, options: { tallest?: number; titled?: boolean } = {}) {
+    this.shift = options.titled ? Math.min(3.2, 0.27 * final.id.length + 0.2) / 2 : 0;
     this.n = Math.max(1, final.items.length);
     this.tallest = options.tallest ?? Math.max(4, this.n * PITCH * 0.4);
     this.floor = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5 }));
     this.floor.scale.set(this.n * PITCH + 0.6, 0.03, 0.03);
-    this.floor.position.set(0, this.floorY, BAR / 2);
+    this.floor.position.set(this.shift, this.floorY, BAR / 2);
     this.group.add(this.floor);
-    this.title = label('ap-title', final.id);
-    this.title.position.set(this.slotX(0) - PITCH * 0.5 - 0.55, this.floorY + 0.45, BAR / 2);
+    // The name ends just short of the first slot, however long it is.
+    this.title = label('ap-title ap-end', final.id);
+    this.title.position.set(this.slotX(0) - PITCH * 0.5 - 0.12, this.floorY + 0.45, BAR / 2);
     this.group.add(this.title);
     for (let i = 0; i < this.n; i++) {
       const index = label('ap-index', String(i));
@@ -99,7 +105,7 @@ export class ArrayView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: this.n * PITCH + 1.5, height: this.tallest + ABOVE + BELOW };
+    return { width: this.n * PITCH + 1.5 + 2 * this.shift, height: this.tallest + ABOVE + BELOW };
   }
 
   private get floorY(): number {
@@ -107,7 +113,7 @@ export class ArrayView implements SceneView {
   }
 
   private slotX(i: number): number {
-    return (i - (this.n - 1) / 2) * PITCH;
+    return (i - (this.n - 1) / 2) * PITCH + this.shift;
   }
 
   /** How the bar for an item is meant to look now, for a view that draws the item a second time. */

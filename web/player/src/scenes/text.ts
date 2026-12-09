@@ -74,9 +74,9 @@ export class TextView implements SceneView {
     this.height = texts.length * TILE.height + under.reduce((sum, u) => sum + u, 0) + (texts.length - 1) * GAP;
     let top = this.height / 2;
     texts.forEach((text, k) => {
-      const title = label('ap-title', text.id);
+      const title = label('ap-title ap-end', text.id);
       const y = top - TILE.height / 2;
-      title.position.set(this.slotX(0) - PITCH * 0.5 - 0.5, y, 0);
+      title.position.set(this.slotX(0) - PITCH * 0.5 - 0.15, y, 0);
       this.group.add(title);
       this.rows.push({
         id: text.id, y, tiles: [], ranges: new Map(), pointers: new Map(), title, offset: 0, targetOffset: 0,

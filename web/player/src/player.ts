@@ -230,7 +230,8 @@ export class AlgoPlayer extends HTMLElement {
     for (const id of final.order) {
       const structure = final.structures[id];
       if (structure.kind === 'array') {
-        this.views.push({ id, view: structure.layout === 'heap' ? new HeapView(structure) : new ArrayView(structure) });
+        const titled = final.order.filter((other) => final.structures[other].kind === 'array').length > 1;
+        this.views.push({ id, view: structure.layout === 'heap' ? new HeapView(structure, { titled }) : new ArrayView(structure, { titled }) });
       }
       else if (structure.kind === 'graph') this.views.push({ id, view: new GraphView(structure) });
       else if (structure.kind === 'grid') this.views.push({ id, view: new GridView(structure) });
