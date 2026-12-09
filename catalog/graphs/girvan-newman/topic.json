@@ -1,0 +1,33 @@
+{
+  "id": "graphs/girvan-newman",
+  "title": "Girvan-Newman communities",
+  "module": "F",
+  "tier": 3,
+  "summary": "Split a network into communities by removing, again and again, the edge that most shortest paths cross, and keep the split whose modularity is highest.",
+  "complexity": {
+    "best": "O(E² · V)",
+    "average": "O(E² · V)",
+    "worst": "O(E² · V)",
+    "space": "O(V + E)"
+  },
+  "inputs": [
+    {
+      "id": "two-clusters",
+      "title": "Two clusters joined by one edge"
+    },
+    {
+      "id": "three-groups",
+      "title": "Three triangles in a ring"
+    },
+    {
+      "id": "chain",
+      "title": "A chain of six nodes"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/girvan_newman.py",
+    "cpp": "impl/cpp/topics/graphs/girvan_newman.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/GirvanNewman.cs",
+    "java": "impl/java/src/main/java/topics/graphs/GirvanNewman.java"
+  }
+}

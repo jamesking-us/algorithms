@@ -1,0 +1,33 @@
+{
+  "id": "graphs/bron-kerbosch",
+  "title": "Bron-Kerbosch maximal cliques",
+  "module": "F",
+  "tier": 3,
+  "summary": "List every maximal clique of a graph by growing a clique R from candidates P while X remembers nodes already covered, branching only on the nodes a well-chosen pivot does not reach.",
+  "complexity": {
+    "best": "O(V²)",
+    "average": "O(3^(V/3))",
+    "worst": "O(3^(V/3))",
+    "space": "O(V²)"
+  },
+  "inputs": [
+    {
+      "id": "six-nodes",
+      "title": "Six nodes, five maximal cliques"
+    },
+    {
+      "id": "overlapping",
+      "title": "Cliques that share nodes"
+    },
+    {
+      "id": "pivot-prunes",
+      "title": "A five-node clique: the pivot cuts the branches"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/bron_kerbosch.py",
+    "cpp": "impl/cpp/topics/graphs/bron_kerbosch.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/BronKerbosch.cs",
+    "java": "impl/java/src/main/java/topics/graphs/BronKerbosch.java"
+  }
+}
