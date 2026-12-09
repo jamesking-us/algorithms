@@ -1,0 +1,165 @@
+"""Recursion and backtracking topics checked against brute force or the defining property of the result."""
+
+from itertools import combinations, permutations, product
+
+from hypothesis import assume, given, settings
+from hypothesis import strategies as st
+
+from algoviz import Prng, Tracer
+from fuzzing.recursion import map_and_start, solved_sudoku
+from topics.recursion import flood_fill, n_queens, permutations_and_subsets, sudoku_solver
+
+# -- flood fill ------------------------------------------------------------------------
+
+
+def reference_region(cells: list[str], start: list[int]) -> set[tuple[int, int]]:
+    """Cells connected to start, by growing a set until a whole pass adds nothing. No recursion, no stack."""
+    rows, cols = len(cells), len(cells[0])
+    region = {(start[0], start[1])}
+    grew = True
+    while grew:
+        grew = False
+        for r in range(rows):
+            for c in range(cols):
+                if cells[r][c] == "#" or (r, c) in region:
+                    continue
+                if {(r - 1, c), (r, c + 1), (r + 1, c), (r, c - 1)} & region:
+                    region.add((r, c))
+                    grew = True
+    return region
+
+
+@given(seed=st.integers(0, 2**32))
+def test_flood_fill_paints_exactly_the_connected_region(seed):
+    input = map_and_start(Prng(seed))
+    t = Tracer.none()
+    grid = t.grid("grid", input["grid"])
+    order = flood_fill.flood_fill(grid, t, grid.cell(*input["start"]))
+    assert order[0] == grid.cell(*input["start"])
+    assert len(order) == len(set(order))  # nothing is painted twice
+    assert {(grid.row(cell), grid.col(cell)) for cell in order} == reference_region(input["grid"]["cells"], input["start"])
+
+
+# -- n-queens --------------------------------------------------------------------------
+
+
+def is_peaceful(queens: tuple[int, ...]) -> bool:
+    """No two queens share a column or a diagonal (they cannot share a row: one per row)."""
+    return all(
+        queens[a] != queens[b] and abs(queens[a] - queens[b]) != b - a for a, b in combinations(range(len(queens)), 2)
+    )
+
+
+@settings(deadline=None, max_examples=16)
+@given(n=st.integers(1, 8))
+def test_n_queens_finds_the_first_solution(n):
+    """Trying columns left to right, row by row, must find the lexicographically smallest solution."""
+    answer = n_queens.n_queens(n, Tracer.none())
+    expected = next((list(p) for p in permutations(range(n)) if is_peaceful(p)), [])
+    assert answer == expected
+
+
+# -- sudoku ----------------------------------------------------------------------------
+
+
+def all_small_sudokus() -> list[tuple[tuple[int, ...], ...]]:
+    """Every valid filled 4x4 grid, by brute force over all ways to choose four rows."""
+    rows = list(permutations(range(1, 5)))
+    found = []
+    for grid in product(rows, repeat=4):
+        columns_ok = all(len({grid[r][c] for r in range(4)}) == 4 for c in range(4))
+        boxes_ok = all(
+            len({grid[r][c] for r in (top, top + 1) for c in (left, left + 1)}) == 4
+            for top in (0, 2)
+            for left in (0, 2)
+        )
+        if columns_ok and boxes_ok:
+            found.append(grid)
+    return found
+
+
+SMALL_SUDOKUS = all_small_sudokus()
+
+
+def givens_conflict(values: list[list[int]]) -> bool:
+    """Do two equal given digits share a row, a column or a box?"""
+    n = len(values)
+    box = 2 if n == 4 else 3
+    given_cells = [(r, c) for r in range(n) for c in range(n) if values[r][c] != 0]
+    for (r1, c1), (r2, c2) in combinations(given_cells, 2):
+        same_box = r1 // box == r2 // box and c1 // box == c2 // box
+        if values[r1][c1] == values[r2][c2] and (r1 == r2 or c1 == c2 or same_box):
+            return True
+    return False
+
+
+def test_there_are_288_small_sudokus():
+    assert len(SMALL_SUDOKUS) == 288
+
+
+@given(
+    solution=st.sampled_from(SMALL_SUDOKUS),
+    blank=st.lists(st.booleans(), min_size=16, max_size=16),
+    change=st.none() | st.tuples(st.integers(0, 3), st.integers(0, 3), st.integers(1, 4)),
+)
+def test_sudoku_4x4_against_every_valid_grid(solution, blank, change):
+    values = [[0 if blank[4 * r + c] else solution[r][c] for c in range(4)] for r in range(4)]
+    if change is not None:
+        values[change[0]][change[1]] = change[2]  # may leave the puzzle without a solution
+    assume(not givens_conflict(values))
+    matching = [
+        grid for grid in SMALL_SUDOKUS if all(values[r][c] in (0, grid[r][c]) for r in range(4) for c in range(4))
+    ]
+
+    t = Tracer.none()
+    grid = t.grid("grid", {"values": [row[:] for row in values]})
+    solved = sudoku_solver.solve_sudoku(grid, t)
+    result = tuple(tuple(grid.value(r, c) for c in range(4)) for r in range(4))
+    assert solved == bool(matching)
+    if solved:
+        assert result in matching  # valid, and every given is still in place
+    else:
+        assert result == tuple(tuple(row) for row in values)  # every attempt was undone
+
+
+@settings(deadline=None, max_examples=25)
+@given(seed=st.integers(0, 2**32), blanks=st.integers(30, 45))
+def test_sudoku_9x9_solutions_are_valid(seed, blanks):
+    prng = Prng(seed)
+    values = solved_sudoku(prng, 3)
+    cells = [(r, c) for r in range(9) for c in range(9)]
+    prng.shuffle(cells)
+    for r, c in cells[:blanks]:
+        values[r][c] = 0
+
+    t = Tracer.none()
+    grid = t.grid("grid", {"values": [row[:] for row in values]})
+    assert sudoku_solver.solve_sudoku(grid, t)
+    result = [[grid.value(r, c) for c in range(9)] for r in range(9)]
+    digits = set(range(1, 10))
+    for k in range(9):
+        assert set(result[k]) == digits
+        assert {result[r][k] for r in range(9)} == digits
+        top, left = 3 * (k // 3), 3 * (k % 3)
+        assert {result[top + r][left + c] for r in range(3) for c in range(3)} == digits
+    assert all(values[r][c] in (0, result[r][c]) for r in range(9) for c in range(9))
+
+
+# -- permutations and subsets ----------------------------------------------------------
+
+
+@given(values=st.lists(st.integers(-20, 20), unique=True, max_size=5))
+def test_permutations_like_itertools(values):
+    t = Tracer.none()
+    a = t.array("a", values)
+    found = permutations_and_subsets.permutations(a, t)
+    assert sorted(found) == sorted(list(p) for p in permutations(values))
+    assert a.to_list() == values  # every swap was undone
+
+
+@given(values=st.lists(st.integers(-20, 20), unique=True, max_size=6))
+def test_subsets_like_itertools(values):
+    t = Tracer.none()
+    found = permutations_and_subsets.subsets(t.array("a", values), t)
+    expected = [list(c) for size in range(len(values) + 1) for c in combinations(values, size)]
+    assert sorted(found) == sorted(expected)

@@ -1,0 +1,59 @@
+{"trace": 1, "topic": "graphs/bipartite-check", "input": "hexagon"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "A", "x": 0.5, "y": 0.08}, {"label": "B", "x": 0.88, "y": 0.29}, {"label": "C", "x": 0.88, "y": 0.71}, {"label": "D", "x": 0.5, "y": 0.92}, {"label": "E", "x": 0.12, "y": 0.71}, {"label": "F", "x": 0.12, "y": 0.29}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 0, 1], [0, 3, 1]]}
+{"op": "seq.new", "id": "queue", "kind": "queue", "of": "g"}
+{"op": "graph.value", "id": "g", "node": 0, "value": 0}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 0}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.value", "id": "g", "node": 1, "value": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 1}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 5}
+{"op": "graph.value", "id": "g", "node": 5, "value": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 5, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 5}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 3}
+{"op": "graph.value", "id": "g", "node": 3, "value": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 3, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 3}
+{"op": "graph.node", "id": "g", "node": 0, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 0}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.value", "id": "g", "node": 2, "value": 0}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 2}
+{"op": "graph.node", "id": "g", "node": 1, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 4}
+{"op": "graph.value", "id": "g", "node": 4, "value": 0}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 4, "state": "tree"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 0}
+{"op": "graph.node", "id": "g", "node": 5, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 2}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 0}
+{"op": "graph.node", "id": "g", "node": 3, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 1}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.node", "id": "g", "node": 2, "state": "visited"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 3}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.node", "id": "g", "node": 4, "state": "visited"}
+{"op": "note", "text": "Every edge joins side 0 to side 1: the graph is bipartite"}

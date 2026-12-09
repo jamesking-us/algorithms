@@ -1,0 +1,55 @@
+from algoviz import Prng
+
+from . import generator
+from .graphs import open_cell, random_map
+
+
+@generator("recursion/flood-fill")
+def map_and_start(prng: Prng) -> dict:
+    grid = random_map(prng)
+    return {"grid": grid, "start": open_cell(prng, grid["cells"])}
+
+
+@generator("recursion/n-queens")
+def board_size(prng: Prng) -> dict:
+    return {"n": 1 + prng.next_int(6)}
+
+
+def solved_sudoku(prng: Prng, box: int) -> list[list[int]]:
+    """A valid filled grid: a fixed pattern with its digits, rows and columns shuffled within their bands."""
+    n = box * box
+
+    def shuffled_lines() -> list[int]:
+        bands = list(range(box))
+        prng.shuffle(bands)
+        lines = []
+        for band in bands:
+            within = list(range(box))
+            prng.shuffle(within)
+            lines += [band * box + k for k in within]
+        return lines
+
+    rows, cols = shuffled_lines(), shuffled_lines()
+    digits = list(range(1, n + 1))
+    prng.shuffle(digits)
+    return [[digits[(box * (r % box) + r // box + c) % n] for c in cols] for r in rows]
+
+
+@generator("recursion/sudoku-solver")
+def small_sudoku(prng: Prng) -> dict:
+    """A 4x4 puzzle. One time in four a given is overwritten, which usually leaves no solution."""
+    values = solved_sudoku(prng, 2)
+    for row in values:
+        for c in range(4):
+            if prng.next_int(5) < 3:
+                row[c] = 0
+    if prng.next_int(4) == 0:
+        values[prng.next_int(4)][prng.next_int(4)] = 1 + prng.next_int(4)
+    return {"grid": {"values": values}}
+
+
+@generator("recursion/permutations-and-subsets")
+def few_distinct_values(prng: Prng) -> dict:
+    values = list(range(1, 10))
+    prng.shuffle(values)
+    return {"values": values[: prng.next_int(5)]}
