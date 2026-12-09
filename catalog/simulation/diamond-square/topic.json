@@ -1,0 +1,37 @@
+{
+  "id": "simulation/diamond-square",
+  "title": "Diamond-square terrain",
+  "module": "P",
+  "tier": 2,
+  "summary": "A random landscape built coarse to fine: the middle of every square, then the middle of every edge, each the average of its neighbours plus a random offset that shrinks every pass.",
+  "complexity": {
+    "best": "O(n) for n heights",
+    "average": "O(n) for n heights",
+    "worst": "O(n) for n heights",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "rough",
+      "title": "Roughness 0.6: hills and bumps"
+    },
+    {
+      "id": "smooth",
+      "title": "The same draws, roughness 0.3: gentle hills"
+    },
+    {
+      "id": "slope",
+      "title": "Corners at two heights: a rough slope"
+    },
+    {
+      "id": "finer-grid",
+      "title": "17 by 17: one more pass of detail"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/diamond_square.py",
+    "cpp": "impl/cpp/topics/simulation/diamond_square.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/DiamondSquare.cs",
+    "java": "impl/java/src/main/java/topics/simulation/DiamondSquare.java"
+  }
+}

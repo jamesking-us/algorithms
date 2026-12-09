@@ -1,0 +1,37 @@
+{
+  "id": "simulation/marching-squares",
+  "title": "Marching squares",
+  "module": "P",
+  "tier": 2,
+  "summary": "Trace the contour where a field sampled on a grid crosses a level: each cell turns its four corners into a case number, and a table of sixteen cases says where the line goes.",
+  "complexity": {
+    "best": "O(cells)",
+    "average": "O(cells)",
+    "worst": "O(cells)",
+    "space": "O(cells) for the contour"
+  },
+  "inputs": [
+    {
+      "id": "one-hill",
+      "title": "One hill: a closed loop"
+    },
+    {
+      "id": "saddle-joined",
+      "title": "Two hills at level 5.5: the saddle cell joins them"
+    },
+    {
+      "id": "saddle-apart",
+      "title": "The same hills at level 6.5: the saddle cell parts them"
+    },
+    {
+      "id": "open-contour",
+      "title": "A low level: the contour runs off the edge"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/marching_squares.py",
+    "cpp": "impl/cpp/topics/simulation/marching_squares.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/MarchingSquares.cs",
+    "java": "impl/java/src/main/java/topics/simulation/MarchingSquares.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "simulation/predator-prey",
+  "title": "Predator-prey (Lotka-Volterra)",
+  "module": "P",
+  "tier": 2,
+  "summary": "Prey breed, predators eat them, and the two populations chase each other round a closed orbit, followed step by step with the Runge-Kutta method.",
+  "complexity": {
+    "best": "O(1) per step",
+    "average": "O(1) per step",
+    "worst": "O(1) per step",
+    "space": "O(steps) for the orbit"
+  },
+  "inputs": [
+    {
+      "id": "cycles",
+      "title": "Boom and bust: two full cycles"
+    },
+    {
+      "id": "near-equilibrium",
+      "title": "Near the equilibrium: a small, almost elliptical orbit"
+    },
+    {
+      "id": "big-swings",
+      "title": "Far from it: predators almost die out"
+    },
+    {
+      "id": "euler-drifts",
+      "title": "Euler's method beside RK4: an orbit that spirals out"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/predator_prey.py",
+    "cpp": "impl/cpp/topics/simulation/predator_prey.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/PredatorPrey.cs",
+    "java": "impl/java/src/main/java/topics/simulation/PredatorPrey.java"
+  }
+}
