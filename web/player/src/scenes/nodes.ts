@@ -63,7 +63,7 @@ interface PointerVisual {
   placed: boolean;
 }
 
-function roundedRect(width: number, height: number, radius: number): THREE.ShapeGeometry {
+export function roundedRect(width: number, height: number, radius: number): THREE.ShapeGeometry {
   const [w, h] = [width / 2, height / 2];
   const shape = new THREE.Shape();
   shape.moveTo(-w + radius, -h);

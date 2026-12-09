@@ -169,6 +169,30 @@ pointer tag. Call `nodes.free` in every language, including the garbage-collecte
 is what removes the node from the picture. In C++ the pool owns the nodes and algorithms
 hold plain `TracedNode*`.
 
+### Buckets
+
+The storage of a hash table: `t.buckets("table", 8)` makes eight empty buckets, drawn in a
+row with each bucket's entries stacked beneath it. An entry has an integer key, an optional
+integer value and an optional label shown in place of the key. Separate chaining puts
+several entries in a bucket; open addressing puts at most one.
+
+| Method | Records | Returns |
+|---|---|---|
+| `b.count()` | nothing | the number of buckets (`Count` in C#) |
+| `b.size(bucket)` | nothing | the number of entries in a bucket |
+| `b.probe(bucket)` | the bucket being examined | |
+| `b.key(bucket, i)` | a comparison with entry `i` | its key |
+| `b.peek_key(bucket, i)`, `b.value(bucket, i)` | nothing | its key, its value |
+| `b.put(bucket, key)`, `b.put(bucket, key, value)` | an entry added at the end of the bucket | |
+| `b.set_value(bucket, i, value)` | a write | |
+| `b.remove(bucket, i)` | the entry leaving | |
+| `b.mark(bucket, state)` | a persistent mark on the bucket (`rejected` for a tombstone) | |
+| `b.resize(count)` | the table replaced by `count` empty buckets | |
+
+`put` takes a label as a last argument in every language (`label=` in Python and C#). The
+hash function is ordinary code in the topic; show its result with `t.set`, as
+`hashing/hash-table-chaining` does.
+
 ### Queue, stack, priority queue
 
 | Method | Queue | Stack | Priority queue |

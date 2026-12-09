@@ -10,6 +10,7 @@ import { Model, type State } from './model';
 import { describe } from './narrate';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
+import { BucketsView } from './scenes/buckets';
 import { GraphView } from './scenes/graph';
 import { GridView } from './scenes/grid';
 import { NodesView } from './scenes/nodes';
@@ -31,7 +32,7 @@ const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
 /** Events that only annotate the picture. Lines that emit nothing else are instrumentation. */
 const ANNOTATIONS = new Set([
   'note', 'var', 'call', 'return', 'array.mark', 'array.range', 'array.pointer',
-  'graph.node', 'graph.edge', 'graph.value', 'grid.mark', 'nodes.mark', 'nodes.pointer', 'nodes.drop',
+  'graph.node', 'graph.edge', 'graph.value', 'grid.mark', 'nodes.mark', 'nodes.pointer', 'nodes.drop', 'buckets.mark',
 ]);
 
 const ICONS = {
@@ -217,6 +218,7 @@ export class AlgoPlayer extends HTMLElement {
       if (structure.kind === 'array') this.views.push({ id, view: new ArrayView(structure) });
       else if (structure.kind === 'graph') this.views.push({ id, view: new GraphView(structure) });
       else if (structure.kind === 'grid') this.views.push({ id, view: new GridView(structure) });
+      else if (structure.kind === 'buckets') this.views.push({ id, view: new BucketsView(structure) });
       else if (structure.kind === 'nodes') this.views.push({ id, view: new NodesView(structure) });
     }
     this.stage.setViews(this.views.map((v) => v.view));

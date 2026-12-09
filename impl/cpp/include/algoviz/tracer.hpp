@@ -25,6 +25,7 @@ using Where = std::source_location;
 using Fields = std::initializer_list<std::pair<std::string_view, Json>>;
 
 class TracedArray;
+class TracedBuckets;
 class TracedGraph;
 class TracedNodes;
 class TracedGrid;
@@ -64,6 +65,8 @@ class Tracer {
   // An empty table with one row and one column per label.
   inline TracedGrid table(std::string id, const std::vector<std::string>& row_labels,
                           const std::vector<std::string>& col_labels, Where at = Where::current());
+  // A hash table of `count` empty buckets.
+  inline TracedBuckets buckets(std::string id, int count, Where at = Where::current());
   // A pool of linked nodes drawn as a "list" or as a "tree".
   inline TracedNodes nodes(std::string id, std::string_view layout, Where at = Where::current());
   inline TracedQueue queue(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
@@ -511,6 +514,85 @@ class TracedPriorityQueue {
   std::vector<std::pair<double, int>> items_;  // sorted by (priority, value), stable
 };
 
+// The storage of a hash table: numbered buckets, each a list of (key, value) entries.
+class TracedBuckets {
+ public:
+  TracedBuckets(Tracer& t, std::string id, int count, const Where& at)
+      : t_(&t), id_(std::move(id)), b_(static_cast<std::size_t>(count)) {
+    t_->emit("buckets.new", {{"id", id_}, {"count", count}}, at);
+  }
+
+  // The number of buckets.
+  int count() const { return static_cast<int>(b_.size()); }
+  // The number of entries in a bucket.
+  int size(int bucket) const { return static_cast<int>(at(bucket).size()); }
+
+  // Record that the bucket is being examined.
+  void probe(int bucket, Where at = Where::current()) { t_->emit("buckets.probe", {{"id", id_}, {"bucket", bucket}}, at); }
+
+  // The key of entry i in the bucket, recorded as a read.
+  int key(int bucket, int i, Where at = Where::current()) {
+    t_->emit("buckets.read", {{"id", id_}, {"bucket", bucket}, {"i", i}}, at);
+    return entry(bucket, i).key;
+  }
+  // The key of entry i in the bucket, untraced.
+  int peek_key(int bucket, int i) const { return entry(bucket, i).key; }
+  // The value of entry i in the bucket, untraced.
+  int value(int bucket, int i) const { return entry(bucket, i).value; }
+
+  // Add an entry at the end of the bucket.
+  void put(int bucket, int key, Where at = Where::current()) { add(bucket, key, 0, Json(), Json(), at); }
+  void put(int bucket, int key, int value, Where at = Where::current()) { add(bucket, key, value, Json(value), Json(), at); }
+  // Add an entry that shows `label` in place of its key.
+  void put(int bucket, int key, std::string_view label, Where at = Where::current()) {
+    add(bucket, key, 0, Json(), Json(label), at);
+  }
+  void put(int bucket, int key, int value, std::string_view label, Where at = Where::current()) {
+    add(bucket, key, value, Json(value), Json(label), at);
+  }
+
+  void set_value(int bucket, int i, int value, Where at = Where::current()) {
+    b_.at(static_cast<std::size_t>(bucket)).at(static_cast<std::size_t>(i)).value = value;
+    t_->emit("buckets.value", {{"id", id_}, {"bucket", bucket}, {"i", i}, {"value", value}}, at);
+  }
+
+  void remove(int bucket, int i, Where at = Where::current()) {
+    auto& entries = b_.at(static_cast<std::size_t>(bucket));
+    entries.erase(entries.begin() + i);
+    t_->emit("buckets.remove", {{"id", id_}, {"bucket", bucket}, {"i", i}}, at);
+  }
+
+  void mark(int bucket, std::string_view state, Where at = Where::current()) {
+    t_->emit("buckets.mark", {{"id", id_}, {"bucket", bucket}, {"state", state}}, at);
+  }
+
+  // Replace the table with `count` empty buckets. Save the entries first.
+  void resize(int count, Where at = Where::current()) {
+    b_.assign(static_cast<std::size_t>(count), {});
+    t_->emit("buckets.resize", {{"id", id_}, {"count", count}}, at);
+  }
+
+ private:
+  struct Entry {
+    int key;
+    int value;
+  };
+
+  const std::vector<Entry>& at(int bucket) const { return b_.at(static_cast<std::size_t>(bucket)); }
+  const Entry& entry(int bucket, int i) const { return at(bucket).at(static_cast<std::size_t>(i)); }
+
+  void add(int bucket, int key, int value, Json shown, Json label, const Where& where) {
+    b_.at(static_cast<std::size_t>(bucket)).push_back({key, value});
+    t_->emit("buckets.put",
+             {{"id", id_}, {"bucket", bucket}, {"key", key}, {"value", std::move(shown)}, {"label", std::move(label)}},
+             where);
+  }
+
+  Tracer* t_;
+  std::string id_;
+  std::vector<std::vector<Entry>> b_;
+};
+
 // One node of a linked structure. Create nodes with TracedNodes::create; the pool owns them.
 class TracedNode {
  public:
@@ -629,6 +711,9 @@ inline TracedGrid Tracer::table(std::string id, const std::vector<std::string>& 
                                 const std::vector<std::string>& col_labels, Where at) {
   Json spec(Json::Object{{"row_labels", Json(row_labels)}, {"col_labels", Json(col_labels)}});
   return TracedGrid(*this, std::move(id), spec, at);
+}
+inline TracedBuckets Tracer::buckets(std::string id, int count, Where at) {
+  return TracedBuckets(*this, std::move(id), count, at);
 }
 inline TracedNodes Tracer::nodes(std::string id, std::string_view layout, Where at) {
   return TracedNodes(*this, std::move(id), layout, at);

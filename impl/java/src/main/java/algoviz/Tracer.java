@@ -73,6 +73,11 @@ public final class Tracer {
         return new TracedGrid(this, id, rowLabels, colLabels);
     }
 
+    /** A hash table of {@code count} empty buckets. */
+    public TracedBuckets buckets(String id, int count) {
+        return new TracedBuckets(this, id, count);
+    }
+
     /** A pool of linked nodes drawn as a "list" or as a "tree". */
     public TracedNodes nodes(String id, String layout) {
         return new TracedNodes(this, id, layout);

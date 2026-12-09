@@ -65,6 +65,10 @@ class Tracer:
         """A pool of linked nodes drawn as a `list` or as a `tree`."""
         return TracedNodes(self, id, layout)
 
+    def buckets(self, id: str, count: int) -> "TracedBuckets":
+        """A hash table of `count` empty buckets."""
+        return TracedBuckets(self, id, count)
+
     def queue(self, id: str, of: str | None = None) -> "TracedQueue":
         return TracedQueue(self, id, of)
 
@@ -371,6 +375,62 @@ class TracedNodes:
     def drop(self, name: str) -> None:
         """Stop showing a named reference."""
         self._emit("nodes.drop", name=name)
+
+
+class TracedBuckets:
+    """The storage of a hash table: numbered buckets, each a list of (key, value) entries."""
+
+    def __init__(self, tracer: Tracer, id: str, count: int) -> None:
+        self._t = tracer
+        self._id = id
+        self._b: list[list[list]] = [[] for _ in range(count)]
+        tracer.emit("buckets.new", id=id, count=count)
+
+    def count(self) -> int:
+        """The number of buckets."""
+        return len(self._b)
+
+    def size(self, bucket: int) -> int:
+        """The number of entries in a bucket."""
+        return len(self._b[bucket])
+
+    def probe(self, bucket: int) -> None:
+        """Record that the bucket is being examined."""
+        self._t.emit("buckets.probe", id=self._id, bucket=bucket)
+
+    def key(self, bucket: int, i: int) -> int:
+        """The key of entry `i` in the bucket, recorded as a read."""
+        self._t.emit("buckets.read", id=self._id, bucket=bucket, i=i)
+        return self._b[bucket][i][0]
+
+    def peek_key(self, bucket: int, i: int) -> int:
+        """The key of entry `i` in the bucket, untraced."""
+        return self._b[bucket][i][0]
+
+    def value(self, bucket: int, i: int) -> int:
+        """The value of entry `i` in the bucket, untraced."""
+        return self._b[bucket][i][1]
+
+    def put(self, bucket: int, key: int, value: int | None = None, label: str | None = None) -> None:
+        """Add an entry at the end of the bucket. `label` is shown in place of the key."""
+        self._b[bucket].append([key, value, label])
+        self._t.emit("buckets.put", id=self._id, bucket=bucket, key=key, value=value, label=label)
+
+    def set_value(self, bucket: int, i: int, value: int) -> None:
+        self._b[bucket][i][1] = value
+        self._t.emit("buckets.value", id=self._id, bucket=bucket, i=i, value=value)
+
+    def remove(self, bucket: int, i: int) -> None:
+        del self._b[bucket][i]
+        self._t.emit("buckets.remove", id=self._id, bucket=bucket, i=i)
+
+    def mark(self, bucket: int, state: str) -> None:
+        self._t.emit("buckets.mark", id=self._id, bucket=bucket, state=state)
+
+    def resize(self, count: int) -> None:
+        """Replace the table with `count` empty buckets. Save the entries first."""
+        self._b = [[] for _ in range(count)]
+        self._t.emit("buckets.resize", id=self._id, count=count)
 
 
 class _TracedSeq:

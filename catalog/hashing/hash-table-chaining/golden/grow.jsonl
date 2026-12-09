@@ -1,0 +1,46 @@
+{"trace": 1, "topic": "hashing/hash-table-chaining", "input": "grow"}
+{"op": "buckets.new", "id": "table", "count": 4}
+{"op": "var", "name": "hash", "value": "5 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 5, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "9 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 9, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "13 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 1}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 13, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "2 mod 4 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 2, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "21 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 1}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 2}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 21, "value": null, "label": null}
+{"op": "note", "text": "Too full: double the buckets and rehash every key"}
+{"op": "buckets.resize", "id": "table", "count": 8}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 5, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 9, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 13, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 21, "value": null, "label": null}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 2, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "7 mod 8 = 7"}
+{"op": "buckets.probe", "id": "table", "bucket": 7}
+{"op": "buckets.put", "id": "table", "bucket": 7, "key": 7, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "13 mod 8 = 5"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 1}
+{"op": "var", "name": "hash", "value": "10 mod 8 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 10, "value": null, "label": null}
+{"op": "var", "name": "hash", "value": "18 mod 8 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 1}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 18, "value": null, "label": null}

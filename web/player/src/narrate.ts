@@ -1,6 +1,6 @@
 // Plain-language captions for trace events.
 
-import { findEdge, type ArrayState, type GraphState, type GridState, type SeqState, type State } from './model';
+import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State } from './model';
 import { findNode, nodeText, type NodesState } from './nodes';
 import type { TraceEvent } from './trace';
 
@@ -31,6 +31,12 @@ const CELL_PHRASES: Record<string, (name: string) => string> = {
   rejected: (n) => `Rule out ${n}`,
   idle: (n) => `Clear ${n}`,
 };
+
+function entryText(entry: BucketEntry | undefined): string {
+  if (!entry) return '?';
+  const key = entry.label ?? String(entry.key);
+  return entry.value === null ? key : `${key}: ${entry.value}`;
+}
 
 function formatArgs(args: Record<string, unknown>): string {
   return Object.entries(args)
@@ -146,6 +152,27 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       const text = phrase ? phrase(name) : `Mark ${name} as ${e.state}`;
       return text.charAt(0).toUpperCase() + text.slice(1);
     }
+
+    case 'buckets.new':
+      return `Start with ${e.count} empty buckets`;
+    case 'buckets.probe':
+      return `Go to bucket ${e.bucket}`;
+    case 'buckets.read':
+      return `Compare with ${entryText((s as BucketsState).buckets[e.bucket].entries[e.i])}`;
+    case 'buckets.put': {
+      const entries = (s as BucketsState).buckets[e.bucket].entries;
+      return `Put ${entryText(entries[entries.length - 1])} in bucket ${e.bucket}`;
+    }
+    case 'buckets.value':
+      return `Bucket ${e.bucket}: the value becomes ${e.value}`;
+    case 'buckets.remove':
+      return `Remove ${entryText((sBefore as BucketsState).buckets[e.bucket].entries[e.i])} from bucket ${e.bucket}`;
+    case 'buckets.mark':
+      return e.state === 'rejected'
+        ? `Leave a tombstone in bucket ${e.bucket}`
+        : e.state === 'idle' ? `Clear bucket ${e.bucket}` : `Mark bucket ${e.bucket} as ${e.state}`;
+    case 'buckets.resize':
+      return `Replace the table with ${e.count} empty buckets`;
 
     case 'nodes.new':
       return e.layout === 'tree' ? 'Start with an empty tree' : 'Start with an empty list';

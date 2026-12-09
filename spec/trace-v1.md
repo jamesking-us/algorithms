@@ -152,6 +152,24 @@ trees) and `parent`. Any other field name is a child, and children are ordered b
 Reading a link is not recorded; an algorithm shows where it is by reading values or moving
 a named pointer.
 
+### Buckets (`buckets.*`)
+
+A hash table: a row of numbered buckets, each holding a list of entries. With separate
+chaining a bucket holds any number of entries; with open addressing it holds at most one.
+An entry has an integer `key`, an optional integer `value` (for maps) and an optional
+`label`, a string shown in place of the key.
+
+| op | Fields | Meaning |
+|---|---|---|
+| `buckets.new` | `id`, `count` | A table of `count` empty buckets, numbered from 0. |
+| `buckets.probe` | `id`, `bucket` | The bucket is being examined. Transient highlight. |
+| `buckets.read` | `id`, `bucket`, `i` | The key of entry `i` in the bucket was read, to compare it. Transient highlight. |
+| `buckets.put` | `id`, `bucket`, `key`, `value`, `label` | An entry was added at the end of the bucket. `value` and `label` may be `null`. |
+| `buckets.value` | `id`, `bucket`, `i`, `value` | Entry `i` in the bucket now has this value. |
+| `buckets.remove` | `id`, `bucket`, `i` | Entry `i` in the bucket was removed; later entries move up. |
+| `buckets.mark` | `id`, `bucket`, `state` | The bucket has this state until marked again (`rejected` for a tombstone). |
+| `buckets.resize` | `id`, `count` | The table was replaced by `count` empty buckets. Marks are cleared. |
+
 ### Sequence (`seq.*`)
 
 A queue, stack, priority queue or list of integers, drawn as a side panel.

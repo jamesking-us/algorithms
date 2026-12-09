@@ -47,6 +47,9 @@ public sealed class Tracer(TextWriter? output)
     public TracedGrid Table(string id, IReadOnlyList<string> rowLabels, IReadOnlyList<string> colLabels,
         [CallerLineNumber] int line = 0) => new(this, id, rowLabels, colLabels, line);
 
+    /// <summary>A hash table of <paramref name="count"/> empty buckets.</summary>
+    public TracedBuckets Buckets(string id, int count, [CallerLineNumber] int line = 0) => new(this, id, count, line);
+
     /// <summary>A pool of linked nodes drawn as a "list" or as a "tree".</summary>
     public TracedNodes Nodes(string id, string layout, [CallerLineNumber] int line = 0) => new(this, id, layout, line);
 
@@ -389,6 +392,76 @@ public sealed class TracedQueue
         int value = _items.Dequeue();
         _t.Emit("seq.pop_front", line, ("id", _id));
         return value;
+    }
+}
+
+/// <summary>The storage of a hash table: numbered buckets, each a list of (key, value) entries.</summary>
+public sealed class TracedBuckets
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private List<List<(int Key, int Value)>> _b;
+
+    internal TracedBuckets(Tracer t, string id, int count, int line)
+    {
+        (_t, _id) = (t, id);
+        _b = Empty(count);
+        _t.Emit("buckets.new", line, ("id", id), ("count", count));
+    }
+
+    private static List<List<(int Key, int Value)>> Empty(int count) =>
+        Enumerable.Range(0, count).Select(_ => new List<(int Key, int Value)>()).ToList();
+
+    /// <summary>The number of buckets.</summary>
+    public int Count => _b.Count;
+
+    /// <summary>The number of entries in a bucket.</summary>
+    public int Size(int bucket) => _b[bucket].Count;
+
+    /// <summary>Record that the bucket is being examined.</summary>
+    public void Probe(int bucket, [CallerLineNumber] int line = 0) =>
+        _t.Emit("buckets.probe", line, ("id", _id), ("bucket", bucket));
+
+    /// <summary>The key of entry i in the bucket, recorded as a read.</summary>
+    public int Key(int bucket, int i, [CallerLineNumber] int line = 0)
+    {
+        _t.Emit("buckets.read", line, ("id", _id), ("bucket", bucket), ("i", i));
+        return _b[bucket][i].Key;
+    }
+
+    /// <summary>The key of entry i in the bucket, untraced.</summary>
+    public int PeekKey(int bucket, int i) => _b[bucket][i].Key;
+
+    /// <summary>The value of entry i in the bucket, untraced.</summary>
+    public int Value(int bucket, int i) => _b[bucket][i].Value;
+
+    /// <summary>Add an entry at the end of the bucket. <paramref name="label"/> is shown in place of the key.</summary>
+    public void Put(int bucket, int key, int? value = null, string? label = null, [CallerLineNumber] int line = 0)
+    {
+        _b[bucket].Add((key, value ?? 0));
+        _t.Emit("buckets.put", line, ("id", _id), ("bucket", bucket), ("key", key), ("value", value), ("label", label));
+    }
+
+    public void SetValue(int bucket, int i, int value, [CallerLineNumber] int line = 0)
+    {
+        _b[bucket][i] = (_b[bucket][i].Key, value);
+        _t.Emit("buckets.value", line, ("id", _id), ("bucket", bucket), ("i", i), ("value", value));
+    }
+
+    public void Remove(int bucket, int i, [CallerLineNumber] int line = 0)
+    {
+        _b[bucket].RemoveAt(i);
+        _t.Emit("buckets.remove", line, ("id", _id), ("bucket", bucket), ("i", i));
+    }
+
+    public void Mark(int bucket, string state, [CallerLineNumber] int line = 0) =>
+        _t.Emit("buckets.mark", line, ("id", _id), ("bucket", bucket), ("state", state));
+
+    /// <summary>Replace the table with <paramref name="count"/> empty buckets. Save the entries first.</summary>
+    public void Resize(int count, [CallerLineNumber] int line = 0)
+    {
+        _b = Empty(count);
+        _t.Emit("buckets.resize", line, ("id", _id), ("count", count));
     }
 }
 

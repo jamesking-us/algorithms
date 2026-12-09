@@ -74,7 +74,23 @@ export interface SeqState {
   items: Item[];
 }
 
-export type Structure = ArrayState | GraphState | GridState | NodesState | SeqState;
+export interface BucketEntry {
+  /** Stable identity, so an entry can be followed while others around it change. */
+  uid: number;
+  key: number;
+  value: number | null;
+  label: string | null;
+}
+
+export interface BucketsState {
+  kind: 'buckets';
+  id: string;
+  buckets: { state: string | null; entries: BucketEntry[] }[];
+  /** The most buckets and the longest chain there have been so far. */
+  extent: { count: number; depth: number };
+}
+
+export type Structure = ArrayState | BucketsState | GraphState | GridState | NodesState | SeqState;
 
 export interface Frame {
   name: string;
@@ -99,6 +115,7 @@ export const COUNTER_LABELS: Record<string, string> = {
   writes: 'Writes',
   inspections: 'Edges examined',
   cells: 'Cells examined',
+  probes: 'Buckets examined',
   allocations: 'Nodes created',
   links: 'Links changed',
   frees: 'Nodes freed',
@@ -246,6 +263,48 @@ export function apply(state: State, e: TraceEvent): void {
       break;
     case 'grid.mark':
       if (s?.kind === 'grid') s.marks[e.r * s.cols + e.c] = e.state === 'idle' ? null : e.state;
+      break;
+
+    case 'buckets.new':
+      state.order.push(e.id);
+      state.structures[e.id] = {
+        kind: 'buckets',
+        id: e.id,
+        buckets: Array.from({ length: e.count }, () => ({ state: null, entries: [] })),
+        extent: { count: e.count, depth: 1 },
+      };
+      break;
+    case 'buckets.probe':
+      count(state, 'probes');
+      break;
+    case 'buckets.read':
+      count(state, 'comparisons');
+      break;
+    case 'buckets.put':
+      if (s?.kind === 'buckets') {
+        const entries = s.buckets[e.bucket].entries;
+        entries.push({ uid: state.nextKey++, key: e.key, value: e.value ?? null, label: e.label ?? null });
+        s.extent.depth = Math.max(s.extent.depth, entries.length);
+        count(state, 'writes');
+      }
+      break;
+    case 'buckets.value':
+      if (s?.kind === 'buckets') {
+        s.buckets[e.bucket].entries[e.i].value = e.value;
+        count(state, 'writes');
+      }
+      break;
+    case 'buckets.remove':
+      if (s?.kind === 'buckets') s.buckets[e.bucket].entries.splice(e.i, 1);
+      break;
+    case 'buckets.mark':
+      if (s?.kind === 'buckets') s.buckets[e.bucket].state = e.state === 'idle' ? null : e.state;
+      break;
+    case 'buckets.resize':
+      if (s?.kind === 'buckets') {
+        s.buckets = Array.from({ length: e.count }, () => ({ state: null, entries: [] }));
+        s.extent.count = Math.max(s.extent.count, e.count);
+      }
       break;
 
     case 'nodes.new':
