@@ -1,0 +1,37 @@
+{
+  "id": "linear/circular-buffer",
+  "title": "Circular buffer",
+  "module": "A",
+  "tier": 1,
+  "summary": "A queue in a fixed array whose head and tail step forward and wrap from the last slot back to the first.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(1)",
+    "space": "O(capacity)"
+  },
+  "inputs": [
+    {
+      "id": "wrap-around",
+      "title": "Tail, then head, wrap around to slot 0"
+    },
+    {
+      "id": "full",
+      "title": "Full: tail catches up with head, and enqueue is refused"
+    },
+    {
+      "id": "empty",
+      "title": "Empty: head catches up with tail, and dequeue is refused"
+    },
+    {
+      "id": "stream",
+      "title": "A long stream through four slots"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/circular_buffer.py",
+    "cpp": "impl/cpp/topics/linear/circular_buffer.cpp",
+    "csharp": "impl/csharp/Topics/Linear/CircularBuffer.cs",
+    "java": "impl/java/src/main/java/topics/linear/CircularBuffer.java"
+  }
+}

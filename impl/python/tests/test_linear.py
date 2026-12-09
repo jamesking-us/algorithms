@@ -48,3 +48,218 @@ def test_singly_linked_list_matches_a_python_list(operations):
         assert items.to_list() == model
         assert (items.head.peek(), items.tail.peek()) == (model[0], model[-1]) if model else items.head is items.tail is None
         assert items.tail is None or items.tail.next is None
+
+
+# -- doubly linked list --------------------------------------------------------------
+
+from topics.linear.doubly_linked_list import DoublyLinkedList
+
+doubly_linked_operations = st.lists(
+    st.one_of(
+        st.tuples(st.sampled_from(["push_front", "push_back", "remove"]), values),
+        st.tuples(st.sampled_from(["pop_front", "pop_back"])),
+        st.tuples(st.just("insert_after"), values, values),
+    ),
+    max_size=30,
+)
+
+
+@given(doubly_linked_operations)
+def test_doubly_linked_list_matches_a_python_list(operations):
+    items = DoublyLinkedList(Tracer.none())
+    model: list[int] = []
+    for name, *args in operations:
+        if name == "push_front":
+            items.push_front(args[0])
+            model.insert(0, args[0])
+        elif name == "push_back":
+            items.push_back(args[0])
+            model.append(args[0])
+        elif name == "pop_front":
+            assert items.pop_front() == (model.pop(0) if model else None)
+        elif name == "pop_back":
+            assert items.pop_back() == (model.pop() if model else None)
+        elif name == "insert_after":
+            inserted = items.insert_after(args[0], args[1])
+            assert inserted == (args[0] in model)
+            if inserted:
+                model.insert(model.index(args[0]) + 1, args[1])
+        else:
+            removed = items.remove(args[0])
+            assert removed == (args[0] in model)
+            if removed:
+                model.remove(args[0])
+        assert items.to_list() == model
+        # The prev links must tell the same story backwards.
+        backwards = []
+        node = items.tail
+        while node is not None:
+            backwards.append(node.peek())
+            node = node.prev
+        assert backwards == model[::-1]
+        assert items.head is None or items.head.prev is None
+        assert items.tail is None or items.tail.next is None
+
+
+# -- queue ---------------------------------------------------------------------------
+
+import collections
+
+from topics.linear.queue import Queue
+
+queue_operations = st.lists(
+    st.one_of(st.tuples(st.just("enqueue"), values), st.tuples(st.sampled_from(["dequeue", "peek"]))),
+    max_size=30,
+)
+
+
+@given(queue_operations)
+def test_queue_matches_a_collections_deque(operations):
+    queue = Queue(Tracer.none())
+    model: collections.deque[int] = collections.deque()
+    for name, *args in operations:
+        if name == "enqueue":
+            queue.enqueue(args[0])
+            model.append(args[0])
+        elif name == "dequeue":
+            assert queue.dequeue() == (model.popleft() if model else None)
+        else:
+            assert queue.peek() == (model[0] if model else None)
+        assert queue.to_list() == list(model)
+        if model:
+            assert queue.back.peek() == model[-1] and queue.back.next is None
+        else:
+            assert queue.front is None and queue.back is None
+
+
+# -- stack ---------------------------------------------------------------------------
+
+from topics.linear.stack import Stack
+
+capacities = st.integers(0, 5)
+stack_operations = st.lists(
+    st.one_of(st.tuples(st.just("push"), values), st.tuples(st.sampled_from(["pop", "peek"]))),
+    max_size=30,
+)
+
+
+@given(capacities, stack_operations)
+def test_stack_matches_a_python_list(capacity, operations):
+    stack = Stack(Tracer.none(), capacity)
+    model: list[int] = []
+    for name, *args in operations:
+        if name == "push":
+            fits = len(model) < capacity
+            assert stack.push(args[0]) == fits  # a push onto a full stack is refused
+            if fits:
+                model.append(args[0])
+        elif name == "pop":
+            assert stack.pop() == (model.pop() if model else None)
+        else:
+            assert stack.peek() == (model[-1] if model else None)
+        assert stack.to_list() == model
+        assert stack.top == len(model) - 1
+
+
+# -- circular buffer -----------------------------------------------------------------
+
+from topics.linear.circular_buffer import CircularBuffer
+
+buffer_operations = st.lists(
+    st.one_of(st.tuples(st.just("enqueue"), values), st.tuples(st.just("dequeue"))),
+    max_size=40,
+)
+
+
+@given(capacities, buffer_operations)
+def test_circular_buffer_matches_a_collections_deque(capacity, operations):
+    buffer = CircularBuffer(Tracer.none(), capacity)
+    model: collections.deque[int] = collections.deque()
+    for name, *args in operations:
+        if name == "enqueue":
+            fits = len(model) < capacity
+            assert buffer.enqueue(args[0]) == fits  # an enqueue into a full buffer is refused
+            if fits:
+                model.append(args[0])
+        else:
+            assert buffer.dequeue() == (model.popleft() if model else None)
+        assert buffer.to_list() == list(model)
+        assert buffer.count == len(model)
+        if capacity:
+            assert 0 <= buffer.head < capacity
+            assert buffer.tail == (buffer.head + buffer.count) % capacity
+
+
+# -- deque ---------------------------------------------------------------------------
+
+from topics.linear.deque import Deque
+
+deque_operations = st.lists(
+    st.one_of(
+        st.tuples(st.sampled_from(["push_front", "push_back"]), values),
+        st.tuples(st.sampled_from(["pop_front", "pop_back"])),
+    ),
+    max_size=40,
+)
+
+
+@given(capacities, deque_operations)
+def test_deque_matches_a_collections_deque(capacity, operations):
+    deque = Deque(Tracer.none(), capacity)
+    model: collections.deque[int] = collections.deque()
+    for name, *args in operations:
+        if name == "push_front":
+            fits = len(model) < capacity
+            assert deque.push_front(args[0]) == fits  # a push onto a full deque is refused
+            if fits:
+                model.appendleft(args[0])
+        elif name == "push_back":
+            fits = len(model) < capacity
+            assert deque.push_back(args[0]) == fits
+            if fits:
+                model.append(args[0])
+        elif name == "pop_front":
+            assert deque.pop_front() == (model.popleft() if model else None)
+        else:
+            assert deque.pop_back() == (model.pop() if model else None)
+        assert deque.to_list() == list(model)
+        assert deque.count == len(model)
+        if capacity:
+            assert 0 <= deque.front < capacity
+            assert deque.back == (deque.front + deque.count) % capacity
+
+
+# -- static array --------------------------------------------------------------------
+
+from topics.linear.static_array import StaticArray
+
+indices = st.integers(-1, 7)
+filled_arrays = st.integers(0, 6).flatmap(
+    lambda capacity: st.tuples(st.just(capacity), st.lists(values, max_size=capacity))
+)
+array_operations = st.lists(
+    st.one_of(
+        st.tuples(st.sampled_from(["get", "remove"]), indices),
+        st.tuples(st.just("insert"), indices, values),
+    ),
+    max_size=30,
+)
+
+
+@given(filled_arrays, array_operations)
+def test_static_array_matches_a_python_list(filled, operations):
+    capacity, initial = filled
+    array = StaticArray(Tracer.none(), capacity, initial)
+    model = list(initial)
+    for name, index, *args in operations:
+        if name == "get":
+            assert array.get(index) == (model[index] if 0 <= index < len(model) else None)
+        elif name == "insert":
+            allowed = len(model) < capacity and 0 <= index <= len(model)
+            assert array.insert(index, args[0]) == allowed  # refused when full or out of range
+            if allowed:
+                model.insert(index, args[0])
+        else:
+            assert array.remove(index) == (model.pop(index) if 0 <= index < len(model) else None)
+        assert array.to_list() == model
+        assert array.size == len(model)
