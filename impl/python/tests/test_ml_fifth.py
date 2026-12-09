@@ -233,7 +233,10 @@ def reference_som(input: dict) -> list[tuple[float, float]]:
         progress = step / steps
         rate = input["rate"][0] + (input["rate"][1] - input["rate"][0]) * progress
         sigma = input["width"][0] + (input["width"][1] - input["width"][0]) * progress
-        reach = min(math.floor(2 * sigma + 1e-12), len(units) - 1)
+        # Largest r with r * r <= 4 sigma^2, compared exactly (no floor of a rounded 2 sigma).
+        reach = 0
+        while (reach + 1) * (reach + 1) <= 4.0 * sigma * sigma and reach + 1 < len(units):
+            reach += 1
         sx, sy = samples[prng.next_int(len(samples))]
         distances = [(x - sx) * (x - sx) + (y - sy) * (y - sy) for x, y in units]
         best = distances.index(min(distances))
