@@ -68,7 +68,8 @@ def inserts(n: int, shape: str, prng: Prng) -> dict:
     keys = list(range(1, n + 1))
     if shape == "random":
         keys = shuffled(keys, prng)
-    return {"operations": [["insert", key] for key in keys]}
+    # The seed is for trees that make random choices of their own; the others ignore it.
+    return {"seed": 1 + prng.next_int(1000), "operations": [["insert", key] for key in keys]}
 
 
 GENERATORS = {"values": values, "search": search, "inserts": inserts}
