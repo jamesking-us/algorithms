@@ -1,0 +1,252 @@
+{"trace": 1, "topic": "trees/priority-queue", "input": "merge-3-lists"}
+{"op": "array.new", "id": "lists", "values": [3, 14, 27, 41, 8, 9, 30, 1, 22, 25, 38, 50]}
+{"op": "array.range", "id": "lists", "name": "list 0", "lo": 0, "hi": 3}
+{"op": "array.range", "id": "lists", "name": "list 1", "lo": 4, "hi": 6}
+{"op": "array.range", "id": "lists", "name": "list 2", "lo": 7, "hi": 11}
+{"op": "array.new", "id": "priority", "values": [0, 0, 0], "layout": "heap"}
+{"op": "array.new", "id": "position", "values": [-1, -1, -1]}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": -1}
+{"op": "var", "name": "size", "value": 0}
+{"op": "seq.new", "id": "merged", "kind": "list", "of": null}
+{"op": "array.get", "id": "lists", "i": 0}
+{"op": "array.mark", "id": "lists", "i": 0, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 0, "value": 3}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 0}
+{"op": "var", "name": "size", "value": 1}
+{"op": "array.get", "id": "lists", "i": 4}
+{"op": "array.mark", "id": "lists", "i": 4, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 1, "value": 8}
+{"op": "array.set", "id": "position", "i": 1, "value": 1}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.get", "id": "lists", "i": 7}
+{"op": "array.mark", "id": "lists", "i": 7, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 1}
+{"op": "array.set", "id": "position", "i": 2, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.swap", "id": "priority", "i": 2, "j": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.set", "id": "position", "i": 2, "value": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 2, priority 1"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.mark", "id": "lists", "i": 7, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 1}
+{"op": "array.get", "id": "lists", "i": 8}
+{"op": "array.mark", "id": "lists", "i": 8, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 22}
+{"op": "array.set", "id": "position", "i": 2, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 0, priority 3"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 1}
+{"op": "array.set", "id": "position", "i": 1, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": 1}
+{"op": "array.mark", "id": "lists", "i": 0, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 3}
+{"op": "array.get", "id": "lists", "i": 1}
+{"op": "array.mark", "id": "lists", "i": 1, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 14}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 1, priority 8"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 1, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 1, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.mark", "id": "lists", "i": 4, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 8}
+{"op": "array.get", "id": "lists", "i": 5}
+{"op": "array.mark", "id": "lists", "i": 5, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 9}
+{"op": "array.set", "id": "position", "i": 1, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.swap", "id": "priority", "i": 2, "j": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.set", "id": "position", "i": 1, "value": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 1, priority 9"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 1, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 1, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.mark", "id": "lists", "i": 5, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 9}
+{"op": "array.get", "id": "lists", "i": 6}
+{"op": "array.mark", "id": "lists", "i": 6, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 30}
+{"op": "array.set", "id": "position", "i": 1, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 0, priority 14"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 1, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 1}
+{"op": "array.set", "id": "position", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 1, "value": 1}
+{"op": "array.mark", "id": "lists", "i": 1, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 14}
+{"op": "array.get", "id": "lists", "i": 2}
+{"op": "array.mark", "id": "lists", "i": 2, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 27}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 2, priority 22"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.mark", "id": "lists", "i": 8, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 22}
+{"op": "array.get", "id": "lists", "i": 9}
+{"op": "array.mark", "id": "lists", "i": 9, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 25}
+{"op": "array.set", "id": "position", "i": 2, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.swap", "id": "priority", "i": 2, "j": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.set", "id": "position", "i": 2, "value": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 2, priority 25"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.mark", "id": "lists", "i": 9, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 25}
+{"op": "array.get", "id": "lists", "i": 10}
+{"op": "array.mark", "id": "lists", "i": 10, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 38}
+{"op": "array.set", "id": "position", "i": 2, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 0, priority 27"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 1}
+{"op": "array.set", "id": "position", "i": 1, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": 1}
+{"op": "array.mark", "id": "lists", "i": 2, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 27}
+{"op": "array.get", "id": "lists", "i": 3}
+{"op": "array.mark", "id": "lists", "i": 3, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 2, "value": 41}
+{"op": "array.set", "id": "position", "i": 0, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 2}
+{"op": "var", "name": "size", "value": 3}
+{"op": "array.compare", "id": "priority", "i": 2, "j": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 1, priority 30"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 2}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 1, "value": 2}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "array.set", "id": "priority", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 1, "value": -1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 1}
+{"op": "array.set", "id": "position", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 1}
+{"op": "array.mark", "id": "lists", "i": 6, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 30}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 2, priority 38"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 1}
+{"op": "array.set", "id": "position", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": 1}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 0}
+{"op": "array.set", "id": "priority", "i": 1, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": -1}
+{"op": "var", "name": "size", "value": 1}
+{"op": "array.mark", "id": "lists", "i": 10, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 38}
+{"op": "array.get", "id": "lists", "i": 11}
+{"op": "array.mark", "id": "lists", "i": 11, "state": "active"}
+{"op": "array.set", "id": "priority", "i": 1, "value": 50}
+{"op": "array.set", "id": "position", "i": 2, "value": 1}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 1}
+{"op": "var", "name": "size", "value": 2}
+{"op": "array.compare", "id": "priority", "i": 1, "j": 0}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 0, priority 41"}
+{"op": "array.swap", "id": "priority", "i": 0, "j": 1}
+{"op": "array.set", "id": "position", "i": 2, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": 1}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": 0}
+{"op": "array.set", "id": "priority", "i": 1, "value": 0}
+{"op": "array.set", "id": "position", "i": 0, "value": -1}
+{"op": "var", "name": "size", "value": 1}
+{"op": "array.mark", "id": "lists", "i": 3, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 41}
+{"op": "array.get", "id": "priority", "i": 0}
+{"op": "var", "name": "popped", "value": "item 2, priority 50"}
+{"op": "array.range", "id": "priority", "name": "heap", "lo": 0, "hi": -1}
+{"op": "array.set", "id": "priority", "i": 0, "value": 0}
+{"op": "array.set", "id": "position", "i": 2, "value": -1}
+{"op": "var", "name": "size", "value": 0}
+{"op": "array.mark", "id": "lists", "i": 11, "state": "path"}
+{"op": "seq.push_back", "id": "merged", "value": 50}

@@ -1,0 +1,42 @@
+{"trace": 1, "topic": "sorting/bucket-sort", "input": "few-5"}
+{"op": "array.new", "id": "a", "values": [90, 12, 55, 13, 54]}
+{"op": "buckets.new", "id": "buckets", "count": 8}
+{"op": "note", "text": "Scatter: each value goes into the bucket that covers its part of the range"}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "var", "name": "bucket", "value": "floor(90 * 8 / 100) = 7"}
+{"op": "buckets.put", "id": "buckets", "bucket": 7, "key": 90, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "var", "name": "bucket", "value": "floor(12 * 8 / 100) = 0"}
+{"op": "buckets.put", "id": "buckets", "bucket": 0, "key": 12, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "var", "name": "bucket", "value": "floor(55 * 8 / 100) = 4"}
+{"op": "buckets.put", "id": "buckets", "bucket": 4, "key": 55, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "var", "name": "bucket", "value": "floor(13 * 8 / 100) = 1"}
+{"op": "buckets.put", "id": "buckets", "bucket": 1, "key": 13, "value": null, "label": null}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "var", "name": "bucket", "value": "floor(54 * 8 / 100) = 4"}
+{"op": "buckets.put", "id": "buckets", "bucket": 4, "key": 54, "value": null, "label": null}
+{"op": "note", "text": "Gather: empty the buckets in order into the array, and sort each one's stretch by insertion"}
+{"op": "array.range", "id": "a", "name": "bucket", "lo": 0, "hi": 0}
+{"op": "buckets.remove", "id": "buckets", "bucket": 0, "i": 0}
+{"op": "array.set", "id": "a", "i": 0, "value": 12}
+{"op": "array.mark", "id": "a", "i": 0, "state": "done"}
+{"op": "array.range", "id": "a", "name": "bucket", "lo": 1, "hi": 1}
+{"op": "buckets.remove", "id": "buckets", "bucket": 1, "i": 0}
+{"op": "array.set", "id": "a", "i": 1, "value": 13}
+{"op": "array.mark", "id": "a", "i": 1, "state": "done"}
+{"op": "array.range", "id": "a", "name": "bucket", "lo": 2, "hi": 3}
+{"op": "buckets.remove", "id": "buckets", "bucket": 4, "i": 0}
+{"op": "array.set", "id": "a", "i": 2, "value": 55}
+{"op": "buckets.remove", "id": "buckets", "bucket": 4, "i": 0}
+{"op": "array.set", "id": "a", "i": 3, "value": 54}
+{"op": "array.compare", "id": "a", "i": 3, "j": 2}
+{"op": "array.swap", "id": "a", "i": 3, "j": 2}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "a", "i": 3, "state": "done"}
+{"op": "array.range", "id": "a", "name": "bucket", "lo": 4, "hi": 4}
+{"op": "buckets.remove", "id": "buckets", "bucket": 7, "i": 0}
+{"op": "array.set", "id": "a", "i": 4, "value": 90}
+{"op": "array.mark", "id": "a", "i": 4, "state": "done"}
+{"op": "array.range", "id": "a", "name": "bucket", "lo": 0, "hi": -1}

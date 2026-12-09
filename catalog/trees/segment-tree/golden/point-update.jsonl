@@ -1,0 +1,121 @@
+{"trace": 1, "topic": "trees/segment-tree", "input": "point-update"}
+{"op": "array.new", "id": "tree", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "layout": "heap"}
+{"op": "array.new", "id": "values", "values": [5, 3, 8, 6, 2, 7, 4, 1]}
+{"op": "note", "text": "Build: copy the values into the leaves"}
+{"op": "array.get", "id": "values", "i": 0}
+{"op": "array.set", "id": "tree", "i": 7, "value": 5}
+{"op": "array.get", "id": "values", "i": 1}
+{"op": "array.set", "id": "tree", "i": 8, "value": 3}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "array.set", "id": "tree", "i": 9, "value": 8}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "array.set", "id": "tree", "i": 10, "value": 6}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "array.set", "id": "tree", "i": 11, "value": 2}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "array.set", "id": "tree", "i": 12, "value": 7}
+{"op": "array.get", "id": "values", "i": 6}
+{"op": "array.set", "id": "tree", "i": 13, "value": 4}
+{"op": "array.get", "id": "values", "i": 7}
+{"op": "array.set", "id": "tree", "i": 14, "value": 1}
+{"op": "note", "text": "Then every parent, from the last one back to the root, gets the sum of its two children"}
+{"op": "array.get", "id": "tree", "i": 13}
+{"op": "array.get", "id": "tree", "i": 14}
+{"op": "array.set", "id": "tree", "i": 6, "value": 5}
+{"op": "array.get", "id": "tree", "i": 11}
+{"op": "array.get", "id": "tree", "i": 12}
+{"op": "array.set", "id": "tree", "i": 5, "value": 9}
+{"op": "array.get", "id": "tree", "i": 9}
+{"op": "array.get", "id": "tree", "i": 10}
+{"op": "array.set", "id": "tree", "i": 4, "value": 14}
+{"op": "array.get", "id": "tree", "i": 7}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.set", "id": "tree", "i": 3, "value": 8}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.set", "id": "tree", "i": 2, "value": 14}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 1, "value": 22}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 36}
+{"op": "array.range", "id": "values", "name": "query", "lo": 1, "hi": 5}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 3}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 1}
+{"op": "array.mark", "id": "tree", "i": 3, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 0}
+{"op": "array.mark", "id": "tree", "i": 7, "state": "rejected"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 1, "hi": 1}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "path"}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.range", "id": "values", "name": "node", "lo": 2, "hi": 3}
+{"op": "array.mark", "id": "tree", "i": 4, "state": "path"}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 5}
+{"op": "array.mark", "id": "tree", "i": 5, "state": "path"}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "array.mark", "id": "tree", "i": 6, "state": "rejected"}
+{"op": "var", "name": "sum", "value": 26}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 3, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 7, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 4, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 5, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 6, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 0, "hi": -1}
+{"op": "array.set", "id": "values", "i": 3, "value": 9}
+{"op": "array.range", "id": "values", "name": "node", "lo": 3, "hi": 3}
+{"op": "array.mark", "id": "tree", "i": 10, "state": "active"}
+{"op": "array.set", "id": "tree", "i": 10, "value": 9}
+{"op": "array.range", "id": "values", "name": "node", "lo": 2, "hi": 3}
+{"op": "array.mark", "id": "tree", "i": 4, "state": "active"}
+{"op": "array.get", "id": "tree", "i": 9}
+{"op": "array.get", "id": "tree", "i": 10}
+{"op": "array.set", "id": "tree", "i": 4, "value": 17}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 3}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 1, "value": 25}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 0, "value": 39}
+{"op": "array.mark", "id": "tree", "i": 10, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 4, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 1, "hi": 5}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 7}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 3}
+{"op": "array.mark", "id": "tree", "i": 1, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 1}
+{"op": "array.mark", "id": "tree", "i": 3, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 0, "hi": 0}
+{"op": "array.mark", "id": "tree", "i": 7, "state": "rejected"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 1, "hi": 1}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "path"}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.range", "id": "values", "name": "node", "lo": 2, "hi": 3}
+{"op": "array.mark", "id": "tree", "i": 4, "state": "path"}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 7}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "active"}
+{"op": "array.range", "id": "values", "name": "node", "lo": 4, "hi": 5}
+{"op": "array.mark", "id": "tree", "i": 5, "state": "path"}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.range", "id": "values", "name": "node", "lo": 6, "hi": 7}
+{"op": "array.mark", "id": "tree", "i": 6, "state": "rejected"}
+{"op": "var", "name": "sum", "value": 29}

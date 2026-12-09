@@ -55,3 +55,26 @@ def test_key_sorts_like_builtin(name, data):
     a = t.array("a", values)
     sort(a, t, max(values, default=0))
     assert a.to_list() == sorted(values)
+
+
+# -- bucket sort -----------------------------------------------------------------------
+
+from topics.sorting import bucket_sort
+
+
+@given(st.integers(1, 12), st.sampled_from([1, 7, 100, 1000]), st.data())
+def test_bucket_sort_like_builtin(count, limit, data):
+    values = data.draw(st.lists(st.integers(0, limit - 1), max_size=60))
+    t = Tracer.none()
+    a = t.array("a", values)
+    bucket_sort.bucket_sort(a, t, count, limit)
+    assert a.to_list() == sorted(values)
+
+
+@given(st.lists(st.integers(-1000, 1000), max_size=40), st.data())
+def test_insertion_sort_of_a_stretch_leaves_the_rest_alone(values, data):
+    lo = data.draw(st.integers(0, len(values)))
+    hi = data.draw(st.integers(lo - 1, len(values) - 1))
+    a = Tracer.none().array("a", values)
+    bucket_sort.insertion_sort(a, lo, hi)
+    assert a.to_list() == values[:lo] + sorted(values[lo : hi + 1]) + values[hi + 1 :]

@@ -1,0 +1,146 @@
+{"trace": 1, "topic": "trees/fenwick-tree", "input": "range-sum"}
+{"op": "array.new", "id": "values", "values": [0, 4, 9, 2, 7, 5, 3, 8, 1, 6, 2, 9, 4]}
+{"op": "array.new", "id": "tree", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.mark", "id": "values", "i": 0, "state": "rejected"}
+{"op": "array.mark", "id": "tree", "i": 0, "state": "rejected"}
+{"op": "note", "text": "Build: every cell starts with its own value"}
+{"op": "array.get", "id": "values", "i": 1}
+{"op": "array.set", "id": "tree", "i": 1, "value": 4}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "array.set", "id": "tree", "i": 2, "value": 9}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "array.set", "id": "tree", "i": 3, "value": 2}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "array.set", "id": "tree", "i": 4, "value": 7}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "array.set", "id": "tree", "i": 5, "value": 5}
+{"op": "array.get", "id": "values", "i": 6}
+{"op": "array.set", "id": "tree", "i": 6, "value": 3}
+{"op": "array.get", "id": "values", "i": 7}
+{"op": "array.set", "id": "tree", "i": 7, "value": 8}
+{"op": "array.get", "id": "values", "i": 8}
+{"op": "array.set", "id": "tree", "i": 8, "value": 1}
+{"op": "array.get", "id": "values", "i": 9}
+{"op": "array.set", "id": "tree", "i": 9, "value": 6}
+{"op": "array.get", "id": "values", "i": 10}
+{"op": "array.set", "id": "tree", "i": 10, "value": 2}
+{"op": "array.get", "id": "values", "i": 11}
+{"op": "array.set", "id": "tree", "i": 11, "value": 9}
+{"op": "array.get", "id": "values", "i": 12}
+{"op": "array.set", "id": "tree", "i": 12, "value": 4}
+{"op": "note", "text": "Then each cell, in order, is added into the next longer block that contains it"}
+{"op": "var", "name": "i", "value": "1 (binary 0001), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 1}
+{"op": "array.get", "id": "tree", "i": 1}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.set", "id": "tree", "i": 2, "value": 13}
+{"op": "var", "name": "i", "value": "2 (binary 0010), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 2}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 4, "value": 20}
+{"op": "var", "name": "i", "value": "3 (binary 0011), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 3, "hi": 3}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.set", "id": "tree", "i": 4, "value": 22}
+{"op": "var", "name": "i", "value": "4 (binary 0100), lowest set bit 4"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 4}
+{"op": "array.get", "id": "tree", "i": 4}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.set", "id": "tree", "i": 8, "value": 23}
+{"op": "var", "name": "i", "value": "5 (binary 0101), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.set", "id": "tree", "i": 6, "value": 8}
+{"op": "var", "name": "i", "value": "6 (binary 0110), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 5, "hi": 6}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.set", "id": "tree", "i": 8, "value": 31}
+{"op": "var", "name": "i", "value": "7 (binary 0111), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 7, "hi": 7}
+{"op": "array.get", "id": "tree", "i": 7}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.set", "id": "tree", "i": 8, "value": 39}
+{"op": "var", "name": "i", "value": "8 (binary 1000), lowest set bit 8"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 8}
+{"op": "var", "name": "i", "value": "9 (binary 1001), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 9, "hi": 9}
+{"op": "array.get", "id": "tree", "i": 9}
+{"op": "array.get", "id": "tree", "i": 10}
+{"op": "array.set", "id": "tree", "i": 10, "value": 8}
+{"op": "var", "name": "i", "value": "10 (binary 1010), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 9, "hi": 10}
+{"op": "array.get", "id": "tree", "i": 10}
+{"op": "array.get", "id": "tree", "i": 12}
+{"op": "array.set", "id": "tree", "i": 12, "value": 12}
+{"op": "var", "name": "i", "value": "11 (binary 1011), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 11, "hi": 11}
+{"op": "array.get", "id": "tree", "i": 11}
+{"op": "array.get", "id": "tree", "i": 12}
+{"op": "array.set", "id": "tree", "i": 12, "value": 21}
+{"op": "var", "name": "i", "value": "12 (binary 1100), lowest set bit 4"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 9, "hi": 12}
+{"op": "array.range", "id": "values", "name": "query", "lo": 4, "hi": 10}
+{"op": "var", "name": "i", "value": "10 (binary 1010), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 9, "hi": 10}
+{"op": "array.get", "id": "tree", "i": 10}
+{"op": "array.mark", "id": "tree", "i": 10, "state": "path"}
+{"op": "var", "name": "i", "value": "8 (binary 1000), lowest set bit 8"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 8}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "path"}
+{"op": "var", "name": "i", "value": "3 (binary 0011), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 3, "hi": 3}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.mark", "id": "tree", "i": 3, "state": "rejected"}
+{"op": "var", "name": "i", "value": "2 (binary 0010), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 2}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "rejected"}
+{"op": "var", "name": "sum", "value": "47 - 15 = 32"}
+{"op": "array.mark", "id": "tree", "i": 10, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 3, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 0, "hi": -1}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "array.set", "id": "values", "i": 5, "value": 11}
+{"op": "var", "name": "i", "value": "5 (binary 0101), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "tree", "i": 5}
+{"op": "array.set", "id": "tree", "i": 5, "value": 11}
+{"op": "array.mark", "id": "tree", "i": 5, "state": "active"}
+{"op": "var", "name": "i", "value": "6 (binary 0110), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 5, "hi": 6}
+{"op": "array.get", "id": "tree", "i": 6}
+{"op": "array.set", "id": "tree", "i": 6, "value": 14}
+{"op": "array.mark", "id": "tree", "i": 6, "state": "active"}
+{"op": "var", "name": "i", "value": "8 (binary 1000), lowest set bit 8"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 8}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.set", "id": "tree", "i": 8, "value": 45}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "active"}
+{"op": "array.mark", "id": "tree", "i": 5, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 6, "state": "idle"}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "idle"}
+{"op": "array.range", "id": "values", "name": "query", "lo": 4, "hi": 10}
+{"op": "var", "name": "i", "value": "10 (binary 1010), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 9, "hi": 10}
+{"op": "array.get", "id": "tree", "i": 10}
+{"op": "array.mark", "id": "tree", "i": 10, "state": "path"}
+{"op": "var", "name": "i", "value": "8 (binary 1000), lowest set bit 8"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 8}
+{"op": "array.get", "id": "tree", "i": 8}
+{"op": "array.mark", "id": "tree", "i": 8, "state": "path"}
+{"op": "var", "name": "i", "value": "3 (binary 0011), lowest set bit 1"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 3, "hi": 3}
+{"op": "array.get", "id": "tree", "i": 3}
+{"op": "array.mark", "id": "tree", "i": 3, "state": "rejected"}
+{"op": "var", "name": "i", "value": "2 (binary 0010), lowest set bit 2"}
+{"op": "array.range", "id": "values", "name": "block", "lo": 1, "hi": 2}
+{"op": "array.get", "id": "tree", "i": 2}
+{"op": "array.mark", "id": "tree", "i": 2, "state": "rejected"}
+{"op": "var", "name": "sum", "value": "53 - 15 = 38"}
