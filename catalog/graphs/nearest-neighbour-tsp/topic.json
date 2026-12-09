@@ -1,0 +1,25 @@
+{
+  "id": "graphs/nearest-neighbour-tsp",
+  "title": "Nearest-neighbour tour",
+  "module": "F",
+  "tier": 2,
+  "summary": "Build a round trip by always travelling to the closest city not yet visited, then shorten it with 2-opt exchanges until none helps.",
+  "complexity": {
+    "best": "O(n²)",
+    "average": "O(n²) for the tour, O(n²) per 2-opt sweep",
+    "worst": "O(n²) for the tour; 2-opt may need many sweeps",
+    "space": "O(n²) for the distances"
+  },
+  "inputs": [
+    {"id": "long-way-home", "title": "The nearest city first, and a long way home"},
+    {"id": "start-elsewhere", "title": "The same cities from another start"},
+    {"id": "stops-short", "title": "2-opt stops short of the best tour"},
+    {"id": "ring", "title": "Cities on a ring: nothing to improve"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/nearest_neighbour_tsp.py",
+    "cpp": "impl/cpp/topics/graphs/nearest_neighbour_tsp.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/NearestNeighbourTsp.cs",
+    "java": "impl/java/src/main/java/topics/graphs/NearestNeighbourTsp.java"
+  }
+}

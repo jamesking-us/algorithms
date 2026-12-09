@@ -1,0 +1,25 @@
+{
+  "id": "graphs/label-propagation",
+  "title": "Label propagation communities",
+  "module": "F",
+  "tier": 3,
+  "summary": "Find communities by letting every node, in a random order, take the label most common among its neighbours, until each label is one that most of its neighbours share.",
+  "complexity": {
+    "best": "O(E) per round",
+    "average": "O(E) per round, a handful of rounds",
+    "worst": "no bound on rounds without a cap",
+    "space": "O(V + E)"
+  },
+  "inputs": [
+    {"id": "two-cliques", "title": "Two tight groups joined by one edge"},
+    {"id": "three-groups", "title": "Three groups with links between them"},
+    {"id": "chain", "title": "A chain: no natural groups"},
+    {"id": "chain-another-order", "title": "The same chain, another random order"}
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/label_propagation.py",
+    "cpp": "impl/cpp/topics/graphs/label_propagation.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/LabelPropagation.cs",
+    "java": "impl/java/src/main/java/topics/graphs/LabelPropagation.java"
+  }
+}
