@@ -44,6 +44,15 @@ describe('list layout', () => {
     expect(s.nodes.some((node) => node.raised)).toBe(false);
   });
 
+  it('moves a node to its new place once the list is whole again', () => {
+    const pointer = (name: string, node: number) => ({ op: 'nodes.pointer', name, node });
+    const list = [add(0, 1), add(1, 2), link(0, 'next', 1), add(2, 3), link(1, 'next', 2), pointer('head', 0)];
+    // Unlink the last node and relink it in front of the head.
+    const moving = [...list, link(1, 'next', null), link(2, 'next', 0)];
+    expect(run('list', moving).order).toEqual([0, 1, 2]);
+    expect(run('list', [...moving, pointer('head', 2)]).order).toEqual([2, 0, 1]);
+  });
+
   it('forgets a freed node, its links and pointers to it', () => {
     const s = run('list', [
       add(0, 1), add(1, 2), link(0, 'next', 1), { op: 'nodes.pointer', name: 'cur', node: 1 },

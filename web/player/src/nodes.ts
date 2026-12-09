@@ -127,8 +127,31 @@ function layoutTree(s: NodesState): void {
   s.extent.height = Math.max(s.extent.height, depthSeen + 1);
 }
 
+/**
+ * The nodes reached from `head` by following `next`, when that is the whole list:
+ * every node that has ever been linked is on it, and it ends rather than loops.
+ */
+function chain(s: NodesState, byId: Map<number, LinkedNode>): number[] | null {
+  const head = s.pointers.find((pointer) => pointer.name === 'head')?.node;
+  if (head === null || head === undefined) return null;
+  const seen = new Set<number>();
+  for (let node = byId.get(head); node; node = node.links.next === undefined ? undefined : byId.get(node.links.next)) {
+    if (seen.has(node.id)) return null;
+    seen.add(node.id);
+  }
+  return seen.size === s.nodes.filter((node) => node.linked).length ? [...seen] : null;
+}
+
 function layoutList(s: NodesState): void {
   const byId = new Map(s.nodes.map((node) => [node.id, node]));
+  // Once the links describe one whole list again, draw it in that order. A node that was
+  // moved (to the front of an LRU cache, say) slides to its new place when the move is done.
+  const whole = chain(s, byId);
+  if (whole) {
+    const onChain = new Set(whole);
+    let k = 0;
+    s.order = s.order.map((id) => (onChain.has(id) ? whole[k++] : id));
+  }
   s.order.forEach((id, k) => {
     const node = byId.get(id)!;
     const before = k > 0 ? byId.get(s.order[k - 1]) : undefined;
