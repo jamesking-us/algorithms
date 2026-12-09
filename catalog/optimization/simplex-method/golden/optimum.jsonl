@@ -1,0 +1,131 @@
+{"trace": 1, "topic": "optimization/simplex-method", "input": "optimum"}
+{"op": "plane.new", "id": "feasible region", "x_min": -0.5, "x_max": 6.0, "y_min": -0.5, "y_max": 6.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.path", "id": "feasible region", "name": "x + y <= 4", "points": [[-0.5, 4.5], [6.0, -2.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "feasible region", "name": "x + 3y <= 9", "points": [[-0.5, 3.1666666666666665], [6.0, 1.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "feasible region", "name": "x <= 3", "points": [[3.0, -0.5], [3.0, 6.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "feasible region", "name": "feasible region", "points": [[0.0, 3.0], [0.0, 0.0], [3.0, 0.0], [3.0, 1.0], [1.5, 2.5]], "closed": true, "state": "done"}
+{"op": "grid.new", "id": "tableau", "rows": 4, "cols": 6, "walls": [], "values": null, "row_labels": ["row 1", "row 2", "row 3", "z"], "col_labels": ["x", "y", "s1", "s2", "s3", "rhs"]}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 1, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 2, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 4, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 5, "value": 4.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 1, "value": 3.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 3, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 4, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 5, "value": 9.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 4, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 5, "value": 3.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 0, "value": -3.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 1, "value": -2.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 4, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 5, "value": 0.0}
+{"op": "var", "name": "basis", "value": "s1, s2, s3"}
+{"op": "plane.add", "id": "feasible region", "point": 0, "x": 0.0, "y": 0.0, "label": "corner", "shape": "diamond"}
+{"op": "plane.path", "id": "feasible region", "name": "route", "points": [[0.0, 0.0]], "closed": false, "state": "path"}
+{"op": "plane.path", "id": "feasible region", "name": "objective", "points": [[0.3333333333333333, -0.5], [-4.0, 6.0]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "z", "value": 0.0}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 0}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 1}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 2}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 3}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 4}
+{"op": "var", "name": "entering", "value": "x"}
+{"op": "grid.get", "id": "tableau", "r": 0, "c": 0}
+{"op": "grid.get", "id": "tableau", "r": 0, "c": 5}
+{"op": "var", "name": "ratio", "value": 4.0}
+{"op": "grid.get", "id": "tableau", "r": 1, "c": 0}
+{"op": "grid.get", "id": "tableau", "r": 1, "c": 5}
+{"op": "var", "name": "ratio", "value": 9.0}
+{"op": "grid.get", "id": "tableau", "r": 2, "c": 0}
+{"op": "grid.get", "id": "tableau", "r": 2, "c": 5}
+{"op": "var", "name": "ratio", "value": 3.0}
+{"op": "var", "name": "ratio", "value": null}
+{"op": "var", "name": "leaving", "value": "s3"}
+{"op": "grid.mark", "id": "tableau", "r": 2, "c": 0, "state": "pivot"}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 4, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 2, "c": 5, "value": 3.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 1, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 2, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 4, "value": -1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 5, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 1, "value": 3.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 3, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 4, "value": -1.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 5, "value": 6.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 1, "value": -2.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 4, "value": 3.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 5, "value": 9.0}
+{"op": "grid.mark", "id": "tableau", "r": 2, "c": 0, "state": "idle"}
+{"op": "var", "name": "basis", "value": "s1, s2, x"}
+{"op": "plane.move", "id": "feasible region", "point": 0, "x": 3.0, "y": 0.0}
+{"op": "plane.extend", "id": "feasible region", "name": "route", "x": 3.0, "y": 0.0}
+{"op": "plane.path", "id": "feasible region", "name": "objective", "points": [[3.3333333333333335, -0.5], [-1.0, 6.0]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "z", "value": 9.0}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 0}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 1}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 2}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 3}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 4}
+{"op": "var", "name": "entering", "value": "y"}
+{"op": "grid.get", "id": "tableau", "r": 0, "c": 1}
+{"op": "grid.get", "id": "tableau", "r": 0, "c": 5}
+{"op": "var", "name": "ratio", "value": 1.0}
+{"op": "grid.get", "id": "tableau", "r": 1, "c": 1}
+{"op": "grid.get", "id": "tableau", "r": 1, "c": 5}
+{"op": "var", "name": "ratio", "value": 2.0}
+{"op": "grid.get", "id": "tableau", "r": 2, "c": 1}
+{"op": "var", "name": "ratio", "value": null}
+{"op": "var", "name": "leaving", "value": "s1"}
+{"op": "grid.mark", "id": "tableau", "r": 0, "c": 1, "state": "pivot"}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 1, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 2, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 4, "value": -1.0}
+{"op": "grid.set", "id": "tableau", "r": 0, "c": 5, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 2, "value": -3.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 3, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 4, "value": 2.0}
+{"op": "grid.set", "id": "tableau", "r": 1, "c": 5, "value": 3.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 2, "value": 2.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 4, "value": 1.0}
+{"op": "grid.set", "id": "tableau", "r": 3, "c": 5, "value": 11.0}
+{"op": "grid.mark", "id": "tableau", "r": 0, "c": 1, "state": "idle"}
+{"op": "var", "name": "basis", "value": "y, s2, x"}
+{"op": "plane.move", "id": "feasible region", "point": 0, "x": 3.0, "y": 1.0}
+{"op": "plane.extend", "id": "feasible region", "name": "route", "x": 3.0, "y": 1.0}
+{"op": "plane.path", "id": "feasible region", "name": "objective", "points": [[4.0, -0.5], [-0.3333333333333333, 6.0]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "z", "value": 11.0}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 0}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 1}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 2}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 3}
+{"op": "grid.get", "id": "tableau", "r": 3, "c": 4}
+{"op": "note", "text": "No entry of the objective row is negative: no neighbouring corner is better, so this one is optimal"}
+{"op": "plane.mark", "id": "feasible region", "points": [0], "state": "done"}

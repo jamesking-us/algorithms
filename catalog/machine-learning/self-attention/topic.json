@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/self-attention",
+  "title": "Self-attention",
+  "module": "N",
+  "tier": 3,
+  "summary": "Score every token against every other with a scaled dot product of query and key, turn each row of scores into weights with a softmax, and mix the value vectors by those weights.",
+  "complexity": {
+    "best": "O(n² · d)",
+    "average": "O(n² · d)",
+    "worst": "O(n² · d)",
+    "space": "O(n²)"
+  },
+  "inputs": [
+    {
+      "id": "sharp",
+      "title": "Large scores: each token looks at one other"
+    },
+    {
+      "id": "diffuse",
+      "title": "The same pattern, small scores: attention spreads out"
+    },
+    {
+      "id": "causal",
+      "title": "Causal mask: no looking ahead"
+    },
+    {
+      "id": "repeated-word",
+      "title": "A repeated word gets the same answer twice"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/self_attention.py",
+    "cpp": "impl/cpp/topics/machine_learning/self_attention.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/SelfAttention.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/SelfAttention.java"
+  }
+}
