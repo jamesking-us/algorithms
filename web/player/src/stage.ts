@@ -131,6 +131,10 @@ export class Stage {
     host.appendChild(this.renderer.domElement);
 
     this.labels.domElement.className = 'ap-labels';
+    // The picture is described in words beside the stage; the drawing itself is one image to a screen reader.
+    this.labels.domElement.setAttribute('aria-hidden', 'true');
+    this.renderer.domElement.setAttribute('role', 'img');
+    this.renderer.domElement.setAttribute('aria-label', 'Animation of the current step. A description in words follows.');
     host.appendChild(this.labels.domElement);
 
     this.scene.add(this.camera);

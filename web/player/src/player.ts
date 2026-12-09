@@ -9,6 +9,7 @@ import './player.css';
 import { Model, type State, type TextState } from './model';
 import { describe } from './narrate';
 import { GAP, question, type Question } from './quiz';
+import { spoken } from './spoken';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
 import { HeapView } from './scenes/heap';
@@ -100,6 +101,7 @@ export class AlgoPlayer extends HTMLElement {
     tray: HTMLElement; scrub: HTMLInputElement; play: HTMLButtonElement; input: HTMLSelectElement;
     speed: HTMLSelectElement; tabs: HTMLElement; code: HTMLElement; dim: HTMLInputElement;
     quiz: HTMLElement; quizChoices: HTMLElement; quizScore: HTMLElement; quizToggle: HTMLButtonElement;
+    spoken: HTMLElement; said: HTMLElement;
   };
 
   // "Predict the next step": the question on screen, the next step a question may be asked at, and the score.
@@ -126,14 +128,16 @@ export class AlgoPlayer extends HTMLElement {
             </div>
           </div>
         </div>
-        <div class="ap-caption" aria-live="polite"><span class="ap-stepno"></span><span class="ap-text"></span></div>
+        <div class="ap-spoken ap-unseen"></div>
+        <div class="ap-said ap-unseen" role="status"></div>
+        <div class="ap-caption"><span class="ap-stepno"></span><span class="ap-text" aria-live="polite"></span></div>
         <div class="ap-transport">
           <div class="ap-buttons">
-            <button type="button" data-do="start" title="Back to the start (Home)">${icon('start')}</button>
-            <button type="button" data-do="back" title="Step back (←)">${icon('back')}</button>
-            <button type="button" data-do="play" class="ap-play" title="Play or pause (Space)">${icon('play')}</button>
-            <button type="button" data-do="forward" title="Step forward (→)">${icon('forward')}</button>
-            <button type="button" data-do="end" title="Jump to the end (End)">${icon('end')}</button>
+            <button type="button" data-do="start" aria-label="Back to the start" title="Back to the start (Home)">${icon('start')}</button>
+            <button type="button" data-do="back" aria-label="Step back" title="Step back (←)">${icon('back')}</button>
+            <button type="button" data-do="play" class="ap-play" aria-label="Play or pause" title="Play or pause (Space)">${icon('play')}</button>
+            <button type="button" data-do="forward" aria-label="Step forward" title="Step forward (→)">${icon('forward')}</button>
+            <button type="button" data-do="end" aria-label="Jump to the end" title="Jump to the end (End)">${icon('end')}</button>
           </div>
           <input class="ap-scrub" type="range" min="0" max="0" value="0" step="1" aria-label="Step">
           <label class="ap-field">Speed
@@ -142,9 +146,9 @@ export class AlgoPlayer extends HTMLElement {
           <label class="ap-field">Input
             <select class="ap-input">${inputs.map((i) => `<option value="${i.id}">${i.title}</option>`).join('')}</select>
           </label>
-          <button type="button" data-do="quiz" class="ap-quiz-toggle" aria-pressed="false" title="Predict the next step: stop every few steps and ask what happens next (Q)">${icon('quiz')}</button>
-          <button type="button" data-do="theme" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
-          <button type="button" data-do="full" title="Lecture mode: full screen (F)">${icon('full')}</button>
+          <button type="button" data-do="quiz" class="ap-quiz-toggle" aria-pressed="false" aria-label="Predict the next step" title="Predict the next step: stop every few steps and ask what happens next (Q)">${icon('quiz')}</button>
+          <button type="button" data-do="theme" aria-label="Switch between stage and projector themes" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
+          <button type="button" data-do="full" aria-label="Lecture mode" title="Lecture mode: full screen (F)">${icon('full')}</button>
         </div>
         <div class="ap-tray"></div>
       </div>
@@ -166,6 +170,7 @@ export class AlgoPlayer extends HTMLElement {
       dim: q<HTMLInputElement>('.ap-dim input'),
       quiz: q('.ap-quiz'), quizChoices: q('.ap-quiz-choices'), quizScore: q('.ap-quiz-score'),
       quizToggle: q<HTMLButtonElement>('.ap-quiz-toggle'),
+      spoken: q('.ap-spoken'), said: q('.ap-said'),
     };
 
     for (const source of adopted) {
@@ -390,6 +395,8 @@ export class AlgoPlayer extends HTMLElement {
     this.playing = true;
     this.elapsed = 0;
     this.el.play.innerHTML = icon('pause');
+    // A screen reader cannot keep up with a caption a second: it hears the captions again once paused.
+    this.el.caption.setAttribute('aria-live', 'off');
     this.announce();
   }
 
@@ -397,8 +404,22 @@ export class AlgoPlayer extends HTMLElement {
     if (!this.playing) return;
     this.playing = false;
     this.el.play.innerHTML = icon('play');
+    this.el.caption.setAttribute('aria-live', 'polite');
+    this.describe();
     this.writeHash();
     this.announce();
+  }
+
+  /** Keep the picture in words beside the stage, for screen readers. With `aloud`, have it read out now. */
+  private describe(aloud = false): void {
+    if (!this.state) return;
+    const text = spoken(this.state);
+    this.el.spoken.textContent = text;
+    if (aloud) {
+      // Emptied first, so that asking twice at the same step is read twice.
+      this.el.said.textContent = '';
+      window.setTimeout(() => { this.el.said.textContent = text; }, 30);
+    }
   }
 
   // -- predict the next step -----------------------------------------------------------
@@ -500,7 +521,9 @@ export class AlgoPlayer extends HTMLElement {
     this.el.caption.textContent = event
       ? describe(event, before, state)
       : 'Press play, or step forward with the → key.';
+    this.el.scrub.setAttribute('aria-valuetext', `Step ${step} of ${model.length}`);
     this.highlightLine();
+    if (!this.playing) this.describe();
     if (!this.playing) this.writeHash();
     this.announce();
   }
@@ -603,6 +626,7 @@ export class AlgoPlayer extends HTMLElement {
         else this.advance();
         break;
       case 'q': case 'Q': this.command('quiz'); break;
+      case 'd': case 'D': this.describe(true); break;
       case 'ArrowLeft': this.pause(); this.goTo(this.step - jump, jump > 1); break;
       case 'Home': this.command('start'); break;
       case 'End': this.command('end'); break;
