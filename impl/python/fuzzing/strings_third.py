@@ -55,3 +55,30 @@ def regex_and_text(prng: Prng) -> dict:
     """A small expression over two or three letters and a short text, often one the expression nearly matches."""
     alphabet = ["ab", "abc"][prng.next_int(2)]
     return {"regex": random_regex(prng, alphabet, 2), "text": random_string(prng, alphabet, prng.next_int(8))}
+
+
+def next_prime(n: int) -> int:
+    """The smallest prime at least n, found by trial division."""
+    while n < 2 or any(n % k == 0 for k in range(2, int(n**0.5) + 1)):
+        n += 1
+    return n
+
+
+@generator("mathematics/rsa")
+def key_and_message(prng: Prng) -> dict:
+    """Two different odd primes with a product below 2^31, a public exponent, and a number to encrypt or sign.
+
+    The primes are small, medium or as large as fits, and the exponent often shares a factor with φ."""
+    limit = [40, 2000, 46000][prng.next_int(3)]
+    p = next_prime(3 + prng.next_int(limit))
+    q = next_prime(3 + prng.next_int(limit))
+    while q == p:
+        q = next_prime(q + 1)
+    phi = (p - 1) * (q - 1)
+    e = [3, 5, 17, 65537][prng.next_int(4)]
+    if e >= phi:
+        e = 3
+    value = prng.next_int(p * q)
+    if prng.next_int(2) == 0:
+        return {"p": p, "q": q, "e": e, "message": value}
+    return {"p": p, "q": q, "e": e, "digest": value}

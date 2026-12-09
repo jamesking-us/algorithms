@@ -1,11 +1,13 @@
 """Aho-Corasick, suffix arrays, regular expressions, the fast transform and RSA, each checked against an independent reference."""
 
+import math
 import re
 
 from hypothesis import given
 from hypothesis import strategies as st
 
 from algoviz import Tracer
+from topics.mathematics import rsa
 from topics.strings import aho_corasick, suffix_array, thompson_nfa
 
 # -- Aho-Corasick --------------------------------------------------------------------------
@@ -128,3 +130,59 @@ def test_thompson_nfa_examples():
     for regex, text, expected in cases:
         t = Tracer.none()
         assert thompson_nfa.Nfa(t.text("regex", regex), t).matches(t.text("text", text), t) == expected
+
+
+# -- RSA -----------------------------------------------------------------------------------
+
+
+def is_prime(n: int) -> bool:
+    return n > 1 and all(n % k for k in range(2, int(n**0.5) + 1))
+
+
+odd_primes = st.sampled_from([n for n in range(3, 46000) if is_prime(n)])
+
+
+@st.composite
+def keys(draw):
+    """Two different odd primes with a product below 2^31, and a public exponent below φ."""
+    p = draw(odd_primes)
+    q = draw(odd_primes.filter(lambda q: q != p))
+    phi = (p - 1) * (q - 1)
+    return p, q, draw(st.integers(1, phi // 2 - 1).map(lambda k: 2 * k + 1))  # odd, from 3 to phi - 1
+
+
+@given(keys())
+def test_rsa_key_has_exponents_that_are_inverses_modulo_phi(key):
+    p, q, e = key
+    t = Tracer.none()
+    _, n, chosen, d = rsa.make_key(p, q, e, t)
+    phi = (p - 1) * (q - 1)
+    assert n == p * q
+    assert chosen >= e and chosen % 2 == 1
+    assert math.gcd(chosen, phi) == 1
+    assert all(math.gcd(skipped, phi) != 1 for skipped in range(e, chosen, 2))  # no smaller odd e would do
+    assert 0 <= d < phi and d == pow(chosen, -1, phi)
+
+
+@given(keys(), st.data())
+def test_rsa_decrypting_undoes_encrypting(key, data):
+    p, q, e = key
+    t = Tracer.none()
+    _, n, e, d = rsa.make_key(p, q, e, t)
+    message = data.draw(st.integers(0, n - 1))
+    cipher = rsa.power_mod(message, e, n, "e", t)
+    assert cipher == pow(message, e, n)
+    assert rsa.power_mod(cipher, d, n, "d", t) == message
+
+
+@given(st.integers(0, 2**31 - 1), st.integers(0, 2**31 - 1), st.integers(1, 2**31 - 1))
+def test_rsa_power_mod_agrees_with_pow(base, exponent, modulus):
+    assert rsa.power_mod(base, exponent, modulus, "e", Tracer.none()) == pow(base, exponent, modulus)
+
+
+def test_rsa_examples():
+    t = Tracer.none()
+    _, n, e, d = rsa.make_key(61, 53, 17, t)
+    assert (n, e, d) == (3233, 17, 2753)
+    assert rsa.power_mod(65, e, n, "e", t) == 2790
+    assert rsa.make_key(31, 41, 3, t)[2:] == (7, 343)
