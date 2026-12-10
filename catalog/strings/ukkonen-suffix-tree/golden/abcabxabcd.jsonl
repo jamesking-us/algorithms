@@ -1,0 +1,297 @@
+{"trace": 1, "topic": "strings/ukkonen-suffix-tree", "input": "abcabxabcd"}
+{"op": "legend", "state": "done", "name": "Leaf"}
+{"op": "text.new", "id": "text", "text": "abcabxabcd$"}
+{"op": "nodes.new", "id": "suffix tree", "layout": "tree"}
+{"op": "nodes.add", "id": "suffix tree", "node": 0, "value": 0, "label": "R"}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "root", "node": 0}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 0}
+{"op": "var", "name": "end", "value": 0}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 0, "hi": 0}
+{"op": "text.get", "id": "text", "i": 0}
+{"op": "nodes.add", "id": "suffix tree", "node": 1, "value": 1, "label": "0"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "a", "to": 1}
+{"op": "var", "name": "remainder", "value": 0}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 1, "hi": 0}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 1}
+{"op": "var", "name": "end", "value": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "ab", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "a", "to": null}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 1, "hi": 1}
+{"op": "text.get", "id": "text", "i": 1}
+{"op": "nodes.add", "id": "suffix tree", "node": 2, "value": 2, "label": "1"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "b", "to": 2}
+{"op": "var", "name": "remainder", "value": 0}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 2, "hi": 1}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 2}
+{"op": "var", "name": "end", "value": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abc", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "ab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bc", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "b", "to": null}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 2, "hi": 2}
+{"op": "text.get", "id": "text", "i": 2}
+{"op": "nodes.add", "id": "suffix tree", "node": 3, "value": 3, "label": "2"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "c", "to": 3}
+{"op": "var", "name": "remainder", "value": 0}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 3, "hi": 2}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 3}
+{"op": "var", "name": "end", "value": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abca", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abc", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bca", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bc", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "ca", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "c", "to": null}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 3, "hi": 3}
+{"op": "text.get", "id": "text", "i": 3}
+{"op": "text.compare", "id": "text", "i": 0, "other": "text", "j": 3}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, a, 1)"}
+{"op": "note", "text": "'a' already follows the active point: rule 3, the phase ends with 1 suffix still to add"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 4}
+{"op": "var", "name": "end", "value": 4}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abcab", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abca", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bcab", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bca", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cab", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "ca", "to": null}
+{"op": "var", "name": "remainder", "value": 2}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 3, "hi": 4}
+{"op": "text.get", "id": "text", "i": 3}
+{"op": "text.compare", "id": "text", "i": 1, "other": "text", "j": 4}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, a, 2)"}
+{"op": "note", "text": "'b' already follows the active point: rule 3, the phase ends with 2 suffixes still to add"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 5}
+{"op": "var", "name": "end", "value": 5}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abcabx", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abcab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bcabx", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bcab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabx", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cab", "to": null}
+{"op": "var", "name": "remainder", "value": 3}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 3, "hi": 5}
+{"op": "text.get", "id": "text", "i": 3}
+{"op": "text.compare", "id": "text", "i": 2, "other": "text", "j": 5}
+{"op": "note", "text": "Split the link \"abcabx\" after \"ab\""}
+{"op": "nodes.add", "id": "suffix tree", "node": 4, "value": 4, "label": "A"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "ab", "to": 4}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabx", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "abcabx", "to": null}
+{"op": "nodes.add", "id": "suffix tree", "node": 5, "value": 5, "label": "3"}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "x", "to": 5}
+{"op": "var", "name": "remainder", "value": 2}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 4, "hi": 5}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, b, 1)"}
+{"op": "text.get", "id": "text", "i": 4}
+{"op": "text.compare", "id": "text", "i": 2, "other": "text", "j": 5}
+{"op": "note", "text": "Split the link \"bcabx\" after \"b\""}
+{"op": "nodes.add", "id": "suffix tree", "node": 6, "value": 6, "label": "B"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "b", "to": 6}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabx", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "bcabx", "to": null}
+{"op": "nodes.add", "id": "suffix tree", "node": 7, "value": 7, "label": "4"}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "x", "to": 7}
+{"op": "nodes.note", "id": "suffix tree", "node": 4, "text": "→B"}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 5, "hi": 5}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.get", "id": "text", "i": 5}
+{"op": "nodes.add", "id": "suffix tree", "node": 8, "value": 8, "label": "5"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "x", "to": 8}
+{"op": "nodes.note", "id": "suffix tree", "node": 6, "text": "→R"}
+{"op": "var", "name": "remainder", "value": 0}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 6, "hi": 5}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 6}
+{"op": "var", "name": "end", "value": 6}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxa", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabx", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxa", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabx", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxa", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabx", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xa", "to": 5}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "x", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xa", "to": 7}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "x", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xa", "to": 8}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "x", "to": null}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 6, "hi": 6}
+{"op": "text.get", "id": "text", "i": 6}
+{"op": "text.compare", "id": "text", "i": 0, "other": "text", "j": 6}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, a, 1)"}
+{"op": "note", "text": "'a' already follows the active point: rule 3, the phase ends with 1 suffix still to add"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 7}
+{"op": "var", "name": "end", "value": 7}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxab", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxa", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxab", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxa", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxab", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxa", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xab", "to": 5}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xa", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xab", "to": 7}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xa", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xab", "to": 8}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xa", "to": null}
+{"op": "var", "name": "remainder", "value": 2}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 6, "hi": 7}
+{"op": "text.get", "id": "text", "i": 6}
+{"op": "text.compare", "id": "text", "i": 1, "other": "text", "j": 7}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, a, 2)"}
+{"op": "note", "text": "'b' already follows the active point: rule 3, the phase ends with 2 suffixes still to add"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 8}
+{"op": "var", "name": "end", "value": 8}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxabc", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxabc", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxabc", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xabc", "to": 5}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xabc", "to": 7}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xab", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xabc", "to": 8}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xab", "to": null}
+{"op": "var", "name": "remainder", "value": 3}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 6, "hi": 8}
+{"op": "text.get", "id": "text", "i": 6}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 4}
+{"op": "var", "name": "active point", "value": "(A, -, 0)"}
+{"op": "text.get", "id": "text", "i": 8}
+{"op": "text.compare", "id": "text", "i": 2, "other": "text", "j": 8}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 4}
+{"op": "var", "name": "active point", "value": "(A, c, 1)"}
+{"op": "note", "text": "'c' already follows the active point: rule 3, the phase ends with 3 suffixes still to add"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 9}
+{"op": "var", "name": "end", "value": 9}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxabcd", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxabc", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxabcd", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxabc", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxabcd", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxabc", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xabcd", "to": 5}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xabc", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xabcd", "to": 7}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xabc", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xabcd", "to": 8}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xabc", "to": null}
+{"op": "var", "name": "remainder", "value": 4}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 6, "hi": 9}
+{"op": "text.get", "id": "text", "i": 8}
+{"op": "text.compare", "id": "text", "i": 3, "other": "text", "j": 9}
+{"op": "note", "text": "Split the link \"cabxabcd\" after \"c\""}
+{"op": "nodes.add", "id": "suffix tree", "node": 9, "value": 9, "label": "C"}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "c", "to": 9}
+{"op": "nodes.link", "id": "suffix tree", "node": 9, "field": "abxabcd", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "cabxabcd", "to": null}
+{"op": "nodes.add", "id": "suffix tree", "node": 10, "value": 10, "label": "6"}
+{"op": "nodes.link", "id": "suffix tree", "node": 9, "field": "d", "to": 10}
+{"op": "var", "name": "remainder", "value": 3}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 7, "hi": 9}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 6}
+{"op": "var", "name": "active point", "value": "(B, c, 1)"}
+{"op": "text.get", "id": "text", "i": 8}
+{"op": "text.compare", "id": "text", "i": 3, "other": "text", "j": 9}
+{"op": "note", "text": "Split the link \"cabxabcd\" after \"c\""}
+{"op": "nodes.add", "id": "suffix tree", "node": 11, "value": 11, "label": "D"}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "c", "to": 11}
+{"op": "nodes.link", "id": "suffix tree", "node": 11, "field": "abxabcd", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "cabxabcd", "to": null}
+{"op": "nodes.add", "id": "suffix tree", "node": 12, "value": 12, "label": "7"}
+{"op": "nodes.link", "id": "suffix tree", "node": 11, "field": "d", "to": 12}
+{"op": "nodes.note", "id": "suffix tree", "node": 9, "text": "→D"}
+{"op": "var", "name": "remainder", "value": 2}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 8, "hi": 9}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, c, 1)"}
+{"op": "text.get", "id": "text", "i": 8}
+{"op": "text.compare", "id": "text", "i": 3, "other": "text", "j": 9}
+{"op": "note", "text": "Split the link \"cabxabcd\" after \"c\""}
+{"op": "nodes.add", "id": "suffix tree", "node": 13, "value": 13, "label": "E"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "c", "to": 13}
+{"op": "nodes.link", "id": "suffix tree", "node": 13, "field": "abxabcd", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "cabxabcd", "to": null}
+{"op": "nodes.add", "id": "suffix tree", "node": 14, "value": 14, "label": "8"}
+{"op": "nodes.link", "id": "suffix tree", "node": 13, "field": "d", "to": 14}
+{"op": "nodes.note", "id": "suffix tree", "node": 11, "text": "→E"}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 9, "hi": 9}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.get", "id": "text", "i": 9}
+{"op": "nodes.add", "id": "suffix tree", "node": 15, "value": 15, "label": "9"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "d", "to": 15}
+{"op": "nodes.note", "id": "suffix tree", "node": 13, "text": "→R"}
+{"op": "var", "name": "remainder", "value": 0}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 10, "hi": 9}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 10}
+{"op": "var", "name": "end", "value": 10}
+{"op": "nodes.link", "id": "suffix tree", "node": 9, "field": "abxabcd$", "to": 1}
+{"op": "nodes.link", "id": "suffix tree", "node": 9, "field": "abxabcd", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 11, "field": "abxabcd$", "to": 2}
+{"op": "nodes.link", "id": "suffix tree", "node": 11, "field": "abxabcd", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 13, "field": "abxabcd$", "to": 3}
+{"op": "nodes.link", "id": "suffix tree", "node": 13, "field": "abxabcd", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xabcd$", "to": 5}
+{"op": "nodes.link", "id": "suffix tree", "node": 4, "field": "xabcd", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xabcd$", "to": 7}
+{"op": "nodes.link", "id": "suffix tree", "node": 6, "field": "xabcd", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xabcd$", "to": 8}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "xabcd", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 9, "field": "d$", "to": 10}
+{"op": "nodes.link", "id": "suffix tree", "node": 9, "field": "d", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 11, "field": "d$", "to": 12}
+{"op": "nodes.link", "id": "suffix tree", "node": 11, "field": "d", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 13, "field": "d$", "to": 14}
+{"op": "nodes.link", "id": "suffix tree", "node": 13, "field": "d", "to": null}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "d$", "to": 15}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "d", "to": null}
+{"op": "var", "name": "remainder", "value": 1}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 10, "hi": 10}
+{"op": "text.get", "id": "text", "i": 10}
+{"op": "nodes.add", "id": "suffix tree", "node": 16, "value": 16, "label": "10"}
+{"op": "nodes.link", "id": "suffix tree", "node": 0, "field": "$", "to": 16}
+{"op": "var", "name": "remainder", "value": 0}
+{"op": "text.range", "id": "text", "name": "remainder", "lo": 11, "hi": 10}
+{"op": "nodes.pointer", "id": "suffix tree", "name": "active", "node": 0}
+{"op": "var", "name": "active point", "value": "(R, -, 0)"}
+{"op": "text.pointer", "id": "text", "name": "i", "i": -1}
+{"op": "nodes.mark", "id": "suffix tree", "node": 1, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 2, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 3, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 5, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 7, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 8, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 10, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 12, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 14, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 15, "state": "done"}
+{"op": "nodes.mark", "id": "suffix tree", "node": 16, "state": "done"}
+{"op": "note", "text": "11 leaves, one for each suffix, and the $ keeps every suffix from ending inside another"}

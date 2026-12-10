@@ -1,0 +1,203 @@
+{"trace": 1, "topic": "strings/earley-parser", "input": "ambiguous"}
+{"op": "legend", "state": "active", "name": "Being processed"}
+{"op": "legend", "state": "visited", "name": "Processed"}
+{"op": "legend", "state": "path", "name": "Accepting item"}
+{"op": "text.new", "id": "input", "text": "x+x*x"}
+{"op": "grid.new", "id": "chart", "rows": 10, "cols": 6, "walls": [], "values": null, "row_labels": ["E→·E+E", "E→E·+E", "E→E+·E", "E→E+E·", "E→·E*E", "E→E·*E", "E→E*·E", "E→E*E·", "E→·x", "E→x·"], "col_labels": ["0", "1", "2", "3", "4", "5"]}
+{"op": "seq.new", "id": "agenda", "kind": "stack", "of": null}
+{"op": "grid.text", "id": "chart", "r": 0, "c": 0, "text": "0"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·E+E, 0)"}
+{"op": "grid.text", "id": "chart", "r": 4, "c": 0, "text": "0"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·E*E, 0)"}
+{"op": "grid.text", "id": "chart", "r": 8, "c": 0, "text": "0"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·x, 0)"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 8, "c": 0, "state": "active"}
+{"op": "text.get", "id": "input", "i": 0}
+{"op": "grid.text", "id": "chart", "r": 9, "c": 1, "text": "0"}
+{"op": "grid.mark", "id": "chart", "r": 8, "c": 0, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 4, "c": 0, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 0, "c": 0, "state": "visited"}
+{"op": "text.mark", "id": "input", "i": 0, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "k", "i": 1}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→x·, 0)"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 9, "c": 1, "state": "active"}
+{"op": "grid.get", "id": "chart", "r": 0, "c": 0}
+{"op": "grid.text", "id": "chart", "r": 1, "c": 1, "text": "0"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·+E, 0)"}
+{"op": "grid.get", "id": "chart", "r": 4, "c": 0}
+{"op": "grid.text", "id": "chart", "r": 5, "c": 1, "text": "0"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·*E, 0)"}
+{"op": "grid.mark", "id": "chart", "r": 9, "c": 1, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 1, "state": "active"}
+{"op": "text.get", "id": "input", "i": 1}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 1, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 1, "state": "active"}
+{"op": "text.get", "id": "input", "i": 1}
+{"op": "grid.text", "id": "chart", "r": 2, "c": 2, "text": "0"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 1, "state": "visited"}
+{"op": "text.mark", "id": "input", "i": 1, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "k", "i": 2}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E+·E, 0)"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.text", "id": "chart", "r": 0, "c": 2, "text": "2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·E+E, 2)"}
+{"op": "grid.text", "id": "chart", "r": 4, "c": 2, "text": "2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·E*E, 2)"}
+{"op": "grid.text", "id": "chart", "r": 8, "c": 2, "text": "2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·x, 2)"}
+{"op": "grid.mark", "id": "chart", "r": 2, "c": 2, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 8, "c": 2, "state": "active"}
+{"op": "text.get", "id": "input", "i": 2}
+{"op": "grid.text", "id": "chart", "r": 9, "c": 3, "text": "2"}
+{"op": "grid.mark", "id": "chart", "r": 8, "c": 2, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 4, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 4, "c": 2, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 0, "c": 2, "state": "visited"}
+{"op": "text.mark", "id": "input", "i": 2, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "k", "i": 3}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→x·, 2)"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 9, "c": 3, "state": "active"}
+{"op": "grid.get", "id": "chart", "r": 2, "c": 2}
+{"op": "grid.text", "id": "chart", "r": 3, "c": 3, "text": "0"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E+E·, 0)"}
+{"op": "grid.get", "id": "chart", "r": 0, "c": 2}
+{"op": "grid.text", "id": "chart", "r": 1, "c": 3, "text": "2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·+E, 2)"}
+{"op": "grid.get", "id": "chart", "r": 4, "c": 2}
+{"op": "grid.text", "id": "chart", "r": 5, "c": 3, "text": "2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·*E, 2)"}
+{"op": "grid.mark", "id": "chart", "r": 9, "c": 3, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 3, "state": "active"}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "grid.text", "id": "chart", "r": 6, "c": 4, "text": "2"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 3, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 3, "state": "active"}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 3, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 3, "c": 3, "state": "active"}
+{"op": "grid.get", "id": "chart", "r": 0, "c": 0}
+{"op": "grid.text", "id": "chart", "r": 1, "c": 3, "text": "0,2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·+E, 0)"}
+{"op": "grid.get", "id": "chart", "r": 4, "c": 0}
+{"op": "grid.text", "id": "chart", "r": 5, "c": 3, "text": "0,2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·*E, 0)"}
+{"op": "grid.mark", "id": "chart", "r": 3, "c": 3, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 3, "state": "active"}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "grid.text", "id": "chart", "r": 6, "c": 4, "text": "0,2"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 3, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 3, "state": "active"}
+{"op": "text.get", "id": "input", "i": 3}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 3, "state": "visited"}
+{"op": "text.mark", "id": "input", "i": 3, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "k", "i": 4}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E*·E, 2)"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E*·E, 0)"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 6, "c": 4, "state": "active"}
+{"op": "grid.text", "id": "chart", "r": 0, "c": 4, "text": "4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·E+E, 4)"}
+{"op": "grid.text", "id": "chart", "r": 4, "c": 4, "text": "4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·E*E, 4)"}
+{"op": "grid.text", "id": "chart", "r": 8, "c": 4, "text": "4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→·x, 4)"}
+{"op": "grid.mark", "id": "chart", "r": 6, "c": 4, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 8, "c": 4, "state": "active"}
+{"op": "text.get", "id": "input", "i": 4}
+{"op": "grid.text", "id": "chart", "r": 9, "c": 5, "text": "4"}
+{"op": "grid.mark", "id": "chart", "r": 8, "c": 4, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 4, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 4, "c": 4, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 0, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 0, "c": 4, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 6, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 6, "c": 4, "state": "visited"}
+{"op": "text.mark", "id": "input", "i": 4, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "k", "i": 5}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→x·, 4)"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 9, "c": 5, "state": "active"}
+{"op": "grid.get", "id": "chart", "r": 6, "c": 4}
+{"op": "grid.text", "id": "chart", "r": 7, "c": 5, "text": "2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E*E·, 2)"}
+{"op": "grid.get", "id": "chart", "r": 6, "c": 4}
+{"op": "grid.text", "id": "chart", "r": 7, "c": 5, "text": "0,2"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E*E·, 0)"}
+{"op": "grid.get", "id": "chart", "r": 0, "c": 4}
+{"op": "grid.text", "id": "chart", "r": 1, "c": 5, "text": "4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·+E, 4)"}
+{"op": "grid.get", "id": "chart", "r": 4, "c": 4}
+{"op": "grid.text", "id": "chart", "r": 5, "c": 5, "text": "4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·*E, 4)"}
+{"op": "grid.mark", "id": "chart", "r": 9, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 7, "c": 5, "state": "active"}
+{"op": "grid.get", "id": "chart", "r": 0, "c": 0}
+{"op": "grid.text", "id": "chart", "r": 1, "c": 5, "text": "0,4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·+E, 0)"}
+{"op": "grid.get", "id": "chart", "r": 4, "c": 0}
+{"op": "grid.text", "id": "chart", "r": 5, "c": 5, "text": "0,4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·*E, 0)"}
+{"op": "grid.mark", "id": "chart", "r": 7, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 7, "c": 5, "state": "active"}
+{"op": "grid.get", "id": "chart", "r": 2, "c": 2}
+{"op": "grid.text", "id": "chart", "r": 3, "c": 5, "text": "0"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E+E·, 0)"}
+{"op": "grid.get", "id": "chart", "r": 0, "c": 2}
+{"op": "grid.text", "id": "chart", "r": 1, "c": 5, "text": "0,2,4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·+E, 2)"}
+{"op": "grid.get", "id": "chart", "r": 4, "c": 2}
+{"op": "grid.text", "id": "chart", "r": 5, "c": 5, "text": "0,2,4"}
+{"op": "seq.push_back", "id": "agenda", "value": "(E→E·*E, 2)"}
+{"op": "grid.mark", "id": "chart", "r": 7, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 5, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "chart", "r": 1, "c": 5, "state": "visited"}
+{"op": "seq.pop_back", "id": "agenda"}
+{"op": "grid.mark", "id": "chart", "r": 3, "c": 5, "state": "active"}
+{"op": "grid.get", "id": "chart", "r": 0, "c": 0}
+{"op": "grid.get", "id": "chart", "r": 4, "c": 0}
+{"op": "grid.mark", "id": "chart", "r": 3, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "chart", "r": 3, "c": 5, "state": "path"}
+{"op": "grid.mark", "id": "chart", "r": 7, "c": 5, "state": "path"}
+{"op": "note", "text": "Column 5 holds a rule for E read in full from position 0: the input is accepted"}
+{"op": "var", "name": "accepted", "value": "yes"}
