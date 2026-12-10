@@ -85,7 +85,7 @@ def run(input: dict, t: Tracer) -> None:
                 forest.mark(r, c, "done")
             elif cells[r][c] == BURNING:
                 forest.mark(r, c, "path")
-    chart = t.plot("forest", ["trees", "burning"], "generation", "cells")
+    chart = t.plot("counts", ["trees", "burning"], "generation", "cells")
     t.set("p (grow)", input["grow"])
     t.set("f (lightning)", input["lightning"])
     forest_fire(forest, chart, t, cells, input["grow"], input["lightning"], input["generations"], prng)

@@ -125,7 +125,7 @@ void run(const Json& input, Tracer& t) {
       }
     }
   }
-  TracedPlot chart = t.plot("forest", {"trees", "burning"}, "generation", "cells");
+  TracedPlot chart = t.plot("counts", {"trees", "burning"}, "generation", "cells");
   const double grow = input["grow"].as_double();
   const double lightning = input["lightning"].as_double();
   t.set("p (grow)", grow);

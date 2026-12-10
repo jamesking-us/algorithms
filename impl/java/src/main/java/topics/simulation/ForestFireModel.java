@@ -139,7 +139,7 @@ public final class ForestFireModel {
                 }
             }
         }
-        TracedPlot chart = t.plot("forest", List.of("trees", "burning"), "generation", "cells");
+        TracedPlot chart = t.plot("counts", List.of("trees", "burning"), "generation", "cells");
         double grow = input.get("grow").asDouble();
         double lightning = input.get("lightning").asDouble();
         t.set("p (grow)", grow);

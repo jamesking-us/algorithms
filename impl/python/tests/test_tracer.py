@@ -2,6 +2,8 @@
 
 import io
 import json
+
+import pytest
 from pathlib import Path
 
 from algoviz import Prng, Tracer
@@ -153,3 +155,10 @@ def test_symbol_stack_holds_strings():
     events = [json.loads(line) for line in out.getvalue().splitlines()]
     assert events[0] == {"op": "seq.new", "id": "operators", "kind": "stack", "of": None, "line": events[0]["line"]}
     assert [e.get("value") for e in events[1:3]] == ["+", "("]
+
+
+def test_two_kinds_of_structure_cannot_share_an_id():
+    t = Tracer(io.StringIO())
+    t.grid("forest", {"cells": ["..", ".."]})
+    with pytest.raises(ValueError, match="already used by a grid"):
+        t.plot("forest", ["trees"], "generation", "cells")

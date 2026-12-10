@@ -19,6 +19,7 @@ class Tracer:
     def __init__(self, out: TextIO | None) -> None:
         self._paused = False
         self._out = out
+        self._kinds: dict[str, str] = {}
 
     @staticmethod
     def none() -> "Tracer":
@@ -126,7 +127,15 @@ class Tracer:
         self._paused = False
 
     def emit(self, op: str, **fields: Any) -> None:
-        if self._out is None or self._paused:
+        if self._out is None:
+            return
+        if op.endswith(".new") and "id" in fields:
+            # The player draws one view per id: a second kind of structure under the same id
+            # would replace the first on screen.
+            kind = op[: -len(".new")]
+            if self._kinds.setdefault(fields["id"], kind) != kind:
+                raise ValueError(f"id {fields['id']!r} is already used by a {self._kinds[fields['id']]}")
+        if self._paused:
             return
         event = {"op": op, **fields, "line": _caller_line()}
         self._out.write(json.dumps(event, allow_nan=False) + "\n")

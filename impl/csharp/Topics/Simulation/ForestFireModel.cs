@@ -150,7 +150,7 @@ public static class ForestFireModel
                 }
             }
         }
-        TracedPlot chart = t.Plot("forest", ["trees", "burning"], "generation", "cells");
+        TracedPlot chart = t.Plot("counts", ["trees", "burning"], "generation", "cells");
         double grow = input.GetProperty("grow").GetDouble();
         double lightning = input.GetProperty("lightning").GetDouble();
         t.Set("p (grow)", grow);
