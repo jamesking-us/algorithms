@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/gru",
+  "title": "Gated recurrent unit",
+  "module": "N",
+  "tier": 3,
+  "summary": "Step one gated recurrent unit along a sequence: the reset gate decides what of the state the candidate sees, the update gate how much of the state is replaced.",
+  "complexity": {
+    "best": "O(T) for one cell",
+    "average": "O(T · h²) for h cells",
+    "worst": "O(T · h²) for h cells",
+    "space": "O(T · h)"
+  },
+  "inputs": [
+    {
+      "id": "remember-a-pulse",
+      "title": "Remember a pulse: the update gate holds the state"
+    },
+    {
+      "id": "leaky-memory",
+      "title": "A half-open update gate: the memory halves every step"
+    },
+    {
+      "id": "no-memory",
+      "title": "A closed update gate: the state just follows the input"
+    },
+    {
+      "id": "feeds-itself",
+      "title": "Memory that feeds itself until a -1 closes the reset gate"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/gru.py",
+    "cpp": "impl/cpp/topics/machine_learning/gru.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Gru.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Gru.java"
+  }
+}

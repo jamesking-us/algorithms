@@ -1,0 +1,187 @@
+{"trace": 1, "topic": "machine-learning/isolation-forest", "input": "two-outliers"}
+{"op": "legend", "state": "target", "name": "Anomaly"}
+{"op": "plane.new", "id": "data", "x_min": 0.0, "x_max": 10.0, "y_min": 0.0, "y_max": 10.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "data", "point": 0, "x": 3.9, "y": 4.7, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 1, "x": 5.1, "y": 4.4, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 2, "x": 4.0, "y": 4.7, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 3, "x": 3.2, "y": 4.5, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 4, "x": 4.3, "y": 5.3, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 5, "x": 2.9, "y": 4.0, "label": "F", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 6, "x": 2.9, "y": 5.3, "label": "G", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 7, "x": 4.5, "y": 3.3, "label": "H", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 8, "x": 5.3, "y": 5.7, "label": "I", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 9, "x": 4.4, "y": 4.8, "label": "J", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 10, "x": 3.1, "y": 3.2, "label": "K", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 11, "x": 8.8, "y": 8.6, "label": "L", "shape": "dot"}
+{"op": "plane.add", "id": "data", "point": 12, "x": 8.9, "y": 1.2, "label": "M", "shape": "dot"}
+{"op": "grid.new", "id": "path lengths", "rows": 13, "cols": 5, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M"], "col_labels": ["tree 1", "tree 2", "tree 3", "mean", "score"]}
+{"op": "var", "name": "tree", "value": 1}
+{"op": "plane.path", "id": "data", "name": "cut 1", "points": [[0.0, 1.3242333795083552], [10.0, 1.3242333795083552]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "grid.set", "id": "path lengths", "r": 12, "c": 0, "value": 1.0}
+{"op": "plane.path", "id": "data", "name": "cut 2", "points": [[6.339288728865661, 1.3242333795083552], [6.339288728865661, 10.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 3", "points": [[3.498635653478584, 1.3242333795083552], [3.498635653478584, 10.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 4", "points": [[2.998423021745751, 1.3242333795083552], [2.998423021745751, 10.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 5", "points": [[0.0, 4.537083816643113], [2.998423021745751, 4.537083816643113]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "grid.set", "id": "path lengths", "r": 5, "c": 0, "value": 5.0}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "grid.set", "id": "path lengths", "r": 6, "c": 0, "value": 5.0}
+{"op": "plane.path", "id": "data", "name": "cut 6", "points": [[2.998423021745751, 4.447836299545019], [3.498635653478584, 4.447836299545019]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "grid.set", "id": "path lengths", "r": 10, "c": 0, "value": 5.0}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "grid.set", "id": "path lengths", "r": 3, "c": 0, "value": 5.0}
+{"op": "plane.path", "id": "data", "name": "cut 7", "points": [[5.119864463827441, 1.3242333795083552], [5.119864463827441, 10.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 8", "points": [[4.557944899919952, 1.3242333795083552], [4.557944899919952, 10.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 9", "points": [[3.498635653478584, 3.9527226031074854], [4.557944899919952, 3.9527226031074854]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "grid.set", "id": "path lengths", "r": 7, "c": 0, "value": 6.0}
+{"op": "plane.path", "id": "data", "name": "cut 10", "points": [[3.498635653478584, 5.154393189358977], [4.557944899919952, 5.154393189358977]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 11", "points": [[3.498635653478584, 4.710669432724264], [4.557944899919952, 4.710669432724264]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "grid.set", "id": "path lengths", "r": 0, "c": 0, "value": 8.154431329803066}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "grid.set", "id": "path lengths", "r": 2, "c": 0, "value": 8.154431329803066}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "grid.set", "id": "path lengths", "r": 9, "c": 0, "value": 8.0}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "grid.set", "id": "path lengths", "r": 4, "c": 0, "value": 7.0}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "grid.set", "id": "path lengths", "r": 1, "c": 0, "value": 5.0}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "grid.set", "id": "path lengths", "r": 8, "c": 0, "value": 4.0}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "grid.set", "id": "path lengths", "r": 11, "c": 0, "value": 2.0}
+{"op": "var", "name": "tree", "value": 2}
+{"op": "plane.path", "id": "data", "name": "cut 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 4", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 5", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 6", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 7", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 8", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 9", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 10", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 11", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 1", "points": [[0.0, 4.335916651505008], [10.0, 4.335916651505008]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 2", "points": [[8.661974048652285, 0.0], [8.661974048652285, 4.335916651505008]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 3", "points": [[3.551270455848108, 0.0], [3.551270455848108, 4.335916651505008]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 4", "points": [[0.0, 3.5320251334435517], [3.551270455848108, 3.5320251334435517]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "grid.set", "id": "path lengths", "r": 10, "c": 1, "value": 4.0}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "grid.set", "id": "path lengths", "r": 5, "c": 1, "value": 4.0}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "grid.set", "id": "path lengths", "r": 7, "c": 1, "value": 3.0}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "grid.set", "id": "path lengths", "r": 12, "c": 1, "value": 2.0}
+{"op": "plane.path", "id": "data", "name": "cut 5", "points": [[3.2200175732789647, 4.335916651505008], [3.2200175732789647, 10.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 6", "points": [[2.984776780272897, 4.335916651505008], [2.984776780272897, 10.0]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "grid.set", "id": "path lengths", "r": 6, "c": 1, "value": 3.0}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "grid.set", "id": "path lengths", "r": 3, "c": 1, "value": 3.0}
+{"op": "plane.path", "id": "data", "name": "cut 7", "points": [[3.2200175732789647, 6.948437352952233], [10.0, 6.948437352952233]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 8", "points": [[5.209258375318435, 4.335916651505008], [5.209258375318435, 6.948437352952233]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 9", "points": [[3.2200175732789647, 4.558387781641586], [5.209258375318435, 4.558387781641586]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "grid.set", "id": "path lengths", "r": 1, "c": 1, "value": 5.0}
+{"op": "plane.path", "id": "data", "name": "cut 10", "points": [[3.2200175732789647, 5.251898467559658], [5.209258375318435, 5.251898467559658]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 11", "points": [[3.9292304353631593, 4.558387781641586], [3.9292304353631593, 5.251898467559658]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "grid.set", "id": "path lengths", "r": 0, "c": 1, "value": 7.0}
+{"op": "plane.path", "id": "data", "name": "cut 12", "points": [[4.127821042408372, 4.558387781641586], [4.127821042408372, 5.251898467559658]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "grid.set", "id": "path lengths", "r": 2, "c": 1, "value": 8.0}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "grid.set", "id": "path lengths", "r": 9, "c": 1, "value": 8.0}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "grid.set", "id": "path lengths", "r": 4, "c": 1, "value": 6.0}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "grid.set", "id": "path lengths", "r": 8, "c": 1, "value": 4.0}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "grid.set", "id": "path lengths", "r": 11, "c": 1, "value": 3.0}
+{"op": "var", "name": "tree", "value": 3}
+{"op": "plane.path", "id": "data", "name": "cut 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 4", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 5", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 6", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 7", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 8", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 9", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 10", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 11", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 12", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 1", "points": [[0.0, 7.326489402375456], [10.0, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 2", "points": [[6.762982563428324, 0.0], [6.762982563428324, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 3", "points": [[3.7677949105380155, 0.0], [3.7677949105380155, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 4", "points": [[2.9757664237084236, 0.0], [2.9757664237084236, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 5", "points": [[0.0, 4.288771335991366], [2.9757664237084236, 4.288771335991366]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 5}
+{"op": "grid.set", "id": "path lengths", "r": 5, "c": 2, "value": 5.0}
+{"op": "plane.probe", "id": "data", "point": 6}
+{"op": "grid.set", "id": "path lengths", "r": 6, "c": 2, "value": 5.0}
+{"op": "plane.path", "id": "data", "name": "cut 6", "points": [[3.1335698361845146, 0.0], [3.1335698361845146, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 10}
+{"op": "grid.set", "id": "path lengths", "r": 10, "c": 2, "value": 5.0}
+{"op": "plane.probe", "id": "data", "point": 3}
+{"op": "grid.set", "id": "path lengths", "r": 3, "c": 2, "value": 5.0}
+{"op": "plane.path", "id": "data", "name": "cut 7", "points": [[4.762786415120761, 0.0], [4.762786415120761, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 8", "points": [[4.122352380768909, 0.0], [4.122352380768909, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.path", "id": "data", "name": "cut 9", "points": [[3.940156778722176, 0.0], [3.940156778722176, 7.326489402375456]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 0}
+{"op": "grid.set", "id": "path lengths", "r": 0, "c": 2, "value": 6.0}
+{"op": "plane.probe", "id": "data", "point": 2}
+{"op": "grid.set", "id": "path lengths", "r": 2, "c": 2, "value": 6.0}
+{"op": "plane.path", "id": "data", "name": "cut 10", "points": [[4.122352380768909, 4.016575117268151], [4.762786415120761, 4.016575117268151]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 7}
+{"op": "grid.set", "id": "path lengths", "r": 7, "c": 2, "value": 6.0}
+{"op": "plane.path", "id": "data", "name": "cut 11", "points": [[4.122352380768909, 5.188937515852488], [4.762786415120761, 5.188937515852488]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 9}
+{"op": "grid.set", "id": "path lengths", "r": 9, "c": 2, "value": 7.0}
+{"op": "plane.probe", "id": "data", "point": 4}
+{"op": "grid.set", "id": "path lengths", "r": 4, "c": 2, "value": 7.0}
+{"op": "plane.path", "id": "data", "name": "cut 12", "points": [[4.762786415120761, 5.640311416945696], [6.762982563428324, 5.640311416945696]], "closed": false, "state": null}
+{"op": "plane.probe", "id": "data", "point": 1}
+{"op": "grid.set", "id": "path lengths", "r": 1, "c": 2, "value": 5.0}
+{"op": "plane.probe", "id": "data", "point": 8}
+{"op": "grid.set", "id": "path lengths", "r": 8, "c": 2, "value": 5.0}
+{"op": "plane.probe", "id": "data", "point": 12}
+{"op": "grid.set", "id": "path lengths", "r": 12, "c": 2, "value": 2.0}
+{"op": "plane.probe", "id": "data", "point": 11}
+{"op": "grid.set", "id": "path lengths", "r": 11, "c": 2, "value": 1.0}
+{"op": "var", "name": "c(n)", "value": 4.27809078322522}
+{"op": "grid.set", "id": "path lengths", "r": 0, "c": 3, "value": 7.051477109934356}
+{"op": "grid.set", "id": "path lengths", "r": 0, "c": 4, "value": 0.3190210129281844}
+{"op": "grid.set", "id": "path lengths", "r": 1, "c": 3, "value": 5.0}
+{"op": "grid.set", "id": "path lengths", "r": 1, "c": 4, "value": 0.4448079098841186}
+{"op": "grid.set", "id": "path lengths", "r": 2, "c": 3, "value": 7.384810443267689}
+{"op": "grid.set", "id": "path lengths", "r": 2, "c": 4, "value": 0.30224847832298724}
+{"op": "grid.set", "id": "path lengths", "r": 3, "c": 3, "value": 4.333333333333333}
+{"op": "grid.set", "id": "path lengths", "r": 3, "c": 4, "value": 0.49554469897995035}
+{"op": "grid.set", "id": "path lengths", "r": 4, "c": 3, "value": 6.666666666666667}
+{"op": "grid.set", "id": "path lengths", "r": 4, "c": 4, "value": 0.3395444755101805}
+{"op": "grid.set", "id": "path lengths", "r": 5, "c": 3, "value": 4.666666666666667}
+{"op": "grid.set", "id": "path lengths", "r": 5, "c": 4, "value": 0.46949142889665874}
+{"op": "grid.set", "id": "path lengths", "r": 6, "c": 3, "value": 4.333333333333333}
+{"op": "grid.set", "id": "path lengths", "r": 6, "c": 4, "value": 0.49554469897995035}
+{"op": "grid.set", "id": "path lengths", "r": 7, "c": 3, "value": 5.0}
+{"op": "grid.set", "id": "path lengths", "r": 7, "c": 4, "value": 0.4448079098841186}
+{"op": "grid.set", "id": "path lengths", "r": 8, "c": 3, "value": 4.333333333333333}
+{"op": "grid.set", "id": "path lengths", "r": 8, "c": 4, "value": 0.49554469897995035}
+{"op": "grid.set", "id": "path lengths", "r": 9, "c": 3, "value": 7.666666666666667}
+{"op": "grid.set", "id": "path lengths", "r": 9, "c": 4, "value": 0.28875610104007426}
+{"op": "grid.set", "id": "path lengths", "r": 10, "c": 3, "value": 4.666666666666667}
+{"op": "grid.set", "id": "path lengths", "r": 10, "c": 4, "value": 0.46949142889665874}
+{"op": "grid.set", "id": "path lengths", "r": 11, "c": 3, "value": 2.0}
+{"op": "grid.set", "id": "path lengths", "r": 11, "c": 4, "value": 0.7232176236063272}
+{"op": "plane.mark", "id": "data", "points": [11], "state": "target"}
+{"op": "grid.mark", "id": "path lengths", "r": 11, "c": 4, "state": "target"}
+{"op": "grid.set", "id": "path lengths", "r": 12, "c": 3, "value": 1.6666666666666667}
+{"op": "grid.set", "id": "path lengths", "r": 12, "c": 4, "value": 0.7633508037180334}
+{"op": "plane.mark", "id": "data", "points": [12], "state": "target"}
+{"op": "grid.mark", "id": "path lengths", "r": 12, "c": 4, "state": "target"}

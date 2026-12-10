@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/isolation-forest",
+  "title": "Isolation forest",
+  "module": "N",
+  "tier": 3,
+  "summary": "Cut the data at random, coordinate by coordinate, until every point stands alone; points isolated after few cuts are anomalies.",
+  "complexity": {
+    "best": "O(t · n log n)",
+    "average": "O(t · n log n)",
+    "worst": "O(t · n²)",
+    "space": "O(t · n)"
+  },
+  "inputs": [
+    {
+      "id": "two-outliers",
+      "title": "Two points far from a cluster: isolated in a cut or two"
+    },
+    {
+      "id": "two-clusters",
+      "title": "A point between two clusters: one cut through the gap isolates it"
+    },
+    {
+      "id": "hidden-in-a-ring",
+      "title": "A point in the hole of a ring: the blind spot of straight cuts"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/isolation_forest.py",
+    "cpp": "impl/cpp/topics/machine_learning/isolation_forest.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/IsolationForest.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/IsolationForest.java"
+  }
+}
