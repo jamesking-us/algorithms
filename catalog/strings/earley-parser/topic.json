@@ -1,0 +1,37 @@
+{
+  "id": "strings/earley-parser",
+  "title": "Earley parser",
+  "module": "I",
+  "tier": 3,
+  "summary": "Decide whether any context-free grammar derives a string by filling one chart column per position with dotted rules: predict the rules a nonterminal may start, scan the next character, and complete every rule that was waiting for one just read in full.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n²) for unambiguous grammars",
+    "worst": "O(n³)",
+    "space": "O(n²)"
+  },
+  "inputs": [
+    {
+      "id": "expression",
+      "title": "x+x*x: left-recursive rules, accepted"
+    },
+    {
+      "id": "rejected-early",
+      "title": "x+*x: no item can read *, rejected at once"
+    },
+    {
+      "id": "rejected-at-end",
+      "title": "x*x+: every character is read, but no rule finishes"
+    },
+    {
+      "id": "ambiguous",
+      "title": "x+x*x with E → E+E | E*E | x: two parse trees, nothing stored twice"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/earley_parser.py",
+    "cpp": "impl/cpp/topics/strings/earley_parser.cpp",
+    "csharp": "impl/csharp/Topics/Strings/EarleyParser.cs",
+    "java": "impl/java/src/main/java/topics/strings/EarleyParser.java"
+  }
+}

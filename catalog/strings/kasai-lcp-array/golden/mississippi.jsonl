@@ -1,0 +1,159 @@
+{"trace": 1, "topic": "strings/kasai-lcp-array", "input": "mississippi"}
+{"op": "legend", "state": "done", "name": "Shared"}
+{"op": "text.new", "id": "text", "text": "mississippi"}
+{"op": "grid.new", "id": "sorted", "rows": 2, "cols": 11, "walls": [], "values": null, "row_labels": ["sa", "lcp"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+{"op": "grid.new", "id": "rank", "rows": 1, "cols": 11, "walls": [], "values": null, "row_labels": ["rank"], "col_labels": ["m", "i", "s", "s", "i", "s", "s", "i", "p", "p", "i"]}
+{"op": "note", "text": "The suffix array lists the suffixes in sorted order; rank is its inverse"}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 0, "value": 10}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 1, "value": 7}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 2, "value": 4}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 4, "value": 0}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 5, "value": 9}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 6, "value": 8}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 7, "value": 6}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 8, "value": 3}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 9, "value": 5}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 10, "value": 2}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 0}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 10, "value": 0}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 1}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 7, "value": 1}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 2}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 4, "value": 2}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 3}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 1, "value": 3}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 4}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 0, "value": 4}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 5}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 9, "value": 5}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 6}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 8, "value": 6}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 7}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 6, "value": 7}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 8}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 3, "value": 8}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 9}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 5, "value": 9}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 10}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 2, "value": 10}
+{"op": "text.new", "id": "suffix", "text": "mississippi"}
+{"op": "text.new", "id": "neighbour", "text": ""}
+{"op": "text.align", "id": "neighbour", "under": "suffix", "offset": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 0, "value": 0}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 0}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 0}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 3}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 1}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 0, "text": "ississippi"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 4, "value": 0}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 1}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 1}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 2}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 4}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 10, "text": "issippi"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "text.mark", "id": "suffix", "i": 0, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 1, "other": "neighbour", "j": 1}
+{"op": "text.mark", "id": "suffix", "i": 1, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 2, "other": "neighbour", "j": 2}
+{"op": "text.mark", "id": "suffix", "i": 2, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 3, "other": "neighbour", "j": 3}
+{"op": "text.mark", "id": "suffix", "i": 3, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 4, "other": "neighbour", "j": 4}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 3, "value": 4}
+{"op": "var", "name": "h", "value": 3}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 2}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 2}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 9}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 5}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 7, "text": "ssippi"}
+{"op": "text.range", "id": "neighbour", "name": "first h", "lo": 0, "hi": 2}
+{"op": "text.compare", "id": "suffix", "i": 3, "other": "neighbour", "j": 3}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 10, "value": 3}
+{"op": "var", "name": "h", "value": 2}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 3}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 3}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 7}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 6}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 6, "text": "sippi"}
+{"op": "text.range", "id": "neighbour", "name": "first h", "lo": 0, "hi": 1}
+{"op": "text.compare", "id": "suffix", "i": 2, "other": "neighbour", "j": 2}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 8, "value": 2}
+{"op": "var", "name": "h", "value": 1}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 4}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 4}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 1}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 7}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 5, "text": "ippi"}
+{"op": "text.range", "id": "neighbour", "name": "first h", "lo": 0, "hi": 0}
+{"op": "text.compare", "id": "suffix", "i": 1, "other": "neighbour", "j": 1}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 2, "value": 1}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 5}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 5}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 8}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 3}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 4, "text": "sissippi"}
+{"op": "text.range", "id": "neighbour", "name": "first h", "lo": 0, "hi": -1}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "text.mark", "id": "suffix", "i": 0, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 1, "other": "neighbour", "j": 1}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 9, "value": 1}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 6}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 6}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 6}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 8}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 8, "text": "ppi"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 7, "value": 0}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 7}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 7}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 0}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 10}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 3, "text": "i"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "text.mark", "id": "suffix", "i": 0, "state": "done"}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 1, "value": 1}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 8}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 8}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 5}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 9}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 1, "text": "pi"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "text.mark", "id": "suffix", "i": 0, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 1, "other": "neighbour", "j": 1}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 6, "value": 1}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 9}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 9}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 4}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 0}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 2, "text": "mississippi"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 5, "value": 0}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 10}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 10}
+{"op": "text.pointer", "id": "text", "name": "j", "i": -1}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 11, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": -1}
+{"op": "text.pointer", "id": "text", "name": "j", "i": -1}
+{"op": "var", "name": "distinct substrings", "value": 53}
+{"op": "note", "text": "66 substrings counted at every place they start, less the 13 that lcp says the suffix before already began with: 53 distinct"}

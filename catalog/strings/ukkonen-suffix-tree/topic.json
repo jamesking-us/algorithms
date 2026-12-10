@@ -1,0 +1,33 @@
+{
+  "id": "strings/ukkonen-suffix-tree",
+  "title": "Suffix tree (Ukkonen)",
+  "module": "I",
+  "tier": 3,
+  "summary": "Build the suffix tree of a text left to right, one character per phase. Leaves grow on their own through a shared end, an active point remembers where the next suffix ends, a phase stops as soon as a suffix is already present, and suffix links jump to where the next shorter suffix ends, so the whole tree takes O(n).",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "abcabxabcd",
+      "title": "abcabxabcd$: rule 3, splits, a walk down and a suffix link"
+    },
+    {
+      "id": "banana",
+      "title": "banana$: three suffixes wait until $ adds them all"
+    },
+    {
+      "id": "aaaa",
+      "title": "aaaa$: every phase ends at once, then $ splits a chain"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/ukkonen_suffix_tree.py",
+    "cpp": "impl/cpp/topics/strings/ukkonen_suffix_tree.cpp",
+    "csharp": "impl/csharp/Topics/Strings/UkkonenSuffixTree.cs",
+    "java": "impl/java/src/main/java/topics/strings/UkkonenSuffixTree.java"
+  }
+}

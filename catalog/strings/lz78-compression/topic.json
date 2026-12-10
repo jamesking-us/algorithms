@@ -1,0 +1,37 @@
+{
+  "id": "strings/lz78-compression",
+  "title": "LZ78 compression",
+  "module": "I",
+  "tier": 2,
+  "summary": "Walk a trie of known phrases as far as the input allows, then send one pair: the number of the phrase reached and the character that leaves it. That phrase plus the character becomes the next phrase, so the decoder can rebuild the same dictionary from the pairs alone.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "textbook",
+      "title": "ABBCBCABABCAABCAAB: each phrase is an old one plus a character"
+    },
+    {
+      "id": "run",
+      "title": "A run of 15 As: phrases of 1, 2, 3, 4 and 5 characters"
+    },
+    {
+      "id": "ends-in-phrase",
+      "title": "ABABABAB: the input ends inside a known phrase"
+    },
+    {
+      "id": "no-repeats",
+      "title": "ABCDEF: no repeats, so every pair carries one character"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/lz78_compression.py",
+    "cpp": "impl/cpp/topics/strings/lz78_compression.cpp",
+    "csharp": "impl/csharp/Topics/Strings/Lz78Compression.cs",
+    "java": "impl/java/src/main/java/topics/strings/Lz78Compression.java"
+  }
+}

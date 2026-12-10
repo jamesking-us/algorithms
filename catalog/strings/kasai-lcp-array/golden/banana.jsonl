@@ -1,0 +1,88 @@
+{"trace": 1, "topic": "strings/kasai-lcp-array", "input": "banana"}
+{"op": "legend", "state": "done", "name": "Shared"}
+{"op": "text.new", "id": "text", "text": "banana"}
+{"op": "grid.new", "id": "sorted", "rows": 2, "cols": 6, "walls": [], "values": null, "row_labels": ["sa", "lcp"], "col_labels": ["0", "1", "2", "3", "4", "5"]}
+{"op": "grid.new", "id": "rank", "rows": 1, "cols": 6, "walls": [], "values": null, "row_labels": ["rank"], "col_labels": ["b", "a", "n", "a", "n", "a"]}
+{"op": "note", "text": "The suffix array lists the suffixes in sorted order; rank is its inverse"}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 0, "value": 5}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 4, "value": 4}
+{"op": "grid.set", "id": "sorted", "r": 0, "c": 5, "value": 2}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 0}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 5, "value": 0}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 1}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 3, "value": 1}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 2}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 1, "value": 2}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 3}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 0, "value": 3}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 4}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 4, "value": 4}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 5}
+{"op": "grid.set", "id": "rank", "r": 0, "c": 2, "value": 5}
+{"op": "text.new", "id": "suffix", "text": "banana"}
+{"op": "text.new", "id": "neighbour", "text": ""}
+{"op": "text.align", "id": "neighbour", "under": "suffix", "offset": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 0, "value": 0}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 0}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 0}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 2}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 1}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 0, "text": "anana"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 3, "value": 0}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 1}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 1}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 1}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 3}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 5, "text": "ana"}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "text.mark", "id": "suffix", "i": 0, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 1, "other": "neighbour", "j": 1}
+{"op": "text.mark", "id": "suffix", "i": 1, "state": "done"}
+{"op": "text.compare", "id": "suffix", "i": 2, "other": "neighbour", "j": 2}
+{"op": "text.mark", "id": "suffix", "i": 2, "state": "done"}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 2, "value": 3}
+{"op": "var", "name": "h", "value": 2}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 2}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 2}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 4}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 4}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 3, "text": "na"}
+{"op": "text.range", "id": "neighbour", "name": "first h", "lo": 0, "hi": 1}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 5, "value": 2}
+{"op": "var", "name": "h", "value": 1}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 3}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 3}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 0}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 5}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 2, "text": "a"}
+{"op": "text.range", "id": "neighbour", "name": "first h", "lo": 0, "hi": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 1, "value": 1}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 4}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 4}
+{"op": "grid.get", "id": "sorted", "r": 0, "c": 3}
+{"op": "text.pointer", "id": "text", "name": "j", "i": 0}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 1, "text": "banana"}
+{"op": "text.range", "id": "neighbour", "name": "first h", "lo": 0, "hi": -1}
+{"op": "text.compare", "id": "suffix", "i": 0, "other": "neighbour", "j": 0}
+{"op": "grid.set", "id": "sorted", "r": 1, "c": 4, "value": 0}
+{"op": "var", "name": "h", "value": 0}
+{"op": "text.splice", "id": "suffix", "i": 0, "count": 1, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": 5}
+{"op": "grid.get", "id": "rank", "r": 0, "c": 5}
+{"op": "text.pointer", "id": "text", "name": "j", "i": -1}
+{"op": "text.splice", "id": "neighbour", "i": 0, "count": 6, "text": ""}
+{"op": "text.pointer", "id": "text", "name": "i", "i": -1}
+{"op": "text.pointer", "id": "text", "name": "j", "i": -1}
+{"op": "var", "name": "distinct substrings", "value": 15}
+{"op": "note", "text": "21 substrings counted at every place they start, less the 6 that lcp says the suffix before already began with: 15 distinct"}

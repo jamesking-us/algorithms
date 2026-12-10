@@ -1,0 +1,37 @@
+{
+  "id": "strings/wildcard-matching",
+  "title": "Wildcard matching",
+  "module": "I",
+  "tier": 2,
+  "summary": "Decide whether a pattern in which ? stands for any one character and * for any run of characters matches a whole text: with a table of every prefix of the pattern against every prefix of the text, or in one pass that backs up to the last * whenever the characters disagree.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n·m)",
+    "worst": "O(n·m)",
+    "space": "O(n·m) with the table, O(1) in one pass"
+  },
+  "inputs": [
+    {
+      "id": "table-match",
+      "title": "Table: *a*b matches adceb"
+    },
+    {
+      "id": "table-no-match",
+      "title": "Table: a*c?f does not match abcdef"
+    },
+    {
+      "id": "greedy-backtrack",
+      "title": "One pass: *sip*i matches mississippi after backing up to a *"
+    },
+    {
+      "id": "greedy-worst-case",
+      "title": "One pass: *aaab against aaaaaaaa, the worst case, backs up again and again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/wildcard_matching.py",
+    "cpp": "impl/cpp/topics/strings/wildcard_matching.cpp",
+    "csharp": "impl/csharp/Topics/Strings/WildcardMatching.cs",
+    "java": "impl/java/src/main/java/topics/strings/WildcardMatching.java"
+  }
+}
