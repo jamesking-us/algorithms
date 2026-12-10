@@ -1,0 +1,26 @@
+{"trace": 1, "topic": "searching/kth-of-two-sorted-arrays", "input": "largest"}
+{"op": "array.new", "id": "a", "values": [3, 9, 14, 22, 27, 35, 41, 50]}
+{"op": "array.new", "id": "b", "values": [5, 11, 18, 25, 31, 44, 47, 58, 62, 70]}
+{"op": "var", "name": "k", "value": 18}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 0, "hi": 7}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 0, "hi": 9}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 7}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 8}
+{"op": "array.get", "id": "a", "i": 7}
+{"op": "array.get", "id": "b", "i": 8}
+{"op": "note", "text": "50 <= 62: a[0..7] are all among the smallest 17; discard them"}
+{"op": "array.mark", "id": "a", "i": 0, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 1, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 3, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 4, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 5, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 6, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 7, "state": "rejected"}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 8, "hi": 7}
+{"op": "var", "name": "k", "value": 10}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "note", "text": "a is used up: the answer is the 10th value left in b"}
+{"op": "array.mark", "id": "b", "i": 9, "state": "path"}
+{"op": "array.get", "id": "b", "i": 9}

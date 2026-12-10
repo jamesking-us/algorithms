@@ -1,0 +1,21 @@
+{"trace": 1, "topic": "searching/kth-of-two-sorted-arrays", "input": "a-runs-out"}
+{"op": "array.new", "id": "a", "values": [2, 4, 6]}
+{"op": "array.new", "id": "b", "values": [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65]}
+{"op": "var", "name": "k", "value": 10}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 0, "hi": 2}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 0, "hi": 11}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 2}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 4}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "array.get", "id": "b", "i": 4}
+{"op": "note", "text": "6 <= 30: a[0..2] are all among the smallest 9; discard them"}
+{"op": "array.mark", "id": "a", "i": 0, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 1, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "rejected"}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 3, "hi": 2}
+{"op": "var", "name": "k", "value": 7}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "note", "text": "a is used up: the answer is the 7th value left in b"}
+{"op": "array.mark", "id": "b", "i": 6, "state": "path"}
+{"op": "array.get", "id": "b", "i": 6}
