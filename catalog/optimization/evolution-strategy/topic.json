@@ -1,0 +1,37 @@
+{
+  "id": "optimization/evolution-strategy",
+  "title": "Evolution strategy (1+1)",
+  "module": "L",
+  "tier": 2,
+  "summary": "Minimise by mutation and selection: one parent, one Gaussian child per generation, the better survives, and the step size grows after a success and shrinks after a failure (the one-fifth rule).",
+  "complexity": {
+    "best": "O(1) per generation",
+    "average": "linear convergence on a bowl",
+    "worst": "slow in narrow valleys",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "small-start",
+      "title": "Steps far too small: they grow"
+    },
+    {
+      "id": "large-start",
+      "title": "Steps far too large: they shrink"
+    },
+    {
+      "id": "curved-valley",
+      "title": "A narrow curved valley"
+    },
+    {
+      "id": "fixed-step",
+      "title": "No adaptation: a crawl"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/evolution_strategy.py",
+    "cpp": "impl/cpp/topics/optimization/evolution_strategy.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/EvolutionStrategy.cs",
+    "java": "impl/java/src/main/java/topics/optimization/EvolutionStrategy.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "geometry/z-buffer",
+  "title": "Z-buffer rasterization",
+  "module": "K",
+  "tier": 2,
+  "summary": "Draw overlapping triangles in any order: keep a depth for every pixel and paint a pixel only where the new triangle is nearer than what is already there.",
+  "complexity": {
+    "best": "O(p) per triangle",
+    "average": "O(p) per triangle",
+    "worst": "O(p) per triangle",
+    "space": "O(w·h)"
+  },
+  "inputs": [
+    {
+      "id": "back-to-front",
+      "title": "Drawn back to front: nothing is hidden"
+    },
+    {
+      "id": "hidden-later",
+      "title": "The middle triangle comes last, and the near one hides it"
+    },
+    {
+      "id": "crossing-depths",
+      "title": "Two tilted triangles pass through each other"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/z_buffer.py",
+    "cpp": "impl/cpp/topics/geometry/z_buffer.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/ZBuffer.cs",
+    "java": "impl/java/src/main/java/topics/geometry/ZBuffer.java"
+  }
+}

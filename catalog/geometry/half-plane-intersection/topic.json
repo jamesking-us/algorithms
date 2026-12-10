@@ -1,0 +1,37 @@
+{
+  "id": "geometry/half-plane-intersection",
+  "title": "Half-plane intersection",
+  "module": "K",
+  "tier": 3,
+  "summary": "Find the region on the left of every one of n directed lines: sort them by direction, then sweep with a deque, popping lines from either end whose corner the new line cuts off.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "polygon",
+      "title": "Eight lines, two of them redundant"
+    },
+    {
+      "id": "parallel-lines",
+      "title": "Parallel lines: the inner one of each pair wins"
+    },
+    {
+      "id": "wedge",
+      "title": "Two lines: the sides of the plane close the region"
+    },
+    {
+      "id": "empty",
+      "title": "Two facing strips: nothing is left"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/half_plane_intersection.py",
+    "cpp": "impl/cpp/topics/geometry/half_plane_intersection.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/HalfPlaneIntersection.cs",
+    "java": "impl/java/src/main/java/topics/geometry/HalfPlaneIntersection.java"
+  }
+}

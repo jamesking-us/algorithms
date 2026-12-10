@@ -1,0 +1,37 @@
+{
+  "id": "optimization/newton-optimization",
+  "title": "Newton's method for minimization",
+  "module": "L",
+  "tier": 2,
+  "summary": "Minimise a smooth function by fitting a quadratic bowl at each point, from the gradient and the Hessian, and jumping to its bottom: solve H·d = −g.",
+  "complexity": {
+    "best": "1 step on a quadratic",
+    "average": "quadratic convergence near a minimum",
+    "worst": "diverges or stops at a saddle",
+    "space": "O(d²)"
+  },
+  "inputs": [
+    {
+      "id": "stretched-bowl",
+      "title": "A stretched bowl: one Newton step"
+    },
+    {
+      "id": "banana-valley",
+      "title": "A curved valley: seven steps against a crawl"
+    },
+    {
+      "id": "saddle",
+      "title": "Started near a saddle: pure Newton converges to it"
+    },
+    {
+      "id": "saddle-damped",
+      "title": "The same start, damped: down to the minimum"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/newton_optimization.py",
+    "cpp": "impl/cpp/topics/optimization/newton_optimization.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/NewtonOptimization.cs",
+    "java": "impl/java/src/main/java/topics/optimization/NewtonOptimization.java"
+  }
+}

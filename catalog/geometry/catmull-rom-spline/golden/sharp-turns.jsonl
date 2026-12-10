@@ -1,0 +1,198 @@
+{"trace": 1, "topic": "geometry/catmull-rom-spline", "input": "sharp-turns"}
+{"op": "legend", "state": "tree", "name": "Control polygon"}
+{"op": "legend", "state": "active", "name": "Ends of the segment"}
+{"op": "legend", "state": "frontier", "name": "Neighbours that set the tangents"}
+{"op": "legend", "state": "pivot", "name": "Tangent handles"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 2.0, "y": 3.0, "label": "P0", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 4.0, "y": 16.0, "label": "P1", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 7.0, "y": 4.0, "label": "P2", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 17.0, "y": 6.0, "label": "P3", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 18.0, "y": 17.0, "label": "P4", "shape": "dot"}
+{"op": "plane.path", "id": "plane", "name": "control polygon", "points": [[2.0, 3.0], [4.0, 16.0], [7.0, 4.0], [17.0, 6.0], [18.0, 17.0]], "closed": false, "state": "tree"}
+{"op": "legend", "state": "done", "name": "Curve, uniform"}
+{"op": "var", "name": "alpha", "value": 0}
+{"op": "note", "text": "The uniform spline"}
+{"op": "plane.path", "id": "plane", "name": "uniform curve", "points": [[2.0, 3.0]], "closed": false, "state": "done"}
+{"op": "var", "name": "segment", "value": "P0 to P1"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[2.6666666666666665, 7.333333333333333], [2.0, 3.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[4.0, 16.0], [3.1666666666666665, 15.833333333333334]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 2.2431640625, "y": 4.7958984375}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 2.4765625, "y": 6.8359375}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 2.7060546875, "y": 8.9736328125}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 2.9375, "y": 11.0625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 3.1767578125, "y": 12.9560546875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 3.4296875, "y": 14.5078125}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 3.7021484375, "y": 15.5712890625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 4.0, "y": 16.0}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P1 to P2"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 2], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[4.833333333333333, 16.166666666666668], [4.0, 16.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[7.0, 4.0], [4.833333333333334, 5.666666666666667]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 4.279296875, "y": 15.6005859375}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 4.515625, "y": 14.4296875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 4.744140625, "y": 12.7158203125}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 5.0, "y": 10.6875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 5.318359375, "y": 8.5732421875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 5.734375, "y": 6.6015625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 6.283203125, "y": 5.0009765625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 7.0, "y": 4.0}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P2 to P3"}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 3, 4], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [2, 3], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[9.166666666666666, 2.333333333333333], [7.0, 4.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[17.0, 6.0], [15.166666666666666, 3.8333333333333335]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 7.9765625, "y": 3.5185546875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 9.21875, "y": 3.3046875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 10.6328125, "y": 3.3291015625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 12.125, "y": 3.5625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 13.6015625, "y": 3.9755859375}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 14.96875, "y": 4.5390625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 16.1328125, "y": 5.2236328125}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 17.0, "y": 6.0}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 3, 4], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P3 to P4"}
+{"op": "plane.mark", "id": "plane", "points": [2, 3, 4], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [3, 4], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[18.833333333333332, 8.166666666666666], [17.0, 6.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[18.0, 17.0], [17.666666666666668, 13.333333333333334]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 17.5556640625, "y": 6.9443359375}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 17.8828125, "y": 8.1171875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 18.0341796875, "y": 9.4658203125}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 18.0625, "y": 10.9375}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 18.0205078125, "y": 12.4794921875}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 17.9609375, "y": 14.0390625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 17.9365234375, "y": 15.5634765625}
+{"op": "plane.extend", "id": "plane", "name": "uniform curve", "x": 18.0, "y": 17.0}
+{"op": "plane.mark", "id": "plane", "points": [2, 3, 4], "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [], "closed": false, "state": null}
+{"op": "legend", "state": "path", "name": "Curve, centripetal"}
+{"op": "var", "name": "alpha", "value": 0.5}
+{"op": "note", "text": "The centripetal spline"}
+{"op": "plane.path", "id": "plane", "name": "centripetal curve", "points": [[2.0, 3.0]], "closed": false, "state": "path"}
+{"op": "var", "name": "segment", "value": "P0 to P1"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[2.6666666666666665, 7.333333333333333], [2.0, 3.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[4.0, 16.0], [3.1482729770442863, 15.960652349063395]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 2.242409633824082, "y": 4.801120506504553}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 2.4739758873968527, "y": 6.853841736587039}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 2.701204788869099, "y": 9.0072032561007}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 2.930602366391607, "y": 11.110244630898773}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 3.168674648115165, "y": 13.012005426834499}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 3.4219276621905586, "y": 14.56152520976112}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 3.6968674367685743, "y": 15.607843545531873}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 4.0, "y": 16.0}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P1 to P2"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 2], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[4.825965216305059, 16.038157520122077], [4.0, 16.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[7.0, 4.0], [4.600064895438997, 5.518754221599273]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 4.267613768752075, "y": 15.557623035374082}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 4.479713201549806, "y": 14.354672516213899}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 4.679396356548639, "y": 12.620346214733143}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 4.909761291904021, "y": 10.583841903145506}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 5.213906065771401, "y": 8.474357353664681}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 5.634928736306225, "y": 6.521090338504361}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 6.215927361663943, "y": 4.9532386298782365}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 7.0, "y": 4.0}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P2 to P3"}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 3, 4], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [2, 3], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[9.179139211380134, 2.6209723461078838], [7.0, 4.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[17.0, 6.0], [15.143130185488664, 3.933552207647564]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 7.979178121031527, "y": 3.605249084450113}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 9.22070203713534, "y": 3.440128487714702}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 10.632087690627928, "y": 3.4819303240365134}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 12.1208510238258, "y": 3.707946707658293}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 13.594507979045444, "y": 4.095469752822786}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 14.96057449860336, "y": 4.621791573772737}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 16.126566524816045, "y": 5.264204284750893}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 17.0, "y": 6.0}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 3, 4], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P3 to P4"}
+{"op": "plane.mark", "id": "plane", "points": [2, 3, 4], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [3, 4], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[18.93247141768682, 8.150582266810137], [17.0, 6.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[18.0, 17.0], [17.666666666666668, 13.333333333333334]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 17.584127535937427, "y": 6.939717955509942}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 17.924636379336626, "y": 8.110401893810526}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 18.077746228475654, "y": 9.458751972719298}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 18.099676781632557, "y": 10.931468350053802}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 18.046647737085394, "y": 12.47525118363158}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 17.97487879311221, "y": 14.036800631270175}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 17.94058964799106, "y": 15.562816850787133}
+{"op": "plane.extend", "id": "plane", "name": "centripetal curve", "x": 18.0, "y": 17.0}
+{"op": "plane.mark", "id": "plane", "points": [2, 3, 4], "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [], "closed": false, "state": null}
+{"op": "legend", "state": "target", "name": "Curve, chordal"}
+{"op": "var", "name": "alpha", "value": 1}
+{"op": "note", "text": "The chordal spline"}
+{"op": "plane.path", "id": "plane", "name": "chordal curve", "points": [[2.0, 3.0]], "closed": false, "state": "target"}
+{"op": "var", "name": "segment", "value": "P0 to P1"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[2.6666666666666665, 7.333333333333333], [2.0, 3.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[4.0, 16.0], [3.1289004419099276, 16.091861407944045]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 2.241615057187712, "y": 4.806502128060205}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 2.4712516246435836, "y": 6.872293010492132}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 2.696096796206719, "y": 9.041799394672747}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 2.9233376657162227, "y": 11.159448027979018}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 3.1601613270111986, "y": 13.06966565778791}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 3.413754873930751, "y": 14.616879031476394}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 3.691305400313983, "y": 15.645514896421435}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 4.0, "y": 16.0}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P1 to P2"}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 2], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[4.819200968856757, 15.913611534193286], [4.0, 16.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[7.0, 4.0], [4.33209093065936, 5.364370436112314]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 4.254680570245684, "y": 15.515532567743694}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 4.439175695860417, "y": 14.280419458566087}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 4.605766589124578, "y": 12.524907429821585}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 4.806734462318544, "y": 10.479243238864601}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 5.094360527722692, "y": 8.373673643049539}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 5.5209259976173986, "y": 6.4384453997308135}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 6.138712084283043, "y": 4.903805266262831}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 7.0, "y": 4.0}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P2 to P3"}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 3, 4], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [2, 3], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[9.199591220840349, 2.8751276167037956], [7.0, 4.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[17.0, 6.0], [15.119112641888561, 4.028193615514594]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 7.984064990123421, "y": 3.682101221838407}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 9.225952761557602, "y": 3.5606591904786535}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 10.634742639343818, "y": 3.6185739294000463}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 12.119513948523341, "y": 3.8387454620818957}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 13.589346014137448, "y": 4.204073812003508}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 14.953318161227411, "y": 4.697459002644191}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 16.120509714834505, "y": 5.301801057483251}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 17.0, "y": 6.0}
+{"op": "plane.mark", "id": "plane", "points": [1, 2, 3, 4], "state": "idle"}
+{"op": "var", "name": "segment", "value": "P3 to P4"}
+{"op": "plane.mark", "id": "plane", "points": [2, 3, 4], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [3, 4], "state": "active"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [[19.037164188882095, 8.135637382302376], [17.0, 6.0]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [[18.0, 17.0], [17.666666666666668, 13.333333333333334]], "closed": false, "state": "pivot"}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 17.61418581204232, "y": 6.935427139059471}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 17.968803642184632, "y": 8.104097020658815}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 18.123753793942328, "y": 9.452184396519598}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 18.138936570830786, "y": 10.925864018363391}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 18.074252276365396, "y": 12.47131063791176}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 17.989601214061544, "y": 14.034699006886271}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 17.94488368743462, "y": 15.562203877008496}
+{"op": "plane.extend", "id": "plane", "name": "chordal curve", "x": 18.0, "y": 17.0}
+{"op": "plane.mark", "id": "plane", "points": [2, 3, 4], "state": "idle"}
+{"op": "plane.path", "id": "plane", "name": "tangents", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "arriving tangent", "points": [], "closed": false, "state": null}

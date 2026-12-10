@@ -1,0 +1,33 @@
+{
+  "id": "optimization/bfgs",
+  "title": "BFGS",
+  "module": "L",
+  "tier": 3,
+  "summary": "Minimise a smooth function with steps p = −H·g, where H approximates the inverse Hessian and is corrected after every step from the step s and the change in gradient y.",
+  "complexity": {
+    "best": "O(d²) per step",
+    "average": "superlinear convergence near a minimum",
+    "worst": "O(d²) per step",
+    "space": "O(d²)"
+  },
+  "inputs": [
+    {
+      "id": "rosenbrock",
+      "title": "Rosenbrock's banana: BFGS against steepest descent"
+    },
+    {
+      "id": "stretched-bowl",
+      "title": "A stretched bowl: H learns the shape"
+    },
+    {
+      "id": "gentle-banana",
+      "title": "A shallower banana from above"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/bfgs.py",
+    "cpp": "impl/cpp/topics/optimization/bfgs.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/Bfgs.cs",
+    "java": "impl/java/src/main/java/topics/optimization/Bfgs.java"
+  }
+}
