@@ -1,0 +1,33 @@
+{
+  "id": "geometry/chans-algorithm",
+  "title": "Chan's algorithm",
+  "module": "K",
+  "tier": 3,
+  "summary": "Find the convex hull in O(n log h) time: guess the number of corners m, hull groups of m points by Graham scan, wrap around the small hulls by Jarvis march with binary-searched tangents, and square m if the wrap does not close.",
+  "complexity": {
+    "best": "O(n log h)",
+    "average": "O(n log h)",
+    "worst": "O(n log h)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "two-rounds",
+      "title": "Nine corners: m = 4 fails, m = 16 succeeds"
+    },
+    {
+      "id": "few-corners",
+      "title": "Three corners: the first guess is enough"
+    },
+    {
+      "id": "ring",
+      "title": "Every point is a corner: three guesses"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/chans_algorithm.py",
+    "cpp": "impl/cpp/topics/geometry/chans_algorithm.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/ChansAlgorithm.cs",
+    "java": "impl/java/src/main/java/topics/geometry/ChansAlgorithm.java"
+  }
+}

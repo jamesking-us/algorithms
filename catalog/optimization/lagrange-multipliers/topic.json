@@ -1,0 +1,37 @@
+{
+  "id": "optimization/lagrange-multipliers",
+  "title": "Lagrange multipliers",
+  "module": "L",
+  "tier": 3,
+  "summary": "Minimise f on the curve g = 0: at the answer the gradients are parallel, ∇f = λ·∇g, and Newton's method on the Lagrangian f − λ·g finds x, y and λ together.",
+  "complexity": {
+    "best": "1 step for a quadratic f and a linear g",
+    "average": "quadratic convergence near a solution",
+    "worst": "diverges from a poor start",
+    "space": "O(d²)"
+  },
+  "inputs": [
+    {
+      "id": "line",
+      "title": "A line constraint: one Newton step"
+    },
+    {
+      "id": "circle",
+      "title": "A circle constraint: quadratic convergence"
+    },
+    {
+      "id": "stretched-contours",
+      "title": "Stretched contour lines touching a circle"
+    },
+    {
+      "id": "finds-a-maximum",
+      "title": "A start on the far side finds a maximum"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/lagrange_multipliers.py",
+    "cpp": "impl/cpp/topics/optimization/lagrange_multipliers.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/LagrangeMultipliers.cs",
+    "java": "impl/java/src/main/java/topics/optimization/LagrangeMultipliers.java"
+  }
+}

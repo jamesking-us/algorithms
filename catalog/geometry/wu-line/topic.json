@@ -1,0 +1,37 @@
+{
+  "id": "geometry/wu-line",
+  "title": "Xiaolin Wu's line",
+  "module": "K",
+  "tier": 2,
+  "summary": "Draw an anti-aliased line: step along the longer axis and light the two pixels the line passes between, each in proportion to how near the line runs to it.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "gentle-slope",
+      "title": "A gentle slope, against Bresenham's"
+    },
+    {
+      "id": "steep",
+      "title": "Steep: two pixels per row"
+    },
+    {
+      "id": "nearly-flat",
+      "title": "Nearly flat: the brightness slides between rows"
+    },
+    {
+      "id": "crossing",
+      "title": "Two lines cross; a diagonal needs no blending"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/wu_line.py",
+    "cpp": "impl/cpp/topics/geometry/wu_line.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/WuLine.cs",
+    "java": "impl/java/src/main/java/topics/geometry/WuLine.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "geometry/catmull-rom-spline",
+  "title": "Catmull-Rom spline",
+  "module": "K",
+  "tier": 2,
+  "summary": "Draw a smooth curve through every control point, one cubic segment at a time, each leaving and arriving along tangents taken from the neighbouring points.",
+  "complexity": {
+    "best": "O(1) per point",
+    "average": "O(1) per point",
+    "worst": "O(1) per point",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "even-spacing",
+      "title": "Evenly spaced points: the uniform spline"
+    },
+    {
+      "id": "close-pair",
+      "title": "A close pair: uniform loops, centripetal does not"
+    },
+    {
+      "id": "sharp-turns",
+      "title": "Sharp turns: uniform, centripetal and chordal"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/catmull_rom_spline.py",
+    "cpp": "impl/cpp/topics/geometry/catmull_rom_spline.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/CatmullRomSpline.cs",
+    "java": "impl/java/src/main/java/topics/geometry/CatmullRomSpline.java"
+  }
+}

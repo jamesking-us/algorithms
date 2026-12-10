@@ -1,0 +1,313 @@
+{"trace": 1, "topic": "geometry/chans-algorithm", "input": "ring"}
+{"op": "legend", "state": "rejected", "name": "Inside its group's hull"}
+{"op": "legend", "state": "frontier", "name": "Tangent from a group"}
+{"op": "legend", "state": "path", "name": "Corner found"}
+{"op": "legend", "state": "active", "name": "Wrap so far"}
+{"op": "legend", "state": "done", "name": "Convex hull"}
+{"op": "plane.new", "id": "plane", "x_min": 0.0, "x_max": 20.0, "y_min": 0.0, "y_max": 20.0, "x_label": null, "y_label": null}
+{"op": "plane.add", "id": "plane", "point": 0, "x": 1.76, "y": 12.1, "label": "A", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 1, "x": 13.49, "y": 17.75, "label": "B", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 2, "x": 5.04, "y": 16.9, "label": "C", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 3, "x": 7.7, "y": 18.18, "label": "D", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 4, "x": 14.96, "y": 3.1, "label": "E", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 5, "x": 17.02, "y": 5.21, "label": "F", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 6, "x": 15.93, "y": 16.09, "label": "G", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 7, "x": 6.51, "y": 2.25, "label": "H", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 8, "x": 18.46, "y": 10.85, "label": "I", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 9, "x": 17.66, "y": 13.69, "label": "J", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 10, "x": 9.37, "y": 1.52, "label": "K", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 11, "x": 2.34, "y": 6.31, "label": "L", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 12, "x": 18.24, "y": 7.9, "label": "M", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 13, "x": 1.54, "y": 9.15, "label": "N", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 14, "x": 12.3, "y": 1.82, "label": "O", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 15, "x": 4.07, "y": 3.91, "label": "P", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 16, "x": 10.63, "y": 18.48, "label": "Q", "shape": "dot"}
+{"op": "plane.add", "id": "plane", "point": 17, "x": 2.98, "y": 14.79, "label": "R", "shape": "dot"}
+{"op": "var", "name": "attempt", "value": 1}
+{"op": "var", "name": "m", "value": 4}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "state": "idle"}
+{"op": "plane.group", "id": "plane", "point": 0, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 1, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 2, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 3, "group": 0}
+{"op": "plane.path", "id": "plane", "name": "group 0", "points": [[1.76, 12.1], [13.49, 17.75], [7.7, 18.18], [5.04, 16.9]], "closed": true, "state": null}
+{"op": "plane.group", "id": "plane", "point": 4, "group": 1}
+{"op": "plane.group", "id": "plane", "point": 5, "group": 1}
+{"op": "plane.group", "id": "plane", "point": 6, "group": 1}
+{"op": "plane.group", "id": "plane", "point": 7, "group": 1}
+{"op": "plane.path", "id": "plane", "name": "group 1", "points": [[6.51, 2.25], [14.96, 3.1], [17.02, 5.21], [15.93, 16.09]], "closed": true, "state": null}
+{"op": "plane.group", "id": "plane", "point": 8, "group": 2}
+{"op": "plane.group", "id": "plane", "point": 9, "group": 2}
+{"op": "plane.group", "id": "plane", "point": 10, "group": 2}
+{"op": "plane.group", "id": "plane", "point": 11, "group": 2}
+{"op": "plane.path", "id": "plane", "name": "group 2", "points": [[9.37, 1.52], [18.46, 10.85], [17.66, 13.69], [2.34, 6.31]], "closed": true, "state": null}
+{"op": "plane.group", "id": "plane", "point": 12, "group": 3}
+{"op": "plane.group", "id": "plane", "point": 13, "group": 3}
+{"op": "plane.group", "id": "plane", "point": 14, "group": 3}
+{"op": "plane.group", "id": "plane", "point": 15, "group": 3}
+{"op": "plane.path", "id": "plane", "name": "group 3", "points": [[12.3, 1.82], [18.24, 7.9], [1.54, 9.15], [4.07, 3.91]], "closed": true, "state": null}
+{"op": "plane.group", "id": "plane", "point": 16, "group": 4}
+{"op": "plane.group", "id": "plane", "point": 17, "group": 4}
+{"op": "plane.path", "id": "plane", "name": "group 4", "points": [[2.98, 14.79], [10.63, 18.48]], "closed": true, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "wrap", "points": [[9.37, 1.52]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 3}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 1}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 5}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 4}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 13}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 15}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [1, 4, 8, 14, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 4, 8, 14, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 12.3, "y": 1.82}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 3}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 1}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 5}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 4}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 9}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 8}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [1, 4, 8, 12, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 4, 8, 12, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 14.96, "y": 3.1}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 3}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 1}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 9}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 8}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 13}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 12}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [1, 5, 8, 12, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 5, 8, 12, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 17.02, "y": 5.21}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 3}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 1}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 9}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 8}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 13}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 12}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [1, 6, 8, 12, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 6, 8, 12, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 18.24, "y": 7.9}
+{"op": "note", "text": "4 steps and the wrap is still open: the hull has more than 4 corners"}
+{"op": "plane.path", "id": "plane", "name": "group 0", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "group 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "group 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "group 3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "group 4", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "attempt", "value": 2}
+{"op": "var", "name": "m", "value": 16}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "state": "idle"}
+{"op": "plane.group", "id": "plane", "point": 0, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 1, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 2, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 3, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 4, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 5, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 6, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 7, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 8, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 9, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 10, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 11, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 12, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 13, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 14, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 15, "group": 0}
+{"op": "plane.path", "id": "plane", "name": "group 0", "points": [[9.37, 1.52], [12.3, 1.82], [14.96, 3.1], [17.02, 5.21], [18.24, 7.9], [18.46, 10.85], [17.66, 13.69], [15.93, 16.09], [13.49, 17.75], [7.7, 18.18], [5.04, 16.9], [1.76, 12.1], [1.54, 9.15], [2.34, 6.31], [4.07, 3.91], [6.51, 2.25]], "closed": true, "state": null}
+{"op": "plane.group", "id": "plane", "point": 16, "group": 1}
+{"op": "plane.group", "id": "plane", "point": 17, "group": 1}
+{"op": "plane.path", "id": "plane", "name": "group 1", "points": [[2.98, 14.79], [10.63, 18.48]], "closed": true, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "wrap", "points": [[9.37, 1.52]], "closed": false, "state": "active"}
+{"op": "plane.pair", "id": "plane", "a": 10, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [14, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [14, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 12.3, "y": 1.82}
+{"op": "plane.pair", "id": "plane", "a": 14, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [4, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [4, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 14.96, "y": 3.1}
+{"op": "plane.pair", "id": "plane", "a": 4, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [5, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [5, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 17.02, "y": 5.21}
+{"op": "plane.pair", "id": "plane", "a": 5, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [12, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [12, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 18.24, "y": 7.9}
+{"op": "plane.pair", "id": "plane", "a": 12, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [8, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [8, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 18.46, "y": 10.85}
+{"op": "plane.pair", "id": "plane", "a": 8, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [9, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [9, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 17.66, "y": 13.69}
+{"op": "plane.pair", "id": "plane", "a": 9, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [6, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [6, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 15.93, "y": 16.09}
+{"op": "plane.pair", "id": "plane", "a": 6, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [1, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 13.49, "y": 17.75}
+{"op": "plane.pair", "id": "plane", "a": 1, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [3, 16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [3, 16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [16], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 10.63, "y": 18.48}
+{"op": "plane.pair", "id": "plane", "a": 16, "b": 1}
+{"op": "plane.pair", "id": "plane", "a": 16, "b": 13}
+{"op": "plane.pair", "id": "plane", "a": 16, "b": 2}
+{"op": "plane.pair", "id": "plane", "a": 16, "b": 3}
+{"op": "plane.mark", "id": "plane", "points": [3, 17], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [3, 17], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 7.7, "y": 18.18}
+{"op": "plane.pair", "id": "plane", "a": 3, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [2, 17], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [2, 17], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 5.04, "y": 16.9}
+{"op": "plane.pair", "id": "plane", "a": 2, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [0, 17], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0, 17], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [17], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 2.98, "y": 14.79}
+{"op": "plane.pair", "id": "plane", "a": 17, "b": 1}
+{"op": "plane.pair", "id": "plane", "a": 17, "b": 13}
+{"op": "plane.pair", "id": "plane", "a": 17, "b": 2}
+{"op": "plane.pair", "id": "plane", "a": 17, "b": 0}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 1.76, "y": 12.1}
+{"op": "plane.pair", "id": "plane", "a": 0, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 1.54, "y": 9.15}
+{"op": "plane.pair", "id": "plane", "a": 13, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 2.34, "y": 6.31}
+{"op": "plane.pair", "id": "plane", "a": 11, "b": 16}
+{"op": "plane.mark", "id": "plane", "points": [15], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [15], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [15], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 4.07, "y": 3.91}
+{"op": "note", "text": "16 steps and the wrap is still open: the hull has more than 16 corners"}
+{"op": "plane.path", "id": "plane", "name": "group 0", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "group 1", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "attempt", "value": 3}
+{"op": "var", "name": "m", "value": 18}
+{"op": "plane.mark", "id": "plane", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "state": "idle"}
+{"op": "plane.group", "id": "plane", "point": 0, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 1, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 2, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 3, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 4, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 5, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 6, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 7, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 8, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 9, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 10, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 11, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 12, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 13, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 14, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 15, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 16, "group": 0}
+{"op": "plane.group", "id": "plane", "point": 17, "group": 0}
+{"op": "plane.path", "id": "plane", "name": "group 0", "points": [[9.37, 1.52], [12.3, 1.82], [14.96, 3.1], [17.02, 5.21], [18.24, 7.9], [18.46, 10.85], [17.66, 13.69], [15.93, 16.09], [13.49, 17.75], [10.63, 18.48], [7.7, 18.18], [5.04, 16.9], [2.98, 14.79], [1.76, 12.1], [1.54, 9.15], [2.34, 6.31], [4.07, 3.91], [6.51, 2.25]], "closed": true, "state": null}
+{"op": "plane.mark", "id": "plane", "points": [10], "state": "path"}
+{"op": "plane.path", "id": "plane", "name": "wrap", "points": [[9.37, 1.52]], "closed": false, "state": "active"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [14], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 12.3, "y": 1.82}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [4], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 14.96, "y": 3.1}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [5], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 17.02, "y": 5.21}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [12], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 18.24, "y": 7.9}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [8], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 18.46, "y": 10.85}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [9], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 17.66, "y": 13.69}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [6], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 15.93, "y": 16.09}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [1], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 13.49, "y": 17.75}
+{"op": "plane.mark", "id": "plane", "points": [16], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [16], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [16], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 10.63, "y": 18.48}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [3], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 7.7, "y": 18.18}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [2], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 5.04, "y": 16.9}
+{"op": "plane.mark", "id": "plane", "points": [17], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [17], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [17], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 2.98, "y": 14.79}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [0], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 1.76, "y": 12.1}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [13], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 1.54, "y": 9.15}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [11], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 2.34, "y": 6.31}
+{"op": "plane.mark", "id": "plane", "points": [15], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [15], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [15], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 4.07, "y": 3.91}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "frontier"}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "idle"}
+{"op": "plane.mark", "id": "plane", "points": [7], "state": "path"}
+{"op": "plane.extend", "id": "plane", "name": "wrap", "x": 6.51, "y": 2.25}
+{"op": "plane.path", "id": "plane", "name": "group 0", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "wrap", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "plane", "name": "hull", "points": [[9.37, 1.52], [12.3, 1.82], [14.96, 3.1], [17.02, 5.21], [18.24, 7.9], [18.46, 10.85], [17.66, 13.69], [15.93, 16.09], [13.49, 17.75], [10.63, 18.48], [7.7, 18.18], [5.04, 16.9], [2.98, 14.79], [1.76, 12.1], [1.54, 9.15], [2.34, 6.31], [4.07, 3.91], [6.51, 2.25]], "closed": true, "state": "done"}
+{"op": "var", "name": "corners", "value": 18}
