@@ -1,0 +1,37 @@
+{
+  "id": "systems/write-ahead-log",
+  "title": "Write-ahead logging",
+  "module": "O",
+  "tier": 3,
+  "summary": "Make committed changes survive a crash: log every change before the page it touches reaches disk, force the log at commit, and after a crash redo what the disk lacks and undo what never committed.",
+  "complexity": {
+    "best": "O(1) log write per update",
+    "average": "O(1) log write per update",
+    "worst": "recovery reads the whole log",
+    "space": "O(updates) log records"
+  },
+  "inputs": [
+    {
+      "id": "redo-after-commit",
+      "title": "No page reached disk: redo replays the committed changes, and undo rolls back the one that never committed"
+    },
+    {
+      "id": "stolen-page",
+      "title": "An uncommitted change was written to disk early: redo finds it there, and undo takes it out"
+    },
+    {
+      "id": "page-lsn-check",
+      "title": "Some changes reached disk and some did not: page LSNs tell redo which to skip"
+    },
+    {
+      "id": "lost-tail",
+      "title": "The crash loses the log tail of an unfinished transaction: none of its changes reached disk, so there is nothing to undo"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/write_ahead_log.py",
+    "cpp": "impl/cpp/topics/systems/write_ahead_log.cpp",
+    "csharp": "impl/csharp/Topics/Systems/WriteAheadLog.cs",
+    "java": "impl/java/src/main/java/topics/systems/WriteAheadLog.java"
+  }
+}

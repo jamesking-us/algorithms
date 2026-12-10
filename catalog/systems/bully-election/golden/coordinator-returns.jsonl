@@ -1,0 +1,130 @@
+{"trace": 1, "topic": "systems/bully-election", "input": "coordinator-returns"}
+{"op": "legend", "state": "frontier", "name": "Electing"}
+{"op": "legend", "state": "visited", "name": "Outranked"}
+{"op": "legend", "state": "done", "name": "Coordinator"}
+{"op": "legend", "state": "rejected", "name": "Down"}
+{"op": "graph.new", "id": "processes", "directed": false, "nodes": [{"label": "P1", "x": 0.5, "y": 0.92}, {"label": "P2", "x": 0.86, "y": 0.71}, {"label": "P3", "x": 0.86, "y": 0.29}, {"label": "P4", "x": 0.5, "y": 0.08}, {"label": "P5", "x": 0.14, "y": 0.29}, {"label": "P6", "x": 0.14, "y": 0.71}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1], [1, 2, 1], [1, 3, 1], [1, 4, 1], [1, 5, 1], [2, 3, 1], [2, 4, 1], [2, 5, 1], [3, 4, 1], [3, 5, 1], [4, 5, 1]]}
+{"op": "graph.value", "id": "processes", "node": 0, "value": 6}
+{"op": "graph.value", "id": "processes", "node": 1, "value": 6}
+{"op": "graph.value", "id": "processes", "node": 2, "value": 6}
+{"op": "graph.value", "id": "processes", "node": 3, "value": 6}
+{"op": "graph.value", "id": "processes", "node": 4, "value": 6}
+{"op": "graph.value", "id": "processes", "node": 5, "value": 6}
+{"op": "graph.node", "id": "processes", "node": 5, "state": "done"}
+{"op": "var", "name": "time", "value": 1}
+{"op": "graph.node", "id": "processes", "node": 5, "state": "rejected"}
+{"op": "note", "text": "P6 crashes"}
+{"op": "var", "name": "time", "value": 2}
+{"op": "note", "text": "P2 gets no reply from coordinator P6 and starts an election"}
+{"op": "graph.node", "id": "processes", "node": 1, "state": "frontier"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 2, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 3, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 4, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 5, "text": "election"}
+{"op": "var", "name": "time", "value": 3}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 1, "v": 2}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 1, "text": "answer"}
+{"op": "graph.node", "id": "processes", "node": 2, "state": "frontier"}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 3, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 4, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 5, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 1, "v": 3}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 1, "text": "answer"}
+{"op": "graph.node", "id": "processes", "node": 3, "state": "frontier"}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 4, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 5, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 1, "v": 4}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 1, "text": "answer"}
+{"op": "graph.node", "id": "processes", "node": 4, "state": "frontier"}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 5, "text": "election"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 5, "text": null}
+{"op": "var", "name": "time", "value": 4}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 1, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 2, "v": 1}
+{"op": "graph.node", "id": "processes", "node": 1, "state": "visited"}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 2, "v": 3}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 2, "text": "answer"}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 2, "v": 4}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 2, "text": "answer"}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 5, "text": null}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 1, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 3, "v": 1}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 3, "v": 4}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 3, "text": "answer"}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 5, "text": null}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 1, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 4, "v": 1}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 5, "text": null}
+{"op": "var", "name": "time", "value": 5}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 3, "v": 2}
+{"op": "graph.node", "id": "processes", "node": 2, "state": "visited"}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 4, "v": 2}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 4, "v": 3}
+{"op": "graph.node", "id": "processes", "node": 3, "state": "visited"}
+{"op": "var", "name": "time", "value": 6}
+{"op": "note", "text": "No answer reached P5 within 3 ticks: no live process outranks it, so it is coordinator"}
+{"op": "graph.node", "id": "processes", "node": 4, "state": "done"}
+{"op": "graph.value", "id": "processes", "node": 4, "value": 5}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 0, "text": "coordinator"}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 1, "text": "coordinator"}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 2, "text": "coordinator"}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 3, "text": "coordinator"}
+{"op": "var", "name": "time", "value": 7}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 0, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 4, "v": 0}
+{"op": "graph.node", "id": "processes", "node": 0, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 0, "value": 5}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 1, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 4, "v": 1}
+{"op": "graph.node", "id": "processes", "node": 1, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 1, "value": 5}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 4, "v": 2}
+{"op": "graph.node", "id": "processes", "node": 2, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 2, "value": 5}
+{"op": "graph.label", "id": "processes", "u": 4, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 4, "v": 3}
+{"op": "graph.node", "id": "processes", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 3, "value": 5}
+{"op": "var", "name": "time", "value": 11}
+{"op": "note", "text": "P6 restarts and holds an election at once"}
+{"op": "graph.node", "id": "processes", "node": 5, "state": "frontier"}
+{"op": "var", "name": "time", "value": 14}
+{"op": "note", "text": "No answer reached P6 within 3 ticks: no live process outranks it, so it is coordinator"}
+{"op": "graph.node", "id": "processes", "node": 5, "state": "done"}
+{"op": "graph.value", "id": "processes", "node": 5, "value": 6}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 0, "text": "coordinator"}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 1, "text": "coordinator"}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 2, "text": "coordinator"}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 3, "text": "coordinator"}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 4, "text": "coordinator"}
+{"op": "var", "name": "time", "value": 15}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 0, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 5, "v": 0}
+{"op": "graph.node", "id": "processes", "node": 0, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 0, "value": 6}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 1, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 5, "v": 1}
+{"op": "graph.node", "id": "processes", "node": 1, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 1, "value": 6}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 5, "v": 2}
+{"op": "graph.node", "id": "processes", "node": 2, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 2, "value": 6}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 5, "v": 3}
+{"op": "graph.node", "id": "processes", "node": 3, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 3, "value": 6}
+{"op": "graph.label", "id": "processes", "u": 5, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "processes", "u": 5, "v": 4}
+{"op": "graph.node", "id": "processes", "node": 4, "state": "idle"}
+{"op": "graph.value", "id": "processes", "node": 4, "value": 6}

@@ -1,0 +1,164 @@
+{"trace": 1, "topic": "systems/write-ahead-log", "input": "page-lsn-check"}
+{"op": "legend", "state": "frontier", "name": "Not on disk"}
+{"op": "legend", "state": "done", "name": "Committed"}
+{"op": "legend", "state": "path", "name": "Redone"}
+{"op": "legend", "state": "visited", "name": "Already on disk"}
+{"op": "legend", "state": "rejected", "name": "Rolled back"}
+{"op": "legend", "state": "target", "name": "Compensation"}
+{"op": "grid.new", "id": "log", "rows": 7, "cols": 4, "walls": [], "values": null, "row_labels": ["LSN 1", "LSN 2", "LSN 3", "LSN 4", "LSN 5", "LSN 6", "LSN 7"], "col_labels": ["txn", "page", "before", "after"]}
+{"op": "grid.new", "id": "buffer", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["page 1", "page 2", "page 3"], "col_labels": ["value", "page LSN"]}
+{"op": "grid.new", "id": "disk", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["page 1", "page 2", "page 3"], "col_labels": ["value", "page LSN"]}
+{"op": "var", "name": "flushed to LSN", "value": 0}
+{"op": "grid.set", "id": "disk", "r": 0, "c": 0, "value": 100}
+{"op": "grid.set", "id": "disk", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 0, "value": 100}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "disk", "r": 1, "c": 0, "value": 200}
+{"op": "grid.set", "id": "disk", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 0, "value": 200}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "disk", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "disk", "r": 2, "c": 1, "value": 0}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 1, "value": 0}
+{"op": "grid.get", "id": "buffer", "r": 0, "c": 0}
+{"op": "grid.set", "id": "log", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "log", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "log", "r": 0, "c": 2, "value": 100}
+{"op": "grid.set", "id": "log", "r": 0, "c": 3, "value": 110}
+{"op": "grid.mark", "id": "log", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 0, "value": 110}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "buffer", "r": 1, "c": 0}
+{"op": "grid.set", "id": "log", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "log", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "log", "r": 1, "c": 2, "value": 200}
+{"op": "grid.set", "id": "log", "r": 1, "c": 3, "value": 190}
+{"op": "grid.mark", "id": "log", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 0, "value": 190}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "buffer", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "log", "r": 2, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "log", "r": 2, "c": 0, "state": "frontier"}
+{"op": "note", "text": "T1 commits: its commit record, LSN 3, must be on disk before the commit returns, so the log is flushed"}
+{"op": "grid.mark", "id": "log", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "log", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "log", "r": 2, "c": 0, "state": "done"}
+{"op": "var", "name": "flushed to LSN", "value": 3}
+{"op": "grid.get", "id": "buffer", "r": 0, "c": 1}
+{"op": "grid.get", "id": "buffer", "r": 0, "c": 0}
+{"op": "grid.set", "id": "disk", "r": 0, "c": 0, "value": 110}
+{"op": "grid.set", "id": "disk", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.get", "id": "buffer", "r": 0, "c": 0}
+{"op": "grid.set", "id": "log", "r": 3, "c": 0, "value": 2}
+{"op": "grid.set", "id": "log", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "log", "r": 3, "c": 2, "value": 110}
+{"op": "grid.set", "id": "log", "r": 3, "c": 3, "value": 120}
+{"op": "grid.mark", "id": "log", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 0, "value": 120}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": 4}
+{"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "log", "r": 4, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "log", "r": 4, "c": 0, "state": "frontier"}
+{"op": "note", "text": "T2 commits: its commit record, LSN 5, must be on disk before the commit returns, so the log is flushed"}
+{"op": "grid.mark", "id": "log", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "log", "r": 4, "c": 0, "state": "done"}
+{"op": "var", "name": "flushed to LSN", "value": 5}
+{"op": "grid.get", "id": "buffer", "r": 2, "c": 0}
+{"op": "grid.set", "id": "log", "r": 5, "c": 0, "value": 3}
+{"op": "grid.set", "id": "log", "r": 5, "c": 1, "value": 3}
+{"op": "grid.set", "id": "log", "r": 5, "c": 2, "value": 50}
+{"op": "grid.set", "id": "log", "r": 5, "c": 3, "value": 75}
+{"op": "grid.mark", "id": "log", "r": 5, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 0, "value": 75}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 1, "value": 6}
+{"op": "grid.mark", "id": "buffer", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "buffer", "r": 2, "c": 1}
+{"op": "note", "text": "Page 3 holds the change of LSN 6, which is not on disk yet: the log goes first"}
+{"op": "grid.mark", "id": "log", "r": 5, "c": 0, "state": "idle"}
+{"op": "var", "name": "flushed to LSN", "value": 6}
+{"op": "grid.get", "id": "buffer", "r": 2, "c": 0}
+{"op": "grid.set", "id": "disk", "r": 2, "c": 0, "value": 75}
+{"op": "grid.set", "id": "disk", "r": 2, "c": 1, "value": 6}
+{"op": "grid.mark", "id": "buffer", "r": 2, "c": 0, "state": "idle"}
+{"op": "note", "text": "Crash: the pages in memory are lost. Every log record had reached disk"}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "buffer", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 1, "value": null}
+{"op": "grid.mark", "id": "buffer", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.new", "id": "transactions", "rows": 3, "cols": 1, "walls": [], "values": null, "row_labels": ["T1", "T2", "T3"], "col_labels": ["last LSN"]}
+{"op": "grid.get", "id": "log", "r": 0, "c": 0}
+{"op": "grid.set", "id": "transactions", "r": 0, "c": 0, "value": 1}
+{"op": "grid.get", "id": "log", "r": 1, "c": 0}
+{"op": "grid.set", "id": "transactions", "r": 0, "c": 0, "value": 2}
+{"op": "grid.get", "id": "log", "r": 2, "c": 0}
+{"op": "grid.set", "id": "transactions", "r": 0, "c": 0, "value": 3}
+{"op": "grid.mark", "id": "transactions", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "log", "r": 3, "c": 0}
+{"op": "grid.set", "id": "transactions", "r": 1, "c": 0, "value": 4}
+{"op": "grid.get", "id": "log", "r": 4, "c": 0}
+{"op": "grid.set", "id": "transactions", "r": 1, "c": 0, "value": 5}
+{"op": "grid.mark", "id": "transactions", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "log", "r": 5, "c": 0}
+{"op": "grid.set", "id": "transactions", "r": 2, "c": 0, "value": 6}
+{"op": "grid.mark", "id": "transactions", "r": 2, "c": 0, "state": "rejected"}
+{"op": "note", "text": "Analysis: T3 never committed, so its changes must be rolled back"}
+{"op": "grid.get", "id": "disk", "r": 0, "c": 0}
+{"op": "grid.get", "id": "disk", "r": 0, "c": 1}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 0, "value": 110}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": 1}
+{"op": "grid.get", "id": "disk", "r": 1, "c": 0}
+{"op": "grid.get", "id": "disk", "r": 1, "c": 1}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 0, "value": 200}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 1, "value": 0}
+{"op": "grid.get", "id": "disk", "r": 2, "c": 0}
+{"op": "grid.get", "id": "disk", "r": 2, "c": 1}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 0, "value": 75}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 1, "value": 6}
+{"op": "grid.get", "id": "log", "r": 0, "c": 1}
+{"op": "grid.get", "id": "buffer", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "log", "r": 0, "c": 0, "state": "visited"}
+{"op": "note", "text": "Page 1 has page LSN 1: the change of LSN 1 reached disk before the crash, so redo skips it"}
+{"op": "grid.get", "id": "log", "r": 1, "c": 1}
+{"op": "grid.get", "id": "buffer", "r": 1, "c": 1}
+{"op": "grid.get", "id": "log", "r": 1, "c": 3}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 0, "value": 190}
+{"op": "grid.set", "id": "buffer", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "buffer", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "log", "r": 1, "c": 0, "state": "path"}
+{"op": "grid.get", "id": "log", "r": 3, "c": 1}
+{"op": "grid.get", "id": "buffer", "r": 0, "c": 1}
+{"op": "grid.get", "id": "log", "r": 3, "c": 3}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 0, "value": 120}
+{"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": 4}
+{"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "log", "r": 3, "c": 0, "state": "path"}
+{"op": "grid.get", "id": "log", "r": 5, "c": 1}
+{"op": "grid.get", "id": "buffer", "r": 2, "c": 1}
+{"op": "grid.mark", "id": "log", "r": 5, "c": 0, "state": "visited"}
+{"op": "note", "text": "Page 3 has page LSN 6: the change of LSN 6 reached disk before the crash, so redo skips it"}
+{"op": "grid.get", "id": "log", "r": 5, "c": 0}
+{"op": "grid.get", "id": "log", "r": 5, "c": 1}
+{"op": "grid.get", "id": "log", "r": 5, "c": 2}
+{"op": "grid.set", "id": "log", "r": 6, "c": 0, "value": 3}
+{"op": "grid.set", "id": "log", "r": 6, "c": 1, "value": 3}
+{"op": "grid.set", "id": "log", "r": 6, "c": 3, "value": 50}
+{"op": "grid.mark", "id": "log", "r": 6, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "buffer", "r": 2, "c": 1, "value": 7}
+{"op": "grid.mark", "id": "buffer", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "log", "r": 5, "c": 0, "state": "rejected"}
+{"op": "note", "text": "Undo LSN 6: page 3 gets back 50, and LSN 7 records that, so a crash during recovery never undoes it twice"}
+{"op": "grid.get", "id": "log", "r": 3, "c": 0}
+{"op": "grid.get", "id": "log", "r": 1, "c": 0}
+{"op": "grid.get", "id": "log", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "log", "r": 6, "c": 0, "state": "target"}
+{"op": "var", "name": "flushed to LSN", "value": 7}
+{"op": "note", "text": "Recovery is complete: the pages hold every committed change and nothing else"}

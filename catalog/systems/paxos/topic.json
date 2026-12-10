@@ -1,0 +1,37 @@
+{
+  "id": "systems/paxos",
+  "title": "Paxos",
+  "module": "O",
+  "tier": 3,
+  "summary": "Get a majority of acceptors to agree on one value despite competing proposers and slow messages: promises to ignore lower-numbered proposals, and the rule that a proposer must adopt the highest-numbered value already accepted, make every chosen value the same.",
+  "complexity": {
+    "best": "4n messages, two round trips",
+    "average": "O(n) messages per round",
+    "worst": "unbounded (duelling proposers)",
+    "space": "O(1) per acceptor"
+  },
+  "inputs": [
+    {
+      "id": "one-proposer",
+      "title": "One proposer, no competition: two round trips choose its value"
+    },
+    {
+      "id": "preempted",
+      "title": "P2's higher number overtakes P1's accept: P2's value is chosen, and P1 retries and adopts it"
+    },
+    {
+      "id": "adopts-accepted-value",
+      "title": "A1 accepted P1's value before P2 asked: P2 must propose that value, and it is chosen"
+    },
+    {
+      "id": "acceptor-down",
+      "title": "A3 has crashed: two acceptors are still a majority, and a later proposer adopts the chosen value"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/paxos.py",
+    "cpp": "impl/cpp/topics/systems/paxos.cpp",
+    "csharp": "impl/csharp/Topics/Systems/Paxos.cs",
+    "java": "impl/java/src/main/java/topics/systems/Paxos.java"
+  }
+}

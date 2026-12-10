@@ -1,0 +1,88 @@
+{"trace": 1, "topic": "systems/chandy-lamport-snapshot", "input": "ring"}
+{"op": "legend", "state": "frontier", "name": "Recording"}
+{"op": "legend", "state": "done", "name": "Recorded"}
+{"op": "graph.new", "id": "processes", "directed": true, "nodes": [{"label": "A", "x": 0.15, "y": 0.15}, {"label": "B", "x": 0.85, "y": 0.15}, {"label": "C", "x": 0.85, "y": 0.85}, {"label": "D", "x": 0.15, "y": 0.85}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1]]}
+{"op": "grid.new", "id": "snapshot", "rows": 8, "cols": 1, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D", "A to B", "B to C", "C to D", "D to A"], "col_labels": ["recorded"]}
+{"op": "graph.value", "id": "processes", "node": 0, "value": 5}
+{"op": "graph.value", "id": "processes", "node": 1, "value": 5}
+{"op": "graph.value", "id": "processes", "node": 2, "value": 5}
+{"op": "graph.value", "id": "processes", "node": 3, "value": 5}
+{"op": "var", "name": "tokens", "value": 20}
+{"op": "graph.value", "id": "processes", "node": 0, "value": 3}
+{"op": "graph.label", "id": "processes", "u": 0, "v": 1, "text": "2"}
+{"op": "graph.value", "id": "processes", "node": 1, "value": 2}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 2, "text": "3"}
+{"op": "graph.value", "id": "processes", "node": 2, "value": 4}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 3, "text": "1"}
+{"op": "note", "text": "B starts a snapshot: it records its 2 tokens and sends a marker on each of its outgoing channels"}
+{"op": "grid.set", "id": "snapshot", "r": 1, "c": 0, "value": 2}
+{"op": "graph.node", "id": "processes", "node": 1, "state": "done"}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 2, "text": "3 M"}
+{"op": "grid.set", "id": "snapshot", "r": 4, "c": 0, "value": 0}
+{"op": "graph.edge", "id": "processes", "u": 0, "v": 1, "state": "frontier"}
+{"op": "graph.inspect", "id": "processes", "u": 0, "v": 1}
+{"op": "graph.label", "id": "processes", "u": 0, "v": 1, "text": null}
+{"op": "graph.value", "id": "processes", "node": 1, "value": 4}
+{"op": "grid.get", "id": "snapshot", "r": 4, "c": 0}
+{"op": "grid.set", "id": "snapshot", "r": 4, "c": 0, "value": 2}
+{"op": "note", "text": "This message of 2 was in flight across the cut: it goes into the record of the channel from A to B"}
+{"op": "graph.value", "id": "processes", "node": 3, "value": 1}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 0, "text": "4"}
+{"op": "graph.inspect", "id": "processes", "u": 1, "v": 2}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 2, "text": "M"}
+{"op": "graph.value", "id": "processes", "node": 2, "value": 7}
+{"op": "graph.inspect", "id": "processes", "u": 2, "v": 3}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 3, "text": null}
+{"op": "graph.value", "id": "processes", "node": 3, "value": 2}
+{"op": "graph.value", "id": "processes", "node": 0, "value": 2}
+{"op": "graph.label", "id": "processes", "u": 0, "v": 1, "text": "1"}
+{"op": "graph.inspect", "id": "processes", "u": 1, "v": 2}
+{"op": "graph.label", "id": "processes", "u": 1, "v": 2, "text": null}
+{"op": "note", "text": "C gets its first marker, from B: it records its 7 tokens, and the channel from B as empty"}
+{"op": "grid.set", "id": "snapshot", "r": 5, "c": 0, "value": 0}
+{"op": "graph.edge", "id": "processes", "u": 1, "v": 2, "state": "done"}
+{"op": "grid.mark", "id": "snapshot", "r": 5, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "snapshot", "r": 2, "c": 0, "value": 7}
+{"op": "graph.node", "id": "processes", "node": 2, "state": "done"}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 3, "text": "M"}
+{"op": "graph.inspect", "id": "processes", "u": 3, "v": 0}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 0, "text": null}
+{"op": "graph.value", "id": "processes", "node": 0, "value": 6}
+{"op": "graph.inspect", "id": "processes", "u": 2, "v": 3}
+{"op": "graph.label", "id": "processes", "u": 2, "v": 3, "text": null}
+{"op": "note", "text": "D gets its first marker, from C: it records its 2 tokens, and the channel from C as empty"}
+{"op": "grid.set", "id": "snapshot", "r": 6, "c": 0, "value": 0}
+{"op": "graph.edge", "id": "processes", "u": 2, "v": 3, "state": "done"}
+{"op": "grid.mark", "id": "snapshot", "r": 6, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "snapshot", "r": 3, "c": 0, "value": 2}
+{"op": "graph.node", "id": "processes", "node": 3, "state": "done"}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 0, "text": "M"}
+{"op": "graph.inspect", "id": "processes", "u": 0, "v": 1}
+{"op": "graph.label", "id": "processes", "u": 0, "v": 1, "text": null}
+{"op": "graph.value", "id": "processes", "node": 1, "value": 5}
+{"op": "grid.get", "id": "snapshot", "r": 4, "c": 0}
+{"op": "grid.set", "id": "snapshot", "r": 4, "c": 0, "value": 3}
+{"op": "note", "text": "This message of 1 was in flight across the cut: it goes into the record of the channel from A to B"}
+{"op": "graph.inspect", "id": "processes", "u": 3, "v": 0}
+{"op": "graph.label", "id": "processes", "u": 3, "v": 0, "text": null}
+{"op": "note", "text": "A gets its first marker, from D: it records its 6 tokens, and the channel from D as empty"}
+{"op": "grid.set", "id": "snapshot", "r": 7, "c": 0, "value": 0}
+{"op": "graph.edge", "id": "processes", "u": 3, "v": 0, "state": "done"}
+{"op": "grid.mark", "id": "snapshot", "r": 7, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "snapshot", "r": 0, "c": 0, "value": 6}
+{"op": "graph.node", "id": "processes", "node": 0, "state": "done"}
+{"op": "graph.label", "id": "processes", "u": 0, "v": 1, "text": "M"}
+{"op": "graph.inspect", "id": "processes", "u": 0, "v": 1}
+{"op": "graph.label", "id": "processes", "u": 0, "v": 1, "text": null}
+{"op": "graph.edge", "id": "processes", "u": 0, "v": 1, "state": "done"}
+{"op": "grid.mark", "id": "snapshot", "r": 4, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "snapshot", "r": 0, "c": 0}
+{"op": "grid.get", "id": "snapshot", "r": 1, "c": 0}
+{"op": "grid.get", "id": "snapshot", "r": 2, "c": 0}
+{"op": "grid.get", "id": "snapshot", "r": 3, "c": 0}
+{"op": "grid.get", "id": "snapshot", "r": 4, "c": 0}
+{"op": "grid.get", "id": "snapshot", "r": 5, "c": 0}
+{"op": "grid.get", "id": "snapshot", "r": 6, "c": 0}
+{"op": "grid.get", "id": "snapshot", "r": 7, "c": 0}
+{"op": "var", "name": "tokens in snapshot", "value": 20}
+{"op": "note", "text": "The snapshot holds 20 tokens, as many as the system has always had: no token is counted twice and none is missed"}

@@ -1,0 +1,37 @@
+{
+  "id": "systems/bully-election",
+  "title": "Bully leader election",
+  "module": "O",
+  "tier": 2,
+  "summary": "Elect the live process with the highest id: a process that finds the coordinator gone challenges every higher process, any live one answers and takes over the election, and the one that hears no answer announces itself.",
+  "complexity": {
+    "best": "n - 1 messages (the highest live process notices)",
+    "average": "O(n^2) messages",
+    "worst": "O(n^2) messages (the lowest process notices)",
+    "space": "O(1) per process"
+  },
+  "inputs": [
+    {
+      "id": "coordinator-fails",
+      "title": "The coordinator P6 crashes: P2 notices, the election climbs, and P5 wins"
+    },
+    {
+      "id": "concurrent-detection",
+      "title": "P1 and P3 notice at almost the same time, with slower messages: the elections merge and P5 still wins"
+    },
+    {
+      "id": "crash-mid-election",
+      "title": "P5 answers and then crashes before announcing: the processes below time out, start again, and P4 wins"
+    },
+    {
+      "id": "coordinator-returns",
+      "title": "P6 comes back after P5 has won: it holds an election, hears no answer, and bullies its way back"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/bully_election.py",
+    "cpp": "impl/cpp/topics/systems/bully_election.cpp",
+    "csharp": "impl/csharp/Topics/Systems/BullyElection.cs",
+    "java": "impl/java/src/main/java/topics/systems/BullyElection.java"
+  }
+}

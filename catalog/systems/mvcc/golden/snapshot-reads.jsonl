@@ -1,0 +1,71 @@
+{"trace": 1, "topic": "systems/mvcc", "input": "snapshot-reads"}
+{"op": "legend", "state": "frontier", "name": "Running"}
+{"op": "legend", "state": "done", "name": "Committed"}
+{"op": "legend", "state": "rejected", "name": "Aborted"}
+{"op": "legend", "state": "target", "name": "Read"}
+{"op": "grid.new", "id": "versions", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["slot 1", "slot 2", "slot 3", "slot 4"], "col_labels": ["key", "value", "begin", "end"]}
+{"op": "grid.new", "id": "transactions", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["T1", "T2", "T3"], "col_labels": ["snapshot", "commit", "key 1", "key 2"]}
+{"op": "var", "name": "clock", "value": 0}
+{"op": "grid.set", "id": "versions", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "versions", "r": 0, "c": 1, "value": 100}
+{"op": "grid.set", "id": "versions", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "versions", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "versions", "r": 1, "c": 1, "value": 50}
+{"op": "grid.set", "id": "versions", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "transactions", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "transactions", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "transactions", "r": 1, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "transactions", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "transactions", "r": 1, "c": 2, "value": 80}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 2}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 3}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "versions", "r": 0, "c": 1, "state": "target"}
+{"op": "note", "text": "T1 reads key 1 = 100: the version in slot 1, valid from 0 on, contains its snapshot time 0"}
+{"op": "grid.mark", "id": "versions", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 3}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 2}
+{"op": "var", "name": "clock", "value": 1}
+{"op": "grid.set", "id": "transactions", "r": 1, "c": 1, "value": 1}
+{"op": "note", "text": "T2 commits at time 1: each key it wrote gets a new version from 1 on, and the version it replaces ends at 1"}
+{"op": "grid.get", "id": "transactions", "r": 1, "c": 2}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 3}
+{"op": "grid.set", "id": "versions", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "versions", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "versions", "r": 2, "c": 1, "value": 80}
+{"op": "grid.set", "id": "versions", "r": 2, "c": 2, "value": 1}
+{"op": "grid.set", "id": "transactions", "r": 1, "c": 2, "value": null}
+{"op": "grid.mark", "id": "transactions", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 2}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 3}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 1}
+{"op": "grid.mark", "id": "versions", "r": 0, "c": 1, "state": "target"}
+{"op": "note", "text": "T1 reads key 1 = 100: the version in slot 1, valid [0, 1), contains its snapshot time 0"}
+{"op": "grid.mark", "id": "versions", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "transactions", "r": 2, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "transactions", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 2}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 3}
+{"op": "grid.get", "id": "versions", "r": 1, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 2, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 2, "c": 2}
+{"op": "grid.get", "id": "versions", "r": 2, "c": 3}
+{"op": "grid.get", "id": "versions", "r": 2, "c": 1}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 1, "state": "target"}
+{"op": "note", "text": "T3 reads key 1 = 80: the version in slot 3, valid from 1 on, contains its snapshot time 1"}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.get", "id": "versions", "r": 0, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 1, "c": 0}
+{"op": "grid.get", "id": "versions", "r": 1, "c": 2}
+{"op": "grid.get", "id": "versions", "r": 1, "c": 3}
+{"op": "grid.get", "id": "versions", "r": 1, "c": 1}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 1, "state": "target"}
+{"op": "note", "text": "T1 reads key 2 = 50: the version in slot 2, valid from 0 on, contains its snapshot time 0"}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "transactions", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "transactions", "r": 2, "c": 0, "state": "done"}
