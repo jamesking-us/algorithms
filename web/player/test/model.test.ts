@@ -175,3 +175,39 @@ suite('table cells that hold text', () => {
     expect(describe(events[1], before, state)).toBe('Set d[B] to ∞');
   });
 });
+
+suite('tables that grow', () => {
+  test('add an empty row with its label', () => {
+    const state = emptyState();
+    const events = [
+      { op: 'grid.new', id: 'log', rows: 0, cols: 2, walls: [], values: null, row_labels: [], col_labels: ['txn', 'page'] },
+      { op: 'grid.add_row', id: 'log', label: 'LSN 1' },
+      { op: 'grid.set', id: 'log', r: 0, c: 1, value: 4 },
+      { op: 'grid.add_row', id: 'log', label: 'LSN 2' },
+    ] as unknown as TraceEvent[];
+    const captions: string[] = [];
+    for (const e of events) {
+      const before = structuredClone(state);
+      apply(state, e);
+      captions.push(describe(e, before, state));
+    }
+    const g = state.structures.log as GridState;
+    expect([g.rows, g.cols]).toEqual([2, 2]);
+    expect(g.values).toEqual([null, 4, null, null]);
+    expect(g.marks).toEqual([null, null, null, null]);
+    expect(g.rowLabels).toEqual(['LSN 1', 'LSN 2']);
+    expect(captions[0]).toBe('Start log as an empty table of 2 columns');
+    expect(captions[1]).toBe('Add row LSN 1 to log');
+    expect(captions[3]).toBe('Add row LSN 2 to log');
+  });
+
+  test('number rows that have no labels', () => {
+    const state = emptyState();
+    apply(state, { op: 'grid.new', id: 'g', rows: 1, cols: 1, walls: [], values: null, row_labels: null, col_labels: null } as unknown as TraceEvent);
+    const before = structuredClone(state);
+    const e = { op: 'grid.add_row', id: 'g', label: null } as unknown as TraceEvent;
+    apply(state, e);
+    expect((state.structures.g as GridState).rowLabels).toBeNull();
+    expect(describe(e, before, state)).toBe('Add row 1 to g');
+  });
+});

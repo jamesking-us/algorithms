@@ -37,7 +37,7 @@ public static class WriteAheadLog
         {
             _t = t;
             _pages = values.Count;
-            _log = t.Table("log", Numbered("LSN ", logSize), ["txn", "page", "before", "after"]);
+            _log = t.Table("log", Numbered("LSN ", 0), ["txn", "page", "before", "after"]); // grows a row per new LSN
             Buffer = t.Table("buffer", Numbered("page ", _pages), ["value", "page LSN"]);
             _disk = t.Table("disk", Numbered("page ", _pages), ["value", "page LSN"]);
             _kind = new Kind[logSize + 1];
@@ -60,6 +60,10 @@ public static class WriteAheadLog
             int lsn = _nextLsn;
             _nextLsn++;
             _kind[lsn] = kind;
+            if (lsn > _log.Rows)
+            {
+                _log.AddRow($"LSN {lsn}"); // a slot freed by a crash is reused
+            }
             _log.Set(lsn - 1, Txn, txn);
             if (kind != Kind.Commit)
             {

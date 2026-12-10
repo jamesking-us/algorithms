@@ -355,6 +355,7 @@ class TracedGrid {
       rows_ = static_cast<int>(spec["row_labels"].size());
       cols_ = static_cast<int>(spec["col_labels"].size());
     }
+    labelled_rows_ = !spec["row_labels"].is_null();
     wall_.assign(static_cast<std::size_t>(rows_ * cols_), false);
     v_.assign(static_cast<std::size_t>(rows_ * cols_), 0);
     real_.assign(static_cast<std::size_t>(rows_ * cols_), 0.0);
@@ -378,6 +379,13 @@ class TracedGrid {
 
   int rows() const { return rows_; }
   int cols() const { return cols_; }
+
+  // Add an empty row at the bottom of a table without row labels and return its index.
+  // A table can start with no rows.
+  int add_row(Where at = Where::current()) { return grow(Json(), false, at); }
+
+  // Add an empty row with this label at the bottom of a table made with row labels.
+  int add_row(std::string_view label, Where at = Where::current()) { return grow(Json(label), true, at); }
   int size() const { return rows_ * cols_; }  // the number of cells
 
   // The single number that names cell (r, c), and back again.
@@ -494,10 +502,23 @@ class TracedGrid {
  private:
   std::size_t index(int r, int c) const { return static_cast<std::size_t>(r * cols_ + c); }
 
+  int grow(Json label, bool labelled, const Where& at) {
+    if (labelled != labelled_rows_) {
+      throw std::invalid_argument("a new row needs a label exactly when the table has row labels");
+    }
+    wall_.resize(wall_.size() + static_cast<std::size_t>(cols_), false);
+    v_.resize(v_.size() + static_cast<std::size_t>(cols_), 0);
+    real_.resize(real_.size() + static_cast<std::size_t>(cols_), 0.0);
+    ++rows_;
+    t_->emit("grid.add_row", {{"id", id_}, {"label", std::move(label)}}, at);
+    return rows_ - 1;
+  }
+
   Tracer* t_;
   std::string id_;
   int rows_ = 0;
   int cols_ = 0;
+  bool labelled_rows_ = false;
   std::vector<bool> wall_;
   std::vector<int> v_;
   std::vector<double> real_;

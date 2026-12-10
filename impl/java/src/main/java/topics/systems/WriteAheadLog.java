@@ -41,7 +41,7 @@ public final class WriteAheadLog {
         public Database(Tracer t, int[] values, int logSize) {
             this.t = t;
             this.pages = values.length;
-            log = t.table("log", numbered("LSN ", logSize), List.of("txn", "page", "before", "after"));
+            log = t.table("log", numbered("LSN ", 0), List.of("txn", "page", "before", "after")); // grows a row per new LSN
             buffer = t.table("buffer", numbered("page ", pages), List.of("value", "page LSN"));
             disk = t.table("disk", numbered("page ", pages), List.of("value", "page LSN"));
             kind = new int[logSize + 1];
@@ -68,6 +68,9 @@ public final class WriteAheadLog {
             int lsn = nextLsn;
             nextLsn++;
             kind[lsn] = recordKind;
+            if (lsn > log.rows()) {
+                log.addRow("LSN " + lsn); // a slot freed by a crash is reused
+            }
             log.set(lsn - 1, TXN, txn);
             if (recordKind != COMMIT) {
                 log.set(lsn - 1, PAGE, page);

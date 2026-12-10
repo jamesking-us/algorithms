@@ -322,9 +322,10 @@ public sealed class TracedGrid
     private static readonly (int Dr, int Dc)[] Steps = [(-1, 0), (0, 1), (1, 0), (0, -1)];
     private readonly Tracer _t;
     private readonly string _id;
-    private readonly bool[,] _wall;
-    private readonly int[,] _v;
-    private readonly double[,] _real;
+    private readonly bool _labelledRows;
+    private bool[,] _wall;
+    private int[,] _v;
+    private double[,] _real;
 
     internal TracedGrid(Tracer t, string id, JsonElement spec, int line)
     {
@@ -332,6 +333,7 @@ public sealed class TracedGrid
         bool hasCells = spec.TryGetProperty("cells", out var cells) && cells.ValueKind == JsonValueKind.Array;
         bool hasValues = spec.TryGetProperty("values", out var values) && values.ValueKind == JsonValueKind.Array;
         object? rowLabels = Optional(spec, "row_labels"), colLabels = Optional(spec, "col_labels");
+        _labelledRows = rowLabels != null;
         if (hasCells)
         {
             (Rows, Cols) = (cells.GetArrayLength(), cells[0].GetString()!.Length);
@@ -369,7 +371,7 @@ public sealed class TracedGrid
 
     internal TracedGrid(Tracer t, string id, IReadOnlyList<string> rowLabels, IReadOnlyList<string> colLabels, int line)
     {
-        (_t, _id, Rows, Cols) = (t, id, rowLabels.Count, colLabels.Count);
+        (_t, _id, Rows, Cols, _labelledRows) = (t, id, rowLabels.Count, colLabels.Count, true);
         _wall = new bool[Rows, Cols];
         _v = new int[Rows, Cols];
         _real = new double[Rows, Cols];
@@ -383,7 +385,7 @@ public sealed class TracedGrid
     private static object? Optional(JsonElement spec, string key) =>
         spec.TryGetProperty(key, out var value) && value.ValueKind != JsonValueKind.Null ? value : null;
 
-    public int Rows { get; }
+    public int Rows { get; private set; }
 
     public int Cols { get; }
 
@@ -449,6 +451,37 @@ public sealed class TracedGrid
 
     /// <summary>Write a real number into a cell.</summary>
     /// <summary>Show a short text in a cell, such as "∞", "T" or an arrow. Its value reads as 0.</summary>
+    /// <summary>Add an empty row at the bottom of a table without row labels and return its index.
+    /// A table can start with no rows.</summary>
+    public int AddRow([CallerLineNumber] int line = 0) => Grow(null, line);
+
+    /// <summary>Add an empty row with this label at the bottom of a table made with row labels.</summary>
+    public int AddRow(string label, [CallerLineNumber] int line = 0) => Grow(label, line);
+
+    private int Grow(string? label, int line)
+    {
+        if ((label != null) != _labelledRows)
+        {
+            throw new InvalidOperationException("a new row needs a label exactly when the table has row labels");
+        }
+        _wall = Extend(_wall);
+        _v = Extend(_v);
+        _real = Extend(_real);
+        Rows++;
+        _t.Emit("grid.add_row", line, ("id", _id), ("label", label));
+        return Rows - 1;
+    }
+
+    private T[,] Extend<T>(T[,] cells)
+    {
+        var grown = new T[Rows + 1, Cols];
+        for (int r = 0; r < Rows; r++)
+        {
+            for (int c = 0; c < Cols; c++) grown[r, c] = cells[r, c];
+        }
+        return grown;
+    }
+
     public void SetText(int r, int c, string text, [CallerLineNumber] int line = 0)
     {
         _v[r, c] = 0;

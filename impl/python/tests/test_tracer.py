@@ -162,3 +162,22 @@ def test_two_kinds_of_structure_cannot_share_an_id():
     t.grid("forest", {"cells": ["..", ".."]})
     with pytest.raises(ValueError, match="already used by a grid"):
         t.plot("forest", ["trees"], "generation", "cells")
+
+
+def test_a_table_grows_a_row_at_a_time():
+    out = io.StringIO()
+    t = Tracer(out)
+    log = t.table("log", [], ["txn", "page"])
+    assert log.rows() == 0
+    assert log.add_row("LSN 1") == 0
+    log.set(0, 1, 7)
+    assert (log.rows(), log.value(0, 1)) == (1, 7)
+    events = [json.loads(line) for line in out.getvalue().splitlines()]
+    assert events[0]["rows"] == 0 and events[0]["row_labels"] == []
+    assert {k: events[1][k] for k in ("op", "id", "label")} == {"op": "grid.add_row", "id": "log", "label": "LSN 1"}
+    with pytest.raises(ValueError):
+        log.add_row()
+    plain = t.grid("plain", {"values": [[1, 2]]})
+    assert plain.add_row() == 1
+    with pytest.raises(ValueError):
+        plain.add_row("x")

@@ -283,7 +283,13 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     }
 
     case 'grid.new':
+      if (e.rows === 0) return `Start ${e.id} as an empty table of ${e.cols} columns`;
       return `Start with a grid of ${e.rows} rows and ${e.cols} columns`;
+    case 'grid.add_row': {
+      const g = s as GridState;
+      const row = e.label === null || e.label === undefined ? `row ${g.rows - 1}` : `row ${e.label}`;
+      return `Add ${row} to ${g.id}`;
+    }
     case 'grid.inspect':
       return `Look at ${cellName(s as GridState, e.r, e.c)}`;
     case 'grid.get': {

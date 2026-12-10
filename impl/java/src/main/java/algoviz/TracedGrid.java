@@ -9,17 +9,19 @@ public final class TracedGrid {
     private static final int[][] STEPS = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
     private final Tracer t;
     private final String id;
-    private final int rows;
+    private final boolean labelledRows;
+    private int rows;
     private final int cols;
-    private final boolean[][] wall;
-    private final int[][] v;
-    private final double[][] real;
+    private boolean[][] wall;
+    private int[][] v;
+    private double[][] real;
 
     TracedGrid(Tracer t, String id, Json spec) {
         this.t = t;
         this.id = id;
         Json cells = spec.get("cells");
         Json values = spec.get("values");
+        labelledRows = !spec.get("row_labels").isNull();
         if (!cells.isNull()) {
             rows = cells.size();
             cols = cells.get(0).asString().length();
@@ -53,6 +55,7 @@ public final class TracedGrid {
     TracedGrid(Tracer t, String id, List<String> rowLabels, List<String> colLabels) {
         this.t = t;
         this.id = id;
+        labelledRows = true;
         rows = rowLabels.size();
         cols = colLabels.size();
         wall = new boolean[rows][cols];
@@ -68,6 +71,31 @@ public final class TracedGrid {
 
     public int cols() {
         return cols;
+    }
+
+    /** Add an empty row at the bottom of a table without row labels and return its index. A table can start with no rows. */
+    public int addRow() {
+        return grow(null);
+    }
+
+    /** Add an empty row with this label at the bottom of a table made with row labels. */
+    public int addRow(String label) {
+        return grow(label);
+    }
+
+    private int grow(String label) {
+        if ((label != null) != labelledRows) {
+            throw new IllegalStateException("a new row needs a label exactly when the table has row labels");
+        }
+        wall = java.util.Arrays.copyOf(wall, rows + 1);
+        wall[rows] = new boolean[cols];
+        v = java.util.Arrays.copyOf(v, rows + 1);
+        v[rows] = new int[cols];
+        real = java.util.Arrays.copyOf(real, rows + 1);
+        real[rows] = new double[cols];
+        rows++;
+        t.emit("grid.add_row", "id", id, "label", label);
+        return rows - 1;
     }
 
     /** The number of cells. */

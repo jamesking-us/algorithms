@@ -317,6 +317,15 @@ export function apply(state: State, e: TraceEvent): void {
         count(state, 'writes');
       }
       break;
+    case 'grid.add_row':
+      if (s?.kind === 'grid') {
+        s.rows += 1;
+        s.walls.push(...new Array<boolean>(s.cols).fill(false));
+        s.values.push(...new Array<number | null>(s.cols).fill(null));
+        s.marks.push(...new Array<string | null>(s.cols).fill(null));
+        if (s.rowLabels) s.rowLabels = [...s.rowLabels, String(e.label ?? '')];
+      }
+      break;
     case 'grid.text':
       if (s?.kind === 'grid') {
         s.values[e.r * s.cols + e.c] = String(e.text);

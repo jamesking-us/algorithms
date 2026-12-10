@@ -18,7 +18,7 @@ class Database:
         self.t = t
         self.pages = len(values)  # pages are numbered from 1
         pages = [f"page {p}" for p in range(1, self.pages + 1)]
-        self.log = t.table("log", [f"LSN {lsn}" for lsn in range(1, log_size + 1)], ["txn", "page", "before", "after"])
+        self.log = t.table("log", [], ["txn", "page", "before", "after"])  # grows a row per new LSN
         self.buffer = t.table("buffer", pages, ["value", "page LSN"])  # pages in memory
         self.disk = t.table("disk", pages, ["value", "page LSN"])
         self.kind = [UPDATE] * (log_size + 1)  # by LSN; LSNs start at 1
@@ -39,6 +39,8 @@ class Database:
         lsn = self.next_lsn
         self.next_lsn += 1
         self.kind[lsn] = kind
+        if lsn > self.log.rows():  # a slot freed by a crash is reused
+            self.log.add_row(f"LSN {lsn}")
         self.log.set(lsn - 1, TXN, txn)
         if kind != COMMIT:
             self.log.set(lsn - 1, PAGE, page)

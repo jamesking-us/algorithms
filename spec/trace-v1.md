@@ -174,6 +174,7 @@ numbers, rows and columns have labels).
 | `grid.set` | `id`, `r`, `c`, `value` | The cell now holds this number. |
 | `grid.text` | `id`, `r`, `c`, `text` | The cell now shows this short text, such as `∞` or `T`, in place of a number. Counts as a write. |
 | `grid.mark` | `id`, `r`, `c`, `state` | The cell has this state until marked again. |
+| `grid.add_row` | `id`, `label` | An empty row is added at the bottom. `label` is its heading when the grid has `row_labels`, otherwise `null`. A grid may start with no rows and grow, so a log or a chart of results needs no size fixed in advance. |
 
 A cell can also be named by a single number, `r * cols + c`, so that cells fit in queues.
 A sequence whose `of` names a grid shows its values as `(r, c)`.

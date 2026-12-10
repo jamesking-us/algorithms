@@ -5,7 +5,7 @@
 {"op": "legend", "state": "visited", "name": "Already on disk"}
 {"op": "legend", "state": "rejected", "name": "Rolled back"}
 {"op": "legend", "state": "target", "name": "Compensation"}
-{"op": "grid.new", "id": "log", "rows": 7, "cols": 4, "walls": [], "values": null, "row_labels": ["LSN 1", "LSN 2", "LSN 3", "LSN 4", "LSN 5", "LSN 6", "LSN 7"], "col_labels": ["txn", "page", "before", "after"]}
+{"op": "grid.new", "id": "log", "rows": 0, "cols": 4, "walls": [], "values": null, "row_labels": [], "col_labels": ["txn", "page", "before", "after"]}
 {"op": "grid.new", "id": "buffer", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["page 1", "page 2", "page 3"], "col_labels": ["value", "page LSN"]}
 {"op": "grid.new", "id": "disk", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["page 1", "page 2", "page 3"], "col_labels": ["value", "page LSN"]}
 {"op": "var", "name": "flushed to LSN", "value": 0}
@@ -22,6 +22,7 @@
 {"op": "grid.set", "id": "buffer", "r": 2, "c": 0, "value": 50}
 {"op": "grid.set", "id": "buffer", "r": 2, "c": 1, "value": 0}
 {"op": "grid.get", "id": "buffer", "r": 0, "c": 0}
+{"op": "grid.add_row", "id": "log", "label": "LSN 1"}
 {"op": "grid.set", "id": "log", "r": 0, "c": 0, "value": 1}
 {"op": "grid.set", "id": "log", "r": 0, "c": 1, "value": 1}
 {"op": "grid.set", "id": "log", "r": 0, "c": 2, "value": 100}
@@ -31,6 +32,7 @@
 {"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": 1}
 {"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "frontier"}
 {"op": "grid.get", "id": "buffer", "r": 1, "c": 0}
+{"op": "grid.add_row", "id": "log", "label": "LSN 2"}
 {"op": "grid.set", "id": "log", "r": 1, "c": 0, "value": 1}
 {"op": "grid.set", "id": "log", "r": 1, "c": 1, "value": 2}
 {"op": "grid.set", "id": "log", "r": 1, "c": 2, "value": 200}
@@ -39,6 +41,7 @@
 {"op": "grid.set", "id": "buffer", "r": 1, "c": 0, "value": 190}
 {"op": "grid.set", "id": "buffer", "r": 1, "c": 1, "value": 2}
 {"op": "grid.mark", "id": "buffer", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.add_row", "id": "log", "label": "LSN 3"}
 {"op": "grid.set", "id": "log", "r": 2, "c": 0, "value": 1}
 {"op": "grid.mark", "id": "log", "r": 2, "c": 0, "state": "frontier"}
 {"op": "note", "text": "T1 commits: its commit record, LSN 3, must be on disk before the commit returns, so the log is flushed"}
@@ -52,6 +55,7 @@
 {"op": "grid.set", "id": "disk", "r": 0, "c": 1, "value": 1}
 {"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "idle"}
 {"op": "grid.get", "id": "buffer", "r": 0, "c": 0}
+{"op": "grid.add_row", "id": "log", "label": "LSN 4"}
 {"op": "grid.set", "id": "log", "r": 3, "c": 0, "value": 2}
 {"op": "grid.set", "id": "log", "r": 3, "c": 1, "value": 1}
 {"op": "grid.set", "id": "log", "r": 3, "c": 2, "value": 110}
@@ -60,6 +64,7 @@
 {"op": "grid.set", "id": "buffer", "r": 0, "c": 0, "value": 120}
 {"op": "grid.set", "id": "buffer", "r": 0, "c": 1, "value": 4}
 {"op": "grid.mark", "id": "buffer", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.add_row", "id": "log", "label": "LSN 5"}
 {"op": "grid.set", "id": "log", "r": 4, "c": 0, "value": 2}
 {"op": "grid.mark", "id": "log", "r": 4, "c": 0, "state": "frontier"}
 {"op": "note", "text": "T2 commits: its commit record, LSN 5, must be on disk before the commit returns, so the log is flushed"}
@@ -67,6 +72,7 @@
 {"op": "grid.mark", "id": "log", "r": 4, "c": 0, "state": "done"}
 {"op": "var", "name": "flushed to LSN", "value": 5}
 {"op": "grid.get", "id": "buffer", "r": 2, "c": 0}
+{"op": "grid.add_row", "id": "log", "label": "LSN 6"}
 {"op": "grid.set", "id": "log", "r": 5, "c": 0, "value": 3}
 {"op": "grid.set", "id": "log", "r": 5, "c": 1, "value": 3}
 {"op": "grid.set", "id": "log", "r": 5, "c": 2, "value": 50}
@@ -147,6 +153,7 @@
 {"op": "grid.get", "id": "log", "r": 5, "c": 0}
 {"op": "grid.get", "id": "log", "r": 5, "c": 1}
 {"op": "grid.get", "id": "log", "r": 5, "c": 2}
+{"op": "grid.add_row", "id": "log", "label": "LSN 7"}
 {"op": "grid.set", "id": "log", "r": 6, "c": 0, "value": 3}
 {"op": "grid.set", "id": "log", "r": 6, "c": 1, "value": 3}
 {"op": "grid.set", "id": "log", "r": 6, "c": 3, "value": 50}

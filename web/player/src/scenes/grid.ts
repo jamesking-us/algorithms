@@ -33,6 +33,8 @@ export class GridView implements SceneView {
   private readonly box = new THREE.BoxGeometry(1, 1, 1);
   private readonly cells: Cell[] = [];
   private readonly headers: CSS2DObject[] = [];
+  /** Row headings by row, so that rows a table has not grown yet can be hidden. */
+  private readonly rowHeaders: CSS2DObject[] = [];
   private readonly rows: number;
   private readonly cols: number;
   private readonly labelled: boolean;
@@ -45,7 +47,8 @@ export class GridView implements SceneView {
   private last: { g: GridState; focus: TraceEvent | null } | null = null;
 
   /**
-   * `final` is the grid at the end of the trace; its shape fixes the layout. `titled` says the grid
+   * `final` is the grid at the end of the trace; its shape fixes the layout, so a table that grows
+   * row by row has room for every row from the start. `titled` says the grid
    * shares the stage with other structures, so its name is shown above it.
    */
   constructor(final: GridState, options: { titled?: boolean } = {}) {
@@ -76,7 +79,7 @@ export class GridView implements SceneView {
         this.cells.push({ mesh, value: null, wall, depth, glow: 0, pop: 0, target: { depth, glow: 0, color: new THREE.Color() } });
       }
     }
-    final.rowLabels?.forEach((text, r) => this.header(text, -1, r));
+    final.rowLabels?.forEach((text, r) => this.rowHeaders.push(this.header(text, -1, r)));
     // Short column headings are all set at the size the longest of them needs to stay over its own column.
     final.colLabels?.forEach((text, c) => {
       const element = this.header(text, c, -1).element;
@@ -128,10 +131,17 @@ export class GridView implements SceneView {
     this.last = { g, focus };
     const mine = focus && focus.id === g.id ? focus : null;
     const focused = mine && typeof mine.r === 'number' ? mine.r * this.cols + mine.c : -1;
+    const added = mine?.op === 'grid.add_row' && fresh ? g.rows - 1 : -1;
     const theme = this.theme;
+    this.rowHeaders.forEach((header, r) => (header.visible = r < g.rows));
 
     this.cells.forEach((cell, k) => {
       const target = cell.target;
+      const present = k < g.rows * this.cols;
+      cell.mesh.visible = present;
+      if (cell.value) cell.value.visible = present;
+      if (!present) return;
+      if (Math.floor(k / this.cols) === added) cell.pop = 1;
       const mark = g.marks[k];
       if (cell.wall) {
         target.color.set(theme.wall);

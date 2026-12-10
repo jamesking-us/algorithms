@@ -29,7 +29,7 @@ class Database {
   Database(Tracer& t, const std::vector<int>& values, int log_size)
       : t_(t),
         pages_(static_cast<int>(values.size())),
-        log_(t.table("log", numbered("LSN ", log_size), {"txn", "page", "before", "after"})),
+        log_(t.table("log", numbered("LSN ", 0), {"txn", "page", "before", "after"})),  // grows a row per new LSN
         buffer_(t.table("buffer", numbered("page ", pages_), {"value", "page LSN"})),  // pages in memory
         disk_(t.table("disk", numbered("page ", pages_), {"value", "page LSN"})),
         kind_(log_size + 1, UPDATE) {
@@ -193,6 +193,7 @@ class Database {
     const int lsn = next_lsn_;
     next_lsn_++;
     kind_[lsn] = kind;
+    if (lsn > log_.rows()) log_.add_row("LSN " + std::to_string(lsn));  // a slot freed by a crash is reused
     log_.set(lsn - 1, TXN, txn);
     if (kind != COMMIT) {
       log_.set(lsn - 1, PAGE, page);

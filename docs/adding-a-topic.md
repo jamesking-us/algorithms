@@ -158,6 +158,7 @@ label; cells show nothing until they are set.
 | `g.get_real(r, c)`, `g.real_value(r, c)`, `g.set_real(r, c, value)` | as `get`, `value`, `set` | for cells that hold real numbers; a cell shows two or three significant figures and the caption the full value |
 | `g.clear(r, c)` | a write that leaves the cell empty | the value then reads as 0 |
 | `g.set_text(r, c, text)` | a write that shows a short text in the cell, such as `∞`, `T`, `F` or an arrow | the value then reads as 0; keep the topic's own record of what the text means |
+| `g.add_row(label)` / `g.add_row()` | adds an empty row at the bottom and returns its index; a table made with `row_labels` (which may be `[]`) takes a label, one without row labels takes none | lets a log, an output table or a parser chart grow instead of being sized in advance; C# `AddRow`, Java `addRow` |
 
 C# uses properties `Rows`, `Cols`, `Size` and `GetReal`, `RealValue`, `SetReal`, `SetText`; Java uses `isWall`,
 `setCell`, `markCell`, `getReal`, `realValue`, `setReal`, `setText`. Floyd-Warshall fills the cells

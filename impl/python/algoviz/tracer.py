@@ -308,6 +308,7 @@ class TracedGrid:
             self._rows, self._cols = len(values), len(values[0])
         else:
             self._rows, self._cols = len(row_labels), len(col_labels)
+        self._labelled_rows = row_labels is not None
         self._wall = [[cells is not None and cells[r][c] == "#" for c in range(self._cols)] for r in range(self._rows)]
         self._v = [[(values[r][c] or 0) if values is not None else 0 for c in range(self._cols)] for r in range(self._rows)]
         tracer.emit(
@@ -323,6 +324,17 @@ class TracedGrid:
 
     def rows(self) -> int:
         return self._rows
+
+    def add_row(self, label: str | None = None) -> int:
+        """Add an empty row at the bottom and return its index. A table made with `row_labels`
+        needs a label for it; a table without them takes none. A table can start with no rows."""
+        if (label is not None) != self._labelled_rows:
+            raise ValueError("a new row needs a label exactly when the table has row labels")
+        self._wall.append([False] * self._cols)
+        self._v.append([0] * self._cols)
+        self._rows += 1
+        self._t.emit("grid.add_row", id=self._id, label=label)
+        return self._rows - 1
 
     def cols(self) -> int:
         return self._cols
