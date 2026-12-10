@@ -215,14 +215,19 @@ export class GridView implements SceneView {
 }
 
 /**
- * A real number short enough to read inside a tile: two significant figures below 1, without
- * the leading zero (.039, .78), three up to 100 (4.5, 12.3), whole numbers above. The caption
- * gives it in full.
+ * A real number short enough to read inside a tile: one significant figure and a power of ten
+ * below 0.01 (8e-5), two significant figures below 1, without the leading zero (.039, .78), three
+ * up to 100 (4.5, 12.3), whole numbers above. The caption gives it in full.
  */
 export function cellNumber(value: number): string {
   if (Number.isInteger(value)) return String(value);
   const size = Math.abs(value);
   if (size >= 100) return String(Math.round(value));
+  if (size < 0.01) {
+    // One significant figure and a power of ten, so a tiny error still fits its tile: 8e-5, -4e-10.
+    const [mantissa, power] = value.toExponential(0).split('e');
+    return `${mantissa}e${Number(power)}`;
+  }
   const text = String(parseFloat(value.toPrecision(size < 1 ? 2 : 3)));
   return size < 1 ? text.replace(/^(-?)0\./, '$1.') : text;
 }
