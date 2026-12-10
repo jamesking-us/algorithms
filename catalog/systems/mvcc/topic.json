@@ -1,0 +1,37 @@
+{
+  "id": "systems/mvcc",
+  "title": "Multiversion concurrency control",
+  "module": "O",
+  "tier": 3,
+  "summary": "Let readers and writers run together: every write adds a version stamped with its commit time, each transaction reads the versions current at its snapshot, the first of two concurrent writers to commit wins, and vacuum frees versions no one can see.",
+  "complexity": {
+    "best": "O(1) read of the newest version",
+    "average": "O(v) per read, v versions of a key",
+    "worst": "O(v) per read until vacuum runs",
+    "space": "O(versions)"
+  },
+  "inputs": [
+    {
+      "id": "snapshot-reads",
+      "title": "A reader keeps seeing its snapshot while a writer commits a new version"
+    },
+    {
+      "id": "write-conflict",
+      "title": "Two transactions update the same key: the first to commit wins and the second aborts"
+    },
+    {
+      "id": "vacuum",
+      "title": "A long reader keeps one old version alive; vacuum frees the version no one can see, and its slot is reused"
+    },
+    {
+      "id": "write-skew",
+      "title": "Two transactions read both keys and each writes a different one: both commit, though no serial order gives this result"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/mvcc.py",
+    "cpp": "impl/cpp/topics/systems/mvcc.cpp",
+    "csharp": "impl/csharp/Topics/Systems/Mvcc.cs",
+    "java": "impl/java/src/main/java/topics/systems/Mvcc.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "systems/chandy-lamport-snapshot",
+  "title": "Chandy-Lamport snapshot",
+  "module": "O",
+  "tier": 3,
+  "summary": "Record a consistent global state of processes that keep exchanging messages: markers sent along FIFO channels tell each process when to record its own state and which incoming messages belong to the channels' states.",
+  "complexity": {
+    "best": "e markers, one per channel",
+    "average": "e markers, one per channel",
+    "worst": "e markers, one per channel",
+    "space": "O(messages in flight) recorded"
+  },
+  "inputs": [
+    {
+      "id": "in-flight-tokens",
+      "title": "A starts the snapshot while tokens are in flight: two channels record what crossed the cut"
+    },
+    {
+      "id": "two-initiators",
+      "title": "A and C start snapshots at the same time: their markers make one consistent snapshot"
+    },
+    {
+      "id": "ring",
+      "title": "Four processes on a one-way ring: the marker goes round once, and one channel records two messages"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/chandy_lamport_snapshot.py",
+    "cpp": "impl/cpp/topics/systems/chandy_lamport_snapshot.cpp",
+    "csharp": "impl/csharp/Topics/Systems/ChandyLamportSnapshot.cs",
+    "java": "impl/java/src/main/java/topics/systems/ChandyLamportSnapshot.java"
+  }
+}

@@ -1,0 +1,264 @@
+{"trace": 1, "topic": "systems/paxos", "input": "preempted"}
+{"op": "legend", "state": "frontier", "name": "Preparing"}
+{"op": "legend", "state": "active", "name": "Accepting"}
+{"op": "legend", "state": "done", "name": "Learned"}
+{"op": "legend", "state": "rejected", "name": "Backing off"}
+{"op": "legend", "state": "visited", "name": "Promised"}
+{"op": "legend", "state": "path", "name": "Accepted"}
+{"op": "legend", "state": "pivot", "name": "Down"}
+{"op": "graph.new", "id": "cluster", "directed": false, "nodes": [{"label": "P1", "x": 0.12, "y": 0.2}, {"label": "P2", "x": 0.12, "y": 0.8}, {"label": "A1", "x": 0.88, "y": 0.1}, {"label": "A2", "x": 0.88, "y": 0.5}, {"label": "A3", "x": 0.88, "y": 0.9}], "edges": [[0, 2, 1], [0, 3, 1], [0, 4, 1], [1, 2, 1], [1, 3, 1], [1, 4, 1]]}
+{"op": "grid.new", "id": "proposers", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["P1", "P2"], "col_labels": ["number", "promises", "accepts", "value"]}
+{"op": "grid.new", "id": "acceptors", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["A1", "A2", "A3"], "col_labels": ["promised", "accepted", "value"]}
+{"op": "var", "name": "time", "value": 1}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 3, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "frontier"}
+{"op": "note", "text": "P1 starts proposal 1: it asks the acceptors to promise to ignore any proposal numbered below 1"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "prepare 1"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "prepare 1"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "prepare 1"}
+{"op": "var", "name": "time", "value": 3}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 2, "value": null}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 3, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 1, "state": "frontier"}
+{"op": "note", "text": "P2 starts proposal 2: it asks the acceptors to promise to ignore any proposal numbered below 2"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": "prepare 2"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": "prepare 2"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": "prepare 2"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 0, "value": 1}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 2}
+{"op": "graph.node", "id": "cluster", "node": 2, "state": "visited"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "promise 1"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 0, "value": 1}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 2}
+{"op": "graph.node", "id": "cluster", "node": 3, "state": "visited"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "promise 1"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 0, "value": 1}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 2}
+{"op": "graph.node", "id": "cluster", "node": 4, "state": "visited"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "promise 1"}
+{"op": "var", "name": "time", "value": 5}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 2}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 0, "value": 2}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 2}
+{"op": "graph.node", "id": "cluster", "node": 2, "state": "visited"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": "promise 2"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 3}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 0, "value": 2}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 2}
+{"op": "graph.node", "id": "cluster", "node": 3, "state": "visited"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": "promise 2"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 4}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 0, "value": 2}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 2}
+{"op": "graph.node", "id": "cluster", "node": 4, "state": "visited"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": "promise 2"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 1}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 1, "value": 1}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 1}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 3, "value": 10}
+{"op": "note", "text": "P1 has promises from a majority, and none of them has accepted anything: it may propose its own value, 10"}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 3}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 2, "value": 0}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "active"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "accept 1: 10"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "accept 1: 10"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "accept 1: 10"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "accept 1: 10"}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
+{"op": "var", "name": "time", "value": 7}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 1}
+{"op": "grid.get", "id": "proposers", "r": 1, "c": 1}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 1, "value": 1}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 1}
+{"op": "grid.get", "id": "proposers", "r": 1, "c": 1}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 3, "value": 20}
+{"op": "note", "text": "P2 has promises from a majority, and none of them has accepted anything: it may propose its own value, 20"}
+{"op": "grid.get", "id": "proposers", "r": 1, "c": 3}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 2, "value": 0}
+{"op": "graph.node", "id": "cluster", "node": 1, "state": "active"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": "accept 2: 20"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": "accept 2: 20"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": "accept 2: 20"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": "accept 2: 20"}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 1}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 0}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "reject 1 < 2"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 0}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "reject 1 < 2"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 0}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "reject 1 < 2"}
+{"op": "var", "name": "time", "value": 9}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 2}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 2, "value": 20}
+{"op": "graph.node", "id": "cluster", "node": 2, "state": "path"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": "accepted 2"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 3}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 2, "value": 20}
+{"op": "graph.node", "id": "cluster", "node": 3, "state": "path"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": "accepted 2"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 1, "v": 4}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 0, "value": 2}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 2, "value": 20}
+{"op": "graph.node", "id": "cluster", "node": 4, "state": "path"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": "accepted 2"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "rejected"}
+{"op": "note", "text": "A1 has promised 2, so it rejects proposal 1: P1 gives up this round and tries again in 2 ticks"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
+{"op": "var", "name": "time", "value": 11}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 3, "value": null}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "frontier"}
+{"op": "note", "text": "P1 starts proposal 3: it asks the acceptors to promise to ignore any proposal numbered below 3"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "prepare 3"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "prepare 3"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "prepare 3"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 1}
+{"op": "grid.get", "id": "proposers", "r": 1, "c": 2}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 2, "value": 1}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 1}
+{"op": "grid.get", "id": "proposers", "r": 1, "c": 2}
+{"op": "grid.set", "id": "proposers", "r": 1, "c": 2, "value": 2}
+{"op": "graph.node", "id": "cluster", "node": 1, "state": "done"}
+{"op": "var", "name": "chosen", "value": 20}
+{"op": "note", "text": "A majority has accepted proposal 2: the value 20 is chosen, and every later proposal will carry it"}
+{"op": "graph.label", "id": "cluster", "u": 1, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 1}
+{"op": "var", "name": "time", "value": 13}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 0, "value": 3}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 2}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "promise 3 [2: 20]"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 0, "value": 3}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 2}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "promise 3 [2: 20]"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 0, "value": 3}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 1}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 2}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "promise 3 [2: 20]"}
+{"op": "var", "name": "time", "value": 15}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 1}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 3, "value": 20}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 1}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 1, "value": 2}
+{"op": "note", "text": "P1 has promises from a majority. The highest proposal they report as accepted is 2 with value 20, so P1 must propose 20, not a value of its own"}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 3}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 2, "value": 0}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "active"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "accept 3: 20"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "accept 3: 20"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "accept 3: 20"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "accept 3: 20"}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
+{"op": "var", "name": "time", "value": 17}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 2}
+{"op": "grid.get", "id": "acceptors", "r": 0, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "acceptors", "r": 0, "c": 2, "value": 20}
+{"op": "graph.node", "id": "cluster", "node": 2, "state": "path"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": "accepted 3"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 3}
+{"op": "grid.get", "id": "acceptors", "r": 1, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 0, "value": 3}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "acceptors", "r": 1, "c": 2, "value": 20}
+{"op": "graph.node", "id": "cluster", "node": 3, "state": "path"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": "accepted 3"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 0, "v": 4}
+{"op": "grid.get", "id": "acceptors", "r": 2, "c": 0}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "acceptors", "r": 2, "c": 2, "value": 20}
+{"op": "graph.node", "id": "cluster", "node": 4, "state": "path"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": "accepted 3"}
+{"op": "var", "name": "time", "value": 19}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 2, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 2, "v": 0}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 2}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 2, "value": 1}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 3, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 3, "v": 0}
+{"op": "grid.get", "id": "proposers", "r": 0, "c": 2}
+{"op": "grid.set", "id": "proposers", "r": 0, "c": 2, "value": 2}
+{"op": "graph.node", "id": "cluster", "node": 0, "state": "done"}
+{"op": "note", "text": "A majority has accepted proposal 3 too, with the same value 20: P1 learns it"}
+{"op": "graph.label", "id": "cluster", "u": 0, "v": 4, "text": null}
+{"op": "graph.inspect", "id": "cluster", "u": 4, "v": 0}
