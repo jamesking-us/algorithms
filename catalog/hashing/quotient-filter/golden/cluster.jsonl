@@ -1,0 +1,123 @@
+{"trace": 1, "topic": "hashing/quotient-filter", "input": "cluster"}
+{"op": "grid.new", "id": "slots", "rows": 4, "cols": 8, "walls": [], "values": null, "row_labels": ["occupied", "continuation", "shifted", "remainder"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7"]}
+{"op": "legend", "state": "target", "name": "Home slot"}
+{"op": "legend", "state": "path", "name": "Run"}
+{"op": "legend", "state": "done", "name": "Match"}
+{"op": "var", "name": "fingerprint", "value": "cat: 010 0000, quotient 2, remainder 0"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 2}
+{"op": "grid.set", "id": "slots", "r": 3, "c": 2, "value": 0}
+{"op": "grid.set", "id": "slots", "r": 0, "c": 2, "value": 1}
+{"op": "note", "text": "Slot 2 is empty: the remainder goes straight into its home"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 2, "state": "idle"}
+{"op": "var", "name": "fingerprint", "value": "elk: 010 0110, quotient 2, remainder 6"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 2}
+{"op": "var", "name": "cluster start", "value": 2}
+{"op": "var", "name": "run start", "value": 2}
+{"op": "note", "text": "Slot 2 already has a run, starting at slot 2: the remainder joins its end"}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 2, "state": "path"}
+{"op": "grid.get", "id": "slots", "r": 3, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 3}
+{"op": "grid.set", "id": "slots", "r": 3, "c": 3, "value": 6}
+{"op": "grid.set", "id": "slots", "r": 1, "c": 3, "value": 1}
+{"op": "grid.set", "id": "slots", "r": 2, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 2, "state": "idle"}
+{"op": "var", "name": "cluster start", "value": null}
+{"op": "var", "name": "run start", "value": null}
+{"op": "var", "name": "fingerprint", "value": "pig: 100 1011, quotient 4, remainder 11"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 4, "state": "target"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 4}
+{"op": "grid.set", "id": "slots", "r": 3, "c": 4, "value": 11}
+{"op": "grid.set", "id": "slots", "r": 0, "c": 4, "value": 1}
+{"op": "note", "text": "Slot 4 is empty: the remainder goes straight into its home"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 4, "state": "idle"}
+{"op": "var", "name": "fingerprint", "value": "dog: 011 0000, quotient 3, remainder 0"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "grid.set", "id": "slots", "r": 0, "c": 3, "value": 1}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 2}
+{"op": "var", "name": "cluster start", "value": 2}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "var", "name": "run start", "value": 4}
+{"op": "note", "text": "Slot 3 gets a new run, at slot 4: after the runs of the home slots before it"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 5}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 5}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 5}
+{"op": "note", "text": "Make room: move the remainder in slot 4 one slot right"}
+{"op": "grid.get", "id": "slots", "r": 3, "c": 4}
+{"op": "grid.set", "id": "slots", "r": 3, "c": 5, "value": 11}
+{"op": "grid.set", "id": "slots", "r": 2, "c": 5, "value": 1}
+{"op": "grid.set", "id": "slots", "r": 3, "c": 4, "value": 0}
+{"op": "grid.set", "id": "slots", "r": 2, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "cluster start", "value": null}
+{"op": "var", "name": "run start", "value": null}
+{"op": "var", "name": "fingerprint", "value": "pig: 100 1011, quotient 4, remainder 11"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 4, "state": "target"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 2}
+{"op": "var", "name": "cluster start", "value": 2}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 5}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 4}
+{"op": "var", "name": "run start", "value": 5}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 5, "state": "path"}
+{"op": "grid.get", "id": "slots", "r": 3, "c": 5}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 5, "state": "done"}
+{"op": "note", "text": "pig: probably added, because its run holds remainder 11"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 5, "state": "idle"}
+{"op": "var", "name": "cluster start", "value": null}
+{"op": "var", "name": "run start", "value": null}
+{"op": "var", "name": "fingerprint", "value": "dog: 011 0000, quotient 3, remainder 0"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 2}
+{"op": "var", "name": "cluster start", "value": 2}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 4}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 3}
+{"op": "var", "name": "run start", "value": 4}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 4, "state": "path"}
+{"op": "grid.get", "id": "slots", "r": 3, "c": 4}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 4, "state": "done"}
+{"op": "note", "text": "dog: probably added, because its run holds remainder 0"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 4, "state": "idle"}
+{"op": "var", "name": "cluster start", "value": null}
+{"op": "var", "name": "run start", "value": null}
+{"op": "var", "name": "fingerprint", "value": "cow: 010 1011, quotient 2, remainder 11"}
+{"op": "grid.mark", "id": "slots", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.get", "id": "slots", "r": 0, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 2, "c": 2}
+{"op": "var", "name": "cluster start", "value": 2}
+{"op": "var", "name": "run start", "value": 2}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 2, "state": "path"}
+{"op": "grid.get", "id": "slots", "r": 3, "c": 2}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 3}
+{"op": "grid.mark", "id": "slots", "r": 3, "c": 3, "state": "path"}
+{"op": "grid.get", "id": "slots", "r": 3, "c": 3}
+{"op": "grid.get", "id": "slots", "r": 1, "c": 4}
+{"op": "note", "text": "cow: definitely not added, because its run has no remainder 11"}

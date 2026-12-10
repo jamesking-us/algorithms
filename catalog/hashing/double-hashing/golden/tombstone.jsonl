@@ -1,0 +1,94 @@
+{"trace": 1, "topic": "hashing/double-hashing", "input": "tombstone"}
+{"op": "buckets.new", "id": "table", "count": 7}
+{"op": "legend", "state": "rejected", "name": "Tombstone"}
+{"op": "var", "name": "h1", "value": "5 mod 7 = 5"}
+{"op": "var", "name": "h2", "value": "1 + 5 mod 6 = 6"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "var", "name": "probe", "value": "(5 + 0 × 6) mod 7 = 5"}
+{"op": "var", "name": "sequence", "value": "5"}
+{"op": "buckets.put", "id": "table", "bucket": 5, "key": 5, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "12 mod 7 = 5"}
+{"op": "var", "name": "h2", "value": "1 + 12 mod 6 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "var", "name": "probe", "value": "(5 + 0 × 1) mod 7 = 5"}
+{"op": "var", "name": "sequence", "value": "5"}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "var", "name": "probe", "value": "(5 + 1 × 1) mod 7 = 6"}
+{"op": "var", "name": "sequence", "value": "5, 6"}
+{"op": "buckets.put", "id": "table", "bucket": 6, "key": 12, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "19 mod 7 = 5"}
+{"op": "var", "name": "h2", "value": "1 + 19 mod 6 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "var", "name": "probe", "value": "(5 + 0 × 2) mod 7 = 5"}
+{"op": "var", "name": "sequence", "value": "5"}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(5 + 1 × 2) mod 7 = 0"}
+{"op": "var", "name": "sequence", "value": "5, 0"}
+{"op": "buckets.put", "id": "table", "bucket": 0, "key": 19, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "12 mod 7 = 5"}
+{"op": "var", "name": "h2", "value": "1 + 12 mod 6 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "var", "name": "probe", "value": "(5 + 0 × 1) mod 7 = 5"}
+{"op": "var", "name": "sequence", "value": "5"}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "var", "name": "probe", "value": "(5 + 1 × 1) mod 7 = 6"}
+{"op": "var", "name": "sequence", "value": "5, 6"}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.remove", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.mark", "id": "table", "bucket": 6, "state": "rejected"}
+{"op": "var", "name": "h1", "value": "54 mod 7 = 5"}
+{"op": "var", "name": "h2", "value": "1 + 54 mod 6 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "var", "name": "probe", "value": "(5 + 0 × 1) mod 7 = 5"}
+{"op": "var", "name": "sequence", "value": "5"}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "var", "name": "probe", "value": "(5 + 1 × 1) mod 7 = 6"}
+{"op": "var", "name": "sequence", "value": "5, 6"}
+{"op": "note", "text": "A tombstone: a key was removed here, so the search goes on"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(5 + 2 × 1) mod 7 = 0"}
+{"op": "var", "name": "sequence", "value": "5, 6, 0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "var", "name": "probe", "value": "(5 + 3 × 1) mod 7 = 1"}
+{"op": "var", "name": "sequence", "value": "5, 6, 0, 1"}
+{"op": "var", "name": "h1", "value": "54 mod 7 = 5"}
+{"op": "var", "name": "h2", "value": "1 + 54 mod 6 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "var", "name": "probe", "value": "(5 + 0 × 1) mod 7 = 5"}
+{"op": "var", "name": "sequence", "value": "5"}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "var", "name": "probe", "value": "(5 + 1 × 1) mod 7 = 6"}
+{"op": "var", "name": "sequence", "value": "5, 6"}
+{"op": "note", "text": "A tombstone: a key was removed here, so the search goes on"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(5 + 2 × 1) mod 7 = 0"}
+{"op": "var", "name": "sequence", "value": "5, 6, 0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "var", "name": "probe", "value": "(5 + 3 × 1) mod 7 = 1"}
+{"op": "var", "name": "sequence", "value": "5, 6, 0, 1"}
+{"op": "buckets.mark", "id": "table", "bucket": 6, "state": "idle"}
+{"op": "buckets.put", "id": "table", "bucket": 6, "key": 54, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "12 mod 7 = 5"}
+{"op": "var", "name": "h2", "value": "1 + 12 mod 6 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 5}
+{"op": "var", "name": "probe", "value": "(5 + 0 × 1) mod 7 = 5"}
+{"op": "var", "name": "sequence", "value": "5"}
+{"op": "buckets.read", "id": "table", "bucket": 5, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 6}
+{"op": "var", "name": "probe", "value": "(5 + 1 × 1) mod 7 = 6"}
+{"op": "var", "name": "sequence", "value": "5, 6"}
+{"op": "buckets.read", "id": "table", "bucket": 6, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(5 + 2 × 1) mod 7 = 0"}
+{"op": "var", "name": "sequence", "value": "5, 6, 0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "var", "name": "probe", "value": "(5 + 3 × 1) mod 7 = 1"}
+{"op": "var", "name": "sequence", "value": "5, 6, 0, 1"}

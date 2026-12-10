@@ -1,0 +1,37 @@
+{
+  "id": "hashing/quotient-filter",
+  "title": "Quotient filter",
+  "module": "B",
+  "tier": 3,
+  "summary": "A compact approximate set that stores only the remainder of each fingerprint, in runs that three bits per slot let it find again.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) expected",
+    "worst": "O(m), one cluster",
+    "space": "r + 3 bits per slot"
+  },
+  "inputs": [
+    {
+      "id": "runs",
+      "title": "Remainders with the same home form a run and push others along"
+    },
+    {
+      "id": "cluster",
+      "title": "A new run in the middle of a cluster shifts the runs after it"
+    },
+    {
+      "id": "wrap-around",
+      "title": "A cluster that wraps from the last slot to the first"
+    },
+    {
+      "id": "false-positive",
+      "title": "Definitely not, probably yes, and a false positive"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/quotient_filter.py",
+    "cpp": "impl/cpp/topics/hashing/quotient_filter.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/QuotientFilter.cs",
+    "java": "impl/java/src/main/java/topics/hashing/QuotientFilter.java"
+  }
+}

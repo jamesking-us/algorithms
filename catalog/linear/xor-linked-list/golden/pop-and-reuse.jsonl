@@ -1,0 +1,120 @@
+{"trace": 1, "topic": "linear/xor-linked-list", "input": "pop-and-reuse"}
+{"op": "grid.new", "id": "memory", "rows": 2, "cols": 6, "walls": [], "values": null, "row_labels": ["value", "link"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "legend", "state": "active", "name": "Current node"}
+{"op": "legend", "state": "visited", "name": "Passed"}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 10}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": 0}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 4}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 0, "value": 20}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 4}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 3}
+{"op": "var", "name": "relink", "value": "0000 xor 0000 xor 0001 = 0001"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": 1}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 1}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 5, "value": 30}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 5, "value": 1}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "relink", "value": "0100 xor 0000 xor 0110 = 0010"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 2}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 6}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 3}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 3}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "relink", "value": "0010 xor 0100 xor 0000 = 0110"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 6}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": null}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": null}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 1}
+{"op": "var", "name": "tail", "value": 6}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 5}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": 1}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "relink", "value": "0110 xor 0000 xor 0100 = 0010"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 2}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 6}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 5}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 5}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "relink", "value": "0010 xor 0110 xor 0000 = 0100"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 5, "value": null}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 5, "value": null}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 1}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 5, "value": 40}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 5, "value": 1}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "relink", "value": "0100 xor 0000 xor 0110 = 0010"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 2}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 6}
+{"op": "note", "text": "Forward: start at the head, whose previous address is 0"}
+{"op": "var", "name": "prev", "value": 0}
+{"op": "var", "name": "cur", "value": 4}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 3}
+{"op": "var", "name": "values", "value": "5"}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 3}
+{"op": "var", "name": "next", "value": "prev xor link = 0000 xor 0001 = 0001 = 1"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 3, "state": "visited"}
+{"op": "var", "name": "prev", "value": 4}
+{"op": "var", "name": "cur", "value": 1}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 0}
+{"op": "var", "name": "values", "value": "5 20"}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "next", "value": "prev xor link = 0100 xor 0010 = 0110 = 6"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "visited"}
+{"op": "var", "name": "prev", "value": 1}
+{"op": "var", "name": "cur", "value": 6}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 5, "state": "active"}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 5}
+{"op": "var", "name": "values", "value": "5 20 40"}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 5}
+{"op": "var", "name": "next", "value": "prev xor link = 0001 xor 0001 = 0000 = 0"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 5, "state": "idle"}
+{"op": "var", "name": "prev", "value": null}
+{"op": "var", "name": "cur", "value": null}
+{"op": "var", "name": "next", "value": null}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 5}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 5}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "relink", "value": "0010 xor 0110 xor 0000 = 0100"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 5, "value": null}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 5, "value": null}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 1}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 0}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 3}
+{"op": "var", "name": "relink", "value": "0001 xor 0001 xor 0000 = 0000"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": null}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 4}
+{"op": "var", "name": "tail", "value": 4}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 3}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 3}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": null}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": null}
+{"op": "var", "name": "relink", "value": null}
+{"op": "var", "name": "head", "value": 0}
+{"op": "var", "name": "tail", "value": 0}
+{"op": "note", "text": "The list is empty"}

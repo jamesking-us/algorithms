@@ -1,0 +1,37 @@
+{
+  "id": "linear/persistent-list",
+  "title": "Persistent list (path copying)",
+  "module": "A",
+  "tier": 3,
+  "summary": "A list whose updates copy only the nodes from the head to the change and share the rest, so every earlier version stays intact and readable.",
+  "complexity": {
+    "best": "O(1) at the front",
+    "average": "O(i) to change position i",
+    "worst": "O(n)",
+    "space": "O(i) new nodes per update"
+  },
+  "inputs": [
+    {
+      "id": "set-in-the-middle",
+      "title": "Change one value: copy the path to it, share the rest"
+    },
+    {
+      "id": "push-and-pop-front",
+      "title": "Work at the front: nothing is copied"
+    },
+    {
+      "id": "insert-and-remove",
+      "title": "Insert and remove: copies up to the change, the old version untouched"
+    },
+    {
+      "id": "branching",
+      "title": "Any version can be updated: versions branch"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/linear/persistent_list.py",
+    "cpp": "impl/cpp/topics/linear/persistent_list.cpp",
+    "csharp": "impl/csharp/Topics/Linear/PersistentList.cs",
+    "java": "impl/java/src/main/java/topics/linear/PersistentList.java"
+  }
+}

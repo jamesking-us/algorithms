@@ -1,0 +1,96 @@
+{"trace": 1, "topic": "hashing/double-hashing", "input": "full-table"}
+{"op": "buckets.new", "id": "table", "count": 5}
+{"op": "legend", "state": "rejected", "name": "Tombstone"}
+{"op": "var", "name": "h1", "value": "10 mod 5 = 0"}
+{"op": "var", "name": "h2", "value": "1 + 10 mod 4 = 3"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(0 + 0 × 3) mod 5 = 0"}
+{"op": "var", "name": "sequence", "value": "0"}
+{"op": "buckets.put", "id": "table", "bucket": 0, "key": 10, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "15 mod 5 = 0"}
+{"op": "var", "name": "h2", "value": "1 + 15 mod 4 = 4"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(0 + 0 × 4) mod 5 = 0"}
+{"op": "var", "name": "sequence", "value": "0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "var", "name": "probe", "value": "(0 + 1 × 4) mod 5 = 4"}
+{"op": "var", "name": "sequence", "value": "0, 4"}
+{"op": "buckets.put", "id": "table", "bucket": 4, "key": 15, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "20 mod 5 = 0"}
+{"op": "var", "name": "h2", "value": "1 + 20 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(0 + 0 × 1) mod 5 = 0"}
+{"op": "var", "name": "sequence", "value": "0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "var", "name": "probe", "value": "(0 + 1 × 1) mod 5 = 1"}
+{"op": "var", "name": "sequence", "value": "0, 1"}
+{"op": "buckets.put", "id": "table", "bucket": 1, "key": 20, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "25 mod 5 = 0"}
+{"op": "var", "name": "h2", "value": "1 + 25 mod 4 = 2"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(0 + 0 × 2) mod 5 = 0"}
+{"op": "var", "name": "sequence", "value": "0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "var", "name": "probe", "value": "(0 + 1 × 2) mod 5 = 2"}
+{"op": "var", "name": "sequence", "value": "0, 2"}
+{"op": "buckets.put", "id": "table", "bucket": 2, "key": 25, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "30 mod 5 = 0"}
+{"op": "var", "name": "h2", "value": "1 + 30 mod 4 = 3"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(0 + 0 × 3) mod 5 = 0"}
+{"op": "var", "name": "sequence", "value": "0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "var", "name": "probe", "value": "(0 + 1 × 3) mod 5 = 3"}
+{"op": "var", "name": "sequence", "value": "0, 3"}
+{"op": "buckets.put", "id": "table", "bucket": 3, "key": 30, "value": null, "label": null}
+{"op": "var", "name": "h1", "value": "35 mod 5 = 0"}
+{"op": "var", "name": "h2", "value": "1 + 35 mod 4 = 4"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(0 + 0 × 4) mod 5 = 0"}
+{"op": "var", "name": "sequence", "value": "0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "var", "name": "probe", "value": "(0 + 1 × 4) mod 5 = 4"}
+{"op": "var", "name": "sequence", "value": "0, 4"}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "var", "name": "probe", "value": "(0 + 2 × 4) mod 5 = 3"}
+{"op": "var", "name": "sequence", "value": "0, 4, 3"}
+{"op": "buckets.read", "id": "table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "var", "name": "probe", "value": "(0 + 3 × 4) mod 5 = 2"}
+{"op": "var", "name": "sequence", "value": "0, 4, 3, 2"}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "var", "name": "probe", "value": "(0 + 4 × 4) mod 5 = 1"}
+{"op": "var", "name": "sequence", "value": "0, 4, 3, 2, 1"}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "note", "text": "All 5 buckets probed: there is no empty bucket to stop at"}
+{"op": "note", "text": "No bucket is free: 35 cannot be added"}
+{"op": "var", "name": "h1", "value": "40 mod 5 = 0"}
+{"op": "var", "name": "h2", "value": "1 + 40 mod 4 = 1"}
+{"op": "buckets.probe", "id": "table", "bucket": 0}
+{"op": "var", "name": "probe", "value": "(0 + 0 × 1) mod 5 = 0"}
+{"op": "var", "name": "sequence", "value": "0"}
+{"op": "buckets.read", "id": "table", "bucket": 0, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 1}
+{"op": "var", "name": "probe", "value": "(0 + 1 × 1) mod 5 = 1"}
+{"op": "var", "name": "sequence", "value": "0, 1"}
+{"op": "buckets.read", "id": "table", "bucket": 1, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 2}
+{"op": "var", "name": "probe", "value": "(0 + 2 × 1) mod 5 = 2"}
+{"op": "var", "name": "sequence", "value": "0, 1, 2"}
+{"op": "buckets.read", "id": "table", "bucket": 2, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 3}
+{"op": "var", "name": "probe", "value": "(0 + 3 × 1) mod 5 = 3"}
+{"op": "var", "name": "sequence", "value": "0, 1, 2, 3"}
+{"op": "buckets.read", "id": "table", "bucket": 3, "i": 0}
+{"op": "buckets.probe", "id": "table", "bucket": 4}
+{"op": "var", "name": "probe", "value": "(0 + 4 × 1) mod 5 = 4"}
+{"op": "var", "name": "sequence", "value": "0, 1, 2, 3, 4"}
+{"op": "buckets.read", "id": "table", "bucket": 4, "i": 0}
+{"op": "note", "text": "All 5 buckets probed: there is no empty bucket to stop at"}
