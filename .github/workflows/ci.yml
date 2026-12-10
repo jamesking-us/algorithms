@@ -78,10 +78,10 @@ jobs:
         with:
           path: web/dist
 
-  # Publishes the site. Runs only on main, and only once the repository variable
-  # DEPLOY_PAGES is set to "true" (Settings > Pages must use "GitHub Actions" as the source).
+  # Publishes the site to GitHub Pages on every push to main. Settings > Pages must use
+  # "GitHub Actions" as the source, and the github-pages environment must allow main.
   deploy:
-    if: github.ref == 'refs/heads/main' && vars.DEPLOY_PAGES == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
