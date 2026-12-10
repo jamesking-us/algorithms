@@ -1,0 +1,77 @@
+{"trace": 1, "topic": "sorting/bead-sort", "input": "reversed-6"}
+{"op": "array.new", "id": "a", "values": [6, 5, 4, 3, 2, 1]}
+{"op": "grid.new", "id": "beads", "rows": 6, "cols": 6, "walls": [], "values": null, "row_labels": ["0", "1", "2", "3", "4", "5"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "note", "text": "Thread a[i] beads onto row i, one on each of the first a[i] rods"}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "grid.text", "id": "beads", "r": 0, "c": 0, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 0, "c": 1, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 0, "c": 2, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 0, "c": 3, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 0, "c": 4, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 0, "c": 5, "text": "●"}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "grid.text", "id": "beads", "r": 1, "c": 0, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 1, "c": 1, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 1, "c": 2, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 1, "c": 3, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 1, "c": 4, "text": "●"}
+{"op": "array.get", "id": "a", "i": 2}
+{"op": "grid.text", "id": "beads", "r": 2, "c": 0, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 2, "c": 1, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 2, "c": 2, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 2, "c": 3, "text": "●"}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "grid.text", "id": "beads", "r": 3, "c": 0, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 3, "c": 1, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 3, "c": 2, "text": "●"}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "grid.text", "id": "beads", "r": 4, "c": 0, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 4, "c": 1, "text": "●"}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "grid.text", "id": "beads", "r": 5, "c": 0, "text": "●"}
+{"op": "note", "text": "Let the beads fall: on each rod they slide down and pile up from the bottom row"}
+{"op": "var", "name": "rod", "value": 1}
+{"op": "var", "name": "beads on the rod", "value": 6}
+{"op": "var", "name": "rod", "value": 2}
+{"op": "var", "name": "beads on the rod", "value": 5}
+{"op": "grid.set", "id": "beads", "r": 0, "c": 1, "value": null}
+{"op": "grid.text", "id": "beads", "r": 5, "c": 1, "text": "●"}
+{"op": "var", "name": "rod", "value": 3}
+{"op": "var", "name": "beads on the rod", "value": 4}
+{"op": "grid.set", "id": "beads", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "beads", "r": 1, "c": 2, "value": null}
+{"op": "grid.text", "id": "beads", "r": 4, "c": 2, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 5, "c": 2, "text": "●"}
+{"op": "var", "name": "rod", "value": 4}
+{"op": "var", "name": "beads on the rod", "value": 3}
+{"op": "grid.set", "id": "beads", "r": 0, "c": 3, "value": null}
+{"op": "grid.set", "id": "beads", "r": 1, "c": 3, "value": null}
+{"op": "grid.set", "id": "beads", "r": 2, "c": 3, "value": null}
+{"op": "grid.text", "id": "beads", "r": 3, "c": 3, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 4, "c": 3, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 5, "c": 3, "text": "●"}
+{"op": "var", "name": "rod", "value": 5}
+{"op": "var", "name": "beads on the rod", "value": 2}
+{"op": "grid.set", "id": "beads", "r": 0, "c": 4, "value": null}
+{"op": "grid.set", "id": "beads", "r": 1, "c": 4, "value": null}
+{"op": "grid.text", "id": "beads", "r": 4, "c": 4, "text": "●"}
+{"op": "grid.text", "id": "beads", "r": 5, "c": 4, "text": "●"}
+{"op": "var", "name": "rod", "value": 6}
+{"op": "var", "name": "beads on the rod", "value": 1}
+{"op": "grid.set", "id": "beads", "r": 0, "c": 5, "value": null}
+{"op": "grid.text", "id": "beads", "r": 5, "c": 5, "text": "●"}
+{"op": "var", "name": "rod", "value": null}
+{"op": "var", "name": "beads on the rod", "value": null}
+{"op": "note", "text": "Read the rows from the top: count the beads in each"}
+{"op": "array.set", "id": "a", "i": 0, "value": 1}
+{"op": "array.mark", "id": "a", "i": 0, "state": "done"}
+{"op": "array.set", "id": "a", "i": 1, "value": 2}
+{"op": "array.mark", "id": "a", "i": 1, "state": "done"}
+{"op": "array.set", "id": "a", "i": 2, "value": 3}
+{"op": "array.mark", "id": "a", "i": 2, "state": "done"}
+{"op": "array.set", "id": "a", "i": 3, "value": 4}
+{"op": "array.mark", "id": "a", "i": 3, "state": "done"}
+{"op": "array.set", "id": "a", "i": 4, "value": 5}
+{"op": "array.mark", "id": "a", "i": 4, "state": "done"}
+{"op": "array.set", "id": "a", "i": 5, "value": 6}
+{"op": "array.mark", "id": "a", "i": 5, "state": "done"}

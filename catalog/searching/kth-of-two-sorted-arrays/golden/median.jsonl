@@ -1,0 +1,54 @@
+{"trace": 1, "topic": "searching/kth-of-two-sorted-arrays", "input": "median"}
+{"op": "array.new", "id": "a", "values": [3, 9, 14, 22, 27, 35, 41, 50]}
+{"op": "array.new", "id": "b", "values": [5, 11, 18, 25, 31, 44, 47, 58, 62, 70]}
+{"op": "var", "name": "k", "value": 9}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 0, "hi": 7}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 0, "hi": 9}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 3}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 3}
+{"op": "array.get", "id": "a", "i": 3}
+{"op": "array.get", "id": "b", "i": 3}
+{"op": "note", "text": "22 <= 25: a[0..3] are all among the smallest 8; discard them"}
+{"op": "array.mark", "id": "a", "i": 0, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 1, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 2, "state": "rejected"}
+{"op": "array.mark", "id": "a", "i": 3, "state": "rejected"}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 4, "hi": 7}
+{"op": "var", "name": "k", "value": 5}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 5}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 1}
+{"op": "array.get", "id": "a", "i": 5}
+{"op": "array.get", "id": "b", "i": 1}
+{"op": "note", "text": "11 < 35: b[0..1] are all among the smallest 4; discard them"}
+{"op": "array.mark", "id": "b", "i": 0, "state": "rejected"}
+{"op": "array.mark", "id": "b", "i": 1, "state": "rejected"}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 2, "hi": 9}
+{"op": "var", "name": "k", "value": 3}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 4}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 2}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.get", "id": "b", "i": 2}
+{"op": "note", "text": "18 < 27: b[2..2] are all among the smallest 2; discard them"}
+{"op": "array.mark", "id": "b", "i": 2, "state": "rejected"}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 3, "hi": 9}
+{"op": "var", "name": "k", "value": 2}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 4}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 3}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.get", "id": "b", "i": 3}
+{"op": "note", "text": "25 < 27: b[3..3] are all among the smallest 1; discard them"}
+{"op": "array.mark", "id": "b", "i": 3, "state": "rejected"}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 4, "hi": 9}
+{"op": "var", "name": "k", "value": 1}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "array.get", "id": "a", "i": 4}
+{"op": "array.get", "id": "b", "i": 4}
+{"op": "note", "text": "k is 1: the answer is the smaller of the two front values"}
+{"op": "array.mark", "id": "a", "i": 4, "state": "path"}

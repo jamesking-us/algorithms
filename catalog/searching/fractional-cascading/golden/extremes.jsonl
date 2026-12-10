@@ -1,0 +1,84 @@
+{"trace": 1, "topic": "searching/fractional-cascading", "input": "extremes"}
+{"op": "legend", "state": "frontier", "name": "Promoted copy"}
+{"op": "legend", "state": "tree", "name": "Bridge"}
+{"op": "legend", "state": "pivot", "name": "First value >= x"}
+{"op": "legend", "state": "path", "name": "Answer"}
+{"op": "graph.new", "id": "lists", "directed": false, "nodes": [{"label": "12", "x": 0.05, "y": 0.1}, {"label": "23", "x": 0.15, "y": 0.1}, {"label": "31", "x": 0.25, "y": 0.1}, {"label": "38", "x": 0.35, "y": 0.1}, {"label": "47", "x": 0.45, "y": 0.1}, {"label": "54", "x": 0.55, "y": 0.1}, {"label": "66", "x": 0.65, "y": 0.1}, {"label": "71", "x": 0.75, "y": 0.1}, {"label": "80", "x": 0.85, "y": 0.1}, {"label": "92", "x": 0.95, "y": 0.1}, {"label": "5", "x": 0.05, "y": 0.3666666666666667}, {"label": "23", "x": 0.15, "y": 0.3666666666666667}, {"label": "26", "x": 0.25, "y": 0.3666666666666667}, {"label": "38", "x": 0.35, "y": 0.3666666666666667}, {"label": "44", "x": 0.45, "y": 0.3666666666666667}, {"label": "54", "x": 0.55, "y": 0.3666666666666667}, {"label": "60", "x": 0.65, "y": 0.3666666666666667}, {"label": "71", "x": 0.75, "y": 0.3666666666666667}, {"label": "88", "x": 0.85, "y": 0.3666666666666667}, {"label": "92", "x": 0.95, "y": 0.3666666666666667}, {"label": "17", "x": 0.15, "y": 0.6333333333333333}, {"label": "26", "x": 0.25, "y": 0.6333333333333333}, {"label": "29", "x": 0.35, "y": 0.6333333333333333}, {"label": "44", "x": 0.45, "y": 0.6333333333333333}, {"label": "51", "x": 0.55, "y": 0.6333333333333333}, {"label": "60", "x": 0.65, "y": 0.6333333333333333}, {"label": "75", "x": 0.75, "y": 0.6333333333333333}, {"label": "88", "x": 0.85, "y": 0.6333333333333333}, {"label": "8", "x": 0.25, "y": 0.9000000000000001}, {"label": "26", "x": 0.35, "y": 0.9000000000000001}, {"label": "35", "x": 0.45, "y": 0.9000000000000001}, {"label": "51", "x": 0.55, "y": 0.9000000000000001}, {"label": "69", "x": 0.65, "y": 0.9000000000000001}, {"label": "88", "x": 0.75, "y": 0.9000000000000001}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1], [7, 8, 1], [8, 9, 1], [10, 11, 1], [11, 12, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1], [15, 16, 1], [16, 17, 1], [17, 18, 1], [18, 19, 1], [1, 11, 1], [3, 13, 1], [5, 15, 1], [7, 17, 1], [9, 19, 1], [20, 21, 1], [21, 22, 1], [22, 23, 1], [23, 24, 1], [24, 25, 1], [25, 26, 1], [26, 27, 1], [12, 21, 1], [14, 23, 1], [16, 25, 1], [18, 27, 1], [28, 29, 1], [29, 30, 1], [30, 31, 1], [31, 32, 1], [32, 33, 1], [21, 29, 1], [24, 31, 1], [27, 33, 1]]}
+{"op": "grid.new", "id": "answers", "rows": 4, "cols": 2, "walls": [], "values": null, "row_labels": ["list 1", "list 2", "list 3", "list 4"], "col_labels": ["x = 3", "x = 95"]}
+{"op": "note", "text": "Row 4 is list 4 as it is; each row above adds copies of every second value below it"}
+{"op": "note", "text": "Row 3: list 3 merged with every second value of row 4"}
+{"op": "graph.node", "id": "lists", "node": 21, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 21, "v": 29, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 24, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 24, "v": 31, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 27, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 27, "v": 33, "state": "tree"}
+{"op": "note", "text": "Row 2: list 2 merged with every second value of row 3"}
+{"op": "graph.node", "id": "lists", "node": 12, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 12, "v": 21, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 14, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 14, "v": 23, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 16, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 16, "v": 25, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 18, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 18, "v": 27, "state": "tree"}
+{"op": "note", "text": "Row 1: list 1 merged with every second value of row 2"}
+{"op": "graph.node", "id": "lists", "node": 1, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 1, "v": 11, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 3, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 3, "v": 13, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 5, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 5, "v": 15, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 7, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 7, "v": 17, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 9, "state": "frontier"}
+{"op": "graph.edge", "id": "lists", "u": 9, "v": 19, "state": "tree"}
+{"op": "note", "text": "Find the first value >= 3 in every list: binary search the top row, then follow bridges down"}
+{"op": "var", "name": "x", "value": 3}
+{"op": "graph.node", "id": "lists", "node": 5, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 5, "state": "frontier"}
+{"op": "graph.node", "id": "lists", "node": 2, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "lists", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 1, "state": "frontier"}
+{"op": "graph.node", "id": "lists", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "lists", "node": 0, "state": "path"}
+{"op": "grid.set", "id": "answers", "r": 0, "c": 0, "value": 12}
+{"op": "graph.edge", "id": "lists", "u": 1, "v": 11, "state": "path"}
+{"op": "graph.node", "id": "lists", "node": 10, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 10, "state": "path"}
+{"op": "grid.set", "id": "answers", "r": 1, "c": 0, "value": 5}
+{"op": "graph.edge", "id": "lists", "u": 12, "v": 21, "state": "path"}
+{"op": "graph.node", "id": "lists", "node": 20, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 20, "state": "path"}
+{"op": "grid.set", "id": "answers", "r": 2, "c": 0, "value": 17}
+{"op": "graph.edge", "id": "lists", "u": 21, "v": 29, "state": "path"}
+{"op": "graph.node", "id": "lists", "node": 28, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 28, "state": "path"}
+{"op": "grid.set", "id": "answers", "r": 3, "c": 0, "value": 8}
+{"op": "graph.edge", "id": "lists", "u": 1, "v": 11, "state": "tree"}
+{"op": "graph.edge", "id": "lists", "u": 12, "v": 21, "state": "tree"}
+{"op": "graph.edge", "id": "lists", "u": 21, "v": 29, "state": "tree"}
+{"op": "graph.node", "id": "lists", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "lists", "node": 10, "state": "idle"}
+{"op": "graph.node", "id": "lists", "node": 20, "state": "idle"}
+{"op": "graph.node", "id": "lists", "node": 28, "state": "idle"}
+{"op": "note", "text": "Find the first value >= 95 in every list: binary search the top row, then follow bridges down"}
+{"op": "var", "name": "x", "value": 95}
+{"op": "graph.node", "id": "lists", "node": 5, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 5, "state": "frontier"}
+{"op": "graph.node", "id": "lists", "node": 8, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 8, "state": "idle"}
+{"op": "graph.node", "id": "lists", "node": 9, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 9, "state": "frontier"}
+{"op": "grid.text", "id": "answers", "r": 0, "c": 1, "text": "none"}
+{"op": "graph.node", "id": "lists", "node": 19, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 19, "state": "idle"}
+{"op": "grid.text", "id": "answers", "r": 1, "c": 1, "text": "none"}
+{"op": "graph.node", "id": "lists", "node": 27, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 27, "state": "frontier"}
+{"op": "grid.text", "id": "answers", "r": 2, "c": 1, "text": "none"}
+{"op": "graph.node", "id": "lists", "node": 33, "state": "active"}
+{"op": "graph.node", "id": "lists", "node": 33, "state": "idle"}
+{"op": "grid.text", "id": "answers", "r": 3, "c": 1, "text": "none"}

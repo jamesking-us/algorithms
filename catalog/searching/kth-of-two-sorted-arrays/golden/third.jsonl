@@ -1,0 +1,30 @@
+{"trace": 1, "topic": "searching/kth-of-two-sorted-arrays", "input": "third"}
+{"op": "array.new", "id": "a", "values": [7, 19, 26, 33, 48, 61]}
+{"op": "array.new", "id": "b", "values": [4, 12, 15, 37, 52, 66, 73]}
+{"op": "var", "name": "k", "value": 3}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 0, "hi": 5}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 0, "hi": 6}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 0}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 0}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "array.get", "id": "b", "i": 0}
+{"op": "note", "text": "4 < 7: b[0..0] are all among the smallest 2; discard them"}
+{"op": "array.mark", "id": "b", "i": 0, "state": "rejected"}
+{"op": "array.range", "id": "b", "name": "candidates", "lo": 1, "hi": 6}
+{"op": "var", "name": "k", "value": 2}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": 0}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": 1}
+{"op": "array.get", "id": "a", "i": 0}
+{"op": "array.get", "id": "b", "i": 1}
+{"op": "note", "text": "7 <= 12: a[0..0] are all among the smallest 1; discard them"}
+{"op": "array.mark", "id": "a", "i": 0, "state": "rejected"}
+{"op": "array.range", "id": "a", "name": "candidates", "lo": 1, "hi": 5}
+{"op": "var", "name": "k", "value": 1}
+{"op": "array.pointer", "id": "a", "name": "probe", "i": -1}
+{"op": "array.pointer", "id": "b", "name": "probe", "i": -1}
+{"op": "array.get", "id": "a", "i": 1}
+{"op": "array.get", "id": "b", "i": 1}
+{"op": "note", "text": "k is 1: the answer is the smaller of the two front values"}
+{"op": "array.mark", "id": "b", "i": 1, "state": "path"}
