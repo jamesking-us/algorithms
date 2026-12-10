@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/apriori",
+  "title": "Apriori association rules",
+  "module": "N",
+  "tier": 2,
+  "summary": "Count itemsets level by level, building candidates only from frequent ones and discarding any with an infrequent subset, then read off the association rules with high confidence.",
+  "complexity": {
+    "best": "O(n · m)",
+    "average": "O(Σ candidates · n · k)",
+    "worst": "O(2^m · n · m)",
+    "space": "O(candidates)"
+  },
+  "inputs": [
+    {
+      "id": "groceries",
+      "title": "Eight baskets, support 3: pairs, one triple and their rules"
+    },
+    {
+      "id": "low-bar",
+      "title": "Support 2: more survive, and the Apriori test prunes uncounted"
+    },
+    {
+      "id": "high-bar",
+      "title": "Support 5: only two items are frequent, and no rule survives"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/apriori.py",
+    "cpp": "impl/cpp/topics/machine_learning/apriori.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Apriori.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Apriori.java"
+  }
+}

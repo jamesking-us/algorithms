@@ -1,0 +1,240 @@
+{"trace": 1, "topic": "machine-learning/baum-welch", "input": "loaded-coin"}
+{"op": "var", "name": "observations", "value": "heads tails tails heads tails heads heads heads heads heads heads tails"}
+{"op": "grid.new", "id": "model", "rows": 2, "cols": 5, "walls": [], "values": [[0.5, 0.8, 0.2, 0.5, 0.5], [0.5, 0.2, 0.8, 0.6, 0.4]], "row_labels": ["Fair", "Loaded"], "col_labels": ["start", "to F", "to L", "shows heads", "shows tails"]}
+{"op": "grid.new", "id": "forward", "rows": 2, "cols": 12, "walls": [], "values": null, "row_labels": ["Fair", "Loaded"], "col_labels": ["h", "t", "t", "h", "t", "h", "h", "h", "h", "h", "h", "t"]}
+{"op": "grid.new", "id": "backward", "rows": 2, "cols": 12, "walls": [], "values": null, "row_labels": ["Fair", "Loaded"], "col_labels": ["h", "t", "t", "h", "t", "h", "h", "h", "h", "h", "h", "t"]}
+{"op": "grid.new", "id": "expected counts", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["Fair", "Loaded"], "col_labels": ["start", "to F", "to L", "shows heads", "shows tails"]}
+{"op": "plot.new", "id": "training", "series": ["log-likelihood"], "x_label": "round", "y_label": "log P(observations)"}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 0, "value": 0.25}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 0, "value": 0.3}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 1, "value": 0.13}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 1, "value": 0.11599999999999999}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 2, "value": 0.0636}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 2, "value": 0.04752}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 3, "value": 0.030192000000000004}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 3, "value": 0.0304416}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 4, "value": 0.015120960000000003}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 4, "value": 0.012156672000000002}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 5, "value": 0.0072640512000000015}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 5, "value": 0.007649717760000001}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 6, "value": 0.003670592256000001}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 6, "value": 0.0045435506688}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 7, "value": 0.0019225919692800006}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 7, "value": 0.002621375391744}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 8, "value": 0.0010311743268864003}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 8, "value": 0.0014889712243507203}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 9, "value": 0.0005613668531896321}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 9, "value": 0.0008384471069147137}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 10, "value": 0.0003083914519673242}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 10, "value": 0.00046981863370181844}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 11, "value": 0.00017033844415711156}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 11, "value": 0.00017501327894196787}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 0, "y": -7.970947173013393}
+{"op": "var", "name": "log-likelihood", "value": -7.970947173013393}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 11, "value": 1.0}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 11, "value": 1.0}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 10, "value": 0.48000000000000004}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 10, "value": 0.42000000000000004}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 9, "value": 0.24240000000000003}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 9, "value": 0.24960000000000002}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 8, "value": 0.12691200000000002}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 8, "value": 0.144048}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 7, "value": 0.06805056000000001}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 7, "value": 0.08183424}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 6, "value": 0.037040332800000006}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 6, "value": 0.0460854912}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 5, "value": 0.020346392064000005}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 5, "value": 0.025825069056000002}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 4, "value": 0.011237565112320002}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 4, "value": 0.014430672353280001}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 3, "value": 0.005649479833190401}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 3, "value": 0.005741571664281602}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 2, "value": 0.0029487805329899528}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 2, "value": 0.0033209023821742087}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 1, "value": 0.001445184403769918}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 1, "value": 0.0013575668155947423}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 0, "value": 0.0006866791067555467}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 0, "value": 0.0005789398213673094}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 0, "value": 0.4970867819867098}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 0, "value": 0.5029132180132904}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 1, "value": 3.8703023420516933}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 2, "value": 1.1018469620500233}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 1, "value": 1.0979919573034767}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 2, "value": 4.929858738594806}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 3, "value": 3.393065864021177}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 4, "value": 2.072315217320703}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 3, "value": 4.606934135978824}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 4, "value": 1.927684782679296}
+{"op": "grid.set", "id": "model", "r": 0, "c": 0, "value": 0.4970867819867097}
+{"op": "grid.set", "id": "model", "r": 1, "c": 0, "value": 0.5029132180132903}
+{"op": "grid.set", "id": "model", "r": 0, "c": 1, "value": 0.778396243825368}
+{"op": "grid.set", "id": "model", "r": 0, "c": 2, "value": 0.22160375617463207}
+{"op": "grid.set", "id": "model", "r": 1, "c": 1, "value": 0.1821531442460274}
+{"op": "grid.set", "id": "model", "r": 1, "c": 2, "value": 0.8178468557539725}
+{"op": "grid.set", "id": "model", "r": 0, "c": 3, "value": 0.6208287790955099}
+{"op": "grid.set", "id": "model", "r": 0, "c": 4, "value": 0.3791712209044901}
+{"op": "grid.set", "id": "model", "r": 1, "c": 3, "value": 0.705004254008565}
+{"op": "grid.set", "id": "model", "r": 1, "c": 4, "value": 0.29499574599143497}
+{"op": "var", "name": "round", "value": 1}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 0, "value": 0.3086057799653249}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 0, "value": 0.35455595809650653}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 1, "value": 0.1155717910110634}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 1, "value": 0.10571487481361391}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 2, "value": 0.04141192232452955}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 2, "value": 0.03306009094019008}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 3, "value": 0.023750974772474356}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 3, "value": 0.0255318199790202}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 4, "value": 0.008773404320228783}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 4, "value": 0.007712493835999417}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 5, "value": 0.005111928981991552}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 5, "value": 0.005817595124320198}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 6, "value": 0.003128231780263875}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 6, "value": 0.00415298586284112}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 7, "value": 0.0019813646809521026}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 7, "value": 0.002883280109302603}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 8, "value": 0.0012835544136798637}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 8, "value": 0.0019720092953879596}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 9, "value": 0.0008432851579247948}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 9, "value": 0.0013375637380430906}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 10, "value": 0.0005587778365664303}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 10, "value": 0.0009029676550396726}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 11, "value": 0.0002272862131241736}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 11, "value": 0.00025437970656485393}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 1, "y": -7.638259796905682}
+{"op": "var", "name": "log-likelihood", "value": -7.638259796905682}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 11, "value": 1.0}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 11, "value": 1.0}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 10, "value": 0.3605176194859736}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 10, "value": 0.31032857341525055}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 9, "value": 0.2227035510174058}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 9, "value": 0.21970042409256374}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 8, "value": 0.14194581365667303}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 8, "value": 0.15186071625879913}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 7, "value": 0.09232086782740019}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 7, "value": 0.10361276099991154}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 6, "value": 0.06080171876295526}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 6, "value": 0.07018180662928852}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 5, "value": 0.04034709390314935}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 5, "value": 0.04734163088713853}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 4, "value": 0.02689402329597868}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 4, "value": 0.03185918650188638}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 3, "value": 0.010020352727238483}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 3, "value": 0.009543885827697373}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 2, "value": 0.006333399833922309}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 2, "value": 0.00663602704884716}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 1, "value": 0.0023030856277172257}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 1, "value": 0.0020384471837274223}
+{"op": "grid.set", "id": "backward", "r": 0, "c": 0, "value": 0.000813002959853943}
+{"op": "grid.set", "id": "backward", "r": 1, "c": 0, "value": 0.0006508662508115873}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 0, "value": 0.5208950899034497}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 0, "value": 0.47910491009654965}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 1, "value": 3.8648813774264954}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 2, "value": 1.1263672801773386}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 1, "value": 1.0773474129820133}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 2, "value": 4.931403929414149}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 3, "value": 3.4042521487238138}
+{"op": "grid.set", "id": "expected counts", "r": 0, "c": 4, "value": 2.058871731588145}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 3, "value": 4.595747851276184}
+{"op": "grid.set", "id": "expected counts", "r": 1, "c": 4, "value": 1.9411282684118536}
+{"op": "grid.set", "id": "model", "r": 0, "c": 0, "value": 0.52089508990345}
+{"op": "grid.set", "id": "model", "r": 1, "c": 0, "value": 0.47910491009655}
+{"op": "grid.set", "id": "model", "r": 0, "c": 1, "value": 0.7743315636135673}
+{"op": "grid.set", "id": "model", "r": 0, "c": 2, "value": 0.22566843638643272}
+{"op": "grid.set", "id": "model", "r": 1, "c": 1, "value": 0.17929638814981982}
+{"op": "grid.set", "id": "model", "r": 1, "c": 2, "value": 0.8207036118501801}
+{"op": "grid.set", "id": "model", "r": 0, "c": 3, "value": 0.6231328857454761}
+{"op": "grid.set", "id": "model", "r": 0, "c": 4, "value": 0.3768671142545239}
+{"op": "grid.set", "id": "model", "r": 1, "c": 3, "value": 0.7030495556485334}
+{"op": "grid.set", "id": "model", "r": 1, "c": 4, "value": 0.2969504443514666}
+{"op": "var", "name": "round", "value": 2}
+{"op": "note", "text": "Skipping ahead: from here on only the log-likelihood is shown"}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 2, "y": -7.6351248473430315}
+{"op": "var", "name": "log-likelihood", "value": -7.6351248473430315}
+{"op": "var", "name": "round", "value": 3}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 3, "y": -7.6324319403383365}
+{"op": "var", "name": "log-likelihood", "value": -7.6324319403383365}
+{"op": "var", "name": "round", "value": 4}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 4, "y": -7.629740051248248}
+{"op": "var", "name": "log-likelihood", "value": -7.629740051248248}
+{"op": "var", "name": "round", "value": 5}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 5, "y": -7.626735362955929}
+{"op": "var", "name": "log-likelihood", "value": -7.626735362955929}
+{"op": "var", "name": "round", "value": 6}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 6, "y": -7.623157517881414}
+{"op": "var", "name": "log-likelihood", "value": -7.623157517881414}
+{"op": "var", "name": "round", "value": 7}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 7, "y": -7.618759921647702}
+{"op": "var", "name": "log-likelihood", "value": -7.618759921647702}
+{"op": "var", "name": "round", "value": 8}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 8, "y": -7.6132891095363835}
+{"op": "var", "name": "log-likelihood", "value": -7.6132891095363835}
+{"op": "var", "name": "round", "value": 9}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 9, "y": -7.6064787898445765}
+{"op": "var", "name": "log-likelihood", "value": -7.6064787898445765}
+{"op": "var", "name": "round", "value": 10}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 10, "y": -7.598060155697207}
+{"op": "var", "name": "log-likelihood", "value": -7.598060155697207}
+{"op": "var", "name": "round", "value": 11}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 11, "y": -7.587793942671314}
+{"op": "var", "name": "log-likelihood", "value": -7.587793942671314}
+{"op": "var", "name": "round", "value": 12}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 12, "y": -7.575530394943481}
+{"op": "var", "name": "log-likelihood", "value": -7.575530394943481}
+{"op": "var", "name": "round", "value": 13}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 13, "y": -7.561296733545409}
+{"op": "var", "name": "log-likelihood", "value": -7.561296733545409}
+{"op": "var", "name": "round", "value": 14}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 14, "y": -7.545392930851762}
+{"op": "var", "name": "log-likelihood", "value": -7.545392930851762}
+{"op": "var", "name": "round", "value": 15}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 15, "y": -7.5284476186833205}
+{"op": "var", "name": "log-likelihood", "value": -7.5284476186833205}
+{"op": "var", "name": "round", "value": 16}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 16, "y": -7.5113683432515215}
+{"op": "var", "name": "log-likelihood", "value": -7.5113683432515215}
+{"op": "var", "name": "round", "value": 17}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 17, "y": -7.495152664152864}
+{"op": "var", "name": "log-likelihood", "value": -7.495152664152864}
+{"op": "var", "name": "round", "value": 18}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 18, "y": -7.480619453855619}
+{"op": "var", "name": "log-likelihood", "value": -7.480619453855619}
+{"op": "var", "name": "round", "value": 19}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 19, "y": -7.468202647469472}
+{"op": "var", "name": "log-likelihood", "value": -7.468202647469472}
+{"op": "var", "name": "round", "value": 20}
+{"op": "grid.set", "id": "model", "r": 0, "c": 0, "value": 0.9793179442431302}
+{"op": "grid.set", "id": "model", "r": 0, "c": 1, "value": 0.7669381094032831}
+{"op": "grid.set", "id": "model", "r": 0, "c": 2, "value": 0.23306189059671686}
+{"op": "grid.set", "id": "model", "r": 0, "c": 3, "value": 0.5157953933984083}
+{"op": "grid.set", "id": "model", "r": 0, "c": 4, "value": 0.48420460660159176}
+{"op": "grid.set", "id": "model", "r": 1, "c": 0, "value": 0.02068205575686987}
+{"op": "grid.set", "id": "model", "r": 1, "c": 1, "value": 0.059415197527931375}
+{"op": "grid.set", "id": "model", "r": 1, "c": 2, "value": 0.9405848024720687}
+{"op": "grid.set", "id": "model", "r": 1, "c": 3, "value": 0.7730180635288793}
+{"op": "grid.set", "id": "model", "r": 1, "c": 4, "value": 0.22698193647112075}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 0, "value": 0.5051276843130058}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 0, "value": 0.015987602690971856}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 1, "value": 0.18804162294505372}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 1, "value": 0.030134963811349655}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 2, "value": 0.07069714657039328}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 2, "value": 0.016381246664707652}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 3, "value": 0.02846862058236109}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 3, "value": 0.024647497207569837}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 4, "value": 0.011281050231849948}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 4, "value": 0.006768150066442449}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 5, "value": 0.004670010620132306}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 5, "value": 0.006953453622044912}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 6, "value": 0.002060473614949273}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 6, "value": 0.00589713395990358}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 7, "value": 0.000995812700094891}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 7, "value": 0.004658958577692202}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 8, "value": 0.0005367055600261061}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 8, "value": 0.0035668843947266127}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 9, "value": 0.00032162271575578215}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 9, "value": 0.0026901359975573507}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 10, "value": 0.0002096706619672187}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 10, "value": 0.002013912293514384}
+{"op": "grid.set", "id": "forward", "r": 0, "c": 11, "value": 0.00013580071047740265}
+{"op": "grid.set", "id": "forward", "r": 1, "c": 11, "value": 0.00044105348941954206}
+{"op": "plot.add", "id": "training", "series": "log-likelihood", "x": 20, "y": -7.457921009873882}
+{"op": "var", "name": "log-likelihood", "value": -7.457921009873882}
