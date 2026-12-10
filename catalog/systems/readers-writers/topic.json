@@ -1,0 +1,33 @@
+{
+  "id": "systems/readers-writers",
+  "title": "Readers-writers lock",
+  "module": "O",
+  "tier": 2,
+  "summary": "A lock that many readers can hold together but a writer must hold alone; preferring readers can starve writers, and preferring writers can starve readers.",
+  "complexity": {
+    "best": "O(1) per request",
+    "average": "O(1) per request",
+    "worst": "unbounded wait (starvation)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "reader-preference",
+      "title": "Reader preference: overlapping readers keep W1 out for good"
+    },
+    {
+      "id": "writer-preference",
+      "title": "The same script with writer preference: W1 writes once R1 leaves, then the readers go in together"
+    },
+    {
+      "id": "writers-starve-readers",
+      "title": "Writer preference with a stream of writers: R1 never gets in"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/readers_writers.py",
+    "cpp": "impl/cpp/topics/systems/readers_writers.cpp",
+    "csharp": "impl/csharp/Topics/Systems/ReadersWriters.cs",
+    "java": "impl/java/src/main/java/topics/systems/ReadersWriters.java"
+  }
+}

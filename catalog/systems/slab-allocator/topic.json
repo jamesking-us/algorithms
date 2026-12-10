@@ -1,0 +1,33 @@
+{
+  "id": "systems/slab-allocator",
+  "title": "Slab allocator",
+  "module": "O",
+  "tier": 3,
+  "summary": "Allocate small objects from caches of fixed-size slots: each cache cuts whole pages into slabs, keeps them on full, partial and empty lists, serves from a partial slab first, and gives empty slabs' pages back only when reclaimed.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(slots per slab)",
+    "space": "O(pages)"
+  },
+  "inputs": [
+    {
+      "id": "partial-first",
+      "title": "Freed slots are reused: G fills the partial slab, H reuses an empty one, no new page"
+    },
+    {
+      "id": "reclaim",
+      "title": "Everything freed: the empty slabs keep their pages until a reclaim"
+    },
+    {
+      "id": "empty-slabs-hold-pages",
+      "title": "Two empty 64-byte slabs hold the pages the 32-byte cache needs, until a reclaim"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/slab_allocator.py",
+    "cpp": "impl/cpp/topics/systems/slab_allocator.cpp",
+    "csharp": "impl/csharp/Topics/Systems/SlabAllocator.cs",
+    "java": "impl/java/src/main/java/topics/systems/SlabAllocator.java"
+  }
+}

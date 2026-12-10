@@ -1,0 +1,244 @@
+{"trace": 1, "topic": "game-search/strips-planning", "input": "reverse-tower"}
+{"op": "legend", "state": "frontier", "name": "In the queue"}
+{"op": "legend", "state": "visited", "name": "Expanded"}
+{"op": "legend", "state": "active", "name": "Expanding"}
+{"op": "legend", "state": "path", "name": "Plan"}
+{"op": "grid.new", "id": "facts", "rows": 2, "cols": 16, "walls": [], "values": null, "row_labels": ["goal", "state"], "col_labels": ["on(A,B)", "on(A,C)", "on(B,A)", "on(B,C)", "on(C,A)", "on(C,B)", "ontable(A)", "ontable(B)", "ontable(C)", "clear(A)", "clear(B)", "clear(C)", "holding(A)", "holding(B)", "holding(C)", "handempty"]}
+{"op": "nodes.new", "id": "search", "layout": "tree"}
+{"op": "grid.text", "id": "facts", "r": 0, "c": 0, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 0, "c": 3, "text": "✓"}
+{"op": "nodes.add", "id": "search", "node": 0, "value": 0, "label": "ABC"}
+{"op": "nodes.pointer", "id": "search", "name": "start", "node": 0}
+{"op": "nodes.mark", "id": "search", "node": 0, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 0, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 2, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 5, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 6, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 11, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 15, "text": "✓"}
+{"op": "var", "name": "expanded", "value": 1}
+{"op": "nodes.add", "id": "search", "node": 1, "value": 1, "label": "AB (C)"}
+{"op": "nodes.link", "id": "search", "node": 0, "field": "unstack(C,B)", "to": 1}
+{"op": "nodes.mark", "id": "search", "node": 1, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 0, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 1, "state": "active"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 5, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 10, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 11, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 14, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 15, "value": null}
+{"op": "var", "name": "expanded", "value": 2}
+{"op": "nodes.add", "id": "search", "node": 2, "value": 2, "label": "AB C"}
+{"op": "nodes.link", "id": "search", "node": 1, "field": "putdown(C)", "to": 2}
+{"op": "nodes.mark", "id": "search", "node": 2, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 1, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 2, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 8, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 11, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 14, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 15, "text": "✓"}
+{"op": "var", "name": "expanded", "value": 3}
+{"op": "nodes.add", "id": "search", "node": 3, "value": 3, "label": "A C (B)"}
+{"op": "nodes.link", "id": "search", "node": 2, "field": "unstack(B,A)", "to": 3}
+{"op": "nodes.mark", "id": "search", "node": 3, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 2, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 3, "state": "active"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 2, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 9, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 10, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 13, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 15, "value": null}
+{"op": "var", "name": "expanded", "value": 4}
+{"op": "nodes.add", "id": "search", "node": 4, "value": 4, "label": "A B C"}
+{"op": "nodes.link", "id": "search", "node": 3, "field": "putdown(B)", "to": 4}
+{"op": "nodes.mark", "id": "search", "node": 4, "state": "frontier"}
+{"op": "nodes.add", "id": "search", "node": 5, "value": 5, "label": "A CB"}
+{"op": "nodes.link", "id": "search", "node": 3, "field": "stack(B,C)", "to": 5}
+{"op": "nodes.mark", "id": "search", "node": 5, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 3, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 4, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 7, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 10, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 13, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 15, "text": "✓"}
+{"op": "var", "name": "expanded", "value": 5}
+{"op": "nodes.add", "id": "search", "node": 6, "value": 6, "label": "B C (A)"}
+{"op": "nodes.link", "id": "search", "node": 4, "field": "pickup(A)", "to": 6}
+{"op": "nodes.mark", "id": "search", "node": 6, "state": "frontier"}
+{"op": "nodes.add", "id": "search", "node": 7, "value": 7, "label": "A B (C)"}
+{"op": "nodes.link", "id": "search", "node": 4, "field": "pickup(C)", "to": 7}
+{"op": "nodes.mark", "id": "search", "node": 7, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 4, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 5, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 3, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 7, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 11, "value": null}
+{"op": "var", "name": "expanded", "value": 6}
+{"op": "nodes.add", "id": "search", "node": 8, "value": 8, "label": "CB (A)"}
+{"op": "nodes.link", "id": "search", "node": 5, "field": "pickup(A)", "to": 8}
+{"op": "nodes.mark", "id": "search", "node": 8, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 5, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 6, "state": "active"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 3, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 6, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 7, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 9, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 11, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 12, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 15, "value": null}
+{"op": "var", "name": "expanded", "value": 7}
+{"op": "nodes.add", "id": "search", "node": 9, "value": 9, "label": "BA C"}
+{"op": "nodes.link", "id": "search", "node": 6, "field": "stack(A,B)", "to": 9}
+{"op": "nodes.mark", "id": "search", "node": 9, "state": "frontier"}
+{"op": "nodes.add", "id": "search", "node": 10, "value": 10, "label": "B CA"}
+{"op": "nodes.link", "id": "search", "node": 6, "field": "stack(A,C)", "to": 10}
+{"op": "nodes.mark", "id": "search", "node": 10, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 6, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 7, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 6, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 8, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 9, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 11, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 12, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 14, "text": "✓"}
+{"op": "var", "name": "expanded", "value": 8}
+{"op": "nodes.add", "id": "search", "node": 11, "value": 11, "label": "AC B"}
+{"op": "nodes.link", "id": "search", "node": 7, "field": "stack(C,A)", "to": 11}
+{"op": "nodes.mark", "id": "search", "node": 11, "state": "frontier"}
+{"op": "nodes.add", "id": "search", "node": 12, "value": 12, "label": "A BC"}
+{"op": "nodes.link", "id": "search", "node": 7, "field": "stack(C,B)", "to": 12}
+{"op": "nodes.mark", "id": "search", "node": 12, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 7, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 8, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 3, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 6, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 7, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 8, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 9, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 12, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 14, "value": null}
+{"op": "var", "name": "expanded", "value": 9}
+{"op": "nodes.add", "id": "search", "node": 13, "value": 13, "label": "CBA"}
+{"op": "nodes.link", "id": "search", "node": 8, "field": "stack(A,B)", "to": 13}
+{"op": "nodes.mark", "id": "search", "node": 13, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 8, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 9, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 0, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 3, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 7, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 9, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 10, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 11, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 12, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 15, "text": "✓"}
+{"op": "var", "name": "expanded", "value": 10}
+{"op": "nodes.add", "id": "search", "node": 14, "value": 14, "label": "BA (C)"}
+{"op": "nodes.link", "id": "search", "node": 9, "field": "pickup(C)", "to": 14}
+{"op": "nodes.mark", "id": "search", "node": 14, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 9, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 10, "state": "active"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 0, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 1, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 10, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 11, "value": null}
+{"op": "var", "name": "expanded", "value": 11}
+{"op": "nodes.add", "id": "search", "node": 15, "value": 15, "label": "CA (B)"}
+{"op": "nodes.link", "id": "search", "node": 10, "field": "pickup(B)", "to": 15}
+{"op": "nodes.mark", "id": "search", "node": 15, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 10, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 11, "state": "active"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 1, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 4, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 6, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 8, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 9, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 11, "text": "✓"}
+{"op": "var", "name": "expanded", "value": 12}
+{"op": "nodes.add", "id": "search", "node": 16, "value": 16, "label": "AC (B)"}
+{"op": "nodes.link", "id": "search", "node": 11, "field": "pickup(B)", "to": 16}
+{"op": "nodes.mark", "id": "search", "node": 16, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 11, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 12, "state": "active"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 4, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 5, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 9, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 10, "value": null}
+{"op": "var", "name": "expanded", "value": 13}
+{"op": "nodes.add", "id": "search", "node": 17, "value": 17, "label": "BC (A)"}
+{"op": "nodes.link", "id": "search", "node": 12, "field": "pickup(A)", "to": 17}
+{"op": "nodes.mark", "id": "search", "node": 17, "state": "frontier"}
+{"op": "nodes.mark", "id": "search", "node": 12, "state": "visited"}
+{"op": "nodes.mark", "id": "search", "node": 13, "state": "active"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 0, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 3, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 5, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 6, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 7, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 8, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 11, "value": null}
+{"op": "var", "name": "expanded", "value": 14}
+{"op": "nodes.mark", "id": "search", "node": 13, "state": "path"}
+{"op": "nodes.mark", "id": "search", "node": 8, "state": "path"}
+{"op": "nodes.mark", "id": "search", "node": 5, "state": "path"}
+{"op": "nodes.mark", "id": "search", "node": 3, "state": "path"}
+{"op": "nodes.mark", "id": "search", "node": 2, "state": "path"}
+{"op": "nodes.mark", "id": "search", "node": 1, "state": "path"}
+{"op": "nodes.mark", "id": "search", "node": 0, "state": "path"}
+{"op": "note", "text": "CBA satisfies the goal: a plan of 6 actions. Now carry it out"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 0, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 2, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 3, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 5, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 6, "text": "✓"}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 8, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 9, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 11, "text": "✓"}
+{"op": "var", "name": "action", "value": "unstack(C,B)"}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 5}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 11}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 15}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 5, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 11, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 15, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 14, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 10, "text": "✓"}
+{"op": "var", "name": "action", "value": "putdown(C)"}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 14}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 14, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 8, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 11, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 15, "text": "✓"}
+{"op": "var", "name": "action", "value": "unstack(B,A)"}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 2}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 10}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 15}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 2, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 10, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 15, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 13, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 9, "text": "✓"}
+{"op": "var", "name": "action", "value": "stack(B,C)"}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 13}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 11}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 13, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 11, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 3, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 10, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 15, "text": "✓"}
+{"op": "var", "name": "action", "value": "pickup(A)"}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 9}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 6}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 15}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 6, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 9, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 15, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 12, "text": "✓"}
+{"op": "var", "name": "action", "value": "stack(A,B)"}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 12}
+{"op": "grid.get", "id": "facts", "r": 1, "c": 10}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 12, "value": null}
+{"op": "grid.set", "id": "facts", "r": 1, "c": 10, "value": null}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 0, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 9, "text": "✓"}
+{"op": "grid.text", "id": "facts", "r": 1, "c": 15, "text": "✓"}
+{"op": "var", "name": "action", "value": null}

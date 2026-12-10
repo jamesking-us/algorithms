@@ -1,0 +1,101 @@
+{"trace": 1, "topic": "game-search/td-learning", "input": "rate-one"}
+{"op": "legend", "state": "active", "name": "Walker"}
+{"op": "graph.new", "id": "chain", "directed": false, "nodes": [{"label": "0", "x": 0.04, "y": 0.5}, {"label": "A", "x": 0.193, "y": 0.5}, {"label": "B", "x": 0.347, "y": 0.5}, {"label": "C", "x": 0.5, "y": 0.5}, {"label": "D", "x": 0.653, "y": 0.5}, {"label": "E", "x": 0.807, "y": 0.5}, {"label": "1", "x": 0.96, "y": 0.5}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1]]}
+{"op": "grid.new", "id": "values", "rows": 5, "cols": 2, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D", "E"], "col_labels": ["true", "α = 1.0"]}
+{"op": "plot.new", "id": "error", "series": ["α = 1.0"], "x_label": "episode", "y_label": "mean error"}
+{"op": "grid.set", "id": "values", "r": 0, "c": 0, "value": 0.16666666666666666}
+{"op": "grid.set", "id": "values", "r": 0, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 1, "value": 0.5}
+{"op": "grid.set", "id": "values", "r": 1, "c": 0, "value": 0.3333333333333333}
+{"op": "grid.set", "id": "values", "r": 1, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 2, "value": 0.5}
+{"op": "grid.set", "id": "values", "r": 2, "c": 0, "value": 0.5}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 3, "value": 0.5}
+{"op": "grid.set", "id": "values", "r": 3, "c": 0, "value": 0.6666666666666666}
+{"op": "grid.set", "id": "values", "r": 3, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 4, "value": 0.5}
+{"op": "grid.set", "id": "values", "r": 4, "c": 0, "value": 0.8333333333333334}
+{"op": "grid.set", "id": "values", "r": 4, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 5, "value": 0.5}
+{"op": "graph.label", "id": "chain", "u": 5, "v": 6, "text": "+1"}
+{"op": "var", "name": "episode", "value": 1}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "active"}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 3, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 5, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 3, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 4, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 5, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 6, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.5}
+{"op": "grid.set", "id": "values", "r": 4, "c": 1, "value": 1.0}
+{"op": "graph.value", "id": "chain", "node": 5, "value": 1.0}
+{"op": "graph.node", "id": "chain", "node": 6, "state": "idle"}
+{"op": "var", "name": "TD error, α = 1.0", "value": null}
+{"op": "plot.add", "id": "error", "series": "α = 1.0", "x": 1, "y": 0.16666666666666666}
+{"op": "note", "text": "Only E changed: with every estimate at 0.5 and no reward on the way, the TD error is 0 until the walk reaches an end"}
+{"op": "var", "name": "episode", "value": 2}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "active"}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 3, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 3, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 4, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 3, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 3, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 4, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 2, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 3, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 1, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 1, "c": 1, "value": 0.5}
+{"op": "graph.value", "id": "chain", "node": 2, "value": 0.5}
+{"op": "graph.node", "id": "chain", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "chain", "node": 0, "state": "active"}
+{"op": "var", "name": "TD error, α = 1.0", "value": -0.5}
+{"op": "grid.set", "id": "values", "r": 0, "c": 1, "value": 0.0}
+{"op": "graph.value", "id": "chain", "node": 1, "value": 0.0}
+{"op": "graph.node", "id": "chain", "node": 0, "state": "idle"}
+{"op": "var", "name": "TD error, α = 1.0", "value": null}
+{"op": "plot.add", "id": "error", "series": "α = 1.0", "x": 2, "y": 0.13333333333333333}
+{"op": "note", "text": "From here on the trace skips ahead, showing the estimates every 10 episodes"}
+{"op": "var", "name": "episode", "value": 10}
+{"op": "grid.set", "id": "values", "r": 1, "c": 1, "value": 0.0}
+{"op": "graph.value", "id": "chain", "node": 2, "value": 0.0}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 1.0}
+{"op": "graph.value", "id": "chain", "node": 3, "value": 1.0}
+{"op": "grid.set", "id": "values", "r": 3, "c": 1, "value": 1.0}
+{"op": "graph.value", "id": "chain", "node": 4, "value": 1.0}
+{"op": "plot.add", "id": "error", "series": "α = 1.0", "x": 10, "y": 0.3}
+{"op": "var", "name": "episode", "value": 20}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 0.0}
+{"op": "graph.value", "id": "chain", "node": 3, "value": 0.0}
+{"op": "plot.add", "id": "error", "series": "α = 1.0", "x": 20, "y": 0.3}
+{"op": "var", "name": "episode", "value": 30}
+{"op": "plot.add", "id": "error", "series": "α = 1.0", "x": 30, "y": 0.3}
+{"op": "var", "name": "episode", "value": 40}
+{"op": "plot.add", "id": "error", "series": "α = 1.0", "x": 40, "y": 0.3}
+{"op": "var", "name": "episode", "value": 50}
+{"op": "plot.add", "id": "error", "series": "α = 1.0", "x": 50, "y": 0.3}

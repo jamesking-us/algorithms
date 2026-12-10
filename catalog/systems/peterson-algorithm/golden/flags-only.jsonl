@@ -1,0 +1,55 @@
+{"trace": 1, "topic": "systems/peterson-algorithm", "input": "flags-only"}
+{"op": "legend", "state": "active", "name": "Next step"}
+{"op": "legend", "state": "path", "name": "In critical section"}
+{"op": "legend", "state": "done", "name": "Finished"}
+{"op": "grid.new", "id": "shared", "rows": 3, "cols": 1, "walls": [], "values": null, "row_labels": ["flag[0]", "flag[1]", "turn"], "col_labels": ["value"]}
+{"op": "grid.new", "id": "program", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["T0", "T1"], "col_labels": ["flag[me] = 1", "while flag[other]", "critical section", "flag[me] = 0"]}
+{"op": "plot.new", "id": "critical section", "series": ["threads inside"], "x_label": "step", "y_label": "threads"}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "shared", "r": 2, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 0, "state": "active"}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 0, "y": 0}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.get", "id": "shared", "r": 1, "c": 0}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "path"}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 2, "y": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 2, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 3, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 3, "y": 0}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.get", "id": "shared", "r": 0, "c": 0}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 2, "state": "path"}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 6, "y": 0}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 6, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 7, "y": 1}
+{"op": "plot.add", "id": "critical section", "series": "threads inside", "x": 7, "y": 0}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.set", "id": "shared", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 1, "state": "active"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.set", "id": "shared", "r": 1, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 1, "state": "active"}
+{"op": "note", "text": "Both flags are up and each thread waits for the other's to fall: they wait for ever"}
+{"op": "var", "name": "most inside at once", "value": 1}
