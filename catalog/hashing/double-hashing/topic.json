@@ -1,0 +1,37 @@
+{
+  "id": "hashing/double-hashing",
+  "title": "Double hashing",
+  "module": "B",
+  "tier": 2,
+  "summary": "Open addressing where each key steps through the table by its own amount, taken from a second hash, so keys that collide go separate ways.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "O(m)",
+    "space": "O(m)"
+  },
+  "inputs": [
+    {
+      "id": "add-and-find",
+      "title": "Add keys, then look some up"
+    },
+    {
+      "id": "colliding-keys",
+      "title": "Five keys with the same home take five different paths"
+    },
+    {
+      "id": "tombstone",
+      "title": "Remove leaves a tombstone; a later add reuses it"
+    },
+    {
+      "id": "full-table",
+      "title": "A full table: every bucket is probed once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/double_hashing.py",
+    "cpp": "impl/cpp/topics/hashing/double_hashing.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/DoubleHashing.cs",
+    "java": "impl/java/src/main/java/topics/hashing/DoubleHashing.java"
+  }
+}

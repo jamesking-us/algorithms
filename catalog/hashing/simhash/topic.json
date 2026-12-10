@@ -1,0 +1,37 @@
+{
+  "id": "hashing/simhash",
+  "title": "SimHash",
+  "module": "B",
+  "tier": 3,
+  "summary": "A fingerprint in which every feature of a document votes on every bit, so that similar documents get fingerprints that differ in few bits.",
+  "complexity": {
+    "best": "O(n × b) to build",
+    "average": "O(n × b) to build",
+    "worst": "O(n × b) to build",
+    "space": "b bits per document"
+  },
+  "inputs": [
+    {
+      "id": "near-duplicates",
+      "title": "Two documents one word apart"
+    },
+    {
+      "id": "unrelated",
+      "title": "Two unrelated documents"
+    },
+    {
+      "id": "three-documents",
+      "title": "Two near-duplicates and a stranger"
+    },
+    {
+      "id": "weights",
+      "title": "A repeated word outvotes the rest"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/simhash.py",
+    "cpp": "impl/cpp/topics/hashing/simhash.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/Simhash.cs",
+    "java": "impl/java/src/main/java/topics/hashing/Simhash.java"
+  }
+}

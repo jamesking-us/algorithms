@@ -1,0 +1,72 @@
+{"trace": 1, "topic": "linear/persistent-list", "input": "set-in-the-middle"}
+{"op": "nodes.new", "id": "versions", "layout": "tree"}
+{"op": "legend", "state": "frontier", "name": "New copy"}
+{"op": "legend", "state": "tree", "name": "Shared"}
+{"op": "nodes.add", "id": "versions", "node": 0, "value": 5, "label": null}
+{"op": "nodes.add", "id": "versions", "node": 1, "value": 4, "label": null}
+{"op": "nodes.link", "id": "versions", "node": 1, "field": "rest", "to": 0}
+{"op": "nodes.add", "id": "versions", "node": 2, "value": 3, "label": null}
+{"op": "nodes.link", "id": "versions", "node": 2, "field": "rest", "to": 1}
+{"op": "nodes.add", "id": "versions", "node": 3, "value": 2, "label": null}
+{"op": "nodes.link", "id": "versions", "node": 3, "field": "rest", "to": 2}
+{"op": "nodes.add", "id": "versions", "node": 4, "value": 1, "label": null}
+{"op": "nodes.link", "id": "versions", "node": 4, "field": "rest", "to": 3}
+{"op": "nodes.note", "id": "versions", "node": 4, "text": "v0"}
+{"op": "var", "name": "v0", "value": "1 2 3 4 5"}
+{"op": "note", "text": "Set position 2 of v0 to 9: copy the 2 nodes before it"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 4}
+{"op": "nodes.read", "id": "versions", "node": 4}
+{"op": "nodes.add", "id": "versions", "node": 5, "value": 1, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 5, "state": "frontier"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 3}
+{"op": "nodes.read", "id": "versions", "node": 3}
+{"op": "nodes.add", "id": "versions", "node": 6, "value": 2, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 6, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 5, "field": "rest", "to": 6}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 2}
+{"op": "nodes.add", "id": "versions", "node": 7, "value": 9, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 7, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 6, "field": "rest", "to": 7}
+{"op": "nodes.drop", "id": "versions", "name": "old"}
+{"op": "nodes.mark", "id": "versions", "node": 1, "state": "tree"}
+{"op": "nodes.link", "id": "versions", "node": 7, "field": "rest", "to": 1}
+{"op": "nodes.note", "id": "versions", "node": 5, "text": "v1"}
+{"op": "var", "name": "v1", "value": "1 2 9 4 5"}
+{"op": "note", "text": "Set position 0 of v1 to 7: no node before it, so nothing to copy"}
+{"op": "nodes.mark", "id": "versions", "node": 5, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 6, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 7, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 1, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 5}
+{"op": "nodes.add", "id": "versions", "node": 8, "value": 7, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 8, "state": "frontier"}
+{"op": "nodes.drop", "id": "versions", "name": "old"}
+{"op": "nodes.mark", "id": "versions", "node": 6, "state": "tree"}
+{"op": "nodes.link", "id": "versions", "node": 8, "field": "rest", "to": 6}
+{"op": "nodes.note", "id": "versions", "node": 8, "text": "v2"}
+{"op": "var", "name": "v2", "value": "7 2 9 4 5"}
+{"op": "nodes.mark", "id": "versions", "node": 8, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 6, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 4}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 3}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 2}
+{"op": "nodes.read", "id": "versions", "node": 2}
+{"op": "nodes.mark", "id": "versions", "node": 2, "state": "path"}
+{"op": "nodes.drop", "id": "versions", "name": "cur"}
+{"op": "note", "text": "Position 2 of v0 holds 3"}
+{"op": "nodes.mark", "id": "versions", "node": 2, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 5}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 6}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 7}
+{"op": "nodes.read", "id": "versions", "node": 7}
+{"op": "nodes.mark", "id": "versions", "node": 7, "state": "path"}
+{"op": "nodes.drop", "id": "versions", "name": "cur"}
+{"op": "note", "text": "Position 2 of v1 holds 9"}
+{"op": "nodes.mark", "id": "versions", "node": 7, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 8}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 6}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 7}
+{"op": "nodes.read", "id": "versions", "node": 7}
+{"op": "nodes.mark", "id": "versions", "node": 7, "state": "path"}
+{"op": "nodes.drop", "id": "versions", "name": "cur"}
+{"op": "note", "text": "Position 2 of v2 holds 9"}

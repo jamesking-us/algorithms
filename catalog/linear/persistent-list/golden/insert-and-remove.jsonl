@@ -1,0 +1,91 @@
+{"trace": 1, "topic": "linear/persistent-list", "input": "insert-and-remove"}
+{"op": "nodes.new", "id": "versions", "layout": "tree"}
+{"op": "legend", "state": "frontier", "name": "New copy"}
+{"op": "legend", "state": "tree", "name": "Shared"}
+{"op": "nodes.add", "id": "versions", "node": 0, "value": 40, "label": null}
+{"op": "nodes.add", "id": "versions", "node": 1, "value": 30, "label": null}
+{"op": "nodes.link", "id": "versions", "node": 1, "field": "rest", "to": 0}
+{"op": "nodes.add", "id": "versions", "node": 2, "value": 20, "label": null}
+{"op": "nodes.link", "id": "versions", "node": 2, "field": "rest", "to": 1}
+{"op": "nodes.add", "id": "versions", "node": 3, "value": 10, "label": null}
+{"op": "nodes.link", "id": "versions", "node": 3, "field": "rest", "to": 2}
+{"op": "nodes.note", "id": "versions", "node": 3, "text": "v0"}
+{"op": "var", "name": "v0", "value": "10 20 30 40"}
+{"op": "note", "text": "Insert 25 at position 2 of v0: copy the 2 nodes before it"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 3}
+{"op": "nodes.read", "id": "versions", "node": 3}
+{"op": "nodes.add", "id": "versions", "node": 4, "value": 10, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 4, "state": "frontier"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 2}
+{"op": "nodes.read", "id": "versions", "node": 2}
+{"op": "nodes.add", "id": "versions", "node": 5, "value": 20, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 5, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 4, "field": "rest", "to": 5}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 1}
+{"op": "nodes.add", "id": "versions", "node": 6, "value": 25, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 6, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 5, "field": "rest", "to": 6}
+{"op": "nodes.drop", "id": "versions", "name": "old"}
+{"op": "nodes.mark", "id": "versions", "node": 1, "state": "tree"}
+{"op": "nodes.link", "id": "versions", "node": 6, "field": "rest", "to": 1}
+{"op": "nodes.note", "id": "versions", "node": 4, "text": "v1"}
+{"op": "var", "name": "v1", "value": "10 20 25 30 40"}
+{"op": "note", "text": "Remove position 3 of v1: copy the 3 nodes before it"}
+{"op": "nodes.mark", "id": "versions", "node": 4, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 5, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 6, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 1, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 4}
+{"op": "nodes.read", "id": "versions", "node": 4}
+{"op": "nodes.add", "id": "versions", "node": 7, "value": 10, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 7, "state": "frontier"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 5}
+{"op": "nodes.read", "id": "versions", "node": 5}
+{"op": "nodes.add", "id": "versions", "node": 8, "value": 20, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 8, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 7, "field": "rest", "to": 8}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 6}
+{"op": "nodes.read", "id": "versions", "node": 6}
+{"op": "nodes.add", "id": "versions", "node": 9, "value": 25, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 9, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 8, "field": "rest", "to": 9}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 1}
+{"op": "nodes.drop", "id": "versions", "name": "old"}
+{"op": "nodes.mark", "id": "versions", "node": 0, "state": "tree"}
+{"op": "nodes.link", "id": "versions", "node": 9, "field": "rest", "to": 0}
+{"op": "nodes.note", "id": "versions", "node": 7, "text": "v2"}
+{"op": "var", "name": "v2", "value": "10 20 25 40"}
+{"op": "note", "text": "Remove position 3 of v0: copy the 3 nodes before it"}
+{"op": "nodes.mark", "id": "versions", "node": 7, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 8, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 9, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 0, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 3}
+{"op": "nodes.read", "id": "versions", "node": 3}
+{"op": "nodes.add", "id": "versions", "node": 10, "value": 10, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 10, "state": "frontier"}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 2}
+{"op": "nodes.read", "id": "versions", "node": 2}
+{"op": "nodes.add", "id": "versions", "node": 11, "value": 20, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 11, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 10, "field": "rest", "to": 11}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 1}
+{"op": "nodes.read", "id": "versions", "node": 1}
+{"op": "nodes.add", "id": "versions", "node": 12, "value": 30, "label": null}
+{"op": "nodes.mark", "id": "versions", "node": 12, "state": "frontier"}
+{"op": "nodes.link", "id": "versions", "node": 11, "field": "rest", "to": 12}
+{"op": "nodes.pointer", "id": "versions", "name": "old", "node": 0}
+{"op": "nodes.drop", "id": "versions", "name": "old"}
+{"op": "nodes.note", "id": "versions", "node": 10, "text": "v3"}
+{"op": "var", "name": "v3", "value": "10 20 30"}
+{"op": "nodes.mark", "id": "versions", "node": 10, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 11, "state": "idle"}
+{"op": "nodes.mark", "id": "versions", "node": 12, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 3}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 2}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 1}
+{"op": "nodes.pointer", "id": "versions", "name": "cur", "node": 0}
+{"op": "nodes.read", "id": "versions", "node": 0}
+{"op": "nodes.mark", "id": "versions", "node": 0, "state": "path"}
+{"op": "nodes.drop", "id": "versions", "name": "cur"}
+{"op": "note", "text": "Position 3 of v0 holds 40"}
