@@ -415,9 +415,9 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'plane.pair':
       return `Look at ${pointName(s as PlaneState, e.a)} and ${pointName(s as PlaneState, e.b)} together`;
     case 'plane.path':
-      return e.points.length === 0 ? `Remove the ${e.name}` : `Draw the ${e.name}`;
+      return e.points.length === 0 ? `Remove ${pathName(e.name)}` : `Draw ${pathName(e.name)}`;
     case 'plane.extend':
-      return `Extend the ${e.name} to ${position(e.x, e.y)}`;
+      return `Extend ${pathName(e.name)} to ${position(e.x, e.y)}`;
 
     case 'net.new': {
       const layers: number[] = e.layers;
@@ -479,4 +479,9 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     }
   }
   return e.op;
+}
+
+/** A path named like a label ("B3", "R1") takes no article; "the hull" and "the RK4 orbit" do. */
+export function pathName(name: string): string {
+  return /^\S+$/.test(name) && /^[A-Z]|\d/.test(name) ? name : `the ${name}`;
 }

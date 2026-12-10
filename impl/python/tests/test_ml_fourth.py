@@ -503,6 +503,9 @@ def test_softmax_regions_hold_exactly_the_places_their_class_wins(weights):
     for x in range(-5, 6):
         for y in range(-5, 6):
             k = smr.predict(weights, x, y)
+            z = sorted(smr.scores(weights, x, y))
+            if z[-1] - z[-2] < 1e-9:
+                continue  # a tie: the point is on a boundary, where a region may be only a line
             polygon = smr.region(plane, weights, k)
             assert polygon, (x, y)
             sides = [(bx - ax) * (y - ay) - (by - ay) * (x - ax)

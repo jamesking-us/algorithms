@@ -141,3 +141,13 @@ describe('chart vertical scale', () => {
     expect(verticalScale(96.2, 99.7)).toEqual({ yMin: 96, yMax: 100 });
   });
 });
+
+describe('path names in captions', () => {
+  it('take an article unless they read like a label', async () => {
+    const { pathName } = await import('../src/narrate');
+    expect(pathName('hull')).toBe('the hull');
+    expect(pathName('RK4 orbit')).toBe('the RK4 orbit');
+    expect(pathName('B3')).toBe('B3');
+    expect(pathName('R1')).toBe('R1');
+  });
+});
