@@ -1,0 +1,118 @@
+{"trace": 1, "topic": "systems/slab-allocator", "input": "empty-slabs-hold-pages"}
+{"op": "legend", "state": "frontier", "name": "Free slot"}
+{"op": "legend", "state": "done", "name": "In use"}
+{"op": "buckets.new", "id": "full slabs", "count": 2, "labels": ["32", "64"]}
+{"op": "buckets.new", "id": "partial slabs", "count": 2, "labels": ["32", "64"]}
+{"op": "buckets.new", "id": "empty slabs", "count": 2, "labels": ["32", "64"]}
+{"op": "grid.new", "id": "pages", "rows": 3, "cols": 5, "walls": [], "values": null, "row_labels": ["page 0", "page 1", "page 2"], "col_labels": ["size", "0", "1", "2", "3"]}
+{"op": "var", "name": "cache", "value": 64}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 1}
+{"op": "buckets.probe", "id": "empty slabs", "bucket": 1}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 0, "value": 64}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 2, "state": "frontier"}
+{"op": "buckets.put", "id": "empty slabs", "bucket": 1, "key": 0, "value": 0, "label": "p0"}
+{"op": "buckets.remove", "id": "empty slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "partial slabs", "bucket": 1, "key": 0, "value": 0, "label": "p0"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 1, "text": "A"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 1, "state": "done"}
+{"op": "buckets.value", "id": "partial slabs", "bucket": 1, "i": 0, "value": 1}
+{"op": "var", "name": "cache", "value": 64}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 1}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 2, "text": "B"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 2, "state": "done"}
+{"op": "buckets.remove", "id": "partial slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "full slabs", "bucket": 1, "key": 0, "value": 2, "label": "p0"}
+{"op": "var", "name": "cache", "value": 64}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 1}
+{"op": "buckets.probe", "id": "empty slabs", "bucket": 1}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 0, "value": 64}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 2, "state": "frontier"}
+{"op": "buckets.put", "id": "empty slabs", "bucket": 1, "key": 1, "value": 0, "label": "p1"}
+{"op": "buckets.remove", "id": "empty slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "partial slabs", "bucket": 1, "key": 1, "value": 0, "label": "p1"}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 1, "text": "C"}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 1, "state": "done"}
+{"op": "buckets.value", "id": "partial slabs", "bucket": 1, "i": 0, "value": 1}
+{"op": "var", "name": "cache", "value": 64}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 1}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 2, "text": "D"}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 2, "state": "done"}
+{"op": "buckets.remove", "id": "partial slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "full slabs", "bucket": 1, "key": 1, "value": 2, "label": "p1"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 1, "state": "frontier"}
+{"op": "buckets.remove", "id": "full slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "partial slabs", "bucket": 1, "key": 0, "value": 1, "label": "p0"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 2, "value": null}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 2, "state": "frontier"}
+{"op": "buckets.remove", "id": "partial slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "empty slabs", "bucket": 1, "key": 0, "value": 0, "label": "p0"}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 1, "state": "frontier"}
+{"op": "buckets.remove", "id": "full slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "partial slabs", "bucket": 1, "key": 1, "value": 1, "label": "p1"}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 2, "value": null}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 2, "state": "frontier"}
+{"op": "buckets.remove", "id": "partial slabs", "bucket": 1, "i": 0}
+{"op": "buckets.put", "id": "empty slabs", "bucket": 1, "key": 1, "value": 0, "label": "p1"}
+{"op": "var", "name": "cache", "value": 32}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 0}
+{"op": "buckets.probe", "id": "empty slabs", "bucket": 0}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 0, "value": 32}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 4, "state": "frontier"}
+{"op": "buckets.put", "id": "empty slabs", "bucket": 0, "key": 2, "value": 0, "label": "p2"}
+{"op": "buckets.remove", "id": "empty slabs", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "partial slabs", "bucket": 0, "key": 2, "value": 0, "label": "p2"}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 1, "text": "E"}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 1, "state": "done"}
+{"op": "buckets.value", "id": "partial slabs", "bucket": 0, "i": 0, "value": 1}
+{"op": "var", "name": "cache", "value": 32}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 0}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 2, "text": "F"}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 2, "state": "done"}
+{"op": "buckets.value", "id": "partial slabs", "bucket": 0, "i": 0, "value": 2}
+{"op": "var", "name": "cache", "value": 32}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 0}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 3, "text": "G"}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 3, "state": "done"}
+{"op": "buckets.value", "id": "partial slabs", "bucket": 0, "i": 0, "value": 3}
+{"op": "var", "name": "cache", "value": 32}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 0}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 4, "text": "H"}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 4, "state": "done"}
+{"op": "buckets.remove", "id": "partial slabs", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "full slabs", "bucket": 0, "key": 2, "value": 4, "label": "p2"}
+{"op": "var", "name": "cache", "value": 32}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 0}
+{"op": "buckets.probe", "id": "empty slabs", "bucket": 0}
+{"op": "note", "text": "Every page belongs to a slab and the 32-byte cache has no free slot: I fails"}
+{"op": "buckets.probe", "id": "empty slabs", "bucket": 0}
+{"op": "buckets.probe", "id": "empty slabs", "bucket": 1}
+{"op": "buckets.remove", "id": "empty slabs", "bucket": 1, "i": 0}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 0, "value": null}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 2, "state": "idle"}
+{"op": "buckets.remove", "id": "empty slabs", "bucket": 1, "i": 0}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 0, "value": null}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 2, "state": "idle"}
+{"op": "note", "text": "Reclaim: 2 empty slabs give their pages back"}
+{"op": "var", "name": "cache", "value": 32}
+{"op": "buckets.probe", "id": "partial slabs", "bucket": 0}
+{"op": "buckets.probe", "id": "empty slabs", "bucket": 0}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 0, "value": 32}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 4, "state": "frontier"}
+{"op": "buckets.put", "id": "empty slabs", "bucket": 0, "key": 0, "value": 0, "label": "p0"}
+{"op": "buckets.remove", "id": "empty slabs", "bucket": 0, "i": 0}
+{"op": "buckets.put", "id": "partial slabs", "bucket": 0, "key": 0, "value": 0, "label": "p0"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 1, "text": "I"}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 1, "state": "done"}
+{"op": "buckets.value", "id": "partial slabs", "bucket": 0, "i": 0, "value": 1}

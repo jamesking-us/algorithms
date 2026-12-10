@@ -1,0 +1,33 @@
+{
+  "id": "game-search/strips-planning",
+  "title": "STRIPS planning",
+  "module": "M",
+  "tier": 3,
+  "summary": "Plan in the blocks world: states are sets of facts, actions have preconditions, add lists and delete lists, and a breadth-first search forward from the start finds a shortest plan that makes every goal fact true.",
+  "complexity": {
+    "best": "O(b^d)",
+    "average": "O(b^d)",
+    "worst": "O(2^F) states",
+    "space": "O(b^d)"
+  },
+  "inputs": [
+    {
+      "id": "sussman-anomaly",
+      "title": "The Sussman anomaly: C sits on A, and the goal is A on B on C"
+    },
+    {
+      "id": "reverse-tower",
+      "title": "Turn the tower A, B, C upside down"
+    },
+    {
+      "id": "partial-goal",
+      "title": "A goal of one fact, clear(A): the plan stops with B still in the hand"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/strips_planning.py",
+    "cpp": "impl/cpp/topics/game_search/strips_planning.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/StripsPlanning.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/StripsPlanning.java"
+  }
+}

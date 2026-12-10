@@ -1,0 +1,166 @@
+{"trace": 1, "topic": "systems/page-table-translation", "input": "sparse"}
+{"op": "text.new", "id": "virtual address", "text": "0000000000"}
+{"op": "text.range", "id": "virtual address", "name": "directory", "lo": 0, "hi": 1}
+{"op": "text.range", "id": "virtual address", "name": "table", "lo": 2, "hi": 4}
+{"op": "text.range", "id": "virtual address", "name": "offset", "lo": 5, "hi": 9}
+{"op": "grid.new", "id": "TLB", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["0", "1", "2", "3"], "col_labels": ["page", "frame", "last use"]}
+{"op": "grid.new", "id": "directory", "rows": 4, "cols": 1, "walls": [], "values": null, "row_labels": ["0", "1", "2", "3"], "col_labels": ["table in frame"]}
+{"op": "grid.new", "id": "page tables", "rows": 4, "cols": 8, "walls": [], "values": null, "row_labels": ["dir 0", "dir 1", "dir 2", "dir 3"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7"]}
+{"op": "grid.new", "id": "frames", "rows": 1, "cols": 12, "walls": [], "values": null, "row_labels": ["holds"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]}
+{"op": "text.new", "id": "physical address", "text": "000000000"}
+{"op": "text.range", "id": "physical address", "name": "frame", "lo": 0, "hi": 3}
+{"op": "text.range", "id": "physical address", "name": "offset", "lo": 4, "hi": 8}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 0, "text": "dir"}
+{"op": "var", "name": "access", "value": 1}
+{"op": "var", "name": "virtual page", "value": 0}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "0000000101"}
+{"op": "var", "name": "TLB misses", "value": 1}
+{"op": "grid.get", "id": "directory", "r": 0, "c": 0}
+{"op": "var", "name": "page faults", "value": 1}
+{"op": "note", "text": "Page fault: directory entry 0 is empty, so a frame is found for its page table"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 1, "text": "T0"}
+{"op": "grid.set", "id": "directory", "r": 0, "c": 0, "value": 1}
+{"op": "grid.get", "id": "page tables", "r": 0, "c": 0}
+{"op": "var", "name": "page faults", "value": 2}
+{"op": "note", "text": "Page fault: page 0 is not in memory, so a frame is found for it"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 2, "text": "p0"}
+{"op": "grid.set", "id": "page tables", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "TLB", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "TLB", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "TLB", "r": 0, "c": 2, "value": 1}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "001000101"}
+{"op": "var", "name": "access", "value": 2}
+{"op": "var", "name": "virtual page", "value": 9}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "0100101100"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "var", "name": "TLB misses", "value": 2}
+{"op": "grid.get", "id": "directory", "r": 1, "c": 0}
+{"op": "var", "name": "page faults", "value": 3}
+{"op": "note", "text": "Page fault: directory entry 1 is empty, so a frame is found for its page table"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 3, "text": "T1"}
+{"op": "grid.set", "id": "directory", "r": 1, "c": 0, "value": 3}
+{"op": "grid.get", "id": "page tables", "r": 1, "c": 1}
+{"op": "var", "name": "page faults", "value": 4}
+{"op": "note", "text": "Page fault: page 9 is not in memory, so a frame is found for it"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 4, "text": "p9"}
+{"op": "grid.set", "id": "page tables", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "TLB", "r": 1, "c": 0, "value": 9}
+{"op": "grid.set", "id": "TLB", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "TLB", "r": 1, "c": 2, "value": 2}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "010001100"}
+{"op": "var", "name": "access", "value": 3}
+{"op": "var", "name": "virtual page", "value": 18}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "1001011000"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 1, "c": 0}
+{"op": "var", "name": "TLB misses", "value": 3}
+{"op": "grid.get", "id": "directory", "r": 2, "c": 0}
+{"op": "var", "name": "page faults", "value": 5}
+{"op": "note", "text": "Page fault: directory entry 2 is empty, so a frame is found for its page table"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 5, "text": "T2"}
+{"op": "grid.set", "id": "directory", "r": 2, "c": 0, "value": 5}
+{"op": "grid.get", "id": "page tables", "r": 2, "c": 2}
+{"op": "var", "name": "page faults", "value": 6}
+{"op": "note", "text": "Page fault: page 18 is not in memory, so a frame is found for it"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 6, "text": "p18"}
+{"op": "grid.set", "id": "page tables", "r": 2, "c": 2, "value": 6}
+{"op": "grid.set", "id": "TLB", "r": 2, "c": 0, "value": 18}
+{"op": "grid.set", "id": "TLB", "r": 2, "c": 1, "value": 6}
+{"op": "grid.set", "id": "TLB", "r": 2, "c": 2, "value": 3}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "011011000"}
+{"op": "var", "name": "access", "value": 4}
+{"op": "var", "name": "virtual page", "value": 28}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "1110000100"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 1, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 2, "c": 0}
+{"op": "var", "name": "TLB misses", "value": 4}
+{"op": "grid.get", "id": "directory", "r": 3, "c": 0}
+{"op": "var", "name": "page faults", "value": 7}
+{"op": "note", "text": "Page fault: directory entry 3 is empty, so a frame is found for its page table"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 7, "text": "T3"}
+{"op": "grid.set", "id": "directory", "r": 3, "c": 0, "value": 7}
+{"op": "grid.get", "id": "page tables", "r": 3, "c": 4}
+{"op": "var", "name": "page faults", "value": 8}
+{"op": "note", "text": "Page fault: page 28 is not in memory, so a frame is found for it"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 8, "text": "p28"}
+{"op": "grid.set", "id": "page tables", "r": 3, "c": 4, "value": 8}
+{"op": "grid.set", "id": "TLB", "r": 3, "c": 0, "value": 28}
+{"op": "grid.set", "id": "TLB", "r": 3, "c": 1, "value": 8}
+{"op": "grid.set", "id": "TLB", "r": 3, "c": 2, "value": 4}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "100000100"}
+{"op": "var", "name": "access", "value": 5}
+{"op": "var", "name": "virtual page", "value": 0}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "0000001010"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 1}
+{"op": "grid.set", "id": "TLB", "r": 0, "c": 2, "value": 5}
+{"op": "var", "name": "TLB hits", "value": 1}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "001001010"}
+{"op": "var", "name": "access", "value": 6}
+{"op": "var", "name": "virtual page", "value": 9}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "0100110110"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 1, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 1, "c": 1}
+{"op": "grid.set", "id": "TLB", "r": 1, "c": 2, "value": 6}
+{"op": "var", "name": "TLB hits", "value": 2}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "010010110"}
+{"op": "var", "name": "access", "value": 7}
+{"op": "var", "name": "virtual page", "value": 31}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "1111101000"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 1, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 2, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 3, "c": 0}
+{"op": "var", "name": "TLB misses", "value": 5}
+{"op": "grid.get", "id": "directory", "r": 3, "c": 0}
+{"op": "grid.get", "id": "page tables", "r": 3, "c": 7}
+{"op": "var", "name": "page faults", "value": 9}
+{"op": "note", "text": "Page fault: page 31 is not in memory, so a frame is found for it"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 9, "text": "p31"}
+{"op": "grid.set", "id": "page tables", "r": 3, "c": 7, "value": 9}
+{"op": "grid.set", "id": "TLB", "r": 2, "c": 0, "value": 31}
+{"op": "grid.set", "id": "TLB", "r": 2, "c": 1, "value": 9}
+{"op": "grid.set", "id": "TLB", "r": 2, "c": 2, "value": 7}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "100101000"}
+{"op": "var", "name": "access", "value": 8}
+{"op": "var", "name": "virtual page", "value": 19}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "1001100010"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 1, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 2, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 3, "c": 0}
+{"op": "var", "name": "TLB misses", "value": 6}
+{"op": "grid.get", "id": "directory", "r": 2, "c": 0}
+{"op": "grid.get", "id": "page tables", "r": 2, "c": 3}
+{"op": "var", "name": "page faults", "value": 10}
+{"op": "note", "text": "Page fault: page 19 is not in memory, so a frame is found for it"}
+{"op": "grid.text", "id": "frames", "r": 0, "c": 10, "text": "p19"}
+{"op": "grid.set", "id": "page tables", "r": 2, "c": 3, "value": 10}
+{"op": "grid.set", "id": "TLB", "r": 3, "c": 0, "value": 19}
+{"op": "grid.set", "id": "TLB", "r": 3, "c": 1, "value": 10}
+{"op": "grid.set", "id": "TLB", "r": 3, "c": 2, "value": 8}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "101000010"}
+{"op": "var", "name": "access", "value": 9}
+{"op": "var", "name": "virtual page", "value": 0}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "0000001100"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 1}
+{"op": "grid.set", "id": "TLB", "r": 0, "c": 2, "value": 9}
+{"op": "var", "name": "TLB hits", "value": 3}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "001001100"}
+{"op": "var", "name": "access", "value": 10}
+{"op": "var", "name": "virtual page", "value": 28}
+{"op": "text.splice", "id": "virtual address", "i": 0, "count": 10, "text": "1110001001"}
+{"op": "grid.get", "id": "TLB", "r": 0, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 1, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 2, "c": 0}
+{"op": "grid.get", "id": "TLB", "r": 3, "c": 0}
+{"op": "var", "name": "TLB misses", "value": 7}
+{"op": "grid.get", "id": "directory", "r": 3, "c": 0}
+{"op": "grid.get", "id": "page tables", "r": 3, "c": 4}
+{"op": "grid.set", "id": "TLB", "r": 1, "c": 0, "value": 28}
+{"op": "grid.set", "id": "TLB", "r": 1, "c": 1, "value": 8}
+{"op": "grid.set", "id": "TLB", "r": 1, "c": 2, "value": 10}
+{"op": "text.splice", "id": "physical address", "i": 0, "count": 9, "text": "100001001"}

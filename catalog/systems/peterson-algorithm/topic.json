@@ -1,0 +1,37 @@
+{
+  "id": "systems/peterson-algorithm",
+  "title": "Peterson's algorithm",
+  "module": "O",
+  "tier": 2,
+  "summary": "Two threads share a lock built from two flags and a turn variable: each raises its flag, gives the turn away and waits while the other wants in and has the turn, so whoever gave the turn away last waits.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1)",
+    "worst": "unbounded wait per check",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "both-want-in",
+      "title": "Both threads raise their flags at once: T1 gives the turn away last, so T1 waits"
+    },
+    {
+      "id": "one-at-a-time",
+      "title": "T0 runs alone first and walks straight in: T1's flag is down"
+    },
+    {
+      "id": "turn-before-flag",
+      "title": "Turn given before the flag is raised: both threads end up inside"
+    },
+    {
+      "id": "flags-only",
+      "title": "Flags without a turn: both raise their flags and wait for each other for ever"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/peterson_algorithm.py",
+    "cpp": "impl/cpp/topics/systems/peterson_algorithm.cpp",
+    "csharp": "impl/csharp/Topics/Systems/PetersonAlgorithm.cs",
+    "java": "impl/java/src/main/java/topics/systems/PetersonAlgorithm.java"
+  }
+}

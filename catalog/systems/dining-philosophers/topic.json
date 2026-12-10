@@ -1,0 +1,37 @@
+{
+  "id": "systems/dining-philosophers",
+  "title": "Dining philosophers",
+  "module": "O",
+  "tier": 1,
+  "summary": "Five philosophers share five forks round a table and each needs two to eat: if all pick up their left fork first they can deadlock, and taking the lower-numbered fork first, or seating at most four at once, prevents it.",
+  "complexity": {
+    "best": "O(1) per step",
+    "average": "O(1) per step",
+    "worst": "deadlock (naive)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "naive-deadlock",
+      "title": "Left fork first: every philosopher ends up holding one fork, waiting for the next"
+    },
+    {
+      "id": "naive-lucky",
+      "title": "Left fork first, a luckier schedule: everyone eats, but nothing guaranteed it"
+    },
+    {
+      "id": "resource-ordering",
+      "title": "Lower-numbered fork first: P4 reaches for F0 before F4, so no cycle of waiting can form"
+    },
+    {
+      "id": "waiter",
+      "title": "A waiter seats at most four at once, so the circle of waiting can never close"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/dining_philosophers.py",
+    "cpp": "impl/cpp/topics/systems/dining_philosophers.cpp",
+    "csharp": "impl/csharp/Topics/Systems/DiningPhilosophers.cs",
+    "java": "impl/java/src/main/java/topics/systems/DiningPhilosophers.java"
+  }
+}

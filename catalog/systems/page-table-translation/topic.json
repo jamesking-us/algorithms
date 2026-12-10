@@ -1,0 +1,33 @@
+{
+  "id": "systems/page-table-translation",
+  "title": "Page tables and the TLB",
+  "module": "O",
+  "tier": 2,
+  "summary": "Translate virtual addresses to physical ones: split the address into directory index, table index and offset, look in the TLB first, and on a miss walk the two levels of page tables, taking a free frame on a page fault.",
+  "complexity": {
+    "best": "O(1) (TLB hit)",
+    "average": "O(1)",
+    "worst": "O(levels) memory reads, or a page fault",
+    "space": "O(pages in use)"
+  },
+  "inputs": [
+    {
+      "id": "locality",
+      "title": "Accesses that stay on three pages: after the first touch of each, the TLB answers"
+    },
+    {
+      "id": "sparse",
+      "title": "Addresses spread over the whole space: every directory entry needs its own page table"
+    },
+    {
+      "id": "tlb-thrash",
+      "title": "Five pages in turn through a four-entry TLB: every access misses, though no page faults"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/page_table_translation.py",
+    "cpp": "impl/cpp/topics/systems/page_table_translation.cpp",
+    "csharp": "impl/csharp/Topics/Systems/PageTableTranslation.cs",
+    "java": "impl/java/src/main/java/topics/systems/PageTableTranslation.java"
+  }
+}

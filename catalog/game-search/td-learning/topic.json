@@ -1,0 +1,37 @@
+{
+  "id": "game-search/td-learning",
+  "title": "TD(0) learning",
+  "module": "M",
+  "tier": 3,
+  "summary": "Learn how much each state of a random walk is worth from experience alone: after every step, move the state's estimate towards the reward plus the estimate of the next state.",
+  "complexity": {
+    "best": "O(1) per step",
+    "average": "O(1) per step",
+    "worst": "O(1) per step",
+    "space": "O(S)"
+  },
+  "inputs": [
+    {
+      "id": "classic",
+      "title": "Five states, learning rate 0.1: the estimates settle near 1/6, 2/6, ..., 5/6"
+    },
+    {
+      "id": "two-rates",
+      "title": "The same walks at rates 0.05 and 0.5: slow and steady against fast and noisy"
+    },
+    {
+      "id": "rate-one",
+      "title": "Learning rate 1: each estimate is just the last target, so it never settles"
+    },
+    {
+      "id": "long-chain",
+      "title": "Nine states: the reward takes longer to seep back from the right end"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/td_learning.py",
+    "cpp": "impl/cpp/topics/game_search/td_learning.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/TdLearning.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/TdLearning.java"
+  }
+}

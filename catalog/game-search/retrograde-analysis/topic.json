@@ -1,0 +1,33 @@
+{
+  "id": "game-search/retrograde-analysis",
+  "title": "Retrograde analysis",
+  "module": "M",
+  "tier": 3,
+  "summary": "Solve a game graph backwards from its end positions: a position with a move to a lost position is won, one whose every move leads to a won position is lost, and whatever is never labelled is a draw.",
+  "complexity": {
+    "best": "O(V + E)",
+    "average": "O(V + E)",
+    "worst": "O(V + E)",
+    "space": "O(V + E)"
+  },
+  "inputs": [
+    {
+      "id": "take-one-or-two",
+      "title": "Take one or two counters: heaps of 0, 3, 6 and 9 are lost"
+    },
+    {
+      "id": "cycle-resolved",
+      "title": "A cycle of moves A, B, C that is still won or lost, because C can end the game"
+    },
+    {
+      "id": "draws",
+      "title": "Two positions that can move back and forth for ever: four draws"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/retrograde_analysis.py",
+    "cpp": "impl/cpp/topics/game_search/retrograde_analysis.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/RetrogradeAnalysis.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/RetrogradeAnalysis.java"
+  }
+}
