@@ -1,0 +1,44 @@
+{"trace": 1, "topic": "mathematics/qr-decomposition", "input": "plane"}
+{"op": "legend", "state": "done", "name": "Orthonormal"}
+{"op": "grid.new", "id": "A", "rows": 2, "cols": 2, "walls": [], "values": [[3, 1], [4, 3]], "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "grid.new", "id": "Q", "rows": 2, "cols": 2, "walls": [], "values": [[3, 1], [4, 3]], "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "grid.new", "id": "R", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "grid.set", "id": "R", "r": 1, "c": 0, "value": 0.0}
+{"op": "plane.new", "id": "columns", "x_min": -1.5, "x_max": 4.5, "y_min": -0.5, "y_max": 4.5, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "columns", "name": "A column 1", "points": [[0.0, 0.0], [3.0, 4.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "columns", "name": "column 1", "points": [[0.0, 0.0], [3.0, 4.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "columns", "name": "A column 2", "points": [[0.0, 0.0], [1.0, 3.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "columns", "name": "column 2", "points": [[0.0, 0.0], [1.0, 3.0]], "closed": false, "state": "active"}
+{"op": "grid.get", "id": "Q", "r": 0, "c": 0}
+{"op": "grid.get", "id": "Q", "r": 1, "c": 0}
+{"op": "grid.set", "id": "R", "r": 0, "c": 0, "value": 5.0}
+{"op": "grid.get", "id": "Q", "r": 0, "c": 0}
+{"op": "grid.set", "id": "Q", "r": 0, "c": 0, "value": 0.6}
+{"op": "grid.get", "id": "Q", "r": 1, "c": 0}
+{"op": "grid.set", "id": "Q", "r": 1, "c": 0, "value": 0.8}
+{"op": "grid.mark", "id": "Q", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "Q", "r": 1, "c": 0, "state": "done"}
+{"op": "plane.path", "id": "columns", "name": "column 1", "points": [[0.0, 0.0], [0.6, 0.8]], "closed": false, "state": "done"}
+{"op": "grid.get", "id": "Q", "r": 0, "c": 1}
+{"op": "grid.get", "id": "Q", "r": 1, "c": 1}
+{"op": "grid.set", "id": "R", "r": 0, "c": 1, "value": 3.0000000000000004}
+{"op": "grid.set", "id": "Q", "r": 0, "c": 1, "value": -0.8000000000000003}
+{"op": "grid.set", "id": "Q", "r": 1, "c": 1, "value": 0.5999999999999996}
+{"op": "plane.path", "id": "columns", "name": "column 2", "points": [[0.0, 0.0], [-0.8000000000000003, 0.5999999999999996]], "closed": false, "state": "active"}
+{"op": "grid.get", "id": "Q", "r": 0, "c": 1}
+{"op": "grid.get", "id": "Q", "r": 1, "c": 1}
+{"op": "grid.set", "id": "R", "r": 1, "c": 1, "value": 1.0}
+{"op": "grid.get", "id": "Q", "r": 0, "c": 1}
+{"op": "grid.set", "id": "Q", "r": 0, "c": 1, "value": -0.8000000000000003}
+{"op": "grid.get", "id": "Q", "r": 1, "c": 1}
+{"op": "grid.set", "id": "Q", "r": 1, "c": 1, "value": 0.5999999999999996}
+{"op": "grid.mark", "id": "Q", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "Q", "r": 1, "c": 1, "state": "done"}
+{"op": "plane.path", "id": "columns", "name": "column 2", "points": [[0.0, 0.0], [-0.8000000000000003, 0.5999999999999996]], "closed": false, "state": "done"}
+{"op": "grid.new", "id": "QᵀQ", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["1", "2"], "col_labels": ["1", "2"]}
+{"op": "grid.set", "id": "QᵀQ", "r": 0, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "QᵀQ", "r": 0, "c": 1, "value": -3.885780586188048e-16}
+{"op": "grid.set", "id": "QᵀQ", "r": 1, "c": 0, "value": -3.885780586188048e-16}
+{"op": "grid.set", "id": "QᵀQ", "r": 1, "c": 1, "value": 1.0}
+{"op": "var", "name": "largest error in QᵀQ", "value": 3.885780586188048e-16}
+{"op": "note", "text": "QᵀQ is the identity: the columns of Q are orthonormal, and A = QR"}

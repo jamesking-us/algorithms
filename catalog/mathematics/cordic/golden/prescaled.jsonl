@@ -1,0 +1,164 @@
+{"trace": 1, "topic": "mathematics/cordic", "input": "prescaled"}
+{"op": "legend", "state": "active", "name": "Vector"}
+{"op": "legend", "state": "path", "name": "Result"}
+{"op": "var", "name": "angle", "value": 75}
+{"op": "plane.new", "id": "rotation", "x_min": -1.8, "x_max": 1.8, "y_min": -1.8, "y_max": 1.8, "x_label": "x", "y_label": "y"}
+{"op": "plane.path", "id": "rotation", "name": "unit circle", "points": [[1.0, 0.0], [0.9914448613738104, 0.13052619222005157], [0.9659258262890683, 0.25881904510252074], [0.9238795325112867, 0.3826834323650898], [0.8660254037844387, 0.49999999999999994], [0.7933533402912352, 0.6087614290087207], [0.7071067811865475, 0.7071067811865475], [0.6087614290087208, 0.793353340291235], [0.5000000000000001, 0.8660254037844386], [0.38268343236508984, 0.9238795325112867], [0.25881904510252074, 0.9659258262890683], [0.1305261922200517, 0.9914448613738104], [6.12323399538461e-17, 1.0], [-0.1305261922200516, 0.9914448613738104], [-0.25881904510252063, 0.9659258262890683], [-0.3826834323650895, 0.9238795325112868], [-0.4999999999999997, 0.8660254037844388], [-0.6087614290087207, 0.7933533402912352], [-0.7071067811865475, 0.7071067811865475], [-0.7933533402912349, 0.6087614290087209], [-0.8660254037844387, 0.49999999999999994], [-0.9238795325112867, 0.3826834323650899], [-0.9659258262890682, 0.258819045102521], [-0.9914448613738104, 0.130526192220052], [-1.0, 1.224646799076922e-16], [-0.9914448613738104, -0.13052619222005177], [-0.9659258262890683, -0.2588190451025208], [-0.9238795325112867, -0.38268343236508967], [-0.8660254037844388, -0.4999999999999997], [-0.7933533402912352, -0.6087614290087207], [-0.7071067811865479, -0.7071067811865471], [-0.6087614290087209, -0.7933533402912349], [-0.5000000000000004, -0.8660254037844384], [-0.3826834323650895, -0.9238795325112868], [-0.25881904510252063, -0.9659258262890683], [-0.13052619222005163, -0.9914448613738104], [-1.83697019874463e-16, -1.0], [0.13052619222005124, -0.9914448613738105], [0.2588190451025203, -0.9659258262890684], [0.38268343236508917, -0.923879532511287], [0.5, -0.8660254037844386], [0.6087614290087199, -0.7933533402912357], [0.7071067811865475, -0.7071067811865476], [0.7933533402912349, -0.6087614290087209], [0.8660254037844384, -0.5000000000000004], [0.9238795325112868, -0.38268343236508956], [0.9659258262890681, -0.2588190451025215], [0.9914448613738104, -0.13052619222005168]], "closed": true, "state": null}
+{"op": "plane.path", "id": "rotation", "name": "target", "points": [[0.0, 0.0], [0.3105828541230249, 1.159110991546882]], "closed": false, "state": null}
+{"op": "grid.new", "id": "steps", "rows": 16, "cols": 5, "walls": [], "values": null, "row_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"], "col_labels": ["atan 2^-i (°)", "d", "x", "y", "angle left (°)"]}
+{"op": "plot.new", "id": "angle", "series": ["angle left"], "x_label": "step", "y_label": "degrees"}
+{"op": "var", "name": "K", "value": 0.6072540283203125}
+{"op": "plane.add", "id": "rotation", "point": 0, "x": 0.6072540283203125, "y": 0.0, "label": "start", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.6072540283203125, 0.0]], "closed": false, "state": "active"}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 0, "y": 74.99962984175538}
+{"op": "grid.set", "id": "steps", "r": 0, "c": 0, "value": 45.00012761073873}
+{"op": "grid.set", "id": "steps", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "steps", "r": 0, "c": 2, "value": 0.6072540283203125}
+{"op": "grid.set", "id": "steps", "r": 0, "c": 3, "value": 0.6072540283203125}
+{"op": "grid.set", "id": "steps", "r": 0, "c": 4, "value": 29.999502231016645}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 1, "y": 29.999502231016645}
+{"op": "plane.mark", "id": "rotation", "points": [0], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 1, "x": 0.6072540283203125, "y": 0.6072540283203125, "label": "1", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.6072540283203125, 0.6072540283203125]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 1, "c": 0, "value": 26.565392399360952}
+{"op": "grid.set", "id": "steps", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "steps", "r": 1, "c": 2, "value": 0.3036346435546875}
+{"op": "grid.set", "id": "steps", "r": 1, "c": 3, "value": 0.9108734130859375}
+{"op": "grid.set", "id": "steps", "r": 1, "c": 4, "value": 3.434109831655691}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 2, "y": 3.434109831655691}
+{"op": "plane.mark", "id": "rotation", "points": [1], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 2, "x": 0.3036346435546875, "y": 0.9108734130859375, "label": "2", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.3036346435546875, 0.9108734130859375]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 2, "c": 0, "value": 14.036311951943004}
+{"op": "grid.set", "id": "steps", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "steps", "r": 2, "c": 2, "value": 0.075927734375}
+{"op": "grid.set", "id": "steps", "r": 2, "c": 3, "value": 0.9867706298828125}
+{"op": "grid.set", "id": "steps", "r": 2, "c": 4, "value": -10.602202120287313}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 3, "y": -10.602202120287313}
+{"op": "plane.mark", "id": "rotation", "points": [2], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 3, "x": 0.075927734375, "y": 0.9867706298828125, "label": "3", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.075927734375, 0.9867706298828125]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 3, "c": 0, "value": 7.125253342157301}
+{"op": "grid.set", "id": "steps", "r": 3, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 3, "c": 2, "value": 0.1992645263671875}
+{"op": "grid.set", "id": "steps", "r": 3, "c": 3, "value": 0.9772796630859375}
+{"op": "grid.set", "id": "steps", "r": 3, "c": 4, "value": -3.476948778130011}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 4, "y": -3.476948778130011}
+{"op": "plane.mark", "id": "rotation", "points": [3], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 4, "x": 0.1992645263671875, "y": 0.9772796630859375, "label": "4", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.1992645263671875, 0.9772796630859375]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 4, "c": 0, "value": 3.576614898498837}
+{"op": "grid.set", "id": "steps", "r": 4, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 4, "c": 2, "value": 0.2603302001953125}
+{"op": "grid.set", "id": "steps", "r": 4, "c": 3, "value": 0.9648284912109375}
+{"op": "grid.set", "id": "steps", "r": 4, "c": 4, "value": 0.09966612036882606}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 5, "y": 0.09966612036882606}
+{"op": "plane.mark", "id": "rotation", "points": [4], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 5, "x": 0.2603302001953125, "y": 0.9648284912109375, "label": "5", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2603302001953125, 0.9648284912109375]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 5, "c": 0, "value": 1.789618845570061}
+{"op": "grid.set", "id": "steps", "r": 5, "c": 1, "value": 1}
+{"op": "grid.set", "id": "steps", "r": 5, "c": 2, "value": 0.230194091796875}
+{"op": "grid.set", "id": "steps", "r": 5, "c": 3, "value": 0.97296142578125}
+{"op": "grid.set", "id": "steps", "r": 5, "c": 4, "value": -1.689952725201235}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 6, "y": -1.689952725201235}
+{"op": "plane.mark", "id": "rotation", "points": [5], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 6, "x": 0.230194091796875, "y": 0.97296142578125, "label": "6", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.230194091796875, 0.97296142578125]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 6, "c": 0, "value": 0.8952465548919113}
+{"op": "grid.set", "id": "steps", "r": 6, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 6, "c": 2, "value": 0.245391845703125}
+{"op": "grid.set", "id": "steps", "r": 6, "c": 3, "value": 0.9693756103515625}
+{"op": "grid.set", "id": "steps", "r": 6, "c": 4, "value": -0.7947061703093236}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 7, "y": -0.7947061703093236}
+{"op": "plane.mark", "id": "rotation", "points": [6], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 7, "x": 0.245391845703125, "y": 0.9693756103515625, "label": "7", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.245391845703125, 0.9693756103515625]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 7, "c": 0, "value": 0.44762327744595565}
+{"op": "grid.set", "id": "steps", "r": 7, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 7, "c": 2, "value": 0.252960205078125}
+{"op": "grid.set", "id": "steps", "r": 7, "c": 3, "value": 0.96746826171875}
+{"op": "grid.set", "id": "steps", "r": 7, "c": 4, "value": -0.34708289286336796}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 8, "y": -0.34708289286336796}
+{"op": "plane.mark", "id": "rotation", "points": [7], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 8, "x": 0.252960205078125, "y": 0.96746826171875, "label": "8", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.252960205078125, 0.96746826171875]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 8, "c": 0, "value": 0.22381163872297782}
+{"op": "grid.set", "id": "steps", "r": 8, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 8, "c": 2, "value": 0.2567291259765625}
+{"op": "grid.set", "id": "steps", "r": 8, "c": 3, "value": 0.96649169921875}
+{"op": "grid.set", "id": "steps", "r": 8, "c": 4, "value": -0.12327125414039013}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 9, "y": -0.12327125414039013}
+{"op": "plane.mark", "id": "rotation", "points": [8], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 9, "x": 0.2567291259765625, "y": 0.96649169921875, "label": "9", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2567291259765625, 0.96649169921875]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 9, "c": 0, "value": 0.11190581936148891}
+{"op": "grid.set", "id": "steps", "r": 9, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 9, "c": 2, "value": 0.25860595703125}
+{"op": "grid.set", "id": "steps", "r": 9, "c": 3, "value": 0.96600341796875}
+{"op": "grid.set", "id": "steps", "r": 9, "c": 4, "value": -0.011365434778901218}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 10, "y": -0.011365434778901218}
+{"op": "plane.mark", "id": "rotation", "points": [9], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 10, "x": 0.25860595703125, "y": 0.96600341796875, "label": "10", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.25860595703125, 0.96600341796875]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 10, "c": 0, "value": 0.055952909680744456}
+{"op": "grid.set", "id": "steps", "r": 10, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 10, "c": 2, "value": 0.2595367431640625}
+{"op": "grid.set", "id": "steps", "r": 10, "c": 3, "value": 0.96575927734375}
+{"op": "grid.set", "id": "steps", "r": 10, "c": 4, "value": 0.04458747490184324}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 11, "y": 0.04458747490184324}
+{"op": "plane.mark", "id": "rotation", "points": [10], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 11, "x": 0.2595367431640625, "y": 0.96575927734375, "label": "11", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2595367431640625, 0.96575927734375]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 11, "c": 0, "value": 0.027976454840372228}
+{"op": "grid.set", "id": "steps", "r": 11, "c": 1, "value": 1}
+{"op": "grid.set", "id": "steps", "r": 11, "c": 2, "value": 0.2590789794921875}
+{"op": "grid.set", "id": "steps", "r": 11, "c": 3, "value": 0.96588134765625}
+{"op": "grid.set", "id": "steps", "r": 11, "c": 4, "value": 0.01661102006147101}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 12, "y": 0.01661102006147101}
+{"op": "plane.mark", "id": "rotation", "points": [11], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 12, "x": 0.2590789794921875, "y": 0.96588134765625, "label": "12", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2590789794921875, 0.96588134765625]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 12, "c": 0, "value": 0.013988227420186114}
+{"op": "grid.set", "id": "steps", "r": 12, "c": 1, "value": 1}
+{"op": "grid.set", "id": "steps", "r": 12, "c": 2, "value": 0.25885009765625}
+{"op": "grid.set", "id": "steps", "r": 12, "c": 3, "value": 0.9659423828125}
+{"op": "grid.set", "id": "steps", "r": 12, "c": 4, "value": 0.0026227926412848964}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 13, "y": 0.0026227926412848964}
+{"op": "plane.mark", "id": "rotation", "points": [12], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 13, "x": 0.25885009765625, "y": 0.9659423828125, "label": "13", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.25885009765625, 0.9659423828125]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 13, "c": 0, "value": 0.006994113710093057}
+{"op": "grid.set", "id": "steps", "r": 13, "c": 1, "value": 1}
+{"op": "grid.set", "id": "steps", "r": 13, "c": 2, "value": 0.2587432861328125}
+{"op": "grid.set", "id": "steps", "r": 13, "c": 3, "value": 0.965972900390625}
+{"op": "grid.set", "id": "steps", "r": 13, "c": 4, "value": -0.004371321068808161}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 14, "y": -0.004371321068808161}
+{"op": "plane.mark", "id": "rotation", "points": [13], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 14, "x": 0.2587432861328125, "y": 0.965972900390625, "label": "14", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2587432861328125, 0.965972900390625]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 14, "c": 0, "value": 0.0034970568550465285}
+{"op": "grid.set", "id": "steps", "r": 14, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 14, "c": 2, "value": 0.2587890625}
+{"op": "grid.set", "id": "steps", "r": 14, "c": 3, "value": 0.9659576416015625}
+{"op": "grid.set", "id": "steps", "r": 14, "c": 4, "value": -0.0008742642137616321}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 15, "y": -0.0008742642137616321}
+{"op": "plane.mark", "id": "rotation", "points": [14], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 15, "x": 0.2587890625, "y": 0.9659576416015625, "label": "15", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2587890625, 0.9659576416015625]], "closed": false, "state": "active"}
+{"op": "grid.set", "id": "steps", "r": 15, "c": 0, "value": 0.0017485284275232642}
+{"op": "grid.set", "id": "steps", "r": 15, "c": 1, "value": -1}
+{"op": "grid.set", "id": "steps", "r": 15, "c": 2, "value": 0.2588043212890625}
+{"op": "grid.set", "id": "steps", "r": 15, "c": 3, "value": 0.9659576416015625}
+{"op": "grid.set", "id": "steps", "r": 15, "c": 4, "value": 0.0008742642137616321}
+{"op": "plot.add", "id": "angle", "series": "angle left", "x": 16, "y": 0.0008742642137616321}
+{"op": "plane.mark", "id": "rotation", "points": [15], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 16, "x": 0.2588043212890625, "y": 0.9659576416015625, "label": "16", "shape": "dot"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2588043212890625, 0.9659576416015625]], "closed": false, "state": "active"}
+{"op": "note", "text": "The vector started K long, so the stretch of the steps has brought it to the unit circle"}
+{"op": "plane.mark", "id": "rotation", "points": [16], "state": "visited"}
+{"op": "plane.add", "id": "rotation", "point": 17, "x": 0.2588043212890625, "y": 0.9659576416015625, "label": "cos, sin", "shape": "diamond"}
+{"op": "plane.mark", "id": "rotation", "points": [17], "state": "path"}
+{"op": "plane.path", "id": "rotation", "name": "vector", "points": [[0.0, 0.0], [0.2588043212890625, 0.9659576416015625]], "closed": false, "state": "path"}
+{"op": "var", "name": "cos", "value": 0.2588043212890625}
+{"op": "var", "name": "sin", "value": 0.9659576416015625}

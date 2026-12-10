@@ -1,0 +1,37 @@
+{
+  "id": "mathematics/cordic",
+  "title": "CORDIC",
+  "module": "J",
+  "tier": 3,
+  "summary": "Compute cos θ and sin θ with shifts and adds: turn the vector (1, 0) by ±atan(2^−i) at step i, whichever way reduces the angle left, then correct the length by the constant K.",
+  "complexity": {
+    "best": "O(b) for b bits",
+    "average": "O(b) for b bits",
+    "worst": "O(b) for b bits",
+    "space": "O(b) for the table"
+  },
+  "inputs": [
+    {
+      "id": "thirty-degrees",
+      "title": "30°, sixteen steps"
+    },
+    {
+      "id": "prescaled",
+      "title": "75°, starting from (K, 0) as hardware does"
+    },
+    {
+      "id": "quarter-turn-first",
+      "title": "150°: a quarter turn first"
+    },
+    {
+      "id": "few-steps",
+      "title": "−50°, only eight steps"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/cordic.py",
+    "cpp": "impl/cpp/topics/mathematics/cordic.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/Cordic.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/Cordic.java"
+  }
+}

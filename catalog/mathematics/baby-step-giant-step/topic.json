@@ -1,0 +1,37 @@
+{
+  "id": "mathematics/baby-step-giant-step",
+  "title": "Baby-step giant-step",
+  "module": "J",
+  "tier": 3,
+  "summary": "Solve a^x ≡ b (mod p) in about √p steps: store the baby steps a^j in a hash table, then take giant steps b·a^(−m·i) until one lands on a stored value.",
+  "complexity": {
+    "best": "O(√p)",
+    "average": "O(√p)",
+    "worst": "O(√p)",
+    "space": "O(√p)"
+  },
+  "inputs": [
+    {
+      "id": "meet",
+      "title": "2^x ≡ 59 (mod 101): the steps meet at x = 29"
+    },
+    {
+      "id": "first-giant-step",
+      "title": "2^x ≡ 7 (mod 101): b is itself a baby step"
+    },
+    {
+      "id": "last-giant-step",
+      "title": "2^x ≡ 51 (mod 101): the answer is near the end"
+    },
+    {
+      "id": "no-solution",
+      "title": "5^x ≡ 2 (mod 31): no solution, and repeats"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/baby_step_giant_step.py",
+    "cpp": "impl/cpp/topics/mathematics/baby_step_giant_step.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/BabyStepGiantStep.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/BabyStepGiantStep.java"
+  }
+}

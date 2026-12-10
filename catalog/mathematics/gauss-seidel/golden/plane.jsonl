@@ -1,0 +1,135 @@
+{"trace": 1, "topic": "mathematics/gauss-seidel", "input": "plane"}
+{"op": "grid.new", "id": "equations", "rows": 2, "cols": 3, "walls": [], "values": [[3, 1, 5], [1, 2, 5]], "row_labels": ["1", "2"], "col_labels": ["x1", "x2", "b"]}
+{"op": "grid.new", "id": "x", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["x1", "x2"], "col_labels": ["Jacobi", "Gauss-Seidel"]}
+{"op": "plot.new", "id": "residual", "series": ["Jacobi", "Gauss-Seidel"], "x_label": "sweep", "y_label": "largest residual"}
+{"op": "legend", "state": "frontier", "name": "Jacobi"}
+{"op": "legend", "state": "path", "name": "Gauss-Seidel"}
+{"op": "plane.new", "id": "iterates", "x_min": -0.5, "x_max": 2.5, "y_min": -0.5, "y_max": 3.0, "x_label": "x1", "y_label": "x2"}
+{"op": "plane.path", "id": "iterates", "name": "equation 1", "points": [[1.8333333333333333, -0.5], [0.6666666666666666, 3.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "iterates", "name": "equation 2", "points": [[-0.5, 2.75], [2.5, 1.25]], "closed": false, "state": null}
+{"op": "plane.path", "id": "iterates", "name": "Jacobi", "points": [[0.0, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "iterates", "name": "Gauss-Seidel", "points": [[0.0, 0.0]], "closed": false, "state": "path"}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "x", "r": 1, "c": 1, "value": 0.0}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 0, "y": 5.0}
+{"op": "plot.add", "id": "residual", "series": "Gauss-Seidel", "x": 0, "y": 5.0}
+{"op": "var", "name": "iteration", "value": 1}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 1.6666666666666667}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 2.5}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 1.6666666666666667, "y": 2.5}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 1, "y": 2.5}
+{"op": "grid.get", "id": "x", "r": 1, "c": 1}
+{"op": "grid.set", "id": "x", "r": 0, "c": 1, "value": 1.6666666666666667}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.6666666666666667, "y": 0.0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 1}
+{"op": "grid.set", "id": "x", "r": 1, "c": 1, "value": 1.6666666666666665}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.6666666666666667, "y": 1.6666666666666665}
+{"op": "plot.add", "id": "residual", "series": "Gauss-Seidel", "x": 1, "y": 1.6666666666666665}
+{"op": "var", "name": "iteration", "value": 2}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 0.8333333333333334}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 1.6666666666666665}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 0.8333333333333334, "y": 1.6666666666666665}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 2, "y": 0.8333333333333339}
+{"op": "grid.get", "id": "x", "r": 1, "c": 1}
+{"op": "grid.set", "id": "x", "r": 0, "c": 1, "value": 1.1111111111111112}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.1111111111111112, "y": 1.6666666666666665}
+{"op": "grid.get", "id": "x", "r": 0, "c": 1}
+{"op": "grid.set", "id": "x", "r": 1, "c": 1, "value": 1.9444444444444444}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.1111111111111112, "y": 1.9444444444444444}
+{"op": "plot.add", "id": "residual", "series": "Gauss-Seidel", "x": 2, "y": 0.2777777777777779}
+{"op": "var", "name": "iteration", "value": 3}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 1.1111111111111112}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 2.0833333333333335}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 1.1111111111111112, "y": 2.0833333333333335}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 3, "y": 0.41666666666666696}
+{"op": "grid.get", "id": "x", "r": 1, "c": 1}
+{"op": "grid.set", "id": "x", "r": 0, "c": 1, "value": 1.0185185185185184}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.0185185185185184, "y": 1.9444444444444444}
+{"op": "grid.get", "id": "x", "r": 0, "c": 1}
+{"op": "grid.set", "id": "x", "r": 1, "c": 1, "value": 1.990740740740741}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.0185185185185184, "y": 1.990740740740741}
+{"op": "plot.add", "id": "residual", "series": "Gauss-Seidel", "x": 3, "y": 0.04629629629629628}
+{"op": "var", "name": "iteration", "value": 4}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 0.9722222222222222}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 1.9444444444444444}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 0.9722222222222222, "y": 1.9444444444444444}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 4, "y": 0.13888888888888906}
+{"op": "grid.get", "id": "x", "r": 1, "c": 1}
+{"op": "grid.set", "id": "x", "r": 0, "c": 1, "value": 1.0030864197530864}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.0030864197530864, "y": 1.990740740740741}
+{"op": "grid.get", "id": "x", "r": 0, "c": 1}
+{"op": "grid.set", "id": "x", "r": 1, "c": 1, "value": 1.998456790123457}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.0030864197530864, "y": 1.998456790123457}
+{"op": "plot.add", "id": "residual", "series": "Gauss-Seidel", "x": 4, "y": 0.007716049382716417}
+{"op": "var", "name": "iteration", "value": 5}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 1.0185185185185184}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 2.013888888888889}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 1.0185185185185184, "y": 2.013888888888889}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 5, "y": 0.0694444444444442}
+{"op": "grid.get", "id": "x", "r": 1, "c": 1}
+{"op": "grid.set", "id": "x", "r": 0, "c": 1, "value": 1.000514403292181}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.000514403292181, "y": 1.998456790123457}
+{"op": "grid.get", "id": "x", "r": 0, "c": 1}
+{"op": "grid.set", "id": "x", "r": 1, "c": 1, "value": 1.9997427983539096}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.000514403292181, "y": 1.9997427983539096}
+{"op": "plot.add", "id": "residual", "series": "Gauss-Seidel", "x": 5, "y": 0.0012860082304531062}
+{"op": "var", "name": "iteration", "value": 6}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 0.9953703703703703}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 1.990740740740741}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 0.9953703703703703, "y": 1.990740740740741}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 6, "y": 0.023148148148147918}
+{"op": "grid.get", "id": "x", "r": 1, "c": 1}
+{"op": "grid.set", "id": "x", "r": 0, "c": 1, "value": 1.0000857338820301}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.0000857338820301, "y": 1.9997427983539096}
+{"op": "grid.get", "id": "x", "r": 0, "c": 1}
+{"op": "grid.set", "id": "x", "r": 1, "c": 1, "value": 1.999957133058985}
+{"op": "plane.extend", "id": "iterates", "name": "Gauss-Seidel", "x": 1.0000857338820301, "y": 1.999957133058985}
+{"op": "plot.add", "id": "residual", "series": "Gauss-Seidel", "x": 6, "y": 0.00021433470507536967}
+{"op": "grid.mark", "id": "x", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "x", "r": 1, "c": 1, "state": "done"}
+{"op": "note", "text": "Gauss-Seidel satisfies every equation to within the tolerance after 6 sweeps"}
+{"op": "var", "name": "iteration", "value": 7}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 1.0030864197530864}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 2.002314814814815}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 1.0030864197530864, "y": 2.002314814814815}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 7, "y": 0.011574074074074403}
+{"op": "var", "name": "iteration", "value": 8}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 0.9992283950617283}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 1.998456790123457}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 0.9992283950617283, "y": 1.998456790123457}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 8, "y": 0.0038580246913579863}
+{"op": "var", "name": "iteration", "value": 9}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 1.000514403292181}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 2.0003858024691357}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 1.000514403292181, "y": 2.0003858024691357}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 9, "y": 0.0019290123456792152}
+{"op": "var", "name": "iteration", "value": 10}
+{"op": "grid.get", "id": "x", "r": 1, "c": 0}
+{"op": "grid.get", "id": "x", "r": 0, "c": 0}
+{"op": "grid.set", "id": "x", "r": 0, "c": 0, "value": 0.9998713991769548}
+{"op": "grid.set", "id": "x", "r": 1, "c": 0, "value": 1.9997427983539096}
+{"op": "plane.extend", "id": "iterates", "name": "Jacobi", "x": 0.9998713991769548, "y": 1.9997427983539096}
+{"op": "plot.add", "id": "residual", "series": "Jacobi", "x": 10, "y": 0.000643004115226109}
+{"op": "grid.mark", "id": "x", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "x", "r": 1, "c": 0, "state": "done"}
+{"op": "note", "text": "Jacobi satisfies every equation to within the tolerance after 10 sweeps"}
