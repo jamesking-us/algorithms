@@ -1,0 +1,41 @@
+{"trace": 1, "topic": "recursion/word-search", "input": "abcced"}
+{"op": "legend", "state": "path", "name": "On the path"}
+{"op": "text.new", "id": "row 0", "text": "ABCE"}
+{"op": "text.new", "id": "row 1", "text": "SFCS"}
+{"op": "text.new", "id": "row 2", "text": "ADEE"}
+{"op": "text.align", "id": "row 1", "under": "row 0", "offset": 0}
+{"op": "text.align", "id": "row 2", "under": "row 0", "offset": 0}
+{"op": "text.new", "id": "word", "text": "ABCCED"}
+{"op": "text.compare", "id": "row 0", "i": 0, "other": "word", "j": 0}
+{"op": "call", "name": "search", "args": {"row": 0, "col": 0, "i": 0}}
+{"op": "text.mark", "id": "row 0", "i": 0, "state": "path"}
+{"op": "text.mark", "id": "word", "i": 0, "state": "path"}
+{"op": "text.compare", "id": "row 0", "i": 1, "other": "word", "j": 1}
+{"op": "call", "name": "search", "args": {"row": 0, "col": 1, "i": 1}}
+{"op": "text.mark", "id": "row 0", "i": 1, "state": "path"}
+{"op": "text.mark", "id": "word", "i": 1, "state": "path"}
+{"op": "text.compare", "id": "row 0", "i": 2, "other": "word", "j": 2}
+{"op": "call", "name": "search", "args": {"row": 0, "col": 2, "i": 2}}
+{"op": "text.mark", "id": "row 0", "i": 2, "state": "path"}
+{"op": "text.mark", "id": "word", "i": 2, "state": "path"}
+{"op": "text.compare", "id": "row 0", "i": 3, "other": "word", "j": 3}
+{"op": "text.compare", "id": "row 1", "i": 2, "other": "word", "j": 3}
+{"op": "call", "name": "search", "args": {"row": 1, "col": 2, "i": 3}}
+{"op": "text.mark", "id": "row 1", "i": 2, "state": "path"}
+{"op": "text.mark", "id": "word", "i": 3, "state": "path"}
+{"op": "text.compare", "id": "row 1", "i": 3, "other": "word", "j": 4}
+{"op": "text.compare", "id": "row 2", "i": 2, "other": "word", "j": 4}
+{"op": "call", "name": "search", "args": {"row": 2, "col": 2, "i": 4}}
+{"op": "text.mark", "id": "row 2", "i": 2, "state": "path"}
+{"op": "text.mark", "id": "word", "i": 4, "state": "path"}
+{"op": "text.compare", "id": "row 2", "i": 3, "other": "word", "j": 5}
+{"op": "text.compare", "id": "row 2", "i": 1, "other": "word", "j": 5}
+{"op": "call", "name": "search", "args": {"row": 2, "col": 1, "i": 5}}
+{"op": "text.mark", "id": "row 2", "i": 1, "state": "path"}
+{"op": "text.mark", "id": "word", "i": 5, "state": "path"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}
+{"op": "return"}

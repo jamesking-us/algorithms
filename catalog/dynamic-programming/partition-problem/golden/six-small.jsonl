@@ -1,0 +1,125 @@
+{"trace": 1, "topic": "dynamic-programming/partition-problem", "input": "six-small"}
+{"op": "array.new", "id": "values", "values": [3, 1, 1, 2, 2, 1]}
+{"op": "seq.new", "id": "first group", "kind": "list", "of": null}
+{"op": "seq.new", "id": "second group", "kind": "list", "of": null}
+{"op": "array.get", "id": "values", "i": 0}
+{"op": "array.get", "id": "values", "i": 1}
+{"op": "array.get", "id": "values", "i": 2}
+{"op": "array.get", "id": "values", "i": 3}
+{"op": "array.get", "id": "values", "i": 4}
+{"op": "array.get", "id": "values", "i": 5}
+{"op": "var", "name": "total", "value": 10}
+{"op": "var", "name": "half", "value": 5}
+{"op": "grid.new", "id": "reach", "rows": 7, "cols": 6, "walls": [], "values": null, "row_labels": ["none", "3", "1", "1", "2", "2", "1"], "col_labels": ["0", "1", "2", "3", "4", "5"]}
+{"op": "grid.set", "id": "reach", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "reach", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "reach", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "reach", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "reach", "r": 0, "c": 4, "value": 0}
+{"op": "grid.set", "id": "reach", "r": 0, "c": 5, "value": 0}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 0}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 1, "c": 0, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 1, "c": 1, "value": 0}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 2}
+{"op": "grid.set", "id": "reach", "r": 1, "c": 2, "value": 0}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 3}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 1, "c": 3, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 4}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 1, "c": 4, "value": 0}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 5}
+{"op": "grid.get", "id": "reach", "r": 0, "c": 2}
+{"op": "grid.set", "id": "reach", "r": 1, "c": 5, "value": 0}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 1}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 2, "c": 0, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 1}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 2, "c": 1, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 2}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 2, "c": 2, "value": 0}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 3}
+{"op": "grid.set", "id": "reach", "r": 2, "c": 3, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 4}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 3}
+{"op": "grid.set", "id": "reach", "r": 2, "c": 4, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 5}
+{"op": "grid.get", "id": "reach", "r": 1, "c": 4}
+{"op": "grid.set", "id": "reach", "r": 2, "c": 5, "value": 0}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 2}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 3, "c": 0, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 3, "c": 1, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 2}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 3, "c": 2, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 3}
+{"op": "grid.set", "id": "reach", "r": 3, "c": 3, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 4}
+{"op": "grid.set", "id": "reach", "r": 3, "c": 4, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 5}
+{"op": "grid.get", "id": "reach", "r": 2, "c": 4}
+{"op": "grid.set", "id": "reach", "r": 3, "c": 5, "value": 1}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 3}
+{"op": "grid.get", "id": "reach", "r": 3, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 4, "c": 0, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 3, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 4, "c": 1, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 3, "c": 2}
+{"op": "grid.set", "id": "reach", "r": 4, "c": 2, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 3, "c": 3}
+{"op": "grid.set", "id": "reach", "r": 4, "c": 3, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 3, "c": 4}
+{"op": "grid.set", "id": "reach", "r": 4, "c": 4, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 3, "c": 5}
+{"op": "grid.set", "id": "reach", "r": 4, "c": 5, "value": 1}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 4}
+{"op": "grid.get", "id": "reach", "r": 4, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 5, "c": 0, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 4, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 5, "c": 1, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 4, "c": 2}
+{"op": "grid.set", "id": "reach", "r": 5, "c": 2, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 4, "c": 3}
+{"op": "grid.set", "id": "reach", "r": 5, "c": 3, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 4, "c": 4}
+{"op": "grid.set", "id": "reach", "r": 5, "c": 4, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 4, "c": 5}
+{"op": "grid.set", "id": "reach", "r": 5, "c": 5, "value": 1}
+{"op": "array.pointer", "id": "values", "name": "i", "i": 5}
+{"op": "grid.get", "id": "reach", "r": 5, "c": 0}
+{"op": "grid.set", "id": "reach", "r": 6, "c": 0, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 5, "c": 1}
+{"op": "grid.set", "id": "reach", "r": 6, "c": 1, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 5, "c": 2}
+{"op": "grid.set", "id": "reach", "r": 6, "c": 2, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 5, "c": 3}
+{"op": "grid.set", "id": "reach", "r": 6, "c": 3, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 5, "c": 4}
+{"op": "grid.set", "id": "reach", "r": 6, "c": 4, "value": 1}
+{"op": "grid.get", "id": "reach", "r": 5, "c": 5}
+{"op": "grid.set", "id": "reach", "r": 6, "c": 5, "value": 1}
+{"op": "array.pointer", "id": "values", "name": "i", "i": -1}
+{"op": "grid.mark", "id": "reach", "r": 6, "c": 5, "state": "visited"}
+{"op": "array.mark", "id": "values", "i": 5, "state": "visited"}
+{"op": "seq.push_back", "id": "second group", "value": 1}
+{"op": "grid.mark", "id": "reach", "r": 5, "c": 5, "state": "visited"}
+{"op": "array.mark", "id": "values", "i": 4, "state": "visited"}
+{"op": "seq.push_back", "id": "second group", "value": 2}
+{"op": "grid.mark", "id": "reach", "r": 4, "c": 5, "state": "visited"}
+{"op": "array.mark", "id": "values", "i": 3, "state": "visited"}
+{"op": "seq.push_back", "id": "second group", "value": 2}
+{"op": "grid.mark", "id": "reach", "r": 3, "c": 5, "state": "path"}
+{"op": "array.mark", "id": "values", "i": 2, "state": "path"}
+{"op": "seq.push_back", "id": "first group", "value": 1}
+{"op": "grid.mark", "id": "reach", "r": 2, "c": 4, "state": "path"}
+{"op": "array.mark", "id": "values", "i": 1, "state": "path"}
+{"op": "seq.push_back", "id": "first group", "value": 1}
+{"op": "grid.mark", "id": "reach", "r": 1, "c": 3, "state": "path"}
+{"op": "array.mark", "id": "values", "i": 0, "state": "path"}
+{"op": "seq.push_back", "id": "first group", "value": 3}
