@@ -126,3 +126,18 @@ describe('captions that start with a chosen name', () => {
     expect(captions[4].charAt(0)).toBe(captions[4].charAt(0).toUpperCase());
   });
 });
+
+describe('chart vertical scale', () => {
+  it('starts at zero for values that spread from near it', async () => {
+    const { verticalScale } = await import('../src/scenes/plot');
+    expect(verticalScale(0.4, 12)).toEqual({ yMin: 0, yMax: 12 });
+    expect(verticalScale(-2, 5)).toEqual({ yMin: -2, yMax: 5 });
+    expect(verticalScale(0, 0)).toEqual({ yMin: 0, yMax: 1 });
+  });
+
+  it('spans just values bunched far from zero, out to round numbers', async () => {
+    const { verticalScale } = await import('../src/scenes/plot');
+    expect(verticalScale(3, 3.142857)).toEqual({ yMin: 3, yMax: 3.2 });
+    expect(verticalScale(96.2, 99.7)).toEqual({ yMin: 96, yMax: 100 });
+  });
+});

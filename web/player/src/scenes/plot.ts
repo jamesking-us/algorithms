@@ -43,9 +43,7 @@ export class PlotView implements SceneView {
     this.box = {
       xMin: extent.xMin,
       xMax: extent.xMax > extent.xMin ? extent.xMax : extent.xMin + 1,
-      // Start the vertical scale at zero when the numbers allow, so heights compare honestly.
-      yMin: extent.yMin >= 0 ? 0 : extent.yMin,
-      yMax: extent.yMax > Math.min(0, extent.yMin) ? extent.yMax : extent.yMin + 1,
+      ...verticalScale(extent.yMin, extent.yMax),
     };
 
     const left = -WIDTH / 2;
@@ -170,4 +168,22 @@ export class PlotView implements SceneView {
     this.axes.material.dispose();
     this.sphere.dispose();
   }
+}
+
+/**
+ * The ends of a chart's vertical scale for values from `low` to `high`. It starts at zero when the
+ * numbers allow, so heights compare honestly; but values bunched far from zero (convergents near
+ * 3.14, say) would draw as a flat line, so then the scale spans just them, out to round numbers.
+ */
+export function verticalScale(low: number, high: number): { yMin: number; yMax: number } {
+  const span = high - low;
+  if (low > 0 && span > 0 && span < 0.25 * high) {
+    const step = 10 ** Math.floor(Math.log10(span));
+    const round = (value: number): number => parseFloat(value.toPrecision(12));
+    return { yMin: round(Math.floor(low / step) * step), yMax: round(Math.ceil(high / step) * step) };
+  }
+  return {
+    yMin: low >= 0 ? 0 : low,
+    yMax: high > Math.min(0, low) ? high : low + 1,
+  };
 }
