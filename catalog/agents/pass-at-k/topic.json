@@ -1,0 +1,33 @@
+{
+  "id": "agents/pass-at-k",
+  "title": "pass@k and pass^k",
+  "module": "R",
+  "tier": 1,
+  "summary": "Run every task of an eval several times and plot two curves against k: the share of tasks solved at least once in k attempts (pass@k), which climbs, and the share solved in all k (pass^k), which falls.",
+  "complexity": {
+    "best": "O(n · k)",
+    "average": "O(n · k)",
+    "worst": "O(n · k)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "consistent",
+      "title": "A consistent system: it solves the same half of the tasks every time, and both curves stay flat"
+    },
+    {
+      "id": "flaky",
+      "title": "A flaky system with the same one-attempt rate: pass@k climbs to all the tasks, pass^k falls to none"
+    },
+    {
+      "id": "easy-and-hard",
+      "title": "Easy and hard tasks mixed: the curves spread apart and settle on different shares"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/pass_at_k.py",
+    "cpp": "impl/cpp/topics/agents/pass_at_k.cpp",
+    "csharp": "impl/csharp/Topics/Agents/PassAtK.cs",
+    "java": "impl/java/src/main/java/topics/agents/PassAtK.java"
+  }
+}

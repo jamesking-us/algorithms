@@ -1,0 +1,33 @@
+{
+  "id": "agents/elo-rating",
+  "title": "Elo ratings from pairwise comparisons",
+  "module": "R",
+  "tier": 2,
+  "summary": "Rate models from pairwise comparisons: after each one, move both ratings by K times the gap between the result and what the ratings predicted.",
+  "complexity": {
+    "best": "O(1) per game",
+    "average": "O(g)",
+    "worst": "O(g)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "steady",
+      "title": "Four models, 30 comparisons, K = 16: the ratings drift apart in the order of the hidden strengths"
+    },
+    {
+      "id": "large-k",
+      "title": "The same comparisons with K = 64: the ratings react fast and never settle"
+    },
+    {
+      "id": "upset",
+      "title": "A leader built over eleven games loses to the weakest model once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/elo_rating.py",
+    "cpp": "impl/cpp/topics/agents/elo_rating.cpp",
+    "csharp": "impl/csharp/Topics/Agents/EloRating.cs",
+    "java": "impl/java/src/main/java/topics/agents/EloRating.java"
+  }
+}

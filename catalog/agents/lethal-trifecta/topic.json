@@ -1,0 +1,37 @@
+{
+  "id": "agents/lethal-trifecta",
+  "title": "Lethal trifecta check (taint tracking)",
+  "module": "R",
+  "tier": 2,
+  "summary": "Track three flags per context as tool calls run (holds private data, holds untrusted content, has sent data out), let taint flow with results and replies, and block the call that would give one context all three.",
+  "complexity": {
+    "best": "O(1) per call",
+    "average": "O(s)",
+    "worst": "O(s)",
+    "space": "O(c)"
+  },
+  "inputs": [
+    {
+      "id": "two-of-three",
+      "title": "Private data and a way out, but nothing untrusted: every call is allowed"
+    },
+    {
+      "id": "injection",
+      "title": "The agent reads its inbox, then a web page: the send that follows is blocked"
+    },
+    {
+      "id": "quarantined-reader",
+      "title": "A worker with no tools reads the page and its reply is held aside: the lead stays clean and may send"
+    },
+    {
+      "id": "leaky-worker",
+      "title": "The worker's reply goes straight into the lead's context: the taint crosses, and the send is blocked"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/lethal_trifecta.py",
+    "cpp": "impl/cpp/topics/agents/lethal_trifecta.cpp",
+    "csharp": "impl/csharp/Topics/Agents/LethalTrifecta.cs",
+    "java": "impl/java/src/main/java/topics/agents/LethalTrifecta.java"
+  }
+}

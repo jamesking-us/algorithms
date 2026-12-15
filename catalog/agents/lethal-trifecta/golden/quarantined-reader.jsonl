@@ -1,0 +1,59 @@
+{"trace": 1, "topic": "agents/lethal-trifecta", "input": "quarantined-reader"}
+{"op": "legend", "state": "done", "name": "Allowed"}
+{"op": "legend", "state": "rejected", "name": "Blocked"}
+{"op": "legend", "state": "target", "name": "Private data"}
+{"op": "legend", "state": "frontier", "name": "Untrusted content"}
+{"op": "legend", "state": "pivot", "name": "Private and untrusted"}
+{"op": "legend", "state": "tree", "name": "Sends out"}
+{"op": "legend", "state": "visited", "name": "No taint"}
+{"op": "graph.new", "id": "data flow", "directed": true, "nodes": [{"label": "lead", "x": 0.25, "y": 0.8}, {"label": "worker", "x": 0.5, "y": 0.8}, {"label": "held", "x": 0.75, "y": 0.8}, {"label": "1 inbox", "x": 0.125, "y": 0.2}, {"label": "2 web", "x": 0.25, "y": 0.2}, {"label": "3 send", "x": 0.375, "y": 0.2}, {"label": "4 reply", "x": 0.5, "y": 0.2}, {"label": "5 send", "x": 0.625, "y": 0.2}, {"label": "6 calendar", "x": 0.75, "y": 0.2}, {"label": "7 send", "x": 0.875, "y": 0.2}], "edges": [[3, 0, 1], [4, 1, 1], [1, 5, 1], [1, 6, 1], [6, 2, 1], [0, 7, 1], [8, 0, 1], [0, 9, 1]]}
+{"op": "grid.new", "id": "flags", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["lead", "worker", "held"], "col_labels": ["private data", "untrusted content", "sends out"]}
+{"op": "var", "name": "step", "value": "1: lead calls inbox"}
+{"op": "graph.node", "id": "data flow", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 3, "v": 0}
+{"op": "graph.edge", "id": "data flow", "u": 3, "v": 0, "state": "target"}
+{"op": "grid.text", "id": "flags", "r": 0, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "flags", "r": 0, "c": 0, "state": "target"}
+{"op": "graph.node", "id": "data flow", "node": 0, "state": "target"}
+{"op": "graph.node", "id": "data flow", "node": 3, "state": "done"}
+{"op": "var", "name": "step", "value": "2: lead calls web, result to worker"}
+{"op": "graph.node", "id": "data flow", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 4, "v": 1}
+{"op": "graph.edge", "id": "data flow", "u": 4, "v": 1, "state": "frontier"}
+{"op": "grid.text", "id": "flags", "r": 1, "c": 1, "text": "yes"}
+{"op": "grid.mark", "id": "flags", "r": 1, "c": 1, "state": "frontier"}
+{"op": "graph.node", "id": "data flow", "node": 1, "state": "frontier"}
+{"op": "note", "text": "worker now holds untrusted content: whatever it does next may be steered by instructions hidden in that content"}
+{"op": "graph.node", "id": "data flow", "node": 4, "state": "done"}
+{"op": "var", "name": "step", "value": "3: worker calls send"}
+{"op": "graph.node", "id": "data flow", "node": 5, "state": "active"}
+{"op": "graph.node", "id": "data flow", "node": 5, "state": "rejected"}
+{"op": "note", "text": "Step 3: worker has no tool named send, so the call is refused"}
+{"op": "var", "name": "step", "value": "4: worker replies to held"}
+{"op": "graph.node", "id": "data flow", "node": 6, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 1, "v": 6}
+{"op": "graph.inspect", "id": "data flow", "u": 6, "v": 2}
+{"op": "graph.edge", "id": "data flow", "u": 1, "v": 6, "state": "frontier"}
+{"op": "graph.edge", "id": "data flow", "u": 6, "v": 2, "state": "frontier"}
+{"op": "grid.text", "id": "flags", "r": 2, "c": 1, "text": "yes"}
+{"op": "grid.mark", "id": "flags", "r": 2, "c": 1, "state": "frontier"}
+{"op": "graph.node", "id": "data flow", "node": 2, "state": "frontier"}
+{"op": "graph.node", "id": "data flow", "node": 6, "state": "done"}
+{"op": "var", "name": "step", "value": "5: lead calls send"}
+{"op": "graph.node", "id": "data flow", "node": 7, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 0, "v": 7}
+{"op": "graph.edge", "id": "data flow", "u": 0, "v": 7, "state": "target"}
+{"op": "grid.text", "id": "flags", "r": 0, "c": 2, "text": "yes"}
+{"op": "grid.mark", "id": "flags", "r": 0, "c": 2, "state": "tree"}
+{"op": "graph.node", "id": "data flow", "node": 7, "state": "done"}
+{"op": "var", "name": "step", "value": "6: lead calls calendar"}
+{"op": "graph.node", "id": "data flow", "node": 8, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 8, "v": 0}
+{"op": "graph.edge", "id": "data flow", "u": 8, "v": 0, "state": "target"}
+{"op": "graph.node", "id": "data flow", "node": 8, "state": "done"}
+{"op": "var", "name": "step", "value": "7: lead calls send"}
+{"op": "graph.node", "id": "data flow", "node": 9, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 0, "v": 9}
+{"op": "graph.edge", "id": "data flow", "u": 0, "v": 9, "state": "target"}
+{"op": "graph.node", "id": "data flow", "node": 9, "state": "done"}
+{"op": "note", "text": "Steps stopped: 1 of 7. No context ever held all three"}

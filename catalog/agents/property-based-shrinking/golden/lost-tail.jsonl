@@ -1,0 +1,111 @@
+{"trace": 1, "topic": "agents/property-based-shrinking", "input": "lost-tail"}
+{"op": "legend", "state": "target", "name": "Fails: kept"}
+{"op": "legend", "state": "visited", "name": "Holds: discarded"}
+{"op": "legend", "state": "done", "name": "Smallest found"}
+{"op": "grid.new", "id": "candidates", "rows": 0, "cols": 6, "walls": [], "values": null, "row_labels": [], "col_labels": ["0", "1", "2", "3", "4", "holds?"]}
+{"op": "grid.add_row", "id": "candidates", "label": "test 1"}
+{"op": "grid.set", "id": "candidates", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "candidates", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "candidates", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "candidates", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "candidates", "r": 0, "c": 4, "value": 3}
+{"op": "grid.text", "id": "candidates", "r": 0, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 0, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "test 2"}
+{"op": "grid.set", "id": "candidates", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "candidates", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 1, "c": 2, "value": 3}
+{"op": "grid.set", "id": "candidates", "r": 1, "c": 3, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 1, "c": 4, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 1, "c": 5, "text": "no"}
+{"op": "grid.mark", "id": "candidates", "r": 1, "c": 5, "state": "target"}
+{"op": "var", "name": "smallest failing", "value": "[2, 0, 3, 0, 1]"}
+{"op": "note", "text": "Test 2 breaks the property with [2, 0, 3, 0, 1]. Now shrink it: keep any smaller list that still fails"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 1"}
+{"op": "grid.set", "id": "candidates", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "candidates", "r": 2, "c": 2, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 2, "c": 3, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 2, "c": 5, "text": "no"}
+{"op": "grid.mark", "id": "candidates", "r": 2, "c": 5, "state": "target"}
+{"op": "var", "name": "smallest failing", "value": "[0, 3, 0, 1]"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 2"}
+{"op": "grid.set", "id": "candidates", "r": 3, "c": 0, "value": 3}
+{"op": "grid.set", "id": "candidates", "r": 3, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 3, "c": 2, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 3, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 3, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 3"}
+{"op": "grid.set", "id": "candidates", "r": 4, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 4, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 4, "c": 2, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 4, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 4, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 4"}
+{"op": "grid.set", "id": "candidates", "r": 5, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 5, "c": 1, "value": 3}
+{"op": "grid.set", "id": "candidates", "r": 5, "c": 2, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 5, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 5, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 5"}
+{"op": "grid.set", "id": "candidates", "r": 6, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 6, "c": 1, "value": 3}
+{"op": "grid.set", "id": "candidates", "r": 6, "c": 2, "value": 0}
+{"op": "grid.text", "id": "candidates", "r": 6, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 6, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "halve 6"}
+{"op": "grid.set", "id": "candidates", "r": 7, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 7, "c": 1, "value": 1}
+{"op": "grid.set", "id": "candidates", "r": 7, "c": 2, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 7, "c": 3, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 7, "c": 5, "text": "no"}
+{"op": "grid.mark", "id": "candidates", "r": 7, "c": 5, "state": "target"}
+{"op": "var", "name": "smallest failing", "value": "[0, 1, 0, 1]"}
+{"op": "grid.add_row", "id": "candidates", "label": "halve 7"}
+{"op": "grid.set", "id": "candidates", "r": 8, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 8, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 8, "c": 2, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 8, "c": 3, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 8, "c": 5, "text": "no"}
+{"op": "grid.mark", "id": "candidates", "r": 8, "c": 5, "state": "target"}
+{"op": "var", "name": "smallest failing", "value": "[0, 0, 0, 1]"}
+{"op": "grid.add_row", "id": "candidates", "label": "halve 8"}
+{"op": "grid.set", "id": "candidates", "r": 9, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 9, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 9, "c": 2, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 9, "c": 3, "value": 0}
+{"op": "grid.text", "id": "candidates", "r": 9, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 9, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 9"}
+{"op": "grid.set", "id": "candidates", "r": 10, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 10, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 10, "c": 2, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 10, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 10, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 10"}
+{"op": "grid.set", "id": "candidates", "r": 11, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 11, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 11, "c": 2, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 11, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 11, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 11"}
+{"op": "grid.set", "id": "candidates", "r": 12, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 12, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 12, "c": 2, "value": 1}
+{"op": "grid.text", "id": "candidates", "r": 12, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 12, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "drop 12"}
+{"op": "grid.set", "id": "candidates", "r": 13, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 13, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 13, "c": 2, "value": 0}
+{"op": "grid.text", "id": "candidates", "r": 13, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 13, "c": 5, "state": "visited"}
+{"op": "grid.add_row", "id": "candidates", "label": "halve 13"}
+{"op": "grid.set", "id": "candidates", "r": 14, "c": 0, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 14, "c": 1, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 14, "c": 2, "value": 0}
+{"op": "grid.set", "id": "candidates", "r": 14, "c": 3, "value": 0}
+{"op": "grid.text", "id": "candidates", "r": 14, "c": 5, "text": "yes"}
+{"op": "grid.mark", "id": "candidates", "r": 14, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "candidates", "r": 8, "c": 5, "state": "done"}
+{"op": "note", "text": "No smaller variant of [0, 0, 0, 1] fails: it is the counterexample to report, after 15 lists tried"}

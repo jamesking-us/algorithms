@@ -1,0 +1,33 @@
+{
+  "id": "agents/trace-tree",
+  "title": "Traces and spans",
+  "module": "R",
+  "tier": 2,
+  "summary": "Assemble a flat list of span records into a tree, add up each span's time, self time and tokens bottom-up, and follow the longest child from the root to find where the time went.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n log n)",
+    "worst": "O(n²)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "agent-run",
+      "title": "A short agent run: three turns of model calls and tool calls, two tools overlapping"
+    },
+    {
+      "id": "slow-tool",
+      "title": "One slow tool call dominates: the slowest path leads to the test suite"
+    },
+    {
+      "id": "orphan",
+      "title": "The same run with one span record lost: its children are orphans, and its time shows up as turn 2's own"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/trace_tree.py",
+    "cpp": "impl/cpp/topics/agents/trace_tree.cpp",
+    "csharp": "impl/csharp/Topics/Agents/TraceTree.cs",
+    "java": "impl/java/src/main/java/topics/agents/TraceTree.java"
+  }
+}

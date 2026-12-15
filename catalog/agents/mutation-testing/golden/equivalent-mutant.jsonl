@@ -1,0 +1,55 @@
+{"trace": 1, "topic": "agents/mutation-testing", "input": "equivalent-mutant"}
+{"op": "legend", "state": "done", "name": "Killed"}
+{"op": "legend", "state": "rejected", "name": "Survived"}
+{"op": "legend", "state": "pivot", "name": "Mutated"}
+{"op": "grid.new", "id": "program", "rows": 4, "cols": 5, "walls": [], "values": null, "row_labels": ["1", "2", "3", "4"], "col_labels": ["result", "left", "op", "right", "else"]}
+{"op": "grid.text", "id": "program", "r": 0, "c": 0, "text": "bigger"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 1, "text": "a"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 3, "text": "b"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 0, "text": "high"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 1, "text": "bigger"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 2, "text": "?"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 3, "text": "a"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 4, "text": "b"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 0, "text": "low"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 1, "text": "bigger"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 2, "text": "?"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 3, "text": "b"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 4, "text": "a"}
+{"op": "grid.text", "id": "program", "r": 3, "c": 0, "text": "gap"}
+{"op": "grid.text", "id": "program", "r": 3, "c": 1, "text": "high"}
+{"op": "grid.text", "id": "program", "r": 3, "c": 2, "text": "-"}
+{"op": "grid.text", "id": "program", "r": 3, "c": 3, "text": "low"}
+{"op": "grid.new", "id": "mutants", "rows": 0, "cols": 4, "walls": [], "values": null, "row_labels": [], "col_labels": ["f(3, 7) = 4", "f(7, 3) = 4", "f(5, 5) = 0", "verdict"]}
+{"op": "note", "text": "The unchanged program passes all 3 tests. Now change it, one small thing at a time"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">="}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "1: line 1, > to >="}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 1, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 2, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 3, "text": "live"}
+{"op": "grid.mark", "id": "mutants", "r": 0, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "idle"}
+{"op": "var", "name": "killed", "value": "0 of 1"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": "<="}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "2: line 1, > to <="}
+{"op": "grid.text", "id": "mutants", "r": 1, "c": 0, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 1, "c": 3, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "idle"}
+{"op": "var", "name": "killed", "value": "1 of 2"}
+{"op": "grid.text", "id": "program", "r": 3, "c": 2, "text": "+"}
+{"op": "grid.mark", "id": "program", "r": 3, "c": 2, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "3: line 4, - to +"}
+{"op": "grid.text", "id": "mutants", "r": 2, "c": 0, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 2, "c": 3, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 3, "c": 2, "text": "-"}
+{"op": "grid.mark", "id": "program", "r": 3, "c": 2, "state": "idle"}
+{"op": "var", "name": "killed", "value": "2 of 3"}
+{"op": "note", "text": "Mutation score 2 of 3: 1 mutant survives, so the tests would not notice that change to the code"}

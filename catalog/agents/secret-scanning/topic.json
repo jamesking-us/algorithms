@@ -1,0 +1,33 @@
+{
+  "id": "agents/secret-scanning",
+  "title": "Secret scanning by entropy",
+  "module": "R",
+  "tier": 3,
+  "summary": "Scan changed lines for secrets before they are committed: flag tokens with a known key prefix, and long tokens whose characters are too evenly spread to be words.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "leaked-key",
+      "title": "A settings file with a prefixed key and an unmarked random one"
+    },
+    {
+      "id": "false-positive",
+      "title": "A commit id, a request id and a file path: flagged, and none is a secret"
+    },
+    {
+      "id": "missed-password",
+      "title": "Weak passwords pass the entropy test; only the prefixed token is caught"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/secret_scanning.py",
+    "cpp": "impl/cpp/topics/agents/secret_scanning.cpp",
+    "csharp": "impl/csharp/Topics/Agents/SecretScanning.cs",
+    "java": "impl/java/src/main/java/topics/agents/SecretScanning.java"
+  }
+}

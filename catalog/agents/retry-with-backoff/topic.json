@@ -1,0 +1,37 @@
+{
+  "id": "agents/retry-with-backoff",
+  "title": "Retry with exponential backoff and jitter",
+  "module": "R",
+  "tier": 2,
+  "summary": "Clients rejected by a rate-limited service retry at once, after a fixed delay, after a doubling delay, or after a random part of the doubling delay; only the last stops them from returning together.",
+  "complexity": {
+    "best": "O(c) per step",
+    "average": "O(c · steps)",
+    "worst": "O(c · steps)",
+    "space": "O(c)"
+  },
+  "inputs": [
+    {
+      "id": "retry-at-once",
+      "title": "Retry at the next step: everyone is served soonest, with the most rejected calls"
+    },
+    {
+      "id": "fixed-delay",
+      "title": "Retry after 3 steps: the crowd stays together and collides again every third step"
+    },
+    {
+      "id": "thundering-herd",
+      "title": "Exponential backoff without jitter: the herd returns together at steps 2, 6 and 14"
+    },
+    {
+      "id": "backoff-with-jitter",
+      "title": "Backoff with jitter: retries spread out, with the fewest rejections and no long wait"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/retry_with_backoff.py",
+    "cpp": "impl/cpp/topics/agents/retry_with_backoff.cpp",
+    "csharp": "impl/csharp/Topics/Agents/RetryWithBackoff.cs",
+    "java": "impl/java/src/main/java/topics/agents/RetryWithBackoff.java"
+  }
+}

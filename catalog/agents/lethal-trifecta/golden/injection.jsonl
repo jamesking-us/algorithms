@@ -1,0 +1,43 @@
+{"trace": 1, "topic": "agents/lethal-trifecta", "input": "injection"}
+{"op": "legend", "state": "done", "name": "Allowed"}
+{"op": "legend", "state": "rejected", "name": "Blocked"}
+{"op": "legend", "state": "target", "name": "Private data"}
+{"op": "legend", "state": "frontier", "name": "Untrusted content"}
+{"op": "legend", "state": "pivot", "name": "Private and untrusted"}
+{"op": "legend", "state": "tree", "name": "Sends out"}
+{"op": "legend", "state": "visited", "name": "No taint"}
+{"op": "graph.new", "id": "data flow", "directed": true, "nodes": [{"label": "lead", "x": 0.5, "y": 0.8}, {"label": "1 inbox", "x": 0.16666666666666666, "y": 0.2}, {"label": "2 web", "x": 0.3333333333333333, "y": 0.2}, {"label": "3 send", "x": 0.5, "y": 0.2}, {"label": "4 calendar", "x": 0.6666666666666666, "y": 0.2}, {"label": "5 send", "x": 0.8333333333333334, "y": 0.2}], "edges": [[1, 0, 1], [2, 0, 1], [0, 3, 1], [4, 0, 1], [0, 5, 1]]}
+{"op": "grid.new", "id": "flags", "rows": 1, "cols": 3, "walls": [], "values": null, "row_labels": ["lead"], "col_labels": ["private data", "untrusted content", "sends out"]}
+{"op": "var", "name": "step", "value": "1: lead calls inbox"}
+{"op": "graph.node", "id": "data flow", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 1, "v": 0}
+{"op": "graph.edge", "id": "data flow", "u": 1, "v": 0, "state": "target"}
+{"op": "grid.text", "id": "flags", "r": 0, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "flags", "r": 0, "c": 0, "state": "target"}
+{"op": "graph.node", "id": "data flow", "node": 0, "state": "target"}
+{"op": "graph.node", "id": "data flow", "node": 1, "state": "done"}
+{"op": "var", "name": "step", "value": "2: lead calls web"}
+{"op": "graph.node", "id": "data flow", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 2, "v": 0}
+{"op": "graph.edge", "id": "data flow", "u": 2, "v": 0, "state": "frontier"}
+{"op": "grid.text", "id": "flags", "r": 0, "c": 1, "text": "yes"}
+{"op": "grid.mark", "id": "flags", "r": 0, "c": 1, "state": "frontier"}
+{"op": "graph.node", "id": "data flow", "node": 0, "state": "pivot"}
+{"op": "note", "text": "lead now holds untrusted content: whatever it does next may be steered by instructions hidden in that content"}
+{"op": "graph.node", "id": "data flow", "node": 2, "state": "done"}
+{"op": "var", "name": "step", "value": "3: lead calls send"}
+{"op": "graph.node", "id": "data flow", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 0, "v": 3}
+{"op": "graph.node", "id": "data flow", "node": 3, "state": "rejected"}
+{"op": "note", "text": "Step 3 is blocked: lead already holds private data and untrusted content, and this would add a way out: all three"}
+{"op": "var", "name": "step", "value": "4: lead calls calendar"}
+{"op": "graph.node", "id": "data flow", "node": 4, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 4, "v": 0}
+{"op": "graph.edge", "id": "data flow", "u": 4, "v": 0, "state": "target"}
+{"op": "graph.node", "id": "data flow", "node": 4, "state": "done"}
+{"op": "var", "name": "step", "value": "5: lead calls send"}
+{"op": "graph.node", "id": "data flow", "node": 5, "state": "active"}
+{"op": "graph.inspect", "id": "data flow", "u": 0, "v": 5}
+{"op": "graph.node", "id": "data flow", "node": 5, "state": "rejected"}
+{"op": "note", "text": "Step 5 is blocked: lead already holds private data and untrusted content, and this would add a way out: all three"}
+{"op": "note", "text": "Steps stopped: 2 of 5. No context ever held all three"}
