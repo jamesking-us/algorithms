@@ -68,6 +68,30 @@ export function courses(): Course[] {
   return JSON.parse(readFileSync(join(CATALOG, 'courses.json'), 'utf-8')).courses;
 }
 
+export interface Concept {
+  term: string;
+  /** One line, in plain words. */
+  gist: string;
+  /** The topics where the term can be watched, best first. */
+  topics: string[];
+}
+
+export interface ConceptGroup {
+  title: string;
+  blurb: string;
+  terms: Concept[];
+}
+
+/** The vocabulary of language models and agents, each term with the topics that show it. */
+export function concepts(): ConceptGroup[] {
+  return JSON.parse(readFileSync(join(CATALOG, 'concepts.json'), 'utf-8')).groups;
+}
+
+/** The address fragment of a term or group on the concepts page. */
+export function anchor(name: string): string {
+  return name.toLowerCase().replace(/\^/g, '-all-').replace(/@/g, '-at-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 /** Other names people search for, by topic id. */
 export function keywords(): Record<string, string> {
   const path = join(CATALOG, 'keywords.json');

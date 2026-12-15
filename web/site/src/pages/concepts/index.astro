@@ -1,0 +1,64 @@
+---
+// The vocabulary of language models and agents: each term in a line, with the topics where it can be watched.
+import Base from '../../layouts/Base.astro';
+import { anchor, base, concepts, modules, topics } from '../../lib/catalog';
+
+const ready = new Map(topics().map((topic) => [topic.id, topic]));
+const planned = new Map(modules().flatMap((module) => module.topics.map((topic) => [topic.id, topic.title] as const)));
+const groups = concepts();
+const total = groups.reduce((sum, group) => sum + group.terms.length, 0);
+---
+
+<Base
+  title="Concepts · Visual Algorithms"
+  description="The vocabulary of language models and AI agents, each term with a page where it can be watched running."
+>
+  <section class="compare-head">
+    <h1>Concepts</h1>
+    <p>
+      The vocabulary of language models and AI agents: {total} terms, each with a line on what it means and the
+      pages where it can be watched running. The models on those pages are small scripted stand-ins, so every run
+      is the same in all four languages and the mechanism around the model is the thing on show.
+    </p>
+  </section>
+
+  <div class="course-list">
+    {
+      groups.map((group) => (
+        <a class="card" href={`#${anchor(group.title)}`}>
+          <span class="tag">{group.terms.length} terms</span>
+          <h3>{group.title}</h3>
+          <p>{group.blurb}</p>
+        </a>
+      ))
+    }
+  </div>
+
+  {
+    groups.map((group) => (
+      <section class="course" id={anchor(group.title)}>
+        <h2>{group.title}</h2>
+        <p>{group.blurb}</p>
+        <dl class="concepts">
+          {group.terms.map((concept) => (
+            <div id={anchor(concept.term)}>
+              <dt>{concept.term}</dt>
+              <dd>
+                <p>{concept.gist}</p>
+                <ul>
+                  {concept.topics.map((id) => (
+                    <li>
+                      {ready.has(id)
+                        ? <a href={`${base()}topics/${id}/`}>{ready.get(id)!.title}</a>
+                        : <span class="soon">{planned.get(id) ?? id}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</Base>

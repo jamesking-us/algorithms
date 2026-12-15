@@ -457,6 +457,97 @@
           ]
         }
       ]
+    },
+    {
+      "id": "language-models-and-agents",
+      "title": "Language models and agents",
+      "audience": "An upper-level elective on applied AI, and engineering teams starting to build with language models.",
+      "summary": "From tokens to agents: how text is produced, how the right context is found, and how a loop around the model does work, is measured and is kept safe. The models here are small scripted stand-ins, so the machinery around them is what the class watches.",
+      "units": [
+        {
+          "title": "How text comes out",
+          "topics": [
+            ["language-models/byte-pair-encoding", "Start here: the model never sees letters or words, only these pieces."],
+            ["language-models/n-gram-language-model", "Next-token prediction with a table in place of a network. Everything later reuses the loop."],
+            ["language-models/temperature-sampling", "Ask the class to predict the bars before moving the temperature."],
+            ["machine-learning/self-attention", "What replaces the table in a real model."],
+            ["language-models/constrained-decoding", "Masking tokens the grammar forbids. Links to the automata unit of a theory course."]
+          ]
+        },
+        {
+          "title": "Finding the right context",
+          "topics": [
+            ["language-models/embedding-search", "Meaning as distance. Compare with word2vec for where the vectors come from."],
+            ["language-models/text-chunking", "Where the cuts fall decides what can be found."],
+            ["language-models/bm25", "The keyword baseline that is still hard to beat."],
+            ["language-models/reciprocal-rank-fusion", "Two rankings into one, without comparing their scores."],
+            ["language-models/maximal-marginal-relevance", "Relevance against redundancy, one pick at a time."],
+            ["language-models/hnsw", "How the search stays fast at a million vectors. Assumes skip lists."],
+            ["language-models/retrieval-augmented-generation", "The whole pipeline in one run, and what happens without it."]
+          ]
+        },
+        {
+          "title": "Living inside a context window",
+          "topics": [
+            ["language-models/context-compaction", "The window fills; watch what is kept and what is summarised."],
+            ["language-models/prompt-caching", "Why the order of a prompt changes its price."],
+            ["language-models/repo-map", "Fitting a codebase into a budget by ranking what matters."],
+            ["agents/tool-search", "Loading tool definitions when needed, not all at once."]
+          ]
+        },
+        {
+          "title": "The agent loop and its shapes",
+          "topics": [
+            ["agents/agent-loop", "The centre of the course. Step it slowly once, then let it run."],
+            ["agents/prompt-chaining", "A fixed path with a gate. Contrast with the loop: who decides the next step?"],
+            ["agents/routing", "Classify first, then hand over."],
+            ["agents/self-consistency-voting", "Several samples and a vote. Pairs with temperature."],
+            ["agents/orchestrator-workers", "Each worker has its own context; only summaries come back."],
+            ["agents/evaluator-optimizer", "Generate, check, repeat. Ask what makes the checker trustworthy."],
+            ["agents/task-graph-scheduling", "Dependencies decide what can run in parallel."],
+            ["agents/durable-execution", "Crash it halfway and watch it resume."]
+          ]
+        },
+        {
+          "title": "Agents that change code",
+          "topics": [
+            ["agents/search-replace-edit", "Why an edit must match exactly once."],
+            ["strings/myers-diff", "The shortest edit script behind every diff the class has read."],
+            ["agents/merge-queue", "Many branches, one main, and tests between them."],
+            ["agents/mutation-testing", "Do the tests notice a planted bug?"],
+            ["agents/property-based-shrinking", "From a large failing input to the smallest one."]
+          ]
+        },
+        {
+          "title": "Measuring",
+          "topics": [
+            ["agents/pass-at-k", "One of k against all of k: capability and reliability are different numbers."],
+            ["agents/judge-agreement", "Agreement beyond chance, before a judge is trusted."],
+            ["agents/elo-rating", "A leaderboard from pairwise results."],
+            ["agents/time-horizon", "Fitting the task length a system finishes half the time."],
+            ["agents/trace-tree", "Where the time and the tokens went, span by span."],
+            ["agents/model-cascade", "Small model first, large one only when needed."],
+            ["agents/retry-with-backoff", "What to do about a rate limit, and why jitter matters."]
+          ]
+        },
+        {
+          "title": "Keeping it safe",
+          "topics": [
+            ["agents/permission-rules", "Deny before ask before allow. Have the class write a rule set."],
+            ["agents/lethal-trifecta", "Three capabilities that are safe apart and dangerous together."],
+            ["agents/hash-chain-audit-log", "Change one entry and every later hash breaks."],
+            ["agents/secret-scanning", "Patterns and entropy, and the false positives of each."]
+          ]
+        },
+        {
+          "title": "Making models smaller",
+          "topics": [
+            ["language-models/quantization", "Fewer bits per weight, and the error that costs."],
+            ["language-models/knowledge-distillation", "A student learns from the teacher's whole distribution."],
+            ["language-models/low-rank-adaptation", "Training two thin matrices and leaving the rest frozen."]
+          ]
+        }
+      ]
     }
   ]
 }

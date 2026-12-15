@@ -1,0 +1,654 @@
+{
+ "_": "The vocabulary of language models and agents, with the topics where each term can be watched. Shown on the site's Concepts page and on each topic's page.",
+ "groups": [
+  {
+   "title": "Models and inference",
+   "blurb": "What a language model is and how text comes out of it.",
+   "terms": [
+    {
+     "term": "Token",
+     "gist": "The unit a model reads and writes: a word piece, not a character or a word.",
+     "topics": [
+      "language-models/byte-pair-encoding"
+     ]
+    },
+    {
+     "term": "Tokenizer",
+     "gist": "The step that cuts text into tokens and maps them to numbers, and back.",
+     "topics": [
+      "language-models/byte-pair-encoding"
+     ]
+    },
+    {
+     "term": "Large Language Model",
+     "gist": "A network trained to predict the next token; everything else is built on that one prediction.",
+     "topics": [
+      "language-models/n-gram-language-model",
+      "machine-learning/self-attention"
+     ]
+    },
+    {
+     "term": "Inference",
+     "gist": "Running the trained model to produce output, one token at a time.",
+     "topics": [
+      "language-models/n-gram-language-model"
+     ]
+    },
+    {
+     "term": "Max Output Tokens",
+     "gist": "A cap on how much the model may write in one response; reaching it cuts the text off.",
+     "topics": [
+      "language-models/n-gram-language-model"
+     ]
+    },
+    {
+     "term": "Temperature",
+     "gist": "How much chance is let into the choice of the next token: low picks the favourite, high spreads the choice.",
+     "topics": [
+      "language-models/temperature-sampling"
+     ]
+    },
+    {
+     "term": "Non-Determinism",
+     "gist": "The same prompt can give different outputs, so one run proves little.",
+     "topics": [
+      "language-models/temperature-sampling",
+      "agents/self-consistency-voting",
+      "agents/pass-at-k"
+     ]
+    },
+    {
+     "term": "Structured Outputs",
+     "gist": "Forcing the output to fit a format, so a program can always parse it.",
+     "topics": [
+      "language-models/constrained-decoding",
+      "strings/subset-construction"
+     ]
+    },
+    {
+     "term": "Quantization",
+     "gist": "Storing weights in fewer bits: less memory, a little less accuracy.",
+     "topics": [
+      "language-models/quantization"
+     ]
+    },
+    {
+     "term": "Distillation",
+     "gist": "Training a small model to imitate a large one.",
+     "topics": [
+      "language-models/knowledge-distillation"
+     ]
+    },
+    {
+     "term": "Small Language Model",
+     "gist": "A compact model for cheap, fast work.",
+     "topics": [
+      "language-models/knowledge-distillation",
+      "agents/model-cascade"
+     ]
+    },
+    {
+     "term": "Fine-Tuning",
+     "gist": "Training an existing model further on task data to change how it behaves.",
+     "topics": [
+      "language-models/low-rank-adaptation"
+     ]
+    },
+    {
+     "term": "Rate Limit",
+     "gist": "A provider's cap on requests or tokens per time window.",
+     "topics": [
+      "systems/token-bucket",
+      "agents/retry-with-backoff"
+     ]
+    },
+    {
+     "term": "Hallucination",
+     "gist": "Confident output with nothing behind it.",
+     "topics": [
+      "language-models/retrieval-augmented-generation"
+     ]
+    },
+    {
+     "term": "Grounding",
+     "gist": "Tying the answer to retrieved text or observed results, not recall alone.",
+     "topics": [
+      "language-models/retrieval-augmented-generation"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Context and retrieval",
+   "blurb": "Deciding what goes into the context window, and finding it.",
+   "terms": [
+    {
+     "term": "Context Window",
+     "gist": "The most text a model can attend to in one request: instructions, history, tool results and its own output.",
+     "topics": [
+      "language-models/context-compaction",
+      "language-models/n-gram-language-model"
+     ]
+    },
+    {
+     "term": "Token Budget",
+     "gist": "A planned allowance of context or spend for a task.",
+     "topics": [
+      "language-models/context-compaction",
+      "language-models/retrieval-augmented-generation",
+      "language-models/repo-map"
+     ]
+    },
+    {
+     "term": "Compaction",
+     "gist": "Replacing older conversation with a summary to free room, keeping decisions and state.",
+     "topics": [
+      "language-models/context-compaction"
+     ]
+    },
+    {
+     "term": "Context Editing",
+     "gist": "Clearing stale tool results from the context and keeping the rest.",
+     "topics": [
+      "language-models/context-compaction"
+     ]
+    },
+    {
+     "term": "Context Rot",
+     "gist": "Quality falling as the context grows longer and noisier.",
+     "topics": [
+      "language-models/context-compaction"
+     ]
+    },
+    {
+     "term": "Prompt Caching",
+     "gist": "Reusing the work done on a repeated prompt prefix, which cuts cost and latency.",
+     "topics": [
+      "language-models/prompt-caching"
+     ]
+    },
+    {
+     "term": "Cache Hit Rate",
+     "gist": "The share of input tokens served from the prompt cache.",
+     "topics": [
+      "language-models/prompt-caching"
+     ]
+    },
+    {
+     "term": "Token Pricing",
+     "gist": "Charges per token, different for input, output, cache writes and cache reads.",
+     "topics": [
+      "language-models/prompt-caching"
+     ]
+    },
+    {
+     "term": "Embedding",
+     "gist": "A vector for a piece of text, placed so that similar meanings land close together.",
+     "topics": [
+      "language-models/embedding-search",
+      "machine-learning/word2vec"
+     ]
+    },
+    {
+     "term": "Semantic Search",
+     "gist": "Search by meaning, using embeddings, in place of exact keywords.",
+     "topics": [
+      "language-models/embedding-search"
+     ]
+    },
+    {
+     "term": "Vector Database",
+     "gist": "A store built for nearest-neighbour search over embeddings.",
+     "topics": [
+      "language-models/hnsw",
+      "trees/kd-tree",
+      "language-models/embedding-search"
+     ]
+    },
+    {
+     "term": "Chunking",
+     "gist": "Cutting documents into pieces for retrieval, ideally where the meaning breaks.",
+     "topics": [
+      "language-models/text-chunking"
+     ]
+    },
+    {
+     "term": "Hybrid Search",
+     "gist": "Combining keyword results with semantic ones.",
+     "topics": [
+      "language-models/bm25",
+      "language-models/reciprocal-rank-fusion"
+     ]
+    },
+    {
+     "term": "Reranking",
+     "gist": "A second pass that reorders retrieved candidates before they enter the context.",
+     "topics": [
+      "language-models/maximal-marginal-relevance"
+     ]
+    },
+    {
+     "term": "Retrieval-Augmented Generation",
+     "gist": "Fetching relevant text at question time and putting it in the prompt.",
+     "topics": [
+      "language-models/retrieval-augmented-generation"
+     ]
+    },
+    {
+     "term": "Repo Map",
+     "gist": "A compact outline of a repository's files and key symbols, given to the model for orientation.",
+     "topics": [
+      "language-models/repo-map"
+     ]
+    },
+    {
+     "term": "Code Graph",
+     "gist": "A graph of symbols and references, used to find code related by structure.",
+     "topics": [
+      "language-models/repo-map",
+      "graphs/pagerank"
+     ]
+    },
+    {
+     "term": "Abstract Syntax Tree",
+     "gist": "The tree structure of source code, used for precise search and editing.",
+     "topics": [
+      "strings/recursive-descent-parsing",
+      "strings/shunting-yard"
+     ]
+    },
+    {
+     "term": "Tool Bloat",
+     "gist": "So many tool definitions that they crowd the context and blur the choice between them.",
+     "topics": [
+      "agents/tool-search"
+     ]
+    },
+    {
+     "term": "Tool Search",
+     "gist": "Finding and loading tool definitions when needed, not all up front.",
+     "topics": [
+      "agents/tool-search"
+     ]
+    },
+    {
+     "term": "Progressive Disclosure",
+     "gist": "A short index first, the full content only when it is relevant.",
+     "topics": [
+      "agents/tool-search"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Agents and their patterns",
+   "blurb": "The loop that makes a model an agent, and the shapes built from it.",
+   "terms": [
+    {
+     "term": "Agent Loop",
+     "gist": "Call the model, run the tools it asks for, feed the results back, repeat until done.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Agent Harness",
+     "gist": "The software around the model: prompts, context, tools, permissions and stopping rules.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Tool Use",
+     "gist": "The model asking, in a structured message, for a tool to be run.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Tool Result",
+     "gist": "What a tool returned, handed back to the model as context for its next step.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Turn",
+     "gist": "One model response and the tool calls it makes before control returns.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Stopping Condition",
+     "gist": "The rule that ends the loop: no more tool calls, a turn limit, a budget, or a goal check.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Doom Loop",
+     "gist": "An agent repeating the same failing step without progress.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Parallel Tool Calls",
+     "gist": "Several independent tool requests in one turn, run at the same time.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Trajectory",
+     "gist": "The whole sequence of model outputs, tool calls and results for a task.",
+     "topics": [
+      "agents/agent-loop",
+      "agents/trace-tree"
+     ]
+    },
+    {
+     "term": "Workflow",
+     "gist": "Model calls on a path fixed in code, as against an agent that picks its own path.",
+     "topics": [
+      "agents/prompt-chaining"
+     ]
+    },
+    {
+     "term": "Prompt Chaining",
+     "gist": "A fixed sequence of model calls, each working on the last one's output.",
+     "topics": [
+      "agents/prompt-chaining"
+     ]
+    },
+    {
+     "term": "Routing",
+     "gist": "Classifying an input and sending it to a specialised prompt, model or agent.",
+     "topics": [
+      "agents/routing"
+     ]
+    },
+    {
+     "term": "Model Routing",
+     "gist": "Choosing a model per request by task, cost or latency.",
+     "topics": [
+      "agents/model-cascade",
+      "agents/routing"
+     ]
+    },
+    {
+     "term": "Parallelization",
+     "gist": "Running model calls side by side, on separate parts or on the same question for a vote.",
+     "topics": [
+      "agents/self-consistency-voting"
+     ]
+    },
+    {
+     "term": "Best-of-N",
+     "gist": "Running a task several times and keeping the best result.",
+     "topics": [
+      "agents/self-consistency-voting",
+      "agents/pass-at-k"
+     ]
+    },
+    {
+     "term": "Orchestrator-Workers",
+     "gist": "A lead breaks a task down, hands the parts to workers and joins their results.",
+     "topics": [
+      "agents/orchestrator-workers"
+     ]
+    },
+    {
+     "term": "Subagent",
+     "gist": "A child agent with its own context that returns only a summary.",
+     "topics": [
+      "agents/orchestrator-workers"
+     ]
+    },
+    {
+     "term": "Context Isolation",
+     "gist": "Keeping exploratory reading in a separate context so only conclusions come back.",
+     "topics": [
+      "agents/orchestrator-workers"
+     ]
+    },
+    {
+     "term": "Evaluator-Optimizer",
+     "gist": "One call generates, another evaluates, in a loop until the output passes.",
+     "topics": [
+      "agents/evaluator-optimizer"
+     ]
+    },
+    {
+     "term": "Verification Loop",
+     "gist": "Giving the agent a way to check its own work and iterate until the checks pass.",
+     "topics": [
+      "agents/evaluator-optimizer"
+     ]
+    },
+    {
+     "term": "Backpressure",
+     "gist": "Automated signals such as tests and linters that push back on bad output inside the loop.",
+     "topics": [
+      "agents/evaluator-optimizer"
+     ]
+    },
+    {
+     "term": "Planning",
+     "gist": "Breaking a goal into steps before or during the work.",
+     "topics": [
+      "agents/task-graph-scheduling",
+      "game-search/strips-planning"
+     ]
+    },
+    {
+     "term": "Task Graph",
+     "gist": "Tasks arranged by dependency, so independent work runs in parallel and blocked work waits.",
+     "topics": [
+      "agents/task-graph-scheduling",
+      "graphs/topological-sort",
+      "graphs/critical-path-method"
+     ]
+    },
+    {
+     "term": "Shared Task List",
+     "gist": "A common board of tasks that agents claim from and update.",
+     "topics": [
+      "agents/task-graph-scheduling"
+     ]
+    },
+    {
+     "term": "Durable Execution",
+     "gist": "Saving each step's result so a crashed run resumes where it stopped.",
+     "topics": [
+      "agents/durable-execution",
+      "systems/write-ahead-log"
+     ]
+    },
+    {
+     "term": "Edit Format",
+     "gist": "How an agent expresses a change to a file: whole file, search and replace, or a diff.",
+     "topics": [
+      "agents/search-replace-edit",
+      "strings/myers-diff"
+     ]
+    },
+    {
+     "term": "Merge Queue",
+     "gist": "Integrating many branches one at a time, testing each, to keep the main branch working.",
+     "topics": [
+      "agents/merge-queue"
+     ]
+    },
+    {
+     "term": "Merge Conflict",
+     "gist": "Overlapping edits that cannot be combined automatically.",
+     "topics": [
+      "agents/merge-queue"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Evaluation and operations",
+   "blurb": "Measuring whether agents work, and what they cost.",
+   "terms": [
+    {
+     "term": "Eval",
+     "gist": "A repeatable test of an AI system: tasks, a way to run them, and graders.",
+     "topics": [
+      "agents/pass-at-k"
+     ]
+    },
+    {
+     "term": "pass@k",
+     "gist": "The chance that at least one of k attempts succeeds.",
+     "topics": [
+      "agents/pass-at-k"
+     ]
+    },
+    {
+     "term": "pass^k",
+     "gist": "The chance that all k attempts succeed: reliability, not peak ability.",
+     "topics": [
+      "agents/pass-at-k"
+     ]
+    },
+    {
+     "term": "LLM-as-Judge",
+     "gist": "Using a model to score outputs against a rubric; it needs checking against human labels.",
+     "topics": [
+      "agents/judge-agreement"
+     ]
+    },
+    {
+     "term": "Benchmark",
+     "gist": "A public, standard eval for comparing systems.",
+     "topics": [
+      "agents/elo-rating"
+     ]
+    },
+    {
+     "term": "Time Horizon",
+     "gist": "The length of task, in human time, that a system completes half the time.",
+     "topics": [
+      "agents/time-horizon"
+     ]
+    },
+    {
+     "term": "Trace",
+     "gist": "A structured record of one agent run, as a tree of spans.",
+     "topics": [
+      "agents/trace-tree"
+     ]
+    },
+    {
+     "term": "Span",
+     "gist": "One timed operation inside a trace, such as a model call or a tool run.",
+     "topics": [
+      "agents/trace-tree"
+     ]
+    },
+    {
+     "term": "Cost per Task",
+     "gist": "The total spend to finish one unit of work.",
+     "topics": [
+      "language-models/prompt-caching",
+      "agents/model-cascade"
+     ]
+    },
+    {
+     "term": "AI Gateway",
+     "gist": "A proxy in front of model providers that handles keys, routing, fallbacks and limits.",
+     "topics": [
+      "agents/retry-with-backoff"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Safety and code quality",
+   "blurb": "Keeping agents inside their bounds, and checking what they write.",
+   "terms": [
+    {
+     "term": "Permission Rule",
+     "gist": "An allow, ask or deny rule for a tool call, matched by pattern.",
+     "topics": [
+      "agents/permission-rules"
+     ]
+    },
+    {
+     "term": "Least Privilege",
+     "gist": "Giving an agent only the tools and data its task needs.",
+     "topics": [
+      "agents/permission-rules"
+     ]
+    },
+    {
+     "term": "Approval Fatigue",
+     "gist": "People approving prompts by reflex after seeing too many.",
+     "topics": [
+      "agents/permission-rules"
+     ]
+    },
+    {
+     "term": "Prompt Injection",
+     "gist": "Text the model reads that is written to override its instructions.",
+     "topics": [
+      "agents/lethal-trifecta"
+     ]
+    },
+    {
+     "term": "Lethal Trifecta",
+     "gist": "Private data, untrusted content and a way to send data out, all in one session.",
+     "topics": [
+      "agents/lethal-trifecta"
+     ]
+    },
+    {
+     "term": "Data Exfiltration",
+     "gist": "An agent tricked into sending private data to an attacker.",
+     "topics": [
+      "agents/lethal-trifecta"
+     ]
+    },
+    {
+     "term": "Dual LLM Pattern",
+     "gist": "A privileged model that never sees untrusted content, and a quarantined one with no tools that does.",
+     "topics": [
+      "agents/lethal-trifecta"
+     ]
+    },
+    {
+     "term": "Audit Log",
+     "gist": "A record of agent actions that shows if it has been altered.",
+     "topics": [
+      "agents/hash-chain-audit-log"
+     ]
+    },
+    {
+     "term": "Secrets Leakage",
+     "gist": "Credentials exposed through prompts, logs or commits.",
+     "topics": [
+      "agents/secret-scanning"
+     ]
+    },
+    {
+     "term": "Mutation Testing",
+     "gist": "Planting small bugs to see whether the tests notice.",
+     "topics": [
+      "agents/mutation-testing"
+     ]
+    },
+    {
+     "term": "Property-Based Testing",
+     "gist": "Testing a rule over many generated inputs, then shrinking a failure to its simplest form.",
+     "topics": [
+      "agents/property-based-shrinking"
+     ]
+    }
+   ]
+  }
+ ]
+}

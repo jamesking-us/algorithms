@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
-import { base, modules, topics, type Topic } from '../../lib/catalog';
+import { anchor, base, concepts, modules, topics, type Topic } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return topics().map((topic) => ({ params: { id: topic.id }, props: { topic } }));
@@ -17,6 +17,7 @@ const module = modules().find((m) => m.letter === topic.module);
 const lesson = await getEntry('lessons', topic.id);
 const Lesson = lesson ? (await render(lesson)).Content : null;
 const complexity = Object.entries(topic.complexity ?? {});
+const shows = concepts().flatMap((group) => group.terms.filter((concept) => concept.topics.includes(topic.id)));
 ---
 
 <Base title={`${topic.title} · Visual Algorithms`} description={topic.summary}>
@@ -57,6 +58,15 @@ const complexity = Object.entries(topic.complexity ?? {});
           <span class="try-status" role="status" />
         </div>
       </details>
+    )
+  }
+
+  {
+    shows.length > 0 && (
+      <p class="shows">
+        Concepts on this page:
+        {shows.map((concept) => <a href={`${base()}concepts/#${anchor(concept.term)}`}>{concept.term}</a>)}
+      </p>
     )
   }
 
