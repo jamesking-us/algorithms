@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { base, keywords, modules, topics } from '../lib/catalog';
+import { base, concepts, keywords, modules, topics } from '../lib/catalog';
 
 const available = new Map(topics().map((topic) => [topic.id, topic]));
 const all = modules();
@@ -8,6 +8,11 @@ const also = keywords();
 /** Lower-case words separated by single spaces, with a space in front, so a search matches the start of a word. */
 const findable = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9*+]+/g, ' ').trim()}`;
 const planned = all.reduce((sum, m) => sum + m.topics.length, 0);
+// The modules added last, shown first: they sit at the end of a long catalog.
+const NEWEST = ['language-models', 'agents'];
+const newest = NEWEST.flatMap((dir) => all.find((m) => m.dir === dir) ?? []);
+const built = (module: (typeof all)[number]) => module.topics.filter((t) => available.has(t.id)).length;
+const terms = concepts().reduce((sum, group) => sum + group.terms.length, 0);
 // A spread across the modules, the classics a course would show first; any not built yet are skipped.
 const SHOWCASE = [
   'graphs/a-star', 'sorting/quicksort', 'machine-learning/multilayer-perceptron', 'graphs/breadth-first-search',
@@ -36,6 +41,33 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
   </section>
 
   {
+    newest.some((module) => built(module) > 0) && (
+      <>
+        <h2 class="section">New: language models and AI agents</h2>
+        <div class="course-list newest">
+          {newest.filter((module) => built(module) > 0).map((module) => (
+            <a class="card" href={`#${module.dir}`}>
+              <span class="tag">{built(module)} topics</span>
+              <h3>{module.name}</h3>
+              <p>{module.topics.filter((t) => available.has(t.id)).slice(0, 5).map((t) => t.title).join(', ')} and more.</p>
+            </a>
+          ))}
+          <a class="card" href={`${base()}concepts/`}>
+            <span class="tag">{terms} terms</span>
+            <h3>Concepts</h3>
+            <p>The vocabulary of the field, each term with a line on what it means and the pages that show it.</p>
+          </a>
+          <a class="card" href={`${base()}courses/#language-models-and-agents`}>
+            <span class="tag">Course</span>
+            <h3>Language models and agents</h3>
+            <p>The new topics in teaching order, from tokens to agents, with a note on each for the instructor.</p>
+          </a>
+        </div>
+      </>
+    )
+  }
+
+  {
     featured.length > 0 && (
       <>
         <h2 class="section">Ready to watch</h2>
@@ -61,10 +93,13 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
     </label>
   </div>
   <p id="found" class="found" aria-live="polite" hidden></p>
+  <nav class="jump" aria-label="Modules">
+    {all.map((module) => <a href={`#${module.dir}`}>{module.name}</a>)}
+  </nav>
   <div class="modules">
     {
       all.map((module) => (
-        <section class="module">
+        <section class="module" id={module.dir}>
           <h3>
             {module.name}
             <small>{module.topics.filter((t) => available.has(t.id)).length} / {module.topics.length}</small>
