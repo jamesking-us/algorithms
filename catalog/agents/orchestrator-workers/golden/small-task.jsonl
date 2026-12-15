@@ -1,0 +1,35 @@
+{"trace": 1, "topic": "agents/orchestrator-workers", "input": "small-task"}
+{"op": "legend", "state": "active", "name": "Working"}
+{"op": "legend", "state": "done", "name": "Finished"}
+{"op": "legend", "state": "rejected", "name": "Over the window"}
+{"op": "graph.new", "id": "team", "directed": true, "nodes": [{"label": "lead", "x": 0.5, "y": 0.12}, {"label": "worker one", "x": 0.12, "y": 0.85}, {"label": "worker two", "x": 0.88, "y": 0.85}], "edges": [[0, 1, 1], [0, 2, 1]]}
+{"op": "grid.new", "id": "context", "rows": 4, "cols": 1, "walls": [], "values": null, "row_labels": ["lead", "worker one", "worker two", "solo agent"], "col_labels": ["tokens"]}
+{"op": "var", "name": "context window", "value": 200}
+{"op": "graph.node", "id": "team", "node": 0, "state": "active"}
+{"op": "grid.set", "id": "context", "r": 0, "c": 0, "value": 20}
+{"op": "grid.set", "id": "context", "r": 3, "c": 0, "value": 20}
+{"op": "grid.set", "id": "context", "r": 0, "c": 0, "value": 28}
+{"op": "graph.label", "id": "team", "u": 0, "v": 1, "text": "brief 8"}
+{"op": "graph.node", "id": "team", "node": 1, "state": "active"}
+{"op": "grid.set", "id": "context", "r": 1, "c": 0, "value": 18}
+{"op": "grid.set", "id": "context", "r": 1, "c": 0, "value": 33}
+{"op": "grid.set", "id": "context", "r": 3, "c": 0, "value": 35}
+{"op": "grid.set", "id": "context", "r": 1, "c": 0, "value": 43}
+{"op": "graph.label", "id": "team", "u": 0, "v": 1, "text": "summary 10"}
+{"op": "grid.set", "id": "context", "r": 0, "c": 0, "value": 38}
+{"op": "graph.node", "id": "team", "node": 1, "state": "done"}
+{"op": "grid.set", "id": "context", "r": 0, "c": 0, "value": 46}
+{"op": "graph.label", "id": "team", "u": 0, "v": 2, "text": "brief 8"}
+{"op": "graph.node", "id": "team", "node": 2, "state": "active"}
+{"op": "grid.set", "id": "context", "r": 2, "c": 0, "value": 18}
+{"op": "grid.set", "id": "context", "r": 2, "c": 0, "value": 38}
+{"op": "grid.set", "id": "context", "r": 3, "c": 0, "value": 55}
+{"op": "grid.set", "id": "context", "r": 2, "c": 0, "value": 48}
+{"op": "graph.label", "id": "team", "u": 0, "v": 2, "text": "summary 10"}
+{"op": "grid.set", "id": "context", "r": 0, "c": 0, "value": 56}
+{"op": "graph.node", "id": "team", "node": 2, "state": "done"}
+{"op": "grid.set", "id": "context", "r": 0, "c": 0, "value": 71}
+{"op": "grid.set", "id": "context", "r": 3, "c": 0, "value": 70}
+{"op": "graph.node", "id": "team", "node": 0, "state": "done"}
+{"op": "note", "text": "The lead ends with 71 tokens in its context, and one agent doing all the reading itself with 70: both fit the window of 200"}
+{"op": "note", "text": "Isolation is not free: the lead and its workers held 162 tokens between them, the solo agent 70"}

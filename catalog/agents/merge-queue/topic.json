@@ -1,0 +1,37 @@
+{
+  "id": "agents/merge-queue",
+  "title": "Merge queue",
+  "module": "R",
+  "tier": 3,
+  "summary": "Merge the branches of parallel agents one at a time: rebase each on the current main, run the tests on the result, and merge it or send it back, so main always passes.",
+  "complexity": {
+    "best": "O(lines changed) per branch",
+    "average": "one test run per attempt",
+    "worst": "two attempts per branch",
+    "space": "O(files x lines)"
+  },
+  "inputs": [
+    {
+      "id": "disjoint-branches",
+      "title": "Four branches that touch different lines: each merges at its first turn"
+    },
+    {
+      "id": "overlapping-edits",
+      "title": "Two pairs of branches overlap: the later of each pair is sent back, redone on the new main, and merged"
+    },
+    {
+      "id": "tests-fail-after-rebase",
+      "title": "A branch that passes alone but fails on top of another, and a branch that is simply broken"
+    },
+    {
+      "id": "hot-file",
+      "title": "Four agents edit the same file: three are sent back, and one never gets in"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/merge_queue.py",
+    "cpp": "impl/cpp/topics/agents/merge_queue.cpp",
+    "csharp": "impl/csharp/Topics/Agents/MergeQueue.cs",
+    "java": "impl/java/src/main/java/topics/agents/MergeQueue.java"
+  }
+}

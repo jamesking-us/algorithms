@@ -1,0 +1,45 @@
+{"trace": 1, "topic": "agents/self-consistency-voting", "input": "shared-mistake"}
+{"op": "legend", "state": "target", "name": "Right answer"}
+{"op": "legend", "state": "done", "name": "Winner, right"}
+{"op": "legend", "state": "rejected", "name": "Winner, wrong"}
+{"op": "array.new", "id": "tally", "values": [0, 0, 0, 0]}
+{"op": "seq.new", "id": "answers", "kind": "list", "of": null}
+{"op": "array.mark", "id": "tally", "i": 1, "state": "target"}
+{"op": "seq.push_back", "id": "answers", "value": 3}
+{"op": "array.set", "id": "tally", "i": 3, "value": 1}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 1}
+{"op": "seq.push_back", "id": "answers", "value": 2}
+{"op": "array.set", "id": "tally", "i": 2, "value": 1}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 2}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 1}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 3}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 4}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 2}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 3}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 5}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 6}
+{"op": "array.mark", "id": "tally", "i": 0, "state": "rejected"}
+{"op": "note", "text": "Answer 1 is the right one, and 3 of the 11 answers gave it: the vote picks answer 0, which is wrong"}
+{"op": "plot.new", "id": "accuracy", "series": ["p = 35%", "p = 60%"], "x_label": "answers per vote", "y_label": "votes that are right, %"}
+{"op": "note", "text": "Now measure: for each size of vote, 1000 separate votes, for each chance p of a single right answer"}
+{"op": "plot.add", "id": "accuracy", "series": "p = 35%", "x": 1, "y": 36.9}
+{"op": "plot.add", "id": "accuracy", "series": "p = 35%", "x": 3, "y": 32.8}
+{"op": "plot.add", "id": "accuracy", "series": "p = 35%", "x": 5, "y": 33.0}
+{"op": "plot.add", "id": "accuracy", "series": "p = 35%", "x": 9, "y": 28.3}
+{"op": "plot.add", "id": "accuracy", "series": "p = 35%", "x": 15, "y": 23.3}
+{"op": "plot.add", "id": "accuracy", "series": "p = 35%", "x": 25, "y": 18.2}
+{"op": "plot.add", "id": "accuracy", "series": "p = 60%", "x": 1, "y": 62.5}
+{"op": "plot.add", "id": "accuracy", "series": "p = 60%", "x": 3, "y": 67.5}
+{"op": "plot.add", "id": "accuracy", "series": "p = 60%", "x": 5, "y": 78.9}
+{"op": "plot.add", "id": "accuracy", "series": "p = 60%", "x": 9, "y": 82.0}
+{"op": "plot.add", "id": "accuracy", "series": "p = 60%", "x": 15, "y": 86.1}
+{"op": "plot.add", "id": "accuracy", "series": "p = 60%", "x": 25, "y": 93.6}

@@ -1,0 +1,107 @@
+{"trace": 1, "topic": "agents/merge-queue", "input": "hot-file"}
+{"op": "legend", "state": "active", "name": "At the head of the queue"}
+{"op": "legend", "state": "done", "name": "Merged"}
+{"op": "legend", "state": "frontier", "name": "Sent back"}
+{"op": "legend", "state": "rejected", "name": "Dropped"}
+{"op": "grid.new", "id": "main", "rows": 3, "cols": 10, "walls": [], "values": null, "row_labels": ["api.py", "db.py", "ui.py"], "col_labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+{"op": "grid.new", "id": "branches", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["B1: api.py 3-6", "B2: api.py 5-8", "B3: api.py 1-4", "B4: api.py 6-9"], "col_labels": ["base", "tries", "state"]}
+{"op": "seq.new", "id": "queue", "kind": "queue", "of": null}
+{"op": "seq.new", "id": "merged", "kind": "list", "of": null}
+{"op": "var", "name": "main version", "value": 0}
+{"op": "seq.push_back", "id": "queue", "value": 1}
+{"op": "grid.set", "id": "branches", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "branches", "r": 0, "c": 2, "text": "wait"}
+{"op": "seq.push_back", "id": "queue", "value": 2}
+{"op": "grid.set", "id": "branches", "r": 1, "c": 0, "value": 0}
+{"op": "grid.text", "id": "branches", "r": 1, "c": 2, "text": "wait"}
+{"op": "seq.push_back", "id": "queue", "value": 3}
+{"op": "grid.set", "id": "branches", "r": 2, "c": 0, "value": 0}
+{"op": "grid.text", "id": "branches", "r": 2, "c": 2, "text": "wait"}
+{"op": "seq.push_back", "id": "queue", "value": 4}
+{"op": "grid.set", "id": "branches", "r": 3, "c": 0, "value": 0}
+{"op": "grid.text", "id": "branches", "r": 3, "c": 2, "text": "wait"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "grid.set", "id": "branches", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "branches", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "main", "r": 0, "c": 2}
+{"op": "grid.get", "id": "main", "r": 0, "c": 3}
+{"op": "grid.get", "id": "main", "r": 0, "c": 4}
+{"op": "grid.get", "id": "main", "r": 0, "c": 5}
+{"op": "var", "name": "test runs", "value": 1}
+{"op": "grid.set", "id": "main", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "main", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "main", "r": 0, "c": 4, "value": 1}
+{"op": "grid.set", "id": "main", "r": 0, "c": 5, "value": 1}
+{"op": "seq.push_back", "id": "merged", "value": 1}
+{"op": "var", "name": "main version", "value": 1}
+{"op": "grid.text", "id": "branches", "r": 0, "c": 2, "text": "main"}
+{"op": "grid.mark", "id": "branches", "r": 0, "c": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "grid.set", "id": "branches", "r": 1, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "branches", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "main", "r": 0, "c": 4}
+{"op": "note", "text": "Merge conflict: B2 changes line 5 of api.py, which B1 changed on main after B2 was cut"}
+{"op": "grid.set", "id": "branches", "r": 1, "c": 0, "value": 1}
+{"op": "grid.text", "id": "branches", "r": 1, "c": 2, "text": "back"}
+{"op": "grid.mark", "id": "branches", "r": 1, "c": 2, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 2}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "grid.set", "id": "branches", "r": 2, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "branches", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "main", "r": 0, "c": 0}
+{"op": "grid.get", "id": "main", "r": 0, "c": 1}
+{"op": "grid.get", "id": "main", "r": 0, "c": 2}
+{"op": "note", "text": "Merge conflict: B3 changes line 3 of api.py, which B1 changed on main after B3 was cut"}
+{"op": "grid.set", "id": "branches", "r": 2, "c": 0, "value": 1}
+{"op": "grid.text", "id": "branches", "r": 2, "c": 2, "text": "back"}
+{"op": "grid.mark", "id": "branches", "r": 2, "c": 2, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 3}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "grid.set", "id": "branches", "r": 3, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "branches", "r": 3, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "main", "r": 0, "c": 5}
+{"op": "note", "text": "Merge conflict: B4 changes line 6 of api.py, which B1 changed on main after B4 was cut"}
+{"op": "grid.set", "id": "branches", "r": 3, "c": 0, "value": 1}
+{"op": "grid.text", "id": "branches", "r": 3, "c": 2, "text": "back"}
+{"op": "grid.mark", "id": "branches", "r": 3, "c": 2, "state": "frontier"}
+{"op": "seq.push_back", "id": "queue", "value": 4}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "grid.set", "id": "branches", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "branches", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "main", "r": 0, "c": 4}
+{"op": "grid.get", "id": "main", "r": 0, "c": 5}
+{"op": "grid.get", "id": "main", "r": 0, "c": 6}
+{"op": "grid.get", "id": "main", "r": 0, "c": 7}
+{"op": "var", "name": "test runs", "value": 2}
+{"op": "grid.set", "id": "main", "r": 0, "c": 4, "value": 2}
+{"op": "grid.set", "id": "main", "r": 0, "c": 5, "value": 2}
+{"op": "grid.set", "id": "main", "r": 0, "c": 6, "value": 2}
+{"op": "grid.set", "id": "main", "r": 0, "c": 7, "value": 2}
+{"op": "seq.push_back", "id": "merged", "value": 2}
+{"op": "var", "name": "main version", "value": 2}
+{"op": "grid.text", "id": "branches", "r": 1, "c": 2, "text": "main"}
+{"op": "grid.mark", "id": "branches", "r": 1, "c": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "grid.set", "id": "branches", "r": 2, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "branches", "r": 2, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "main", "r": 0, "c": 0}
+{"op": "grid.get", "id": "main", "r": 0, "c": 1}
+{"op": "grid.get", "id": "main", "r": 0, "c": 2}
+{"op": "grid.get", "id": "main", "r": 0, "c": 3}
+{"op": "var", "name": "test runs", "value": 3}
+{"op": "grid.set", "id": "main", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "main", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "main", "r": 0, "c": 2, "value": 3}
+{"op": "grid.set", "id": "main", "r": 0, "c": 3, "value": 3}
+{"op": "seq.push_back", "id": "merged", "value": 3}
+{"op": "var", "name": "main version", "value": 3}
+{"op": "grid.text", "id": "branches", "r": 2, "c": 2, "text": "main"}
+{"op": "grid.mark", "id": "branches", "r": 2, "c": 2, "state": "done"}
+{"op": "seq.pop_front", "id": "queue"}
+{"op": "grid.set", "id": "branches", "r": 3, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "branches", "r": 3, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "main", "r": 0, "c": 5}
+{"op": "note", "text": "Merge conflict: B4 changes line 6 of api.py, which B2 changed on main after B4 was cut"}
+{"op": "grid.text", "id": "branches", "r": 3, "c": 2, "text": "out"}
+{"op": "grid.mark", "id": "branches", "r": 3, "c": 2, "state": "rejected"}
+{"op": "note", "text": "3 of 4 branches are on main, after 7 turns at the head of the queue"}

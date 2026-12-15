@@ -1,0 +1,37 @@
+{
+  "id": "agents/routing",
+  "title": "Routing",
+  "module": "R",
+  "tier": 2,
+  "summary": "Classify each incoming request and send it to the handler built for its kind, with a default route for requests that fit none.",
+  "complexity": {
+    "best": "O(words) per request",
+    "average": "O(words x routes) per request",
+    "worst": "O(words x keywords) per request",
+    "space": "O(keywords)"
+  },
+  "inputs": [
+    {
+      "id": "clear-requests",
+      "title": "Five requests that each fit one route clearly"
+    },
+    {
+      "id": "no-route-fits",
+      "title": "Requests with no keywords, or too few to pass the threshold, go to the default route"
+    },
+    {
+      "id": "misrouted",
+      "title": "Two requests whose words point the wrong way: counting keywords is not understanding"
+    },
+    {
+      "id": "model-tiers",
+      "title": "Model routing: the same mechanism picks a small, medium or large model for each request"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/routing.py",
+    "cpp": "impl/cpp/topics/agents/routing.cpp",
+    "csharp": "impl/csharp/Topics/Agents/Routing.cs",
+    "java": "impl/java/src/main/java/topics/agents/Routing.java"
+  }
+}

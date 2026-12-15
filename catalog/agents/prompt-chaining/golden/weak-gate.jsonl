@@ -1,0 +1,55 @@
+{"trace": 1, "topic": "agents/prompt-chaining", "input": "weak-gate"}
+{"op": "legend", "state": "active", "name": "Running"}
+{"op": "legend", "state": "done", "name": "Passed"}
+{"op": "legend", "state": "rejected", "name": "Stopped at the gate"}
+{"op": "legend", "state": "path", "name": "Handed on"}
+{"op": "graph.new", "id": "chain", "directed": true, "nodes": [{"label": "input", "x": 0.1, "y": 0.25}, {"label": "trim", "x": 0.5, "y": 0.25}, {"label": "summarise", "x": 0.9, "y": 0.25}, {"label": "headline", "x": 0.9, "y": 0.75}, {"label": "tag", "x": 0.5, "y": 0.75}, {"label": "output", "x": 0.1, "y": 0.75}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1]]}
+{"op": "text.new", "id": "data", "text": "the van is due fri at noon"}
+{"op": "grid.new", "id": "calls", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["in", "out", "gate"]}
+{"op": "graph.label", "id": "chain", "u": 1, "v": 2, "text": "no the"}
+{"op": "graph.label", "id": "chain", "u": 2, "v": 3, "text": "at most 5 words"}
+{"op": "graph.label", "id": "chain", "u": 3, "v": 4, "text": "at most 5 words"}
+{"op": "graph.label", "id": "chain", "u": 4, "v": 5, "text": "at most 6 words"}
+{"op": "graph.node", "id": "chain", "node": 0, "state": "done"}
+{"op": "graph.edge", "id": "chain", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "chain", "node": 1, "state": "active"}
+{"op": "text.splice", "id": "data", "i": 0, "count": 26, "text": "van is due fri at noon"}
+{"op": "grid.add_row", "id": "calls", "label": "trim"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 0, "value": 7}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 1, "value": 6}
+{"op": "var", "name": "tokens used", "value": 13}
+{"op": "grid.text", "id": "calls", "r": 0, "c": 2, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 2, "state": "done"}
+{"op": "graph.node", "id": "chain", "node": 1, "state": "done"}
+{"op": "graph.edge", "id": "chain", "u": 1, "v": 2, "state": "path"}
+{"op": "graph.node", "id": "chain", "node": 2, "state": "active"}
+{"op": "text.splice", "id": "data", "i": 0, "count": 22, "text": "van is due"}
+{"op": "grid.add_row", "id": "calls", "label": "summarise"}
+{"op": "grid.set", "id": "calls", "r": 1, "c": 0, "value": 6}
+{"op": "grid.set", "id": "calls", "r": 1, "c": 1, "value": 3}
+{"op": "var", "name": "tokens used", "value": 22}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 2, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 2, "state": "done"}
+{"op": "graph.node", "id": "chain", "node": 2, "state": "done"}
+{"op": "graph.edge", "id": "chain", "u": 2, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "active"}
+{"op": "text.splice", "id": "data", "i": 0, "count": 10, "text": "VAN IS DUE"}
+{"op": "grid.add_row", "id": "calls", "label": "headline"}
+{"op": "grid.set", "id": "calls", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "calls", "r": 2, "c": 1, "value": 3}
+{"op": "var", "name": "tokens used", "value": 28}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 2, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 2, "state": "done"}
+{"op": "graph.node", "id": "chain", "node": 3, "state": "done"}
+{"op": "graph.edge", "id": "chain", "u": 3, "v": 4, "state": "path"}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "active"}
+{"op": "text.splice", "id": "data", "i": 0, "count": 10, "text": "VAN IS DUE [OPS]"}
+{"op": "grid.add_row", "id": "calls", "label": "tag"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 0, "value": 3}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 1, "value": 4}
+{"op": "var", "name": "tokens used", "value": 35}
+{"op": "grid.text", "id": "calls", "r": 3, "c": 2, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 3, "c": 2, "state": "done"}
+{"op": "graph.node", "id": "chain", "node": 4, "state": "done"}
+{"op": "graph.edge", "id": "chain", "u": 4, "v": 5, "state": "path"}
+{"op": "graph.node", "id": "chain", "node": 5, "state": "done"}

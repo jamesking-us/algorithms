@@ -1,0 +1,37 @@
+{
+  "id": "agents/task-graph-scheduling",
+  "title": "Task graph and shared task list",
+  "module": "R",
+  "tier": 2,
+  "summary": "Arrange tasks as a dependency graph and let a pool of agents claim ready tasks from one shared list, so independent work runs side by side and blocked work waits.",
+  "complexity": {
+    "best": "O(V + E)",
+    "average": "O(V + E + V x agents)",
+    "worst": "O(V + E + V x agents)",
+    "space": "O(V + E)"
+  },
+  "inputs": [
+    {
+      "id": "one-agent",
+      "title": "One agent works through the list alone: the plan takes the sum of all durations"
+    },
+    {
+      "id": "two-agents",
+      "title": "Two agents share the list: independent tasks overlap and the plan finishes sooner"
+    },
+    {
+      "id": "three-agents",
+      "title": "Three agents reach the floor set by the longest chain of dependencies"
+    },
+    {
+      "id": "failed-task-retried",
+      "title": "With two agents, the first attempt at one task fails and it goes back on the list"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/task_graph_scheduling.py",
+    "cpp": "impl/cpp/topics/agents/task_graph_scheduling.cpp",
+    "csharp": "impl/csharp/Topics/Agents/TaskGraphScheduling.cs",
+    "java": "impl/java/src/main/java/topics/agents/TaskGraphScheduling.java"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "task": "What does the invoice say?",
+  "files": [["orders.txt", "order 12 shipped"], ["bills.txt", "bill 7 paid"]],
+  "rules": [
+    {"after": "user", "has": "", "calls": [["search", "invoice"]], "answer": ""},
+    {"after": "search", "has": "no", "calls": [["search", "invoice"]], "answer": ""},
+    {"after": "search", "has": "", "calls": [["read", "$1"]], "answer": ""},
+    {"after": "read", "has": "", "calls": [], "answer": "It says $1 $2 $3"}
+  ],
+  "max_turns": 8,
+  "repeat_limit": 3
+}

@@ -1,0 +1,33 @@
+{
+  "id": "agents/prompt-chaining",
+  "title": "Prompt chaining",
+  "module": "R",
+  "tier": 2,
+  "summary": "Break a task into a fixed sequence of model calls, each consuming the output of the one before, and check every intermediate result in code so that a bad one stops the chain early.",
+  "complexity": {
+    "best": "1 call",
+    "average": "O(steps) calls",
+    "worst": "O(steps) calls",
+    "space": "O(text)"
+  },
+  "inputs": [
+    {
+      "id": "all-gates-pass",
+      "title": "Every gate passes: four calls turn a note into a tagged headline"
+    },
+    {
+      "id": "gate-stops-the-chain",
+      "title": "The summary loses the day: its gate fails and the two later steps never run"
+    },
+    {
+      "id": "weak-gate",
+      "title": "A gate that only counts words lets the faulty summary through, and the chain delivers a wrong headline"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/prompt_chaining.py",
+    "cpp": "impl/cpp/topics/agents/prompt_chaining.cpp",
+    "csharp": "impl/csharp/Topics/Agents/PromptChaining.cs",
+    "java": "impl/java/src/main/java/topics/agents/PromptChaining.java"
+  }
+}

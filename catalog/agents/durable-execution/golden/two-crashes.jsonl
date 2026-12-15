@@ -1,0 +1,114 @@
+{"trace": 1, "topic": "agents/durable-execution", "input": "two-crashes"}
+{"op": "legend", "state": "visited", "name": "Replayed from the log"}
+{"op": "legend", "state": "done", "name": "Logged"}
+{"op": "legend", "state": "rejected", "name": "Side effect repeated"}
+{"op": "grid.new", "id": "without log", "rows": 5, "cols": 2, "walls": [], "values": null, "row_labels": ["reserve stock", "charge card", "send receipt", "book courier", "close order"], "col_labels": ["runs", "result"]}
+{"op": "var", "name": "process starts", "value": 1}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 1, "value": 101}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 1, "value": 201}
+{"op": "note", "text": "Crash: the process dies and its memory is lost. Nothing records what was done, so the restart begins again"}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "without log", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "without log", "r": 1, "c": 1, "state": "idle"}
+{"op": "var", "name": "process starts", "value": 2}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "without log", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 1, "value": 102}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "without log", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 1, "value": 202}
+{"op": "grid.set", "id": "without log", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "without log", "r": 2, "c": 1, "value": 301}
+{"op": "grid.set", "id": "without log", "r": 3, "c": 0, "value": 1}
+{"op": "grid.set", "id": "without log", "r": 3, "c": 1, "value": 401}
+{"op": "note", "text": "Crash: the process dies and its memory is lost. Nothing records what was done, so the restart begins again"}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "without log", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "without log", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "without log", "r": 2, "c": 1, "value": null}
+{"op": "grid.mark", "id": "without log", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "without log", "r": 3, "c": 1, "value": null}
+{"op": "grid.mark", "id": "without log", "r": 3, "c": 1, "state": "idle"}
+{"op": "var", "name": "process starts", "value": 3}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 0, "value": 3}
+{"op": "grid.mark", "id": "without log", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "without log", "r": 0, "c": 1, "value": 103}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 0, "value": 3}
+{"op": "grid.mark", "id": "without log", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "without log", "r": 1, "c": 1, "value": 203}
+{"op": "grid.set", "id": "without log", "r": 2, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "without log", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "without log", "r": 2, "c": 1, "value": 302}
+{"op": "grid.set", "id": "without log", "r": 3, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "without log", "r": 3, "c": 0, "state": "rejected"}
+{"op": "grid.set", "id": "without log", "r": 3, "c": 1, "value": 402}
+{"op": "grid.set", "id": "without log", "r": 4, "c": 0, "value": 1}
+{"op": "grid.set", "id": "without log", "r": 4, "c": 1, "value": 501}
+{"op": "note", "text": "Without a log, the restart repeated the side effects of: reserve stock, charge card, send receipt, book courier"}
+{"op": "grid.new", "id": "with log", "rows": 5, "cols": 2, "walls": [], "values": null, "row_labels": ["reserve stock", "charge card", "send receipt", "book courier", "close order"], "col_labels": ["runs", "result"]}
+{"op": "grid.new", "id": "log", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["result"]}
+{"op": "var", "name": "process starts", "value": 1}
+{"op": "grid.set", "id": "with log", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "with log", "r": 0, "c": 1, "value": 101}
+{"op": "grid.add_row", "id": "log", "label": "reserve stock"}
+{"op": "grid.set", "id": "log", "r": 0, "c": 0, "value": 101}
+{"op": "grid.mark", "id": "log", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "with log", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "with log", "r": 1, "c": 1, "value": 201}
+{"op": "grid.add_row", "id": "log", "label": "charge card"}
+{"op": "grid.set", "id": "log", "r": 1, "c": 0, "value": 201}
+{"op": "grid.mark", "id": "log", "r": 1, "c": 0, "state": "done"}
+{"op": "note", "text": "Crash: the process dies and its memory is lost. The log survives: the restart replays 2 steps from it"}
+{"op": "grid.set", "id": "with log", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "with log", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "with log", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "with log", "r": 1, "c": 1, "state": "idle"}
+{"op": "var", "name": "process starts", "value": 2}
+{"op": "grid.get", "id": "log", "r": 0, "c": 0}
+{"op": "grid.set", "id": "with log", "r": 0, "c": 1, "value": 101}
+{"op": "grid.mark", "id": "with log", "r": 0, "c": 1, "state": "visited"}
+{"op": "grid.get", "id": "log", "r": 1, "c": 0}
+{"op": "grid.set", "id": "with log", "r": 1, "c": 1, "value": 201}
+{"op": "grid.mark", "id": "with log", "r": 1, "c": 1, "state": "visited"}
+{"op": "grid.set", "id": "with log", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "with log", "r": 2, "c": 1, "value": 301}
+{"op": "grid.add_row", "id": "log", "label": "send receipt"}
+{"op": "grid.set", "id": "log", "r": 2, "c": 0, "value": 301}
+{"op": "grid.mark", "id": "log", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "with log", "r": 3, "c": 0, "value": 1}
+{"op": "grid.set", "id": "with log", "r": 3, "c": 1, "value": 401}
+{"op": "grid.add_row", "id": "log", "label": "book courier"}
+{"op": "grid.set", "id": "log", "r": 3, "c": 0, "value": 401}
+{"op": "grid.mark", "id": "log", "r": 3, "c": 0, "state": "done"}
+{"op": "note", "text": "Crash: the process dies and its memory is lost. The log survives: the restart replays 4 steps from it"}
+{"op": "grid.set", "id": "with log", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "with log", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "with log", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "with log", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "with log", "r": 2, "c": 1, "value": null}
+{"op": "grid.mark", "id": "with log", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "with log", "r": 3, "c": 1, "value": null}
+{"op": "grid.mark", "id": "with log", "r": 3, "c": 1, "state": "idle"}
+{"op": "var", "name": "process starts", "value": 3}
+{"op": "grid.get", "id": "log", "r": 0, "c": 0}
+{"op": "grid.set", "id": "with log", "r": 0, "c": 1, "value": 101}
+{"op": "grid.mark", "id": "with log", "r": 0, "c": 1, "state": "visited"}
+{"op": "grid.get", "id": "log", "r": 1, "c": 0}
+{"op": "grid.set", "id": "with log", "r": 1, "c": 1, "value": 201}
+{"op": "grid.mark", "id": "with log", "r": 1, "c": 1, "state": "visited"}
+{"op": "grid.get", "id": "log", "r": 2, "c": 0}
+{"op": "grid.set", "id": "with log", "r": 2, "c": 1, "value": 301}
+{"op": "grid.mark", "id": "with log", "r": 2, "c": 1, "state": "visited"}
+{"op": "grid.get", "id": "log", "r": 3, "c": 0}
+{"op": "grid.set", "id": "with log", "r": 3, "c": 1, "value": 401}
+{"op": "grid.mark", "id": "with log", "r": 3, "c": 1, "state": "visited"}
+{"op": "grid.set", "id": "with log", "r": 4, "c": 0, "value": 1}
+{"op": "grid.set", "id": "with log", "r": 4, "c": 1, "value": 501}
+{"op": "grid.add_row", "id": "log", "label": "close order"}
+{"op": "grid.set", "id": "log", "r": 4, "c": 0, "value": 501}
+{"op": "grid.mark", "id": "log", "r": 4, "c": 0, "state": "done"}
+{"op": "note", "text": "With the log, every side effect happened exactly once"}
