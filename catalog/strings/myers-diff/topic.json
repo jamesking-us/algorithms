@@ -1,0 +1,37 @@
+{
+  "id": "strings/myers-diff",
+  "title": "Myers diff",
+  "module": "I",
+  "tier": 3,
+  "summary": "Find the shortest edit script between two sequences the way diff tools do: for D = 0, 1, 2, ... find the furthest point each diagonal of the edit graph can reach with D insertions and deletions, then walk back from the corner.",
+  "complexity": {
+    "best": "O(N + M) when the sequences are equal",
+    "average": "O(N + M + D²) expected on random sequences",
+    "worst": "O((N + M) · D)",
+    "space": "O((N + M) · D) as written, O(D²) with trimmed rounds"
+  },
+  "inputs": [
+    {
+      "id": "classic",
+      "title": "ABCABBA to CBABAC: five edits"
+    },
+    {
+      "id": "one-change",
+      "title": "One character removed from MISSISSIPPI: two long snakes and one edit"
+    },
+    {
+      "id": "insertions-only",
+      "title": "ACEG to ABCDEFG: three insertions"
+    },
+    {
+      "id": "nothing-in-common",
+      "title": "ABCD to XYZ: no snakes, every diagonal explored"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/myers_diff.py",
+    "cpp": "impl/cpp/topics/strings/myers_diff.cpp",
+    "csharp": "impl/csharp/Topics/Strings/MyersDiff.cs",
+    "java": "impl/java/src/main/java/topics/strings/MyersDiff.java"
+  }
+}

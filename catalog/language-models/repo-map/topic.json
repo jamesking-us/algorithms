@@ -1,0 +1,33 @@
+{
+  "id": "language-models/repo-map",
+  "title": "Repo map",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Choose which files of a repository to outline for a model: rank the files by a PageRank walk that keeps restarting at the files in the conversation, then take outlines in rank order until the token budget is full.",
+  "complexity": {
+    "best": "O(V + E)",
+    "average": "O(k · (V + E)) for k rounds",
+    "worst": "O(k · (V + E) + V²) with the simple sort",
+    "space": "O(V + E)"
+  },
+  "inputs": [
+    {
+      "id": "no-conversation",
+      "title": "No conversation yet: the map is the files everything else refers to"
+    },
+    {
+      "id": "conversation-moves",
+      "title": "The conversation moves from auth to cart, and the map follows it"
+    },
+    {
+      "id": "tight-budget",
+      "title": "A budget of 6 tokens: only the shared helper fits, whatever is being edited"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/repo_map.py",
+    "cpp": "impl/cpp/topics/language_models/repo_map.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/RepoMap.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/RepoMap.java"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "search_tool_tokens": 100,
+  "top_k": 2,
+  "ignore": ["a", "an", "the", "of", "to", "in", "for", "and", "or", "from", "on", "by", "about"],
+  "tools": [
+    {"name": "read_file", "description": "read the contents of a file", "tokens": 80},
+    {"name": "write_file", "description": "write text to a file", "tokens": 90},
+    {"name": "run_tests", "description": "run the test suite and report failures", "tokens": 110},
+    {"name": "search_code", "description": "search the code for a pattern", "tokens": 100},
+    {"name": "search_issues", "description": "search issues in the tracker by keyword", "tokens": 120},
+    {"name": "create_issue", "description": "create a new issue in the tracker", "tokens": 130},
+    {"name": "send_email", "description": "send an email message to a recipient", "tokens": 140},
+    {"name": "post_message", "description": "post a message to a chat channel", "tokens": 110},
+    {"name": "query_database", "description": "run a sql query to look up rows in a database table", "tokens": 160},
+    {"name": "render_chart", "description": "draw a chart graph plot or picture from a table of numbers", "tokens": 170}
+  ],
+  "tasks": [
+    {"query": "search the tracker for issues about login", "needs": "search_issues"},
+    {"query": "draw a picture of monthly sales", "needs": "render_chart"},
+    {"query": "look up orders in the customer table", "needs": "query_database"}
+  ]
+}

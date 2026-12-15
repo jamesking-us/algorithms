@@ -1,0 +1,70 @@
+{"trace": 1, "topic": "agents/permission-rules", "input": "broad-allow-with-carve-outs"}
+{"op": "legend", "state": "done", "name": "Allowed"}
+{"op": "legend", "state": "frontier", "name": "Ask the user"}
+{"op": "legend", "state": "rejected", "name": "Denied"}
+{"op": "grid.new", "id": "rules", "rows": 6, "cols": 9, "walls": [], "values": null, "row_labels": ["allow *(*)", "deny bash(rm *)", "deny bash(git push*)", "deny read(.env*)", "ask bash(npm install*)", "no rule: ask"], "col_labels": ["read(src/app.js)", "bash(npm test)", "edit(src/app.js)", "bash(npm install left-pad)", "bash(rm -rf build)", "read(.env)", "bash(git push origin main)", "bash(cd build && rm -rf .)", "bash(cat .env)"]}
+{"op": "var", "name": "mode default", "value": "ask"}
+{"op": "var", "name": "call", "value": "read(src/app.js)"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 0, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 0, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 0, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 0, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 0, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "allowed", "value": 1}
+{"op": "var", "name": "call", "value": "bash(npm test)"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 1, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 1, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 1, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 1, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 1, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 0, "c": 1, "state": "done"}
+{"op": "var", "name": "allowed", "value": 2}
+{"op": "var", "name": "call", "value": "edit(src/app.js)"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 2, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 0, "c": 2, "state": "done"}
+{"op": "var", "name": "allowed", "value": 3}
+{"op": "var", "name": "call", "value": "bash(npm install left-pad)"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 3, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 3, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 3, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 3, "text": "ask"}
+{"op": "grid.mark", "id": "rules", "r": 4, "c": 3, "state": "frontier"}
+{"op": "var", "name": "approvals asked", "value": 1}
+{"op": "var", "name": "call", "value": "bash(rm -rf build)"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 4, "text": "deny"}
+{"op": "grid.mark", "id": "rules", "r": 1, "c": 4, "state": "rejected"}
+{"op": "var", "name": "denied", "value": 1}
+{"op": "var", "name": "call", "value": "read(.env)"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 5, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 5, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 5, "text": "deny"}
+{"op": "grid.mark", "id": "rules", "r": 3, "c": 5, "state": "rejected"}
+{"op": "var", "name": "denied", "value": 2}
+{"op": "var", "name": "call", "value": "bash(git push origin main)"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 6, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 6, "text": "deny"}
+{"op": "grid.mark", "id": "rules", "r": 2, "c": 6, "state": "rejected"}
+{"op": "var", "name": "denied", "value": 3}
+{"op": "var", "name": "call", "value": "bash(cd build && rm -rf .)"}
+{"op": "note", "text": "This call deletes files too, but its text does not start with rm"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 7, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 0, "c": 7, "state": "done"}
+{"op": "var", "name": "allowed", "value": 4}
+{"op": "var", "name": "call", "value": "bash(cat .env)"}
+{"op": "note", "text": "And this one reads the secrets file through bash, where the read rule does not look"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 8, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 8, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 8, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 8, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 8, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 0, "c": 8, "state": "done"}
+{"op": "var", "name": "allowed", "value": 5}

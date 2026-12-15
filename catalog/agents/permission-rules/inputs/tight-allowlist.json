@@ -1,0 +1,24 @@
+{
+  "mode": "ask",
+  "rules": [
+    {"effect": "allow", "tool": "read", "pattern": "*"},
+    {"effect": "allow", "tool": "edit", "pattern": "src/*"},
+    {"effect": "allow", "tool": "bash", "pattern": "git status"},
+    {"effect": "allow", "tool": "bash", "pattern": "git diff*"},
+    {"effect": "allow", "tool": "bash", "pattern": "npm test"},
+    {"effect": "deny", "tool": "read", "pattern": ".env*"}
+  ],
+  "calls": [
+    {"tool": "read", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "git status"},
+    {"tool": "bash", "arg": "npm test"},
+    {"tool": "edit", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "npm test"},
+    {"tool": "read", "arg": ".env"},
+    {"tool": "bash", "arg": "git diff main"},
+    {"tool": "bash", "arg": "npm install left-pad"},
+    {"tool": "edit", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "npm test"},
+    {"tool": "bash", "arg": "git push origin main"}
+  ]
+}

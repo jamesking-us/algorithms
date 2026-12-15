@@ -1,0 +1,37 @@
+{
+  "id": "agents/permission-rules",
+  "title": "Permission rules",
+  "module": "R",
+  "tier": 2,
+  "summary": "Decide what happens to each tool call an agent wants to make from a list of allow, ask and deny rules: deny wins over ask, ask over allow, and a call no rule matches gets the permission mode's default.",
+  "complexity": {
+    "best": "O(1) when the first deny rule matches",
+    "average": "O(r) per call for r rules",
+    "worst": "O(r · L) per call for patterns of length L",
+    "space": "O(r)"
+  },
+  "inputs": [
+    {
+      "id": "tight-allowlist",
+      "title": "A tight allowlist: routine calls pass, a secrets file is denied, the rest is asked"
+    },
+    {
+      "id": "broad-allow-with-carve-outs",
+      "title": "Allow everything, deny a few prefixes: two calls slip past the carve-outs"
+    },
+    {
+      "id": "ask-for-everything",
+      "title": "No allow rules: ten approval prompts for eleven calls"
+    },
+    {
+      "id": "no-one-to-ask",
+      "title": "The same allowlist where no one can be asked: unmatched calls are denied"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/permission_rules.py",
+    "cpp": "impl/cpp/topics/agents/permission_rules.cpp",
+    "csharp": "impl/csharp/Topics/Agents/PermissionRules.cs",
+    "java": "impl/java/src/main/java/topics/agents/PermissionRules.java"
+  }
+}

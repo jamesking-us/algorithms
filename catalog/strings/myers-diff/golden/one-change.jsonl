@@ -1,0 +1,61 @@
+{"trace": 1, "topic": "strings/myers-diff", "input": "one-change"}
+{"op": "legend", "state": "visited", "name": "Snake"}
+{"op": "legend", "state": "path", "name": "Shortest edit path"}
+{"op": "legend", "state": "rejected", "name": "Deleted"}
+{"op": "legend", "state": "done", "name": "Inserted"}
+{"op": "grid.new", "id": "edit graph", "rows": 11, "cols": 12, "walls": [], "values": null, "row_labels": ["", "M", "I", "S", "S", "I", "S", "I", "P", "P", "I"], "col_labels": ["", "M", "I", "S", "S", "I", "S", "S", "I", "P", "P", "I"]}
+{"op": "grid.new", "id": "furthest x", "rows": 1, "cols": 22, "walls": [], "values": null, "row_labels": ["x"], "col_labels": ["-10", "-9", "-8", "-7", "-6", "-5", "-4", "-3", "-2", "-1", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]}
+{"op": "text.new", "id": "diff", "text": ""}
+{"op": "var", "name": "edits", "value": 0}
+{"op": "grid.set", "id": "edit graph", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "edit graph", "r": 1, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "edit graph", "r": 1, "c": 1, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 2, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "edit graph", "r": 2, "c": 2, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 3, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "edit graph", "r": 3, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 4, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "edit graph", "r": 4, "c": 4, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 5, "c": 5, "value": 0}
+{"op": "grid.mark", "id": "edit graph", "r": 5, "c": 5, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 6, "c": 6, "value": 0}
+{"op": "grid.mark", "id": "edit graph", "r": 6, "c": 6, "state": "visited"}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 10, "value": 6}
+{"op": "var", "name": "edits", "value": 1}
+{"op": "grid.set", "id": "edit graph", "r": 7, "c": 6, "value": 1}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 9, "value": 6}
+{"op": "grid.set", "id": "edit graph", "r": 6, "c": 7, "value": 1}
+{"op": "grid.set", "id": "edit graph", "r": 7, "c": 8, "value": 1}
+{"op": "grid.mark", "id": "edit graph", "r": 7, "c": 8, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 8, "c": 9, "value": 1}
+{"op": "grid.mark", "id": "edit graph", "r": 8, "c": 9, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 9, "c": 10, "value": 1}
+{"op": "grid.mark", "id": "edit graph", "r": 9, "c": 10, "state": "visited"}
+{"op": "grid.set", "id": "edit graph", "r": 10, "c": 11, "value": 1}
+{"op": "grid.mark", "id": "edit graph", "r": 10, "c": 11, "state": "visited"}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 11, "value": 11}
+{"op": "grid.mark", "id": "edit graph", "r": 10, "c": 11, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 9, "c": 10, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 8, "c": 9, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 7, "c": 8, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 6, "c": 7, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 6, "c": 6, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 5, "c": 5, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 4, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 3, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 2, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 1, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 0, "c": 0, "state": "path"}
+{"op": "text.append", "id": "diff", "text": " M"}
+{"op": "text.append", "id": "diff", "text": " I"}
+{"op": "text.append", "id": "diff", "text": " S"}
+{"op": "text.append", "id": "diff", "text": " S"}
+{"op": "text.append", "id": "diff", "text": " I"}
+{"op": "text.append", "id": "diff", "text": " S"}
+{"op": "text.append", "id": "diff", "text": "-S"}
+{"op": "text.mark", "id": "diff", "i": 12, "state": "rejected"}
+{"op": "text.mark", "id": "diff", "i": 13, "state": "rejected"}
+{"op": "text.append", "id": "diff", "text": " I"}
+{"op": "text.append", "id": "diff", "text": " P"}
+{"op": "text.append", "id": "diff", "text": " P"}
+{"op": "text.append", "id": "diff", "text": " I"}
