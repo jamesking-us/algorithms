@@ -1,0 +1,229 @@
+{"trace": 1, "topic": "language-models/knowledge-distillation", "input": "soft-teacher"}
+{"op": "legend", "state": "tree", "name": "Class 1"}
+{"op": "legend", "state": "active", "name": "Class 2"}
+{"op": "legend", "state": "done", "name": "Class 3"}
+{"op": "legend", "state": "rejected", "name": "Disagrees with the teacher"}
+{"op": "legend", "state": "pivot", "name": "Hard-label student"}
+{"op": "plane.new", "id": "points", "x_min": -5.0, "x_max": 5.0, "y_min": -5.0, "y_max": 5.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "points", "point": 0, "x": 0.5, "y": -2.5, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "points", "point": 0, "group": 2}
+{"op": "plane.add", "id": "points", "point": 1, "x": 1.5, "y": -4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "points", "point": 1, "group": 2}
+{"op": "plane.add", "id": "points", "point": 2, "x": -3.5, "y": 4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "points", "point": 2, "group": 1}
+{"op": "plane.add", "id": "points", "point": 3, "x": -3.0, "y": 1.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "points", "point": 3, "group": 1}
+{"op": "plane.add", "id": "points", "point": 4, "x": 4.5, "y": -4.0, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "points", "point": 4, "group": 2}
+{"op": "plane.add", "id": "points", "point": 5, "x": 3.5, "y": -1.5, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "points", "point": 5, "group": 0}
+{"op": "plane.add", "id": "points", "point": 6, "x": -4.0, "y": -3.5, "label": null, "shape": "dot"}
+{"op": "plane.group", "id": "points", "point": 6, "group": 2}
+{"op": "plane.add", "id": "points", "point": 7, "x": 2.0, "y": 2.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 7, "group": 0}
+{"op": "plane.add", "id": "points", "point": 8, "x": -3.5, "y": -1.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 8, "group": 1}
+{"op": "plane.add", "id": "points", "point": 9, "x": 2.0, "y": -4.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 9, "group": 2}
+{"op": "plane.add", "id": "points", "point": 10, "x": 4.5, "y": -3.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 10, "group": 0}
+{"op": "plane.add", "id": "points", "point": 11, "x": -1.0, "y": 4.5, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 11, "group": 1}
+{"op": "plane.add", "id": "points", "point": 12, "x": -4.0, "y": 4.5, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 12, "group": 1}
+{"op": "plane.add", "id": "points", "point": 13, "x": 4.5, "y": 1.5, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 13, "group": 0}
+{"op": "plane.add", "id": "points", "point": 14, "x": -4.0, "y": -1.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 14, "group": 1}
+{"op": "plane.add", "id": "points", "point": 15, "x": -4.0, "y": 4.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 15, "group": 1}
+{"op": "plane.add", "id": "points", "point": 16, "x": -2.5, "y": 0.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 16, "group": 1}
+{"op": "plane.add", "id": "points", "point": 17, "x": 2.0, "y": -2.5, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 17, "group": 2}
+{"op": "plane.add", "id": "points", "point": 18, "x": 4.0, "y": -3.0, "label": null, "shape": "diamond"}
+{"op": "plane.group", "id": "points", "point": 18, "group": 2}
+{"op": "plot.new", "id": "distance from the teacher", "series": ["hard labels", "soft targets"], "x_label": "epoch", "y_label": "held-out cross-entropy"}
+{"op": "grid.new", "id": "results", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["hard labels", "soft targets"], "col_labels": ["held-out loss", "disagreements"]}
+{"op": "var", "name": "temperature", "value": 1}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 0, "y": 1.0986122886681096}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 1, "y": 0.7725701127221439}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 2, "y": 0.6583268091167601}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 3, "y": 0.5996194884345051}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 4, "y": 0.5630567843234523}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 5, "y": 0.5377467513291952}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 6, "y": 0.5190264416303975}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 7, "y": 0.5045425965141926}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 8, "y": 0.49296722266220677}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 9, "y": 0.4834875139425274}
+{"op": "var", "name": "epoch", "value": 10}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 1", "points": [[5.0, -2.2041658251595315], [5.0, 5.0], [2.4868944368800214, 5.0], [0.1641400592562099, 0.10771325302534773]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 2", "points": [[0.164140059256209, 0.10771325302534684], [2.4868944368800214, 5.0], [-5.0, 5.0], [-5.0, -1.2730229112009726]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -2.2041658251595315], [0.16414005925620945, 0.10771325302534684], [-5.0, -1.273022911200973]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 10, "y": 0.47557452584873633}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 11, "y": 0.4688672781932102}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 12, "y": 0.46310995351009115}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 13, "y": 0.45811564156469764}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 14, "y": 0.4537442929195898}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 15, "y": 0.44988872286747444}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 16, "y": 0.44646540006556273}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 17, "y": 0.4434081967607694}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 18, "y": 0.4406640367710437}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 19, "y": 0.4381897962555106}
+{"op": "var", "name": "epoch", "value": 20}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 1", "points": [[5.0, -2.696080850413531], [5.0, 5.0], [2.009933998083394, 5.0], [0.11899086943798376, 0.06000981552463358]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 2", "points": [[0.11899086943798398, 0.06000981552463447], [2.009933998083394, 5.0], [-5.0, 5.0], [-5.0, -1.1475781580651159]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -2.696080850413531], [0.11899086943798398, 0.06000981552463314], [-5.0, -1.1475781580651159]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 20, "y": 0.43595005306924245}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 21, "y": 0.4339154239630066}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 22, "y": 0.43206131712540835}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 23, "y": 0.4303669833711372}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 24, "y": 0.4288147854570444}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 25, "y": 0.42738962898180205}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 26, "y": 0.42607851452638346}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 27, "y": 0.4248701818360093}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 28, "y": 0.423754824631642}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 29, "y": 0.4227238601605185}
+{"op": "var", "name": "epoch", "value": 30}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 1", "points": [[5.0, -2.8928372804243714], [5.0, 5.0], [1.6955478854120853, 5.0], [0.09397094192799238, 0.030422310997554547]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 2", "points": [[0.09397094192799216, 0.030422310997554547], [1.6955478854120853, 5.0], [-5.0, 5.0], [-5.0, -1.1052794010583646]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -2.8928372804243714], [0.09397094192799216, 0.030422310997554547], [-5.0, -1.1052794010583642]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 30, "y": 0.42176974156209246}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 31, "y": 0.4208858040105869}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 32, "y": 0.42006613771696655}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 33, "y": 0.4193054824497395}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 34, "y": 0.41859913941702925}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 35, "y": 0.41794289724809963}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 36, "y": 0.4173329694965539}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 37, "y": 0.4167659416139524}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 38, "y": 0.4162387257509401}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 39, "y": 0.4157485220619391}
+{"op": "var", "name": "epoch", "value": 40}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 1", "points": [[5.0, -2.9969792041518275], [5.0, 5.0], [1.463652954293226, 5.0], [0.07733585000900778, 0.008776196004454562]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 2", "points": [[0.077335850009008, 0.00877619600445545], [1.463652954293226, 5.0], [-5.0, 5.0], [-5.0, -1.083095644082733]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -2.9969792041518275], [0.07733585000900689, 0.008776196004455006], [-5.0, -1.083095644082734]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 40, "y": 0.415292785440262}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 41, "y": 0.414869196808984}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 42, "y": 0.4144756382509453}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 43, "y": 0.4141101713877757}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 44, "y": 0.41377101851973624}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 45, "y": 0.4134565461206088}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 46, "y": 0.4131652503489563}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 47, "y": 0.4128957442918708}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 48, "y": 0.41264674670234486}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 49, "y": 0.41241707202849187}
+{"op": "var", "name": "epoch", "value": 50}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 1", "points": [[5.0, -3.060850111749984], [5.0, 5.0], [1.2811924196984217, 5.0], [0.06519688443707916, -0.008287671530357699]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 2", "points": [[0.06519688443707916, -0.008287671530357699], [1.2811924196984217, 5.0], [-5.0, 5.0], [-5.0, -1.0684960820810385]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.060850111749984], [0.0651968844370785, -0.008287671530357699], [-5.0, -1.0684960820810385]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 50, "y": 0.4122056215635786}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 51, "y": 0.4120113755713664}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 52, "y": 0.4118333862625693}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 53, "y": 0.4116707715160985}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 54, "y": 0.4115227092537548}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 55, "y": 0.41138843238969836}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 56, "y": 0.4112672242867221}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 57, "y": 0.4111584146604546}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 58, "y": 0.4110613758803461}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 59, "y": 0.4109755196229119}
+{"op": "var", "name": "epoch", "value": 60}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 1", "points": [[5.0, -3.103760543039854], [5.0, 5.0], [1.131525466857839, 5.0], [0.0558298609250969, -0.022336448097776795]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 2", "points": [[0.0558298609250969, -0.022336448097776795], [1.131525466857839, 5.0], [-5.0, 5.0], [-5.0, -1.057540959631325]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.103760543039854], [0.05582986092509756, -0.022336448097777684], [-5.0, -1.0575409596313259]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "hard labels", "x": 60, "y": 0.41090029383835397}
+{"op": "plane.mark", "id": "points", "points": [8, 10, 14], "state": "rejected"}
+{"op": "grid.set", "id": "results", "r": 0, "c": 0, "value": 0.41090029383835397}
+{"op": "grid.set", "id": "results", "r": 0, "c": 1, "value": 3}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 1", "points": [[5.0, -3.103760543039854], [5.0, 5.0], [1.131525466857839, 5.0], [0.0558298609250969, -0.022336448097776795]], "closed": true, "state": "pivot"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 2", "points": [[0.0558298609250969, -0.022336448097776795], [1.131525466857839, 5.0], [-5.0, 5.0], [-5.0, -1.057540959631325]], "closed": true, "state": "pivot"}
+{"op": "plane.path", "id": "points", "name": "hard labels, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.103760543039854], [0.05582986092509756, -0.022336448097777684], [-5.0, -1.0575409596313259]], "closed": true, "state": "pivot"}
+{"op": "note", "text": "The same student starts again from zero, now on the teacher's softened probabilities"}
+{"op": "plane.mark", "id": "points", "points": [8, 10, 14], "state": "idle"}
+{"op": "var", "name": "temperature", "value": 2.0}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 0, "y": 1.0986122886681096}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 1, "y": 0.6049045158975969}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 2, "y": 0.4848711601611202}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 3, "y": 0.43153388522392805}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 4, "y": 0.400415250839305}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 5, "y": 0.3797336471205184}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 6, "y": 0.3649055556403724}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 7, "y": 0.3537216590251085}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 8, "y": 0.3449712733829755}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 9, "y": 0.3379321338871295}
+{"op": "var", "name": "epoch", "value": 10}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 1", "points": [[5.0, -2.6624404526511207], [5.0, 5.0], [1.9283511000690816, 5.0], [0.15682365803945397, 0.12681081701931962]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 2", "points": [[0.1568236580394542, 0.1268108170193205], [1.9283511000690816, 5.0], [-5.0, 5.0], [-5.0, -3.04455093169601]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -2.6624404526511207], [0.1568236580394542, 0.12681081701932007], [-5.0, -3.0445509316960084]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 10, "y": 0.3321458246820422}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 11, "y": 0.32730689986793116}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 12, "y": 0.3232035276286127}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 13, "y": 0.31968374484057505}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 14, "y": 0.3166353397766542}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 15, "y": 0.3139733768021029}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 16, "y": 0.31163219072390524}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 17, "y": 0.3095600896196721}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 18, "y": 0.30771575060999995}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 19, "y": 0.30606570387472504}
+{"op": "var", "name": "epoch", "value": 20}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 1", "points": [[5.0, -3.11280032602809], [5.0, 5.0], [1.4709083674646872, 5.0], [0.12906466543021944, 0.08405892547293625]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 2", "points": [[0.12906466543021944, 0.08405892547293625], [1.4709083674646872, 5.0], [-5.0, 5.0], [-5.0, -3.143002508089694]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.11280032602809], [0.12906466543021988, 0.08405892547293625], [-5.0, -3.143002508089693]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 20, "y": 0.3045825345452309}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 21, "y": 0.3032435697584329}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 22, "y": 0.30202990114092004}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 23, "y": 0.3009256442029207}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 24, "y": 0.2999173684201925}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 25, "y": 0.29899365257534116}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 26, "y": 0.29814473358302623}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 27, "y": 0.29736222616021846}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 28, "y": 0.29663889693060813}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 29, "y": 0.29596848087357547}
+{"op": "var", "name": "epoch", "value": 30}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 1", "points": [[5.0, -3.2785036969111117], [5.0, 5.0], [1.1940754195925845, 5.0], [0.11095350074149413, 0.054215135179704]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 2", "points": [[0.11095350074149435, 0.05421513517970489], [1.1940754195925845, 5.0], [-5.0, 5.0], [-5.0, -3.228572888162292]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.2785036969111117], [0.11095350074149479, 0.054215135179704], [-5.0, -3.228572888162292]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 30, "y": 0.29534553107808414}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 31, "y": 0.2947652949497314}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 32, "y": 0.29422361161293314}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 33, "y": 0.2937168264279239}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 34, "y": 0.29324171942419314}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 35, "y": 0.2927954451205557}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 36, "y": 0.2923754817145883}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 37, "y": 0.2919795880210961}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 38, "y": 0.2916057668495132}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 39, "y": 0.29125223375467635}
+{"op": "var", "name": "epoch", "value": 40}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 1", "points": [[5.0, -3.3618503243416518], [5.0, 5.0], [1.0046937900814208, 5.0], [0.09633084254457558, 0.029755353387717953]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 2", "points": [[0.0963308425445758, 0.02975535338771884], [1.0046937900814208, 5.0], [-5.0, 5.0], [-5.0, -3.277559739399358]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.3618503243416518], [0.09633084254457458, 0.02975535338771884], [-5.0, -3.2775597393993574]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 40, "y": 0.29091739028958435}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 41, "y": 0.2905998010440381}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 42, "y": 0.29029817387797}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 43, "y": 0.2900113428593573}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 44, "y": 0.28973825349882515}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 45, "y": 0.2894779499402278}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 46, "y": 0.28922956382164616}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 47, "y": 0.2889923045666852}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 48, "y": 0.2887654509035618}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 49, "y": 0.28854834344068764}
+{"op": "var", "name": "epoch", "value": 50}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 1", "points": [[5.0, -3.409458230916139], [5.0, 5.0], [0.8664280739867394, 5.0], [0.08339842973103373, 0.008360756303369854]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 2", "points": [[0.08339842973103373, 0.008360756303369854], [0.8664280739867394, 5.0], [-5.0, 5.0], [-5.0, -3.3058897583126345]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.409458230916139], [0.08339842973103462, 0.00836075630336941], [-5.0, -3.3058897583126345]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 50, "y": 0.288340378153464}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 51, "y": 0.2881410006587376}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 52, "y": 0.28794970117158813}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 53, "y": 0.2877660100544339}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 54, "y": 0.287589493881353}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 55, "y": 0.2874197519514295}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 56, "y": 0.2872564131941788}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 57, "y": 0.28709913341796217}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 58, "y": 0.2869475928589836}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 59, "y": 0.2868014939941655}
+{"op": "var", "name": "epoch", "value": 60}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 1", "points": [[5.0, -3.438498228796212], [5.0, 5.0], [0.7617698955585368, 5.0], [0.07143808782585648, -0.010988838176264615]], "closed": true, "state": "tree"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 2", "points": [[0.07143808782585659, -0.010988838176263727], [0.7617698955585368, 5.0], [-5.0, 5.0], [-5.0, -3.3231167664974173]], "closed": true, "state": "active"}
+{"op": "plane.path", "id": "points", "name": "soft targets, class 3", "points": [[-5.0, -5.0], [5.0, -5.0], [5.0, -3.438498228796212], [0.07143808782585737, -0.01098883817626417], [-5.0, -3.3231167664974173]], "closed": true, "state": "done"}
+{"op": "plot.add", "id": "distance from the teacher", "series": "soft targets", "x": 60, "y": 0.28666055958608083}
+{"op": "grid.set", "id": "results", "r": 1, "c": 0, "value": 0.28666055958608083}
+{"op": "grid.set", "id": "results", "r": 1, "c": 1, "value": 0}

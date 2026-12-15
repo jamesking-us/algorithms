@@ -1,0 +1,116 @@
+{"trace": 1, "topic": "language-models/quantization", "input": "spread"}
+{"op": "legend", "state": "pivot", "name": "Sign of the output flipped"}
+{"op": "grid.new", "id": "weights", "rows": 1, "cols": 8, "walls": [], "values": [[-0.9, -0.55, -0.3, -0.1, 0.05, 0.35, 0.6, 0.95]], "row_labels": ["weight"], "col_labels": ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8"]}
+{"op": "grid.new", "id": "outputs", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["x1", "x2", "x3", "x4"], "col_labels": ["float", "8-bit", "4-bit", "2-bit"]}
+{"op": "plot.new", "id": "rounding error", "series": ["8-bit", "4-bit", "2-bit"], "x_label": "weight", "y_label": "absolute error"}
+{"op": "var", "name": "memory (bits)", "value": 256}
+{"op": "grid.set", "id": "outputs", "r": 0, "c": 0, "value": -2.1500000000000004}
+{"op": "grid.set", "id": "outputs", "r": 1, "c": 0, "value": -2.25}
+{"op": "grid.set", "id": "outputs", "r": 2, "c": 0, "value": -0.8500000000000001}
+{"op": "grid.set", "id": "outputs", "r": 3, "c": 0, "value": 0.15000000000000024}
+{"op": "var", "name": "bits", "value": 8}
+{"op": "var", "name": "scale", "value": 0.007254901960784314}
+{"op": "var", "name": "zero point", "value": 124}
+{"op": "grid.add_row", "id": "weights", "label": "8-bit code"}
+{"op": "grid.add_row", "id": "weights", "label": "8-bit value"}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 0, "value": -0.899607843137255}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 1, "y": 0.00039215686274507444}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 1, "value": 48}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 1, "value": -0.5513725490196079}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 2, "y": 0.001372549019607816}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 2, "value": 83}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 2, "value": -0.2974509803921569}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 3, "y": 0.002549019607843095}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 3, "value": 110}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 3, "value": -0.1015686274509804}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 4, "y": 0.001568627450980395}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 4, "value": 131}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 4, "value": 0.0507843137254902}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 5, "y": 0.0007843137254901975}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 5, "value": 172}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 5, "value": 0.3482352941176471}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 6, "y": 0.0017647058823528905}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 6, "value": 207}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 6, "value": 0.602156862745098}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 7, "y": 0.002156862745098076}
+{"op": "grid.set", "id": "weights", "r": 1, "c": 7, "value": 255}
+{"op": "grid.set", "id": "weights", "r": 2, "c": 7, "value": 0.9503921568627451}
+{"op": "plot.add", "id": "rounding error", "series": "8-bit", "x": 8, "y": 0.00039215686274518546}
+{"op": "var", "name": "memory (bits)", "value": 64}
+{"op": "var", "name": "largest error", "value": 0.002549019607843095}
+{"op": "grid.set", "id": "outputs", "r": 0, "c": 1, "value": -2.1547058823529412}
+{"op": "grid.set", "id": "outputs", "r": 1, "c": 1, "value": -2.2562745098039216}
+{"op": "grid.set", "id": "outputs", "r": 2, "c": 1, "value": -0.8524509803921569}
+{"op": "grid.set", "id": "outputs", "r": 3, "c": 1, "value": 0.1487254901960785}
+{"op": "var", "name": "bits", "value": 4}
+{"op": "var", "name": "scale", "value": 0.12333333333333334}
+{"op": "var", "name": "zero point", "value": 7}
+{"op": "grid.add_row", "id": "weights", "label": "4-bit code"}
+{"op": "grid.add_row", "id": "weights", "label": "4-bit value"}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 0, "value": -0.8633333333333334}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 1, "y": 0.036666666666666625}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 1, "value": 3}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 1, "value": -0.49333333333333335}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 2, "y": 0.0566666666666667}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 2, "value": 5}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 2, "value": -0.24666666666666667}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 3, "y": 0.053333333333333316}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 3, "value": 6}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 3, "value": -0.12333333333333334}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 4, "y": 0.02333333333333333}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 4, "value": 7}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 4, "value": 0.0}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 5, "y": 0.05}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 5, "value": 10}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 5, "value": 0.37}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 6, "y": 0.020000000000000018}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 6, "value": 12}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 6, "value": 0.6166666666666667}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 7, "y": 0.01666666666666672}
+{"op": "grid.set", "id": "weights", "r": 3, "c": 7, "value": 15}
+{"op": "grid.set", "id": "weights", "r": 4, "c": 7, "value": 0.9866666666666667}
+{"op": "plot.add", "id": "rounding error", "series": "4-bit", "x": 8, "y": 0.036666666666666736}
+{"op": "var", "name": "memory (bits)", "value": 32}
+{"op": "var", "name": "largest error", "value": 0.0566666666666667}
+{"op": "grid.set", "id": "outputs", "r": 0, "c": 2, "value": -2.22}
+{"op": "grid.set", "id": "outputs", "r": 1, "c": 2, "value": -2.22}
+{"op": "grid.set", "id": "outputs", "r": 2, "c": 2, "value": -0.8016666666666666}
+{"op": "grid.set", "id": "outputs", "r": 3, "c": 2, "value": 0.06166666666666659}
+{"op": "var", "name": "bits", "value": 2}
+{"op": "var", "name": "scale", "value": 0.6166666666666667}
+{"op": "var", "name": "zero point", "value": 1}
+{"op": "grid.add_row", "id": "weights", "label": "2-bit code"}
+{"op": "grid.add_row", "id": "weights", "label": "2-bit value"}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 0, "value": 0}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 0, "value": -0.6166666666666667}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 1, "y": 0.2833333333333333}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 1, "value": 0}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 1, "value": -0.6166666666666667}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 2, "y": 0.06666666666666665}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 2, "value": 1}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 2, "value": 0.0}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 3, "y": 0.3}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 3, "value": 1}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 3, "value": 0.0}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 4, "y": 0.1}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 4, "value": 1}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 4, "value": 0.0}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 5, "y": 0.05}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 5, "value": 2}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 5, "value": 0.6166666666666667}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 6, "y": 0.2666666666666667}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 6, "value": 2}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 6, "value": 0.6166666666666667}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 7, "y": 0.01666666666666672}
+{"op": "grid.set", "id": "weights", "r": 5, "c": 7, "value": 3}
+{"op": "grid.set", "id": "weights", "r": 6, "c": 7, "value": 1.2333333333333334}
+{"op": "plot.add", "id": "rounding error", "series": "2-bit", "x": 8, "y": 0.28333333333333344}
+{"op": "var", "name": "memory (bits)", "value": 16}
+{"op": "var", "name": "largest error", "value": 0.3}
+{"op": "grid.set", "id": "outputs", "r": 0, "c": 3, "value": -2.7750000000000004}
+{"op": "grid.set", "id": "outputs", "r": 1, "c": 3, "value": -2.466666666666667}
+{"op": "grid.set", "id": "outputs", "r": 2, "c": 3, "value": -0.6166666666666667}
+{"op": "grid.set", "id": "outputs", "r": 3, "c": 3, "value": -0.6166666666666667}
+{"op": "grid.mark", "id": "outputs", "r": 3, "c": 3, "state": "pivot"}

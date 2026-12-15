@@ -1,0 +1,37 @@
+{
+  "id": "language-models/knowledge-distillation",
+  "title": "Knowledge distillation",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Train a small student model to match a teacher's softened probabilities instead of hard labels, so that each example also says how alike the classes are.",
+  "complexity": {
+    "best": "O(n · k) per epoch",
+    "average": "O(n · k · epochs)",
+    "worst": "O(n · k · epochs)",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "soft-teacher",
+      "title": "Seven labelled points: soft targets recover the teacher's boundaries"
+    },
+    {
+      "id": "confident-teacher",
+      "title": "A confident teacher at temperature 1: soft targets are nearly hard labels"
+    },
+    {
+      "id": "confident-teacher-softened",
+      "title": "The same confident teacher at temperature 4"
+    },
+    {
+      "id": "more-labels",
+      "title": "Twenty-four points: hard labels catch up"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/knowledge_distillation.py",
+    "cpp": "impl/cpp/topics/language_models/knowledge_distillation.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/KnowledgeDistillation.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/KnowledgeDistillation.java"
+  }
+}

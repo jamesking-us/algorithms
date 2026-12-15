@@ -1,0 +1,33 @@
+{
+  "id": "language-models/quantization",
+  "title": "Weight quantization",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Store each real weight as a small whole number with one shared scale and zero point, map it back when needed, and trade rounding error for memory.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n) codes of b bits"
+  },
+  "inputs": [
+    {
+      "id": "spread",
+      "title": "Weights spread evenly: 8, 4 and 2 bits"
+    },
+    {
+      "id": "outlier",
+      "title": "One large weight stretches the range and flattens the rest"
+    },
+    {
+      "id": "lopsided",
+      "title": "A lopsided range: the zero point moves off-centre"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/quantization.py",
+    "cpp": "impl/cpp/topics/language_models/quantization.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/Quantization.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/Quantization.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "language-models/byte-pair-encoding",
+  "title": "Byte-pair encoding tokenizer",
+  "module": "Q",
+  "tier": 1,
+  "summary": "Learn a vocabulary by merging the most frequent pair of neighbouring symbols again and again, then split new text into tokens by replaying the merges in the same order.",
+  "complexity": {
+    "best": "O(m · n) training",
+    "average": "O(m · n) training",
+    "worst": "O(m · n) training",
+    "space": "O(n + m)"
+  },
+  "inputs": [
+    {
+      "id": "classic",
+      "title": "low, lower, newest, widest: six merges, then two words never seen"
+    },
+    {
+      "id": "every-word-a-token",
+      "title": "Too many merges: every training word becomes one token"
+    },
+    {
+      "id": "one-long-word",
+      "title": "aaabdaaabac: a pair that overlaps itself"
+    },
+    {
+      "id": "unknown-letter",
+      "title": "hug, pug, pun, bun: then a letter the vocabulary lacks"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/byte_pair_encoding.py",
+    "cpp": "impl/cpp/topics/language_models/byte_pair_encoding.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/BytePairEncoding.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/BytePairEncoding.java"
+  }
+}

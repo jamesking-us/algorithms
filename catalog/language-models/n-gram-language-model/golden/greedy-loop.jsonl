@@ -1,0 +1,130 @@
+{"trace": 1, "topic": "language-models/n-gram-language-model", "input": "greedy-loop"}
+{"op": "legend", "state": "visited", "name": "Prompt"}
+{"op": "legend", "state": "active", "name": "Context: the last token"}
+{"op": "legend", "state": "path", "name": "Chosen"}
+{"op": "legend", "state": "done", "name": "End token"}
+{"op": "legend", "state": "rejected", "name": "Unknown token"}
+{"op": "grid.new", "id": "counts", "rows": 9, "cols": 10, "walls": [], "values": null, "row_labels": ["the", "cat", "sat", "on", "mat", "rug", "dog", "saw", "a"], "col_labels": ["the", "cat", "sat", "on", "mat", "rug", "dog", "saw", "a", "END"]}
+{"op": "note", "text": "Sentence 1: the cat sat on the mat"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 3, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 4, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 9, "value": 1}
+{"op": "note", "text": "Sentence 2: the cat sat on the rug"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 3, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 5, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 9, "value": 1}
+{"op": "note", "text": "Sentence 3: the dog saw the cat"}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 6, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 7, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 7, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 9, "value": 1}
+{"op": "note", "text": "Sentence 4: a dog sat on a rug"}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 6, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 6, "c": 2, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 3, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 8, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 8, "c": 5, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 9, "value": 2}
+{"op": "grid.new", "id": "probabilities", "rows": 9, "cols": 10, "walls": [], "values": null, "row_labels": ["the", "cat", "sat", "on", "mat", "rug", "dog", "saw", "a"], "col_labels": ["the", "cat", "sat", "on", "mat", "rug", "dog", "saw", "a", "END"]}
+{"op": "grid.set", "id": "probabilities", "r": 0, "c": 1, "value": 0.5}
+{"op": "grid.set", "id": "probabilities", "r": 0, "c": 4, "value": 0.16666666666666666}
+{"op": "grid.set", "id": "probabilities", "r": 0, "c": 5, "value": 0.16666666666666666}
+{"op": "grid.set", "id": "probabilities", "r": 0, "c": 6, "value": 0.16666666666666666}
+{"op": "grid.set", "id": "probabilities", "r": 1, "c": 2, "value": 0.6666666666666666}
+{"op": "grid.set", "id": "probabilities", "r": 1, "c": 9, "value": 0.3333333333333333}
+{"op": "grid.set", "id": "probabilities", "r": 2, "c": 3, "value": 1.0}
+{"op": "grid.set", "id": "probabilities", "r": 3, "c": 0, "value": 0.6666666666666666}
+{"op": "grid.set", "id": "probabilities", "r": 3, "c": 8, "value": 0.3333333333333333}
+{"op": "grid.set", "id": "probabilities", "r": 4, "c": 9, "value": 1.0}
+{"op": "grid.set", "id": "probabilities", "r": 5, "c": 9, "value": 1.0}
+{"op": "grid.set", "id": "probabilities", "r": 6, "c": 2, "value": 0.5}
+{"op": "grid.set", "id": "probabilities", "r": 6, "c": 7, "value": 0.5}
+{"op": "grid.set", "id": "probabilities", "r": 7, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "probabilities", "r": 8, "c": 5, "value": 0.5}
+{"op": "grid.set", "id": "probabilities", "r": 8, "c": 6, "value": 0.5}
+{"op": "grid.new", "id": "output", "rows": 1, "cols": 11, "walls": [], "values": null, "row_labels": ["token"], "col_labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]}
+{"op": "var", "name": "max output tokens", "value": 10}
+{"op": "grid.text", "id": "output", "r": 0, "c": 0, "text": "the"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 1}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 4}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 5}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 6}
+{"op": "grid.mark", "id": "probabilities", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 0, "state": "visited"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 1, "text": "cat"}
+{"op": "var", "name": "tokens written", "value": 1}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 1, "c": 2}
+{"op": "grid.get", "id": "probabilities", "r": 1, "c": 9}
+{"op": "grid.mark", "id": "probabilities", "r": 1, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 2, "text": "sat"}
+{"op": "var", "name": "tokens written", "value": 2}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 2, "c": 3}
+{"op": "grid.mark", "id": "probabilities", "r": 2, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 3, "text": "on"}
+{"op": "var", "name": "tokens written", "value": 3}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 3, "c": 0}
+{"op": "grid.get", "id": "probabilities", "r": 3, "c": 8}
+{"op": "grid.mark", "id": "probabilities", "r": 3, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 4, "text": "the"}
+{"op": "var", "name": "tokens written", "value": 4}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 4, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 1}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 4}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 5}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 6}
+{"op": "grid.mark", "id": "probabilities", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 5, "text": "cat"}
+{"op": "var", "name": "tokens written", "value": 5}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 5, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 1, "c": 2}
+{"op": "grid.get", "id": "probabilities", "r": 1, "c": 9}
+{"op": "grid.mark", "id": "probabilities", "r": 1, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 5, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 6, "text": "sat"}
+{"op": "var", "name": "tokens written", "value": 6}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 6, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 2, "c": 3}
+{"op": "grid.mark", "id": "probabilities", "r": 2, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 6, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 7, "text": "on"}
+{"op": "var", "name": "tokens written", "value": 7}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 7, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 3, "c": 0}
+{"op": "grid.get", "id": "probabilities", "r": 3, "c": 8}
+{"op": "grid.mark", "id": "probabilities", "r": 3, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 7, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 8, "text": "the"}
+{"op": "var", "name": "tokens written", "value": 8}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 8, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 1}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 4}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 5}
+{"op": "grid.get", "id": "probabilities", "r": 0, "c": 6}
+{"op": "grid.mark", "id": "probabilities", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 8, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 9, "text": "cat"}
+{"op": "var", "name": "tokens written", "value": 9}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 9, "state": "active"}
+{"op": "grid.get", "id": "probabilities", "r": 1, "c": 2}
+{"op": "grid.get", "id": "probabilities", "r": 1, "c": 9}
+{"op": "grid.mark", "id": "probabilities", "r": 1, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 9, "state": "idle"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 10, "text": "sat"}
+{"op": "var", "name": "tokens written", "value": 10}
+{"op": "note", "text": "The limit of 10 output tokens is reached: the text is cut off without an end token"}
