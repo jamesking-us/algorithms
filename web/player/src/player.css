@@ -3,7 +3,7 @@
 algo-player {
   --ap-gap: 14px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 36%);
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 42%);
   gap: var(--ap-gap);
   align-items: stretch;
   color: var(--text);
@@ -31,6 +31,8 @@ algo-player .ap-stage {
   position: relative;
   aspect-ratio: 16 / 9;
   min-height: 260px;
+  /* On a wide window the stage stops growing before the controls under it leave the screen. */
+  max-height: max(260px, calc(100vh - 370px));
   border-radius: 14px;
   overflow: hidden;
   background: var(--stage-bg);
@@ -501,7 +503,7 @@ algo-player .ap-dimmed .line.ap-instr:not(.ap-current) { opacity: 0.35; }
 algo-player:fullscreen {
   padding: 16px;
   background: var(--bg);
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 32%);
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 38%);
   grid-template-rows: minmax(0, 1fr);
   font-size: 1.15rem;
 }
