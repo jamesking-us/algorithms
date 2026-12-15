@@ -1,0 +1,12 @@
+{
+  "task": "What do apples and pears cost together?",
+  "files": [["fruit.txt", "apples 30 pears 45"], ["tools.txt", "hammer 120 saw 85"], ["notes.txt", "buy apples on monday"]],
+  "rules": [
+    {"after": "user", "has": "", "calls": [["search", "apples"]], "answer": ""},
+    {"after": "search", "has": "", "calls": [["read", "$1"]], "answer": ""},
+    {"after": "read", "has": "", "calls": [["add", "$2", "$4"]], "answer": ""},
+    {"after": "add", "has": "", "calls": [], "answer": "Together they cost $1"}
+  ],
+  "max_turns": 8,
+  "repeat_limit": 3
+}

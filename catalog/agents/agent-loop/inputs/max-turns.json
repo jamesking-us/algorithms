@@ -1,0 +1,12 @@
+{
+  "task": "What is the door code?",
+  "files": [["desk.txt", "see safe.txt"], ["safe.txt", "see vault.txt"], ["vault.txt", "see attic.txt"],
+            ["attic.txt", "see cellar.txt"], ["cellar.txt", "code 4417"]],
+  "rules": [
+    {"after": "user", "has": "", "calls": [["read", "desk.txt"]], "answer": ""},
+    {"after": "read", "has": "see", "calls": [["read", "$2"]], "answer": ""},
+    {"after": "read", "has": "code", "calls": [], "answer": "The code is $2"}
+  ],
+  "max_turns": 4,
+  "repeat_limit": 3
+}

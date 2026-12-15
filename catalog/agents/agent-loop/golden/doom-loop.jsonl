@@ -1,0 +1,62 @@
+{"trace": 1, "topic": "agents/agent-loop", "input": "doom-loop"}
+{"op": "legend", "state": "target", "name": "User"}
+{"op": "legend", "state": "active", "name": "Model"}
+{"op": "legend", "state": "visited", "name": "Tool result"}
+{"op": "legend", "state": "done", "name": "Final answer"}
+{"op": "legend", "state": "rejected", "name": "Loop stopped"}
+{"op": "grid.new", "id": "files", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["orders.txt: order 12 shipped", "bills.txt: bill 7 paid"], "col_labels": ["hits", "reads"]}
+{"op": "grid.new", "id": "rules", "rows": 4, "cols": 1, "walls": [], "values": null, "row_labels": ["after user: search invoice", "after search with no: search invoice", "after search: read $1", "after read: answer It says $1 $2 $3"], "col_labels": ["fired"]}
+{"op": "grid.new", "id": "transcript", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["role", "tokens", "context"]}
+{"op": "grid.add_row", "id": "transcript", "label": "1: What does the invoice say?"}
+{"op": "grid.text", "id": "transcript", "r": 0, "c": 0, "text": "user"}
+{"op": "grid.mark", "id": "transcript", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.set", "id": "transcript", "r": 0, "c": 1, "value": 5}
+{"op": "grid.set", "id": "transcript", "r": 0, "c": 2, "value": 5}
+{"op": "var", "name": "context tokens", "value": 5}
+{"op": "var", "name": "turn", "value": 1}
+{"op": "var", "name": "tokens read", "value": 5}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "2: search invoice"}
+{"op": "grid.text", "id": "transcript", "r": 1, "c": 0, "text": "model"}
+{"op": "grid.mark", "id": "transcript", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "transcript", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 1, "c": 2, "value": 7}
+{"op": "var", "name": "context tokens", "value": 7}
+{"op": "grid.add_row", "id": "transcript", "label": "3: no match"}
+{"op": "grid.text", "id": "transcript", "r": 2, "c": 0, "text": "tool"}
+{"op": "grid.mark", "id": "transcript", "r": 2, "c": 0, "state": "visited"}
+{"op": "grid.set", "id": "transcript", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 2, "c": 2, "value": 9}
+{"op": "var", "name": "context tokens", "value": 9}
+{"op": "var", "name": "turn", "value": 2}
+{"op": "var", "name": "tokens read", "value": 14}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "4: search invoice"}
+{"op": "grid.text", "id": "transcript", "r": 3, "c": 0, "text": "model"}
+{"op": "grid.mark", "id": "transcript", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "transcript", "r": 3, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 3, "c": 2, "value": 11}
+{"op": "var", "name": "context tokens", "value": 11}
+{"op": "grid.add_row", "id": "transcript", "label": "5: no match"}
+{"op": "grid.text", "id": "transcript", "r": 4, "c": 0, "text": "tool"}
+{"op": "grid.mark", "id": "transcript", "r": 4, "c": 0, "state": "visited"}
+{"op": "grid.set", "id": "transcript", "r": 4, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 4, "c": 2, "value": 13}
+{"op": "var", "name": "context tokens", "value": 13}
+{"op": "var", "name": "turn", "value": 3}
+{"op": "var", "name": "tokens read", "value": 27}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 0, "value": 2}
+{"op": "grid.add_row", "id": "transcript", "label": "6: search invoice"}
+{"op": "grid.text", "id": "transcript", "r": 5, "c": 0, "text": "model"}
+{"op": "grid.mark", "id": "transcript", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "transcript", "r": 5, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 5, "c": 2, "value": 15}
+{"op": "var", "name": "context tokens", "value": 15}
+{"op": "grid.add_row", "id": "transcript", "label": "7: no match"}
+{"op": "grid.text", "id": "transcript", "r": 6, "c": 0, "text": "tool"}
+{"op": "grid.mark", "id": "transcript", "r": 6, "c": 0, "state": "visited"}
+{"op": "grid.set", "id": "transcript", "r": 6, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 6, "c": 2, "value": 17}
+{"op": "var", "name": "context tokens", "value": 17}
+{"op": "grid.mark", "id": "transcript", "r": 6, "c": 0, "state": "rejected"}
+{"op": "note", "text": "The same call has returned the same result 3 times in a row: the repeat detector stops the loop"}

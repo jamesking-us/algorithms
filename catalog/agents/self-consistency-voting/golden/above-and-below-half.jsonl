@@ -1,0 +1,41 @@
+{"trace": 1, "topic": "agents/self-consistency-voting", "input": "above-and-below-half"}
+{"op": "legend", "state": "target", "name": "Right answer"}
+{"op": "legend", "state": "done", "name": "Winner, right"}
+{"op": "legend", "state": "rejected", "name": "Winner, wrong"}
+{"op": "array.new", "id": "tally", "values": [0, 0]}
+{"op": "seq.new", "id": "answers", "kind": "list", "of": null}
+{"op": "array.mark", "id": "tally", "i": 1, "state": "target"}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 1}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 1}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 2}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 2}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 3}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 3}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 4}
+{"op": "seq.push_back", "id": "answers", "value": 0}
+{"op": "array.set", "id": "tally", "i": 0, "value": 4}
+{"op": "seq.push_back", "id": "answers", "value": 1}
+{"op": "array.set", "id": "tally", "i": 1, "value": 5}
+{"op": "array.mark", "id": "tally", "i": 1, "state": "done"}
+{"op": "note", "text": "Answer 1 is the right one, and 5 of the 9 answers gave it: the vote picks answer 1, which is right"}
+{"op": "plot.new", "id": "accuracy", "series": ["p = 65%", "p = 45%"], "x_label": "answers per vote", "y_label": "votes that are right, %"}
+{"op": "note", "text": "Now measure: for each size of vote, 1000 separate votes, for each chance p of a single right answer"}
+{"op": "plot.add", "id": "accuracy", "series": "p = 65%", "x": 1, "y": 68.1}
+{"op": "plot.add", "id": "accuracy", "series": "p = 65%", "x": 3, "y": 70.0}
+{"op": "plot.add", "id": "accuracy", "series": "p = 65%", "x": 5, "y": 75.3}
+{"op": "plot.add", "id": "accuracy", "series": "p = 65%", "x": 9, "y": 85.4}
+{"op": "plot.add", "id": "accuracy", "series": "p = 65%", "x": 15, "y": 88.8}
+{"op": "plot.add", "id": "accuracy", "series": "p = 65%", "x": 25, "y": 94.6}
+{"op": "plot.add", "id": "accuracy", "series": "p = 45%", "x": 1, "y": 47.4}
+{"op": "plot.add", "id": "accuracy", "series": "p = 45%", "x": 3, "y": 46.0}
+{"op": "plot.add", "id": "accuracy", "series": "p = 45%", "x": 5, "y": 39.8}
+{"op": "plot.add", "id": "accuracy", "series": "p = 45%", "x": 9, "y": 37.0}
+{"op": "plot.add", "id": "accuracy", "series": "p = 45%", "x": 15, "y": 36.0}
+{"op": "plot.add", "id": "accuracy", "series": "p = 45%", "x": 25, "y": 29.7}

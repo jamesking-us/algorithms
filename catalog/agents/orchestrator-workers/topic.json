@@ -1,0 +1,37 @@
+{
+  "id": "agents/orchestrator-workers",
+  "title": "Orchestrator and workers",
+  "module": "R",
+  "tier": 2,
+  "summary": "A lead agent splits a task among workers that each read in a context of their own and return only a summary, so the lead's context stays small.",
+  "complexity": {
+    "best": "lead: task + summaries",
+    "average": "lead: task + briefs + summaries",
+    "worst": "total tokens above solo",
+    "space": "one context per agent"
+  },
+  "inputs": [
+    {
+      "id": "three-workers",
+      "title": "Three workers read 400 tokens between them: the lead stays at 105 while a solo agent would overflow the window"
+    },
+    {
+      "id": "small-task",
+      "title": "A task with little to read: delegation more than doubles the tokens and saves nothing"
+    },
+    {
+      "id": "long-summaries",
+      "title": "Workers that hand back most of what they read: the lead overflows anyway"
+    },
+    {
+      "id": "worker-overflows",
+      "title": "One subtask is too big for a single worker's window"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/orchestrator_workers.py",
+    "cpp": "impl/cpp/topics/agents/orchestrator_workers.cpp",
+    "csharp": "impl/csharp/Topics/Agents/OrchestratorWorkers.cs",
+    "java": "impl/java/src/main/java/topics/agents/OrchestratorWorkers.java"
+  }
+}

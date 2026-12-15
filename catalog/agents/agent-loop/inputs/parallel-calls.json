@@ -1,0 +1,11 @@
+{
+  "task": "How many units did north and south sell?",
+  "files": [["north.txt", "north sold 12"], ["south.txt", "south sold 30"], ["east.txt", "east sold 7"]],
+  "rules": [
+    {"after": "user", "has": "", "calls": [["read", "north.txt"], ["read", "south.txt"]], "answer": ""},
+    {"after": "read", "has": "", "calls": [["add", "$3", "$6"]], "answer": ""},
+    {"after": "add", "has": "", "calls": [], "answer": "$1 units in total"}
+  ],
+  "max_turns": 8,
+  "repeat_limit": 3
+}

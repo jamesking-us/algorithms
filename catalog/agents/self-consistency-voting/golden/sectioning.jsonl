@@ -1,0 +1,28 @@
+{"trace": 1, "topic": "agents/self-consistency-voting", "input": "sectioning"}
+{"op": "array.new", "id": "job", "values": [40, 25, 60, 35, 50, 20, 45, 30, 55, 15, 35, 40]}
+{"op": "array.new", "id": "results", "values": [0, 0, 0]}
+{"op": "array.range", "id": "job", "name": "part", "lo": 0, "hi": 3}
+{"op": "array.get", "id": "job", "i": 0}
+{"op": "array.get", "id": "job", "i": 1}
+{"op": "array.get", "id": "job", "i": 2}
+{"op": "array.get", "id": "job", "i": 3}
+{"op": "array.set", "id": "results", "i": 0, "value": 160}
+{"op": "array.range", "id": "job", "name": "part", "lo": 4, "hi": 7}
+{"op": "array.get", "id": "job", "i": 4}
+{"op": "array.get", "id": "job", "i": 5}
+{"op": "array.get", "id": "job", "i": 6}
+{"op": "array.get", "id": "job", "i": 7}
+{"op": "array.set", "id": "results", "i": 1, "value": 145}
+{"op": "array.range", "id": "job", "name": "part", "lo": 8, "hi": 11}
+{"op": "array.get", "id": "job", "i": 8}
+{"op": "array.get", "id": "job", "i": 9}
+{"op": "array.get", "id": "job", "i": 10}
+{"op": "array.get", "id": "job", "i": 11}
+{"op": "array.set", "id": "results", "i": 2, "value": 145}
+{"op": "array.range", "id": "job", "name": "part", "lo": 0, "hi": -1}
+{"op": "array.get", "id": "results", "i": 0}
+{"op": "array.get", "id": "results", "i": 1}
+{"op": "array.get", "id": "results", "i": 2}
+{"op": "var", "name": "joined result", "value": 450}
+{"op": "var", "name": "time in parallel", "value": 160}
+{"op": "note", "text": "One worker doing every part in turn would take 450 units of time; 3 side by side take as long as the largest part, 160"}

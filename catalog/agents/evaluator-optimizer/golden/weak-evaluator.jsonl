@@ -1,0 +1,32 @@
+{"trace": 1, "topic": "agents/evaluator-optimizer", "input": "weak-evaluator"}
+{"op": "legend", "state": "done", "name": "Passes"}
+{"op": "legend", "state": "rejected", "name": "Fails"}
+{"op": "text.new", "id": "draft", "text": "blue sky"}
+{"op": "grid.new", "id": "checks", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["no spaces", "starts with a capital", "has a digit", "length >= 10", "ends with !"]}
+{"op": "var", "name": "round", "value": 1}
+{"op": "grid.add_row", "id": "checks", "label": "round 1: blue sky"}
+{"op": "grid.text", "id": "checks", "r": 0, "c": 0, "text": "no"}
+{"op": "grid.mark", "id": "checks", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.text", "id": "checks", "r": 0, "c": 1, "text": "no"}
+{"op": "grid.mark", "id": "checks", "r": 0, "c": 1, "state": "rejected"}
+{"op": "text.splice", "id": "draft", "i": 4, "count": 1, "text": "-"}
+{"op": "text.splice", "id": "draft", "i": 0, "count": 1, "text": "B"}
+{"op": "var", "name": "round", "value": 2}
+{"op": "grid.add_row", "id": "checks", "label": "round 2: Blue-sky"}
+{"op": "grid.text", "id": "checks", "r": 1, "c": 0, "text": "ok"}
+{"op": "grid.mark", "id": "checks", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "checks", "r": 1, "c": 1, "text": "ok"}
+{"op": "grid.mark", "id": "checks", "r": 1, "c": 1, "state": "done"}
+{"op": "note", "text": "Round 2: the evaluator finds nothing wrong, and the loop ends with the draft accepted"}
+{"op": "grid.add_row", "id": "checks", "label": "audit: Blue-sky"}
+{"op": "grid.text", "id": "checks", "r": 2, "c": 0, "text": "ok"}
+{"op": "grid.mark", "id": "checks", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "checks", "r": 2, "c": 1, "text": "ok"}
+{"op": "grid.mark", "id": "checks", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "checks", "r": 2, "c": 2, "text": "no"}
+{"op": "grid.mark", "id": "checks", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.text", "id": "checks", "r": 2, "c": 3, "text": "no"}
+{"op": "grid.mark", "id": "checks", "r": 2, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "checks", "r": 2, "c": 4, "text": "no"}
+{"op": "grid.mark", "id": "checks", "r": 2, "c": 4, "state": "rejected"}
+{"op": "note", "text": "The evaluator looked at only 2 of the 5 acceptance criteria: the draft it accepted fails 3 of the others"}

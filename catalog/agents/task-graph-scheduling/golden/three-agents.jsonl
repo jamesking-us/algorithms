@@ -1,0 +1,160 @@
+{"trace": 1, "topic": "agents/task-graph-scheduling", "input": "three-agents"}
+{"op": "legend", "state": "frontier", "name": "Ready"}
+{"op": "legend", "state": "active", "name": "Running"}
+{"op": "legend", "state": "done", "name": "Done"}
+{"op": "legend", "state": "rejected", "name": "Failed"}
+{"op": "legend", "state": "path", "name": "This run"}
+{"op": "graph.new", "id": "tasks", "directed": true, "nodes": [{"label": "spec", "x": 0.05, "y": 0.5}, {"label": "schema", "x": 0.3, "y": 0.15}, {"label": "api", "x": 0.3, "y": 0.5}, {"label": "ui", "x": 0.3, "y": 0.85}, {"label": "migrate", "x": 0.62, "y": 0.1}, {"label": "api test", "x": 0.62, "y": 0.45}, {"label": "ui test", "x": 0.62, "y": 0.85}, {"label": "release", "x": 0.95, "y": 0.5}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [1, 4, 1], [1, 5, 1], [2, 5, 1], [3, 6, 1], [4, 7, 1], [5, 7, 1], [6, 7, 1]]}
+{"op": "grid.new", "id": "board", "rows": 8, "cols": 5, "walls": [], "values": null, "row_labels": ["spec", "schema", "api", "ui", "migrate", "api test", "ui test", "release"], "col_labels": ["state", "agent", "start", "end", "tries"]}
+{"op": "seq.new", "id": "task list", "kind": "queue", "of": "tasks"}
+{"op": "var", "name": "time", "value": 0}
+{"op": "seq.push_back", "id": "task list", "value": 0}
+{"op": "graph.node", "id": "tasks", "node": 0, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 0, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 1, "c": 0, "text": "wait"}
+{"op": "grid.text", "id": "board", "r": 2, "c": 0, "text": "wait"}
+{"op": "grid.text", "id": "board", "r": 3, "c": 0, "text": "wait"}
+{"op": "grid.text", "id": "board", "r": 4, "c": 0, "text": "wait"}
+{"op": "grid.text", "id": "board", "r": 5, "c": 0, "text": "wait"}
+{"op": "grid.text", "id": "board", "r": 6, "c": 0, "text": "wait"}
+{"op": "grid.text", "id": "board", "r": 7, "c": 0, "text": "wait"}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 0, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 0, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "board", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "board", "r": 0, "c": 4, "value": 1}
+{"op": "var", "name": "time", "value": 2}
+{"op": "graph.node", "id": "tasks", "node": 0, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 0, "c": 3, "value": 2}
+{"op": "grid.text", "id": "board", "r": 0, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 0, "c": 0, "state": "done"}
+{"op": "graph.inspect", "id": "tasks", "u": 0, "v": 1}
+{"op": "seq.push_back", "id": "task list", "value": 1}
+{"op": "graph.node", "id": "tasks", "node": 1, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 1, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 0, "state": "frontier"}
+{"op": "graph.inspect", "id": "tasks", "u": 0, "v": 2}
+{"op": "seq.push_back", "id": "task list", "value": 2}
+{"op": "graph.node", "id": "tasks", "node": 2, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 2, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 0, "state": "frontier"}
+{"op": "graph.inspect", "id": "tasks", "u": 0, "v": 3}
+{"op": "seq.push_back", "id": "task list", "value": 3}
+{"op": "graph.node", "id": "tasks", "node": 3, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 3, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 0, "state": "frontier"}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 1, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 1, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "board", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "board", "r": 1, "c": 4, "value": 1}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 2, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 2, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "board", "r": 2, "c": 2, "value": 2}
+{"op": "grid.set", "id": "board", "r": 2, "c": 4, "value": 1}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 3, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 3, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 3, "c": 1, "value": 3}
+{"op": "grid.set", "id": "board", "r": 3, "c": 2, "value": 2}
+{"op": "grid.set", "id": "board", "r": 3, "c": 4, "value": 1}
+{"op": "var", "name": "time", "value": 5}
+{"op": "graph.node", "id": "tasks", "node": 1, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 1, "c": 3, "value": 5}
+{"op": "grid.text", "id": "board", "r": 1, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 1, "c": 0, "state": "done"}
+{"op": "graph.inspect", "id": "tasks", "u": 1, "v": 4}
+{"op": "seq.push_back", "id": "task list", "value": 4}
+{"op": "graph.node", "id": "tasks", "node": 4, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 4, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 0, "state": "frontier"}
+{"op": "graph.inspect", "id": "tasks", "u": 1, "v": 5}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 4, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 4, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 4, "c": 1, "value": 1}
+{"op": "grid.set", "id": "board", "r": 4, "c": 2, "value": 5}
+{"op": "grid.set", "id": "board", "r": 4, "c": 4, "value": 1}
+{"op": "var", "name": "time", "value": 6}
+{"op": "graph.node", "id": "tasks", "node": 2, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 2, "c": 3, "value": 6}
+{"op": "grid.text", "id": "board", "r": 2, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 2, "c": 0, "state": "done"}
+{"op": "graph.inspect", "id": "tasks", "u": 2, "v": 5}
+{"op": "seq.push_back", "id": "task list", "value": 5}
+{"op": "graph.node", "id": "tasks", "node": 5, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 5, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 0, "state": "frontier"}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 5, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 5, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 5, "c": 1, "value": 2}
+{"op": "grid.set", "id": "board", "r": 5, "c": 2, "value": 6}
+{"op": "grid.set", "id": "board", "r": 5, "c": 4, "value": 1}
+{"op": "var", "name": "time", "value": 7}
+{"op": "graph.node", "id": "tasks", "node": 4, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 4, "c": 3, "value": 7}
+{"op": "grid.text", "id": "board", "r": 4, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 4, "c": 0, "state": "done"}
+{"op": "graph.inspect", "id": "tasks", "u": 4, "v": 7}
+{"op": "graph.node", "id": "tasks", "node": 3, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 3, "c": 3, "value": 7}
+{"op": "grid.text", "id": "board", "r": 3, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 3, "c": 0, "state": "done"}
+{"op": "graph.inspect", "id": "tasks", "u": 3, "v": 6}
+{"op": "seq.push_back", "id": "task list", "value": 6}
+{"op": "graph.node", "id": "tasks", "node": 6, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 6, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 0, "state": "frontier"}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 6, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 6, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 6, "c": 1, "value": 1}
+{"op": "grid.set", "id": "board", "r": 6, "c": 2, "value": 7}
+{"op": "grid.set", "id": "board", "r": 6, "c": 4, "value": 1}
+{"op": "var", "name": "time", "value": 9}
+{"op": "graph.node", "id": "tasks", "node": 6, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 6, "c": 3, "value": 9}
+{"op": "grid.text", "id": "board", "r": 6, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 6, "c": 0, "state": "done"}
+{"op": "graph.inspect", "id": "tasks", "u": 6, "v": 7}
+{"op": "graph.node", "id": "tasks", "node": 5, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 5, "c": 3, "value": 9}
+{"op": "grid.text", "id": "board", "r": 5, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 5, "c": 0, "state": "done"}
+{"op": "graph.inspect", "id": "tasks", "u": 5, "v": 7}
+{"op": "seq.push_back", "id": "task list", "value": 7}
+{"op": "graph.node", "id": "tasks", "node": 7, "state": "frontier"}
+{"op": "grid.text", "id": "board", "r": 7, "c": 0, "text": "ready"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 0, "state": "frontier"}
+{"op": "seq.pop_front", "id": "task list"}
+{"op": "graph.node", "id": "tasks", "node": 7, "state": "active"}
+{"op": "grid.text", "id": "board", "r": 7, "c": 0, "text": "run"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "board", "r": 7, "c": 1, "value": 1}
+{"op": "grid.set", "id": "board", "r": 7, "c": 2, "value": 9}
+{"op": "grid.set", "id": "board", "r": 7, "c": 4, "value": 1}
+{"op": "var", "name": "time", "value": 10}
+{"op": "graph.node", "id": "tasks", "node": 7, "state": "done"}
+{"op": "grid.set", "id": "board", "r": 7, "c": 3, "value": 10}
+{"op": "grid.text", "id": "board", "r": 7, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "board", "r": 7, "c": 0, "state": "done"}
+{"op": "grid.new", "id": "pool", "rows": 4, "cols": 1, "walls": [], "values": null, "row_labels": ["1 agent", "2 agents", "3 agents", "no limit"], "col_labels": ["finish time"]}
+{"op": "grid.set", "id": "pool", "r": 0, "c": 0, "value": 22}
+{"op": "grid.set", "id": "pool", "r": 1, "c": 0, "value": 13}
+{"op": "grid.set", "id": "pool", "r": 2, "c": 0, "value": 10}
+{"op": "grid.mark", "id": "pool", "r": 2, "c": 0, "state": "path"}
+{"op": "grid.set", "id": "pool", "r": 3, "c": 0, "value": 10}
+{"op": "note", "text": "With an agent for every task the plan still takes 10: the chains of dependent tasks, not the size of the pool, set that floor"}

@@ -1,0 +1,18 @@
+{
+  "graph": {
+    "directed": true,
+    "nodes": [{"label": "router", "x": 0.12, "y": 0.5}, {"label": "billing", "x": 0.85, "y": 0.1}, {"label": "technical", "x": 0.85, "y": 0.37}, {"label": "shipping", "x": 0.85, "y": 0.63}, {"label": "general", "x": 0.85, "y": 0.9}],
+    "edges": [[0, 1], [0, 2], [0, 3], [0, 4]]
+  },
+  "keywords": [["invoice", "charge", "refund", "payment", "card"],
+               ["error", "crash", "bug", "login", "slow"],
+               ["parcel", "delivery", "track", "late"]],
+  "costs": [0, 2, 4, 1, 6],
+  "min_score": 1,
+  "requests": [
+    {"text": "the parcel is late", "expected": 3},
+    {"text": "my login works but the parcel never came", "expected": 3},
+    {"text": "refund me the error is not a crash or bug", "expected": 1},
+    {"text": "the invoice shows a wrong charge", "expected": 1}
+  ]
+}

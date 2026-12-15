@@ -1,0 +1,37 @@
+{
+  "id": "agents/durable-execution",
+  "title": "Durable execution (checkpoint and replay)",
+  "module": "R",
+  "tier": 3,
+  "summary": "Record the result of every step of a workflow before moving on, so that after a crash the workflow replays from the top, takes finished steps from the record, and repeats no side effect.",
+  "complexity": {
+    "best": "O(steps)",
+    "average": "O(steps) runs + replays",
+    "worst": "O(steps x crashes) replays",
+    "space": "O(steps) log"
+  },
+  "inputs": [
+    {
+      "id": "crash-between-steps",
+      "title": "A crash before the fourth step: without a log three steps run twice, with it none does"
+    },
+    {
+      "id": "crash-before-the-log-write",
+      "title": "A crash after the card is charged but before that is logged: even the durable workflow charges twice"
+    },
+    {
+      "id": "two-crashes",
+      "title": "Two crashes: without a log the early steps run three times"
+    },
+    {
+      "id": "rewind-to-checkpoint",
+      "title": "No crash: the log's checkpoints let the workflow be rewound, undoing the later steps"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/durable_execution.py",
+    "cpp": "impl/cpp/topics/agents/durable_execution.cpp",
+    "csharp": "impl/csharp/Topics/Agents/DurableExecution.cs",
+    "java": "impl/java/src/main/java/topics/agents/DurableExecution.java"
+  }
+}

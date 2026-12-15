@@ -1,0 +1,33 @@
+{
+  "id": "agents/evaluator-optimizer",
+  "title": "Evaluator-optimizer loop",
+  "module": "R",
+  "tier": 2,
+  "summary": "One call proposes, a check against explicit criteria reports what fails, the proposal is repaired, and the loop repeats until everything passes or a round limit is reached.",
+  "complexity": {
+    "best": "1 round",
+    "average": "O(rounds x rules) checks",
+    "worst": "max_rounds, no convergence",
+    "space": "O(draft)"
+  },
+  "inputs": [
+    {
+      "id": "converges",
+      "title": "Six rules, two failures reported a round: the draft passes in the fourth round"
+    },
+    {
+      "id": "conflicting-rules",
+      "title": "At least 10 characters and at most 8: each repair undoes the other until the round limit"
+    },
+    {
+      "id": "weak-evaluator",
+      "title": "An evaluator that checks two of five criteria accepts a draft that fails the other three"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/evaluator_optimizer.py",
+    "cpp": "impl/cpp/topics/agents/evaluator_optimizer.cpp",
+    "csharp": "impl/csharp/Topics/Agents/EvaluatorOptimizer.cs",
+    "java": "impl/java/src/main/java/topics/agents/EvaluatorOptimizer.java"
+  }
+}

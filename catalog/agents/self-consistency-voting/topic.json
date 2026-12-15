@@ -1,0 +1,37 @@
+{
+  "id": "agents/self-consistency-voting",
+  "title": "Parallelization and voting",
+  "module": "R",
+  "tier": 2,
+  "summary": "Run several model calls side by side: on the same question, keeping the most common answer, or on separate parts of one job, joining the results.",
+  "complexity": {
+    "best": "O(n) calls",
+    "average": "O(n) calls",
+    "worst": "O(n) calls",
+    "space": "O(answers)"
+  },
+  "inputs": [
+    {
+      "id": "above-and-below-half",
+      "title": "Two possible answers: voting helps a model that is right 65% of the time and hurts one that is right 45%"
+    },
+    {
+      "id": "scattered-errors",
+      "title": "Five possible answers, errors spread evenly: 40% right is enough for the vote, 15% is not"
+    },
+    {
+      "id": "shared-mistake",
+      "title": "Most errors land on the same wrong answer: at 35% right the vote settles on the mistake"
+    },
+    {
+      "id": "sectioning",
+      "title": "Sectioning: twelve documents split among three workers, and their totals joined"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/self_consistency_voting.py",
+    "cpp": "impl/cpp/topics/agents/self_consistency_voting.cpp",
+    "csharp": "impl/csharp/Topics/Agents/SelfConsistencyVoting.cs",
+    "java": "impl/java/src/main/java/topics/agents/SelfConsistencyVoting.java"
+  }
+}

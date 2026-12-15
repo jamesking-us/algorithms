@@ -1,0 +1,63 @@
+{"trace": 1, "topic": "agents/routing", "input": "misrouted"}
+{"op": "legend", "state": "path", "name": "Chosen route"}
+{"op": "legend", "state": "active", "name": "Handling"}
+{"op": "legend", "state": "visited", "name": "Has handled"}
+{"op": "legend", "state": "rejected", "name": "Misrouted"}
+{"op": "graph.new", "id": "routes", "directed": true, "nodes": [{"label": "router", "x": 0.12, "y": 0.5}, {"label": "billing", "x": 0.85, "y": 0.1}, {"label": "technical", "x": 0.85, "y": 0.37}, {"label": "shipping", "x": 0.85, "y": 0.63}, {"label": "general", "x": 0.85, "y": 0.9}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]}
+{"op": "grid.new", "id": "scores", "rows": 0, "cols": 4, "walls": [], "values": null, "row_labels": [], "col_labels": ["billing", "technical", "shipping", "general"]}
+{"op": "grid.add_row", "id": "scores", "label": "the parcel is late"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 0, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 3}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 2}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 3, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 2, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 3, "value": 1}
+{"op": "var", "name": "cost", "value": 1}
+{"op": "graph.node", "id": "routes", "node": 3, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "my login works but the parcel never came"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 0, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 1}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 3}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 1}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 2, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 1, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 2, "value": 1}
+{"op": "var", "name": "cost", "value": 5}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 1, "state": "rejected"}
+{"op": "note", "text": "Misrouted: this request was meant for shipping, but the count sends it to technical"}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "refund me the error is not a crash or bug"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 0, "value": 1}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 3}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 3}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 2, "value": 0}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 2, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 1, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 2, "value": 2}
+{"op": "var", "name": "cost", "value": 9}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 1, "state": "rejected"}
+{"op": "note", "text": "Misrouted: this request was meant for billing, but the count sends it to technical"}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "the invoice shows a wrong charge"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 2}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 3}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 0}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 1, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 3, "c": 0, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 1, "value": 1}
+{"op": "var", "name": "cost", "value": 11}
+{"op": "note", "text": "2 of 4 requests reached the handler they were meant for. The cost is 11; sending every request to the dearest handler would cost 24"}

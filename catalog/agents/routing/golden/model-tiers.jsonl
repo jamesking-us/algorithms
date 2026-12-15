@@ -1,0 +1,73 @@
+{"trace": 1, "topic": "agents/routing", "input": "model-tiers"}
+{"op": "legend", "state": "path", "name": "Chosen route"}
+{"op": "legend", "state": "active", "name": "Handling"}
+{"op": "legend", "state": "visited", "name": "Has handled"}
+{"op": "legend", "state": "rejected", "name": "Misrouted"}
+{"op": "graph.new", "id": "routes", "directed": true, "nodes": [{"label": "router", "x": 0.12, "y": 0.5}, {"label": "large model", "x": 0.85, "y": 0.1}, {"label": "medium model", "x": 0.85, "y": 0.5}, {"label": "small model", "x": 0.85, "y": 0.9}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1]]}
+{"op": "grid.new", "id": "scores", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["large model", "medium model", "small model"]}
+{"op": "grid.add_row", "id": "scores", "label": "what time is it in oslo"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 0, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 0}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 3, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 2, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 3, "value": 1}
+{"op": "var", "name": "cost", "value": 1}
+{"op": "graph.node", "id": "routes", "node": 3, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "summarise this email"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 0, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 1}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 2, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 1, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 2, "value": 1}
+{"op": "var", "name": "cost", "value": 4}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "design a cache and explain each tradeoff"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 0, "value": 2}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 1}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 1, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 0, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 1, "value": 1}
+{"op": "var", "name": "cost", "value": 16}
+{"op": "graph.node", "id": "routes", "node": 1, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "translate hello to french"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 1}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 2, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 3, "c": 1, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 2, "value": 2}
+{"op": "var", "name": "cost", "value": 19}
+{"op": "graph.node", "id": "routes", "node": 2, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "refactor the parser"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 0, "value": 1}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 1, "value": 0}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 1, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 4, "c": 0, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 1, "value": 2}
+{"op": "var", "name": "cost", "value": 31}
+{"op": "graph.node", "id": "routes", "node": 1, "state": "visited"}
+{"op": "grid.add_row", "id": "scores", "label": "thanks"}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 1}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 0, "value": 0}
+{"op": "graph.inspect", "id": "routes", "u": 0, "v": 2}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 1, "value": 0}
+{"op": "graph.edge", "id": "routes", "u": 0, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "routes", "node": 3, "state": "active"}
+{"op": "grid.mark", "id": "scores", "r": 5, "c": 2, "state": "path"}
+{"op": "graph.value", "id": "routes", "node": 3, "value": 2}
+{"op": "var", "name": "cost", "value": 32}
+{"op": "note", "text": "6 of 6 requests reached the handler they were meant for. The cost is 32; sending every request to the dearest handler would cost 72"}

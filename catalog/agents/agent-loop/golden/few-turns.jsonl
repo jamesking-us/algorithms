@@ -1,0 +1,73 @@
+{"trace": 1, "topic": "agents/agent-loop", "input": "few-turns"}
+{"op": "legend", "state": "target", "name": "User"}
+{"op": "legend", "state": "active", "name": "Model"}
+{"op": "legend", "state": "visited", "name": "Tool result"}
+{"op": "legend", "state": "done", "name": "Final answer"}
+{"op": "legend", "state": "rejected", "name": "Loop stopped"}
+{"op": "grid.new", "id": "files", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["fruit.txt: apples 30 pears 45", "tools.txt: hammer 120 saw 85", "notes.txt: buy apples on monday"], "col_labels": ["hits", "reads"]}
+{"op": "grid.new", "id": "rules", "rows": 4, "cols": 1, "walls": [], "values": null, "row_labels": ["after user: search apples", "after search: read $1", "after read: add $2 $4", "after add: answer Together they cost $1"], "col_labels": ["fired"]}
+{"op": "grid.new", "id": "transcript", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["role", "tokens", "context"]}
+{"op": "grid.add_row", "id": "transcript", "label": "1: What do apples and pears cost together?"}
+{"op": "grid.text", "id": "transcript", "r": 0, "c": 0, "text": "user"}
+{"op": "grid.mark", "id": "transcript", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.set", "id": "transcript", "r": 0, "c": 1, "value": 7}
+{"op": "grid.set", "id": "transcript", "r": 0, "c": 2, "value": 7}
+{"op": "var", "name": "context tokens", "value": 7}
+{"op": "var", "name": "turn", "value": 1}
+{"op": "var", "name": "tokens read", "value": 7}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "2: search apples"}
+{"op": "grid.text", "id": "transcript", "r": 1, "c": 0, "text": "model"}
+{"op": "grid.mark", "id": "transcript", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "transcript", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 1, "c": 2, "value": 9}
+{"op": "var", "name": "context tokens", "value": 9}
+{"op": "grid.set", "id": "files", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "files", "r": 2, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "3: fruit.txt notes.txt"}
+{"op": "grid.text", "id": "transcript", "r": 2, "c": 0, "text": "tool"}
+{"op": "grid.mark", "id": "transcript", "r": 2, "c": 0, "state": "visited"}
+{"op": "grid.set", "id": "transcript", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 2, "c": 2, "value": 11}
+{"op": "var", "name": "context tokens", "value": 11}
+{"op": "var", "name": "turn", "value": 2}
+{"op": "var", "name": "tokens read", "value": 18}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "4: read fruit.txt"}
+{"op": "grid.text", "id": "transcript", "r": 3, "c": 0, "text": "model"}
+{"op": "grid.mark", "id": "transcript", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "transcript", "r": 3, "c": 1, "value": 2}
+{"op": "grid.set", "id": "transcript", "r": 3, "c": 2, "value": 13}
+{"op": "var", "name": "context tokens", "value": 13}
+{"op": "grid.set", "id": "files", "r": 0, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "5: apples 30 pears 45"}
+{"op": "grid.text", "id": "transcript", "r": 4, "c": 0, "text": "tool"}
+{"op": "grid.mark", "id": "transcript", "r": 4, "c": 0, "state": "visited"}
+{"op": "grid.set", "id": "transcript", "r": 4, "c": 1, "value": 4}
+{"op": "grid.set", "id": "transcript", "r": 4, "c": 2, "value": 17}
+{"op": "var", "name": "context tokens", "value": 17}
+{"op": "var", "name": "turn", "value": 3}
+{"op": "var", "name": "tokens read", "value": 35}
+{"op": "grid.set", "id": "rules", "r": 2, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "6: add 30 45"}
+{"op": "grid.text", "id": "transcript", "r": 5, "c": 0, "text": "model"}
+{"op": "grid.mark", "id": "transcript", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "transcript", "r": 5, "c": 1, "value": 3}
+{"op": "grid.set", "id": "transcript", "r": 5, "c": 2, "value": 20}
+{"op": "var", "name": "context tokens", "value": 20}
+{"op": "grid.add_row", "id": "transcript", "label": "7: 75"}
+{"op": "grid.text", "id": "transcript", "r": 6, "c": 0, "text": "tool"}
+{"op": "grid.mark", "id": "transcript", "r": 6, "c": 0, "state": "visited"}
+{"op": "grid.set", "id": "transcript", "r": 6, "c": 1, "value": 1}
+{"op": "grid.set", "id": "transcript", "r": 6, "c": 2, "value": 21}
+{"op": "var", "name": "context tokens", "value": 21}
+{"op": "var", "name": "turn", "value": 4}
+{"op": "var", "name": "tokens read", "value": 56}
+{"op": "grid.set", "id": "rules", "r": 3, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "transcript", "label": "8: Together they cost 75"}
+{"op": "grid.text", "id": "transcript", "r": 7, "c": 0, "text": "model"}
+{"op": "grid.mark", "id": "transcript", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "transcript", "r": 7, "c": 1, "value": 4}
+{"op": "grid.set", "id": "transcript", "r": 7, "c": 2, "value": 25}
+{"op": "var", "name": "context tokens", "value": 25}
+{"op": "grid.mark", "id": "transcript", "r": 7, "c": 0, "state": "done"}

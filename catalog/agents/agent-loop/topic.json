@@ -1,0 +1,37 @@
+{
+  "id": "agents/agent-loop",
+  "title": "The agent loop",
+  "module": "R",
+  "tier": 1,
+  "summary": "Call the model, run the tools it asks for, append the results to the transcript and call it again, until it answers without a tool call or the harness stops the loop.",
+  "complexity": {
+    "best": "1 model call",
+    "average": "O(turns) model calls",
+    "worst": "O(turns^2) tokens read",
+    "space": "O(turns) transcript"
+  },
+  "inputs": [
+    {
+      "id": "few-turns",
+      "title": "A task solved in four turns: search, read, add, answer"
+    },
+    {
+      "id": "max-turns",
+      "title": "A trail longer than the turn limit: the harness stops the loop before the answer"
+    },
+    {
+      "id": "doom-loop",
+      "title": "The same failing search again and again: the repeat detector stops the loop"
+    },
+    {
+      "id": "parallel-calls",
+      "title": "One turn asks for two independent tool calls at once"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/agent_loop.py",
+    "cpp": "impl/cpp/topics/agents/agent_loop.cpp",
+    "csharp": "impl/csharp/Topics/Agents/AgentLoop.cs",
+    "java": "impl/java/src/main/java/topics/agents/AgentLoop.java"
+  }
+}
