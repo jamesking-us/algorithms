@@ -151,3 +151,18 @@ describe('path names in captions', () => {
     expect(pathName('R1')).toBe('R1');
   });
 });
+
+describe('captions for table reads', () => {
+  it('round a long decimal the way the cell shows it', async () => {
+    const { describe: caption } = await import('../src/narrate');
+    const { Model } = await import('../src/model');
+    const events = [
+      { op: 'grid.new', id: 'ratings', rows: 1, cols: 1, walls: [], row_labels: ['A'], col_labels: ['rating'] },
+      { op: 'grid.set', id: 'ratings', r: 0, c: 0, value: 1563.6667107820024 },
+      { op: 'grid.get', id: 'ratings', r: 0, c: 0 },
+    ] as never[];
+    const model = new Model(events);
+    const before = structuredClone(model.stateAt(2));
+    expect(caption(events[2], before, model.stateAt(3))).toBe('Read ratings[rating] = 1564');
+  });
+});

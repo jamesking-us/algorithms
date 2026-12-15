@@ -294,7 +294,8 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return `Look at ${cellName(s as GridState, e.r, e.c)}`;
     case 'grid.get': {
       const g = s as GridState;
-      return `Read ${cellName(g, e.r, e.c)} = ${g.values[e.r * g.cols + e.c] ?? 'empty'}`;
+      const value = g.values[e.r * g.cols + e.c];
+      return `Read ${cellName(g, e.r, e.c)} = ${typeof value === 'number' ? formatNumber(value) : (value ?? 'empty')}`;
     }
     case 'grid.set':
       if (e.value === null) return `Clear ${cellName(s as GridState, e.r, e.c)}`;
