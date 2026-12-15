@@ -1,0 +1,33 @@
+{
+  "id": "language-models/low-rank-adaptation",
+  "title": "Low-rank adaptation (LoRA)",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Fine-tune a layer without touching its weight matrix W: train a low-rank product B·A beside it and add the two, so only a fraction of the numbers are learned.",
+  "complexity": {
+    "best": "O(n · d · k) per step",
+    "average": "O(n · d · k) per step",
+    "worst": "O(n · d · k) per step",
+    "space": "O(d · k + r · (d + k))"
+  },
+  "inputs": [
+    {
+      "id": "rank-one-fits",
+      "title": "A rank-1 change, a rank-1 adapter: 10 trained numbers instead of 24"
+    },
+    {
+      "id": "rank-too-small",
+      "title": "A rank-2 change, a rank-1 adapter: the loss stops above zero"
+    },
+    {
+      "id": "rank-two-fits",
+      "title": "The same rank-2 change, a rank-2 adapter: 20 trained numbers"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/low_rank_adaptation.py",
+    "cpp": "impl/cpp/topics/language_models/low_rank_adaptation.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/LowRankAdaptation.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/LowRankAdaptation.java"
+  }
+}

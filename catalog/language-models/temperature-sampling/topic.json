@@ -1,0 +1,37 @@
+{
+  "id": "language-models/temperature-sampling",
+  "title": "Temperature, top-k and top-p sampling",
+  "module": "Q",
+  "tier": 1,
+  "summary": "Turn next-token scores into probabilities with a softmax at a temperature, optionally keep only the top k tokens or the smallest set holding probability p, and draw one at random.",
+  "complexity": {
+    "best": "O(V)",
+    "average": "O(V log V)",
+    "worst": "O(V log V)",
+    "space": "O(V)"
+  },
+  "inputs": [
+    {
+      "id": "temperature-1",
+      "title": "Temperature 1: mostly the favourite, sometimes another"
+    },
+    {
+      "id": "near-zero",
+      "title": "Temperature 0.1: the same token every time"
+    },
+    {
+      "id": "hot",
+      "title": "Temperature 2: the unlikely tail gets drawn"
+    },
+    {
+      "id": "hot-trimmed",
+      "title": "Temperature 2 with top-k 4 and top-p 0.8: the tail is cut off first"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/temperature_sampling.py",
+    "cpp": "impl/cpp/topics/language_models/temperature_sampling.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/TemperatureSampling.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/TemperatureSampling.java"
+  }
+}

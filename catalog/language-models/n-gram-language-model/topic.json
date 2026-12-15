@@ -1,0 +1,37 @@
+{
+  "id": "language-models/n-gram-language-model",
+  "title": "N-gram language model",
+  "module": "Q",
+  "tier": 1,
+  "summary": "Count which token follows which in a corpus, turn each row of counts into probabilities, and generate text by choosing the next token from the row of the last one.",
+  "complexity": {
+    "best": "O(n) to count",
+    "average": "O(n + V per token)",
+    "worst": "O(n + V per token)",
+    "space": "O(V²)"
+  },
+  "inputs": [
+    {
+      "id": "greedy-loop",
+      "title": "Greedy: the likeliest token every time goes round in a circle until the limit"
+    },
+    {
+      "id": "sampled",
+      "title": "Sampled: a new sentence that ends with the end token"
+    },
+    {
+      "id": "sampled-again",
+      "title": "The same prompt, another seed: a different sentence"
+    },
+    {
+      "id": "unknown-word",
+      "title": "A prompt that ends in a word the corpus never used"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/n_gram_language_model.py",
+    "cpp": "impl/cpp/topics/language_models/n_gram_language_model.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/NGramLanguageModel.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/NGramLanguageModel.java"
+  }
+}

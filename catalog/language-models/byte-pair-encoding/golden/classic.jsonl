@@ -1,0 +1,266 @@
+{"trace": 1, "topic": "language-models/byte-pair-encoding", "input": "classic"}
+{"op": "legend", "state": "pivot", "name": "Most frequent pair"}
+{"op": "legend", "state": "active", "name": "Merge being applied"}
+{"op": "legend", "state": "visited", "name": "Merge used"}
+{"op": "legend", "state": "rejected", "name": "Not in the vocabulary"}
+{"op": "grid.new", "id": "words", "rows": 4, "cols": 6, "walls": [], "values": null, "row_labels": ["low x5", "lower x2", "newest x6", "widest x3"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "grid.new", "id": "pair counts", "rows": 3, "cols": 16, "walls": [], "values": null, "row_labels": ["left", "right", "count"], "col_labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]}
+{"op": "grid.new", "id": "vocabulary", "rows": 3, "cols": 16, "walls": [], "values": null, "row_labels": ["token", "left", "right"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]}
+{"op": "grid.text", "id": "words", "r": 0, "c": 0, "text": "l"}
+{"op": "grid.text", "id": "words", "r": 0, "c": 1, "text": "o"}
+{"op": "grid.text", "id": "words", "r": 0, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 0, "text": "l"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 1, "text": "o"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 4, "text": "r"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 0, "text": "n"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 1, "text": "e"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 4, "text": "s"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 5, "text": "t"}
+{"op": "grid.text", "id": "words", "r": 3, "c": 0, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 3, "c": 1, "text": "i"}
+{"op": "grid.text", "id": "words", "r": 3, "c": 2, "text": "d"}
+{"op": "grid.text", "id": "words", "r": 3, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "words", "r": 3, "c": 4, "text": "s"}
+{"op": "grid.text", "id": "words", "r": 3, "c": 5, "text": "t"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 0, "text": "l"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 1, "text": "o"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 4, "text": "r"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 5, "text": "n"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 6, "text": "s"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 7, "text": "t"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 8, "text": "i"}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 9, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 0, "text": "l"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 0, "text": "o"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 0, "text": "7"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 1, "text": "o"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 1, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 1, "text": "7"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 2, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 2, "text": "8"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 3, "text": "r"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 3, "text": "2"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 4, "text": "n"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 4, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 4, "text": "6"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 5, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 5, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 5, "text": "6"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 6, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 6, "text": "s"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 6, "text": "9"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 7, "text": "s"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 7, "text": "t"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 7, "text": "9"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 8, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 8, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 8, "text": "3"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 9, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 9, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 9, "text": "3"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 10, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 10, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 10, "text": "3"}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 6, "state": "pivot"}
+{"op": "var", "name": "merges", "value": 1}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 10, "text": "es"}
+{"op": "grid.text", "id": "vocabulary", "r": 1, "c": 10, "text": "e"}
+{"op": "grid.text", "id": "vocabulary", "r": 2, "c": 10, "text": "s"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 3, "text": "es"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 4, "text": "t"}
+{"op": "grid.set", "id": "words", "r": 2, "c": 5, "value": null}
+{"op": "grid.text", "id": "words", "r": 3, "c": 3, "text": "es"}
+{"op": "grid.text", "id": "words", "r": 3, "c": 4, "text": "t"}
+{"op": "grid.set", "id": "words", "r": 3, "c": 5, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 6, "state": "idle"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 2, "text": "2"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 6, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 6, "text": "es"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 6, "text": "6"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 7, "text": "es"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 10, "text": "es"}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 7, "state": "pivot"}
+{"op": "var", "name": "merges", "value": 2}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 11, "text": "est"}
+{"op": "grid.text", "id": "vocabulary", "r": 1, "c": 11, "text": "es"}
+{"op": "grid.text", "id": "vocabulary", "r": 2, "c": 11, "text": "t"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 3, "text": "est"}
+{"op": "grid.set", "id": "words", "r": 2, "c": 4, "value": null}
+{"op": "grid.text", "id": "words", "r": 3, "c": 3, "text": "est"}
+{"op": "grid.set", "id": "words", "r": 3, "c": 4, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 7, "state": "idle"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 6, "text": "est"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 7, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 7, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 7, "text": "3"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 8, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 8, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 9, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 9, "text": "est"}
+{"op": "grid.set", "id": "pair counts", "r": 0, "c": 10, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 1, "c": 10, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 2, "c": 10, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 0, "state": "pivot"}
+{"op": "var", "name": "merges", "value": 3}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 12, "text": "lo"}
+{"op": "grid.text", "id": "vocabulary", "r": 1, "c": 12, "text": "l"}
+{"op": "grid.text", "id": "vocabulary", "r": 2, "c": 12, "text": "o"}
+{"op": "grid.text", "id": "words", "r": 0, "c": 0, "text": "lo"}
+{"op": "grid.text", "id": "words", "r": 0, "c": 1, "text": "w"}
+{"op": "grid.set", "id": "words", "r": 0, "c": 2, "value": null}
+{"op": "grid.text", "id": "words", "r": 1, "c": 0, "text": "lo"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 1, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 2, "text": "e"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 3, "text": "r"}
+{"op": "grid.set", "id": "words", "r": 1, "c": 4, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 0, "text": "lo"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 0, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 1, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 1, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 1, "text": "2"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 2, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 2, "text": "r"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 3, "text": "n"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 3, "text": "6"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 4, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 4, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 5, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 5, "text": "est"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 6, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 6, "text": "3"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 7, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 7, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 8, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 8, "text": "est"}
+{"op": "grid.set", "id": "pair counts", "r": 0, "c": 9, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 1, "c": 9, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 2, "c": 9, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 0, "state": "pivot"}
+{"op": "var", "name": "merges", "value": 4}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 13, "text": "low"}
+{"op": "grid.text", "id": "vocabulary", "r": 1, "c": 13, "text": "lo"}
+{"op": "grid.text", "id": "vocabulary", "r": 2, "c": 13, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 0, "c": 0, "text": "low"}
+{"op": "grid.set", "id": "words", "r": 0, "c": 1, "value": null}
+{"op": "grid.text", "id": "words", "r": 1, "c": 0, "text": "low"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 1, "text": "e"}
+{"op": "grid.text", "id": "words", "r": 1, "c": 2, "text": "r"}
+{"op": "grid.set", "id": "words", "r": 1, "c": 3, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 0, "text": "low"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 0, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 0, "text": "2"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 1, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 1, "text": "r"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 2, "text": "n"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 2, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 2, "text": "6"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 3, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 4, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 4, "text": "est"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 5, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 5, "text": "3"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 6, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 6, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 7, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 7, "text": "est"}
+{"op": "grid.set", "id": "pair counts", "r": 0, "c": 8, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 1, "c": 8, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 2, "c": 8, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 2, "state": "pivot"}
+{"op": "var", "name": "merges", "value": 5}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 14, "text": "ne"}
+{"op": "grid.text", "id": "vocabulary", "r": 1, "c": 14, "text": "n"}
+{"op": "grid.text", "id": "vocabulary", "r": 2, "c": 14, "text": "e"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 0, "text": "ne"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 1, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 2, "text": "est"}
+{"op": "grid.set", "id": "words", "r": 2, "c": 3, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 2, "text": "ne"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 3, "text": "w"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 3, "text": "est"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 4, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 2, "c": 4, "text": "3"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 5, "text": "i"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 5, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 0, "c": 6, "text": "d"}
+{"op": "grid.text", "id": "pair counts", "r": 1, "c": 6, "text": "est"}
+{"op": "grid.set", "id": "pair counts", "r": 0, "c": 7, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 1, "c": 7, "value": null}
+{"op": "grid.set", "id": "pair counts", "r": 2, "c": 7, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 2, "state": "pivot"}
+{"op": "var", "name": "merges", "value": 6}
+{"op": "grid.text", "id": "vocabulary", "r": 0, "c": 15, "text": "new"}
+{"op": "grid.text", "id": "vocabulary", "r": 1, "c": 15, "text": "ne"}
+{"op": "grid.text", "id": "vocabulary", "r": 2, "c": 15, "text": "w"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 0, "text": "new"}
+{"op": "grid.text", "id": "words", "r": 2, "c": 1, "text": "est"}
+{"op": "grid.set", "id": "words", "r": 2, "c": 2, "value": null}
+{"op": "grid.mark", "id": "pair counts", "r": 2, "c": 2, "state": "idle"}
+{"op": "note", "text": "Training is over: 10 characters and 6 merges make 16 tokens"}
+{"op": "grid.new", "id": "encoding", "rows": 2, "cols": 6, "walls": [], "values": null, "row_labels": ["lowest", "newer"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "seq.new", "id": "token ids", "kind": "list", "of": null}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 0, "text": "l"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 1, "text": "o"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 4, "text": "s"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 5, "text": "t"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 0, "text": "n"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 1, "text": "e"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 2, "text": "w"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 3, "text": "e"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 4, "text": "r"}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 10, "state": "active"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 3, "text": "es"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 4, "text": "t"}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 5, "value": null}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 10, "state": "visited"}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 11, "state": "active"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 3, "text": "est"}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 4, "value": null}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 11, "state": "visited"}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 12, "state": "active"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 0, "text": "lo"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 1, "text": "w"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 2, "text": "est"}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 3, "value": null}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 12, "state": "visited"}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 13, "state": "active"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 0, "text": "low"}
+{"op": "grid.text", "id": "encoding", "r": 0, "c": 1, "text": "est"}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 2, "value": null}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 13, "state": "visited"}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 14, "state": "active"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 0, "text": "ne"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 1, "text": "w"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 2, "text": "e"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 3, "text": "r"}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 4, "value": null}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 14, "state": "visited"}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 15, "state": "active"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 0, "text": "new"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 1, "text": "e"}
+{"op": "grid.text", "id": "encoding", "r": 1, "c": 2, "text": "r"}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 3, "value": null}
+{"op": "grid.mark", "id": "vocabulary", "r": 0, "c": 15, "state": "visited"}
+{"op": "seq.push_back", "id": "token ids", "value": 13}
+{"op": "seq.push_back", "id": "token ids", "value": 11}
+{"op": "note", "text": "lowest = low + est"}
+{"op": "seq.push_back", "id": "token ids", "value": 15}
+{"op": "seq.push_back", "id": "token ids", "value": 3}
+{"op": "seq.push_back", "id": "token ids", "value": 4}
+{"op": "note", "text": "newer = new + e + r"}

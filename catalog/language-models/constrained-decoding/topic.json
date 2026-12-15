@@ -1,0 +1,37 @@
+{
+  "id": "language-models/constrained-decoding",
+  "title": "Constrained decoding for structured output",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Keep a state machine for the wanted format beside the model, and before each choice mask every token the machine has no arrow for, so the finished output always parses.",
+  "complexity": {
+    "best": "O(steps · V)",
+    "average": "O(steps · V)",
+    "worst": "O(steps · V)",
+    "space": "O(V + states)"
+  },
+  "inputs": [
+    {
+      "id": "wrong-type",
+      "title": "A string where a number belongs, and no closing brace: the mask blocks both"
+    },
+    {
+      "id": "already-valid",
+      "title": "Scores that behave: the mask changes nothing"
+    },
+    {
+      "id": "trailing-comma",
+      "title": "A list with a trailing comma: the mask forces one more item"
+    },
+    {
+      "id": "cut-short",
+      "title": "Seven steps for ten tokens: the limit cuts even a masked output short"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/constrained_decoding.py",
+    "cpp": "impl/cpp/topics/language_models/constrained_decoding.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/ConstrainedDecoding.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/ConstrainedDecoding.java"
+  }
+}
