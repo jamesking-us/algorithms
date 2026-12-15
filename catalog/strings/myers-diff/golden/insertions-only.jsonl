@@ -1,0 +1,55 @@
+{"trace": 1, "topic": "strings/myers-diff", "input": "insertions-only"}
+{"op": "legend", "state": "visited", "name": "Snake"}
+{"op": "legend", "state": "path", "name": "Shortest edit path"}
+{"op": "legend", "state": "rejected", "name": "Deleted"}
+{"op": "legend", "state": "done", "name": "Inserted"}
+{"op": "grid.new", "id": "edit graph", "rows": 8, "cols": 5, "walls": [], "values": null, "row_labels": ["", "A", "B", "C", "D", "E", "F", "G"], "col_labels": ["", "A", "C", "E", "G"]}
+{"op": "grid.new", "id": "furthest x", "rows": 1, "cols": 12, "walls": [], "values": null, "row_labels": ["x"], "col_labels": ["-7", "-6", "-5", "-4", "-3", "-2", "-1", "0", "1", "2", "3", "4"]}
+{"op": "text.new", "id": "diff", "text": ""}
+{"op": "var", "name": "edits", "value": 0}
+{"op": "grid.set", "id": "edit graph", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "edit graph", "r": 1, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "edit graph", "r": 1, "c": 1, "state": "visited"}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 7, "value": 1}
+{"op": "var", "name": "edits", "value": 1}
+{"op": "grid.set", "id": "edit graph", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "edit graph", "r": 3, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "edit graph", "r": 3, "c": 2, "state": "visited"}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 6, "value": 2}
+{"op": "grid.set", "id": "edit graph", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 8, "value": 2}
+{"op": "var", "name": "edits", "value": 2}
+{"op": "grid.set", "id": "edit graph", "r": 4, "c": 2, "value": 2}
+{"op": "grid.set", "id": "edit graph", "r": 5, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "edit graph", "r": 5, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 5, "value": 3}
+{"op": "grid.set", "id": "edit graph", "r": 3, "c": 3, "value": 2}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 7, "value": 3}
+{"op": "grid.set", "id": "edit graph", "r": 1, "c": 3, "value": 2}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 9, "value": 3}
+{"op": "var", "name": "edits", "value": 3}
+{"op": "grid.set", "id": "edit graph", "r": 6, "c": 3, "value": 3}
+{"op": "grid.set", "id": "edit graph", "r": 7, "c": 4, "value": 3}
+{"op": "grid.mark", "id": "edit graph", "r": 7, "c": 4, "state": "visited"}
+{"op": "grid.set", "id": "furthest x", "r": 0, "c": 4, "value": 4}
+{"op": "grid.mark", "id": "edit graph", "r": 7, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 6, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 5, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 4, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 3, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 2, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 1, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "edit graph", "r": 0, "c": 0, "state": "path"}
+{"op": "text.append", "id": "diff", "text": " A"}
+{"op": "text.append", "id": "diff", "text": "+B"}
+{"op": "text.mark", "id": "diff", "i": 2, "state": "done"}
+{"op": "text.mark", "id": "diff", "i": 3, "state": "done"}
+{"op": "text.append", "id": "diff", "text": " C"}
+{"op": "text.append", "id": "diff", "text": "+D"}
+{"op": "text.mark", "id": "diff", "i": 6, "state": "done"}
+{"op": "text.mark", "id": "diff", "i": 7, "state": "done"}
+{"op": "text.append", "id": "diff", "text": " E"}
+{"op": "text.append", "id": "diff", "text": "+F"}
+{"op": "text.mark", "id": "diff", "i": 10, "state": "done"}
+{"op": "text.mark", "id": "diff", "i": 11, "state": "done"}
+{"op": "text.append", "id": "diff", "text": " G"}

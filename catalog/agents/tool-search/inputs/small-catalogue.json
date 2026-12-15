@@ -1,0 +1,15 @@
+{
+  "search_tool_tokens": 100,
+  "top_k": 2,
+  "ignore": ["a", "an", "the", "of", "to", "in", "for", "and", "or", "from", "on", "by", "about"],
+  "tools": [
+    {"name": "read_file", "description": "read the contents of a file", "tokens": 80},
+    {"name": "write_file", "description": "write text to a file", "tokens": 90},
+    {"name": "run_tests", "description": "run the test suite and report failures", "tokens": 110}
+  ],
+  "tasks": [
+    {"query": "read the config file", "needs": "read_file"},
+    {"query": "run the test suite again", "needs": "run_tests"},
+    {"query": "write the fix to the file", "needs": "write_file"}
+  ]
+}

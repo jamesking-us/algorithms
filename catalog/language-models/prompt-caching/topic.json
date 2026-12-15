@@ -1,0 +1,33 @@
+{
+  "id": "language-models/prompt-caching",
+  "title": "Prompt caching",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Bill an agent session that re-sends its whole prompt on every request: the longest prefix already in the cache is read cheaply, the rest is written, and a change near the start or a long pause throws the saving away.",
+  "complexity": {
+    "best": "O(n) per request of n blocks",
+    "average": "O(n) per request",
+    "worst": "O(n) per request",
+    "space": "O(r) entries for r requests"
+  },
+  "inputs": [
+    {
+      "id": "agent-session",
+      "title": "An agent session: each request reads the previous one from the cache and writes only what is new"
+    },
+    {
+      "id": "timestamp-in-system-prompt",
+      "title": "A timestamp in the system prompt: the first block changes, so nothing is ever read"
+    },
+    {
+      "id": "expiry",
+      "title": "A pause longer than the time to live: the next request writes everything again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/prompt_caching.py",
+    "cpp": "impl/cpp/topics/language_models/prompt_caching.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/PromptCaching.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/PromptCaching.java"
+  }
+}

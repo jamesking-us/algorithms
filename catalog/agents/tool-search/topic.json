@@ -1,0 +1,37 @@
+{
+  "id": "agents/tool-search",
+  "title": "Tool search",
+  "module": "R",
+  "tier": 3,
+  "summary": "Give an agent a large catalogue of tools without filling its context: instead of loading every tool definition up front, search the catalogue with the words of the task and load only the best matches.",
+  "complexity": {
+    "best": "O(t · w) per search over t tools of w words",
+    "average": "O(t · w)",
+    "worst": "O(t · w + t²) with the simple sort",
+    "space": "O(t · w)"
+  },
+  "inputs": [
+    {
+      "id": "search-finds-it",
+      "title": "Ten tools: search loads two definitions per task instead of ten, and finds the right one each time"
+    },
+    {
+      "id": "wording-misses",
+      "title": "Tasks worded differently from the descriptions: one finds nothing, one loads the wrong tool"
+    },
+    {
+      "id": "better-descriptions",
+      "title": "The same tasks after two descriptions are rewritten in the words people use"
+    },
+    {
+      "id": "small-catalogue",
+      "title": "Three tools: searching saves little"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/tool_search.py",
+    "cpp": "impl/cpp/topics/agents/tool_search.cpp",
+    "csharp": "impl/csharp/Topics/Agents/ToolSearch.cs",
+    "java": "impl/java/src/main/java/topics/agents/ToolSearch.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "agents/search-replace-edit",
+  "title": "Edit formats: search and replace",
+  "module": "R",
+  "tier": 2,
+  "summary": "Apply an agent's edits to a file as search-and-replace blocks: find the search text, insist that it occurs exactly once, and splice the replacement in; refuse the edit if the text is missing or occurs twice.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n) per edit on a file of n characters",
+    "worst": "O(n · m) for a search text of m characters",
+    "space": "O(1) beyond the file"
+  },
+  "inputs": [
+    {
+      "id": "applies",
+      "title": "The search text occurs once: the replacement is spliced in"
+    },
+    {
+      "id": "missing",
+      "title": "The file has a + b, the edit searches for a+b: no match, refused"
+    },
+    {
+      "id": "ambiguous",
+      "title": "load( occurs twice: refused, then retried with more context"
+    },
+    {
+      "id": "sequence",
+      "title": "Four edits in a row: the third was written against text the first already changed"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/search_replace_edit.py",
+    "cpp": "impl/cpp/topics/agents/search_replace_edit.cpp",
+    "csharp": "impl/csharp/Topics/Agents/SearchReplaceEdit.cs",
+    "java": "impl/java/src/main/java/topics/agents/SearchReplaceEdit.java"
+  }
+}

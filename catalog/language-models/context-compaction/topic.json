@@ -1,0 +1,33 @@
+{
+  "id": "language-models/context-compaction",
+  "title": "Context compaction",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Keep a growing conversation inside a model's context window: let the oldest turns fall out, replace them with a short summary once a threshold is passed, or clear only the stale tool results.",
+  "complexity": {
+    "best": "O(1) per turn",
+    "average": "O(1) per turn, amortised",
+    "worst": "O(n) for one compaction of n turns",
+    "space": "O(window)"
+  },
+  "inputs": [
+    {
+      "id": "no-compaction",
+      "title": "No compaction: the window overflows and the oldest turns, decisions included, are lost"
+    },
+    {
+      "id": "summarise",
+      "title": "Summarising: past the threshold, old turns become a short summary that keeps the decisions"
+    },
+    {
+      "id": "clear-tool-results",
+      "title": "Context editing: only stale tool results are cleared, and the conversation stays whole"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/context_compaction.py",
+    "cpp": "impl/cpp/topics/language_models/context_compaction.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/ContextCompaction.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/ContextCompaction.java"
+  }
+}

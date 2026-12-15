@@ -1,0 +1,63 @@
+{"trace": 1, "topic": "agents/tool-search", "input": "small-catalogue"}
+{"op": "legend", "state": "target", "name": "Right tool, loaded"}
+{"op": "legend", "state": "done", "name": "Loaded"}
+{"op": "legend", "state": "rejected", "name": "Right tool, missed"}
+{"op": "grid.new", "id": "catalogue", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["read_file", "write_file", "run_tests"], "col_labels": ["tokens", "task 1", "task 2", "task 3"]}
+{"op": "grid.new", "id": "context tokens", "rows": 2, "cols": 3, "walls": [], "values": null, "row_labels": ["all tools up front", "tool search"], "col_labels": ["task 1", "task 2", "task 3"]}
+{"op": "plot.new", "id": "tokens per task", "series": ["all tools up front", "tool search"], "x_label": "task", "y_label": "context tokens"}
+{"op": "grid.set", "id": "catalogue", "r": 0, "c": 0, "value": 80}
+{"op": "grid.set", "id": "catalogue", "r": 1, "c": 0, "value": 90}
+{"op": "grid.set", "id": "catalogue", "r": 2, "c": 0, "value": 110}
+{"op": "var", "name": "all definitions", "value": 280}
+{"op": "var", "name": "task", "value": "read the config file"}
+{"op": "var", "name": "tool", "value": "read_file: read the contents of a file"}
+{"op": "var", "name": "shared words", "value": "read file"}
+{"op": "grid.set", "id": "catalogue", "r": 0, "c": 1, "value": 2}
+{"op": "var", "name": "tool", "value": "write_file: write text to a file"}
+{"op": "var", "name": "shared words", "value": "file"}
+{"op": "grid.set", "id": "catalogue", "r": 1, "c": 1, "value": 1}
+{"op": "var", "name": "tool", "value": "run_tests: run the test suite and report failures"}
+{"op": "var", "name": "shared words", "value": "none"}
+{"op": "grid.set", "id": "catalogue", "r": 2, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "catalogue", "r": 0, "c": 1, "state": "target"}
+{"op": "grid.mark", "id": "catalogue", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "context tokens", "r": 0, "c": 0, "value": 280}
+{"op": "grid.set", "id": "context tokens", "r": 1, "c": 0, "value": 270}
+{"op": "plot.add", "id": "tokens per task", "series": "all tools up front", "x": 1, "y": 280}
+{"op": "plot.add", "id": "tokens per task", "series": "tool search", "x": 1, "y": 270}
+{"op": "var", "name": "task", "value": "run the test suite again"}
+{"op": "var", "name": "tool", "value": "read_file: read the contents of a file"}
+{"op": "var", "name": "shared words", "value": "none"}
+{"op": "grid.set", "id": "catalogue", "r": 0, "c": 2, "value": 0}
+{"op": "var", "name": "tool", "value": "write_file: write text to a file"}
+{"op": "var", "name": "shared words", "value": "none"}
+{"op": "grid.set", "id": "catalogue", "r": 1, "c": 2, "value": 0}
+{"op": "var", "name": "tool", "value": "run_tests: run the test suite and report failures"}
+{"op": "var", "name": "shared words", "value": "run test suite"}
+{"op": "grid.set", "id": "catalogue", "r": 2, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "catalogue", "r": 2, "c": 2, "state": "target"}
+{"op": "grid.set", "id": "context tokens", "r": 0, "c": 1, "value": 280}
+{"op": "grid.set", "id": "context tokens", "r": 1, "c": 1, "value": 210}
+{"op": "plot.add", "id": "tokens per task", "series": "all tools up front", "x": 2, "y": 280}
+{"op": "plot.add", "id": "tokens per task", "series": "tool search", "x": 2, "y": 210}
+{"op": "var", "name": "task", "value": "write the fix to the file"}
+{"op": "var", "name": "tool", "value": "read_file: read the contents of a file"}
+{"op": "var", "name": "shared words", "value": "file"}
+{"op": "grid.set", "id": "catalogue", "r": 0, "c": 3, "value": 1}
+{"op": "var", "name": "tool", "value": "write_file: write text to a file"}
+{"op": "var", "name": "shared words", "value": "write file"}
+{"op": "grid.set", "id": "catalogue", "r": 1, "c": 3, "value": 2}
+{"op": "var", "name": "tool", "value": "run_tests: run the test suite and report failures"}
+{"op": "var", "name": "shared words", "value": "none"}
+{"op": "grid.set", "id": "catalogue", "r": 2, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "catalogue", "r": 1, "c": 3, "state": "target"}
+{"op": "grid.mark", "id": "catalogue", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "context tokens", "r": 0, "c": 2, "value": 280}
+{"op": "grid.set", "id": "context tokens", "r": 1, "c": 2, "value": 270}
+{"op": "plot.add", "id": "tokens per task", "series": "all tools up front", "x": 3, "y": 280}
+{"op": "plot.add", "id": "tokens per task", "series": "tool search", "x": 3, "y": 270}
+{"op": "var", "name": "tool", "value": null}
+{"op": "var", "name": "shared words", "value": null}
+{"op": "var", "name": "tokens up front", "value": 840}
+{"op": "var", "name": "tokens with search", "value": 750}
+{"op": "var", "name": "right tool loaded", "value": "3 of 3 tasks"}

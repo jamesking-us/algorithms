@@ -1,0 +1,19 @@
+{
+  "mode": "ask",
+  "rules": [
+    {"effect": "deny", "tool": "read", "pattern": ".env*"}
+  ],
+  "calls": [
+    {"tool": "read", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "git status"},
+    {"tool": "bash", "arg": "npm test"},
+    {"tool": "edit", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "npm test"},
+    {"tool": "read", "arg": ".env"},
+    {"tool": "bash", "arg": "git diff main"},
+    {"tool": "bash", "arg": "npm install left-pad"},
+    {"tool": "edit", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "npm test"},
+    {"tool": "bash", "arg": "git push origin main"}
+  ]
+}

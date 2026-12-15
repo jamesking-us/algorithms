@@ -1,0 +1,89 @@
+{"trace": 1, "topic": "agents/permission-rules", "input": "no-one-to-ask"}
+{"op": "legend", "state": "done", "name": "Allowed"}
+{"op": "legend", "state": "frontier", "name": "Ask the user"}
+{"op": "legend", "state": "rejected", "name": "Denied"}
+{"op": "grid.new", "id": "rules", "rows": 7, "cols": 11, "walls": [], "values": null, "row_labels": ["allow read(*)", "allow edit(src/*)", "allow bash(git status)", "allow bash(git diff*)", "allow bash(npm test)", "deny read(.env*)", "no rule: deny"], "col_labels": ["read(src/app.js)", "bash(git status)", "bash(npm test)", "edit(src/app.js)", "bash(npm test)", "read(.env)", "bash(git diff main)", "bash(npm install left-pad)", "edit(src/app.js)", "bash(npm test)", "bash(git push origin main)"]}
+{"op": "var", "name": "mode default", "value": "deny"}
+{"op": "var", "name": "call", "value": "read(src/app.js)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 0, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 0, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "allowed", "value": 1}
+{"op": "var", "name": "call", "value": "bash(git status)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 1, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 1, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 1, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 1, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 2, "c": 1, "state": "done"}
+{"op": "var", "name": "allowed", "value": 2}
+{"op": "var", "name": "call", "value": "bash(npm test)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 2, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 2, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 4, "c": 2, "state": "done"}
+{"op": "var", "name": "allowed", "value": 3}
+{"op": "var", "name": "call", "value": "edit(src/app.js)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 3, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 3, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 3, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 1, "c": 3, "state": "done"}
+{"op": "var", "name": "allowed", "value": 4}
+{"op": "var", "name": "call", "value": "bash(npm test)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 4, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 4, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 4, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 4, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 4, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 4, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 4, "c": 4, "state": "done"}
+{"op": "var", "name": "allowed", "value": 5}
+{"op": "var", "name": "call", "value": "read(.env)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 5, "text": "deny"}
+{"op": "grid.mark", "id": "rules", "r": 5, "c": 5, "state": "rejected"}
+{"op": "var", "name": "denied", "value": 1}
+{"op": "var", "name": "call", "value": "bash(git diff main)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 6, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 6, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 6, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 6, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 6, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 3, "c": 6, "state": "done"}
+{"op": "var", "name": "allowed", "value": 6}
+{"op": "var", "name": "call", "value": "bash(npm install left-pad)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 7, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 6, "c": 7, "text": "deny"}
+{"op": "grid.mark", "id": "rules", "r": 6, "c": 7, "state": "rejected"}
+{"op": "var", "name": "denied", "value": 2}
+{"op": "var", "name": "call", "value": "edit(src/app.js)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 8, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 8, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 8, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 1, "c": 8, "state": "done"}
+{"op": "var", "name": "allowed", "value": 7}
+{"op": "var", "name": "call", "value": "bash(npm test)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 9, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 9, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 9, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 9, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 9, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 9, "text": "allow"}
+{"op": "grid.mark", "id": "rules", "r": 4, "c": 9, "state": "done"}
+{"op": "var", "name": "allowed", "value": 8}
+{"op": "var", "name": "call", "value": "bash(git push origin main)"}
+{"op": "grid.text", "id": "rules", "r": 5, "c": 10, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 0, "c": 10, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 1, "c": 10, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 2, "c": 10, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 3, "c": 10, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 4, "c": 10, "text": "no"}
+{"op": "grid.text", "id": "rules", "r": 6, "c": 10, "text": "deny"}
+{"op": "grid.mark", "id": "rules", "r": 6, "c": 10, "state": "rejected"}
+{"op": "var", "name": "denied", "value": 3}

@@ -1,0 +1,21 @@
+{
+  "mode": "ask",
+  "rules": [
+    {"effect": "allow", "tool": "*", "pattern": "*"},
+    {"effect": "deny", "tool": "bash", "pattern": "rm *"},
+    {"effect": "deny", "tool": "bash", "pattern": "git push*"},
+    {"effect": "deny", "tool": "read", "pattern": ".env*"},
+    {"effect": "ask", "tool": "bash", "pattern": "npm install*"}
+  ],
+  "calls": [
+    {"tool": "read", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "npm test"},
+    {"tool": "edit", "arg": "src/app.js"},
+    {"tool": "bash", "arg": "npm install left-pad"},
+    {"tool": "bash", "arg": "rm -rf build"},
+    {"tool": "read", "arg": ".env"},
+    {"tool": "bash", "arg": "git push origin main"},
+    {"tool": "bash", "arg": "cd build && rm -rf .", "note": "This call deletes files too, but its text does not start with rm"},
+    {"tool": "bash", "arg": "cat .env", "note": "And this one reads the secrets file through bash, where the read rule does not look"}
+  ]
+}
