@@ -190,6 +190,7 @@ export class AlgoPlayer extends HTMLElement {
     }
 
     this.stage = new Stage(this.el.stage, currentTheme());
+    this.stage.headroom = () => (this.el.legend.offsetHeight > 0 ? this.el.legend.offsetHeight + 12 : 0);
     this.themeObserver = new MutationObserver(() => this.stage.setTheme(currentTheme()));
     this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -302,6 +303,7 @@ export class AlgoPlayer extends HTMLElement {
     this.stage.setViews(this.views.map((v) => v.view));
     this.tray = new Tray(this.el.tray, final, bundle.events.some((e) => e.op === 'call'));
     this.buildLegend(bundle.events);
+    this.stage.layout();
     this.markInstrumentation(bundle);
 
     this.el.scrub.max = String(this.model.length);

@@ -123,6 +123,8 @@ export class Stage {
   private parallax = new THREE.Vector2();
   private parallaxTarget = new THREE.Vector2();
   private theme: Theme;
+  /** Pixels at the top of the stage that something else is drawn over, such as the key to the colours. */
+  headroom: () => number = () => 0;
 
   constructor(private readonly host: HTMLElement, theme: Theme) {
     this.theme = theme;
@@ -220,8 +222,10 @@ export class Stage {
     const sizes = this.views.map((view) => view.size());
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const aspect = this.camera.aspect;
+    // The strip under the key is left clear: the views fit in what is below it and are centred there.
+    const covered = Math.min(0.3, Math.max(0, this.headroom()) / Math.max(1, this.host.clientHeight));
     const distanceFor = (box: { width: number; height: number }) =>
-      Math.max(box.height / 2 / half, box.width / 2 / (half * aspect));
+      Math.max(box.height / 2 / half / (1 - covered), box.width / 2 / (half * aspect));
 
     // Try every way of cutting the views, in order, into side-by-side columns.
     let best = arrange(sizes, sizes.length ? [sizes.length] : []);
@@ -235,8 +239,9 @@ export class Stage {
         bestDistance = distanceFor(candidate);
       }
     }
-    this.views.forEach((view, k) => view.group.position.set(best.positions[k].x, best.positions[k].y, 0));
     this.distance = Math.max(1, bestDistance) * 1.06;
+    const drop = this.distance * half * covered;
+    this.views.forEach((view, k) => view.group.position.set(best.positions[k].x, best.positions[k].y - drop, 0));
 
     // The backdrop sits far behind everything and always fills the view.
     const far = this.distance * 3 + 50;

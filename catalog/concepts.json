@@ -277,6 +277,30 @@
      "topics": [
       "agents/tool-search"
      ]
+    },
+    {
+     "term": "Just-in-Time Context",
+     "gist": "Loading information at the moment it is needed, not in advance.",
+     "topics": [
+      "agents/tool-search",
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Agentic Search",
+     "gist": "The agent finds its own context by running searches and reading files, a step at a time.",
+     "topics": [
+      "agents/agent-loop",
+      "language-models/bm25"
+     ]
+    },
+    {
+     "term": "Codebase Indexing",
+     "gist": "Preparing a searchable index of a repository ahead of time.",
+     "topics": [
+      "language-models/repo-map",
+      "language-models/hnsw"
+     ]
     }
    ]
   },
@@ -287,6 +311,20 @@
     {
      "term": "Agent Loop",
      "gist": "Call the model, run the tools it asks for, feed the results back, repeat until done.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "AI Agent",
+     "gist": "A model working in a loop, choosing its own tools and steps until the goal is met.",
+     "topics": [
+      "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "ReAct",
+     "gist": "Alternating a line of reasoning with an action and what the action returned.",
      "topics": [
       "agents/agent-loop"
      ]
@@ -310,6 +348,13 @@
      "gist": "What a tool returned, handed back to the model as context for its next step.",
      "topics": [
       "agents/agent-loop"
+     ]
+    },
+    {
+     "term": "Tool Definition",
+     "gist": "The name, description and input shape that tell the model a tool exists.",
+     "topics": [
+      "agents/tool-search"
      ]
     },
     {
@@ -378,6 +423,14 @@
      ]
     },
     {
+     "term": "Model Tiering",
+     "gist": "Keeping a small, a medium and a large model, and sending each job to the cheapest that can do it.",
+     "topics": [
+      "agents/model-cascade",
+      "agents/routing"
+     ]
+    },
+    {
      "term": "Parallelization",
      "gist": "Running model calls side by side, on separate parts or on the same question for a vote.",
      "topics": [
@@ -407,6 +460,29 @@
      ]
     },
     {
+     "term": "Delegation",
+     "gist": "Handing a subtask to another agent with a brief, and getting a summary back.",
+     "topics": [
+      "agents/orchestrator-workers"
+     ]
+    },
+    {
+     "term": "Fan-Out",
+     "gist": "Splitting work into independent pieces and running them at once.",
+     "topics": [
+      "agents/self-consistency-voting",
+      "agents/orchestrator-workers"
+     ]
+    },
+    {
+     "term": "Multi-Agent System",
+     "gist": "Several agents with separate contexts working toward one goal.",
+     "topics": [
+      "agents/orchestrator-workers",
+      "agents/task-graph-scheduling"
+     ]
+    },
+    {
      "term": "Context Isolation",
      "gist": "Keeping exploratory reading in a separate context so only conclusions come back.",
      "topics": [
@@ -416,6 +492,20 @@
     {
      "term": "Evaluator-Optimizer",
      "gist": "One call generates, another evaluates, in a loop until the output passes.",
+     "topics": [
+      "agents/evaluator-optimizer"
+     ]
+    },
+    {
+     "term": "Reflection",
+     "gist": "The model reviewing its own output and revising it.",
+     "topics": [
+      "agents/evaluator-optimizer"
+     ]
+    },
+    {
+     "term": "Acceptance Criteria",
+     "gist": "The checks a result must pass to count as done.",
      "topics": [
       "agents/evaluator-optimizer"
      ]
@@ -443,6 +533,29 @@
      ]
     },
     {
+     "term": "Plan-and-Execute",
+     "gist": "One step writes the plan, another carries it out.",
+     "topics": [
+      "agents/task-graph-scheduling"
+     ]
+    },
+    {
+     "term": "Task Decomposition",
+     "gist": "Splitting a goal into smaller tasks that can be done and checked apart.",
+     "topics": [
+      "agents/task-graph-scheduling",
+      "agents/orchestrator-workers"
+     ]
+    },
+    {
+     "term": "Parallel Agents",
+     "gist": "Several agents at work at the same time, each on its own task.",
+     "topics": [
+      "agents/task-graph-scheduling",
+      "agents/merge-queue"
+     ]
+    },
+    {
      "term": "Task Graph",
      "gist": "Tasks arranged by dependency, so independent work runs in parallel and blocked work waits.",
      "topics": [
@@ -467,6 +580,28 @@
      ]
     },
     {
+     "term": "Checkpoint",
+     "gist": "A saved state that a run can go back to.",
+     "topics": [
+      "agents/durable-execution"
+     ]
+    },
+    {
+     "term": "Rollback",
+     "gist": "Undoing steps back to an earlier checkpoint.",
+     "topics": [
+      "agents/durable-execution"
+     ]
+    },
+    {
+     "term": "Long-Running Agent",
+     "gist": "An agent that works for hours and has to survive interruptions and a full context.",
+     "topics": [
+      "agents/durable-execution",
+      "language-models/context-compaction"
+     ]
+    },
+    {
      "term": "Edit Format",
      "gist": "How an agent expresses a change to a file: whole file, search and replace, or a diff.",
      "topics": [
@@ -486,6 +621,14 @@
      "gist": "Overlapping edits that cannot be combined automatically.",
      "topics": [
       "agents/merge-queue"
+     ]
+    },
+    {
+     "term": "Quality Gate",
+     "gist": "A check that a change must pass before it moves on.",
+     "topics": [
+      "agents/merge-queue",
+      "agents/prompt-chaining"
      ]
     }
    ]
@@ -516,6 +659,21 @@
      ]
     },
     {
+     "term": "Resolve Rate",
+     "gist": "The share of benchmark tasks a system solves.",
+     "topics": [
+      "agents/pass-at-k"
+     ]
+    },
+    {
+     "term": "Grader",
+     "gist": "The part of an eval that decides whether an output passes: code, a model or a person.",
+     "topics": [
+      "agents/judge-agreement",
+      "agents/evaluator-optimizer"
+     ]
+    },
+    {
      "term": "LLM-as-Judge",
      "gist": "Using a model to score outputs against a rubric; it needs checking against human labels.",
      "topics": [
@@ -537,6 +695,14 @@
      ]
     },
     {
+     "term": "Capability Eval",
+     "gist": "An eval that asks what a system can do at its best, as against whether it still does what it did.",
+     "topics": [
+      "agents/time-horizon",
+      "agents/pass-at-k"
+     ]
+    },
+    {
      "term": "Trace",
      "gist": "A structured record of one agent run, as a tree of spans.",
      "topics": [
@@ -546,6 +712,13 @@
     {
      "term": "Span",
      "gist": "One timed operation inside a trace, such as a model call or a tool run.",
+     "topics": [
+      "agents/trace-tree"
+     ]
+    },
+    {
+     "term": "Agent Observability",
+     "gist": "Seeing what an agent did and why: its calls, timings, tokens and errors.",
      "topics": [
       "agents/trace-tree"
      ]
@@ -579,6 +752,35 @@
      ]
     },
     {
+     "term": "Permission Mode",
+     "gist": "The default for calls no rule matches: ask, allow or refuse.",
+     "topics": [
+      "agents/permission-rules"
+     ]
+    },
+    {
+     "term": "Approval Prompt",
+     "gist": "The pause where a person is asked to allow or refuse a tool call.",
+     "topics": [
+      "agents/permission-rules"
+     ]
+    },
+    {
+     "term": "Action Space",
+     "gist": "Everything an agent is able to do: the tools it holds and what they reach.",
+     "topics": [
+      "agents/permission-rules"
+     ]
+    },
+    {
+     "term": "Guardrails",
+     "gist": "Checks around a model that block or flag inputs, outputs and actions outside policy.",
+     "topics": [
+      "agents/permission-rules",
+      "agents/secret-scanning"
+     ]
+    },
+    {
      "term": "Least Privilege",
      "gist": "Giving an agent only the tools and data its task needs.",
      "topics": [
@@ -595,6 +797,20 @@
     {
      "term": "Prompt Injection",
      "gist": "Text the model reads that is written to override its instructions.",
+     "topics": [
+      "agents/lethal-trifecta"
+     ]
+    },
+    {
+     "term": "Indirect Prompt Injection",
+     "gist": "An injection that arrives inside content the agent fetches, not from the person it works for.",
+     "topics": [
+      "agents/lethal-trifecta"
+     ]
+    },
+    {
+     "term": "Agents Rule of Two",
+     "gist": "Let one session hold at most two of: untrusted input, private data, and the means to act outside.",
      "topics": [
       "agents/lethal-trifecta"
      ]
@@ -635,8 +851,22 @@
      ]
     },
     {
+     "term": "Pre-commit Hook",
+     "gist": "A check that runs before a commit is recorded and can refuse it.",
+     "topics": [
+      "agents/secret-scanning"
+     ]
+    },
+    {
      "term": "Mutation Testing",
      "gist": "Planting small bugs to see whether the tests notice.",
+     "topics": [
+      "agents/mutation-testing"
+     ]
+    },
+    {
+     "term": "Unit Test",
+     "gist": "A small, fast test of one piece of code.",
      "topics": [
       "agents/mutation-testing"
      ]
