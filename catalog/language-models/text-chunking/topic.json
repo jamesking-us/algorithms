@@ -1,0 +1,37 @@
+{
+  "id": "language-models/text-chunking",
+  "title": "Chunking text for retrieval",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Cut a document into pieces to index and retrieve: every fixed number of tokens with an overlap, or at paragraph and sentence ends up to a size limit.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "cut-in-half",
+      "title": "A fixed split cuts a fact in half; the boundary split keeps it whole"
+    },
+    {
+      "id": "overlap-rescues",
+      "title": "The same split with an overlap of four tokens"
+    },
+    {
+      "id": "paragraphs",
+      "title": "Two paragraphs: back off to the paragraph end"
+    },
+    {
+      "id": "long-sentence",
+      "title": "A sentence longer than the limit has to be cut"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/text_chunking.py",
+    "cpp": "impl/cpp/topics/language_models/text_chunking.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/TextChunking.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/TextChunking.java"
+  }
+}

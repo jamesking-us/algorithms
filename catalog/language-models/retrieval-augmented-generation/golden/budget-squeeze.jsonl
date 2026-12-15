@@ -1,0 +1,45 @@
+{"trace": 1, "topic": "language-models/retrieval-augmented-generation", "input": "budget-squeeze"}
+{"op": "legend", "state": "target", "name": "Holds the answer"}
+{"op": "legend", "state": "frontier", "name": "Retrieved"}
+{"op": "legend", "state": "done", "name": "In the prompt"}
+{"op": "legend", "state": "rejected", "name": "Left out: no room"}
+{"op": "legend", "state": "path", "name": "Copied as the reply"}
+{"op": "grid.new", "id": "chunks", "rows": 6, "cols": 4, "walls": [], "values": null, "row_labels": ["C1: Refunds are paid within five working days.", "C2: Refunds need a receipt.", "C3: Orders ship in two days.", "C4: Shipping is free over fifty euros.", "C5: Support is open on weekdays.", "C6: We call you back within an hour."], "col_labels": ["overlap", "rank", "tokens", "prompt"]}
+{"op": "grid.new", "id": "prompt", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["tokens", "total"]}
+{"op": "var", "name": "question", "value": "How many days do refunds take?"}
+{"op": "var", "name": "k", "value": 2}
+{"op": "var", "name": "token budget", "value": 16}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.set", "id": "chunks", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "chunks", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "chunks", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "chunks", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "chunks", "r": 4, "c": 0, "value": 0}
+{"op": "grid.set", "id": "chunks", "r": 5, "c": 0, "value": 0}
+{"op": "grid.set", "id": "chunks", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.set", "id": "chunks", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.add_row", "id": "prompt", "label": "instructions"}
+{"op": "grid.set", "id": "prompt", "r": 0, "c": 0, "value": 5}
+{"op": "grid.set", "id": "prompt", "r": 0, "c": 1, "value": 5}
+{"op": "var", "name": "room for chunks", "value": 5}
+{"op": "grid.set", "id": "chunks", "r": 0, "c": 2, "value": 7}
+{"op": "grid.text", "id": "chunks", "r": 0, "c": 3, "text": "out"}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 3, "state": "rejected"}
+{"op": "grid.set", "id": "chunks", "r": 1, "c": 2, "value": 4}
+{"op": "grid.text", "id": "chunks", "r": 1, "c": 3, "text": "in"}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.add_row", "id": "prompt", "label": "C2"}
+{"op": "grid.set", "id": "prompt", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "prompt", "r": 1, "c": 1, "value": 9}
+{"op": "var", "name": "room for chunks", "value": 1}
+{"op": "grid.add_row", "id": "prompt", "label": "question"}
+{"op": "grid.set", "id": "prompt", "r": 2, "c": 0, "value": 6}
+{"op": "grid.set", "id": "prompt", "r": 2, "c": 1, "value": 15}
+{"op": "grid.new", "id": "reply", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["source", "correct"]}
+{"op": "grid.add_row", "id": "reply", "label": "Refunds need a receipt."}
+{"op": "grid.text", "id": "reply", "r": 0, "c": 0, "text": "C2"}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 3, "state": "path"}
+{"op": "grid.text", "id": "reply", "r": 0, "c": 1, "text": "no"}
+{"op": "note", "text": "C1 was retrieved but did not fit the token budget, so the reply has nothing to ground it"}

@@ -1,0 +1,37 @@
+{
+  "id": "language-models/maximal-marginal-relevance",
+  "title": "Reranking for diversity (MMR)",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Rerank retrieved candidates one pick at a time, trading relevance to the query against similarity to what is already picked.",
+  "complexity": {
+    "best": "O(n k)",
+    "average": "O(n k²)",
+    "worst": "O(n k²)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "relevance-only",
+      "title": "lambda = 1: the three most relevant are near-copies"
+    },
+    {
+      "id": "one-copy-less",
+      "title": "lambda = 0.6: one copy gives way"
+    },
+    {
+      "id": "balanced",
+      "title": "lambda = 0.5: three picks in three directions"
+    },
+    {
+      "id": "diversity-first",
+      "title": "lambda = 0.2: far-off candidates beat relevant ones"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/maximal_marginal_relevance.py",
+    "cpp": "impl/cpp/topics/language_models/maximal_marginal_relevance.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/MaximalMarginalRelevance.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/MaximalMarginalRelevance.java"
+  }
+}

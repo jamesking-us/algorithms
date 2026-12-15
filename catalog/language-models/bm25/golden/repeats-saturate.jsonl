@@ -1,0 +1,45 @@
+{"trace": 1, "topic": "language-models/bm25", "input": "repeats-saturate"}
+{"op": "legend", "state": "path", "name": "Best match"}
+{"op": "var", "name": "query", "value": "cheap"}
+{"op": "var", "name": "k1", "value": "1.2"}
+{"op": "var", "name": "b", "value": "0.75"}
+{"op": "grid.new", "id": "counts", "rows": 6, "cols": 2, "walls": [], "values": null, "row_labels": ["D1: cheap flights to rome and paris", "D2: cheap cheap flights to rome today", "D3: cheap cheap cheap cheap cheap cheap", "D4: flights to rome and to paris", "documents with the word", "idf"], "col_labels": ["cheap", "length"]}
+{"op": "grid.new", "id": "scores", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["D1", "D2", "D3", "D4"], "col_labels": ["cheap", "score", "rank"]}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 1, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 6}
+{"op": "var", "name": "average length", "value": "6"}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 0}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 0}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 0}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 0, "value": 0.35667494393873234}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 1}
+{"op": "grid.get", "id": "counts", "r": 0, "c": 0}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 0, "value": 0.35667494393873234}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 0.35667494393873234}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 1}
+{"op": "grid.get", "id": "counts", "r": 1, "c": 0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 0, "value": 0.490428047915757}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 0.490428047915757}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 1}
+{"op": "grid.get", "id": "counts", "r": 2, "c": 0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 0, "value": 0.653904063887676}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 0.653904063887676}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 1}
+{"op": "grid.get", "id": "counts", "r": 3, "c": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 2, "value": 1}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 3}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 2, "state": "path"}
+{"op": "var", "name": "best", "value": "D3"}

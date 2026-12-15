@@ -1,0 +1,37 @@
+{
+  "id": "language-models/embedding-search",
+  "title": "Embedding similarity search",
+  "module": "Q",
+  "tier": 1,
+  "summary": "Rank texts by the cosine of the angle between each text's embedding vector and the query's, and keep the k most similar.",
+  "complexity": {
+    "best": "O(n d)",
+    "average": "O(n d + n k)",
+    "worst": "O(n d + n k)",
+    "space": "O(n d)"
+  },
+  "inputs": [
+    {
+      "id": "help-centre",
+      "title": "Six help texts, the top three for a login question"
+    },
+    {
+      "id": "length-ignored",
+      "title": "A long vector with the largest dot product loses to short ones that point the right way"
+    },
+    {
+      "id": "nearest-is-not-best",
+      "title": "The nearest point is not the most similar"
+    },
+    {
+      "id": "unrelated-and-opposite",
+      "title": "Cosine runs from 1 through 0 to -1"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/embedding_search.py",
+    "cpp": "impl/cpp/topics/language_models/embedding_search.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/EmbeddingSearch.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/EmbeddingSearch.java"
+  }
+}
