@@ -1,0 +1,37 @@
+{
+  "id": "language-models/bm25",
+  "title": "BM25 keyword ranking",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Score each document for a keyword query from how often the query words occur in it, how rare they are in the collection, and how long the document is.",
+  "complexity": {
+    "best": "O(q · n)",
+    "average": "O(L + q · n)",
+    "worst": "O(L + q · n)",
+    "space": "O(q · n)"
+  },
+  "inputs": [
+    {
+      "id": "rare-word",
+      "title": "A rare word outweighs a common one repeated three times"
+    },
+    {
+      "id": "long-document",
+      "title": "A long document with two matches loses to a short one with one"
+    },
+    {
+      "id": "no-length-penalty",
+      "title": "The same documents with b = 0: length is ignored and the long one wins"
+    },
+    {
+      "id": "repeats-saturate",
+      "title": "Six occurrences score less than twice one"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/bm25.py",
+    "cpp": "impl/cpp/topics/language_models/bm25.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/Bm25.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/Bm25.java"
+  }
+}

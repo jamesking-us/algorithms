@@ -1,0 +1,37 @@
+{
+  "id": "language-models/retrieval-augmented-generation",
+  "title": "Retrieval-augmented generation",
+  "module": "Q",
+  "tier": 1,
+  "summary": "Answer a question from a corpus: retrieve the chunks that best match it, fit them into the prompt within a token budget, and answer from the prompt.",
+  "complexity": {
+    "best": "O(n · q)",
+    "average": "O(n · q)",
+    "worst": "O(n · q)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "retrieved",
+      "title": "The needed chunk is retrieved and the answer is grounded"
+    },
+    {
+      "id": "not-retrieved",
+      "title": "Different words for the same thing: the needed chunk is not retrieved"
+    },
+    {
+      "id": "budget-squeeze",
+      "title": "A smaller token budget squeezes the needed chunk out"
+    },
+    {
+      "id": "nothing-fits",
+      "title": "No chunk fits the budget: nothing to answer from"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/retrieval_augmented_generation.py",
+    "cpp": "impl/cpp/topics/language_models/retrieval_augmented_generation.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/RetrievalAugmentedGeneration.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/RetrievalAugmentedGeneration.java"
+  }
+}

@@ -1,0 +1,67 @@
+{"trace": 1, "topic": "language-models/embedding-search", "input": "help-centre"}
+{"op": "plane.new", "id": "embeddings", "x_min": 0.0, "x_max": 5.0, "y_min": 0.0, "y_max": 5.0, "x_label": "dimension 1", "y_label": "dimension 2"}
+{"op": "grid.new", "id": "similarity", "rows": 6, "cols": 4, "walls": [], "values": null, "row_labels": ["A: reset your password", "B: update a billing address", "C: recover a locked account", "D: track a parcel", "E: refund an order", "F: change your email address"], "col_labels": ["dot product", "length squared", "cosine", "rank"]}
+{"op": "legend", "state": "frontier", "name": "Among the k best so far"}
+{"op": "legend", "state": "path", "name": "In the top k"}
+{"op": "legend", "state": "target", "name": "Query"}
+{"op": "plane.add", "id": "embeddings", "point": 0, "x": 4.0, "y": 2.0, "label": "A", "shape": "dot"}
+{"op": "plane.path", "id": "embeddings", "name": "vector A", "points": [[0.0, 0.0], [4.0, 2.0]], "closed": false, "state": null}
+{"op": "plane.add", "id": "embeddings", "point": 1, "x": 1.0, "y": 3.5, "label": "B", "shape": "dot"}
+{"op": "plane.path", "id": "embeddings", "name": "vector B", "points": [[0.0, 0.0], [1.0, 3.5]], "closed": false, "state": null}
+{"op": "plane.add", "id": "embeddings", "point": 2, "x": 2.0, "y": 1.5, "label": "C", "shape": "dot"}
+{"op": "plane.path", "id": "embeddings", "name": "vector C", "points": [[0.0, 0.0], [2.0, 1.5]], "closed": false, "state": null}
+{"op": "plane.add", "id": "embeddings", "point": 3, "x": 4.0, "y": 0.5, "label": "D", "shape": "dot"}
+{"op": "plane.path", "id": "embeddings", "name": "vector D", "points": [[0.0, 0.0], [4.0, 0.5]], "closed": false, "state": null}
+{"op": "plane.add", "id": "embeddings", "point": 4, "x": 0.5, "y": 2.5, "label": "E", "shape": "dot"}
+{"op": "plane.path", "id": "embeddings", "name": "vector E", "points": [[0.0, 0.0], [0.5, 2.5]], "closed": false, "state": null}
+{"op": "plane.add", "id": "embeddings", "point": 5, "x": 2.5, "y": 3.0, "label": "F", "shape": "dot"}
+{"op": "plane.path", "id": "embeddings", "name": "vector F", "points": [[0.0, 0.0], [2.5, 3.0]], "closed": false, "state": null}
+{"op": "plane.add", "id": "embeddings", "point": 6, "x": 3.0, "y": 2.0, "label": "q", "shape": "diamond"}
+{"op": "plane.mark", "id": "embeddings", "points": [6], "state": "target"}
+{"op": "plane.path", "id": "embeddings", "name": "query vector", "points": [[0.0, 0.0], [3.0, 2.0]], "closed": false, "state": "target"}
+{"op": "var", "name": "query", "value": "I forgot my login"}
+{"op": "var", "name": "k", "value": 3}
+{"op": "plane.pair", "id": "embeddings", "a": 6, "b": 0}
+{"op": "grid.set", "id": "similarity", "r": 0, "c": 0, "value": 16.0}
+{"op": "grid.set", "id": "similarity", "r": 0, "c": 1, "value": 20.0}
+{"op": "grid.set", "id": "similarity", "r": 0, "c": 2, "value": 0.9922778767136677}
+{"op": "plane.mark", "id": "embeddings", "points": [0], "state": "frontier"}
+{"op": "plane.pair", "id": "embeddings", "a": 6, "b": 1}
+{"op": "grid.set", "id": "similarity", "r": 1, "c": 0, "value": 10.0}
+{"op": "grid.set", "id": "similarity", "r": 1, "c": 1, "value": 13.25}
+{"op": "grid.set", "id": "similarity", "r": 1, "c": 2, "value": 0.7619393177594594}
+{"op": "plane.mark", "id": "embeddings", "points": [1], "state": "frontier"}
+{"op": "plane.pair", "id": "embeddings", "a": 6, "b": 2}
+{"op": "grid.set", "id": "similarity", "r": 2, "c": 0, "value": 9.0}
+{"op": "grid.set", "id": "similarity", "r": 2, "c": 1, "value": 6.25}
+{"op": "grid.set", "id": "similarity", "r": 2, "c": 2, "value": 0.9984603532054125}
+{"op": "plane.mark", "id": "embeddings", "points": [2], "state": "frontier"}
+{"op": "plane.pair", "id": "embeddings", "a": 6, "b": 3}
+{"op": "grid.set", "id": "similarity", "r": 3, "c": 0, "value": 13.0}
+{"op": "grid.set", "id": "similarity", "r": 3, "c": 1, "value": 16.25}
+{"op": "grid.set", "id": "similarity", "r": 3, "c": 2, "value": 0.894427190999916}
+{"op": "plane.mark", "id": "embeddings", "points": [3], "state": "frontier"}
+{"op": "plane.mark", "id": "embeddings", "points": [1], "state": "idle"}
+{"op": "plane.pair", "id": "embeddings", "a": 6, "b": 4}
+{"op": "grid.set", "id": "similarity", "r": 4, "c": 0, "value": 6.5}
+{"op": "grid.set", "id": "similarity", "r": 4, "c": 1, "value": 6.5}
+{"op": "grid.set", "id": "similarity", "r": 4, "c": 2, "value": 0.7071067811865476}
+{"op": "plane.pair", "id": "embeddings", "a": 6, "b": 5}
+{"op": "grid.set", "id": "similarity", "r": 5, "c": 0, "value": 13.5}
+{"op": "grid.set", "id": "similarity", "r": 5, "c": 1, "value": 15.25}
+{"op": "grid.set", "id": "similarity", "r": 5, "c": 2, "value": 0.9587981127083872}
+{"op": "plane.mark", "id": "embeddings", "points": [5], "state": "frontier"}
+{"op": "plane.mark", "id": "embeddings", "points": [3], "state": "idle"}
+{"op": "grid.set", "id": "similarity", "r": 2, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "similarity", "r": 2, "c": 3, "state": "path"}
+{"op": "plane.mark", "id": "embeddings", "points": [2], "state": "path"}
+{"op": "plane.path", "id": "embeddings", "name": "vector C", "points": [[0.0, 0.0], [2.0, 1.5]], "closed": false, "state": "path"}
+{"op": "grid.set", "id": "similarity", "r": 0, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "similarity", "r": 0, "c": 3, "state": "path"}
+{"op": "plane.mark", "id": "embeddings", "points": [0], "state": "path"}
+{"op": "plane.path", "id": "embeddings", "name": "vector A", "points": [[0.0, 0.0], [4.0, 2.0]], "closed": false, "state": "path"}
+{"op": "grid.set", "id": "similarity", "r": 5, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "similarity", "r": 5, "c": 3, "state": "path"}
+{"op": "plane.mark", "id": "embeddings", "points": [5], "state": "path"}
+{"op": "plane.path", "id": "embeddings", "name": "vector F", "points": [[0.0, 0.0], [2.5, 3.0]], "closed": false, "state": "path"}
+{"op": "var", "name": "top k", "value": "C, A, F"}

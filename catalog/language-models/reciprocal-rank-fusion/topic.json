@@ -1,0 +1,33 @@
+{
+  "id": "language-models/reciprocal-rank-fusion",
+  "title": "Hybrid search (reciprocal rank fusion)",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Merge a keyword ranking and a semantic ranking of the same documents by giving each document 1 / (k + rank) from every list that returned it.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "consistent-wins",
+      "title": "k = 60: a document neither search ranks first wins"
+    },
+    {
+      "id": "small-k",
+      "title": "The same lists with k = 1: one first place is enough"
+    },
+    {
+      "id": "found-by-one",
+      "title": "Documents only one search returns"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/reciprocal_rank_fusion.py",
+    "cpp": "impl/cpp/topics/language_models/reciprocal_rank_fusion.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/ReciprocalRankFusion.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/ReciprocalRankFusion.java"
+  }
+}
