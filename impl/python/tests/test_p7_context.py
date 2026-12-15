@@ -7,7 +7,7 @@ import json
 import re
 
 import numpy as np
-from hypothesis import given
+from hypothesis import example, given
 from hypothesis import strategies as st
 
 from algoviz import Prng, Tracer
@@ -101,23 +101,29 @@ def test_summaries_lose_no_decision_unless_the_window_overflows(seed):
 
 
 def bill_by_comparing_blocks(data: dict) -> tuple[int, int]:
-    """Bill the session with a cache that stores the block lists themselves, not their hashes."""
-    stored = []  # [blocks, expires]
+    """Bill the session with a cache that stores the block lists themselves, not their hashes.
+    A block is its name and its text, as in the key: the generator can draw the same text twice
+    with different token counts, and the cache cannot tell those apart."""
+    def content(blocks: list) -> list:
+        return [(name, text) for name, text, _ in blocks]
+
+    stored = []  # [content of the blocks, expires]
     total = 0
     uncached = 0
     for request in data["requests"]:
         now = request["at"]
         blocks = request["blocks"]
         stored = [entry for entry in stored if entry[1] > now]
+        mine = content(blocks)
         hit = 0
         for entry in stored:
-            if len(entry[0]) <= len(blocks) and entry[0] == blocks[: len(entry[0])]:
+            if len(entry[0]) <= len(mine) and entry[0] == mine[: len(entry[0])]:
                 hit = max(hit, len(entry[0]))
         for entry in stored:
-            if len(entry[0]) == hit and entry[0] == blocks[:hit]:
+            if len(entry[0]) == hit and entry[0] == mine[:hit]:
                 entry[1] = now + data["ttl"]
         if hit < len(blocks):
-            stored.append([blocks, now + data["ttl"]])
+            stored.append([mine, now + data["ttl"]])
         read = sum(block[2] for block in blocks[:hit])
         written = sum(block[2] for block in blocks[hit:])
         total += read * data["prices"]["cache_read"] + written * data["prices"]["cache_write"]
@@ -126,6 +132,7 @@ def bill_by_comparing_blocks(data: dict) -> tuple[int, int]:
 
 
 @given(seeds)
+@example(1924)  # the same system text drawn twice with different token counts
 def test_cache_bill_matches_a_cache_of_whole_block_lists(seed):
     data = session(Prng(seed))
     assert prompt_caching.serve(data["requests"], data["prices"], data["ttl"], Tracer.none()) == bill_by_comparing_blocks(data)
