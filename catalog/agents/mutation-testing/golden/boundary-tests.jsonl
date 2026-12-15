@@ -1,0 +1,111 @@
+{"trace": 1, "topic": "agents/mutation-testing", "input": "boundary-tests"}
+{"op": "legend", "state": "done", "name": "Killed"}
+{"op": "legend", "state": "rejected", "name": "Survived"}
+{"op": "legend", "state": "pivot", "name": "Mutated"}
+{"op": "grid.new", "id": "program", "rows": 3, "cols": 5, "walls": [], "values": null, "row_labels": ["1", "2", "3"], "col_labels": ["result", "left", "op", "right", "else"]}
+{"op": "grid.text", "id": "program", "r": 0, "c": 0, "text": "free"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 1, "text": "total"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">="}
+{"op": "grid.text", "id": "program", "r": 0, "c": 3, "text": "50"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 0, "text": "fee"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 1, "text": "free"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 2, "text": "?"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 3, "text": "0"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 4, "text": "5"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 0, "text": "due"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 1, "text": "total"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 2, "text": "+"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 3, "text": "fee"}
+{"op": "grid.new", "id": "mutants", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["f(10) = 15", "f(100) = 100", "f(50) = 50", "f(49) = 54", "verdict"]}
+{"op": "note", "text": "The unchanged program passes all 4 tests. Now change it, one small thing at a time"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "1: line 1, >= to >"}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 1, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 2, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 0, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">="}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "idle"}
+{"op": "var", "name": "killed", "value": "1 of 1"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": "<"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "2: line 1, >= to <"}
+{"op": "grid.text", "id": "mutants", "r": 1, "c": 0, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 1, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 1, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": ">="}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 2, "state": "idle"}
+{"op": "var", "name": "killed", "value": "2 of 2"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 3, "text": "51"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 3, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "3: line 1, 50 to 51"}
+{"op": "grid.text", "id": "mutants", "r": 2, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 2, "c": 1, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 2, "c": 2, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 2, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 2, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 3, "text": "50"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "killed", "value": "3 of 3"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 3, "text": "49"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 3, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "4: line 1, 50 to 49"}
+{"op": "grid.text", "id": "mutants", "r": 3, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 3, "c": 1, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 3, "c": 2, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 3, "c": 3, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 3, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 3, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 3, "text": "50"}
+{"op": "grid.mark", "id": "program", "r": 0, "c": 3, "state": "idle"}
+{"op": "var", "name": "killed", "value": "4 of 4"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 3, "text": "1"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 3, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "5: line 2, 0 to 1"}
+{"op": "grid.text", "id": "mutants", "r": 4, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 4, "c": 1, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 4, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 4, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 3, "text": "0"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 3, "state": "idle"}
+{"op": "var", "name": "killed", "value": "5 of 5"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 3, "text": "-1"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 3, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "6: line 2, 0 to -1"}
+{"op": "grid.text", "id": "mutants", "r": 5, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "mutants", "r": 5, "c": 1, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 5, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 5, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 3, "text": "0"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 3, "state": "idle"}
+{"op": "var", "name": "killed", "value": "6 of 6"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 4, "text": "6"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 4, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "7: line 2, 5 to 6"}
+{"op": "grid.text", "id": "mutants", "r": 6, "c": 0, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 6, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 6, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 4, "text": "5"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 4, "state": "idle"}
+{"op": "var", "name": "killed", "value": "7 of 7"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 4, "text": "4"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 4, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "8: line 2, 5 to 4"}
+{"op": "grid.text", "id": "mutants", "r": 7, "c": 0, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 7, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 7, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 4, "text": "5"}
+{"op": "grid.mark", "id": "program", "r": 1, "c": 4, "state": "idle"}
+{"op": "var", "name": "killed", "value": "8 of 8"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 2, "text": "-"}
+{"op": "grid.mark", "id": "program", "r": 2, "c": 2, "state": "pivot"}
+{"op": "grid.add_row", "id": "mutants", "label": "9: line 3, + to -"}
+{"op": "grid.text", "id": "mutants", "r": 8, "c": 0, "text": "fail"}
+{"op": "grid.text", "id": "mutants", "r": 8, "c": 4, "text": "dead"}
+{"op": "grid.mark", "id": "mutants", "r": 8, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 2, "text": "+"}
+{"op": "grid.mark", "id": "program", "r": 2, "c": 2, "state": "idle"}
+{"op": "var", "name": "killed", "value": "9 of 9"}
+{"op": "note", "text": "All 9 mutants are killed: every small change to the code makes some test fail"}

@@ -1,0 +1,33 @@
+{
+  "id": "agents/mutation-testing",
+  "title": "Mutation testing",
+  "module": "R",
+  "tier": 3,
+  "summary": "Measure a test suite by making small changes to the code (mutants) and counting how many of them make some test fail.",
+  "complexity": {
+    "best": "O(m)",
+    "average": "O(m t n)",
+    "worst": "O(m t n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "weak-suite",
+      "title": "Two tests that run every line: three of nine mutants survive"
+    },
+    {
+      "id": "boundary-tests",
+      "title": "Two more tests at the boundary: all nine mutants are killed"
+    },
+    {
+      "id": "equivalent-mutant",
+      "title": "A mutant no test can kill, because it behaves the same as the original"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/mutation_testing.py",
+    "cpp": "impl/cpp/topics/agents/mutation_testing.cpp",
+    "csharp": "impl/csharp/Topics/Agents/MutationTesting.cs",
+    "java": "impl/java/src/main/java/topics/agents/MutationTesting.java"
+  }
+}

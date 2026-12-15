@@ -1,0 +1,37 @@
+{
+  "id": "agents/hash-chain-audit-log",
+  "title": "Tamper-evident audit log (hash chain)",
+  "module": "R",
+  "tier": 3,
+  "summary": "Each log record stores the hash of the one before it, so changing an old record breaks a link that a walk from the start will find.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "intact",
+      "title": "Six records, untouched: every link verifies"
+    },
+    {
+      "id": "edited-record",
+      "title": "Record 3 is edited in place: its own hash no longer matches"
+    },
+    {
+      "id": "edited-and-rehashed",
+      "title": "Record 3 is edited and two hashes recomputed: the break moves to record 5's link"
+    },
+    {
+      "id": "rewritten-to-the-end",
+      "title": "Everything from record 3 is rehashed: only the head hash kept elsewhere can tell"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/hash_chain_audit_log.py",
+    "cpp": "impl/cpp/topics/agents/hash_chain_audit_log.cpp",
+    "csharp": "impl/csharp/Topics/Agents/HashChainAuditLog.cs",
+    "java": "impl/java/src/main/java/topics/agents/HashChainAuditLog.java"
+  }
+}

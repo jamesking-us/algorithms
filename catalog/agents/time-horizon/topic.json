@@ -1,0 +1,33 @@
+{
+  "id": "agents/time-horizon",
+  "title": "Time horizon (50% success length)",
+  "module": "R",
+  "tier": 3,
+  "summary": "Fit a logistic curve of success against the logarithm of task length; the length where the curve crosses 50% is the system's time horizon.",
+  "complexity": {
+    "best": "O(e n)",
+    "average": "O(e n)",
+    "worst": "O(e n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "two-systems",
+      "title": "Two systems on the same 18 tasks: horizons of about 11 and 108 minutes"
+    },
+    {
+      "id": "clean-cutoff",
+      "title": "One system with a sharp cutoff: every task up to 15 minutes passes"
+    },
+    {
+      "id": "near-the-ceiling",
+      "title": "The suite is too short: the 50% point lands beyond the longest task"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/time_horizon.py",
+    "cpp": "impl/cpp/topics/agents/time_horizon.cpp",
+    "csharp": "impl/csharp/Topics/Agents/TimeHorizon.cs",
+    "java": "impl/java/src/main/java/topics/agents/TimeHorizon.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "agents/model-cascade",
+  "title": "Model routing by cascade",
+  "module": "R",
+  "tier": 3,
+  "summary": "Send every request to a cheap model first and escalate to a costly one only when the cheap model's confidence is below a threshold; sweep the threshold to see cost against accuracy.",
+  "complexity": {
+    "best": "O(n) per threshold",
+    "average": "O(n t)",
+    "worst": "O(n t)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "trustworthy",
+      "title": "Confidence tracks difficulty: about half the cost for one answer fewer"
+    },
+    {
+      "id": "overconfident",
+      "title": "The cheap model is always sure of itself: no threshold helps"
+    },
+    {
+      "id": "mostly-easy",
+      "title": "Mostly easy requests: escalating two of sixteen is nearly enough"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/model_cascade.py",
+    "cpp": "impl/cpp/topics/agents/model_cascade.cpp",
+    "csharp": "impl/csharp/Topics/Agents/ModelCascade.cs",
+    "java": "impl/java/src/main/java/topics/agents/ModelCascade.java"
+  }
+}
