@@ -1,4 +1,4 @@
-# Algorithms, visible
+# Visual Algorithms
 
 A teaching aid for college professors and senior engineers. Every commonly taught algorithm
 and data structure, implemented in C++, C#, Java and Python, and watchable as it executes in
