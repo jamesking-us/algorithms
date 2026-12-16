@@ -24,6 +24,7 @@ import { PegsView } from './scenes/pegs';
 import { PlotView } from './scenes/plot';
 import { TextView } from './scenes/text';
 import { Stage, type SceneView } from './stage';
+import { clampSplit, splitAt, SPLIT_KEY, SPLIT_MAX, SPLIT_MIN, SPLIT_STEP } from './split';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
 
@@ -155,6 +156,9 @@ export class AlgoPlayer extends HTMLElement {
         </div>
         <div class="ap-tray"></div>
       </div>
+      <div class="ap-divider" role="separator" aria-orientation="vertical" tabindex="0"
+        aria-label="Width of the source panel" aria-valuemin="${SPLIT_MIN}" aria-valuemax="${SPLIT_MAX}"
+        title="Drag to resize the source panel; double-click to reset"></div>
       <aside class="ap-code">
         <div class="ap-code-head">
           <div class="ap-tabs" role="tablist"></div>
@@ -188,6 +192,8 @@ export class AlgoPlayer extends HTMLElement {
       tab.addEventListener('click', () => this.setLang(lang));
       this.el.tabs.append(tab);
     }
+
+    this.setUpDivider(q('.ap-divider'));
 
     this.stage = new Stage(this.el.stage, currentTheme());
     this.stage.headroom = () => (this.el.legend.offsetHeight > 0 ? this.el.legend.offsetHeight + 12 : 0);
@@ -233,6 +239,65 @@ export class AlgoPlayer extends HTMLElement {
     document.removeEventListener('keydown', this.onKey);
     window.removeEventListener('hashchange', this.onHash);
     this.themeObserver?.disconnect();
+  }
+
+  // -- the divider between the stage and the source -------------------------------------
+
+  /** Let the reader drag the divider, or move it with the arrow keys, and remember where they left it. */
+  private setUpDivider(divider: HTMLElement): void {
+    const apply = (share: number | null, keep: boolean) => {
+      if (share === null) {
+        this.style.removeProperty('--ap-code-width');
+        divider.removeAttribute('aria-valuenow');
+        if (keep) localStorage.removeItem(SPLIT_KEY);
+        return;
+      }
+      this.style.setProperty('--ap-code-width', `${share}%`);
+      divider.setAttribute('aria-valuenow', String(share));
+      if (keep) localStorage.setItem(SPLIT_KEY, String(share));
+    };
+    /** The share on screen now, measured, so the keys work before anything has been stored. */
+    const current = () => {
+      const whole = this.getBoundingClientRect().width;
+      const code = this.querySelector<HTMLElement>('.ap-code')!.getBoundingClientRect().width;
+      return whole > 0 ? (code / whole) * 100 : SPLIT_MIN;
+    };
+    apply(clampSplit(localStorage.getItem(SPLIT_KEY)), false);
+
+    let dragging = false;
+    divider.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      dragging = true;
+      divider.setPointerCapture(event.pointerId);
+      this.classList.add('ap-resizing');
+      event.preventDefault();
+    });
+    divider.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const box = this.getBoundingClientRect();
+      const share = splitAt(box.left, box.width, event.clientX);
+      if (share !== null) apply(share, false);
+    });
+    const release = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (divider.hasPointerCapture(event.pointerId)) divider.releasePointerCapture(event.pointerId);
+      this.classList.remove('ap-resizing');
+      const share = clampSplit(divider.getAttribute('aria-valuenow'));
+      if (share !== null) apply(share, true);
+    };
+    divider.addEventListener('pointerup', release);
+    divider.addEventListener('pointercancel', release);
+    divider.addEventListener('dblclick', () => apply(null, true));
+    divider.addEventListener('keydown', (event) => {
+      // The arrow keys step through the recording everywhere else; on the divider they move it.
+      const move = event.key === 'ArrowLeft' ? SPLIT_STEP : event.key === 'ArrowRight' ? -SPLIT_STEP : 0;
+      if (move === 0 && event.key !== 'Home' && event.key !== 'End' && event.key !== 'Enter') return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.key === 'Enter') apply(null, true);
+      else apply(clampSplit(event.key === 'Home' ? SPLIT_MAX : event.key === 'End' ? SPLIT_MIN : current() + move), true);
+    });
   }
 
   // -- loading ------------------------------------------------------------------------

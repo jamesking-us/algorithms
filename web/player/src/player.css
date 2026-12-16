@@ -3,8 +3,9 @@
 algo-player {
   --ap-gap: 14px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 42%);
-  gap: var(--ap-gap);
+  /* The stage, the divider the reader can drag, and the source at the width they chose. */
+  grid-template-columns: minmax(0, 1fr) var(--ap-gap) minmax(280px, var(--ap-code-width, 42%));
+  gap: var(--ap-gap) 0;
   align-items: stretch;
   color: var(--text);
   font-family: var(--font-ui);
@@ -12,6 +13,7 @@ algo-player {
 
 /* One of several players on a page: no code panel, and only the controls that belong to this player alone. */
 algo-player[compact] { grid-template-columns: minmax(0, 1fr); }
+algo-player[compact] .ap-divider,
 algo-player[compact] .ap-code,
 algo-player[compact] [data-do='theme'],
 algo-player[compact] [data-do='full'],
@@ -400,6 +402,35 @@ algo-player .ap-counter { display: flex; flex-direction: column; }
 algo-player .ap-counter strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
 algo-player .ap-counter span { font-size: 0.72rem; color: var(--muted); }
 
+/* -- divider ----------------------------------------------------------------------- */
+
+algo-player .ap-divider {
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+algo-player .ap-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--border);
+  transform: translate(-50%, -50%);
+  transition: background 0.15s, height 0.15s;
+}
+
+algo-player .ap-divider:hover::before,
+algo-player .ap-divider:focus-visible::before,
+algo-player.ap-resizing .ap-divider::before { background: var(--accent); height: 72px; }
+
+algo-player.ap-resizing { user-select: none; cursor: col-resize; }
+algo-player.ap-resizing .ap-source { scroll-behavior: auto; }
+
 /* -- code -------------------------------------------------------------------------- */
 
 algo-player .ap-code {
@@ -503,7 +534,7 @@ algo-player .ap-dimmed .line.ap-instr:not(.ap-current) { opacity: 0.35; }
 algo-player:fullscreen {
   padding: 16px;
   background: var(--bg);
-  grid-template-columns: minmax(0, 1fr) minmax(400px, 38%);
+  grid-template-columns: minmax(0, 1fr) var(--ap-gap) minmax(320px, var(--ap-code-width, 38%));
   grid-template-rows: minmax(0, 1fr);
   font-size: 1.15rem;
 }
@@ -513,7 +544,8 @@ algo-player:fullscreen .ap-caption { font-size: 1.5rem; }
 algo-player:fullscreen .ap-source pre { font-size: 1rem; }
 
 @media (max-width: 960px) {
-  algo-player { grid-template-columns: minmax(0, 1fr); }
+  algo-player { grid-template-columns: minmax(0, 1fr); gap: var(--ap-gap); }
+  algo-player .ap-divider { display: none; }
   algo-player .ap-code { height: 420px; }
 }
 
