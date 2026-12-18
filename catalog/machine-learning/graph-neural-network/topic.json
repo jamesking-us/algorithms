@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/graph-neural-network",
+  "title": "Message passing in a graph network",
+  "module": "N",
+  "tier": 2,
+  "summary": "Let every node of a graph repeatedly mix its state with the mean of its neighbours' states through shared weights, then read a label off each node.",
+  "complexity": {
+    "best": "O(k · (n + e))",
+    "average": "O(k · (n + e))",
+    "worst": "O(k · (n + e))",
+    "space": "O(n + e)"
+  },
+  "inputs": [
+    {
+      "id": "two-communities",
+      "title": "Two communities: labels spread from three seeded nodes in 3 rounds"
+    },
+    {
+      "id": "out-of-reach",
+      "title": "Three rounds on a chain: nothing travels more than three hops"
+    },
+    {
+      "id": "over-smoothing",
+      "title": "Eighteen rounds: every state converges and the communities are lost"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/graph_neural_network.py",
+    "cpp": "impl/cpp/topics/machine_learning/graph_neural_network.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/GraphNeuralNetwork.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/GraphNeuralNetwork.java"
+  }
+}

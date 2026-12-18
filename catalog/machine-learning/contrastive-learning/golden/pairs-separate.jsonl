@@ -1,0 +1,257 @@
+{"trace": 1, "topic": "machine-learning/contrastive-learning", "input": "pairs-separate"}
+{"op": "plane.new", "id": "embeddings", "x_min": -1.35, "x_max": 1.35, "y_min": -1.35, "y_max": 1.35, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "embeddings", "name": "unit circle", "points": [[1.0, 0.0], [0.9914448613738104, 0.13052619222005157], [0.9659258262890683, 0.25881904510252074], [0.9238795325112867, 0.3826834323650898], [0.8660254037844387, 0.49999999999999994], [0.7933533402912352, 0.6087614290087207], [0.7071067811865475, 0.7071067811865475], [0.6087614290087208, 0.793353340291235], [0.5000000000000001, 0.8660254037844386], [0.38268343236508984, 0.9238795325112867], [0.25881904510252074, 0.9659258262890683], [0.1305261922200517, 0.9914448613738104], [6.12323399538461e-17, 1.0], [-0.1305261922200516, 0.9914448613738104], [-0.25881904510252063, 0.9659258262890683], [-0.3826834323650895, 0.9238795325112868], [-0.4999999999999997, 0.8660254037844388], [-0.6087614290087207, 0.7933533402912352], [-0.7071067811865475, 0.7071067811865475], [-0.7933533402912349, 0.6087614290087209], [-0.8660254037844387, 0.49999999999999994], [-0.9238795325112867, 0.3826834323650899], [-0.9659258262890682, 0.258819045102521], [-0.9914448613738104, 0.130526192220052], [-1.0, 1.224646799076922e-16], [-0.9914448613738104, -0.13052619222005177], [-0.9659258262890683, -0.2588190451025208], [-0.9238795325112867, -0.38268343236508967], [-0.8660254037844388, -0.4999999999999997], [-0.7933533402912352, -0.6087614290087207], [-0.7071067811865479, -0.7071067811865471], [-0.6087614290087209, -0.7933533402912349], [-0.5000000000000004, -0.8660254037844384], [-0.3826834323650895, -0.9238795325112868], [-0.25881904510252063, -0.9659258262890683], [-0.13052619222005163, -0.9914448613738104], [-1.83697019874463e-16, -1.0], [0.13052619222005124, -0.9914448613738105], [0.2588190451025203, -0.9659258262890684], [0.38268343236508917, -0.923879532511287], [0.5, -0.8660254037844386], [0.6087614290087199, -0.7933533402912357], [0.7071067811865475, -0.7071067811865476], [0.7933533402912349, -0.6087614290087209], [0.8660254037844384, -0.5000000000000004], [0.9238795325112868, -0.38268343236508956], [0.9659258262890681, -0.2588190451025215], [0.9914448613738104, -0.13052619222005168]], "closed": true, "state": null}
+{"op": "plane.add", "id": "embeddings", "point": 0, "x": 0.997087203035793, "y": -0.07626997798779983, "label": "a1", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 0, "group": 0}
+{"op": "plane.add", "id": "embeddings", "point": 1, "x": 0.9732975357099399, "y": 0.22954717811586828, "label": "a2", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 1, "group": 0}
+{"op": "plane.add", "id": "embeddings", "point": 2, "x": 0.9822289269305035, "y": -0.18768680055068282, "label": "b1", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 2, "group": 1}
+{"op": "plane.add", "id": "embeddings", "point": 3, "x": 0.999152453183096, "y": 0.04116279021399567, "label": "b2", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 3, "group": 1}
+{"op": "plane.add", "id": "embeddings", "point": 4, "x": 0.9994454741443188, "y": 0.03329781092561168, "label": "c1", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 4, "group": 2}
+{"op": "plane.add", "id": "embeddings", "point": 5, "x": 0.9813726432143204, "y": -0.19211385986059926, "label": "c2", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 5, "group": 2}
+{"op": "plane.add", "id": "embeddings", "point": 6, "x": 0.9998166829623542, "y": -0.019146813577079983, "label": "d1", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 6, "group": 3}
+{"op": "plane.add", "id": "embeddings", "point": 7, "x": 0.9947438421518385, "y": -0.10239476793761577, "label": "d2", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 7, "group": 3}
+{"op": "plane.add", "id": "embeddings", "point": 8, "x": 0.9950498118539548, "y": -0.09937742162789936, "label": "e1", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 8, "group": 4}
+{"op": "plane.add", "id": "embeddings", "point": 9, "x": 0.9919190380809649, "y": -0.12687246309792, "label": "e2", "shape": "dot"}
+{"op": "plane.group", "id": "embeddings", "point": 9, "group": 4}
+{"op": "plot.new", "id": "similarity", "series": ["own pair", "nearest other item"], "x_label": "epoch", "y_label": "similarity"}
+{"op": "plot.new", "id": "loss", "series": ["loss"], "x_label": "epoch", "y_label": "loss"}
+{"op": "var", "name": "temperature", "value": 0.2}
+{"op": "var", "name": "epoch", "value": 0}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 0, "y": 0.9794392594613791}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 0, "y": 0.9979882039771997}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 0, "y": 2.2227976114107806}
+{"op": "var", "name": "epoch", "value": 5}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": 0.7986191157227066, "y": 0.6018367785390669}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": 0.7973539005797458, "y": 0.6035120191265995}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9834584002009934, "y": -0.18113413558493843}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9845065765955011, "y": -0.17534765650047}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.9756448572300653, "y": -0.21935613180516605}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.974358759932202, "y": -0.2250000154297363}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.9964753081853231, "y": -0.08388659116310111}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.9963021321560419, "y": -0.0859189237672633}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": 0.8986327012156454, "y": -0.43870179884047994}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": 0.8983841181332124, "y": -0.4392106286122988}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 5, "y": 0.9999923022250004}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 5, "y": 0.9425848865821758}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 5, "y": 1.6969127542607256}
+{"op": "var", "name": "epoch", "value": 10}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": 0.4456737844616273, "y": 0.895195441143246}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": 0.44564671426211083, "y": 0.8952089175535421}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9892892069165233, "y": -0.14596871266979178}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9892916712384816, "y": -0.14595200998332283}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.944871111825707, "y": -0.32744248660986597}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.9448655826496178, "y": -0.3274584412168943}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.9845427713668743, "y": 0.1751443157776884}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.984542968562651, "y": 0.17514320727291413}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": 0.4528323366875506, "y": -0.891595690237505}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": 0.4528303796253783, "y": -0.8915966842066742}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 10, "y": 0.9999999998509329}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 10, "y": 0.8457830502840293}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 10, "y": 1.0567375359806426}
+{"op": "var", "name": "epoch", "value": 15}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": 0.12711675868510242, "y": 0.9918877606167915}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": 0.12711487695020196, "y": 0.9918880017713366}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9902579278057999, "y": -0.13924523840247877}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.990257928899804, "y": -0.13924523062234684}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.8328619235417787, "y": -0.5534808183797232}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.8328619228802241, "y": -0.5534808193752114}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.874809121419416, "y": 0.4844677503006669}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.8748091214255352, "y": 0.4844677502896175}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": 0.05353004694039928, "y": -0.9985662392022666}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": 0.05352998719214173, "y": -0.9985662424051841}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 15, "y": 0.9999999999996397}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 15, "y": 0.7582944733345363}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 15, "y": 0.665614013789765}
+{"op": "var", "name": "epoch", "value": 20}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.17351667263215279, "y": 0.9848309318449875}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.1735168537532364, "y": 0.9848308999333734}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9968075673443888, "y": -0.07984155362317205}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9968075673443922, "y": -0.07984155362312763}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.671124828529573, "y": -0.7413443629860222}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.6711248285295157, "y": -0.7413443629860742}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.7579239532521566, "y": 0.6523429167904125}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.7579239532521573, "y": 0.6523429167904116}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.26118225779344717, "y": -0.9652895048709051}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.26118226245873233, "y": -0.9652895036086004}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 20, "y": 0.9999999999999967}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 20, "y": 0.6422052082245038}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 20, "y": 0.4154798970044055}
+{"op": "var", "name": "epoch", "value": 25}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.4079792504463979, "y": 0.9129911999604352}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.40797927689362407, "y": 0.9129911881422274}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9979557452086621, "y": -0.06390876782589301}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9979557452086621, "y": -0.06390876782589305}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.5422731349368238, "y": -0.8402022656038183}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.5422731349368236, "y": -0.8402022656038182}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.6400323554819675, "y": 0.7683479575922647}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.6400323554819674, "y": 0.7683479575922647}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.5045361281727073, "y": -0.863390581005198}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.5045361287375848, "y": -0.8633905806751028}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 25, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 25, "y": 0.5343085766472271}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 25, "y": 0.2636715631267105}
+{"op": "var", "name": "epoch", "value": 30}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.5748590876985695, "y": 0.8182524239440835}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.5748590931599384, "y": 0.8182524201072264}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9981759878409102, "y": -0.06037132844176341}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9981759878409102, "y": -0.06037132844176341}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.4427451688792485, "y": -0.8966474867159813}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.4427451688792485, "y": -0.8966474867159813}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.546005708889887, "y": 0.8377814547121771}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.5460057088898871, "y": 0.8377814547121772}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.664656403441361, "y": -0.7471491587122311}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.6646564035489221, "y": -0.7471491586165457}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 30, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 30, "y": 0.4467733927787668}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 30, "y": 0.179967963343107}
+{"op": "var", "name": "epoch", "value": 35}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.68044200718555, "y": 0.7328019342614346}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.6804420085346408, "y": 0.7328019330087387}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.998236246871938, "y": -0.05936661882764506}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.998236246871938, "y": -0.059366618827645073}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.3678560430172905, "y": -0.929882751542183}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.3678560430172906, "y": -0.929882751542183}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.4748638875076656, "y": 0.8800592527444427}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.4748638875076656, "y": 0.8800592527444427}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.7609636032029312, "y": -0.6487945704153295}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.7609636032283386, "y": -0.6487945703855295}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 35, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 35, "y": 0.38235445386165084}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 35, "y": 0.13886073345142563}
+{"op": "var", "name": "epoch", "value": 40}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.7351577688600421, "y": 0.6778960502058742}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7351577691625056, "y": 0.6778960498778616}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.998256789874759, "y": -0.059020178489572354}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.998256789874759, "y": -0.05902017848957236}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.3154894269933914, "y": -0.9489290919006442}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.3154894269933914, "y": -0.9489290919006442}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.42482841394370685, "y": 0.905273891541159}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.42482841394370685, "y": 0.905273891541159}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8093148830772504, "y": -0.5873750250305649}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.8093148830827966, "y": -0.587375025022923}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 40, "y": 0.9999999999999998}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 40, "y": 0.3431923845527607}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 40, "y": 0.12406755323554786}
+{"op": "var", "name": "epoch", "value": 45}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.75781124770471, "y": 0.6524738407417043}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7578112477590224, "y": 0.6524738406786234}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982652302192087, "y": -0.05887724632988985}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982652302192087, "y": -0.05887724632988985}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.2838875131233061, "y": -0.9588575910387657}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.2838875131233061, "y": -0.9588575910387657}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.39449440708219696, "y": 0.9188983419186618}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.39449440708219696, "y": 0.9188983419186618}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8289953941447289, "y": -0.5592554304491156}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.828995394145712, "y": -0.5592554304476586}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 45, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 45, "y": 0.3241834816063124}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 45, "y": 0.12039563869546363}
+{"op": "var", "name": "epoch", "value": 50}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.7666159013340961, "y": 0.6421059568495773}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7666159013423648, "y": 0.6421059568397056}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982690938380645, "y": -0.05881170196252876}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982690938380645, "y": -0.05881170196252876}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.26737396864420004, "y": -0.9635928397883882}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.26737396864420004, "y": -0.9635928397883882}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.37860037921540196, "y": 0.9255602372930429}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.37860037921540196, "y": 0.9255602372930429}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8365914576074078, "y": -0.5478272839666827}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.8365914576075569, "y": -0.5478272839664555}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 50, "y": 0.9999999999999998}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 50, "y": 0.31578820684123954}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 50, "y": 0.11961480495855822}
+{"op": "var", "name": "epoch", "value": 55}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.7702347296115318, "y": 0.637760504656921}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7702347296126846, "y": 0.6377605046555287}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982709115063316, "y": -0.05878084075885443}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982709115063316, "y": -0.05878084075885443}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.2594244974657511, "y": -0.9657633924076034}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.2594244974657511, "y": -0.9657633924076034}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.3709390572372308, "y": 0.9286572111473397}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.3709390572372308, "y": 0.9286572111473397}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8397053734549189, "y": -0.5430422504657768}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.8397053734549396, "y": -0.5430422504657447}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 55, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 55, "y": 0.31207199505610256}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 55, "y": 0.11945247964035714}
+{"op": "var", "name": "epoch", "value": 60}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.77180518789757, "y": 0.6358590660943642}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.771805187897724, "y": 0.6358590660941772}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982717609466162, "y": -0.05876641299706633}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982717609466162, "y": -0.05876641299706633}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.2557271731705329, "y": -0.9667489916737478}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.2557271731705329, "y": -0.9667489916737478}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.3673736682317791, "y": 0.9300734314504023}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.3673736682317791, "y": 0.9300734314504023}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8410552212025929, "y": -0.5409492720097306}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.8410552212025957, "y": -0.5409492720097264}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 60, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 60, "y": 0.31040261217029996}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 60, "y": 0.11941881140679196}
+{"op": "var", "name": "epoch", "value": 65}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.7725056222728844, "y": 0.6350079240110187}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7725056222729046, "y": 0.6350079240109942}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982721536151012, "y": -0.05875974231280812}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982721536151012, "y": -0.05875974231280812}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.25402965319881, "y": -0.967196430563974}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.25402965319881, "y": -0.967196430563974}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.3657363057931194, "y": 0.9307185152476563}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.3657363057931194, "y": 0.9307185152476563}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8416569559569819, "y": -0.5400125632698068}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.841656955956982, "y": -0.5400125632698064}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 65, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 65, "y": 0.30964683045252706}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 65, "y": 0.1194118315052135}
+{"op": "var", "name": "epoch", "value": 70}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.7728217061708146, "y": 0.6346232035398889}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7728217061708171, "y": 0.6346232035398857}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982723337954996, "y": -0.05875668113913991}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982723337954996, "y": -0.058756681139139906}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.25325411130492925, "y": -0.9673997907313968}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.25325411130492925, "y": -0.9673997907313968}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.3649881643067715, "y": 0.9310121588443264}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.3649881643067715, "y": 0.9310121588443264}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8419284355343738, "y": -0.5395892043384873}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.8419284355343739, "y": -0.5395892043384872}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 70, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 70, "y": 0.30930354762538165}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 70, "y": 0.11941038464887488}
+{"op": "var", "name": "epoch", "value": 75}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.772965054969205, "y": 0.634448598230348}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7729650549692054, "y": 0.6344485982303475}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982724161400253, "y": -0.05875528209409354}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982724161400253, "y": -0.05875528209409353}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.25290049084439603, "y": -0.9674922954373659}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.25290049084439603, "y": -0.9674922954373659}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.3646470205265996, "y": 0.9311458266142173}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.3646470205265996, "y": 0.9311458266142173}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8420515421070057, "y": -0.5393970712149012}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.842051542107006, "y": -0.5393970712149012}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 75, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 75, "y": 0.3091474165022826}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 75, "y": 0.11941008474016437}
+{"op": "var", "name": "epoch", "value": 80}
+{"op": "plane.move", "id": "embeddings", "point": 0, "x": -0.7730302058720883, "y": 0.6343692148972527}
+{"op": "plane.move", "id": "embeddings", "point": 1, "x": -0.7730302058720884, "y": 0.6343692148972527}
+{"op": "plane.move", "id": "embeddings", "point": 2, "x": 0.9982724536968098, "y": -0.058754643987948135}
+{"op": "plane.move", "id": "embeddings", "point": 3, "x": 0.9982724536968098, "y": -0.05875464398794813}
+{"op": "plane.move", "id": "embeddings", "point": 4, "x": 0.25273938683753544, "y": -0.9675343933633507}
+{"op": "plane.move", "id": "embeddings", "point": 5, "x": 0.2527393868375354, "y": -0.9675343933633505}
+{"op": "plane.move", "id": "embeddings", "point": 6, "x": 0.36449159722898106, "y": 0.9312066771396489}
+{"op": "plane.move", "id": "embeddings", "point": 7, "x": 0.36449159722898106, "y": 0.9312066771396491}
+{"op": "plane.move", "id": "embeddings", "point": 8, "x": -0.8421074902586367, "y": -0.5393097207081475}
+{"op": "plane.move", "id": "embeddings", "point": 9, "x": -0.8421074902586367, "y": -0.5393097207081475}
+{"op": "plot.add", "id": "similarity", "series": "own pair", "x": 80, "y": 1.0}
+{"op": "plot.add", "id": "similarity", "series": "nearest other item", "x": 80, "y": 0.3090763649256669}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 80, "y": 0.11941002257458186}
+{"op": "var", "name": "own pair", "value": 1.0}
+{"op": "var", "name": "nearest other item", "value": 0.3090763649256669}
+{"op": "note", "text": "Each pair has met and the items stand apart: similarity now means same item"}

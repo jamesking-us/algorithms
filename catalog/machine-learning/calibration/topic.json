@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/calibration",
+  "title": "Calibration and temperature scaling",
+  "module": "N",
+  "tier": 2,
+  "summary": "Check whether stated confidences match how often predictions are right with a reliability diagram and the expected calibration error, then repair them with one fitted temperature.",
+  "complexity": {
+    "best": "O(n · s)",
+    "average": "O(n · s)",
+    "worst": "O(n · s)",
+    "space": "O(n + b)"
+  },
+  "inputs": [
+    {
+      "id": "overconfident",
+      "title": "Overconfident: every score 2.5 times too large"
+    },
+    {
+      "id": "underconfident",
+      "title": "Underconfident: every score half what it should be"
+    },
+    {
+      "id": "calibrated",
+      "title": "Already calibrated: the best temperature is 1"
+    },
+    {
+      "id": "two-way",
+      "title": "Too timid when unsure, too bold when sure: one temperature cannot fix both"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/calibration.py",
+    "cpp": "impl/cpp/topics/machine_learning/calibration.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/Calibration.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/Calibration.java"
+  }
+}

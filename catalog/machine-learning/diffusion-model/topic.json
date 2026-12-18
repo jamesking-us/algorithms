@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/diffusion-model",
+  "title": "Denoising diffusion on a point cloud",
+  "module": "N",
+  "tier": 2,
+  "summary": "Turn a shape into noise step by step, then generate new samples by stepping back from fresh noise along the score of the noised data, here computed exactly instead of learned.",
+  "complexity": {
+    "best": "O(T · n · k)",
+    "average": "O(T · n · k)",
+    "worst": "O(T · n · k)",
+    "space": "O(n + k + T)"
+  },
+  "inputs": [
+    {
+      "id": "ring",
+      "title": "A ring, 40 small steps"
+    },
+    {
+      "id": "ring-coarse-steps",
+      "title": "The same ring in 4 coarse steps: the samples stop short"
+    },
+    {
+      "id": "ring-another-seed",
+      "title": "Another seed: different samples of the same ring"
+    },
+    {
+      "id": "two-clusters",
+      "title": "Two clusters, eight points and four"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/diffusion_model.py",
+    "cpp": "impl/cpp/topics/machine_learning/diffusion_model.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/DiffusionModel.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/DiffusionModel.java"
+  }
+}

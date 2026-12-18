@@ -1,0 +1,93 @@
+{"trace": 1, "topic": "machine-learning/reverse-mode-autodiff", "input": "neuron"}
+{"op": "legend", "state": "frontier", "name": "Gradient still collecting"}
+{"op": "graph.new", "id": "values", "directed": true, "nodes": [{"label": "x1", "x": 0.06, "y": 0.08}, {"label": "w1", "x": 0.06, "y": 0.3}, {"label": "x2", "x": 0.06, "y": 0.52}, {"label": "w2", "x": 0.06, "y": 0.74}, {"label": "b", "x": 0.06, "y": 0.96}, {"label": "a1", "x": 0.36, "y": 0.19}, {"label": "a2", "x": 0.36, "y": 0.63}, {"label": "s", "x": 0.66, "y": 0.5}, {"label": "h", "x": 0.94, "y": 0.5}], "edges": [[0, 5, 1], [1, 5, 1], [2, 6, 1], [3, 6, 1], [5, 7, 1], [6, 7, 1], [4, 7, 1], [7, 8, 1]]}
+{"op": "graph.node", "id": "values", "node": 0, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 0, "value": 1.0}
+{"op": "graph.node", "id": "values", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 1, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 1, "value": 0.5}
+{"op": "graph.node", "id": "values", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 2, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 2, "value": -2.0}
+{"op": "graph.node", "id": "values", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 3, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 3, "value": -0.25}
+{"op": "graph.node", "id": "values", "node": 3, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 4, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 4, "value": 0.2}
+{"op": "graph.node", "id": "values", "node": 4, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 5, "state": "active"}
+{"op": "note", "text": "a1 = x1 * w1"}
+{"op": "graph.inspect", "id": "values", "u": 0, "v": 5}
+{"op": "graph.inspect", "id": "values", "u": 1, "v": 5}
+{"op": "graph.value", "id": "values", "node": 5, "value": 0.5}
+{"op": "graph.node", "id": "values", "node": 5, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 6, "state": "active"}
+{"op": "note", "text": "a2 = x2 * w2"}
+{"op": "graph.inspect", "id": "values", "u": 2, "v": 6}
+{"op": "graph.inspect", "id": "values", "u": 3, "v": 6}
+{"op": "graph.value", "id": "values", "node": 6, "value": 0.5}
+{"op": "graph.node", "id": "values", "node": 6, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 7, "state": "active"}
+{"op": "note", "text": "s = a1 + a2 + b"}
+{"op": "graph.inspect", "id": "values", "u": 5, "v": 7}
+{"op": "graph.inspect", "id": "values", "u": 6, "v": 7}
+{"op": "graph.inspect", "id": "values", "u": 4, "v": 7}
+{"op": "graph.value", "id": "values", "node": 7, "value": 1.2}
+{"op": "graph.node", "id": "values", "node": 7, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 8, "state": "active"}
+{"op": "note", "text": "h = tanh(s)"}
+{"op": "graph.inspect", "id": "values", "u": 7, "v": 8}
+{"op": "graph.value", "id": "values", "node": 8, "value": 0.8336546070121552}
+{"op": "graph.node", "id": "values", "node": 8, "state": "done"}
+{"op": "var", "name": "output", "value": 0.8336546070121552}
+{"op": "note", "text": "Backward pass: the output's gradient is 1; each node passes its gradient back, times the slope on the edge"}
+{"op": "graph.new", "id": "gradients", "directed": true, "nodes": [{"label": "x1", "x": 0.06, "y": 0.08}, {"label": "w1", "x": 0.06, "y": 0.3}, {"label": "x2", "x": 0.06, "y": 0.52}, {"label": "w2", "x": 0.06, "y": 0.74}, {"label": "b", "x": 0.06, "y": 0.96}, {"label": "a1", "x": 0.36, "y": 0.19}, {"label": "a2", "x": 0.36, "y": 0.63}, {"label": "s", "x": 0.66, "y": 0.5}, {"label": "h", "x": 0.94, "y": 0.5}], "edges": [[0, 5, 1], [1, 5, 1], [2, 6, 1], [3, 6, 1], [5, 7, 1], [6, 7, 1], [4, 7, 1], [7, 8, 1]]}
+{"op": "graph.value", "id": "gradients", "node": 8, "value": 1.0}
+{"op": "graph.node", "id": "gradients", "node": 8, "state": "active"}
+{"op": "graph.label", "id": "gradients", "u": 7, "v": 8, "text": "0.305"}
+{"op": "graph.value", "id": "gradients", "node": 7, "value": 0.30501999620740905}
+{"op": "graph.node", "id": "gradients", "node": 7, "state": "frontier"}
+{"op": "graph.node", "id": "gradients", "node": 8, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 7, "state": "active"}
+{"op": "graph.label", "id": "gradients", "u": 5, "v": 7, "text": "1"}
+{"op": "graph.value", "id": "gradients", "node": 5, "value": 0.30501999620740905}
+{"op": "graph.node", "id": "gradients", "node": 5, "state": "frontier"}
+{"op": "graph.label", "id": "gradients", "u": 6, "v": 7, "text": "1"}
+{"op": "graph.value", "id": "gradients", "node": 6, "value": 0.30501999620740905}
+{"op": "graph.node", "id": "gradients", "node": 6, "state": "frontier"}
+{"op": "graph.label", "id": "gradients", "u": 4, "v": 7, "text": "1"}
+{"op": "graph.value", "id": "gradients", "node": 4, "value": 0.30501999620740905}
+{"op": "graph.node", "id": "gradients", "node": 4, "state": "frontier"}
+{"op": "graph.node", "id": "gradients", "node": 7, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 6, "state": "active"}
+{"op": "graph.label", "id": "gradients", "u": 2, "v": 6, "text": "-0.25"}
+{"op": "graph.value", "id": "gradients", "node": 2, "value": -0.07625499905185226}
+{"op": "graph.node", "id": "gradients", "node": 2, "state": "frontier"}
+{"op": "graph.label", "id": "gradients", "u": 3, "v": 6, "text": "-2"}
+{"op": "graph.value", "id": "gradients", "node": 3, "value": -0.6100399924148181}
+{"op": "graph.node", "id": "gradients", "node": 3, "state": "frontier"}
+{"op": "graph.node", "id": "gradients", "node": 6, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 5, "state": "active"}
+{"op": "graph.label", "id": "gradients", "u": 0, "v": 5, "text": "0.5"}
+{"op": "graph.value", "id": "gradients", "node": 0, "value": 0.15250999810370452}
+{"op": "graph.node", "id": "gradients", "node": 0, "state": "frontier"}
+{"op": "graph.label", "id": "gradients", "u": 1, "v": 5, "text": "1"}
+{"op": "graph.value", "id": "gradients", "node": 1, "value": 0.30501999620740905}
+{"op": "graph.node", "id": "gradients", "node": 1, "state": "frontier"}
+{"op": "graph.node", "id": "gradients", "node": 5, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 4, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 4, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 3, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 3, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 2, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 0, "state": "done"}
+{"op": "var", "name": "dh/dx1", "value": 0.15250999810370452}
+{"op": "var", "name": "dh/dw1", "value": 0.30501999620740905}
+{"op": "var", "name": "dh/dx2", "value": -0.07625499905185226}
+{"op": "var", "name": "dh/dw2", "value": -0.6100399924148181}
+{"op": "var", "name": "dh/db", "value": 0.30501999620740905}
