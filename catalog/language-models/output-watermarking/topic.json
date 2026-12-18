@@ -1,0 +1,37 @@
+{
+  "id": "language-models/output-watermarking",
+  "title": "Watermarking generated text",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Bias generation towards a pseudo-random 'green' half of the vocabulary chosen by hashing the previous token, then detect the mark by counting green tokens and computing a z-score.",
+  "complexity": {
+    "best": "O(V) per generated token",
+    "average": "O(V) per generated token",
+    "worst": "O(V) per generated token",
+    "space": "O(1) for detection"
+  },
+  "inputs": [
+    {
+      "id": "watermarked",
+      "title": "Watermarked text: 19 of 20 tokens are green"
+    },
+    {
+      "id": "no-watermark",
+      "title": "The same model without the bias: about half are green"
+    },
+    {
+      "id": "too-short",
+      "title": "Six tokens, all of them green: still too short to tell"
+    },
+    {
+      "id": "paraphrased",
+      "title": "Five words swapped afterwards: the signal fades"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/output_watermarking.py",
+    "cpp": "impl/cpp/topics/language_models/output_watermarking.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/OutputWatermarking.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/OutputWatermarking.java"
+  }
+}

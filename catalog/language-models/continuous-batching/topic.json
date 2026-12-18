@@ -1,0 +1,33 @@
+{
+  "id": "language-models/continuous-batching",
+  "title": "Continuous batching",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Serve several requests side by side in a fixed number of slots, and hand a slot to the next waiting request the step it becomes free instead of waiting for the whole batch to finish.",
+  "complexity": {
+    "best": "O(total tokens / slots) steps",
+    "average": "O(total tokens / slots) steps",
+    "worst": "O(total tokens) steps",
+    "space": "O(slots + waiting requests)"
+  },
+  "inputs": [
+    {
+      "id": "mixed-lengths",
+      "title": "Short and long requests together: static batching idles behind the long one"
+    },
+    {
+      "id": "equal-lengths",
+      "title": "Equal lengths, all at once: the two policies do the same"
+    },
+    {
+      "id": "one-at-a-time",
+      "title": "Requests trickle in: a static batch of one keeps the others waiting"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/continuous_batching.py",
+    "cpp": "impl/cpp/topics/language_models/continuous_batching.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/ContinuousBatching.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/ContinuousBatching.java"
+  }
+}

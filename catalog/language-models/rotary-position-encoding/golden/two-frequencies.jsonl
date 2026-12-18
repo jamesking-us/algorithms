@@ -1,0 +1,125 @@
+{"trace": 1, "topic": "language-models/rotary-position-encoding", "input": "two-frequencies"}
+{"op": "legend", "state": "pivot", "name": "Query"}
+{"op": "legend", "state": "tree", "name": "Key"}
+{"op": "legend", "state": "done", "name": "Same distance, same score"}
+{"op": "legend", "state": "rejected", "name": "Same distance, different score"}
+{"op": "plane.new", "id": "pair 1", "x_min": -2.5, "x_max": 2.5, "y_min": -2.5, "y_max": 2.5, "x_label": "x", "y_label": "y"}
+{"op": "plane.new", "id": "pair 2", "x_min": -2.5, "x_max": 2.5, "y_min": -2.5, "y_max": 2.5, "x_label": "x", "y_label": "y"}
+{"op": "grid.new", "id": "scores", "rows": 0, "cols": 6, "walls": [], "values": null, "row_labels": [], "col_labels": ["query at", "key at", "distance", "pair 1", "pair 2", "score"]}
+{"op": "plot.new", "id": "score of each case", "series": ["score"], "x_label": "case", "y_label": "score"}
+{"op": "var", "name": "encoding", "value": "rotary"}
+{"op": "plane.add", "id": "pair 1", "point": 0, "x": 2.0, "y": 0.0, "label": "q", "shape": "diamond"}
+{"op": "plane.add", "id": "pair 1", "point": 1, "x": 1.5, "y": 1.0, "label": "k", "shape": "dot"}
+{"op": "plane.add", "id": "pair 2", "point": 0, "x": 1.0, "y": 1.0, "label": "q", "shape": "diamond"}
+{"op": "plane.add", "id": "pair 2", "point": 1, "x": 2.0, "y": 0.5, "label": "k", "shape": "dot"}
+{"op": "grid.add_row", "id": "scores", "label": "1"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 0}
+{"op": "plane.move", "id": "pair 1", "point": 0, "x": 2.0, "y": 0.0}
+{"op": "plane.path", "id": "pair 1", "name": "query", "points": [[0.0, 0.0], [2.0, 0.0]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 1", "point": 1, "x": 1.5, "y": 1.0}
+{"op": "plane.path", "id": "pair 1", "name": "key", "points": [[0.0, 0.0], [1.5, 1.0]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 1", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 3, "value": 3.0}
+{"op": "plane.move", "id": "pair 2", "point": 0, "x": 1.0, "y": 1.0}
+{"op": "plane.path", "id": "pair 2", "name": "query", "points": [[0.0, 0.0], [1.0, 1.0]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 2", "point": 1, "x": 2.0, "y": 0.5}
+{"op": "plane.path", "id": "pair 2", "name": "key", "points": [[0.0, 0.0], [2.0, 0.5]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 2", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 4, "value": 2.5}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 5, "value": 5.5}
+{"op": "plot.add", "id": "score of each case", "series": "score", "x": 1, "y": 5.5}
+{"op": "grid.add_row", "id": "scores", "label": "2"}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 4}
+{"op": "plane.move", "id": "pair 1", "point": 0, "x": 2.0, "y": 0.0}
+{"op": "plane.path", "id": "pair 1", "name": "query", "points": [[0.0, 0.0], [2.0, 0.0]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 1", "point": 1, "x": 1.4999853070176778, "y": 1.00002203912268}
+{"op": "plane.path", "id": "pair 1", "name": "key", "points": [[0.0, 0.0], [1.4999853070176778, 1.00002203912268]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 1", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 3, "value": 3.0}
+{"op": "plane.move", "id": "pair 2", "point": 0, "x": 1.0, "y": 1.0}
+{"op": "plane.path", "id": "pair 2", "name": "query", "points": [[0.0, 0.0], [1.0, 1.0]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 2", "point": 1, "x": 1.0347353732445694, "y": 1.7830655364726282}
+{"op": "plane.path", "id": "pair 2", "name": "key", "points": [[0.0, 0.0], [1.0347353732445694, 1.7830655364726282]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 2", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 4, "value": 2.818}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 5, "value": 5.818}
+{"op": "plot.add", "id": "score of each case", "series": "score", "x": 2, "y": 5.818}
+{"op": "grid.add_row", "id": "scores", "label": "3"}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 7}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 2, "value": 4}
+{"op": "plane.move", "id": "pair 1", "point": 0, "x": 2.203923061923887e-05, "y": -1.999999999878568}
+{"op": "plane.path", "id": "pair 1", "name": "query", "points": [[0.0, 0.0], [2.203923061923887e-05, -1.999999999878568]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 1", "point": 1, "x": 1.000038568323016, "y": -1.4999742870684327}
+{"op": "plane.path", "id": "pair 1", "name": "key", "points": [[0.0, 0.0], [1.000038568323016, -1.4999742870684327]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 1", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 3, "value": 3.0}
+{"op": "plane.move", "id": "pair 2", "point": 0, "x": 0.26069314151464273, "y": 1.3899780883047137}
+{"op": "plane.path", "id": "pair 2", "name": "query", "points": [[0.0, 0.0], [0.26069314151464273, 1.3899780883047137]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 2", "point": 1, "x": -0.1527905791937485, "y": 2.055883031427041}
+{"op": "plane.path", "id": "pair 2", "name": "key", "points": [[0.0, 0.0], [-0.1527905791937485, 2.055883031427041]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 2", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 4, "value": 2.818}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 5, "value": 5.818}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 5, "state": "done"}
+{"op": "plot.add", "id": "score of each case", "series": "score", "x": 3, "y": 5.818}
+{"op": "grid.add_row", "id": "scores", "label": "4"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 8}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 8}
+{"op": "plane.move", "id": "pair 1", "point": 0, "x": 2.0, "y": 0.0}
+{"op": "plane.path", "id": "pair 1", "name": "query", "points": [[0.0, 0.0], [2.0, 0.0]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 1", "point": 1, "x": 1.4999706137115403, "y": 1.000044078029476}
+{"op": "plane.path", "id": "pair 1", "name": "key", "points": [[0.0, 0.0], [1.4999706137115403, 1.000044078029476]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 1", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 3, "value": 3.0}
+{"op": "plane.move", "id": "pair 2", "point": 0, "x": 1.0, "y": 1.0}
+{"op": "plane.path", "id": "pair 2", "name": "query", "points": [[0.0, 0.0], [1.0, 1.0]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 2", "point": 1, "x": -0.5581858461233302, "y": 1.984547444932366}
+{"op": "plane.path", "id": "pair 2", "name": "key", "points": [[0.0, 0.0], [-0.5581858461233302, 1.984547444932366]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 2", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 4, "value": 1.426}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 5, "value": 4.426}
+{"op": "plot.add", "id": "score of each case", "series": "score", "x": 4, "y": 4.426}
+{"op": "grid.add_row", "id": "scores", "label": "5"}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 0, "value": 2}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 1, "value": 10}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 2, "value": 8}
+{"op": "plane.move", "id": "pair 1", "point": 0, "x": -1.9999999999460303, "y": -1.4692820413287174e-05}
+{"op": "plane.path", "id": "pair 1", "name": "query", "points": [[0.0, 0.0], [-1.9999999999460303, -1.4692820413287174e-05]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 1", "point": 1, "x": -1.4999632669370415, "y": -1.000055097401917}
+{"op": "plane.path", "id": "pair 1", "name": "key", "points": [[0.0, 0.0], [-1.4999632669370415, -1.000055097401917]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 1", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 3, "value": 3.0}
+{"op": "plane.move", "id": "pair 2", "point": 0, "x": 0.5316426516942345, "y": 1.3104793363115357}
+{"op": "plane.path", "id": "pair 2", "name": "query", "points": [[0.0, 0.0], [0.5316426516942345, 1.3104793363115357]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 2", "point": 1, "x": -1.2869423865071257, "y": 1.6105214353777921}
+{"op": "plane.path", "id": "pair 2", "name": "key", "points": [[0.0, 0.0], [-1.2869423865071257, 1.6105214353777921]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 2", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 4, "value": 1.426}
+{"op": "grid.set", "id": "scores", "r": 4, "c": 5, "value": 4.426}
+{"op": "grid.mark", "id": "scores", "r": 4, "c": 5, "state": "done"}
+{"op": "plot.add", "id": "score of each case", "series": "score", "x": 5, "y": 4.426}
+{"op": "grid.add_row", "id": "scores", "label": "6"}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 0, "value": 6}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 1, "value": 6}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 2, "value": 0}
+{"op": "plane.move", "id": "pair 1", "point": 0, "x": -1.9999999995142723, "y": -4.407846123580147e-05}
+{"op": "plane.path", "id": "pair 1", "name": "query", "points": [[0.0, 0.0], [-1.9999999995142723, -4.407846123580147e-05]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 1", "point": 1, "x": -1.4999779604050865, "y": -1.000033058603063}
+{"op": "plane.path", "id": "pair 1", "name": "key", "points": [[0.0, 0.0], [-1.4999779604050865, -1.000033058603063]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 1", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 3, "value": 3.0}
+{"op": "plane.move", "id": "pair 2", "point": 0, "x": -0.569681331490553, "y": 1.2943968404438997}
+{"op": "plane.path", "id": "pair 2", "name": "query", "points": [[0.0, 0.0], [-0.569681331490553, 1.2943968404438997]], "closed": false, "state": "pivot"}
+{"op": "plane.move", "id": "pair 2", "point": 1, "x": 0.2586959659697336, "y": 2.0452570491727897}
+{"op": "plane.path", "id": "pair 2", "name": "key", "points": [[0.0, 0.0], [0.2586959659697336, 2.0452570491727897]], "closed": false, "state": "tree"}
+{"op": "plane.pair", "id": "pair 2", "a": 0, "b": 1}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 4, "value": 2.5}
+{"op": "grid.set", "id": "scores", "r": 5, "c": 5, "value": 5.5}
+{"op": "grid.mark", "id": "scores", "r": 5, "c": 5, "state": "done"}
+{"op": "plot.add", "id": "score of each case", "series": "score", "x": 6, "y": 5.5}

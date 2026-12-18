@@ -1,0 +1,33 @@
+{
+  "id": "language-models/multi-head-attention",
+  "title": "Causal multi-head attention",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Run several attention heads side by side, each with its own query, key and value projections, and hide every later token from every head with a causal mask.",
+  "complexity": {
+    "best": "O(h · n² · d)",
+    "average": "O(h · n² · d)",
+    "worst": "O(h · n² · d)",
+    "space": "O(h · n²)"
+  },
+  "inputs": [
+    {
+      "id": "three-heads",
+      "title": "Three heads, three patterns, no looking ahead"
+    },
+    {
+      "id": "no-mask",
+      "title": "Without the mask every head looks at later tokens"
+    },
+    {
+      "id": "one-head",
+      "title": "One head with all the weights: one pattern per token, the others are lost"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/multi_head_attention.py",
+    "cpp": "impl/cpp/topics/language_models/multi_head_attention.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/MultiHeadAttention.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/MultiHeadAttention.java"
+  }
+}

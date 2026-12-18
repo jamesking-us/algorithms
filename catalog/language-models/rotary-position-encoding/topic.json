@@ -1,0 +1,37 @@
+{
+  "id": "language-models/rotary-position-encoding",
+  "title": "Rotary position encoding",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Encode a token's position by rotating pairs of coordinates of its query and key by an angle proportional to the position, so that an attention score depends only on the distance between two tokens.",
+  "complexity": {
+    "best": "O(d) per token",
+    "average": "O(d) per token",
+    "worst": "O(d) per token",
+    "space": "O(1) extra"
+  },
+  "inputs": [
+    {
+      "id": "same-distance",
+      "title": "Both positions move together: the score stays the same"
+    },
+    {
+      "id": "changing-distance",
+      "title": "The distance changes: the score follows a cosine"
+    },
+    {
+      "id": "absolute-positions",
+      "title": "Position vectors added instead: moving both changes the score"
+    },
+    {
+      "id": "two-frequencies",
+      "title": "A fast pair cannot tell distance 4 from 0; a slow pair can"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/rotary_position_encoding.py",
+    "cpp": "impl/cpp/topics/language_models/rotary_position_encoding.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/RotaryPositionEncoding.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/RotaryPositionEncoding.java"
+  }
+}

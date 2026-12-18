@@ -1,0 +1,148 @@
+{"trace": 1, "topic": "language-models/speculative-decoding", "input": "poor-draft"}
+{"op": "legend", "state": "done", "name": "Guess the target agrees with"}
+{"op": "legend", "state": "rejected", "name": "Guess thrown away"}
+{"op": "legend", "state": "target", "name": "The target's own token"}
+{"op": "grid.new", "id": "rounds", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["1", "2", "3", "4", "5"]}
+{"op": "grid.new", "id": "output", "rows": 1, "cols": 8, "walls": [], "values": null, "row_labels": ["token"], "col_labels": ["1", "2", "3", "4", "5", "6", "7", "8"]}
+{"op": "plot.new", "id": "target passes", "series": ["plain decoding", "speculative"], "x_label": "tokens written", "y_label": "target passes"}
+{"op": "var", "name": "k", "value": 4}
+{"op": "grid.add_row", "id": "rounds", "label": "draft 1"}
+{"op": "grid.text", "id": "rounds", "r": 0, "c": 0, "text": "ran"}
+{"op": "grid.text", "id": "rounds", "r": 0, "c": 1, "text": "to"}
+{"op": "grid.text", "id": "rounds", "r": 0, "c": 2, "text": "the"}
+{"op": "grid.text", "id": "rounds", "r": 0, "c": 3, "text": "cat"}
+{"op": "var", "name": "draft passes", "value": 4}
+{"op": "var", "name": "target passes", "value": 1}
+{"op": "grid.add_row", "id": "rounds", "label": "target 1"}
+{"op": "grid.mark", "id": "rounds", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 0, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 0, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "rounds", "r": 1, "c": 0, "text": "sat"}
+{"op": "grid.mark", "id": "rounds", "r": 1, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 0, "text": "sat"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 0, "state": "target"}
+{"op": "var", "name": "tokens written", "value": 1}
+{"op": "var", "name": "guesses thrown away", "value": 4}
+{"op": "plot.add", "id": "target passes", "series": "plain decoding", "x": 1, "y": 1}
+{"op": "plot.add", "id": "target passes", "series": "speculative", "x": 1, "y": 1}
+{"op": "grid.add_row", "id": "rounds", "label": "draft 2"}
+{"op": "grid.text", "id": "rounds", "r": 2, "c": 0, "text": "by"}
+{"op": "grid.text", "id": "rounds", "r": 2, "c": 1, "text": "a"}
+{"op": "grid.text", "id": "rounds", "r": 2, "c": 2, "text": "mat"}
+{"op": "grid.text", "id": "rounds", "r": 2, "c": 3, "text": "."}
+{"op": "var", "name": "draft passes", "value": 8}
+{"op": "var", "name": "target passes", "value": 2}
+{"op": "grid.add_row", "id": "rounds", "label": "target 2"}
+{"op": "grid.mark", "id": "rounds", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 2, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 2, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "rounds", "r": 3, "c": 0, "text": "on"}
+{"op": "grid.mark", "id": "rounds", "r": 3, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 1, "text": "on"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 1, "state": "target"}
+{"op": "var", "name": "tokens written", "value": 2}
+{"op": "var", "name": "guesses thrown away", "value": 8}
+{"op": "plot.add", "id": "target passes", "series": "plain decoding", "x": 2, "y": 2}
+{"op": "plot.add", "id": "target passes", "series": "speculative", "x": 2, "y": 2}
+{"op": "grid.add_row", "id": "rounds", "label": "draft 3"}
+{"op": "grid.text", "id": "rounds", "r": 4, "c": 0, "text": "the"}
+{"op": "grid.text", "id": "rounds", "r": 4, "c": 1, "text": "cat"}
+{"op": "grid.text", "id": "rounds", "r": 4, "c": 2, "text": "ran"}
+{"op": "grid.text", "id": "rounds", "r": 4, "c": 3, "text": "to"}
+{"op": "var", "name": "draft passes", "value": 12}
+{"op": "var", "name": "target passes", "value": 3}
+{"op": "grid.add_row", "id": "rounds", "label": "target 3"}
+{"op": "grid.text", "id": "rounds", "r": 5, "c": 0, "text": "the"}
+{"op": "grid.mark", "id": "rounds", "r": 4, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "rounds", "r": 4, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 4, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 4, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "rounds", "r": 5, "c": 1, "text": "mat"}
+{"op": "grid.mark", "id": "rounds", "r": 5, "c": 1, "state": "target"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 2, "text": "the"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 3, "text": "mat"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 3, "state": "target"}
+{"op": "var", "name": "tokens written", "value": 4}
+{"op": "var", "name": "guesses thrown away", "value": 11}
+{"op": "plot.add", "id": "target passes", "series": "plain decoding", "x": 4, "y": 4}
+{"op": "plot.add", "id": "target passes", "series": "speculative", "x": 4, "y": 3}
+{"op": "grid.add_row", "id": "rounds", "label": "draft 4"}
+{"op": "grid.text", "id": "rounds", "r": 6, "c": 0, "text": "."}
+{"op": "var", "name": "draft passes", "value": 14}
+{"op": "var", "name": "target passes", "value": 4}
+{"op": "grid.add_row", "id": "rounds", "label": "target 4"}
+{"op": "grid.mark", "id": "rounds", "r": 6, "c": 0, "state": "rejected"}
+{"op": "grid.text", "id": "rounds", "r": 7, "c": 0, "text": "and"}
+{"op": "grid.mark", "id": "rounds", "r": 7, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 4, "text": "and"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 4, "state": "target"}
+{"op": "var", "name": "tokens written", "value": 5}
+{"op": "var", "name": "guesses thrown away", "value": 12}
+{"op": "plot.add", "id": "target passes", "series": "plain decoding", "x": 5, "y": 5}
+{"op": "plot.add", "id": "target passes", "series": "speculative", "x": 5, "y": 4}
+{"op": "grid.add_row", "id": "rounds", "label": "draft 5"}
+{"op": "grid.text", "id": "rounds", "r": 8, "c": 0, "text": "so"}
+{"op": "grid.text", "id": "rounds", "r": 8, "c": 1, "text": "the"}
+{"op": "grid.text", "id": "rounds", "r": 8, "c": 2, "text": "cat"}
+{"op": "grid.text", "id": "rounds", "r": 8, "c": 3, "text": "ran"}
+{"op": "var", "name": "draft passes", "value": 18}
+{"op": "var", "name": "target passes", "value": 5}
+{"op": "grid.add_row", "id": "rounds", "label": "target 5"}
+{"op": "grid.mark", "id": "rounds", "r": 8, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 8, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 8, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 8, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "rounds", "r": 9, "c": 0, "text": "the"}
+{"op": "grid.mark", "id": "rounds", "r": 9, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 5, "text": "the"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 5, "state": "target"}
+{"op": "var", "name": "tokens written", "value": 6}
+{"op": "var", "name": "guesses thrown away", "value": 16}
+{"op": "plot.add", "id": "target passes", "series": "plain decoding", "x": 6, "y": 6}
+{"op": "plot.add", "id": "target passes", "series": "speculative", "x": 6, "y": 5}
+{"op": "grid.add_row", "id": "rounds", "label": "draft 6"}
+{"op": "grid.text", "id": "rounds", "r": 10, "c": 0, "text": "cat"}
+{"op": "grid.text", "id": "rounds", "r": 10, "c": 1, "text": "ran"}
+{"op": "grid.text", "id": "rounds", "r": 10, "c": 2, "text": "to"}
+{"op": "grid.text", "id": "rounds", "r": 10, "c": 3, "text": "the"}
+{"op": "var", "name": "draft passes", "value": 22}
+{"op": "var", "name": "target passes", "value": 6}
+{"op": "grid.add_row", "id": "rounds", "label": "target 6"}
+{"op": "grid.mark", "id": "rounds", "r": 10, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 10, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 10, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 10, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "rounds", "r": 11, "c": 0, "text": "dog"}
+{"op": "grid.mark", "id": "rounds", "r": 11, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 6, "text": "dog"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 6, "state": "target"}
+{"op": "var", "name": "tokens written", "value": 7}
+{"op": "var", "name": "guesses thrown away", "value": 20}
+{"op": "plot.add", "id": "target passes", "series": "plain decoding", "x": 7, "y": 7}
+{"op": "plot.add", "id": "target passes", "series": "speculative", "x": 7, "y": 6}
+{"op": "grid.add_row", "id": "rounds", "label": "draft 7"}
+{"op": "grid.text", "id": "rounds", "r": 12, "c": 0, "text": "ran"}
+{"op": "grid.text", "id": "rounds", "r": 12, "c": 1, "text": "to"}
+{"op": "grid.text", "id": "rounds", "r": 12, "c": 2, "text": "the"}
+{"op": "grid.text", "id": "rounds", "r": 12, "c": 3, "text": "cat"}
+{"op": "var", "name": "draft passes", "value": 26}
+{"op": "var", "name": "target passes", "value": 7}
+{"op": "grid.add_row", "id": "rounds", "label": "target 7"}
+{"op": "grid.mark", "id": "rounds", "r": 12, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 12, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 12, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "rounds", "r": 12, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "rounds", "r": 13, "c": 0, "text": "sat"}
+{"op": "grid.mark", "id": "rounds", "r": 13, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "output", "r": 0, "c": 7, "text": "sat"}
+{"op": "grid.mark", "id": "output", "r": 0, "c": 7, "state": "target"}
+{"op": "var", "name": "tokens written", "value": 8}
+{"op": "var", "name": "guesses thrown away", "value": 24}
+{"op": "plot.add", "id": "target passes", "series": "plain decoding", "x": 8, "y": 8}
+{"op": "plot.add", "id": "target passes", "series": "speculative", "x": 8, "y": 7}
+{"op": "var", "name": "cost", "value": 96}
+{"op": "var", "name": "cost of plain decoding", "value": 80}
+{"op": "note", "text": "The same text as plain decoding. Target passes: 7 instead of 8. Draft passes: 26"}

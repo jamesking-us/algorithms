@@ -1,0 +1,37 @@
+{
+  "id": "language-models/mixture-of-experts",
+  "title": "Mixture-of-experts routing",
+  "module": "Q",
+  "tier": 3,
+  "summary": "A gate scores every expert for each token, the token is sent to its top two experts with renormalised weights, and a capacity limit moves overflow to the next choice to even out the load.",
+  "complexity": {
+    "best": "O(n · E) gate + O(n · k) experts",
+    "average": "O(n · E + n · k)",
+    "worst": "O(n · E log E + n · k)",
+    "space": "O(n · k)"
+  },
+  "inputs": [
+    {
+      "id": "spread",
+      "title": "A gate that spreads the tokens: every expert gets its share"
+    },
+    {
+      "id": "collapsed",
+      "title": "A collapsed gate: every token goes to expert 1"
+    },
+    {
+      "id": "capacity",
+      "title": "The same gate with room for four tokens per expert: the overflow moves on"
+    },
+    {
+      "id": "too-little-capacity",
+      "title": "Room for three tokens per expert: some places stay empty"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/mixture_of_experts.py",
+    "cpp": "impl/cpp/topics/language_models/mixture_of_experts.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/MixtureOfExperts.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/MixtureOfExperts.java"
+  }
+}

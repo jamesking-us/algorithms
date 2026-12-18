@@ -1,0 +1,82 @@
+{"trace": 1, "topic": "language-models/output-watermarking", "input": "too-short"}
+{"op": "legend", "state": "visited", "name": "On the green list"}
+{"op": "legend", "state": "done", "name": "Green token"}
+{"op": "legend", "state": "rejected", "name": "Red token"}
+{"op": "legend", "state": "path", "name": "Chosen, no watermark"}
+{"op": "legend", "state": "frontier", "name": "Swapped afterwards"}
+{"op": "grid.new", "id": "scores", "rows": 12, "cols": 6, "walls": [], "values": [[4, 1, 1, 2, 6, 2], [6, 2, 1, 2, 5, 1], [5, 1, 1, 1, 4, 1], [2, 5, 2, 2, 1, 6], [2, 6, 0, 2, 2, 4], [1, 4, 2, 2, 2, 5], [1, 2, 6, 0, 1, 2], [2, 1, 4, 1, 2, 2], [0, 2, 5, 1, 2, 1], [2, 1, 0, 4, 0, 1], [0, 0, 0, 6, 1, 2], [2, 0, 1, 5, 1, 0]], "row_labels": ["the", "a", "one", "cat", "dog", "fox", "sat", "ran", "hid", "on", "by", "at"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "grid.new", "id": "text", "rows": 2, "cols": 6, "walls": [], "values": null, "row_labels": ["token", "greens so far"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "plot.new", "id": "detector", "series": ["z-score", "threshold"], "x_label": "tokens read", "y_label": "z-score"}
+{"op": "var", "name": "bias", "value": 3}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 5, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 9, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 11, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "text", "r": 0, "c": 0, "text": "a"}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 3, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 7, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 9, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 11, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 3, "c": 1, "state": "done"}
+{"op": "var", "name": "choices changed by the watermark", "value": 1}
+{"op": "grid.text", "id": "text", "r": 0, "c": 1, "text": "cat"}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 7, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 8, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 9, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 10, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 11, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 8, "c": 2, "state": "done"}
+{"op": "var", "name": "choices changed by the watermark", "value": 2}
+{"op": "grid.text", "id": "text", "r": 0, "c": 2, "text": "hid"}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 4, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 6, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 9, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 11, "c": 3, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 11, "c": 3, "state": "done"}
+{"op": "var", "name": "choices changed by the watermark", "value": 3}
+{"op": "grid.text", "id": "text", "r": 0, "c": 3, "text": "at"}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 7, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 10, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 11, "c": 4, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "text", "r": 0, "c": 4, "text": "the"}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 3, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 4, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 7, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 9, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 10, "c": 5, "state": "visited"}
+{"op": "grid.mark", "id": "scores", "r": 3, "c": 5, "state": "done"}
+{"op": "grid.text", "id": "text", "r": 0, "c": 5, "text": "cat"}
+{"op": "plot.add", "id": "detector", "series": "threshold", "x": 1, "y": 4}
+{"op": "plot.add", "id": "detector", "series": "threshold", "x": 6, "y": 4}
+{"op": "grid.set", "id": "text", "r": 1, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "text", "r": 1, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "detector", "series": "z-score", "x": 1, "y": 1.0}
+{"op": "grid.set", "id": "text", "r": 1, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "text", "r": 1, "c": 1, "state": "done"}
+{"op": "plot.add", "id": "detector", "series": "z-score", "x": 2, "y": 1.4142135623730951}
+{"op": "grid.set", "id": "text", "r": 1, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "text", "r": 1, "c": 2, "state": "done"}
+{"op": "plot.add", "id": "detector", "series": "z-score", "x": 3, "y": 1.7320508075688774}
+{"op": "grid.set", "id": "text", "r": 1, "c": 3, "value": 4}
+{"op": "grid.mark", "id": "text", "r": 1, "c": 3, "state": "done"}
+{"op": "plot.add", "id": "detector", "series": "z-score", "x": 4, "y": 2.0}
+{"op": "grid.set", "id": "text", "r": 1, "c": 4, "value": 5}
+{"op": "grid.mark", "id": "text", "r": 1, "c": 4, "state": "done"}
+{"op": "plot.add", "id": "detector", "series": "z-score", "x": 5, "y": 2.23606797749979}
+{"op": "grid.set", "id": "text", "r": 1, "c": 5, "value": 6}
+{"op": "grid.mark", "id": "text", "r": 1, "c": 5, "state": "done"}
+{"op": "plot.add", "id": "detector", "series": "z-score", "x": 6, "y": 2.4494897427831783}
+{"op": "var", "name": "green tokens", "value": 6}
+{"op": "var", "name": "z-score", "value": "2.45"}
+{"op": "note", "text": "6 of 6 tokens are green: z = 2.45. Too short to tell: even 6 green tokens out of 6 would only give z = 2.45"}

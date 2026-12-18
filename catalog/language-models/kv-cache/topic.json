@@ -1,0 +1,37 @@
+{
+  "id": "language-models/kv-cache",
+  "title": "Key-value cache in generation",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Keep the keys and values of every token already processed, so that writing the next token computes one new row instead of running the model over the whole text again.",
+  "complexity": {
+    "best": "O(n) rows for n tokens",
+    "average": "O(n) rows",
+    "worst": "O(n²) rows without the cache",
+    "space": "O(n · layers · d)"
+  },
+  "inputs": [
+    {
+      "id": "with-and-without",
+      "title": "The same four tokens written without the cache and with it"
+    },
+    {
+      "id": "follow-up",
+      "title": "A follow-up request extends the text: every cached row is reused"
+    },
+    {
+      "id": "early-edit",
+      "title": "The second word of the prompt changes: all rows after it are thrown away"
+    },
+    {
+      "id": "late-edit",
+      "title": "A late word changes: only the rows from there on are lost"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/kv_cache.py",
+    "cpp": "impl/cpp/topics/language_models/kv_cache.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/KvCache.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/KvCache.java"
+  }
+}
