@@ -1,0 +1,33 @@
+{
+  "id": "optimization/bayesian-optimization",
+  "title": "Bayesian optimization",
+  "module": "L",
+  "tier": 3,
+  "summary": "Optimise an expensive function with few evaluations: fit a Gaussian process to the points tried so far and evaluate next where its mean plus uncertainty is highest.",
+  "complexity": {
+    "best": "O(n³ + g n²) per step",
+    "average": "O(n³ + g n²) per step",
+    "worst": "O(n³ + g n²) per step",
+    "space": "O(n²)"
+  },
+  "inputs": [
+    {
+      "id": "smooth",
+      "title": "One smooth bump: found in a handful of evaluations"
+    },
+    {
+      "id": "deceptive",
+      "title": "A local bump near the first points: uncertainty pulls the search away"
+    },
+    {
+      "id": "too-greedy",
+      "title": "The same function with little weight on uncertainty: stuck on the local bump"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/bayesian_optimization.py",
+    "cpp": "impl/cpp/topics/optimization/bayesian_optimization.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/BayesianOptimization.cs",
+    "java": "impl/java/src/main/java/topics/optimization/BayesianOptimization.java"
+  }
+}

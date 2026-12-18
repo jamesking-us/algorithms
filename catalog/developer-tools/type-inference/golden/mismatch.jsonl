@@ -1,0 +1,74 @@
+{"trace": 1, "topic": "developer-tools/type-inference", "input": "mismatch"}
+{"op": "legend", "state": "rejected", "name": "Cannot hold"}
+{"op": "legend", "state": "visited", "name": "Solved"}
+{"op": "legend", "state": "done", "name": "Typed"}
+{"op": "note", "text": "Expression: (fun f. f 1) 2"}
+{"op": "nodes.new", "id": "expression", "layout": "tree"}
+{"op": "grid.new", "id": "equations", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["number"]}
+{"op": "grid.new", "id": "substitution", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["from equation"]}
+{"op": "nodes.add", "id": "expression", "node": 0, "value": 0, "label": "apply"}
+{"op": "nodes.note", "id": "expression", "node": 0, "text": "t0"}
+{"op": "nodes.add", "id": "expression", "node": 1, "value": 0, "label": "fun f"}
+{"op": "nodes.note", "id": "expression", "node": 1, "text": "t1"}
+{"op": "nodes.add", "id": "expression", "node": 2, "value": 0, "label": "apply"}
+{"op": "nodes.note", "id": "expression", "node": 2, "text": "t3"}
+{"op": "nodes.add", "id": "expression", "node": 3, "value": 0, "label": "f"}
+{"op": "nodes.note", "id": "expression", "node": 3, "text": "t4"}
+{"op": "grid.add_row", "id": "equations", "label": "t4 = t2"}
+{"op": "grid.set", "id": "equations", "r": 0, "c": 0, "value": 1}
+{"op": "nodes.link", "id": "expression", "node": 2, "field": "0", "to": 3}
+{"op": "nodes.add", "id": "expression", "node": 4, "value": 0, "label": "1"}
+{"op": "nodes.note", "id": "expression", "node": 4, "text": "t5"}
+{"op": "grid.add_row", "id": "equations", "label": "t5 = int"}
+{"op": "grid.set", "id": "equations", "r": 1, "c": 0, "value": 2}
+{"op": "nodes.link", "id": "expression", "node": 2, "field": "1", "to": 4}
+{"op": "grid.add_row", "id": "equations", "label": "t4 = t5 -> t3"}
+{"op": "grid.set", "id": "equations", "r": 2, "c": 0, "value": 3}
+{"op": "nodes.link", "id": "expression", "node": 1, "field": "0", "to": 2}
+{"op": "grid.add_row", "id": "equations", "label": "t1 = t2 -> t3"}
+{"op": "grid.set", "id": "equations", "r": 3, "c": 0, "value": 4}
+{"op": "nodes.link", "id": "expression", "node": 0, "field": "0", "to": 1}
+{"op": "nodes.add", "id": "expression", "node": 5, "value": 0, "label": "2"}
+{"op": "nodes.note", "id": "expression", "node": 5, "text": "t6"}
+{"op": "grid.add_row", "id": "equations", "label": "t6 = int"}
+{"op": "grid.set", "id": "equations", "r": 4, "c": 0, "value": 5}
+{"op": "nodes.link", "id": "expression", "node": 0, "field": "1", "to": 5}
+{"op": "grid.add_row", "id": "equations", "label": "t1 = t6 -> t0"}
+{"op": "grid.set", "id": "equations", "r": 5, "c": 0, "value": 6}
+{"op": "grid.mark", "id": "equations", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "unify", "value": "t4 with t2"}
+{"op": "grid.add_row", "id": "substitution", "label": "t4 := t2"}
+{"op": "grid.set", "id": "substitution", "r": 0, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "equations", "r": 0, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "equations", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "unify", "value": "t5 with int"}
+{"op": "grid.add_row", "id": "substitution", "label": "t5 := int"}
+{"op": "grid.set", "id": "substitution", "r": 1, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "equations", "r": 1, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "equations", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "unify", "value": "t2 with t5 -> t3"}
+{"op": "grid.add_row", "id": "substitution", "label": "t2 := t5 -> t3"}
+{"op": "grid.set", "id": "substitution", "r": 2, "c": 0, "value": 3}
+{"op": "grid.mark", "id": "equations", "r": 2, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "equations", "r": 3, "c": 0, "state": "active"}
+{"op": "var", "name": "unify", "value": "t1 with t2 -> t3"}
+{"op": "grid.add_row", "id": "substitution", "label": "t1 := t2 -> t3"}
+{"op": "grid.set", "id": "substitution", "r": 3, "c": 0, "value": 4}
+{"op": "grid.mark", "id": "equations", "r": 3, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "equations", "r": 4, "c": 0, "state": "active"}
+{"op": "var", "name": "unify", "value": "t6 with int"}
+{"op": "grid.add_row", "id": "substitution", "label": "t6 := int"}
+{"op": "grid.set", "id": "substitution", "r": 4, "c": 0, "value": 5}
+{"op": "grid.mark", "id": "equations", "r": 4, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "equations", "r": 5, "c": 0, "state": "active"}
+{"op": "var", "name": "unify", "value": "t2 -> t3 with t6 -> t0"}
+{"op": "grid.add_row", "id": "equations", "label": "t2 = t6"}
+{"op": "grid.set", "id": "equations", "r": 6, "c": 0, "value": 7}
+{"op": "grid.add_row", "id": "equations", "label": "t3 = t0"}
+{"op": "grid.set", "id": "equations", "r": 7, "c": 0, "value": 8}
+{"op": "grid.mark", "id": "equations", "r": 5, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "equations", "r": 6, "c": 0, "state": "active"}
+{"op": "var", "name": "unify", "value": "t5 -> t3 with int"}
+{"op": "grid.mark", "id": "equations", "r": 6, "c": 0, "state": "rejected"}
+{"op": "nodes.mark", "id": "expression", "node": 0, "state": "rejected"}
+{"op": "note", "text": "Type error, equation 7 cannot hold: t5 -> t3 cannot equal int"}

@@ -1,0 +1,37 @@
+{
+  "id": "game-search/reward-hacking",
+  "title": "Reward hacking in a gridworld",
+  "module": "M",
+  "tier": 2,
+  "summary": "Train an agent on a reward with a loophole, a bonus that can be collected again and again, and watch it learn to circle the bonus and never do the task the reward was written for.",
+  "complexity": {
+    "best": "O(1) per step",
+    "average": "O(1) per step",
+    "worst": "O(1) per step",
+    "space": "O(S · A)"
+  },
+  "inputs": [
+    {
+      "id": "loophole",
+      "title": "A bonus for every arrival at the checkpoint: the agent circles it"
+    },
+    {
+      "id": "fixed",
+      "title": "The bonus paid once per episode: the agent reaches the goal"
+    },
+    {
+      "id": "small-bonus",
+      "title": "A small repeatable bonus, short horizon: the loophole stays dormant"
+    },
+    {
+      "id": "long-horizon",
+      "title": "The same small bonus with a long horizon: the agent finds the loop"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/reward_hacking.py",
+    "cpp": "impl/cpp/topics/game_search/reward_hacking.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/RewardHacking.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/RewardHacking.java"
+  }
+}

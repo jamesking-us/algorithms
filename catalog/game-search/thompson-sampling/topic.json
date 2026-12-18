@@ -1,0 +1,33 @@
+{
+  "id": "game-search/thompson-sampling",
+  "title": "Thompson sampling",
+  "module": "M",
+  "tier": 2,
+  "summary": "Run an A/B test by keeping a Beta distribution over each variant's success rate, drawing a sample from each and showing the variant whose draw is highest.",
+  "complexity": {
+    "best": "O(k) per visitor",
+    "average": "O(k) per visitor",
+    "worst": "O(k) per visitor",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "clear-winner",
+      "title": "Three variants, one clearly best: traffic moves to it quickly"
+    },
+    {
+      "id": "near-equal",
+      "title": "Two nearly equal variants: still undecided after 400 visitors"
+    },
+    {
+      "id": "even-split",
+      "title": "The same three variants shown in turn: a third of the traffic each"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/thompson_sampling.py",
+    "cpp": "impl/cpp/topics/game_search/thompson_sampling.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/ThompsonSampling.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/ThompsonSampling.java"
+  }
+}

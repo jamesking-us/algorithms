@@ -1,0 +1,33 @@
+{
+  "id": "developer-tools/dataflow-analysis",
+  "title": "Dataflow analysis (reaching definitions)",
+  "module": "S",
+  "tier": 3,
+  "summary": "Compute which assignments may still be in force at each block of a control-flow graph by passing sets of definitions along its edges until nothing changes.",
+  "complexity": {
+    "best": "O(b · d)",
+    "average": "O(b · d · passes)",
+    "worst": "O(b² · d)",
+    "space": "O(b · d)"
+  },
+  "inputs": [
+    {
+      "id": "straight-line",
+      "title": "Straight-line code: one pass, each block once"
+    },
+    {
+      "id": "branch-and-join",
+      "title": "A branch and a join: definitions from both arms meet"
+    },
+    {
+      "id": "loop",
+      "title": "A loop: the header must be processed a second time"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/dataflow_analysis.py",
+    "cpp": "impl/cpp/topics/developer_tools/dataflow_analysis.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/DataflowAnalysis.cs",
+    "java": "impl/java/src/main/java/topics/developertools/DataflowAnalysis.java"
+  }
+}
