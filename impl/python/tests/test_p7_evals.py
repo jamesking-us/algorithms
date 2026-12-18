@@ -495,6 +495,11 @@ def test_time_horizon_agrees_with_newtons_method():
 @given(st.lists(st.tuples(st.integers(1, 480), st.integers(0, 1)), min_size=2, max_size=20))
 @settings(deadline=None, max_examples=30)
 def test_time_horizon_gradient_descent_never_raises_the_loss(tasks):
+    # A fixed step only guarantees descent while it is at most 1 / L, where L = max(1, variance) / 4
+    # bounds the curvature of the loss. Task lengths spread wider than that can overshoot.
+    logs = [time_horizon.doublings(float(minutes)) for minutes, _ in tasks]
+    mean = sum(logs) / len(logs)
+    assume(sum((x - mean) ** 2 for x in logs) / len(logs) <= 4.0 / time_horizon.RATE)
     xs, passed, (centre, bias, slope) = fit_untraced(tasks)
     start = time_horizon.log_loss(xs, passed, centre, 0.0, 0.0)
     assert time_horizon.log_loss(xs, passed, centre, bias, slope) <= start + 1e-12
