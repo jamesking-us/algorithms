@@ -1,0 +1,41 @@
+{
+  "id": "agents/saga-compensation",
+  "title": "Saga with compensation",
+  "module": "R",
+  "tier": 3,
+  "summary": "Run a multi-step action across systems that share no transaction, and when a step fails undo the completed steps in reverse with their compensating actions, retrying those until they succeed.",
+  "complexity": {
+    "best": "O(n) steps",
+    "average": "O(n) steps + undos",
+    "worst": "O(n · retries)",
+    "space": "O(n) log"
+  },
+  "inputs": [
+    {
+      "id": "all-steps-succeed",
+      "title": "All four steps succeed: nothing is undone"
+    },
+    {
+      "id": "failure-at-step-four",
+      "title": "The fourth step fails: the three before it are undone, last first"
+    },
+    {
+      "id": "compensation-retried",
+      "title": "Two compensations fail the first time, one after it had already worked: both are retried"
+    },
+    {
+      "id": "irreversible-step-last",
+      "title": "A step that cannot be undone, placed last: the failure comes before it and everything is undone"
+    },
+    {
+      "id": "irreversible-step-early",
+      "title": "The same step placed second: the saga fails later and the email cannot be taken back"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/saga_compensation.py",
+    "cpp": "impl/cpp/topics/agents/saga_compensation.cpp",
+    "csharp": "impl/csharp/Topics/Agents/SagaCompensation.cs",
+    "java": "impl/java/src/main/java/topics/agents/SagaCompensation.java"
+  }
+}

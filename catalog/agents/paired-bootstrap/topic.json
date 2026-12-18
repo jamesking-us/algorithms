@@ -1,0 +1,37 @@
+{
+  "id": "agents/paired-bootstrap",
+  "title": "Paired bootstrap: is the difference real?",
+  "module": "R",
+  "tier": 2,
+  "summary": "Resample the eval's tasks with replacement many times and recompute the difference between two systems each time: the spread of those differences says whether the measured gap could be an accident of the task set.",
+  "complexity": {
+    "best": "O(B · n)",
+    "average": "O(B · n)",
+    "worst": "O(B · n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "clear-difference",
+      "title": "A clear difference on 20 tasks: the first system is ahead in every resample"
+    },
+    {
+      "id": "small-difference-few-tasks",
+      "title": "Two tasks apart on 20: the interval runs from -2 to 7 and includes zero"
+    },
+    {
+      "id": "small-difference-many-tasks",
+      "title": "The same two systems on 200 tasks: the interval now excludes zero"
+    },
+    {
+      "id": "unpaired-many-tasks",
+      "title": "The same 200 tasks resampled separately for each system: a wider interval that includes zero again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/paired_bootstrap.py",
+    "cpp": "impl/cpp/topics/agents/paired_bootstrap.cpp",
+    "csharp": "impl/csharp/Topics/Agents/PairedBootstrap.cs",
+    "java": "impl/java/src/main/java/topics/agents/PairedBootstrap.java"
+  }
+}

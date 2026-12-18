@@ -1,0 +1,37 @@
+{
+  "id": "agents/file-leases",
+  "title": "File leases with heartbeats",
+  "module": "R",
+  "tier": 2,
+  "summary": "A lock that expires: the owner keeps it alive with heartbeats, a crashed owner loses it after a timeout, and a fencing number that grows with every grant lets the store reject writes from an owner that has been replaced.",
+  "complexity": {
+    "best": "O(1) per action",
+    "average": "O(1) per action",
+    "worst": "O(waiters) per action",
+    "space": "O(files + agents)"
+  },
+  "inputs": [
+    {
+      "id": "orderly-hand-over",
+      "title": "Two agents, two files: heartbeats keep a lease, a release passes it to the agent waiting"
+    },
+    {
+      "id": "crashed-owner",
+      "title": "The owner crashes: its lease runs out and the waiting agent takes over"
+    },
+    {
+      "id": "paused-owner-fenced",
+      "title": "A paused owner wakes after its lease was given away: its stale write is rejected by the fencing number"
+    },
+    {
+      "id": "paused-owner-no-fencing",
+      "title": "The same pause with no fencing check: the stale write lands and an update is lost"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/file_leases.py",
+    "cpp": "impl/cpp/topics/agents/file_leases.cpp",
+    "csharp": "impl/csharp/Topics/Agents/FileLeases.cs",
+    "java": "impl/java/src/main/java/topics/agents/FileLeases.java"
+  }
+}

@@ -1,0 +1,150 @@
+{"trace": 1, "topic": "agents/circuit-breaker", "input": "still-down-at-probe"}
+{"op": "legend", "state": "target", "name": "Tool is down"}
+{"op": "legend", "state": "frontier", "name": "Breaker open"}
+{"op": "legend", "state": "active", "name": "Half-open: one probe"}
+{"op": "legend", "state": "done", "name": "Served"}
+{"op": "legend", "state": "rejected", "name": "Failed after a timeout"}
+{"op": "legend", "state": "visited", "name": "Turned away at once"}
+{"op": "grid.new", "id": "calls", "rows": 4, "cols": 20, "walls": [], "values": null, "row_labels": ["tool up", "breaker", "call", "failures in a row"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 4, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 5, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 5, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 6, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 6, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 7, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 7, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 8, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 8, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 9, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 9, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 10, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 10, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 11, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 11, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 12, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 12, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 13, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 13, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 14, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 14, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 15, "value": 0}
+{"op": "grid.mark", "id": "calls", "r": 0, "c": 15, "state": "target"}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 16, "value": 1}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 17, "value": 1}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 18, "value": 1}
+{"op": "grid.set", "id": "calls", "r": 0, "c": 19, "value": 1}
+{"op": "var", "name": "breaker", "value": "closed"}
+{"op": "var", "name": "calls that reached the tool", "value": 0}
+{"op": "var", "name": "time spent waiting", "value": 0}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 0, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 1}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 0, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 0, "value": 0}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 1, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 2}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 1, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 1, "value": 0}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 2, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 3}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 2, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 2, "value": 0}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 3, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 4}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 3, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 3, "value": 0}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 4, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 5}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 4, "text": "fail"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 4, "state": "rejected"}
+{"op": "var", "name": "time spent waiting", "value": 5}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 4, "value": 1}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 5, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 6}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 5, "text": "fail"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 5, "state": "rejected"}
+{"op": "var", "name": "time spent waiting", "value": 10}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 5, "value": 2}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 6, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 7}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 6, "text": "fail"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 6, "state": "rejected"}
+{"op": "var", "name": "time spent waiting", "value": 15}
+{"op": "var", "name": "breaker", "value": "open"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 6, "value": 3}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 7, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 7, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 7, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 7, "state": "visited"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 8, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 8, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 8, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 8, "state": "visited"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 9, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 9, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 9, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 9, "state": "visited"}
+{"op": "var", "name": "breaker", "value": "half-open"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 10, "text": "H"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 10, "state": "active"}
+{"op": "var", "name": "calls that reached the tool", "value": 8}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 10, "text": "fail"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 10, "state": "rejected"}
+{"op": "var", "name": "time spent waiting", "value": 20}
+{"op": "var", "name": "breaker", "value": "open"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 10, "value": 4}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 11, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 11, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 11, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 11, "state": "visited"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 12, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 12, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 12, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 12, "state": "visited"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 13, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 13, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 13, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 13, "state": "visited"}
+{"op": "var", "name": "breaker", "value": "half-open"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 14, "text": "H"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 14, "state": "active"}
+{"op": "var", "name": "calls that reached the tool", "value": 9}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 14, "text": "fail"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 14, "state": "rejected"}
+{"op": "var", "name": "time spent waiting", "value": 25}
+{"op": "var", "name": "breaker", "value": "open"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 14, "value": 5}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 15, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 15, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 15, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 15, "state": "visited"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 16, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 16, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 16, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 16, "state": "visited"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 17, "text": "O"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 17, "state": "frontier"}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 17, "text": "fast"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 17, "state": "visited"}
+{"op": "var", "name": "breaker", "value": "half-open"}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 18, "text": "H"}
+{"op": "grid.mark", "id": "calls", "r": 1, "c": 18, "state": "active"}
+{"op": "var", "name": "calls that reached the tool", "value": 10}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 18, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 18, "state": "done"}
+{"op": "var", "name": "breaker", "value": "closed"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 18, "value": 0}
+{"op": "grid.text", "id": "calls", "r": 1, "c": 19, "text": "C"}
+{"op": "var", "name": "calls that reached the tool", "value": 11}
+{"op": "grid.text", "id": "calls", "r": 2, "c": 19, "text": "ok"}
+{"op": "grid.mark", "id": "calls", "r": 2, "c": 19, "state": "done"}
+{"op": "grid.set", "id": "calls", "r": 3, "c": 19, "value": 0}
+{"op": "note", "text": "The breaker turned away 9 of 20 calls at once. 11 reached the tool and 5 of those failed, costing 25 in timeouts"}

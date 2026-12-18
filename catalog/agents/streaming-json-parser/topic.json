@@ -1,0 +1,37 @@
+{
+  "id": "agents/streaming-json-parser",
+  "title": "Parsing streamed tool arguments",
+  "module": "R",
+  "tier": 2,
+  "summary": "Parse a tool call's JSON arguments one character at a time with a state and a stack of open containers, so that after any fragment the complete fields are known and a cut or an error is located exactly.",
+  "complexity": {
+    "best": "O(1) per character",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(depth)"
+  },
+  "inputs": [
+    {
+      "id": "clean-object",
+      "title": "Fragments that end between tokens: each field completes in turn"
+    },
+    {
+      "id": "cuts-inside-tokens",
+      "title": "Cuts inside an escape, a key, a number and a literal: nothing is lost, and a number waits for what follows it"
+    },
+    {
+      "id": "cut-off",
+      "title": "The stream stops inside an array: one field is usable, the other must be discarded"
+    },
+    {
+      "id": "malformed",
+      "title": "A capital T where a value should start: rejected at that character"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/streaming_json_parser.py",
+    "cpp": "impl/cpp/topics/agents/streaming_json_parser.cpp",
+    "csharp": "impl/csharp/Topics/Agents/StreamingJsonParser.cs",
+    "java": "impl/java/src/main/java/topics/agents/StreamingJsonParser.java"
+  }
+}

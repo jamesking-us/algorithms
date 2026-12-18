@@ -1,0 +1,37 @@
+{
+  "id": "agents/idempotency-keys",
+  "title": "Idempotency keys",
+  "module": "R",
+  "tier": 2,
+  "summary": "Send a unique key with every request and have the server store the result under it, so that a retry of a request that already succeeded returns the stored result and performs nothing twice.",
+  "complexity": {
+    "best": "O(1) per request",
+    "average": "O(1) per request",
+    "worst": "O(keys) per request here",
+    "space": "O(keys)"
+  },
+  "inputs": [
+    {
+      "id": "lost-reply",
+      "title": "A lost reply retried: without a key the payment is made twice, with a key once"
+    },
+    {
+      "id": "key-reused",
+      "title": "One key used for two different payments: the second is refused as a conflict"
+    },
+    {
+      "id": "key-expired",
+      "title": "A retry that arrives after the key has expired is a new request: charged twice"
+    },
+    {
+      "id": "concurrent-duplicates",
+      "title": "A duplicate that arrives while the first is still running waits for its result"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/idempotency_keys.py",
+    "cpp": "impl/cpp/topics/agents/idempotency_keys.cpp",
+    "csharp": "impl/csharp/Topics/Agents/IdempotencyKeys.cs",
+    "java": "impl/java/src/main/java/topics/agents/IdempotencyKeys.java"
+  }
+}

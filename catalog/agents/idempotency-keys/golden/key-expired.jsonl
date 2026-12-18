@@ -1,0 +1,59 @@
+{"trace": 1, "topic": "agents/idempotency-keys", "input": "key-expired"}
+{"op": "legend", "state": "done", "name": "Charged"}
+{"op": "legend", "state": "visited", "name": "Answered from the key table"}
+{"op": "legend", "state": "frontier", "name": "Reply lost"}
+{"op": "legend", "state": "target", "name": "Refused"}
+{"op": "legend", "state": "rejected", "name": "Charged twice"}
+{"op": "grid.new", "id": "attempts", "rows": 0, "cols": 4, "walls": [], "values": null, "row_labels": [], "col_labels": ["time", "key", "server", "reply"]}
+{"op": "grid.new", "id": "key table", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["amount", "receipt", "expires"]}
+{"op": "grid.new", "id": "ledger", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["amount", "time", "receipt"]}
+{"op": "var", "name": "charged in total", "value": 0}
+{"op": "var", "name": "time", "value": 0}
+{"op": "grid.add_row", "id": "attempts", "label": "op 1: pay 50"}
+{"op": "grid.set", "id": "attempts", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "attempts", "r": 0, "c": 1, "text": "k1"}
+{"op": "grid.add_row", "id": "ledger", "label": "op 1"}
+{"op": "grid.set", "id": "ledger", "r": 0, "c": 0, "value": 50}
+{"op": "grid.set", "id": "ledger", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "ledger", "r": 0, "c": 2, "value": 101}
+{"op": "var", "name": "charged in total", "value": 50}
+{"op": "grid.add_row", "id": "key table", "label": "k1"}
+{"op": "grid.set", "id": "key table", "r": 0, "c": 0, "value": 50}
+{"op": "grid.set", "id": "key table", "r": 0, "c": 1, "value": 101}
+{"op": "grid.set", "id": "key table", "r": 0, "c": 2, "value": 12}
+{"op": "grid.text", "id": "attempts", "r": 0, "c": 2, "text": "act"}
+{"op": "grid.mark", "id": "attempts", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.text", "id": "attempts", "r": 0, "c": 3, "text": "lost"}
+{"op": "grid.mark", "id": "attempts", "r": 0, "c": 3, "state": "frontier"}
+{"op": "var", "name": "time", "value": 6}
+{"op": "grid.add_row", "id": "attempts", "label": "op 1: pay 50"}
+{"op": "grid.set", "id": "attempts", "r": 1, "c": 0, "value": 6}
+{"op": "grid.text", "id": "attempts", "r": 1, "c": 1, "text": "k1"}
+{"op": "grid.get", "id": "key table", "r": 0, "c": 0}
+{"op": "grid.get", "id": "key table", "r": 0, "c": 1}
+{"op": "grid.text", "id": "attempts", "r": 1, "c": 2, "text": "same"}
+{"op": "grid.mark", "id": "attempts", "r": 1, "c": 2, "state": "visited"}
+{"op": "grid.text", "id": "attempts", "r": 1, "c": 3, "text": "lost"}
+{"op": "grid.mark", "id": "attempts", "r": 1, "c": 3, "state": "frontier"}
+{"op": "var", "name": "time", "value": 20}
+{"op": "grid.add_row", "id": "attempts", "label": "op 1: pay 50"}
+{"op": "grid.set", "id": "attempts", "r": 2, "c": 0, "value": 20}
+{"op": "grid.text", "id": "attempts", "r": 2, "c": 1, "text": "k1"}
+{"op": "grid.text", "id": "key table", "r": 0, "c": 2, "text": "gone"}
+{"op": "grid.add_row", "id": "ledger", "label": "op 1"}
+{"op": "grid.set", "id": "ledger", "r": 1, "c": 0, "value": 50}
+{"op": "grid.set", "id": "ledger", "r": 1, "c": 1, "value": 20}
+{"op": "grid.set", "id": "ledger", "r": 1, "c": 2, "value": 102}
+{"op": "var", "name": "charged in total", "value": 100}
+{"op": "grid.mark", "id": "ledger", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "ledger", "r": 1, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "ledger", "r": 1, "c": 2, "state": "rejected"}
+{"op": "note", "text": "Operation 1 has been charged a second time: the server could not know this request was a retry"}
+{"op": "grid.add_row", "id": "key table", "label": "k1"}
+{"op": "grid.set", "id": "key table", "r": 1, "c": 0, "value": 50}
+{"op": "grid.set", "id": "key table", "r": 1, "c": 1, "value": 102}
+{"op": "grid.set", "id": "key table", "r": 1, "c": 2, "value": 32}
+{"op": "grid.text", "id": "attempts", "r": 2, "c": 2, "text": "act"}
+{"op": "grid.mark", "id": "attempts", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "attempts", "r": 2, "c": 3, "value": 102}
+{"op": "note", "text": "2 charges for 1 operation: op 1 paid more than once"}

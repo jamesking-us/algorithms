@@ -1,0 +1,33 @@
+{
+  "id": "agents/agent-memory",
+  "title": "Agent memory: scoring what to recall",
+  "module": "R",
+  "tier": 2,
+  "summary": "Score every stored record by how recently it was used, how important it is and how relevant it is to the query, recall the best few, refresh them, and evict the lowest scorer when the store is full.",
+  "complexity": {
+    "best": "O(n) per query",
+    "average": "O(n · k) per query",
+    "worst": "O(n · k) per query",
+    "space": "O(capacity)"
+  },
+  "inputs": [
+    {
+      "id": "recency-dominates",
+      "title": "Recency weighted three times: small talk wins and the old, important allergy is not recalled"
+    },
+    {
+      "id": "weights-keep-it",
+      "title": "The same memories with importance and relevance doubled: the allergy is recalled, and refreshed"
+    },
+    {
+      "id": "store-overflows",
+      "title": "A store of four records: each new record evicts the one that scores lowest"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/agent_memory.py",
+    "cpp": "impl/cpp/topics/agents/agent_memory.cpp",
+    "csharp": "impl/csharp/Topics/Agents/AgentMemory.cs",
+    "java": "impl/java/src/main/java/topics/agents/AgentMemory.java"
+  }
+}

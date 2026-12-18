@@ -1,0 +1,127 @@
+{"trace": 1, "topic": "agents/agent-memory", "input": "store-overflows"}
+{"op": "legend", "state": "done", "name": "Recalled"}
+{"op": "legend", "state": "rejected", "name": "Evicted"}
+{"op": "grid.new", "id": "memory", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["last used", "recency", "importance", "relevance", "total"]}
+{"op": "var", "name": "weights", "value": "recency x1, importance x2, relevance x2"}
+{"op": "var", "name": "time", "value": 0}
+{"op": "grid.add_row", "id": "memory", "label": "allergic to nuts"}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 2, "value": 90}
+{"op": "var", "name": "time", "value": 2}
+{"op": "grid.add_row", "id": "memory", "label": "likes jazz"}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 2, "value": 30}
+{"op": "var", "name": "time", "value": 40}
+{"op": "grid.add_row", "id": "memory", "label": "asked about weather"}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 0, "value": 40}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 2, "value": 10}
+{"op": "var", "name": "time", "value": 44}
+{"op": "grid.add_row", "id": "memory", "label": "ordered pizza"}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 0, "value": 44}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 2, "value": 20}
+{"op": "var", "name": "time", "value": 46}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 1, "value": 10}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 4, "value": 190}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 1, "value": 11}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 4, "value": 71}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 1, "value": 74}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 4, "value": 94}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 1, "value": 90}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 4, "value": 130}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 4, "state": "rejected"}
+{"op": "note", "text": "The store is full: \"likes jazz\" has the lowest score (71) and is evicted"}
+{"op": "grid.add_row", "id": "memory", "label": "said thanks"}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 0, "value": 46}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 2, "value": 10}
+{"op": "var", "name": "time", "value": 50}
+{"op": "var", "name": "query", "value": "food dinner allergy"}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 1, "value": 8}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 66}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 4, "value": 320}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 1, "value": 61}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 4, "value": 81}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 1, "value": 74}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 3, "value": 33}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 4, "value": 180}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 1, "value": 82}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 4, "value": 102}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "memory", "r": 3, "c": 4, "state": "done"}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 0, "value": 50}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 0, "value": 50}
+{"op": "note", "text": "Query \"suggest a dinner recipe\" at time 50 recalls: \"allergic to nuts\", \"ordered pizza\""}
+{"op": "var", "name": "time", "value": 70}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "memory", "r": 3, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 1, "value": 37}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 4, "value": 217}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 1, "value": 22}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 4, "value": 42}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 1, "value": 37}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 4, "value": 77}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 1, "value": 30}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 4, "value": 50}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 4, "state": "rejected"}
+{"op": "note", "text": "The store is full: \"asked about weather\" has the lowest score (42) and is evicted"}
+{"op": "grid.add_row", "id": "memory", "label": "meeting moved to Friday"}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 0, "value": 70}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 2, "value": 60}
+{"op": "var", "name": "time", "value": 72}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 1, "value": 33}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 4, "value": 213}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 1, "value": 33}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 4, "value": 73}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 1, "value": 27}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 4, "c": 4, "value": 47}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 1, "value": 90}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 3, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 4, "value": 210}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 4, "state": "rejected"}
+{"op": "note", "text": "The store is full: \"said thanks\" has the lowest score (47) and is evicted"}
+{"op": "grid.add_row", "id": "memory", "label": "prefers morning meetings"}
+{"op": "grid.set", "id": "memory", "r": 6, "c": 0, "value": 72}
+{"op": "grid.set", "id": "memory", "r": 6, "c": 2, "value": 50}
+{"op": "var", "name": "time", "value": 80}
+{"op": "var", "name": "query", "value": "food calendar work"}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 1, "value": 22}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 33}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 4, "value": 268}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 1, "value": 22}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 3, "value": 33}
+{"op": "grid.set", "id": "memory", "r": 3, "c": 4, "value": 128}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 1, "value": 61}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 3, "value": 66}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 4, "value": 313}
+{"op": "grid.set", "id": "memory", "r": 6, "c": 1, "value": 67}
+{"op": "grid.set", "id": "memory", "r": 6, "c": 3, "value": 66}
+{"op": "grid.set", "id": "memory", "r": 6, "c": 4, "value": 299}
+{"op": "grid.mark", "id": "memory", "r": 5, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "memory", "r": 6, "c": 4, "state": "done"}
+{"op": "grid.set", "id": "memory", "r": 5, "c": 0, "value": 80}
+{"op": "grid.set", "id": "memory", "r": 6, "c": 0, "value": 80}
+{"op": "note", "text": "Query \"schedule a team lunch\" at time 80 recalls: \"meeting moved to Friday\", \"prefers morning meetings\""}
