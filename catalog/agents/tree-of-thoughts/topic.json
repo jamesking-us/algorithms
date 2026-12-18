@@ -1,0 +1,37 @@
+{
+  "id": "agents/tree-of-thoughts",
+  "title": "Tree of thoughts",
+  "module": "R",
+  "tier": 2,
+  "summary": "Search over partial solutions: a proposer suggests next steps, an evaluator scores them, and only the best few states of each level are expanded, so one bad step no longer sinks the whole attempt.",
+  "complexity": {
+    "best": "O(d) calls (greedy)",
+    "average": "O(d · w · b) calls",
+    "worst": "O(d · w · b) calls",
+    "space": "O(d · w · b) states"
+  },
+  "inputs": [
+    {
+      "id": "greedy-dead-end",
+      "title": "Greedy follows the best score into a dead end; keeping three states a level finds the ladder"
+    },
+    {
+      "id": "beam-too-narrow",
+      "title": "Two states a level: the only way through is pruned at the first level"
+    },
+    {
+      "id": "noisy-evaluator",
+      "title": "A noisy evaluator scores the right state too low and three states a level fail"
+    },
+    {
+      "id": "wider-beam-absorbs-noise",
+      "title": "The same noise with four states a level: the search survives, for more model calls"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/tree_of_thoughts.py",
+    "cpp": "impl/cpp/topics/agents/tree_of_thoughts.cpp",
+    "csharp": "impl/csharp/Topics/Agents/TreeOfThoughts.cs",
+    "java": "impl/java/src/main/java/topics/agents/TreeOfThoughts.java"
+  }
+}

@@ -1,0 +1,45 @@
+{"trace": 1, "topic": "agents/saga-compensation", "input": "irreversible-step-early"}
+{"op": "legend", "state": "done", "name": "Done"}
+{"op": "legend", "state": "rejected", "name": "Failed"}
+{"op": "legend", "state": "visited", "name": "Compensated"}
+{"op": "legend", "state": "frontier", "name": "Reply lost"}
+{"op": "legend", "state": "target", "name": "Cannot be undone"}
+{"op": "grid.new", "id": "saga", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["create branch", "email the customer", "open pull request", "update ticket"], "col_labels": ["state", "effect", "undo tries"]}
+{"op": "grid.new", "id": "log", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["result"]}
+{"op": "grid.add_row", "id": "log", "label": "create branch"}
+{"op": "grid.text", "id": "log", "r": 0, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 0, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "saga", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "saga", "r": 0, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "email the customer"}
+{"op": "grid.text", "id": "log", "r": 1, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 1, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "saga", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "saga", "r": 1, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "open pull request"}
+{"op": "grid.text", "id": "log", "r": 2, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 2, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "saga", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "saga", "r": 2, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "update ticket"}
+{"op": "grid.text", "id": "log", "r": 3, "c": 0, "text": "fail"}
+{"op": "grid.mark", "id": "log", "r": 3, "c": 0, "state": "rejected"}
+{"op": "grid.text", "id": "saga", "r": 3, "c": 0, "text": "fail"}
+{"op": "grid.mark", "id": "saga", "r": 3, "c": 0, "state": "rejected"}
+{"op": "note", "text": "\"update ticket\" failed: there is no transaction to roll back, so the 3 steps already done must be undone one by one, last first"}
+{"op": "grid.set", "id": "saga", "r": 2, "c": 2, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "undo: close pull request"}
+{"op": "grid.set", "id": "saga", "r": 2, "c": 1, "value": 0}
+{"op": "grid.text", "id": "log", "r": 4, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 2, "c": 0, "text": "undo"}
+{"op": "grid.mark", "id": "saga", "r": 2, "c": 0, "state": "visited"}
+{"op": "grid.text", "id": "saga", "r": 1, "c": 0, "text": "kept"}
+{"op": "grid.mark", "id": "saga", "r": 1, "c": 0, "state": "target"}
+{"op": "note", "text": "\"email the customer\" has no compensation: its effect stays although the saga is being undone"}
+{"op": "grid.set", "id": "saga", "r": 0, "c": 2, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "undo: delete branch"}
+{"op": "grid.set", "id": "saga", "r": 0, "c": 1, "value": 0}
+{"op": "grid.text", "id": "log", "r": 5, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 0, "c": 0, "text": "undo"}
+{"op": "grid.mark", "id": "saga", "r": 0, "c": 0, "state": "visited"}
+{"op": "note", "text": "The saga failed and its clean-up is not finished. Still in effect: email the customer"}

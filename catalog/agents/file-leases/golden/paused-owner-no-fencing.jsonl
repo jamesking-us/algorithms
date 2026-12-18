@@ -1,0 +1,65 @@
+{"trace": 1, "topic": "agents/file-leases", "input": "paused-owner-no-fencing"}
+{"op": "legend", "state": "done", "name": "Granted or accepted"}
+{"op": "legend", "state": "frontier", "name": "Waiting"}
+{"op": "legend", "state": "visited", "name": "Lease expired"}
+{"op": "legend", "state": "rejected", "name": "Rejected"}
+{"op": "legend", "state": "target", "name": "Lost update"}
+{"op": "grid.new", "id": "files", "rows": 1, "cols": 4, "walls": [], "values": null, "row_labels": ["main.py"], "col_labels": ["owner", "expires", "fencing", "content"]}
+{"op": "grid.new", "id": "timeline", "rows": 2, "cols": 16, "walls": [], "values": null, "row_labels": ["A: main.py", "B: main.py"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]}
+{"op": "grid.text", "id": "files", "r": 0, "c": 0, "text": "-"}
+{"op": "grid.set", "id": "files", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "files", "r": 0, "c": 3, "value": 10}
+{"op": "var", "name": "time", "value": 0}
+{"op": "grid.text", "id": "files", "r": 0, "c": 0, "text": "A"}
+{"op": "grid.set", "id": "files", "r": 0, "c": 1, "value": 5}
+{"op": "grid.set", "id": "files", "r": 0, "c": 2, "value": 1}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 0, "text": "get"}
+{"op": "grid.mark", "id": "timeline", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "time", "value": 2}
+{"op": "grid.set", "id": "files", "r": 0, "c": 1, "value": 7}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 2, "text": "hb"}
+{"op": "var", "name": "time", "value": 5}
+{"op": "grid.text", "id": "timeline", "r": 1, "c": 5, "text": "wait"}
+{"op": "grid.mark", "id": "timeline", "r": 1, "c": 5, "state": "frontier"}
+{"op": "var", "name": "time", "value": 7}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 7, "text": "exp"}
+{"op": "grid.mark", "id": "timeline", "r": 0, "c": 7, "state": "visited"}
+{"op": "grid.text", "id": "files", "r": 0, "c": 0, "text": "B"}
+{"op": "grid.set", "id": "files", "r": 0, "c": 1, "value": 12}
+{"op": "grid.set", "id": "files", "r": 0, "c": 2, "value": 2}
+{"op": "grid.text", "id": "timeline", "r": 1, "c": 7, "text": "get"}
+{"op": "grid.mark", "id": "timeline", "r": 1, "c": 7, "state": "done"}
+{"op": "note", "text": "No heartbeat from A: its lease on main.py runs out at time 7 and it passes to B, who was waiting"}
+{"op": "var", "name": "time", "value": 8}
+{"op": "grid.set", "id": "files", "r": 0, "c": 3, "value": 15}
+{"op": "grid.text", "id": "timeline", "r": 1, "c": 8, "text": "wr"}
+{"op": "grid.mark", "id": "timeline", "r": 1, "c": 8, "state": "done"}
+{"op": "var", "name": "time", "value": 9}
+{"op": "grid.set", "id": "files", "r": 0, "c": 1, "value": 14}
+{"op": "grid.text", "id": "timeline", "r": 1, "c": 9, "text": "hb"}
+{"op": "var", "name": "time", "value": 10}
+{"op": "grid.set", "id": "files", "r": 0, "c": 3, "value": 13}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 10, "text": "wr"}
+{"op": "grid.mark", "id": "timeline", "r": 0, "c": 10, "state": "done"}
+{"op": "grid.mark", "id": "files", "r": 0, "c": 3, "state": "target"}
+{"op": "note", "text": "A still believes it holds the lease and writes over a newer version of main.py: the other agent's update is lost"}
+{"op": "var", "name": "time", "value": 11}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 11, "text": "wait"}
+{"op": "grid.mark", "id": "timeline", "r": 0, "c": 11, "state": "frontier"}
+{"op": "var", "name": "time", "value": 12}
+{"op": "grid.text", "id": "timeline", "r": 1, "c": 12, "text": "rel"}
+{"op": "grid.text", "id": "files", "r": 0, "c": 0, "text": "A"}
+{"op": "grid.set", "id": "files", "r": 0, "c": 1, "value": 17}
+{"op": "grid.set", "id": "files", "r": 0, "c": 2, "value": 3}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 12, "text": "get"}
+{"op": "grid.mark", "id": "timeline", "r": 0, "c": 12, "state": "done"}
+{"op": "var", "name": "time", "value": 13}
+{"op": "grid.set", "id": "files", "r": 0, "c": 3, "value": 16}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 13, "text": "wr"}
+{"op": "grid.mark", "id": "timeline", "r": 0, "c": 13, "state": "done"}
+{"op": "var", "name": "time", "value": 14}
+{"op": "grid.text", "id": "timeline", "r": 0, "c": 14, "text": "rel"}
+{"op": "grid.text", "id": "files", "r": 0, "c": 0, "text": "-"}
+{"op": "grid.set", "id": "files", "r": 0, "c": 1, "value": null}
+{"op": "var", "name": "time", "value": 15}
+{"op": "note", "text": "Without a fencing check 1 update was lost: an expired lease stopped nobody from writing"}

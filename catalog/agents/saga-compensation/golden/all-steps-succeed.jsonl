@@ -1,0 +1,29 @@
+{"trace": 1, "topic": "agents/saga-compensation", "input": "all-steps-succeed"}
+{"op": "legend", "state": "done", "name": "Done"}
+{"op": "legend", "state": "rejected", "name": "Failed"}
+{"op": "legend", "state": "visited", "name": "Compensated"}
+{"op": "legend", "state": "frontier", "name": "Reply lost"}
+{"op": "legend", "state": "target", "name": "Cannot be undone"}
+{"op": "grid.new", "id": "saga", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["create branch", "open pull request", "post comment", "update ticket"], "col_labels": ["state", "effect", "undo tries"]}
+{"op": "grid.new", "id": "log", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["result"]}
+{"op": "grid.add_row", "id": "log", "label": "create branch"}
+{"op": "grid.text", "id": "log", "r": 0, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 0, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "saga", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "saga", "r": 0, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "open pull request"}
+{"op": "grid.text", "id": "log", "r": 1, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 1, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "saga", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "saga", "r": 1, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "post comment"}
+{"op": "grid.text", "id": "log", "r": 2, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 2, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "saga", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "saga", "r": 2, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "log", "label": "update ticket"}
+{"op": "grid.text", "id": "log", "r": 3, "c": 0, "text": "ok"}
+{"op": "grid.text", "id": "saga", "r": 3, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "saga", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "saga", "r": 3, "c": 1, "value": 1}
+{"op": "note", "text": "All 4 steps succeeded: the saga is complete and nothing had to be undone"}

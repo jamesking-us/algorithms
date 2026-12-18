@@ -1,0 +1,133 @@
+{"trace": 1, "topic": "agents/tree-of-thoughts", "input": "greedy-dead-end"}
+{"op": "legend", "state": "frontier", "name": "Proposed and scored"}
+{"op": "legend", "state": "active", "name": "Kept"}
+{"op": "legend", "state": "visited", "name": "Expanded"}
+{"op": "legend", "state": "rejected", "name": "Pruned"}
+{"op": "legend", "state": "path", "name": "Solution"}
+{"op": "var", "name": "target", "value": "slip"}
+{"op": "nodes.new", "id": "greedy chain", "layout": "tree"}
+{"op": "nodes.add", "id": "greedy chain", "node": 0, "value": 0, "label": "seep"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 0, "state": "active"}
+{"op": "var", "name": "level", "value": 1}
+{"op": "nodes.mark", "id": "greedy chain", "node": 0, "state": "visited"}
+{"op": "nodes.add", "id": "greedy chain", "node": 1, "value": 20, "label": "step"}
+{"op": "nodes.children", "id": "greedy chain", "node": 0, "children": [1]}
+{"op": "nodes.note", "id": "greedy chain", "node": 1, "text": "20"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 1, "state": "frontier"}
+{"op": "nodes.add", "id": "greedy chain", "node": 2, "value": 10, "label": "seem"}
+{"op": "nodes.children", "id": "greedy chain", "node": 0, "children": [1, 2]}
+{"op": "nodes.note", "id": "greedy chain", "node": 2, "text": "10"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 2, "state": "frontier"}
+{"op": "nodes.add", "id": "greedy chain", "node": 3, "value": 10, "label": "seed"}
+{"op": "nodes.children", "id": "greedy chain", "node": 0, "children": [1, 2, 3]}
+{"op": "nodes.note", "id": "greedy chain", "node": 3, "text": "10"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 3, "state": "frontier"}
+{"op": "var", "name": "model calls", "value": 4}
+{"op": "nodes.mark", "id": "greedy chain", "node": 1, "state": "active"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 2, "state": "rejected"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 3, "state": "rejected"}
+{"op": "var", "name": "level", "value": 2}
+{"op": "nodes.mark", "id": "greedy chain", "node": 1, "state": "visited"}
+{"op": "nodes.add", "id": "greedy chain", "node": 4, "value": 20, "label": "stop"}
+{"op": "nodes.children", "id": "greedy chain", "node": 1, "children": [4]}
+{"op": "nodes.note", "id": "greedy chain", "node": 4, "text": "20"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 4, "state": "frontier"}
+{"op": "nodes.add", "id": "greedy chain", "node": 5, "value": 10, "label": "stem"}
+{"op": "nodes.children", "id": "greedy chain", "node": 1, "children": [4, 5]}
+{"op": "nodes.note", "id": "greedy chain", "node": 5, "text": "10"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 5, "state": "frontier"}
+{"op": "var", "name": "model calls", "value": 7}
+{"op": "nodes.mark", "id": "greedy chain", "node": 4, "state": "active"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 5, "state": "rejected"}
+{"op": "var", "name": "level", "value": 3}
+{"op": "nodes.mark", "id": "greedy chain", "node": 4, "state": "visited"}
+{"op": "nodes.add", "id": "greedy chain", "node": 6, "value": 20, "label": "shop"}
+{"op": "nodes.children", "id": "greedy chain", "node": 4, "children": [6]}
+{"op": "nodes.note", "id": "greedy chain", "node": 6, "text": "20"}
+{"op": "nodes.mark", "id": "greedy chain", "node": 6, "state": "frontier"}
+{"op": "var", "name": "model calls", "value": 9}
+{"op": "nodes.mark", "id": "greedy chain", "node": 6, "state": "active"}
+{"op": "var", "name": "level", "value": 4}
+{"op": "nodes.mark", "id": "greedy chain", "node": 6, "state": "visited"}
+{"op": "var", "name": "model calls", "value": 10}
+{"op": "note", "text": "Dead end at level 4: no state in the beam has a next step"}
+{"op": "note", "text": "The greedy chain fails after 10 model calls. Now the same puzzle keeping 3 states a level"}
+{"op": "nodes.new", "id": "tree of thoughts", "layout": "tree"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 0, "value": 0, "label": "seep"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 0, "state": "active"}
+{"op": "var", "name": "level", "value": 1}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 0, "state": "visited"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 1, "value": 20, "label": "step"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 0, "children": [1]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 1, "text": "20"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 1, "state": "frontier"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 2, "value": 10, "label": "seem"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 0, "children": [1, 2]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 2, "text": "10"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 2, "state": "frontier"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 3, "value": 10, "label": "seed"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 0, "children": [1, 2, 3]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 3, "text": "10"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 3, "state": "frontier"}
+{"op": "var", "name": "model calls", "value": 4}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 1, "state": "active"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 2, "state": "active"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 3, "state": "active"}
+{"op": "var", "name": "level", "value": 2}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 1, "state": "visited"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 4, "value": 20, "label": "stop"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 1, "children": [4]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 4, "text": "20"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 4, "state": "frontier"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 5, "value": 10, "label": "stem"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 1, "children": [4, 5]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 5, "text": "10"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 5, "state": "frontier"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 2, "state": "visited"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 3, "state": "visited"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 6, "value": 20, "label": "sled"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 3, "children": [6]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 6, "text": "20"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 6, "state": "frontier"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 7, "value": 0, "label": "feed"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 3, "children": [6, 7]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 7, "text": "0"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 7, "state": "frontier"}
+{"op": "var", "name": "model calls", "value": 11}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 4, "state": "active"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 6, "state": "active"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 5, "state": "active"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 7, "state": "rejected"}
+{"op": "var", "name": "level", "value": 3}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 4, "state": "visited"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 8, "value": 20, "label": "shop"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 4, "children": [8]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 8, "text": "20"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 8, "state": "frontier"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 6, "state": "visited"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 9, "value": 10, "label": "fled"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 6, "children": [9]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 9, "text": "10"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 9, "state": "frontier"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 10, "value": 30, "label": "slid"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 6, "children": [9, 10]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 10, "text": "30"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 10, "state": "frontier"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 5, "state": "visited"}
+{"op": "var", "name": "model calls", "value": 17}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 10, "state": "active"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 8, "state": "active"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 9, "state": "active"}
+{"op": "var", "name": "level", "value": 4}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 10, "state": "visited"}
+{"op": "nodes.add", "id": "tree of thoughts", "node": 11, "value": 40, "label": "slip"}
+{"op": "nodes.children", "id": "tree of thoughts", "node": 10, "children": [11]}
+{"op": "nodes.note", "id": "tree of thoughts", "node": 11, "text": "40"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 11, "state": "frontier"}
+{"op": "var", "name": "model calls", "value": 19}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 11, "state": "path"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 10, "state": "path"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 6, "state": "path"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 3, "state": "path"}
+{"op": "nodes.mark", "id": "tree of thoughts", "node": 0, "state": "path"}
+{"op": "note", "text": "Width 1 fails after 10 model calls; width 3 solves it in 4 steps with 19 model calls"}

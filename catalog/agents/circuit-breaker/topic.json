@@ -1,0 +1,37 @@
+{
+  "id": "agents/circuit-breaker",
+  "title": "Circuit breaker",
+  "module": "R",
+  "tier": 2,
+  "summary": "Count failures in a row; past a threshold stop calling the tool and fail at once, then let one probe through after a cool-down to find out whether it has recovered.",
+  "complexity": {
+    "best": "O(1) per call",
+    "average": "O(1) per call",
+    "worst": "O(1) per call",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "outage-shielded",
+      "title": "An outage of six steps: three calls fail, three are turned away, and the probe finds the tool back"
+    },
+    {
+      "id": "brief-blip",
+      "title": "Two failures, then one: under the threshold, so the breaker stays closed"
+    },
+    {
+      "id": "still-down-at-probe",
+      "title": "A long outage: each probe fails and opens the breaker for another cool-down"
+    },
+    {
+      "id": "no-breaker",
+      "title": "The same long outage with no breaker: every call waits for a timeout"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/circuit_breaker.py",
+    "cpp": "impl/cpp/topics/agents/circuit_breaker.cpp",
+    "csharp": "impl/csharp/Topics/Agents/CircuitBreaker.cs",
+    "java": "impl/java/src/main/java/topics/agents/CircuitBreaker.java"
+  }
+}

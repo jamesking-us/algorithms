@@ -1,0 +1,33 @@
+{
+  "id": "agents/work-stealing",
+  "title": "Work stealing",
+  "module": "R",
+  "tier": 2,
+  "summary": "Give every worker its own double-ended queue; a worker takes from the front of its own, and an idle worker steals from the back of a random victim's, which balances the load with little contention.",
+  "complexity": {
+    "best": "O(1) per take",
+    "average": "O(T/p + depth) time",
+    "worst": "O(T) time",
+    "space": "O(tasks)"
+  },
+  "inputs": [
+    {
+      "id": "one-worker-has-all",
+      "title": "One worker starts with all nine tasks: the other two steal their share"
+    },
+    {
+      "id": "even-start",
+      "title": "An even start: almost nothing is stolen, and stealing costs nothing"
+    },
+    {
+      "id": "spawning-subtasks",
+      "title": "One task that spawns a tree of subtasks: thieves carry branches away"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/work_stealing.py",
+    "cpp": "impl/cpp/topics/agents/work_stealing.cpp",
+    "csharp": "impl/csharp/Topics/Agents/WorkStealing.cs",
+    "java": "impl/java/src/main/java/topics/agents/WorkStealing.java"
+  }
+}
