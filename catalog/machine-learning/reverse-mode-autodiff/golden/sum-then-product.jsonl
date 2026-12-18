@@ -1,0 +1,53 @@
+{"trace": 1, "topic": "machine-learning/reverse-mode-autodiff", "input": "sum-then-product"}
+{"op": "legend", "state": "frontier", "name": "Gradient still collecting"}
+{"op": "graph.new", "id": "values", "directed": true, "nodes": [{"label": "x", "x": 0.1, "y": 0.15}, {"label": "y", "x": 0.1, "y": 0.5}, {"label": "z", "x": 0.1, "y": 0.85}, {"label": "q", "x": 0.5, "y": 0.32}, {"label": "f", "x": 0.9, "y": 0.55}], "edges": [[0, 3, 1], [1, 3, 1], [3, 4, 1], [2, 4, 1]]}
+{"op": "graph.node", "id": "values", "node": 0, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 0, "value": -2.0}
+{"op": "graph.node", "id": "values", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 1, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 1, "value": 5.0}
+{"op": "graph.node", "id": "values", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 2, "state": "active"}
+{"op": "graph.value", "id": "values", "node": 2, "value": -4.0}
+{"op": "graph.node", "id": "values", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 3, "state": "active"}
+{"op": "note", "text": "q = x + y"}
+{"op": "graph.inspect", "id": "values", "u": 0, "v": 3}
+{"op": "graph.inspect", "id": "values", "u": 1, "v": 3}
+{"op": "graph.value", "id": "values", "node": 3, "value": 3.0}
+{"op": "graph.node", "id": "values", "node": 3, "state": "done"}
+{"op": "graph.node", "id": "values", "node": 4, "state": "active"}
+{"op": "note", "text": "f = q * z"}
+{"op": "graph.inspect", "id": "values", "u": 3, "v": 4}
+{"op": "graph.inspect", "id": "values", "u": 2, "v": 4}
+{"op": "graph.value", "id": "values", "node": 4, "value": -12.0}
+{"op": "graph.node", "id": "values", "node": 4, "state": "done"}
+{"op": "var", "name": "output", "value": -12.0}
+{"op": "note", "text": "Backward pass: the output's gradient is 1; each node passes its gradient back, times the slope on the edge"}
+{"op": "graph.new", "id": "gradients", "directed": true, "nodes": [{"label": "x", "x": 0.1, "y": 0.15}, {"label": "y", "x": 0.1, "y": 0.5}, {"label": "z", "x": 0.1, "y": 0.85}, {"label": "q", "x": 0.5, "y": 0.32}, {"label": "f", "x": 0.9, "y": 0.55}], "edges": [[0, 3, 1], [1, 3, 1], [3, 4, 1], [2, 4, 1]]}
+{"op": "graph.value", "id": "gradients", "node": 4, "value": 1.0}
+{"op": "graph.node", "id": "gradients", "node": 4, "state": "active"}
+{"op": "graph.label", "id": "gradients", "u": 3, "v": 4, "text": "-4"}
+{"op": "graph.value", "id": "gradients", "node": 3, "value": -4.0}
+{"op": "graph.node", "id": "gradients", "node": 3, "state": "frontier"}
+{"op": "graph.label", "id": "gradients", "u": 2, "v": 4, "text": "3"}
+{"op": "graph.value", "id": "gradients", "node": 2, "value": 3.0}
+{"op": "graph.node", "id": "gradients", "node": 2, "state": "frontier"}
+{"op": "graph.node", "id": "gradients", "node": 4, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 3, "state": "active"}
+{"op": "graph.label", "id": "gradients", "u": 0, "v": 3, "text": "1"}
+{"op": "graph.value", "id": "gradients", "node": 0, "value": -4.0}
+{"op": "graph.node", "id": "gradients", "node": 0, "state": "frontier"}
+{"op": "graph.label", "id": "gradients", "u": 1, "v": 3, "text": "1"}
+{"op": "graph.value", "id": "gradients", "node": 1, "value": -4.0}
+{"op": "graph.node", "id": "gradients", "node": 1, "state": "frontier"}
+{"op": "graph.node", "id": "gradients", "node": 3, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 2, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "gradients", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "gradients", "node": 0, "state": "done"}
+{"op": "var", "name": "df/dx", "value": -4.0}
+{"op": "var", "name": "df/dy", "value": -4.0}
+{"op": "var", "name": "df/dz", "value": 3.0}

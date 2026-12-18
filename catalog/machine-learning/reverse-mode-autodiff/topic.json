@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/reverse-mode-autodiff",
+  "title": "Reverse-mode automatic differentiation",
+  "module": "N",
+  "tier": 1,
+  "summary": "Compute every derivative of an expression in two sweeps over its graph: values forward, then gradients backward by the chain rule, adding where a node is used twice.",
+  "complexity": {
+    "best": "O(n + e)",
+    "average": "O(n + e)",
+    "worst": "O(n + e)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "sum-then-product",
+      "title": "A sum, then a product: f = (x + y) * z"
+    },
+    {
+      "id": "shared-variable",
+      "title": "x and y each feed two paths: the gradients add"
+    },
+    {
+      "id": "neuron",
+      "title": "One neuron: h = tanh(w1 * x1 + w2 * x2 + b)"
+    },
+    {
+      "id": "exp-on-one-path",
+      "title": "exp on one of two paths: f = exp(x * y) + x"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/reverse_mode_autodiff.py",
+    "cpp": "impl/cpp/topics/machine_learning/reverse_mode_autodiff.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/ReverseModeAutodiff.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/ReverseModeAutodiff.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/activation-patching",
+  "title": "Activation patching",
+  "module": "N",
+  "tier": 3,
+  "summary": "Locate the units that carry a behaviour by copying one activation at a time from a clean run into a corrupted run and measuring how much of the clean output comes back.",
+  "complexity": {
+    "best": "O(c · e)",
+    "average": "O(c · e)",
+    "worst": "O(c · e)",
+    "space": "O(n + e)"
+  },
+  "inputs": [
+    {
+      "id": "one-pathway",
+      "title": "One pathway carries it: x2 is switched off and h1 restores everything"
+    },
+    {
+      "id": "redundant-pair",
+      "title": "Two redundant units: either one alone restores everything"
+    },
+    {
+      "id": "needs-both",
+      "title": "Two units that must fire together: each alone restores nothing"
+    },
+    {
+      "id": "other-input",
+      "title": "The same network, another pair of inputs: now h2 matters and h1 does not"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/activation_patching.py",
+    "cpp": "impl/cpp/topics/machine_learning/activation_patching.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/ActivationPatching.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/ActivationPatching.java"
+  }
+}
