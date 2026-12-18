@@ -1,0 +1,83 @@
+{"trace": 1, "topic": "language-models/context-packing", "input": "density-misses"}
+{"op": "legend", "state": "done", "name": "In the prompt"}
+{"op": "legend", "state": "rejected", "name": "Left out"}
+{"op": "legend", "state": "target", "name": "The best score possible"}
+{"op": "legend", "state": "frontier", "name": "Below the best"}
+{"op": "grid.new", "id": "chunks", "rows": 3, "cols": 6, "walls": [], "values": null, "row_labels": ["module source", "docstring", "unit tests"], "col_labels": ["tokens", "score", "per 100", "by score", "by density", "optimal"]}
+{"op": "grid.set", "id": "chunks", "r": 0, "c": 0, "value": 700}
+{"op": "grid.set", "id": "chunks", "r": 0, "c": 1, "value": 70}
+{"op": "grid.set", "id": "chunks", "r": 0, "c": 2, "value": 10}
+{"op": "grid.set", "id": "chunks", "r": 1, "c": 0, "value": 300}
+{"op": "grid.set", "id": "chunks", "r": 1, "c": 1, "value": 33}
+{"op": "grid.set", "id": "chunks", "r": 1, "c": 2, "value": 11}
+{"op": "grid.set", "id": "chunks", "r": 2, "c": 0, "value": 400}
+{"op": "grid.set", "id": "chunks", "r": 2, "c": 1, "value": 42}
+{"op": "grid.set", "id": "chunks", "r": 2, "c": 2, "value": 10}
+{"op": "grid.new", "id": "results", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["greedy by score", "greedy by density", "optimal"], "col_labels": ["tokens used", "score"]}
+{"op": "var", "name": "budget", "value": 1000}
+{"op": "var", "name": "budget left", "value": 1000}
+{"op": "grid.get", "id": "chunks", "r": 0, "c": 0}
+{"op": "grid.text", "id": "chunks", "r": 0, "c": 3, "text": "in"}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 3, "state": "done"}
+{"op": "var", "name": "budget left", "value": 300}
+{"op": "grid.get", "id": "chunks", "r": 2, "c": 0}
+{"op": "grid.text", "id": "chunks", "r": 2, "c": 3, "text": "out"}
+{"op": "grid.mark", "id": "chunks", "r": 2, "c": 3, "state": "rejected"}
+{"op": "var", "name": "budget left", "value": 300}
+{"op": "grid.get", "id": "chunks", "r": 1, "c": 0}
+{"op": "grid.text", "id": "chunks", "r": 1, "c": 3, "text": "in"}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 3, "state": "done"}
+{"op": "var", "name": "budget left", "value": 0}
+{"op": "grid.set", "id": "results", "r": 0, "c": 0, "value": 1000}
+{"op": "grid.set", "id": "results", "r": 0, "c": 1, "value": 103}
+{"op": "var", "name": "budget left", "value": 1000}
+{"op": "grid.get", "id": "chunks", "r": 1, "c": 0}
+{"op": "grid.text", "id": "chunks", "r": 1, "c": 4, "text": "in"}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 4, "state": "done"}
+{"op": "var", "name": "budget left", "value": 700}
+{"op": "grid.get", "id": "chunks", "r": 2, "c": 0}
+{"op": "grid.text", "id": "chunks", "r": 2, "c": 4, "text": "in"}
+{"op": "grid.mark", "id": "chunks", "r": 2, "c": 4, "state": "done"}
+{"op": "var", "name": "budget left", "value": 300}
+{"op": "grid.get", "id": "chunks", "r": 0, "c": 0}
+{"op": "grid.text", "id": "chunks", "r": 0, "c": 4, "text": "out"}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 4, "state": "rejected"}
+{"op": "var", "name": "budget left", "value": 300}
+{"op": "grid.set", "id": "results", "r": 1, "c": 0, "value": 700}
+{"op": "grid.set", "id": "results", "r": 1, "c": 1, "value": 75}
+{"op": "var", "name": "budget left", "value": null}
+{"op": "array.new", "id": "best score by budget", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "note", "text": "The exact answer: one bar per 100 tokens of budget, raised chunk by chunk"}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 0, "state": "active"}
+{"op": "array.set", "id": "best score by budget", "i": 10, "value": 70}
+{"op": "array.set", "id": "best score by budget", "i": 9, "value": 70}
+{"op": "array.set", "id": "best score by budget", "i": 8, "value": 70}
+{"op": "array.set", "id": "best score by budget", "i": 7, "value": 70}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 0, "state": "active"}
+{"op": "array.set", "id": "best score by budget", "i": 10, "value": 103}
+{"op": "array.set", "id": "best score by budget", "i": 6, "value": 33}
+{"op": "array.set", "id": "best score by budget", "i": 5, "value": 33}
+{"op": "array.set", "id": "best score by budget", "i": 4, "value": 33}
+{"op": "array.set", "id": "best score by budget", "i": 3, "value": 33}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "chunks", "r": 2, "c": 0, "state": "active"}
+{"op": "array.set", "id": "best score by budget", "i": 9, "value": 75}
+{"op": "array.set", "id": "best score by budget", "i": 8, "value": 75}
+{"op": "array.set", "id": "best score by budget", "i": 7, "value": 75}
+{"op": "array.set", "id": "best score by budget", "i": 6, "value": 42}
+{"op": "array.set", "id": "best score by budget", "i": 5, "value": 42}
+{"op": "array.set", "id": "best score by budget", "i": 4, "value": 42}
+{"op": "grid.mark", "id": "chunks", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.text", "id": "chunks", "r": 2, "c": 5, "text": "out"}
+{"op": "grid.mark", "id": "chunks", "r": 2, "c": 5, "state": "rejected"}
+{"op": "grid.text", "id": "chunks", "r": 1, "c": 5, "text": "in"}
+{"op": "grid.mark", "id": "chunks", "r": 1, "c": 5, "state": "done"}
+{"op": "grid.text", "id": "chunks", "r": 0, "c": 5, "text": "in"}
+{"op": "grid.mark", "id": "chunks", "r": 0, "c": 5, "state": "done"}
+{"op": "grid.set", "id": "results", "r": 2, "c": 0, "value": 1000}
+{"op": "grid.set", "id": "results", "r": 2, "c": 1, "value": 103}
+{"op": "grid.mark", "id": "results", "r": 0, "c": 1, "state": "target"}
+{"op": "grid.mark", "id": "results", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "results", "r": 2, "c": 1, "state": "target"}
+{"op": "note", "text": "The best score is 103. Greedy by density missed it"}

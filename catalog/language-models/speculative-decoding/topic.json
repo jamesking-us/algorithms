@@ -1,0 +1,37 @@
+{
+  "id": "language-models/speculative-decoding",
+  "title": "Speculative decoding",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Let a small draft model guess several tokens ahead, check all the guesses in one pass of the large model, keep the longest run it agrees with and add one token of its own.",
+  "complexity": {
+    "best": "n / (k + 1) target passes",
+    "average": "depends on how often the draft agrees",
+    "worst": "n target passes and n · k wasted draft passes",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "good-draft",
+      "title": "A draft that mostly agrees: 12 tokens in 4 target passes"
+    },
+    {
+      "id": "poor-draft",
+      "title": "A draft that rarely agrees: almost a pass per token, and the guesses cost extra"
+    },
+    {
+      "id": "one-guess",
+      "title": "One guess per round: at best two tokens per target pass"
+    },
+    {
+      "id": "eight-guesses",
+      "title": "Eight guesses per round: longer runs, more thrown away"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/speculative_decoding.py",
+    "cpp": "impl/cpp/topics/language_models/speculative_decoding.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/SpeculativeDecoding.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/SpeculativeDecoding.java"
+  }
+}

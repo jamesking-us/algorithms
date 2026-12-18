@@ -1,0 +1,137 @@
+{"trace": 1, "topic": "language-models/continuous-batching", "input": "equal-lengths"}
+{"op": "legend", "state": "done", "name": "Last token of a request"}
+{"op": "legend", "state": "rejected", "name": "Idle slot while a request waits"}
+{"op": "grid.new", "id": "requests", "rows": 4, "cols": 6, "walls": [], "values": null, "row_labels": ["arrives", "tokens", "static latency", "continuous latency"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "grid.set", "id": "requests", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "requests", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "requests", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "requests", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "requests", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "requests", "r": 1, "c": 2, "value": 4}
+{"op": "grid.set", "id": "requests", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "requests", "r": 1, "c": 3, "value": 4}
+{"op": "grid.set", "id": "requests", "r": 0, "c": 4, "value": 0}
+{"op": "grid.set", "id": "requests", "r": 1, "c": 4, "value": 4}
+{"op": "grid.set", "id": "requests", "r": 0, "c": 5, "value": 0}
+{"op": "grid.set", "id": "requests", "r": 1, "c": 5, "value": 4}
+{"op": "seq.new", "id": "waiting", "kind": "queue", "of": null}
+{"op": "note", "text": "Static batching: nobody is admitted until every request of the batch has finished"}
+{"op": "grid.new", "id": "static", "rows": 3, "cols": 8, "walls": [], "values": null, "row_labels": ["slot 1", "slot 2", "slot 3"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7"]}
+{"op": "var", "name": "step", "value": 0}
+{"op": "seq.push_back", "id": "waiting", "value": 1}
+{"op": "seq.push_back", "id": "waiting", "value": 2}
+{"op": "seq.push_back", "id": "waiting", "value": 3}
+{"op": "seq.push_back", "id": "waiting", "value": 4}
+{"op": "seq.push_back", "id": "waiting", "value": 5}
+{"op": "seq.push_back", "id": "waiting", "value": 6}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "grid.set", "id": "static", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "static", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "static", "r": 2, "c": 0, "value": 3}
+{"op": "var", "name": "step", "value": 1}
+{"op": "grid.set", "id": "static", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "static", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "static", "r": 2, "c": 1, "value": 3}
+{"op": "var", "name": "step", "value": 2}
+{"op": "grid.set", "id": "static", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "static", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "static", "r": 2, "c": 2, "value": 3}
+{"op": "var", "name": "step", "value": 3}
+{"op": "grid.set", "id": "static", "r": 0, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "static", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 2, "c": 0, "value": 4}
+{"op": "grid.set", "id": "static", "r": 1, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "static", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 2, "c": 1, "value": 4}
+{"op": "grid.set", "id": "static", "r": 2, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "static", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 2, "c": 2, "value": 4}
+{"op": "var", "name": "step", "value": 4}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "grid.set", "id": "static", "r": 0, "c": 4, "value": 4}
+{"op": "grid.set", "id": "static", "r": 1, "c": 4, "value": 5}
+{"op": "grid.set", "id": "static", "r": 2, "c": 4, "value": 6}
+{"op": "var", "name": "step", "value": 5}
+{"op": "grid.set", "id": "static", "r": 0, "c": 5, "value": 4}
+{"op": "grid.set", "id": "static", "r": 1, "c": 5, "value": 5}
+{"op": "grid.set", "id": "static", "r": 2, "c": 5, "value": 6}
+{"op": "var", "name": "step", "value": 6}
+{"op": "grid.set", "id": "static", "r": 0, "c": 6, "value": 4}
+{"op": "grid.set", "id": "static", "r": 1, "c": 6, "value": 5}
+{"op": "grid.set", "id": "static", "r": 2, "c": 6, "value": 6}
+{"op": "var", "name": "step", "value": 7}
+{"op": "grid.set", "id": "static", "r": 0, "c": 7, "value": 4}
+{"op": "grid.mark", "id": "static", "r": 0, "c": 7, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 2, "c": 3, "value": 8}
+{"op": "grid.set", "id": "static", "r": 1, "c": 7, "value": 5}
+{"op": "grid.mark", "id": "static", "r": 1, "c": 7, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 2, "c": 4, "value": 8}
+{"op": "grid.set", "id": "static", "r": 2, "c": 7, "value": 6}
+{"op": "grid.mark", "id": "static", "r": 2, "c": 7, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 2, "c": 5, "value": 8}
+{"op": "var", "name": "static: all finished at", "value": 8}
+{"op": "var", "name": "static: mean latency", "value": "6.0"}
+{"op": "note", "text": "Continuous batching: a free slot is filled in the same step"}
+{"op": "grid.new", "id": "continuous", "rows": 3, "cols": 8, "walls": [], "values": null, "row_labels": ["slot 1", "slot 2", "slot 3"], "col_labels": ["0", "1", "2", "3", "4", "5", "6", "7"]}
+{"op": "var", "name": "step", "value": 0}
+{"op": "seq.push_back", "id": "waiting", "value": 1}
+{"op": "seq.push_back", "id": "waiting", "value": 2}
+{"op": "seq.push_back", "id": "waiting", "value": 3}
+{"op": "seq.push_back", "id": "waiting", "value": 4}
+{"op": "seq.push_back", "id": "waiting", "value": 5}
+{"op": "seq.push_back", "id": "waiting", "value": 6}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 0, "value": 3}
+{"op": "var", "name": "step", "value": 1}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 1, "value": 3}
+{"op": "var", "name": "step", "value": 2}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 2, "value": 3}
+{"op": "var", "name": "step", "value": 3}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 3, "value": 1}
+{"op": "grid.mark", "id": "continuous", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 3, "c": 0, "value": 4}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 3, "value": 2}
+{"op": "grid.mark", "id": "continuous", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 3, "c": 1, "value": 4}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 3, "value": 3}
+{"op": "grid.mark", "id": "continuous", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 3, "c": 2, "value": 4}
+{"op": "var", "name": "step", "value": 4}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 4, "value": 4}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 4, "value": 5}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 4, "value": 6}
+{"op": "var", "name": "step", "value": 5}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 5, "value": 4}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 5, "value": 5}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 5, "value": 6}
+{"op": "var", "name": "step", "value": 6}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 6, "value": 4}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 6, "value": 5}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 6, "value": 6}
+{"op": "var", "name": "step", "value": 7}
+{"op": "grid.set", "id": "continuous", "r": 0, "c": 7, "value": 4}
+{"op": "grid.mark", "id": "continuous", "r": 0, "c": 7, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 3, "c": 3, "value": 8}
+{"op": "grid.set", "id": "continuous", "r": 1, "c": 7, "value": 5}
+{"op": "grid.mark", "id": "continuous", "r": 1, "c": 7, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 3, "c": 4, "value": 8}
+{"op": "grid.set", "id": "continuous", "r": 2, "c": 7, "value": 6}
+{"op": "grid.mark", "id": "continuous", "r": 2, "c": 7, "state": "done"}
+{"op": "grid.set", "id": "requests", "r": 3, "c": 5, "value": 8}
+{"op": "var", "name": "continuous: all finished at", "value": 8}
+{"op": "var", "name": "continuous: mean latency", "value": "6.0"}

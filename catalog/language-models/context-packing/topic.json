@@ -1,0 +1,37 @@
+{
+  "id": "language-models/context-packing",
+  "title": "Context packing as a knapsack",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Choose which retrieved chunks go into a prompt under a token budget: greedy by score, greedy by score per token, and the exact 0/1 knapsack optimum, compared on the same chunks.",
+  "complexity": {
+    "best": "O(n log n) greedy",
+    "average": "O(n · B) exact",
+    "worst": "O(n · B) exact",
+    "space": "O(n · B)"
+  },
+  "inputs": [
+    {
+      "id": "greedy-is-enough",
+      "title": "All three rules pick the same chunks"
+    },
+    {
+      "id": "one-big-chunk",
+      "title": "Greedy by score spends the budget on one large chunk"
+    },
+    {
+      "id": "density-misses",
+      "title": "Greedy by density leaves a gap that the best chunk would have filled"
+    },
+    {
+      "id": "both-miss",
+      "title": "Two medium chunks beat everything either greedy rule finds"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/context_packing.py",
+    "cpp": "impl/cpp/topics/language_models/context_packing.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/ContextPacking.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/ContextPacking.java"
+  }
+}
