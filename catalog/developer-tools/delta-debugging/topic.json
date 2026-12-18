@@ -1,0 +1,33 @@
+{
+  "id": "developer-tools/delta-debugging",
+  "title": "Delta debugging",
+  "module": "S",
+  "tier": 2,
+  "summary": "Shrink a failing input with ddmin: test chunks and their complements at finer and finer granularity, keeping any smaller input that still fails, until no single element can be removed.",
+  "complexity": {
+    "best": "O(log n) tests when one chunk fails alone each time",
+    "average": "depends on the failure",
+    "worst": "O(n²) tests",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "one-culprit",
+      "title": "Eight flags, one of them crashes the program: halving finds it"
+    },
+    {
+      "id": "two-that-must-meet",
+      "title": "The crash needs two flags that lie far apart: no half fails alone"
+    },
+    {
+      "id": "order-matters",
+      "title": "A read after a close: the same words elsewhere in the input do not count"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/delta_debugging.py",
+    "cpp": "impl/cpp/topics/developer_tools/delta_debugging.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/DeltaDebugging.cs",
+    "java": "impl/java/src/main/java/topics/developertools/DeltaDebugging.java"
+  }
+}

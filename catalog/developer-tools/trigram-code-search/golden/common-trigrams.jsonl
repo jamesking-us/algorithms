@@ -1,0 +1,56 @@
+{"trace": 1, "topic": "developer-tools/trigram-code-search", "input": "common-trigrams"}
+{"op": "legend", "state": "frontier", "name": "Still a candidate"}
+{"op": "legend", "state": "active", "name": "Being read"}
+{"op": "legend", "state": "done", "name": "Contains the query"}
+{"op": "legend", "state": "path", "name": "Read for nothing"}
+{"op": "var", "name": "query", "value": "\"def \""}
+{"op": "var", "name": "trigrams in the index", "value": 74}
+{"op": "grid.new", "id": "files", "rows": 6, "cols": 1, "walls": [], "values": null, "row_labels": ["lex.py: def read_token(src):", "parse.py: def parse(read_token):", "io.py: reader = open(path)", "http.py: def read_header(sock):", "util.py: def max_len(items):", "test.py: def test_parse(src):"], "col_labels": ["match"]}
+{"op": "grid.new", "id": "posting lists", "rows": 0, "cols": 6, "walls": [], "values": null, "row_labels": [], "col_labels": ["lex.py", "parse.py", "io.py", "http.py", "util.py", "test.py"]}
+{"op": "var", "name": "candidates", "value": 6}
+{"op": "grid.add_row", "id": "posting lists", "label": "\"def\""}
+{"op": "grid.text", "id": "posting lists", "r": 0, "c": 0, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 0, "c": 1, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 0, "c": 3, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 0, "c": 4, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 0, "c": 5, "text": "x"}
+{"op": "grid.mark", "id": "posting lists", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 0, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 0, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 0, "c": 4, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 0, "c": 5, "state": "frontier"}
+{"op": "var", "name": "candidates", "value": 5}
+{"op": "grid.add_row", "id": "posting lists", "label": "\"ef \""}
+{"op": "grid.text", "id": "posting lists", "r": 1, "c": 0, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 1, "c": 1, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 1, "c": 3, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 1, "c": 4, "text": "x"}
+{"op": "grid.text", "id": "posting lists", "r": 1, "c": 5, "text": "x"}
+{"op": "grid.mark", "id": "posting lists", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 1, "c": 1, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 1, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 1, "c": 4, "state": "frontier"}
+{"op": "grid.mark", "id": "posting lists", "r": 1, "c": 5, "state": "frontier"}
+{"op": "var", "name": "candidates", "value": 5}
+{"op": "var", "name": "files read", "value": 0}
+{"op": "grid.mark", "id": "files", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 1}
+{"op": "grid.text", "id": "files", "r": 0, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "files", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 2}
+{"op": "grid.text", "id": "files", "r": 1, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "files", "r": 3, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 3}
+{"op": "grid.text", "id": "files", "r": 3, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "files", "r": 4, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 4}
+{"op": "grid.text", "id": "files", "r": 4, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 4, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "files", "r": 5, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 5}
+{"op": "grid.text", "id": "files", "r": 5, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 5, "c": 0, "state": "done"}
+{"op": "note", "text": "5 of 6 files match, found by reading 5 of them"}

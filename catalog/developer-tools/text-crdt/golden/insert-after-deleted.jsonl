@@ -1,0 +1,65 @@
+{"trace": 1, "topic": "developer-tools/text-crdt", "input": "insert-after-deleted"}
+{"op": "legend", "state": "rejected", "name": "Deleted: a tombstone"}
+{"op": "legend", "state": "done", "name": "Applied"}
+{"op": "legend", "state": "frontier", "name": "On its way"}
+{"op": "legend", "state": "visited", "name": "Waiting for its anchor"}
+{"op": "nodes.new", "id": "replica A", "layout": "list"}
+{"op": "nodes.add", "id": "replica A", "node": 0, "value": 0, "label": "^"}
+{"op": "nodes.add", "id": "replica A", "node": 1, "value": 1, "label": "a"}
+{"op": "nodes.note", "id": "replica A", "node": 1, "text": "s1"}
+{"op": "nodes.link", "id": "replica A", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.add", "id": "replica A", "node": 2, "value": 2, "label": "b"}
+{"op": "nodes.note", "id": "replica A", "node": 2, "text": "s2"}
+{"op": "nodes.link", "id": "replica A", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.add", "id": "replica A", "node": 3, "value": 3, "label": "c"}
+{"op": "nodes.note", "id": "replica A", "node": 3, "text": "s3"}
+{"op": "nodes.link", "id": "replica A", "node": 2, "field": "next", "to": 3}
+{"op": "nodes.new", "id": "replica B", "layout": "list"}
+{"op": "nodes.add", "id": "replica B", "node": 0, "value": 0, "label": "^"}
+{"op": "nodes.add", "id": "replica B", "node": 1, "value": 1, "label": "a"}
+{"op": "nodes.note", "id": "replica B", "node": 1, "text": "s1"}
+{"op": "nodes.link", "id": "replica B", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.add", "id": "replica B", "node": 2, "value": 2, "label": "b"}
+{"op": "nodes.note", "id": "replica B", "node": 2, "text": "s2"}
+{"op": "nodes.link", "id": "replica B", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.add", "id": "replica B", "node": 3, "value": 3, "label": "c"}
+{"op": "nodes.note", "id": "replica B", "node": 3, "text": "s3"}
+{"op": "nodes.link", "id": "replica B", "node": 2, "field": "next", "to": 3}
+{"op": "grid.new", "id": "operations", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["at A", "at B"]}
+{"op": "var", "name": "A reads", "value": "abc"}
+{"op": "var", "name": "B reads", "value": "abc"}
+{"op": "nodes.mark", "id": "replica A", "node": 2, "state": "rejected"}
+{"op": "grid.add_row", "id": "operations", "label": "delete s2"}
+{"op": "grid.text", "id": "operations", "r": 0, "c": 0, "text": "made"}
+{"op": "grid.mark", "id": "operations", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "operations", "r": 0, "c": 1, "text": "..."}
+{"op": "grid.mark", "id": "operations", "r": 0, "c": 1, "state": "frontier"}
+{"op": "var", "name": "A reads", "value": "ac"}
+{"op": "var", "name": "B reads", "value": "abc"}
+{"op": "nodes.add", "id": "replica B", "node": 4, "value": 4, "label": "X"}
+{"op": "nodes.note", "id": "replica B", "node": 4, "text": "B4"}
+{"op": "nodes.link", "id": "replica B", "node": 4, "field": "next", "to": 3}
+{"op": "nodes.link", "id": "replica B", "node": 2, "field": "next", "to": 4}
+{"op": "nodes.mark", "id": "replica B", "node": 4, "state": "done"}
+{"op": "grid.add_row", "id": "operations", "label": "B4: put X after s2"}
+{"op": "grid.text", "id": "operations", "r": 1, "c": 1, "text": "made"}
+{"op": "grid.mark", "id": "operations", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "operations", "r": 1, "c": 0, "text": "..."}
+{"op": "grid.mark", "id": "operations", "r": 1, "c": 0, "state": "frontier"}
+{"op": "var", "name": "A reads", "value": "ac"}
+{"op": "var", "name": "B reads", "value": "abXc"}
+{"op": "nodes.add", "id": "replica A", "node": 4, "value": 4, "label": "X"}
+{"op": "nodes.note", "id": "replica A", "node": 4, "text": "B4"}
+{"op": "nodes.link", "id": "replica A", "node": 4, "field": "next", "to": 3}
+{"op": "nodes.link", "id": "replica A", "node": 2, "field": "next", "to": 4}
+{"op": "nodes.mark", "id": "replica A", "node": 4, "state": "done"}
+{"op": "grid.text", "id": "operations", "r": 1, "c": 0, "text": "ok"}
+{"op": "grid.mark", "id": "operations", "r": 1, "c": 0, "state": "done"}
+{"op": "var", "name": "A reads", "value": "aXc"}
+{"op": "var", "name": "B reads", "value": "abXc"}
+{"op": "nodes.mark", "id": "replica B", "node": 2, "state": "rejected"}
+{"op": "grid.text", "id": "operations", "r": 0, "c": 1, "text": "ok"}
+{"op": "grid.mark", "id": "operations", "r": 0, "c": 1, "state": "done"}
+{"op": "var", "name": "A reads", "value": "aXc"}
+{"op": "var", "name": "B reads", "value": "aXc"}
+{"op": "note", "text": "Both replicas read aXc: the same operations, applied in different orders, gave the same text"}

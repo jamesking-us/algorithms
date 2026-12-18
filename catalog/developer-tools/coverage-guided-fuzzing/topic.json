@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/coverage-guided-fuzzing",
+  "title": "Coverage-guided fuzzing",
+  "module": "S",
+  "tier": 2,
+  "summary": "Mutate inputs at random and keep the ones that reach a branch no earlier input reached, so nested checks are passed one at a time instead of all at once.",
+  "complexity": {
+    "best": "one run",
+    "average": "about (positions × values) runs per one-byte check, times the corpus size",
+    "worst": "never, for a check that needs several bytes at once",
+    "space": "O(corpus)"
+  },
+  "inputs": [
+    {
+      "id": "guided",
+      "title": "Four nested one-byte checks: the corpus climbs through them one at a time"
+    },
+    {
+      "id": "blind",
+      "title": "The same seed and budget without feedback: stuck behind the second check"
+    },
+    {
+      "id": "magic-number",
+      "title": "A three-byte constant compared at once: coverage gives no hint, and guidance is stuck"
+    },
+    {
+      "id": "magic-number-with-dictionary",
+      "title": "The same target with a dictionary of constants: one mutation writes all three bytes"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/coverage_guided_fuzzing.py",
+    "cpp": "impl/cpp/topics/developer_tools/coverage_guided_fuzzing.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/CoverageGuidedFuzzing.cs",
+    "java": "impl/java/src/main/java/topics/developertools/CoverageGuidedFuzzing.java"
+  }
+}

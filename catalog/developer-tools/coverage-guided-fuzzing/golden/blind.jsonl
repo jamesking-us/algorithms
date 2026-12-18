@@ -1,0 +1,42 @@
+{"trace": 1, "topic": "developer-tools/coverage-guided-fuzzing", "input": "blind"}
+{"op": "legend", "state": "done", "name": "Check passed"}
+{"op": "legend", "state": "active", "name": "Mutated"}
+{"op": "text.new", "id": "input", "text": "...."}
+{"op": "grid.new", "id": "coverage", "rows": 1, "cols": 5, "walls": [], "values": null, "row_labels": ["first reached by run"], "col_labels": ["start", "[0]=c", "[1]=a", "[2]=f", "[3]=e"]}
+{"op": "grid.new", "id": "corpus", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["byte 0", "byte 1", "byte 2", "byte 3", "made by run"]}
+{"op": "grid.add_row", "id": "corpus", "label": "1"}
+{"op": "grid.text", "id": "corpus", "r": 0, "c": 0, "text": "."}
+{"op": "grid.text", "id": "corpus", "r": 0, "c": 1, "text": "."}
+{"op": "grid.text", "id": "corpus", "r": 0, "c": 2, "text": "."}
+{"op": "grid.text", "id": "corpus", "r": 0, "c": 3, "text": "."}
+{"op": "grid.set", "id": "corpus", "r": 0, "c": 4, "value": 0}
+{"op": "grid.set", "id": "coverage", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "coverage", "r": 0, "c": 0, "state": "done"}
+{"op": "text.splice", "id": "input", "i": 0, "count": 4, "text": "...."}
+{"op": "text.splice", "id": "input", "i": 1, "count": 1, "text": "d"}
+{"op": "text.mark", "id": "input", "i": 1, "state": "active"}
+{"op": "var", "name": "checks this run passed", "value": 0}
+{"op": "text.splice", "id": "input", "i": 0, "count": 4, "text": "...."}
+{"op": "text.splice", "id": "input", "i": 2, "count": 1, "text": "b"}
+{"op": "text.mark", "id": "input", "i": 2, "state": "active"}
+{"op": "var", "name": "checks this run passed", "value": 0}
+{"op": "text.splice", "id": "input", "i": 0, "count": 4, "text": "...."}
+{"op": "text.splice", "id": "input", "i": 2, "count": 1, "text": "c"}
+{"op": "text.mark", "id": "input", "i": 2, "state": "active"}
+{"op": "var", "name": "checks this run passed", "value": 0}
+{"op": "text.splice", "id": "input", "i": 0, "count": 4, "text": "...."}
+{"op": "text.splice", "id": "input", "i": 0, "count": 1, "text": "d"}
+{"op": "text.mark", "id": "input", "i": 0, "state": "active"}
+{"op": "var", "name": "checks this run passed", "value": 0}
+{"op": "text.splice", "id": "input", "i": 0, "count": 4, "text": "...."}
+{"op": "text.splice", "id": "input", "i": 3, "count": 1, "text": "e"}
+{"op": "text.mark", "id": "input", "i": 3, "state": "active"}
+{"op": "var", "name": "checks this run passed", "value": 0}
+{"op": "note", "text": "Most runs reach nothing new and are thrown away. From here on only the runs that reach a new branch are shown"}
+{"op": "text.splice", "id": "input", "i": 0, "count": 4, "text": "c..."}
+{"op": "var", "name": "checks this run passed", "value": 1}
+{"op": "var", "name": "runs", "value": 13}
+{"op": "grid.set", "id": "coverage", "r": 0, "c": 1, "value": 13}
+{"op": "grid.mark", "id": "coverage", "r": 0, "c": 1, "state": "done"}
+{"op": "var", "name": "runs", "value": 400}
+{"op": "note", "text": "400 runs, and check 2 never passed. Without coverage feedback every run starts again from the first input, so a byte that was right is never kept"}

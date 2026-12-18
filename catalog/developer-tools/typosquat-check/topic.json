@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/typosquat-check",
+  "title": "Typosquat check",
+  "module": "S",
+  "tier": 2,
+  "summary": "Before installing a package, compare its name with a registry: an exact match passes, a name an edit or two from a known one is flagged as a likely typosquat, and a name near nothing is flagged as possibly invented.",
+  "complexity": {
+    "best": "O(r) for r registry names when the cheap bounds skip them all",
+    "average": "O(r + c·n·m) with c names passing the bounds",
+    "worst": "O(r·n·m)",
+    "space": "O(n·m)"
+  },
+  "inputs": [
+    {
+      "id": "exact-match",
+      "title": "A name that is in the registry: it passes"
+    },
+    {
+      "id": "one-letter-typo",
+      "title": "One letter missing from a known name: flagged as a likely typosquat"
+    },
+    {
+      "id": "invented-name",
+      "title": "A plausible name built from the parts of a real one: near nothing, possibly made up"
+    },
+    {
+      "id": "close-but-legitimate",
+      "title": "A legitimate package one letter from a popular one: a false alarm"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/typosquat_check.py",
+    "cpp": "impl/cpp/topics/developer_tools/typosquat_check.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/TyposquatCheck.cs",
+    "java": "impl/java/src/main/java/topics/developertools/TyposquatCheck.java"
+  }
+}

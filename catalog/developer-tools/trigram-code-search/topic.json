@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/trigram-code-search",
+  "title": "Trigram index for code search",
+  "module": "S",
+  "tier": 2,
+  "summary": "Index files by the three-character pieces they contain; to search, intersect the posting lists of the query's trigrams and read only the files that survive.",
+  "complexity": {
+    "best": "O(trigrams of the query) when a posting list is empty",
+    "average": "O(postings read + candidates read)",
+    "worst": "O(total size of the files) when every file is a candidate",
+    "space": "O(distinct trigrams × files)"
+  },
+  "inputs": [
+    {
+      "id": "selective-query",
+      "title": "A rare string: one candidate, one file read out of six"
+    },
+    {
+      "id": "common-trigrams",
+      "title": "A query made of common trigrams: five candidates, little saved"
+    },
+    {
+      "id": "too-short-for-the-index",
+      "title": "Two characters have no trigram: every file must be read"
+    },
+    {
+      "id": "false-positive",
+      "title": "Every trigram is in the file, but not side by side: read for nothing"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/trigram_code_search.py",
+    "cpp": "impl/cpp/topics/developer_tools/trigram_code_search.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/TrigramCodeSearch.cs",
+    "java": "impl/java/src/main/java/topics/developertools/TrigramCodeSearch.java"
+  }
+}

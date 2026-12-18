@@ -1,0 +1,37 @@
+{"trace": 1, "topic": "developer-tools/trigram-code-search", "input": "too-short-for-the-index"}
+{"op": "legend", "state": "frontier", "name": "Still a candidate"}
+{"op": "legend", "state": "active", "name": "Being read"}
+{"op": "legend", "state": "done", "name": "Contains the query"}
+{"op": "legend", "state": "path", "name": "Read for nothing"}
+{"op": "var", "name": "query", "value": "\"(s\""}
+{"op": "var", "name": "trigrams in the index", "value": 74}
+{"op": "grid.new", "id": "files", "rows": 6, "cols": 1, "walls": [], "values": null, "row_labels": ["lex.py: def read_token(src):", "parse.py: def parse(read_token):", "io.py: reader = open(path)", "http.py: def read_header(sock):", "util.py: def max_len(items):", "test.py: def test_parse(src):"], "col_labels": ["match"]}
+{"op": "grid.new", "id": "posting lists", "rows": 0, "cols": 6, "walls": [], "values": null, "row_labels": [], "col_labels": ["lex.py", "parse.py", "io.py", "http.py", "util.py", "test.py"]}
+{"op": "note", "text": "The query is shorter than three characters and so has no trigram: the index cannot rule out any file, and every file must be read"}
+{"op": "var", "name": "candidates", "value": 6}
+{"op": "var", "name": "files read", "value": 0}
+{"op": "grid.mark", "id": "files", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 1}
+{"op": "grid.text", "id": "files", "r": 0, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "files", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 2}
+{"op": "grid.text", "id": "files", "r": 1, "c": 0, "text": "no"}
+{"op": "grid.mark", "id": "files", "r": 1, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "files", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 3}
+{"op": "grid.text", "id": "files", "r": 2, "c": 0, "text": "no"}
+{"op": "grid.mark", "id": "files", "r": 2, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "files", "r": 3, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 4}
+{"op": "grid.text", "id": "files", "r": 3, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "files", "r": 4, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 5}
+{"op": "grid.text", "id": "files", "r": 4, "c": 0, "text": "no"}
+{"op": "grid.mark", "id": "files", "r": 4, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "files", "r": 5, "c": 0, "state": "active"}
+{"op": "var", "name": "files read", "value": 6}
+{"op": "grid.text", "id": "files", "r": 5, "c": 0, "text": "yes"}
+{"op": "grid.mark", "id": "files", "r": 5, "c": 0, "state": "done"}
+{"op": "note", "text": "3 of 6 files match, found by reading 6 of them"}
