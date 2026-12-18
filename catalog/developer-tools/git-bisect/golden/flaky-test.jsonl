@@ -1,0 +1,50 @@
+{"trace": 1, "topic": "developer-tools/git-bisect", "input": "flaky-test"}
+{"op": "legend", "state": "done", "name": "Good"}
+{"op": "legend", "state": "path", "name": "Bad"}
+{"op": "legend", "state": "active", "name": "Being tested"}
+{"op": "legend", "state": "visited", "name": "Cannot be tested"}
+{"op": "legend", "state": "target", "name": "First bad commit"}
+{"op": "legend", "state": "pivot", "name": "The commit that really broke it"}
+{"op": "grid.new", "id": "history", "rows": 2, "cols": 16, "walls": [], "values": null, "row_labels": ["verdict", "test number"], "col_labels": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16"]}
+{"op": "grid.text", "id": "history", "r": 0, "c": 0, "text": "pass"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "history", "r": 0, "c": 15, "text": "fail"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 15, "state": "path"}
+{"op": "var", "name": "in doubt", "value": 15}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 7, "state": "active"}
+{"op": "var", "name": "tests run", "value": 1}
+{"op": "grid.set", "id": "history", "r": 1, "c": 7, "value": 1}
+{"op": "grid.text", "id": "history", "r": 0, "c": 7, "text": "pass"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 7, "state": "done"}
+{"op": "var", "name": "in doubt", "value": 8}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 11, "state": "active"}
+{"op": "var", "name": "tests run", "value": 2}
+{"op": "grid.set", "id": "history", "r": 1, "c": 11, "value": 2}
+{"op": "grid.text", "id": "history", "r": 0, "c": 11, "text": "fail"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 11, "state": "path"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 12, "state": "path"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 13, "state": "path"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 14, "state": "path"}
+{"op": "var", "name": "in doubt", "value": 4}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 9, "state": "active"}
+{"op": "var", "name": "tests run", "value": 3}
+{"op": "grid.set", "id": "history", "r": 1, "c": 9, "value": 3}
+{"op": "grid.text", "id": "history", "r": 0, "c": 9, "text": "fail"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 9, "state": "path"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 10, "state": "path"}
+{"op": "var", "name": "in doubt", "value": 2}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 8, "state": "active"}
+{"op": "var", "name": "tests run", "value": 4}
+{"op": "grid.set", "id": "history", "r": 1, "c": 8, "value": 4}
+{"op": "grid.text", "id": "history", "r": 0, "c": 8, "text": "fail"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 8, "state": "path"}
+{"op": "var", "name": "in doubt", "value": 1}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 8, "state": "target"}
+{"op": "grid.mark", "id": "history", "r": 0, "c": 5, "state": "pivot"}
+{"op": "note", "text": "The search reports c9, but the change that broke the test is in c6. One wrong verdict threw away the half that held it, and no later test looks there again"}

@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/text-crdt",
+  "title": "Text CRDT",
+  "module": "S",
+  "tier": 3,
+  "summary": "Give every character a unique identity and express each edit relative to an identity, so that replicas can apply the same edits in any order and still end with the same text.",
+  "complexity": {
+    "best": "O(1) per operation with an index from identity to position",
+    "average": "O(n) per operation as written",
+    "worst": "O(n) per operation",
+    "space": "O(characters ever typed), tombstones included"
+  },
+  "inputs": [
+    {
+      "id": "same-position",
+      "title": "Both replicas type at the same place: identities order the two runs the same way everywhere"
+    },
+    {
+      "id": "insert-after-deleted",
+      "title": "One replica deletes a character while the other types after it: the tombstone keeps the place"
+    },
+    {
+      "id": "out-of-order",
+      "title": "Operations arrive before the character they refer to: they wait for it"
+    },
+    {
+      "id": "same-fix-twice",
+      "title": "Both fix the same typo: the replicas agree on a text nobody wanted"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/text_crdt.py",
+    "cpp": "impl/cpp/topics/developer_tools/text_crdt.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/TextCrdt.cs",
+    "java": "impl/java/src/main/java/topics/developertools/TextCrdt.java"
+  }
+}

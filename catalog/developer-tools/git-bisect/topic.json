@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/git-bisect",
+  "title": "Bisecting a commit history",
+  "module": "S",
+  "tier": 1,
+  "summary": "Find the commit that broke a test by binary search over the history: test the middle of the range still in doubt, and half of it is settled either way.",
+  "complexity": {
+    "best": "O(log n) tests",
+    "average": "O(log n) tests",
+    "worst": "O(n) tests if most commits must be skipped",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "one-breaking-change",
+      "title": "Sixteen commits, one breaking change: four tests find it"
+    },
+    {
+      "id": "long-history",
+      "title": "Thirty-two commits: one more test for twice the history"
+    },
+    {
+      "id": "untestable-commits",
+      "title": "Two commits do not build: they are skipped and the answer is a range"
+    },
+    {
+      "id": "flaky-test",
+      "title": "One wrong verdict from a flaky test sends the search to the wrong commit"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/git_bisect.py",
+    "cpp": "impl/cpp/topics/developer_tools/git_bisect.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/GitBisect.cs",
+    "java": "impl/java/src/main/java/topics/developertools/GitBisect.java"
+  }
+}

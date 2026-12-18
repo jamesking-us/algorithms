@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/merkle-tree-sync",
+  "title": "Merkle tree sync",
+  "module": "S",
+  "tier": 2,
+  "summary": "Find the files that differ between two copies by comparing hash trees from the root down: equal hashes skip a whole subtree, unequal ones are followed to the files that changed.",
+  "complexity": {
+    "best": "O(1) hashes when nothing differs",
+    "average": "O(d log n) hashes for d differing files",
+    "worst": "O(n) hashes, about twice the files",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "one-changed-file",
+      "title": "One changed file among sixteen: nine hashes compared"
+    },
+    {
+      "id": "changes-everywhere",
+      "title": "Four changes spread across the tree: more comparisons than files"
+    },
+    {
+      "id": "nothing-changed",
+      "title": "Identical copies: one comparison settles all sixteen files"
+    },
+    {
+      "id": "one-file-added",
+      "title": "A file the other side has and we do not: its slot's hash differs"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/merkle_tree_sync.py",
+    "cpp": "impl/cpp/topics/developer_tools/merkle_tree_sync.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/MerkleTreeSync.cs",
+    "java": "impl/java/src/main/java/topics/developertools/MerkleTreeSync.java"
+  }
+}

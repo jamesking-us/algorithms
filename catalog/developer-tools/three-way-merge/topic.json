@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/three-way-merge",
+  "title": "Three-way merge",
+  "module": "S",
+  "tier": 2,
+  "summary": "Merge two edited copies of a file using the version both started from: line each copy up with the base, keep what only one side changed, and report a conflict where both changed the same region differently.",
+  "complexity": {
+    "best": "O(n) once the alignments are known",
+    "average": "O(n·m) for the two alignments",
+    "worst": "O(n·m)",
+    "space": "O(n·m)"
+  },
+  "inputs": [
+    {
+      "id": "disjoint-edits",
+      "title": "Each side changes different lines: a clean merge"
+    },
+    {
+      "id": "same-edit-twice",
+      "title": "Both sides make the same change: it is taken once"
+    },
+    {
+      "id": "real-conflict",
+      "title": "Both sides rewrite the same lines differently: a conflict"
+    },
+    {
+      "id": "edit-beside-deletion",
+      "title": "An edit next to the other side's deletion: no stable line between them, so a conflict"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/three_way_merge.py",
+    "cpp": "impl/cpp/topics/developer_tools/three_way_merge.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/ThreeWayMerge.cs",
+    "java": "impl/java/src/main/java/topics/developertools/ThreeWayMerge.java"
+  }
+}

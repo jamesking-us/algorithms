@@ -1,0 +1,79 @@
+{"trace": 1, "topic": "developer-tools/text-crdt", "input": "same-fix-twice"}
+{"op": "legend", "state": "rejected", "name": "Deleted: a tombstone"}
+{"op": "legend", "state": "done", "name": "Applied"}
+{"op": "legend", "state": "frontier", "name": "On its way"}
+{"op": "legend", "state": "visited", "name": "Waiting for its anchor"}
+{"op": "nodes.new", "id": "replica A", "layout": "list"}
+{"op": "nodes.add", "id": "replica A", "node": 0, "value": 0, "label": "^"}
+{"op": "nodes.add", "id": "replica A", "node": 1, "value": 1, "label": "h"}
+{"op": "nodes.note", "id": "replica A", "node": 1, "text": "s1"}
+{"op": "nodes.link", "id": "replica A", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.add", "id": "replica A", "node": 2, "value": 2, "label": "e"}
+{"op": "nodes.note", "id": "replica A", "node": 2, "text": "s2"}
+{"op": "nodes.link", "id": "replica A", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.add", "id": "replica A", "node": 3, "value": 3, "label": "l"}
+{"op": "nodes.note", "id": "replica A", "node": 3, "text": "s3"}
+{"op": "nodes.link", "id": "replica A", "node": 2, "field": "next", "to": 3}
+{"op": "nodes.add", "id": "replica A", "node": 4, "value": 4, "label": "o"}
+{"op": "nodes.note", "id": "replica A", "node": 4, "text": "s4"}
+{"op": "nodes.link", "id": "replica A", "node": 3, "field": "next", "to": 4}
+{"op": "nodes.new", "id": "replica B", "layout": "list"}
+{"op": "nodes.add", "id": "replica B", "node": 0, "value": 0, "label": "^"}
+{"op": "nodes.add", "id": "replica B", "node": 1, "value": 1, "label": "h"}
+{"op": "nodes.note", "id": "replica B", "node": 1, "text": "s1"}
+{"op": "nodes.link", "id": "replica B", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.add", "id": "replica B", "node": 2, "value": 2, "label": "e"}
+{"op": "nodes.note", "id": "replica B", "node": 2, "text": "s2"}
+{"op": "nodes.link", "id": "replica B", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.add", "id": "replica B", "node": 3, "value": 3, "label": "l"}
+{"op": "nodes.note", "id": "replica B", "node": 3, "text": "s3"}
+{"op": "nodes.link", "id": "replica B", "node": 2, "field": "next", "to": 3}
+{"op": "nodes.add", "id": "replica B", "node": 4, "value": 4, "label": "o"}
+{"op": "nodes.note", "id": "replica B", "node": 4, "text": "s4"}
+{"op": "nodes.link", "id": "replica B", "node": 3, "field": "next", "to": 4}
+{"op": "grid.new", "id": "operations", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["at A", "at B"]}
+{"op": "var", "name": "A reads", "value": "helo"}
+{"op": "var", "name": "B reads", "value": "helo"}
+{"op": "nodes.add", "id": "replica A", "node": 5, "value": 5, "label": "l"}
+{"op": "nodes.note", "id": "replica A", "node": 5, "text": "A5"}
+{"op": "nodes.link", "id": "replica A", "node": 5, "field": "next", "to": 4}
+{"op": "nodes.link", "id": "replica A", "node": 3, "field": "next", "to": 5}
+{"op": "nodes.mark", "id": "replica A", "node": 5, "state": "done"}
+{"op": "grid.add_row", "id": "operations", "label": "A5: put l after s3"}
+{"op": "grid.text", "id": "operations", "r": 0, "c": 0, "text": "made"}
+{"op": "grid.mark", "id": "operations", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "operations", "r": 0, "c": 1, "text": "..."}
+{"op": "grid.mark", "id": "operations", "r": 0, "c": 1, "state": "frontier"}
+{"op": "var", "name": "A reads", "value": "hello"}
+{"op": "var", "name": "B reads", "value": "helo"}
+{"op": "nodes.add", "id": "replica B", "node": 5, "value": 5, "label": "l"}
+{"op": "nodes.note", "id": "replica B", "node": 5, "text": "B5"}
+{"op": "nodes.link", "id": "replica B", "node": 5, "field": "next", "to": 4}
+{"op": "nodes.link", "id": "replica B", "node": 3, "field": "next", "to": 5}
+{"op": "nodes.mark", "id": "replica B", "node": 5, "state": "done"}
+{"op": "grid.add_row", "id": "operations", "label": "B5: put l after s3"}
+{"op": "grid.text", "id": "operations", "r": 1, "c": 1, "text": "made"}
+{"op": "grid.mark", "id": "operations", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "operations", "r": 1, "c": 0, "text": "..."}
+{"op": "grid.mark", "id": "operations", "r": 1, "c": 0, "state": "frontier"}
+{"op": "var", "name": "A reads", "value": "hello"}
+{"op": "var", "name": "B reads", "value": "hello"}
+{"op": "nodes.add", "id": "replica B", "node": 6, "value": 5, "label": "l"}
+{"op": "nodes.note", "id": "replica B", "node": 6, "text": "A5"}
+{"op": "nodes.link", "id": "replica B", "node": 6, "field": "next", "to": 4}
+{"op": "nodes.link", "id": "replica B", "node": 5, "field": "next", "to": 6}
+{"op": "nodes.mark", "id": "replica B", "node": 6, "state": "done"}
+{"op": "grid.text", "id": "operations", "r": 0, "c": 1, "text": "ok"}
+{"op": "grid.mark", "id": "operations", "r": 0, "c": 1, "state": "done"}
+{"op": "var", "name": "A reads", "value": "hello"}
+{"op": "var", "name": "B reads", "value": "helllo"}
+{"op": "nodes.add", "id": "replica A", "node": 6, "value": 5, "label": "l"}
+{"op": "nodes.note", "id": "replica A", "node": 6, "text": "B5"}
+{"op": "nodes.link", "id": "replica A", "node": 6, "field": "next", "to": 5}
+{"op": "nodes.link", "id": "replica A", "node": 3, "field": "next", "to": 6}
+{"op": "nodes.mark", "id": "replica A", "node": 6, "state": "done"}
+{"op": "grid.text", "id": "operations", "r": 1, "c": 0, "text": "ok"}
+{"op": "grid.mark", "id": "operations", "r": 1, "c": 0, "state": "done"}
+{"op": "var", "name": "A reads", "value": "helllo"}
+{"op": "var", "name": "B reads", "value": "helllo"}
+{"op": "note", "text": "Both replicas read helllo. They agree, but each author meant hello: the same text everywhere is all that is promised, not the text anyone wanted"}

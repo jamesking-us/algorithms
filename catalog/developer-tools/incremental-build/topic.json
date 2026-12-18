@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/incremental-build",
+  "title": "Incremental build",
+  "module": "S",
+  "tier": 2,
+  "summary": "After an edit, rebuild only the targets whose inputs have a new hash; a rebuilt target whose output is unchanged stops the rebuild from spreading.",
+  "complexity": {
+    "best": "O(V + E) hash checks, one target rebuilt",
+    "average": "O(V + E) checks plus the rebuilt targets",
+    "worst": "a full rebuild",
+    "space": "O(V) stored hashes"
+  },
+  "inputs": [
+    {
+      "id": "edit-to-one-module",
+      "title": "An edit to one module: it and the two targets above it are rebuilt"
+    },
+    {
+      "id": "edit-to-a-shared-leaf",
+      "title": "An edit to the library everything uses: a full rebuild"
+    },
+    {
+      "id": "comment-only-edit",
+      "title": "A comment changes: one rebuild, the same output, and the build stops there"
+    },
+    {
+      "id": "comment-only-edit-by-timestamp",
+      "title": "The same comment edit under a timestamp rule: everything is rebuilt"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/incremental_build.py",
+    "cpp": "impl/cpp/topics/developer_tools/incremental_build.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/IncrementalBuild.cs",
+    "java": "impl/java/src/main/java/topics/developertools/IncrementalBuild.java"
+  }
+}
