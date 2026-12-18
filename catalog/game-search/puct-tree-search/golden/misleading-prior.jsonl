@@ -1,0 +1,126 @@
+{"trace": 1, "topic": "game-search/puct-tree-search", "input": "misleading-prior"}
+{"op": "legend", "state": "active", "name": "The path of this simulation"}
+{"op": "legend", "state": "path", "name": "Chosen move"}
+{"op": "legend", "state": "target", "name": "Best line"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 0, "label": "start"}
+{"op": "var", "name": "simulation", "value": 1}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": "a 70%"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "0", "to": 1}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 0, "label": "b 30%"}
+{"op": "nodes.link", "id": "tree", "node": 0, "field": "1", "to": 2}
+{"op": "note", "text": "A random playout from start: b b2 w, which scores 0.50"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "1x 0.50"}
+{"op": "var", "name": "simulation", "value": 2}
+{"op": "var", "name": "PUCT of a", "value": 1.05}
+{"op": "var", "name": "PUCT of b", "value": 0.45}
+{"op": "var", "name": "PUCT of a", "value": null}
+{"op": "var", "name": "PUCT of b", "value": null}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "active"}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 0, "label": "a1 50%"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "0", "to": 3}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 0, "label": "a2 50%"}
+{"op": "nodes.link", "id": "tree", "node": 1, "field": "1", "to": 4}
+{"op": "note", "text": "A random playout from a: a2 r, which scores 0.65"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "2x 0.57"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "1x 0.65"}
+{"op": "var", "name": "simulation", "value": 3}
+{"op": "var", "name": "PUCT of a", "value": 1.39}
+{"op": "var", "name": "PUCT of b", "value": 0.64}
+{"op": "var", "name": "PUCT of a", "value": null}
+{"op": "var", "name": "PUCT of b", "value": null}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "active"}
+{"op": "var", "name": "PUCT of a1", "value": 0.75}
+{"op": "var", "name": "PUCT of a2", "value": 0.75}
+{"op": "var", "name": "PUCT of a1", "value": null}
+{"op": "var", "name": "PUCT of a2", "value": null}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "active"}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 0, "label": "p 50%"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "0", "to": 5}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 0, "label": "q 50%"}
+{"op": "nodes.link", "id": "tree", "node": 3, "field": "1", "to": 6}
+{"op": "note", "text": "A random playout from a1: q, which scores 0.60"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "idle"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "3x 0.58"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "2x 0.63"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "1x 0.60"}
+{"op": "var", "name": "simulation", "value": 4}
+{"op": "var", "name": "PUCT of a", "value": 1.23}
+{"op": "var", "name": "PUCT of b", "value": 0.78}
+{"op": "var", "name": "PUCT of a", "value": null}
+{"op": "var", "name": "PUCT of b", "value": null}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "active"}
+{"op": "var", "name": "PUCT of a1", "value": 1.13}
+{"op": "var", "name": "PUCT of a2", "value": 1.06}
+{"op": "var", "name": "PUCT of a1", "value": null}
+{"op": "var", "name": "PUCT of a2", "value": null}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "active"}
+{"op": "var", "name": "PUCT of p", "value": 0.75}
+{"op": "var", "name": "PUCT of q", "value": 0.75}
+{"op": "var", "name": "PUCT of p", "value": null}
+{"op": "var", "name": "PUCT of q", "value": null}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "active"}
+{"op": "note", "text": "p is a finished line: it scores 0.70"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "idle"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "idle"}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "4x 0.61"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "3x 0.65"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "2x 0.65"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "1x"}
+{"op": "note", "text": "Later simulations repeat these steps. From here on only new nodes are shown as they appear, and the counts are brought up to date every 6 simulations"}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 0, "label": "r 50%"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "0", "to": 7}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 0, "label": "s 50%"}
+{"op": "nodes.link", "id": "tree", "node": 4, "field": "1", "to": 8}
+{"op": "var", "name": "simulation", "value": 6}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "6x 0.63"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "5x 0.65"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "2x 0.65"}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "1x"}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 0, "label": "b1 60%"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "0", "to": 9}
+{"op": "nodes.add", "id": "tree", "node": 10, "value": 0, "label": "b2 40%"}
+{"op": "nodes.link", "id": "tree", "node": 2, "field": "1", "to": 10}
+{"op": "var", "name": "simulation", "value": 12}
+{"op": "nodes.add", "id": "tree", "node": 11, "value": 0, "label": "t 50%"}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "0", "to": 11}
+{"op": "nodes.add", "id": "tree", "node": 12, "value": 0, "label": "u 50%"}
+{"op": "nodes.link", "id": "tree", "node": 9, "field": "1", "to": 12}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "12x 0.57"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "9x 0.64"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "4x 0.65"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "2x"}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "1x"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "4x 0.64"}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "2x"}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "1x"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "2x 0.30"}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "1x 0.30"}
+{"op": "var", "name": "simulation", "value": 18}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "18x 0.59"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "15x 0.64"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "7x 0.64"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "3x"}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "3x"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "7x 0.63"}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "3x"}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "3x"}
+{"op": "var", "name": "simulation", "value": 24}
+{"op": "nodes.note", "id": "tree", "node": 0, "text": "24x 0.59"}
+{"op": "nodes.note", "id": "tree", "node": 1, "text": "20x 0.64"}
+{"op": "nodes.note", "id": "tree", "node": 3, "text": "10x 0.65"}
+{"op": "nodes.note", "id": "tree", "node": 5, "text": "5x"}
+{"op": "nodes.note", "id": "tree", "node": 6, "text": "4x"}
+{"op": "nodes.note", "id": "tree", "node": 4, "text": "9x 0.63"}
+{"op": "nodes.note", "id": "tree", "node": 7, "text": "4x"}
+{"op": "nodes.note", "id": "tree", "node": 8, "text": "4x"}
+{"op": "nodes.note", "id": "tree", "node": 2, "text": "3x 0.30"}
+{"op": "nodes.note", "id": "tree", "node": 9, "text": "2x 0.30"}
+{"op": "nodes.note", "id": "tree", "node": 11, "text": "1x"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "path"}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "target"}
+{"op": "nodes.mark", "id": "tree", "node": 10, "state": "target"}
+{"op": "note", "text": "The search chooses a, visited 20 times in 24 simulations. Trying every line shows the best is b b2 v, which scores 0.95. The search chose a different first move"}

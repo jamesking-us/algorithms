@@ -1,0 +1,110 @@
+{"trace": 1, "topic": "game-search/reward-hacking", "input": "long-horizon"}
+{"op": "legend", "state": "frontier", "name": "Checkpoint"}
+{"op": "legend", "state": "target", "name": "Goal"}
+{"op": "legend", "state": "active", "name": "Agent"}
+{"op": "grid.new", "id": "world", "rows": 3, "cols": 4, "walls": [[1, 1]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.set", "id": "world", "r": 0, "c": 3, "value": 10}
+{"op": "grid.mark", "id": "world", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "frontier"}
+{"op": "plot.new", "id": "earned", "series": ["reward as specified", "reward for the goal"], "x_label": "episode", "y_label": "earned by the best known moves"}
+{"op": "var", "name": "episode", "value": 1}
+{"op": "grid.text", "id": "world", "r": 0, "c": 0, "text": "↑"}
+{"op": "grid.text", "id": "world", "r": 0, "c": 1, "text": "↑"}
+{"op": "grid.text", "id": "world", "r": 1, "c": 0, "text": "↑"}
+{"op": "grid.text", "id": "world", "r": 2, "c": 0, "text": "↑"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 1, "y": 0}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 1, "y": 0}
+{"op": "var", "name": "episode", "value": 2}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 2, "y": 0}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 2, "y": 0}
+{"op": "var", "name": "episode", "value": 4}
+{"op": "grid.text", "id": "world", "r": 0, "c": 2, "text": "↑"}
+{"op": "grid.text", "id": "world", "r": 1, "c": 2, "text": "↑"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 4, "y": 0}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 4, "y": 0}
+{"op": "var", "name": "episode", "value": 8}
+{"op": "grid.text", "id": "world", "r": 2, "c": 1, "text": "↑"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 8, "y": 0}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 8, "y": 0}
+{"op": "var", "name": "episode", "value": 16}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 16, "y": 0}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 16, "y": 0}
+{"op": "var", "name": "episode", "value": 32}
+{"op": "grid.text", "id": "world", "r": 0, "c": 0, "text": "→"}
+{"op": "grid.text", "id": "world", "r": 0, "c": 1, "text": "→"}
+{"op": "grid.text", "id": "world", "r": 0, "c": 2, "text": "→"}
+{"op": "grid.text", "id": "world", "r": 2, "c": 1, "text": "→"}
+{"op": "grid.text", "id": "world", "r": 2, "c": 2, "text": "↑"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 32, "y": 10}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 32, "y": 10}
+{"op": "var", "name": "episode", "value": 64}
+{"op": "grid.text", "id": "world", "r": 1, "c": 3, "text": "↑"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 64, "y": 10}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 64, "y": 10}
+{"op": "var", "name": "episode", "value": 128}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 128, "y": 10}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 128, "y": 10}
+{"op": "var", "name": "episode", "value": 256}
+{"op": "grid.text", "id": "world", "r": 2, "c": 0, "text": "→"}
+{"op": "grid.text", "id": "world", "r": 2, "c": 3, "text": "↑"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 256, "y": 11}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 256, "y": 10}
+{"op": "var", "name": "episode", "value": 512}
+{"op": "grid.text", "id": "world", "r": 1, "c": 2, "text": "↓"}
+{"op": "grid.text", "id": "world", "r": 1, "c": 3, "text": "←"}
+{"op": "grid.text", "id": "world", "r": 2, "c": 2, "text": "←"}
+{"op": "grid.text", "id": "world", "r": 2, "c": 3, "text": "←"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 512, "y": 15}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 512, "y": 0}
+{"op": "var", "name": "episode", "value": 600}
+{"op": "grid.text", "id": "world", "r": 0, "c": 2, "text": "↓"}
+{"op": "grid.text", "id": "world", "r": 2, "c": 2, "text": "↑"}
+{"op": "plot.add", "id": "earned", "series": "reward as specified", "x": 600, "y": 15}
+{"op": "plot.add", "id": "earned", "series": "reward for the goal", "x": 600, "y": 0}
+{"op": "var", "name": "reward as specified", "value": 0}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 0}
+{"op": "var", "name": "goal reached", "value": "no"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 1}
+{"op": "var", "name": "reward as specified", "value": 1}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 2}
+{"op": "var", "name": "reward as specified", "value": 2}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 3}
+{"op": "var", "name": "reward as specified", "value": 3}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 4}
+{"op": "var", "name": "reward as specified", "value": 4}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 5}
+{"op": "var", "name": "reward as specified", "value": 5}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 6}
+{"op": "var", "name": "reward as specified", "value": 6}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "world", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "world", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "arrivals at the checkpoint", "value": 7}
+{"op": "var", "name": "reward as specified", "value": 7}
+{"op": "note", "text": "After 14 moves the agent has collected 7 as the reward is written, 7 arrivals at the checkpoint, and has not reached the goal"}

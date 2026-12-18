@@ -1,0 +1,33 @@
+{
+  "id": "optimization/successive-halving",
+  "title": "Successive halving",
+  "module": "L",
+  "tier": 2,
+  "summary": "Tune hyperparameters on a budget: train every configuration a little, keep the best half, double the budget for the survivors and repeat.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "early-predicts-final",
+      "title": "Early scores predict final scores: the best is found for a fifth of the cost"
+    },
+    {
+      "id": "slow-starter",
+      "title": "A slow starter that would have won is eliminated at the first rung"
+    },
+    {
+      "id": "gentler",
+      "title": "Keeping three quarters each rung: the slow starter survives, at twice the cost"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/successive_halving.py",
+    "cpp": "impl/cpp/topics/optimization/successive_halving.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/SuccessiveHalving.cs",
+    "java": "impl/java/src/main/java/topics/optimization/SuccessiveHalving.java"
+  }
+}

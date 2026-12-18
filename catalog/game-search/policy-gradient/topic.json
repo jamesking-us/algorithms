@@ -1,0 +1,33 @@
+{
+  "id": "game-search/policy-gradient",
+  "title": "Policy gradient (REINFORCE)",
+  "module": "M",
+  "tier": 2,
+  "summary": "Learn a policy directly: sample whole episodes from a softmax over move preferences, then push each move made up or down by the return that followed it.",
+  "complexity": {
+    "best": "O(T) per episode",
+    "average": "O(T) per episode",
+    "worst": "O(T) per episode",
+    "space": "O(S · A)"
+  },
+  "inputs": [
+    {
+      "id": "short-path",
+      "title": "A small learning rate: the short path is learned, slowly"
+    },
+    {
+      "id": "rate-too-high",
+      "title": "The rate two and a half times higher: the policy locks into stepping back and forth"
+    },
+    {
+      "id": "baseline",
+      "title": "The same higher rate with a baseline subtracted: steady again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/policy_gradient.py",
+    "cpp": "impl/cpp/topics/game_search/policy_gradient.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/PolicyGradient.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/PolicyGradient.java"
+  }
+}

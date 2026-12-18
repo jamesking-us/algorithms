@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/type-inference",
+  "title": "Type inference by unification",
+  "module": "S",
+  "tier": 3,
+  "summary": "Infer the type of an expression with no annotations: give every part a type variable, collect the equations its shape demands, and solve them by unification.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n²) while types stay small",
+    "worst": "O(2ⁿ) written this simply",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "well-typed",
+      "title": "(fun x. x + 1) 2 has type int"
+    },
+    {
+      "id": "mismatch",
+      "title": "(fun f. f 1) 2: a number used as a function"
+    },
+    {
+      "id": "occurs-check",
+      "title": "fun x. x x: a type that would have to contain itself"
+    },
+    {
+      "id": "chain",
+      "title": "(fun f. f 3) (fun x. x): the answer arrives through a chain of substitutions"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/type_inference.py",
+    "cpp": "impl/cpp/topics/developer_tools/type_inference.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/TypeInference.cs",
+    "java": "impl/java/src/main/java/topics/developertools/TypeInference.java"
+  }
+}

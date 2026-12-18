@@ -1,0 +1,74 @@
+{"trace": 1, "topic": "developer-tools/dataflow-analysis", "input": "branch-and-join"}
+{"op": "legend", "state": "done", "name": "In the set"}
+{"op": "legend", "state": "rejected", "name": "Killed by this block"}
+{"op": "graph.new", "id": "cfg", "directed": true, "nodes": [{"label": "B1", "x": 0.5, "y": 0.1}, {"label": "B2", "x": 0.2, "y": 0.5}, {"label": "B3", "x": 0.8, "y": 0.5}, {"label": "B4", "x": 0.5, "y": 0.9}], "edges": [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 3, 1]]}
+{"op": "grid.new", "id": "sets", "rows": 8, "cols": 5, "walls": [], "values": null, "row_labels": ["IN B1", "OUT B1", "IN B2", "OUT B2", "IN B3", "OUT B3", "IN B4", "OUT B4"], "col_labels": ["d1: x = 0", "d2: y = ?", "d3: x = 1", "d4: y = x", "d5: x = 2"]}
+{"op": "grid.text", "id": "sets", "r": 1, "c": 0, "text": "gen"}
+{"op": "grid.text", "id": "sets", "r": 1, "c": 1, "text": "gen"}
+{"op": "grid.text", "id": "sets", "r": 1, "c": 2, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 1, "c": 3, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 1, "c": 4, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 1, "c": 4, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 3, "c": 0, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 3, "c": 0, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 3, "c": 1, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 3, "c": 1, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 3, "c": 2, "text": "gen"}
+{"op": "grid.text", "id": "sets", "r": 3, "c": 3, "text": "gen"}
+{"op": "grid.text", "id": "sets", "r": 3, "c": 4, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 3, "c": 4, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 5, "c": 0, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 5, "c": 0, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 5, "c": 2, "text": "kill"}
+{"op": "grid.mark", "id": "sets", "r": 5, "c": 2, "state": "rejected"}
+{"op": "grid.text", "id": "sets", "r": 5, "c": 4, "text": "gen"}
+{"op": "seq.new", "id": "worklist", "kind": "queue", "of": "cfg"}
+{"op": "seq.push_back", "id": "worklist", "value": 0}
+{"op": "seq.push_back", "id": "worklist", "value": 1}
+{"op": "seq.push_back", "id": "worklist", "value": 2}
+{"op": "seq.push_back", "id": "worklist", "value": 3}
+{"op": "seq.pop_front", "id": "worklist"}
+{"op": "var", "name": "blocks processed", "value": 1}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "active"}
+{"op": "grid.mark", "id": "sets", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 1, "c": 1, "state": "done"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 2}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "visited"}
+{"op": "seq.pop_front", "id": "worklist"}
+{"op": "var", "name": "blocks processed", "value": 2}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "grid.mark", "id": "sets", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 3, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 3, "c": 3, "state": "done"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 3}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "visited"}
+{"op": "seq.pop_front", "id": "worklist"}
+{"op": "var", "name": "blocks processed", "value": 3}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 2}
+{"op": "grid.mark", "id": "sets", "r": 4, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 4, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 5, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 5, "c": 4, "state": "done"}
+{"op": "graph.inspect", "id": "cfg", "u": 2, "v": 3}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "visited"}
+{"op": "seq.pop_front", "id": "worklist"}
+{"op": "var", "name": "blocks processed", "value": 4}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 3}
+{"op": "graph.inspect", "id": "cfg", "u": 2, "v": 3}
+{"op": "grid.mark", "id": "sets", "r": 6, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 6, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 6, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 6, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 7, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 7, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 7, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "sets", "r": 7, "c": 4, "state": "done"}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "visited"}
+{"op": "note", "text": "At the start of B4: x from d3 or d5; y from d2 or d4"}
