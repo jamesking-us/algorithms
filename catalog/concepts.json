@@ -42,6 +42,29 @@
      ]
     },
     {
+     "term": "Streaming",
+     "gist": "Sending output as it is produced, a piece at a time, so the reader need not wait for the end.",
+     "topics": [
+      "agents/streaming-json-parser",
+      "language-models/continuous-batching"
+     ]
+    },
+    {
+     "term": "Time to First Token",
+     "gist": "How long a request waits before any output arrives.",
+     "topics": [
+      "language-models/continuous-batching"
+     ]
+    },
+    {
+     "term": "Tokens per Second",
+     "gist": "How fast output is produced once it has started.",
+     "topics": [
+      "language-models/kv-cache",
+      "language-models/speculative-decoding"
+     ]
+    },
+    {
      "term": "Temperature",
      "gist": "How much chance is let into the choice of the next token: low picks the favourite, high spreads the choice.",
      "topics": [
@@ -131,12 +154,22 @@
      ]
     },
     {
+     "term": "Context Engineering",
+     "gist": "Deciding what goes into the context window, and in what order.",
+     "topics": [
+      "language-models/context-packing",
+      "language-models/context-compaction",
+      "language-models/retrieval-augmented-generation"
+     ]
+    },
+    {
      "term": "Token Budget",
      "gist": "A planned allowance of context or spend for a task.",
      "topics": [
       "language-models/context-compaction",
       "language-models/retrieval-augmented-generation",
-      "language-models/repo-map"
+      "language-models/repo-map",
+      "language-models/context-packing"
      ]
     },
     {
@@ -299,7 +332,9 @@
      "gist": "Preparing a searchable index of a repository ahead of time.",
      "topics": [
       "language-models/repo-map",
-      "language-models/hnsw"
+      "language-models/hnsw",
+      "developer-tools/merkle-tree-sync",
+      "developer-tools/trigram-code-search"
      ]
     }
    ]
@@ -529,7 +564,8 @@
      "gist": "Breaking a goal into steps before or during the work.",
      "topics": [
       "agents/task-graph-scheduling",
-      "game-search/strips-planning"
+      "game-search/strips-planning",
+      "agents/tree-of-thoughts"
      ]
     },
     {
@@ -552,7 +588,10 @@
      "gist": "Several agents at work at the same time, each on its own task.",
      "topics": [
       "agents/task-graph-scheduling",
-      "agents/merge-queue"
+      "agents/merge-queue",
+      "agents/work-stealing",
+      "agents/file-leases",
+      "developer-tools/text-crdt"
      ]
     },
     {
@@ -590,7 +629,8 @@
      "term": "Rollback",
      "gist": "Undoing steps back to an earlier checkpoint.",
      "topics": [
-      "agents/durable-execution"
+      "agents/durable-execution",
+      "agents/saga-compensation"
      ]
     },
     {
@@ -599,6 +639,20 @@
      "topics": [
       "agents/durable-execution",
       "language-models/context-compaction"
+     ]
+    },
+    {
+     "term": "Agent Memory",
+     "gist": "What an agent keeps beyond the current context, and how it chooses what to bring back.",
+     "topics": [
+      "agents/agent-memory"
+     ]
+    },
+    {
+     "term": "Long-Term Memory",
+     "gist": "Memory that outlasts a session, stored outside the context and recalled when relevant.",
+     "topics": [
+      "agents/agent-memory"
      ]
     },
     {
@@ -620,7 +674,8 @@
      "term": "Merge Conflict",
      "gist": "Overlapping edits that cannot be combined automatically.",
      "topics": [
-      "agents/merge-queue"
+      "agents/merge-queue",
+      "developer-tools/three-way-merge"
      ]
     },
     {
@@ -685,6 +740,13 @@
      "gist": "A public, standard eval for comparing systems.",
      "topics": [
       "agents/elo-rating"
+     ]
+    },
+    {
+     "term": "Reward Hacking",
+     "gist": "Scoring well by exploiting the measure, without doing what was meant.",
+     "topics": [
+      "game-search/reward-hacking"
      ]
     },
     {
@@ -851,6 +913,27 @@
      ]
     },
     {
+     "term": "Slopsquatting",
+     "gist": "Registering a package name that models tend to make up, so that installing it pulls in an attacker's code.",
+     "topics": [
+      "developer-tools/typosquat-check"
+     ]
+    },
+    {
+     "term": "Supply Chain Attack",
+     "gist": "Compromise that arrives through a dependency or a tool, not through the code itself.",
+     "topics": [
+      "developer-tools/typosquat-check"
+     ]
+    },
+    {
+     "term": "Destructive Action",
+     "gist": "An action that cannot be undone, such as deleting data or overwriting history.",
+     "topics": [
+      "agents/saga-compensation"
+     ]
+    },
+    {
      "term": "Pre-commit Hook",
      "gist": "A check that runs before a commit is recorded and can refuse it.",
      "topics": [
@@ -869,6 +952,37 @@
      "gist": "A small, fast test of one piece of code.",
      "topics": [
       "agents/mutation-testing"
+     ]
+    },
+    {
+     "term": "Test Generation",
+     "gist": "Producing tests or test inputs automatically.",
+     "topics": [
+      "developer-tools/coverage-guided-fuzzing",
+      "agents/property-based-shrinking"
+     ]
+    },
+    {
+     "term": "Static Analysis",
+     "gist": "Finding defects by examining code without running it.",
+     "topics": [
+      "developer-tools/dataflow-analysis",
+      "developer-tools/type-inference"
+     ]
+    },
+    {
+     "term": "Type Checker",
+     "gist": "A tool that shows, before the code runs, that values are used as their types allow.",
+     "topics": [
+      "developer-tools/type-inference"
+     ]
+    },
+    {
+     "term": "Continuous Integration",
+     "gist": "Building and testing every change automatically before it lands.",
+     "topics": [
+      "developer-tools/incremental-build",
+      "agents/merge-queue"
      ]
     },
     {
