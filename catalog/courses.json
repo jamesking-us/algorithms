@@ -221,7 +221,8 @@
           "topics": [
             ["game-search/minimax", "Values backed up from the leaves."],
             ["game-search/alpha-beta-pruning", "The same answer from fewer leaves; move ordering decides how many."],
-            ["game-search/monte-carlo-tree-search", "When there is no evaluation function."]
+            ["game-search/monte-carlo-tree-search", "When there is no evaluation function."],
+            ["game-search/puct-tree-search", "Tree search steered by a prior over moves."]
           ]
         },
         {
@@ -238,7 +239,8 @@
             ["game-search/value-iteration", "Values spreading back from the reward."],
             ["game-search/q-learning", "The same world learned by trial and error."],
             ["dynamic-programming/viterbi", "The most likely hidden path."],
-            ["machine-learning/naive-bayes", "Bayes' rule as a classifier."]
+            ["machine-learning/naive-bayes", "Bayes' rule as a classifier."],
+            ["game-search/thompson-sampling", "Explore in proportion to the chance of being best."]
           ]
         },
         {
@@ -251,7 +253,9 @@
             ["machine-learning/logistic-regression", "From a line to a boundary."],
             ["machine-learning/perceptron", "One neuron, and what it cannot learn."],
             ["machine-learning/multilayer-perceptron", "XOR learned; forward pass, backward pass, weights changing."],
-            ["machine-learning/k-means", "Learning without labels."]
+            ["machine-learning/k-means", "Learning without labels."],
+            ["game-search/policy-gradient", "Adjust the policy itself, with no table of values."],
+            ["game-search/reward-hacking", "The agent does what the reward says, not what was meant. A good seminar topic."]
           ]
         }
       ]
@@ -267,7 +271,9 @@
           "topics": [
             ["optimization/gradient-descent", "Too small, too large and just right."],
             ["optimization/momentum-and-adam", "Three optimisers on one valley."],
-            ["mathematics/newtons-method", "Using curvature."]
+            ["mathematics/newtons-method", "Using curvature."],
+            ["optimization/successive-halving", "Many configurations, a small budget each, the worst half dropped."],
+            ["optimization/bayesian-optimization", "A model of the objective decides where to look next."]
           ]
         },
         {
@@ -298,6 +304,17 @@
             ["machine-learning/convolution", "A kernel sliding over an image."],
             ["machine-learning/recurrent-network", "A network with memory."],
             ["machine-learning/self-attention", "Every position looking at every other."]
+          ]
+        },
+        {
+          "title": "How networks learn, and what they learn",
+          "topics": [
+            ["machine-learning/reverse-mode-autodiff", "Backpropagation on any expression. Do the first backward pass by hand with the class."],
+            ["machine-learning/graph-neural-network", "Each node learns from its neighbours, one hop per round."],
+            ["machine-learning/contrastive-learning", "Pull the matching pair together, push the rest away."],
+            ["machine-learning/diffusion-model", "Destroy a shape with noise, then walk back."],
+            ["machine-learning/superposition", "More features than dimensions: the geometry that makes room."],
+            ["machine-learning/activation-patching", "Which part of the network carries the behaviour? Swap one activation and see."]
           ]
         }
       ]
@@ -471,7 +488,19 @@
             ["language-models/n-gram-language-model", "Next-token prediction with a table in place of a network. Everything later reuses the loop."],
             ["language-models/temperature-sampling", "Ask the class to predict the bars before moving the temperature."],
             ["machine-learning/self-attention", "What replaces the table in a real model."],
-            ["language-models/constrained-decoding", "Masking tokens the grammar forbids. Links to the automata unit of a theory course."]
+            ["language-models/constrained-decoding", "Masking tokens the grammar forbids. Links to the automata unit of a theory course."],
+            ["language-models/multi-head-attention", "Several heads, each looking at something different, and the mask that hides the future."],
+            ["language-models/rotary-position-encoding", "Position as rotation: the score depends on how far apart two tokens are."],
+            ["language-models/kv-cache", "Why the hundredth token costs no more than the tenth."]
+          ]
+        },
+        {
+          "title": "Serving a model",
+          "topics": [
+            ["language-models/continuous-batching", "Slots refilled the moment they free up. Compare the waiting times."],
+            ["language-models/speculative-decoding", "A small model drafts, the large one checks. Ask when it stops paying."],
+            ["language-models/mixture-of-experts", "Only two experts run per token; watch the load."],
+            ["language-models/output-watermarking", "A statistical signature in the choice of words, and how editing weakens it."]
           ]
         },
         {
@@ -492,7 +521,9 @@
             ["language-models/context-compaction", "The window fills; watch what is kept and what is summarised."],
             ["language-models/prompt-caching", "Why the order of a prompt changes its price."],
             ["language-models/repo-map", "Fitting a codebase into a budget by ranking what matters."],
-            ["agents/tool-search", "Loading tool definitions when needed, not all at once."]
+            ["agents/tool-search", "Loading tool definitions when needed, not all at once."],
+            ["language-models/context-packing", "A token budget is a knapsack. Greedy filling is not always best."],
+            ["agents/agent-memory", "What to recall: recency, importance and relevance, weighed."]
           ]
         },
         {
@@ -505,7 +536,19 @@
             ["agents/orchestrator-workers", "Each worker has its own context; only summaries come back."],
             ["agents/evaluator-optimizer", "Generate, check, repeat. Ask what makes the checker trustworthy."],
             ["agents/task-graph-scheduling", "Dependencies decide what can run in parallel."],
-            ["agents/durable-execution", "Crash it halfway and watch it resume."]
+            ["agents/durable-execution", "Crash it halfway and watch it resume."],
+            ["agents/tree-of-thoughts", "Search over partial solutions, where the loop alone would commit to one."],
+            ["agents/work-stealing", "Idle agents take work from busy ones."]
+          ]
+        },
+        {
+          "title": "Surviving failure",
+          "topics": [
+            ["agents/streaming-json-parser", "Tool arguments arrive in pieces; what can be used before the end?"],
+            ["agents/circuit-breaker", "Stop calling a tool that is down, and probe before trusting it again."],
+            ["agents/idempotency-keys", "A retry must not charge the card twice."],
+            ["agents/file-leases", "Claims that expire, and the number that stops a stale writer."],
+            ["agents/saga-compensation", "No transaction spans four systems, so undo in reverse."]
           ]
         },
         {
@@ -527,7 +570,10 @@
             ["agents/time-horizon", "Fitting the task length a system finishes half the time."],
             ["agents/trace-tree", "Where the time and the tokens went, span by span."],
             ["agents/model-cascade", "Small model first, large one only when needed."],
-            ["agents/retry-with-backoff", "What to do about a rate limit, and why jitter matters."]
+            ["agents/retry-with-backoff", "What to do about a rate limit, and why jitter matters."],
+            ["agents/paired-bootstrap", "Is the difference between two systems real? Resample and see."],
+            ["machine-learning/calibration", "Does 80% confident mean right 80% of the time?"],
+            ["game-search/thompson-sampling", "An A/B test that shifts traffic to the winner as it learns."]
           ]
         },
         {
@@ -545,6 +591,53 @@
             ["language-models/quantization", "Fewer bits per weight, and the error that costs."],
             ["language-models/knowledge-distillation", "A student learns from the teacher's whole distribution."],
             ["language-models/low-rank-adaptation", "Training two thin matrices and leaving the rest frozen."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developer-tools",
+      "title": "The tools under a coding agent",
+      "audience": "A software engineering course, and teams whose agents now run these tools more often than people do.",
+      "summary": "Version control, testing, analysis and builds, as algorithms: what each tool computes, and where it goes wrong.",
+      "units": [
+        {
+          "title": "Finding what broke",
+          "topics": [
+            ["developer-tools/git-bisect", "Binary search over history. Ask what the test must guarantee."],
+            ["developer-tools/delta-debugging", "The failing input cut down to the lines that matter."],
+            ["agents/property-based-shrinking", "The same idea for generated inputs."],
+            ["developer-tools/coverage-guided-fuzzing", "Inputs kept because they reached new code."],
+            ["agents/mutation-testing", "Would the tests notice if the code were wrong?"]
+          ]
+        },
+        {
+          "title": "Combining edits",
+          "topics": [
+            ["strings/myers-diff", "The shortest edit script, which every later topic here builds on."],
+            ["developer-tools/three-way-merge", "Two sets of changes and their common ancestor."],
+            ["agents/search-replace-edit", "How an agent writes a change down."],
+            ["agents/merge-queue", "Keeping main green when many branches land."],
+            ["developer-tools/text-crdt", "Edits that commute, so no lock is needed."]
+          ]
+        },
+        {
+          "title": "Knowing the code",
+          "topics": [
+            ["developer-tools/trigram-code-search", "How a search over a million files avoids reading them."],
+            ["language-models/repo-map", "Ranking what is worth showing to a model."],
+            ["developer-tools/merkle-tree-sync", "Finding what changed since the last index."],
+            ["developer-tools/dataflow-analysis", "Facts about a program, iterated to a fixed point."],
+            ["developer-tools/type-inference", "Types worked out by solving equations."]
+          ]
+        },
+        {
+          "title": "Building and shipping",
+          "topics": [
+            ["developer-tools/incremental-build", "Rebuild only what a change can reach."],
+            ["developer-tools/typosquat-check", "A dependency name that is almost right."],
+            ["agents/secret-scanning", "Keys caught before they are committed."],
+            ["agents/hash-chain-audit-log", "A record of what was done that shows tampering."]
           ]
         }
       ]
