@@ -9,7 +9,7 @@ const also = keywords();
 const findable = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9*+]+/g, ' ').trim()}`;
 const planned = all.reduce((sum, m) => sum + m.topics.length, 0);
 // The modules added last, shown first: they sit at the end of a long catalog.
-const NEWEST = ['language-models', 'agents'];
+const NEWEST = ['language-models', 'agents', 'developer-tools'];
 const newest = NEWEST.flatMap((dir) => all.find((m) => m.dir === dir) ?? []);
 const built = (module: (typeof all)[number]) => module.topics.filter((t) => available.has(t.id)).length;
 const terms = concepts().reduce((sum, group) => sum + group.terms.length, 0);
@@ -43,7 +43,7 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
   {
     newest.some((module) => built(module) > 0) && (
       <>
-        <h2 class="section">New: language models and AI agents</h2>
+        <h2 class="section">New: language models, AI agents and their tools</h2>
         <div class="course-list newest">
           {newest.filter((module) => built(module) > 0).map((module) => (
             <a class="card" href={`#${module.dir}`}>
