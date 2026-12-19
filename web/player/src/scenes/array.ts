@@ -67,6 +67,7 @@ interface RangeBar {
 
 const RANGE_COLORS = ['#56B4E9', '#E69F00', '#CC79A7', '#009E73'];
 const WORLD = new THREE.Vector3();
+const WORLD_SCALE = new THREE.Vector3();
 
 export class ArrayView implements SceneView {
   readonly group = new THREE.Group();
@@ -360,6 +361,8 @@ export class ArrayView implements SceneView {
     const lambda = 9 * rate;
     const floorY = this.floorY;
     const worldY = this.group.getWorldPosition(WORLD).y;
+    // The stage may draw this view larger or smaller; the floor's height in the world scales with it.
+    const worldScale = this.group.getWorldScale(WORLD_SCALE).y;
     for (const bar of this.bars.values()) {
       const target = bar.target;
       const travel = target.x - bar.x;
@@ -388,7 +391,7 @@ export class ArrayView implements SceneView {
       bar.mirror.position.set(bar.x, floorY - bar.base - bar.lift - hop - bar.height / 2, swing);
       const uniforms = bar.mirror.material.uniforms;
       uniforms.uColor.value.copy(bar.mesh.material.color);
-      uniforms.uFloor.value = worldY + floorY;
+      uniforms.uFloor.value = worldY + floorY * worldScale;
       uniforms.uOpacity.value = 0.32 * bar.opacity;
 
       bar.value.position.set(bar.x, y + bar.height + 0.42, swing);
