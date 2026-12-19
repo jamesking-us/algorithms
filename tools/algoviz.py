@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 BUILD = ROOT / "build"
-LANGS = ["python", "cpp", "csharp", "java"]
+LANGS = ["python", "cpp", "csharp", "java", "go"]
 TOLERANCE = 1e-9
 
 
@@ -71,6 +71,12 @@ def build(lang: str) -> None:
             "-o", "build/csharp", "--nologo", "-v", "quiet"])
     elif lang == "java":
         sh(["gradle", "-p", "impl/java", "-q", "classes"])
+    elif lang == "go":
+        # topics_gen.go registers every package under impl/go/topics. fmahash=n stops the compiler
+        # fusing x*y + z into one multiply-add (it does on arm64), which would change the digits.
+        sh(["go", "-C", "impl/go", "generate", "./cmd/algoviz-runner"])
+        sh(["go", "-C", "impl/go", "build", "-gcflags=algoviz/...=-d=fmahash=n",
+            "-o", "../../build/go/algoviz-runner", "./cmd/algoviz-runner"])
 
 
 def runner(lang: str) -> list[str]:
@@ -79,6 +85,7 @@ def runner(lang: str) -> list[str]:
         "cpp": ["build/cpp/algoviz-runner"],
         "csharp": ["dotnet", "build/csharp/Algoviz.dll"],
         "java": ["java", "-cp", "impl/java/build/classes/java/main", "algoviz.Runner"],
+        "go": ["build/go/algoviz-runner"],
     }[lang]
 
 

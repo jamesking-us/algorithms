@@ -54,6 +54,16 @@ jobs:
         run: dotnet test impl/csharp/Algoviz.Tests --nologo
       - name: Java tests
         run: gradle -p impl/java test
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: impl/go/go.mod
+      - name: Go tests
+        run: |
+          go -C impl/go generate ./cmd/algoviz-runner
+          test -z "$(gofmt -l impl/go)" || { gofmt -l impl/go; exit 1; }
+          go -C impl/go vet ./...
+          go -C impl/go test ./...
 
       - name: Conformance (all languages match the golden traces)
         run: python tools/algoviz.py check
