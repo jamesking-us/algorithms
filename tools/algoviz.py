@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 BUILD = ROOT / "build"
-LANGS = ["python", "cpp", "csharp", "java", "rust"]
+LANGS = ["python", "cpp", "csharp", "java", "rust", "c"]
 TOLERANCE = 1e-9
 
 
@@ -74,6 +74,9 @@ def build(lang: str) -> None:
     elif lang == "rust":
         sh(["cargo", "build", "--release", "--quiet", "--manifest-path", "impl/rust/Cargo.toml",
             "--target-dir", "build/rust"])
+    elif lang == "c":
+        sh(["cmake", "-S", "impl/c", "-B", "build/c", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release"])
+        sh(["cmake", "--build", "build/c", "--target", "algoviz-runner"])
 
 
 def runner(lang: str) -> list[str]:
@@ -83,6 +86,7 @@ def runner(lang: str) -> list[str]:
         "csharp": ["dotnet", "build/csharp/Algoviz.dll"],
         "java": ["java", "-cp", "impl/java/build/classes/java/main", "algoviz.Runner"],
         "rust": ["build/rust/release/algoviz-runner"],
+        "c": ["build/c/algoviz-runner"],
     }[lang]
 
 
