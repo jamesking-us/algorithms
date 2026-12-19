@@ -18,13 +18,7 @@ struct WordSearch<'a> {
 impl<'a> WordSearch<'a> {
     fn new(rows: &'a [TracedText], word: &'a TracedText, t: &'a Tracer) -> Self {
         let on_path = vec![vec![false; rows[0].size()]; rows.len()];
-        WordSearch {
-            rows,
-            word,
-            t,
-            on_path,
-            path: Vec::new(),
-        }
+        WordSearch { rows, word, t, on_path, path: Vec::new() }
     }
 
     /// Try every cell as the start. Return the cells of the first path that spells the word, or nothing.
@@ -44,8 +38,7 @@ impl<'a> WordSearch<'a> {
         if !self.rows[r].equal(c, self.word, i) {
             return false;
         }
-        self.t
-            .enter("search", &[("row", r.into()), ("col", c.into()), ("i", i.into())]);
+        self.t.enter("search", &[("row", r.into()), ("col", c.into()), ("i", i.into())]);
         self.on_path[r][c] = true; // mark: this cell is in use
         self.path.push((r, c));
         self.rows[r].mark(c, "path");
@@ -89,9 +82,6 @@ pub fn run(input: &Json, t: &Tracer) {
     }
     let word = t.text("word", input["word"].as_str());
     if WordSearch::new(&rows, &word, t).find().is_empty() {
-        t.note(format!(
-            "No path of neighbouring cells spells {}",
-            input["word"].as_str()
-        ));
+        t.note(format!("No path of neighbouring cells spells {}", input["word"].as_str()));
     }
 }

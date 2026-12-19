@@ -50,10 +50,5 @@ fn knapsack(weights: &[i64], values: &[i64], capacity: i64, t: &Tracer) -> Vec<u
 }
 
 pub fn run(input: &Json, t: &Tracer) {
-    knapsack(
-        &input["weights"].as_i64_vec(),
-        &input["values"].as_i64_vec(),
-        input["capacity"].as_i64(),
-        t,
-    );
+    knapsack(&input["weights"].as_i64_vec(), &input["values"].as_i64_vec(), input["capacity"].as_i64(), t);
 }

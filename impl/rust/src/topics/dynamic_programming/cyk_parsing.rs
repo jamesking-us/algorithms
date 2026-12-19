@@ -45,15 +45,7 @@ impl<'a> Parser<'a> {
     fn new(t: &'a Tracer, nonterminals: &'a [String], binary: Vec<Binary>, unary: Vec<Unary>, sentence: &str) -> Self {
         let derives = t.table("derives", nonterminals, &pieces(sentence));
         let words = t.text("sentence", sentence);
-        Parser {
-            t,
-            nonterminals,
-            binary,
-            unary,
-            n: sentence.len(),
-            derives,
-            words,
-        }
+        Parser { t, nonterminals, binary, unary, n: sentence.len(), derives, words }
     }
 
     /// The column of the piece that starts at `start` and is `length` characters long.
@@ -197,20 +189,11 @@ fn cyk(nonterminals: &[String], binary: &Json, unary: &Json, sentence: &str, t: 
             terminal: rule[1].as_str().chars().next().unwrap(),
         });
     }
-    t.note(format!(
-        "Grammar: {}",
-        describe(nonterminals, &binary_rules, &unary_rules)
-    ));
+    t.note(format!("Grammar: {}", describe(nonterminals, &binary_rules, &unary_rules)));
     Parser::new(t, nonterminals, binary_rules, unary_rules, sentence).parse()
 }
 
 pub fn run(input: &Json, t: &Tracer) {
     let nonterminals = input["nonterminals"].as_string_vec();
-    cyk(
-        &nonterminals,
-        &input["binary"],
-        &input["unary"],
-        input["sentence"].as_str(),
-        t,
-    );
+    cyk(&nonterminals, &input["binary"], &input["unary"], input["sentence"].as_str(), t);
 }

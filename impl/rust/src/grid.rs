@@ -122,11 +122,7 @@ impl TracedGrid {
     /// The cell's value, recorded as a read (0 if never set).
     #[track_caller]
     pub fn get(&self, r: impl Int, c: impl Int) -> i64 {
-        self.t.emit(
-            "grid.get",
-            fields!["id" => &self.id, "r" => r.to_i64(), "c" => c.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("grid.get", fields!["id" => &self.id, "r" => r.to_i64(), "c" => c.to_i64()], Location::caller());
         self.v[self.cell(r, c)]
     }
 
@@ -163,11 +159,7 @@ impl TracedGrid {
     /// Read a cell that holds a real number.
     #[track_caller]
     pub fn get_real(&self, r: impl Int, c: impl Int) -> f64 {
-        self.t.emit(
-            "grid.get",
-            fields!["id" => &self.id, "r" => r.to_i64(), "c" => c.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("grid.get", fields!["id" => &self.id, "r" => r.to_i64(), "c" => c.to_i64()], Location::caller());
         self.real[self.cell(r, c)]
     }
 
@@ -245,8 +237,7 @@ impl TracedGrid {
         self.v.resize(cells, 0);
         self.real.resize(cells, 0.0);
         self.rows += 1;
-        self.t
-            .emit("grid.add_row", fields!["id" => &self.id, "label" => label], at);
+        self.t.emit("grid.add_row", fields!["id" => &self.id, "label" => label], at);
         self.rows - 1
     }
 }

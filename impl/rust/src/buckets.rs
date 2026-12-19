@@ -25,11 +25,7 @@ impl TracedBuckets {
             fields.push(("labels", labels));
         }
         t.emit("buckets.new", fields, at);
-        TracedBuckets {
-            t: t.clone(),
-            id: id.to_string(),
-            b: vec![Vec::new(); count],
-        }
+        TracedBuckets { t: t.clone(), id: id.to_string(), b: vec![Vec::new(); count] }
     }
 
     /// The number of buckets.
@@ -45,11 +41,7 @@ impl TracedBuckets {
     /// Record that the bucket is being examined.
     #[track_caller]
     pub fn probe(&self, bucket: impl Int) {
-        self.t.emit(
-            "buckets.probe",
-            fields!["id" => &self.id, "bucket" => bucket.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("buckets.probe", fields!["id" => &self.id, "bucket" => bucket.to_i64()], Location::caller());
     }
 
     /// The key of entry i in the bucket, recorded as a read.
@@ -76,55 +68,27 @@ impl TracedBuckets {
     /// Add an entry with only a key at the end of the bucket.
     #[track_caller]
     pub fn put(&mut self, bucket: impl Int, key: impl Int) {
-        self.add(
-            index(bucket),
-            key.to_i64(),
-            0,
-            Json::Null,
-            Json::Null,
-            Location::caller(),
-        );
+        self.add(index(bucket), key.to_i64(), 0, Json::Null, Json::Null, Location::caller());
     }
 
     /// Add a (key, value) entry at the end of the bucket.
     #[track_caller]
     pub fn put_value(&mut self, bucket: impl Int, key: impl Int, value: impl Int) {
         let value = value.to_i64();
-        self.add(
-            index(bucket),
-            key.to_i64(),
-            value,
-            Json::from(value),
-            Json::Null,
-            Location::caller(),
-        );
+        self.add(index(bucket), key.to_i64(), value, Json::from(value), Json::Null, Location::caller());
     }
 
     /// Add an entry that shows `label` in place of its key.
     #[track_caller]
     pub fn put_labelled(&mut self, bucket: impl Int, key: impl Int, label: &str) {
-        self.add(
-            index(bucket),
-            key.to_i64(),
-            0,
-            Json::Null,
-            Json::from(label),
-            Location::caller(),
-        );
+        self.add(index(bucket), key.to_i64(), 0, Json::Null, Json::from(label), Location::caller());
     }
 
     /// Add a (key, value) entry that shows `label` in place of its key.
     #[track_caller]
     pub fn put_value_labelled(&mut self, bucket: impl Int, key: impl Int, value: impl Int, label: &str) {
         let value = value.to_i64();
-        self.add(
-            index(bucket),
-            key.to_i64(),
-            value,
-            Json::from(value),
-            Json::from(label),
-            Location::caller(),
-        );
+        self.add(index(bucket), key.to_i64(), value, Json::from(value), Json::from(label), Location::caller());
     }
 
     fn add(&mut self, bucket: usize, key: i64, value: i64, shown: Json, label: Json, at: Where) {
@@ -170,10 +134,6 @@ impl TracedBuckets {
     #[track_caller]
     pub fn resize(&mut self, count: impl Int) {
         self.b = vec![Vec::new(); index(count)];
-        self.t.emit(
-            "buckets.resize",
-            fields!["id" => &self.id, "count" => count.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("buckets.resize", fields!["id" => &self.id, "count" => count.to_i64()], Location::caller());
     }
 }

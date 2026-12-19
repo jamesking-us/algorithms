@@ -64,8 +64,8 @@ struct HashRing {
     load: TracedGrid,
     size: usize, // server points on the ring
     owner: Vec<usize>,
-    dot: Vec<usize>,    // dot[i] is the mark on the circle for points[i]
-    taken: Vec<bool>,   // ring positions that hold a server point
+    dot: Vec<usize>,  // dot[i] is the mark on the circle for points[i]
+    taken: Vec<bool>, // ring positions that hold a server point
     joined: Vec<bool>,
     servers: usize,
     keys: Vec<String>, // every key stored, in order of arrival
@@ -184,7 +184,10 @@ impl HashRing {
         let orphans = std::mem::take(&mut self.held[server]);
         self.load.set(0, server, 0);
         if !orphans.is_empty() {
-            self.t.note(format!("{} has left: each of its keys goes on round the ring to the next server point", self.names[server]));
+            self.t.note(format!(
+                "{} has left: each of its keys goes on round the ring to the next server point",
+                self.names[server]
+            ));
         }
         for &k in &orphans {
             let i = self.successor(self.key_position[k]);

@@ -159,21 +159,13 @@ impl TracedPlane {
 
     #[track_caller]
     pub fn remove(&self, point: impl Int) {
-        self.t.emit(
-            "plane.remove",
-            fields!["id" => &self.id, "points" => [point.to_i64()]],
-            Location::caller(),
-        );
+        self.t.emit("plane.remove", fields!["id" => &self.id, "points" => [point.to_i64()]], Location::caller());
     }
 
     /// Remove several points in one step.
     #[track_caller]
     pub fn remove_all<I: Int>(&self, points: &[I]) {
-        self.t.emit(
-            "plane.remove",
-            fields!["id" => &self.id, "points" => ints(points)],
-            Location::caller(),
-        );
+        self.t.emit("plane.remove", fields!["id" => &self.id, "points" => ints(points)], Location::caller());
     }
 
     #[track_caller]
@@ -218,21 +210,13 @@ impl TracedPlane {
     /// Record that the function being optimised was evaluated at the point.
     #[track_caller]
     pub fn probe(&self, point: impl Int) {
-        self.t.emit(
-            "plane.probe",
-            fields!["id" => &self.id, "point" => point.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("plane.probe", fields!["id" => &self.id, "point" => point.to_i64()], Location::caller());
     }
 
     /// Record that two points are being compared, measured or combined.
     #[track_caller]
     pub fn pair(&self, a: impl Int, b: impl Int) {
-        self.t.emit(
-            "plane.pair",
-            fields!["id" => &self.id, "a" => a.to_i64(), "b" => b.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("plane.pair", fields!["id" => &self.id, "a" => a.to_i64(), "b" => b.to_i64()], Location::caller());
     }
 
     /// Draw a named line through the positions, replacing any earlier one of that name. `state`
@@ -307,30 +291,17 @@ impl TracedPlot {
             fields.push(("y_max", Json::from(hi)));
         }
         if !options.steps.is_empty() {
-            if let Some(unknown) = options
-                .steps
-                .iter()
-                .find(|step| !series.iter().any(|name| name == *step))
-            {
+            if let Some(unknown) = options.steps.iter().find(|step| !series.iter().any(|name| name == *step)) {
                 panic!("no series named {unknown:?}");
             }
             let styles: Vec<&str> = series
                 .iter()
-                .map(|name| {
-                    if options.steps.contains(&name.as_str()) {
-                        "step"
-                    } else {
-                        "line"
-                    }
-                })
+                .map(|name| if options.steps.contains(&name.as_str()) { "step" } else { "line" })
                 .collect();
             fields.push(("styles", Json::from(styles)));
         }
         t.emit("plot.new", fields, at);
-        TracedPlot {
-            t: t.clone(),
-            id: id.to_string(),
-        }
+        TracedPlot { t: t.clone(), id: id.to_string() }
     }
 
     /// Add a point to the end of a series.
@@ -347,21 +318,13 @@ impl TracedPlot {
     /// earlier one of that name.
     #[track_caller]
     pub fn reference(&self, name: &str, y: impl Num) {
-        self.t.emit(
-            "plot.reference",
-            fields!["id" => &self.id, "name" => name, "y" => y.to_f64()],
-            Location::caller(),
-        );
+        self.t.emit("plot.reference", fields!["id" => &self.id, "name" => name, "y" => y.to_f64()], Location::caller());
     }
 
     /// Remove the named horizontal line.
     #[track_caller]
     pub fn clear_reference(&self, name: &str) {
-        self.t.emit(
-            "plot.reference",
-            fields!["id" => &self.id, "name" => name, "y" => Json::Null],
-            Location::caller(),
-        );
+        self.t.emit("plot.reference", fields!["id" => &self.id, "name" => name, "y" => Json::Null], Location::caller());
     }
 }
 
@@ -374,15 +337,8 @@ pub struct TracedNet {
 
 impl TracedNet {
     pub(crate) fn new(t: &Tracer, id: &str, layers: Vec<i64>, inputs: Json, outputs: Json, at: Where) -> TracedNet {
-        t.emit(
-            "net.new",
-            fields!["id" => id, "layers" => layers, "inputs" => inputs, "outputs" => outputs],
-            at,
-        );
-        TracedNet {
-            t: t.clone(),
-            id: id.to_string(),
-        }
+        t.emit("net.new", fields!["id" => id, "layers" => layers, "inputs" => inputs, "outputs" => outputs], at);
+        TracedNet { t: t.clone(), id: id.to_string() }
     }
 
     /// Show the weights and biases of the connections into `layer`. `weights[j][i]` is the

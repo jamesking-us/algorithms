@@ -47,12 +47,7 @@ fn partition(starts: &[i64], finishes: &[i64], t: &Tracer) -> Vec<i64> {
         lectures.set(row, TO, finishes[k]);
         let line = (n - row) as f64;
         timetable.add_with(starts[k], line, name(k).as_str(), "dot"); // point number `row`
-        timetable.path(
-            &name(k),
-            &[(starts[k] as f64, line), (finishes[k] as f64, line)],
-            false,
-            None,
-        );
+        timetable.path(&name(k), &[(starts[k] as f64, line), (finishes[k] as f64, line)], false, None);
     }
     let mut rooms = t.priority_queue::<i64>("rooms"); // each room in use, by the time it becomes free
 
@@ -75,12 +70,7 @@ fn partition(starts: &[i64], finishes: &[i64], t: &Tracer) -> Vec<i64> {
         let line = (n as i64 + 1 - room) as f64;
         timetable.move_to(row, start, line);
         timetable.group(row, room - 1);
-        timetable.path(
-            &name(order[row]),
-            &[(start as f64, line), (finish as f64, line)],
-            false,
-            "path",
-        );
+        timetable.path(&name(order[row]), &[(start as f64, line), (finish as f64, line)], false, "path");
     }
     room_of
 }

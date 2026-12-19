@@ -34,11 +34,7 @@ fn set_label(g: &TracedGraph, subset: usize) -> String {
     if count_cities(subset) <= 3 {
         return inside;
     }
-    if outside.is_empty() {
-        "all".to_string()
-    } else {
-        format!("-{outside}")
-    }
+    if outside.is_empty() { "all".to_string() } else { format!("-{outside}") }
 }
 
 /// Return the length of a shortest tour that starts and ends at city 0, and the tour itself.

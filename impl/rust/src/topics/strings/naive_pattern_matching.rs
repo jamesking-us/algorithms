@@ -3,11 +3,7 @@
 use algoviz::prelude::*;
 
 fn joined(positions: &[usize]) -> String {
-    positions
-        .iter()
-        .map(|position| position.to_string())
-        .collect::<Vec<_>>()
-        .join(", ")
+    positions.iter().map(|position| position.to_string()).collect::<Vec<_>>().join(", ")
 }
 
 /// Every position of the text at which the pattern occurs.

@@ -36,9 +36,7 @@ fn deal(a: &mut TracedArray, piles: &mut TracedBuckets, t: &Tracer) -> usize {
     a.pointer("next", -1);
     if count > 0 {
         // Following "the top to the left" back from the last pile spells out an increasing subsequence.
-        t.note(format!(
-            "Piles: {count}, the length of the longest increasing subsequence; one is marked"
-        ));
+        t.note(format!("Piles: {count}, the length of the longest increasing subsequence; one is marked"));
         let mut i = top_from[count - 1];
         while i >= 0 {
             a.mark(i, "path");

@@ -3,11 +3,7 @@
 use algoviz::prelude::*;
 
 fn joined(positions: &[i64]) -> String {
-    positions
-        .iter()
-        .map(|position| position.to_string())
-        .collect::<Vec<_>>()
-        .join(", ")
+    positions.iter().map(|position| position.to_string()).collect::<Vec<_>>().join(", ")
 }
 
 /// The characters of the pattern, each once, in order of first appearance.

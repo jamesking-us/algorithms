@@ -38,11 +38,7 @@ fn build_tree(symbols: &[u8], frequencies: &[i64], forest: &mut TracedNodes, t: 
 fn assign_codes(forest: &TracedNodes, node: Node, code: &str, codes: &mut BTreeMap<u8, String>, symbols: &[u8]) {
     let Some(left) = forest.left(node) else {
         // a leaf: the path that led here is its symbol's code
-        let word = if code.is_empty() {
-            "0".to_string()
-        } else {
-            code.to_string()
-        }; // a lone symbol still needs one bit
+        let word = if code.is_empty() { "0".to_string() } else { code.to_string() }; // a lone symbol still needs one bit
         codes.insert(symbols[node.id()], word.clone());
         forest.note(node, &word);
         forest.mark(node, "done");
@@ -86,10 +82,5 @@ fn huffman(symbols: &[u8], frequencies: &[i64], message: &str, t: &Tracer) -> (B
 }
 
 pub fn run(input: &Json, t: &Tracer) {
-    huffman(
-        input["symbols"].as_str().as_bytes(),
-        &input["frequencies"].as_i64_vec(),
-        input["message"].as_str(),
-        t,
-    );
+    huffman(input["symbols"].as_str().as_bytes(), &input["frequencies"].as_i64_vec(), input["message"].as_str(), t);
 }

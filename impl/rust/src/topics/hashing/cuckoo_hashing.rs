@@ -14,7 +14,11 @@ struct CuckooHashSet {
 
 impl CuckooHashSet {
     fn new(t: &Tracer, buckets: usize) -> CuckooHashSet {
-        CuckooHashSet { t: t.clone(), tables: [t.buckets("first table", buckets), t.buckets("second table", buckets)], count: 0 }
+        CuckooHashSet {
+            t: t.clone(),
+            tables: [t.buckets("first table", buckets), t.buckets("second table", buckets)],
+            count: 0,
+        }
     }
 
     /// The number of buckets in each table.

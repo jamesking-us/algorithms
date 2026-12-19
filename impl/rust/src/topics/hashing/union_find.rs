@@ -14,8 +14,14 @@ struct UnionFind {
 impl UnionFind {
     /// Elements 0..count-1, each alone in its own set. The flags switch the optimisations.
     fn new(t: &Tracer, count: usize, by_size: bool, compress: bool) -> UnionFind {
-        let mut sets =
-            UnionFind { t: t.clone(), nodes: t.nodes("sets", "tree"), by_size, compress, elements: Vec::new(), sizes: Vec::new() };
+        let mut sets = UnionFind {
+            t: t.clone(),
+            nodes: t.nodes("sets", "tree"),
+            by_size,
+            compress,
+            elements: Vec::new(),
+            sizes: Vec::new(),
+        };
         for x in 0..count {
             let node = sets.nodes.create(x);
             sets.elements.push(node);

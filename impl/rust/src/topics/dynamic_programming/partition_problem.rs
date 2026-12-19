@@ -11,9 +11,7 @@ fn partition(values: &TracedArray, first: &mut TracedList<i64>, second: &mut Tra
     }
     t.set("total", total);
     if total.rem_euclid(2) == 1 {
-        t.note(format!(
-            "The total {total} is odd: no two groups of whole numbers can have equal sums"
-        ));
+        t.note(format!("The total {total} is odd: no two groups of whole numbers can have equal sums"));
         return false;
     }
     let half = total.div_euclid(2);

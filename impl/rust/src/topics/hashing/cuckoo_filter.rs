@@ -43,7 +43,14 @@ struct CuckooFilter {
 
 impl CuckooFilter {
     fn new(t: &Tracer, buckets: usize, slots: usize, seed: u64) -> CuckooFilter {
-        CuckooFilter { t: t.clone(), slots, prng: Prng::new(seed), table: t.buckets("filter", buckets), stash: 0, stash_bucket: 0 }
+        CuckooFilter {
+            t: t.clone(),
+            slots,
+            prng: Prng::new(seed),
+            table: t.buckets("filter", buckets),
+            stash: 0,
+            stash_bucket: 0,
+        }
     }
 
     fn fingerprint(&self, word: &str) -> i64 {
@@ -95,7 +102,8 @@ impl CuckooFilter {
                 return true;
             }
         }
-        self.t.note(format!("{MAX_KICKS} fingerprints moved and {fingerprint} still has no room: keep it in the stash"));
+        self.t
+            .note(format!("{MAX_KICKS} fingerprints moved and {fingerprint} still has no room: keep it in the stash"));
         self.stash = fingerprint;
         self.stash_bucket = bucket;
         self.t.set("stash", format!("{fingerprint} (bucket {bucket})"));
@@ -116,10 +124,8 @@ impl CuckooFilter {
             self.t.note(format!("{word}: probably added, because fingerprint {} is in the stash", at.fingerprint));
             return true;
         }
-        self.t.note(format!(
-            "{word}: definitely not added, because neither bucket holds fingerprint {}",
-            at.fingerprint
-        ));
+        self.t
+            .note(format!("{word}: definitely not added, because neither bucket holds fingerprint {}", at.fingerprint));
         false
     }
 

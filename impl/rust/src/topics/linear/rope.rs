@@ -256,7 +256,9 @@ pub fn run(input: &Json, t: &Tracer) {
         } else if name == "insert" {
             let i = operation[1].as_i64();
             let piece = operation[2].as_str();
-            t.note(format!("Insert \"{piece}\" before character {i}: split there, then join on the piece and the rest"));
+            t.note(format!(
+                "Insert \"{piece}\" before character {i}: split there, then join on the piece and the rest"
+            ));
             rope.insert(i, piece);
             t.set("text", rope.to_text());
         } else if name == "delete" {

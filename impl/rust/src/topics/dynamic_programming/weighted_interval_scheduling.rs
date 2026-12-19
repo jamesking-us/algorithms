@@ -16,12 +16,7 @@ fn name(k: usize) -> String {
 /// Draw the job in table row `row` as a bar from its start to its finish, row 1 at the top.
 fn draw(timeline: &TracedPlane, order: &[usize], row: usize, n: usize, start: i64, finish: i64, state: Option<&str>) {
     let y = (n + 1 - row) as f64;
-    timeline.path(
-        &name(order[row - 1]),
-        &[(start as f64, y), (finish as f64, y)],
-        false,
-        state,
-    );
+    timeline.path(&name(order[row - 1]), &[(start as f64, y), (finish as f64, y)], false, state);
 }
 
 /// Return the indices of a set of jobs of greatest total value of which no two overlap.
@@ -61,12 +56,7 @@ fn schedule(starts: &[i64], finishes: &[i64], values: &[i64], t: &Tracer) -> Vec
     for j in 1..=n {
         let start = jobs.get(j, FROM);
         draw(&timeline, &order, j, n, start, jobs.value(j, TO), Some("active"));
-        timeline.path(
-            "start",
-            &[(start as f64, 0.0), (start as f64, (n + 1) as f64)],
-            false,
-            "pivot",
-        );
+        timeline.path("start", &[(start as f64, 0.0), (start as f64, (n + 1) as f64)], false, "pivot");
         // p(j): the last row whose job is over by the time job j starts. The "to" column is sorted.
         let mut p = 0;
         let mut lo: i64 = 1;
@@ -98,40 +88,16 @@ fn schedule(starts: &[i64], finishes: &[i64], values: &[i64], t: &Tracer) -> Vec
         if jobs.value(j, VALUE) + jobs.value(p, BEST) >= jobs.value(j - 1, BEST) {
             chosen.push(order[j - 1]);
             jobs.mark(j, BEST, "path");
-            draw(
-                &timeline,
-                &order,
-                j,
-                n,
-                jobs.value(j, FROM),
-                jobs.value(j, TO),
-                Some("path"),
-            );
+            draw(&timeline, &order, j, n, jobs.value(j, FROM), jobs.value(j, TO), Some("path"));
             for k in (p + 1..j).rev() {
                 // rows p+1..j-1 all overlap job j
                 jobs.mark(k, BEST, "rejected");
-                draw(
-                    &timeline,
-                    &order,
-                    k,
-                    n,
-                    jobs.value(k, FROM),
-                    jobs.value(k, TO),
-                    Some("rejected"),
-                );
+                draw(&timeline, &order, k, n, jobs.value(k, FROM), jobs.value(k, TO), Some("rejected"));
             }
             j = p;
         } else {
             jobs.mark(j, BEST, "rejected");
-            draw(
-                &timeline,
-                &order,
-                j,
-                n,
-                jobs.value(j, FROM),
-                jobs.value(j, TO),
-                Some("rejected"),
-            );
+            draw(&timeline, &order, j, n, jobs.value(j, FROM), jobs.value(j, TO), Some("rejected"));
             j -= 1;
         }
     }
@@ -140,10 +106,5 @@ fn schedule(starts: &[i64], finishes: &[i64], values: &[i64], t: &Tracer) -> Vec
 }
 
 pub fn run(input: &Json, t: &Tracer) {
-    schedule(
-        &input["starts"].as_i64_vec(),
-        &input["finishes"].as_i64_vec(),
-        &input["values"].as_i64_vec(),
-        t,
-    );
+    schedule(&input["starts"].as_i64_vec(), &input["finishes"].as_i64_vec(), &input["values"].as_i64_vec(), t);
 }

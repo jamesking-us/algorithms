@@ -71,8 +71,11 @@ struct SimHash {
 
 impl SimHash {
     fn new(t: &Tracer, documents: &[String], bits: i64) -> SimHash {
-        let texts: Vec<TracedText> =
-            documents.iter().enumerate().map(|(d, document)| t.text(&format!("document {}", name_of(d)), document.as_str())).collect();
+        let texts: Vec<TracedText> = documents
+            .iter()
+            .enumerate()
+            .map(|(d, document)| t.text(&format!("document {}", name_of(d)), document.as_str()))
+            .collect();
         let mut rows: Vec<String> = Vec::new();
         for d in 0..documents.len() {
             rows.push(format!("{} totals", name_of(d)));

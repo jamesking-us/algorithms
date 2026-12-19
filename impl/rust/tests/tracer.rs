@@ -94,12 +94,7 @@ fn fmath_matches_the_shared_vectors_bit_for_bit() {
         assert!(!functions[name].is_empty(), "no vectors for {name}");
         for entry in functions[name].as_array() {
             let (x, expected) = (entry[0].as_f64(), entry[1].as_f64());
-            assert_eq!(
-                f(x).to_bits(),
-                expected.to_bits(),
-                "{name}({x:?}) = {:?}, expected {expected:?}",
-                f(x)
-            );
+            assert_eq!(f(x).to_bits(), expected.to_bits(), "{name}({x:?}) = {:?}, expected {expected:?}", f(x));
         }
     }
 }
@@ -137,10 +132,7 @@ fn numbers_and_strings_are_written_as_json() {
         (Json::from(1e-7), "1e-7"),
         (Json::from(1e300), "1e300"),
         (Json::from(f64::MIN_POSITIVE), "2.2250738585072014e-308"),
-        (
-            Json::from("tab\there \"q\" \\ \u{1} ∞"),
-            r#""tab\there \"q\" \\ \u0001 ∞""#,
-        ),
+        (Json::from("tab\there \"q\" \\ \u{1} ∞"), r#""tab\there \"q\" \\ \u0001 ∞""#),
         (Json::from(vec![Some(1), None]), "[1,null]"),
     ];
     for (value, text) in cases {
@@ -295,21 +287,7 @@ fn record_extensions(t: &Tracer) {
     g.add_edge(a, c);
     g.remove_edge(a, b);
     assert_eq!(g.size(), 3);
-    assert_eq!(
-        g.edges(),
-        &[
-            Edge {
-                u: 1,
-                v: 2,
-                weight: 2.5
-            },
-            Edge {
-                u: 0,
-                v: 2,
-                weight: 1.0
-            }
-        ]
-    );
+    assert_eq!(g.edges(), &[Edge { u: 1, v: 2, weight: 2.5 }, Edge { u: 0, v: 2, weight: 1.0 }]);
     let next: Vec<usize> = g.neighbors(a).collect();
     assert_eq!(next, [2]);
 
@@ -318,20 +296,13 @@ fn record_extensions(t: &Tracer) {
     h.remove_edge(1, 0);
     assert!(h.edges().is_empty());
 
-    let options = PlotOptions {
-        log_y: true,
-        y_range: Some((1.0, 1000.0)),
-        steps: &["queue"],
-    };
+    let options = PlotOptions { log_y: true, y_range: Some((1.0, 1000.0)), steps: &["queue"] };
     let chart = t.plot_with("chart", &["cost", "queue"], "step", "size", &options);
     chart.add("queue", 1, 4);
     chart.reference("budget", 250.5);
     chart.clear_reference("budget");
 
-    let plane = t.plane(
-        "region",
-        &Json::parse(r#"{"x_min":0,"x_max":1,"y_min":0,"y_max":1}"#).unwrap(),
-    );
+    let plane = t.plane("region", &Json::parse(r#"{"x_min":0,"x_max":1,"y_min":0,"y_max":1}"#).unwrap());
     plane.set_field_scaled(2, 2, |x, y| x + y, false, 0, 4);
     plane.path_fill("box", &[(0.25, 0.25), (0.75, 0.25), (0.75, 0.75)], false, "tree", true);
 

@@ -13,8 +13,14 @@ struct CircularBuffer {
 
 impl CircularBuffer {
     fn new(t: &Tracer, capacity: usize) -> CircularBuffer {
-        let buffer =
-            CircularBuffer { t: t.clone(), capacity, items: t.array("items", vec![0; capacity]), head: 0, tail: 0, count: 0 };
+        let buffer = CircularBuffer {
+            t: t.clone(),
+            capacity,
+            items: t.array("items", vec![0; capacity]),
+            head: 0,
+            tail: 0,
+            count: 0,
+        };
         buffer.items.pointer("head", buffer.head);
         buffer.items.pointer("tail", buffer.tail);
         buffer.t.set("count", buffer.count);

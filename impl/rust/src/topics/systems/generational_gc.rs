@@ -86,7 +86,10 @@ impl Heap {
 
     fn allocate(&mut self, name: &str) {
         if self.nursery.len() == self.size {
-            self.explain("full", &format!("The nursery is full: a minor collection runs before {name} can be allocated"));
+            self.explain(
+                "full",
+                &format!("The nursery is full: a minor collection runs before {name} can be allocated"),
+            );
             self.minor();
         }
         let node = self.graph.add_node(name);
@@ -112,7 +115,9 @@ impl Heap {
             if !self.barrier {
                 self.explain(
                     "no barrier",
-                    &format!("{from} is old and {to} young, but there is no write barrier: nothing records this pointer"),
+                    &format!(
+                        "{from} is old and {to} young, but there is no write barrier: nothing records this pointer"
+                    ),
                 );
             } else if !self.recorded.contains(&source) {
                 self.recorded.push(source);

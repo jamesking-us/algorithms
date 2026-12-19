@@ -109,7 +109,8 @@ impl ExtendibleHashTable {
         let old = 1i64 << self.depth;
         let targets: Vec<i64> = (0..old).map(|slot| self.directory.peek_key(slot, 0)).collect();
         self.depth += 1;
-        self.t.note(format!("The page's local depth equals the global depth: double the directory to {} slots", 2 * old));
+        self.t
+            .note(format!("The page's local depth equals the global depth: double the directory to {} slots", 2 * old));
         self.directory.resize(2 * old);
         for slot in 0..2 * old {
             let page = targets[(slot % old) as usize];

@@ -26,15 +26,7 @@ impl OptimalSearchTree {
         let roots = t.table("root", &labels(&keys), &labels(&keys)); // the key at the root of that tree
         let root = vec![vec![0; keys.len()]; keys.len()]; // the same root, as a position among the keys
         let tree = t.nodes("tree", "tree");
-        OptimalSearchTree {
-            keys,
-            frequencies,
-            t: t.clone(),
-            cost,
-            roots,
-            root,
-            tree,
-        }
+        OptimalSearchTree { keys, frequencies, t: t.clone(), cost, roots, root, tree }
     }
 
     /// Fill both tables, shortest ranges first, and return the cost of the best tree for all the keys.

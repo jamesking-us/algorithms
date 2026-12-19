@@ -108,12 +108,7 @@ fn draw(table: &TracedGrid, names: &[String], stack: &[usize], t: &Tracer) {
         let half = table.value(k, WIDTH) as f64 / 2.0;
         let top = floor + table.value(k, HEIGHT);
         let (bottom, upper) = (floor as f64, top as f64);
-        plane.path(
-            &names[k],
-            &[(-half, bottom), (half, bottom), (half, upper), (-half, upper)],
-            true,
-            "path",
-        );
+        plane.path(&names[k], &[(-half, bottom), (half, bottom), (half, upper), (-half, upper)], true, "path");
         floor = top;
     }
 }
@@ -124,12 +119,7 @@ pub fn run(input: &Json, t: &Tracer) {
     let mut names_json = Vec::new();
     let mut names = Vec::new();
     for r in &found {
-        values.push(Json::Array(vec![
-            Json::from(r.height),
-            Json::from(r.width),
-            Json::from(r.depth),
-            Json::Null,
-        ]));
+        values.push(Json::Array(vec![Json::from(r.height), Json::from(r.width), Json::from(r.depth), Json::Null]));
         names_json.push(Json::from(r.name.as_str()));
         names.push(r.name.clone());
     }
@@ -138,10 +128,7 @@ pub fn run(input: &Json, t: &Tracer) {
         &Json::object(vec![
             ("values", Json::Array(values)),
             ("row_labels", Json::Array(names_json)),
-            (
-                "col_labels",
-                Json::from(vec!["height", "width", "depth", "tallest stack"]),
-            ),
+            ("col_labels", Json::from(vec!["height", "width", "depth", "tallest stack"])),
         ]),
     );
     let stack = box_stacking(&mut table, t);

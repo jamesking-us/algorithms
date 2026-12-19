@@ -3,11 +3,7 @@
 use algoviz::prelude::*;
 
 fn joined(positions: &[i64]) -> String {
-    positions
-        .iter()
-        .map(|position| position.to_string())
-        .collect::<Vec<_>>()
-        .join(", ")
+    positions.iter().map(|position| position.to_string()).collect::<Vec<_>>().join(", ")
 }
 
 /// One column label per character.

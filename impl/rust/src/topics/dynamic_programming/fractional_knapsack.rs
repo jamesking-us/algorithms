@@ -62,10 +62,5 @@ fn fractional_knapsack(weights: &[i64], values: &[i64], capacity: i64, t: &Trace
 }
 
 pub fn run(input: &Json, t: &Tracer) {
-    fractional_knapsack(
-        &input["weights"].as_i64_vec(),
-        &input["values"].as_i64_vec(),
-        input["capacity"].as_i64(),
-        t,
-    );
+    fractional_knapsack(&input["weights"].as_i64_vec(), &input["values"].as_i64_vec(), input["capacity"].as_i64(), t);
 }

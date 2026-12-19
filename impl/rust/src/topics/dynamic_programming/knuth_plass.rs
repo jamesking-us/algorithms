@@ -150,12 +150,7 @@ fn page(t: &Tracer, id: &str, room: i64, lines: usize) -> TracedPlane {
         ]),
     );
     let margin = room as f64;
-    plane.path(
-        "margin",
-        &[(margin, 0.6), (margin, 0.4 - lines as f64)],
-        false,
-        "target",
-    );
+    plane.path("margin", &[(margin, 0.6), (margin, 0.4 - lines as f64)], false, "target");
     plane
 }
 

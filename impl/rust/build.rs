@@ -10,9 +10,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 fn main() {
-    let root = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap())
-        .join("src")
-        .join("topics");
+    let root = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap()).join("src").join("topics");
     // A directory here makes Cargo rerun this script when any file under it changes or appears.
     println!("cargo:rerun-if-changed=src/topics");
 
@@ -67,10 +65,7 @@ fn sorted_entries(dir: &Path) -> Vec<PathBuf> {
 }
 
 fn file_stem(path: &Path) -> String {
-    path.file_stem()
-        .and_then(|s| s.to_str())
-        .expect("a topic file name is not UTF-8")
-        .to_string()
+    path.file_stem().and_then(|s| s.to_str()).expect("a topic file name is not UTF-8").to_string()
 }
 
 /// The module name for a file name. Topic ids are lowercase words joined by hyphens, so file
@@ -79,9 +74,7 @@ fn file_stem(path: &Path) -> String {
 /// identifier (`r#match`).
 fn identifier(name: &str) -> String {
     let ok = name.starts_with(|c: char| c.is_ascii_lowercase())
-        && name
-            .chars()
-            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+        && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
     if !ok || matches!(name, "self" | "super" | "crate") {
         panic!("src/topics: {name:?} is not a topic name: use lowercase letters, digits and underscores");
     }
@@ -91,9 +84,5 @@ fn identifier(name: &str) -> String {
         "move", "mut", "override", "priv", "pub", "ref", "return", "static", "struct", "trait", "true", "try", "type",
         "typeof", "unsafe", "unsized", "use", "virtual", "where", "while", "yield",
     ];
-    if KEYWORDS.contains(&name) {
-        format!("r#{name}")
-    } else {
-        name.to_string()
-    }
+    if KEYWORDS.contains(&name) { format!("r#{name}") } else { name.to_string() }
 }

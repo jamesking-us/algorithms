@@ -24,11 +24,7 @@ pub struct TracedQueue<T: Int = i64> {
 impl<T: Int> TracedQueue<T> {
     pub(crate) fn new(t: &Tracer, id: &str, of: Option<&str>, at: Where) -> Self {
         seq_new(t, id, "queue", of, at);
-        TracedQueue {
-            t: t.clone(),
-            id: id.to_string(),
-            items: VecDeque::new(),
-        }
+        TracedQueue { t: t.clone(), id: id.to_string(), items: VecDeque::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -48,19 +44,14 @@ impl<T: Int> TracedQueue<T> {
     #[track_caller]
     pub fn push(&mut self, value: T) {
         self.items.push_back(value);
-        self.t.emit(
-            "seq.push_back",
-            fields!["id" => &self.id, "value" => value.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("seq.push_back", fields!["id" => &self.id, "value" => value.to_i64()], Location::caller());
     }
 
     /// Take from the front.
     #[track_caller]
     pub fn pop(&mut self) -> T {
         let value = self.items.pop_front().expect("the queue is empty");
-        self.t
-            .emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
+        self.t.emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
         value
     }
 }
@@ -75,11 +66,7 @@ pub struct TracedStack<T: Int = i64> {
 impl<T: Int> TracedStack<T> {
     pub(crate) fn new(t: &Tracer, id: &str, of: Option<&str>, at: Where) -> Self {
         seq_new(t, id, "stack", of, at);
-        TracedStack {
-            t: t.clone(),
-            id: id.to_string(),
-            items: Vec::new(),
-        }
+        TracedStack { t: t.clone(), id: id.to_string(), items: Vec::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -98,18 +85,13 @@ impl<T: Int> TracedStack<T> {
     #[track_caller]
     pub fn push(&mut self, value: T) {
         self.items.push(value);
-        self.t.emit(
-            "seq.push_back",
-            fields!["id" => &self.id, "value" => value.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("seq.push_back", fields!["id" => &self.id, "value" => value.to_i64()], Location::caller());
     }
 
     #[track_caller]
     pub fn pop(&mut self) -> T {
         let value = self.items.pop().expect("the stack is empty");
-        self.t
-            .emit("seq.pop_back", fields!["id" => &self.id], Location::caller());
+        self.t.emit("seq.pop_back", fields!["id" => &self.id], Location::caller());
         value
     }
 }
@@ -124,11 +106,7 @@ pub struct TracedList<T: Int = i64> {
 impl<T: Int> TracedList<T> {
     pub(crate) fn new(t: &Tracer, id: &str, of: Option<&str>, at: Where) -> Self {
         seq_new(t, id, "list", of, at);
-        TracedList {
-            t: t.clone(),
-            id: id.to_string(),
-            items: Vec::new(),
-        }
+        TracedList { t: t.clone(), id: id.to_string(), items: Vec::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -152,11 +130,7 @@ impl<T: Int> TracedList<T> {
     #[track_caller]
     pub fn append(&mut self, value: T) {
         self.items.push(value);
-        self.t.emit(
-            "seq.push_back",
-            fields!["id" => &self.id, "value" => value.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("seq.push_back", fields!["id" => &self.id, "value" => value.to_i64()], Location::caller());
     }
 }
 
@@ -171,11 +145,7 @@ pub struct TracedPriorityQueue<T: Int = i64> {
 impl<T: Int> TracedPriorityQueue<T> {
     pub(crate) fn new(t: &Tracer, id: &str, of: Option<&str>, at: Where) -> Self {
         seq_new(t, id, "priority", of, at);
-        TracedPriorityQueue {
-            t: t.clone(),
-            id: id.to_string(),
-            items: Vec::new(),
-        }
+        TracedPriorityQueue { t: t.clone(), id: id.to_string(), items: Vec::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -200,11 +170,7 @@ impl<T: Int> TracedPriorityQueue<T> {
     pub fn push(&mut self, value: T, priority: impl Num) {
         let priority = priority.to_f64();
         let v = value.to_i64();
-        let i = self
-            .items
-            .iter()
-            .take_while(|(p, x)| *p < priority || (*p == priority && x.to_i64() <= v))
-            .count();
+        let i = self.items.iter().take_while(|(p, x)| *p < priority || (*p == priority && x.to_i64() <= v)).count();
         self.items.insert(i, (priority, value));
         self.t.emit(
             "seq.insert",
@@ -219,8 +185,7 @@ impl<T: Int> TracedPriorityQueue<T> {
             panic!("the priority queue is empty");
         }
         let (_, value) = self.items.remove(0);
-        self.t
-            .emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
+        self.t.emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
         value
     }
 }
@@ -235,11 +200,7 @@ pub struct TracedSymbolStack {
 impl TracedSymbolStack {
     pub(crate) fn new(t: &Tracer, id: &str, at: Where) -> Self {
         seq_new(t, id, "stack", None, at);
-        TracedSymbolStack {
-            t: t.clone(),
-            id: id.to_string(),
-            items: Vec::new(),
-        }
+        TracedSymbolStack { t: t.clone(), id: id.to_string(), items: Vec::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -257,18 +218,13 @@ impl TracedSymbolStack {
     #[track_caller]
     pub fn push(&mut self, value: &str) {
         self.items.push(value.to_string());
-        self.t.emit(
-            "seq.push_back",
-            fields!["id" => &self.id, "value" => value],
-            Location::caller(),
-        );
+        self.t.emit("seq.push_back", fields!["id" => &self.id, "value" => value], Location::caller());
     }
 
     #[track_caller]
     pub fn pop(&mut self) -> String {
         let value = self.items.pop().expect("the stack is empty");
-        self.t
-            .emit("seq.pop_back", fields!["id" => &self.id], Location::caller());
+        self.t.emit("seq.pop_back", fields!["id" => &self.id], Location::caller());
         value
     }
 }
@@ -283,11 +239,7 @@ pub struct TracedSymbolQueue {
 impl TracedSymbolQueue {
     pub(crate) fn new(t: &Tracer, id: &str, at: Where) -> Self {
         seq_new(t, id, "queue", None, at);
-        TracedSymbolQueue {
-            t: t.clone(),
-            id: id.to_string(),
-            items: VecDeque::new(),
-        }
+        TracedSymbolQueue { t: t.clone(), id: id.to_string(), items: VecDeque::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -305,18 +257,13 @@ impl TracedSymbolQueue {
     #[track_caller]
     pub fn push(&mut self, value: &str) {
         self.items.push_back(value.to_string());
-        self.t.emit(
-            "seq.push_back",
-            fields!["id" => &self.id, "value" => value],
-            Location::caller(),
-        );
+        self.t.emit("seq.push_back", fields!["id" => &self.id, "value" => value], Location::caller());
     }
 
     #[track_caller]
     pub fn pop(&mut self) -> String {
         let value = self.items.pop_front().expect("the queue is empty");
-        self.t
-            .emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
+        self.t.emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
         value
     }
 }
@@ -331,11 +278,7 @@ pub struct TracedSymbolList {
 impl TracedSymbolList {
     pub(crate) fn new(t: &Tracer, id: &str, at: Where) -> Self {
         seq_new(t, id, "list", None, at);
-        TracedSymbolList {
-            t: t.clone(),
-            id: id.to_string(),
-            items: Vec::new(),
-        }
+        TracedSymbolList { t: t.clone(), id: id.to_string(), items: Vec::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -357,11 +300,7 @@ impl TracedSymbolList {
     #[track_caller]
     pub fn append(&mut self, value: &str) {
         self.items.push(value.to_string());
-        self.t.emit(
-            "seq.push_back",
-            fields!["id" => &self.id, "value" => value],
-            Location::caller(),
-        );
+        self.t.emit("seq.push_back", fields!["id" => &self.id, "value" => value], Location::caller());
     }
 }
 
@@ -376,11 +315,7 @@ pub struct TracedSymbolPriorityQueue {
 impl TracedSymbolPriorityQueue {
     pub(crate) fn new(t: &Tracer, id: &str, at: Where) -> Self {
         seq_new(t, id, "priority", None, at);
-        TracedSymbolPriorityQueue {
-            t: t.clone(),
-            id: id.to_string(),
-            items: Vec::new(),
-        }
+        TracedSymbolPriorityQueue { t: t.clone(), id: id.to_string(), items: Vec::new() }
     }
 
     pub fn size(&self) -> usize {
@@ -402,11 +337,7 @@ impl TracedSymbolPriorityQueue {
     #[track_caller]
     pub fn push(&mut self, value: &str, priority: impl Num) {
         let priority = priority.to_f64();
-        let i = self
-            .items
-            .iter()
-            .take_while(|(p, x)| *p < priority || (*p == priority && x.as_str() <= value))
-            .count();
+        let i = self.items.iter().take_while(|(p, x)| *p < priority || (*p == priority && x.as_str() <= value)).count();
         self.items.insert(i, (priority, value.to_string()));
         self.t.emit(
             "seq.insert",
@@ -421,8 +352,7 @@ impl TracedSymbolPriorityQueue {
             panic!("the priority queue is empty");
         }
         let (_, value) = self.items.remove(0);
-        self.t
-            .emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
+        self.t.emit("seq.pop_front", fields!["id" => &self.id], Location::caller());
         value
     }
 }

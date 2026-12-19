@@ -66,9 +66,8 @@ impl Network {
         let output_error = out - target;
         view.error(2, &[output_error]);
         // Each hidden neuron is blamed in proportion to its weight, scaled by the slope of tanh.
-        let hidden_errors: Vec<f64> = (0..hidden.len())
-            .map(|j| output_error * self.output_weights[j] * (1.0 - hidden[j] * hidden[j]))
-            .collect();
+        let hidden_errors: Vec<f64> =
+            (0..hidden.len()).map(|j| output_error * self.output_weights[j] * (1.0 - hidden[j] * hidden[j])).collect();
         view.error(1, &hidden_errors);
 
         // Update: move every weight against its share of the error.

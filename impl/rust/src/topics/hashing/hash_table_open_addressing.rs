@@ -22,7 +22,13 @@ struct LinearProbingHashSet {
 
 impl LinearProbingHashSet {
     fn new(t: &Tracer, buckets: usize) -> LinearProbingHashSet {
-        LinearProbingHashSet { t: t.clone(), table: t.buckets("table", buckets), tombstone: vec![false; buckets], count: 0, used: 0 }
+        LinearProbingHashSet {
+            t: t.clone(),
+            table: t.buckets("table", buckets),
+            tombstone: vec![false; buckets],
+            count: 0,
+            used: 0,
+        }
     }
 
     /// The hash function: the bucket a key is tried in first, its home.
@@ -68,7 +74,10 @@ impl LinearProbingHashSet {
 
     /// Every key, bucket by bucket, untraced.
     fn to_vec(&self) -> Vec<i64> {
-        (0..self.table.count()).filter(|&bucket| self.table.size(bucket) == 1).map(|bucket| self.table.peek_key(bucket, 0)).collect()
+        (0..self.table.count())
+            .filter(|&bucket| self.table.size(bucket) == 1)
+            .map(|bucket| self.table.peek_key(bucket, 0))
+            .collect()
     }
 
     /// Probe bucket after bucket from the key's home. A new key goes in the first tombstone

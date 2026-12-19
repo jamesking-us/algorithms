@@ -5,11 +5,7 @@ use algoviz::prelude::*;
 const SEPARATOR: char = '$'; // must occur in neither the pattern nor the text
 
 fn joined(positions: &[usize]) -> String {
-    positions
-        .iter()
-        .map(|position| position.to_string())
-        .collect::<Vec<_>>()
-        .join(", ")
+    positions.iter().map(|position| position.to_string()).collect::<Vec<_>>().join(", ")
 }
 
 /// One column label per character.

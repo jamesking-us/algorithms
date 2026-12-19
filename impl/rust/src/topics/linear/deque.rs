@@ -13,7 +13,8 @@ struct Deque {
 
 impl Deque {
     fn new(t: &Tracer, capacity: usize) -> Deque {
-        let deque = Deque { t: t.clone(), capacity, items: t.array("items", vec![0; capacity]), front: 0, back: 0, count: 0 };
+        let deque =
+            Deque { t: t.clone(), capacity, items: t.array("items", vec![0; capacity]), front: 0, back: 0, count: 0 };
         deque.items.pointer("front", deque.front);
         deque.items.pointer("back", deque.back);
         deque.t.set("count", deque.count);

@@ -6,11 +6,7 @@ const BASE: i64 = 256; // a string is read as a number with one base-256 digit p
 const MODULUS: i64 = 101; // a small prime: the hashes stay readable, and now and then two strings share one
 
 fn joined(positions: &[usize]) -> String {
-    positions
-        .iter()
-        .map(|position| position.to_string())
-        .collect::<Vec<_>>()
-        .join(", ")
+    positions.iter().map(|position| position.to_string()).collect::<Vec<_>>().join(", ")
 }
 
 /// The first `length` characters, read as a number in base BASE, modulo MODULUS.

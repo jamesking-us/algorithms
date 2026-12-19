@@ -17,7 +17,14 @@ struct OrderedSet {
 
 impl OrderedSet {
     fn new(t: &Tracer) -> OrderedSet {
-        OrderedSet { t: t.clone(), nodes: t.nodes("tree", "tree"), root: None, count: 0, shown: Vec::new(), best_shown: false }
+        OrderedSet {
+            t: t.clone(),
+            nodes: t.nodes("tree", "tree"),
+            root: None,
+            count: 0,
+            shown: Vec::new(),
+            best_shown: false,
+        }
     }
 
     /// Add a key. Returns false if it was already there.

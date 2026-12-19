@@ -19,7 +19,8 @@ struct LinearHashTable {
 
 impl LinearHashTable {
     fn new(t: &Tracer, initial: i64, capacity: usize, room: usize) -> LinearHashTable {
-        let table = LinearHashTable { t: t.clone(), initial, capacity, level: 0, split: 0, table: t.buckets("table", room) };
+        let table =
+            LinearHashTable { t: t.clone(), initial, capacity, level: 0, split: 0, table: t.buckets("table", room) };
         t.legend("pivot", "Next to split");
         table.table.mark(0, "pivot");
         table.show();

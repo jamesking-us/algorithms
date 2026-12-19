@@ -28,11 +28,7 @@ fn catalan(n: i64, listed: i64, t: &Tracer) -> i64 {
     let mut numbers = t.table("catalan", &["C"], &sizes); // catalan[m]: C(m)
     let mut pair_labels = Vec::new();
     for m in 1..=n {
-        pair_labels.push(if m == 1 {
-            "1 pair".to_string()
-        } else {
-            format!("{m} pairs")
-        });
+        pair_labels.push(if m == 1 { "1 pair".to_string() } else { format!("{m} pairs") });
     }
     let inside_labels = &sizes[..sizes.len() - 1];
     let mut terms = t.table("terms", &pair_labels, inside_labels);

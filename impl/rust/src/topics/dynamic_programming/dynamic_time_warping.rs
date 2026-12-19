@@ -65,12 +65,7 @@ fn dynamic_time_warping(a: &[i64], b: &[i64], t: &Tracer) -> Vec<(usize, usize)>
     let mut j = m - 1;
     loop {
         cost.mark(i, j, "path");
-        series.path(
-            &format!("a{i}-b{j}"),
-            &[(i as f64, (a[i] + lift) as f64), (j as f64, b[j] as f64)],
-            false,
-            "path",
-        );
+        series.path(&format!("a{i}-b{j}"), &[(i as f64, (a[i] + lift) as f64), (j as f64, b[j] as f64)], false, "path");
         pairs.push((i, j));
         if i == 0 && j == 0 {
             break;

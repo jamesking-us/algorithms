@@ -75,8 +75,16 @@ impl Hamt {
         let mut nodes = t.nodes("trie", "tree");
         // The empty root, made as branch(0, []) makes a node: the struct needs its root before it has methods.
         let root = nodes.create_labelled(0, &bitmap_text(0));
-        let mut hamt =
-            Hamt { t: t.clone(), nodes, kind: Vec::new(), bitmap: Vec::new(), key: Vec::new(), marked: Vec::new(), saved: Vec::new(), root };
+        let mut hamt = Hamt {
+            t: t.clone(),
+            nodes,
+            kind: Vec::new(),
+            bitmap: Vec::new(),
+            key: Vec::new(),
+            marked: Vec::new(),
+            saved: Vec::new(),
+            root,
+        };
         hamt.nodes.set_children(root, Vec::new());
         hamt.enrol(root, Kind::Branch, 0, "");
         hamt.nodes.pointer("root", root);
@@ -140,7 +148,8 @@ impl Hamt {
             level += 1;
         }
         self.nodes.pointer("cur", node);
-        let entries: Vec<Node> = if self.kind[node.id()] == Kind::Leaf { vec![node] } else { self.nodes.children(node).to_vec() };
+        let entries: Vec<Node> =
+            if self.kind[node.id()] == Kind::Leaf { vec![node] } else { self.nodes.children(node).to_vec() };
         let mut found: Option<i64> = None;
         for entry in entries {
             if found.is_none() && self.key[entry.id()] == key {
@@ -292,7 +301,9 @@ pub fn run(input: &Json, t: &Tracer) {
             }
             "save" => {
                 let version = hamt.save();
-                t.note(format!("Keep this version as v{version}: from now on its nodes may be shared but never changed or freed"));
+                t.note(format!(
+                    "Keep this version as v{version}: from now on its nodes may be shared but never changed or freed"
+                ));
             }
             "get" => {
                 let key = operation[1].as_str();

@@ -55,7 +55,16 @@ impl QuotientFilter {
         t.legend("target", "Home slot");
         t.legend("path", "Run");
         t.legend("done", "Match");
-        QuotientFilter { t: t.clone(), q: quotient_bits, r: remainder_bits, size, slots, count: 0, marked: Vec::new(), walked: false }
+        QuotientFilter {
+            t: t.clone(),
+            q: quotient_bits,
+            r: remainder_bits,
+            size,
+            slots,
+            count: 0,
+            marked: Vec::new(),
+            walked: false,
+        }
     }
 
     /// The word's quotient and remainder, shown in binary.
@@ -80,7 +89,8 @@ impl QuotientFilter {
         let (quotient, remainder) = self.split(word);
         self.mark(OCCUPIED, quotient, "target");
         if !self.bit(OCCUPIED, quotient) {
-            self.t.note(format!("{word}: definitely not added, because no fingerprint has slot {quotient} as its home"));
+            self.t
+                .note(format!("{word}: definitely not added, because no fingerprint has slot {quotient} as its home"));
             return false;
         }
         let mut s = self.run_start(quotient);
@@ -120,9 +130,8 @@ impl QuotientFilter {
         self.write_bit(OCCUPIED, quotient, true); // set first, so the walk below stops at this slot
         let mut s = self.run_start(quotient);
         if has_run {
-            self.t.note(format!(
-                "Slot {quotient} already has a run, starting at slot {s}: the remainder joins its end"
-            ));
+            self.t
+                .note(format!("Slot {quotient} already has a run, starting at slot {s}: the remainder joins its end"));
             // Look along the run for the remainder, and add it after the run's last remainder.
             loop {
                 self.mark(REMAINDER, s, "path");
@@ -259,7 +268,8 @@ pub fn run(input: &Json, t: &Tracer) {
             "query" => {
                 if words.might_contain(word)
                     && !added.iter().any(|other| other == word)
-                    && let Some(other) = added.iter().find(|other| fingerprint_of(other, width) == fingerprint_of(word, width))
+                    && let Some(other) =
+                        added.iter().find(|other| fingerprint_of(other, width) == fingerprint_of(word, width))
                 {
                     t.note(format!("A false positive: {word} was never added, but {other} has the same fingerprint"));
                 }

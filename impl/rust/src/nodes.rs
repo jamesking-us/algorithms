@@ -38,11 +38,7 @@ pub struct TracedNodes {
 impl TracedNodes {
     pub(crate) fn new(t: &Tracer, id: &str, layout: &str, at: Where) -> TracedNodes {
         t.emit("nodes.new", fields!["id" => id, "layout" => layout], at);
-        TracedNodes {
-            t: t.clone(),
-            id: id.to_string(),
-            nodes: Vec::new(),
-        }
+        TracedNodes { t: t.clone(), id: id.to_string(), nodes: Vec::new() }
     }
 
     fn data(&self, n: Node) -> &NodeData {
@@ -67,15 +63,8 @@ impl TracedNodes {
 
     fn add(&mut self, value: i64, label: Json, at: Where) -> Node {
         let node = Node(self.nodes.len());
-        self.nodes.push(NodeData {
-            value,
-            ..NodeData::default()
-        });
-        self.t.emit(
-            "nodes.add",
-            fields!["id" => &self.id, "node" => node.0, "value" => value, "label" => label],
-            at,
-        );
+        self.nodes.push(NodeData { value, ..NodeData::default() });
+        self.t.emit("nodes.add", fields!["id" => &self.id, "node" => node.0, "value" => value, "label" => label], at);
         node
     }
 
@@ -89,42 +78,27 @@ impl TracedNodes {
             fields!["id" => &self.id, "node" => node.0, "keys" => keys.as_slice()],
             Location::caller(),
         );
-        self.nodes.push(NodeData {
-            keys,
-            ..NodeData::default()
-        });
+        self.nodes.push(NodeData { keys, ..NodeData::default() });
         node
     }
 
     /// Release a node that nothing links to any more: it disappears from the picture.
     #[track_caller]
     pub fn free(&mut self, n: Node) {
-        self.t.emit(
-            "nodes.free",
-            fields!["id" => &self.id, "node" => n.0],
-            Location::caller(),
-        );
+        self.t.emit("nodes.free", fields!["id" => &self.id, "node" => n.0], Location::caller());
     }
 
     /// Show a named reference to a node, or pointing at nothing with `None`.
     #[track_caller]
     pub fn pointer(&self, name: &str, n: impl Into<Option<Node>>) {
         let node = n.into().map(|n| n.0);
-        self.t.emit(
-            "nodes.pointer",
-            fields!["id" => &self.id, "name" => name, "node" => node],
-            Location::caller(),
-        );
+        self.t.emit("nodes.pointer", fields!["id" => &self.id, "name" => name, "node" => node], Location::caller());
     }
 
     /// Stop showing a named reference.
     #[track_caller]
     pub fn drop(&self, name: &str) {
-        self.t.emit(
-            "nodes.drop",
-            fields!["id" => &self.id, "name" => name],
-            Location::caller(),
-        );
+        self.t.emit("nodes.drop", fields!["id" => &self.id, "name" => name], Location::caller());
     }
 
     /// The number of nodes ever created.
@@ -137,11 +111,7 @@ impl TracedNodes {
     /// The node's value, recorded as a read (the node flashes).
     #[track_caller]
     pub fn value(&self, n: Node) -> i64 {
-        self.t.emit(
-            "nodes.read",
-            fields!["id" => &self.id, "node" => n.0],
-            Location::caller(),
-        );
+        self.t.emit("nodes.read", fields!["id" => &self.id, "node" => n.0], Location::caller());
         self.data(n).value
     }
 
@@ -162,11 +132,7 @@ impl TracedNodes {
 
     /// The node that link `field` points to. Following a link is not recorded.
     pub fn child(&self, n: Node, field: &str) -> Option<Node> {
-        self.data(n)
-            .links
-            .iter()
-            .find(|(name, _)| name == field)
-            .and_then(|(_, to)| *to)
+        self.data(n).links.iter().find(|(name, _)| name == field).and_then(|(_, to)| *to)
     }
 
     /// Point link `field` at another node, or nowhere with `None`.
@@ -223,11 +189,7 @@ impl TracedNodes {
 
     #[track_caller]
     pub fn mark(&self, n: Node, state: &str) {
-        self.t.emit(
-            "nodes.mark",
-            fields!["id" => &self.id, "node" => n.0, "state" => state],
-            Location::caller(),
-        );
+        self.t.emit("nodes.mark", fields!["id" => &self.id, "node" => n.0, "state" => state], Location::caller());
     }
 
     /// Show a few characters beside the node: a height, a bound, a count. "" removes them.
@@ -243,11 +205,7 @@ impl TracedNodes {
     /// Paint the node "red" or "black", as a red-black tree does. "" removes the paint.
     #[track_caller]
     pub fn colour(&self, n: Node, colour: &str) {
-        self.t.emit(
-            "nodes.colour",
-            fields!["id" => &self.id, "node" => n.0, "colour" => colour],
-            Location::caller(),
-        );
+        self.t.emit("nodes.colour", fields!["id" => &self.id, "node" => n.0, "colour" => colour], Location::caller());
     }
 
     // -- nodes of keys (B-trees) -------------------------------------------------------------
@@ -259,11 +217,7 @@ impl TracedNodes {
     /// Key `i` of a node made with `create_keys`, recorded as a read.
     #[track_caller]
     pub fn key(&self, n: Node, i: impl Int) -> i64 {
-        self.t.emit(
-            "nodes.read",
-            fields!["id" => &self.id, "node" => n.0, "i" => i.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("nodes.read", fields!["id" => &self.id, "node" => n.0, "i" => i.to_i64()], Location::caller());
         self.data(n).keys[index(i)]
     }
 
@@ -308,11 +262,7 @@ impl TracedNodes {
     pub fn set_children(&mut self, n: Node, children: impl Into<Vec<Node>>) {
         let children = children.into();
         let ids: Vec<usize> = children.iter().map(|c| c.0).collect();
-        self.t.emit(
-            "nodes.children",
-            fields!["id" => &self.id, "node" => n.0, "children" => ids],
-            Location::caller(),
-        );
+        self.t.emit("nodes.children", fields!["id" => &self.id, "node" => n.0, "children" => ids], Location::caller());
         self.data_mut(n).children = children;
     }
 }

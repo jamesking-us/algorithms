@@ -21,7 +21,8 @@ struct GapBuffer {
 
 impl GapBuffer {
     fn new(t: &Tracer, capacity: usize, text: &str) -> GapBuffer {
-        let mut buffer = GapBuffer { t: t.clone(), slots: t.buckets("buffer", capacity), gap_start: text.len(), gap_end: capacity };
+        let mut buffer =
+            GapBuffer { t: t.clone(), slots: t.buckets("buffer", capacity), gap_start: text.len(), gap_end: capacity };
         for (i, &ch) in text.as_bytes().iter().enumerate() {
             buffer.slots.put_labelled(i, ch, &label(ch as i64));
         }
@@ -95,8 +96,11 @@ impl GapBuffer {
         let text = self.to_text();
         let cursor = self.gap_start;
         self.t.set("text", format!("{}|{}", &text[..cursor], &text[cursor..]));
-        let gap =
-            if self.gap_start < self.gap_end { format!("{}..{}", self.gap_start, self.gap_end - 1) } else { "none".to_string() };
+        let gap = if self.gap_start < self.gap_end {
+            format!("{}..{}", self.gap_start, self.gap_end - 1)
+        } else {
+            "none".to_string()
+        };
         self.t.set("gap", gap);
     }
 

@@ -31,11 +31,7 @@ impl TracedArray {
             fields.push(("layout", Json::from(layout)));
         }
         t.emit("array.new", fields, at);
-        TracedArray {
-            t: t.clone(),
-            id: id.to_string(),
-            a: values,
-        }
+        TracedArray { t: t.clone(), id: id.to_string(), a: values }
     }
 
     pub fn size(&self) -> usize {
@@ -45,11 +41,7 @@ impl TracedArray {
     /// Element i, recorded as a read.
     #[track_caller]
     pub fn get(&self, i: impl Int) -> i64 {
-        self.t.emit(
-            "array.get",
-            fields!["id" => &self.id, "i" => i.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("array.get", fields!["id" => &self.id, "i" => i.to_i64()], Location::caller());
         self.a[index(i)]
     }
 
@@ -77,20 +69,12 @@ impl TracedArray {
     #[track_caller]
     pub fn swap(&mut self, i: impl Int, j: impl Int) {
         self.a.swap(index(i), index(j));
-        self.t.emit(
-            "array.swap",
-            fields!["id" => &self.id, "i" => i.to_i64(), "j" => j.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("array.swap", fields!["id" => &self.id, "i" => i.to_i64(), "j" => j.to_i64()], Location::caller());
     }
 
     #[track_caller]
     pub fn mark(&self, i: impl Int, state: &str) {
-        self.t.emit(
-            "array.mark",
-            fields!["id" => &self.id, "i" => i.to_i64(), "state" => state],
-            Location::caller(),
-        );
+        self.t.emit("array.mark", fields!["id" => &self.id, "i" => i.to_i64(), "state" => state], Location::caller());
     }
 
     /// Highlight the inclusive range lo..hi. lo > hi removes it.
@@ -106,11 +90,7 @@ impl TracedArray {
     /// Show a named index pointer. -1 removes it.
     #[track_caller]
     pub fn pointer(&self, name: &str, i: impl Int) {
-        self.t.emit(
-            "array.pointer",
-            fields!["id" => &self.id, "name" => name, "i" => i.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("array.pointer", fields!["id" => &self.id, "name" => name, "i" => i.to_i64()], Location::caller());
     }
 
     /// Say how much of the array is in use: slots from `size` on are empty, and slots from

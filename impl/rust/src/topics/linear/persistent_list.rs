@@ -35,7 +35,8 @@ struct PersistentList {
 
 impl PersistentList {
     fn new(t: &Tracer, values: &[i64]) -> PersistentList {
-        let mut lists = PersistentList { t: t.clone(), nodes: t.nodes("versions", "tree"), heads: Vec::new(), marked: Vec::new() };
+        let mut lists =
+            PersistentList { t: t.clone(), nodes: t.nodes("versions", "tree"), heads: Vec::new(), marked: Vec::new() };
         t.legend("frontier", "New copy");
         t.legend("tree", "Shared");
         let mut head: Option<Node> = None;

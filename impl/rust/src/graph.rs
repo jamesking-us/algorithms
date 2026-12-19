@@ -108,14 +108,7 @@ impl TracedGraph {
     #[track_caller]
     pub fn neighbors(&self, u: impl Int) -> Neighbors {
         let u = index(u);
-        Neighbors {
-            t: self.t.clone(),
-            id: self.id.clone(),
-            u,
-            list: self.adj[u].clone(),
-            k: 0,
-            at: Location::caller(),
-        }
+        Neighbors { t: self.t.clone(), id: self.id.clone(), u, list: self.adj[u].clone(), k: 0, at: Location::caller() }
     }
 
     /// The neighbours of u, untraced.
@@ -180,10 +173,8 @@ impl TracedGraph {
             self.weight.insert((b, a), w);
         }
         let directed = self.directed;
-        if let Some(edge) = self
-            .edges
-            .iter_mut()
-            .find(|e| (e.u == a && e.v == b) || (!directed && e.u == b && e.v == a))
+        if let Some(edge) =
+            self.edges.iter_mut().find(|e| (e.u == a && e.v == b) || (!directed && e.u == b && e.v == a))
         {
             edge.weight = w;
         }
@@ -223,12 +214,7 @@ impl TracedGraph {
     /// Add a node with layout hints x and y in 0..1.
     #[track_caller]
     pub fn add_node_at(&mut self, label: &str, x: impl Num, y: impl Num) -> usize {
-        self.grow(
-            label,
-            Json::from(x.to_f64()),
-            Json::from(y.to_f64()),
-            Location::caller(),
-        )
+        self.grow(label, Json::from(x.to_f64()), Json::from(y.to_f64()), Location::caller())
     }
 
     fn grow(&mut self, label: &str, x: Json, y: Json, at: Where) -> usize {
@@ -313,11 +299,7 @@ impl Iterator for Neighbors {
     fn next(&mut self) -> Option<usize> {
         let v = *self.list.get(self.k)?;
         self.k += 1;
-        self.t.emit(
-            "graph.inspect",
-            fields!["id" => &self.id, "u" => self.u, "v" => v],
-            self.at,
-        );
+        self.t.emit("graph.inspect", fields!["id" => &self.id, "u" => self.u, "v" => v], self.at);
         Some(v)
     }
 }

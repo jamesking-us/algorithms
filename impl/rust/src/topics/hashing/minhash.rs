@@ -66,8 +66,11 @@ struct MinHash {
 impl MinHash {
     fn new(t: &Tracer, documents: &[String], width: i64, hashes: i64) -> MinHash {
         // One text on the stage for each document, named A, B, C...
-        let texts: Vec<TracedText> =
-            documents.iter().enumerate().map(|(d, document)| t.text(&format!("document {}", name_of(d)), document.as_str())).collect();
+        let texts: Vec<TracedText> = documents
+            .iter()
+            .enumerate()
+            .map(|(d, document)| t.text(&format!("document {}", name_of(d)), document.as_str()))
+            .collect();
         let row_names: Vec<String> = (0..hashes).map(|row| format!("h{}", row + 1)).collect();
         let column_names: Vec<String> = (0..documents.len()).map(name_of).collect();
         let signatures = t.table("signatures", &row_names, &column_names);

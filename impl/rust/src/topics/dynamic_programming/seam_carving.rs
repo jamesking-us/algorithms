@@ -137,13 +137,7 @@ fn seam_carving(
         let from = w as f64 - 1.5;
         let to = width as f64 - 0.5;
         let top = h as f64 - 0.5;
-        picture.path_fill(
-            "removed",
-            &[(from, -0.5), (to, -0.5), (to, top), (from, top)],
-            true,
-            "rejected",
-            true,
-        );
+        picture.path_fill("removed", &[(from, -0.5), (to, -0.5), (to, top), (from, top)], true, "rejected", true);
     }
     removed
 }
@@ -260,14 +254,7 @@ pub fn run(input: &Json, t: &Tracer) {
     );
     let names = ["cropped", "columns", "seams"];
     for (k, name) in names.iter().enumerate() {
-        side.add_with(
-            (k * (narrow + 1)) as f64 + (narrow as f64 - 1.0) / 2.0,
-            -1.0,
-            *name,
-            "diamond",
-        );
+        side.add_with((k * (narrow + 1)) as f64 + (narrow as f64 - 1.0) / 2.0, -1.0, *name, "diamond");
     }
-    t.note(format!(
-        "Left to right: cropped, {seams} cheapest columns dropped, {seams} seams carved"
-    ));
+    t.note(format!("Left to right: cropped, {seams} cheapest columns dropped, {seams} seams carved"));
 }

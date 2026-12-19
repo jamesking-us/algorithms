@@ -17,11 +17,7 @@ pub struct TracedText {
 impl TracedText {
     pub(crate) fn new(t: &Tracer, id: &str, text: String, at: Where) -> TracedText {
         t.emit("text.new", fields!["id" => id, "text" => text.as_str()], at);
-        TracedText {
-            t: t.clone(),
-            id: id.to_string(),
-            s: text,
-        }
+        TracedText { t: t.clone(), id: id.to_string(), s: text }
     }
 
     pub fn size(&self) -> usize {
@@ -31,11 +27,7 @@ impl TracedText {
     /// Character i, recorded as a read.
     #[track_caller]
     pub fn get(&self, i: impl Int) -> char {
-        self.t.emit(
-            "text.get",
-            fields!["id" => &self.id, "i" => i.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("text.get", fields!["id" => &self.id, "i" => i.to_i64()], Location::caller());
         self.s.as_bytes()[index(i)] as char
     }
 
@@ -74,11 +66,7 @@ impl TracedText {
     #[track_caller]
     pub fn append(&mut self, text: &str) {
         self.s.push_str(text);
-        self.t.emit(
-            "text.append",
-            fields!["id" => &self.id, "text" => text],
-            Location::caller(),
-        );
+        self.t.emit("text.append", fields!["id" => &self.id, "text" => text], Location::caller());
     }
 
     /// Remove `count` characters starting at `i` and put `text` in their place.
@@ -121,11 +109,7 @@ impl TracedText {
 
     #[track_caller]
     pub fn mark(&self, i: impl Int, state: &str) {
-        self.t.emit(
-            "text.mark",
-            fields!["id" => &self.id, "i" => i.to_i64(), "state" => state],
-            Location::caller(),
-        );
+        self.t.emit("text.mark", fields!["id" => &self.id, "i" => i.to_i64(), "state" => state], Location::caller());
     }
 
     /// Highlight the inclusive range lo..hi. lo > hi removes it.
@@ -141,11 +125,7 @@ impl TracedText {
     /// Show a named index pointer. -1 removes it.
     #[track_caller]
     pub fn pointer(&self, name: &str, i: impl Int) {
-        self.t.emit(
-            "text.pointer",
-            fields!["id" => &self.id, "name" => name, "i" => i.to_i64()],
-            Location::caller(),
-        );
+        self.t.emit("text.pointer", fields!["id" => &self.id, "name" => name, "i" => i.to_i64()], Location::caller());
     }
 }
 
@@ -163,11 +143,7 @@ impl TracedPegs {
             first.extend((1..=discs).rev());
         }
         t.emit("pegs.new", fields!["id" => id, "pegs" => names, "discs" => discs], at);
-        TracedPegs {
-            t: t.clone(),
-            id: id.to_string(),
-            p,
-        }
+        TracedPegs { t: t.clone(), id: id.to_string(), p }
     }
 
     /// The number of pegs.

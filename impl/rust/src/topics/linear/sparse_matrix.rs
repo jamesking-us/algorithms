@@ -111,8 +111,11 @@ impl CsrMatrix {
 pub fn run(input: &Json, t: &Tracer) {
     let rows = input["rows"].as_usize();
     let cols = input["cols"].as_usize();
-    let triples: Vec<Triple> =
-        input["triples"].as_array().iter().map(|triple| [triple[0].as_i64(), triple[1].as_i64(), triple[2].as_i64()]).collect();
+    let triples: Vec<Triple> = input["triples"]
+        .as_array()
+        .iter()
+        .map(|triple| [triple[0].as_i64(), triple[1].as_i64(), triple[2].as_i64()])
+        .collect();
     let mut dense = vec![vec![Json::Null; cols]; rows];
     for &[r, c, v] in &triples {
         dense[r as usize][c as usize] = Json::Int(v);
@@ -122,7 +125,11 @@ pub fn run(input: &Json, t: &Tracer) {
     let col_labels: Vec<String> = (0..cols).map(|c| c.to_string()).collect();
     let matrix = t.grid(
         "matrix",
-        &Json::object(vec![("values", Json::Array(values)), ("row_labels", row_labels.into()), ("col_labels", col_labels.into())]),
+        &Json::object(vec![
+            ("values", Json::Array(values)),
+            ("row_labels", row_labels.into()),
+            ("col_labels", col_labels.into()),
+        ]),
     );
     t.set("entries", triples.len());
     let csr = CsrMatrix::new(t, rows, &triples, matrix);
@@ -138,7 +145,8 @@ pub fn run(input: &Json, t: &Tracer) {
                 t.note(format!("Row {r} is empty: it starts where it ends"));
             }
         } else {
-            let (x, y) = vectors.get_or_insert_with(|| (t.array("x", input["vector"].as_i64_vec()), t.array("y", vec![0; rows])));
+            let (x, y) = vectors
+                .get_or_insert_with(|| (t.array("x", input["vector"].as_i64_vec()), t.array("y", vec![0; rows])));
             csr.multiply(x, y);
         }
     }

@@ -89,11 +89,7 @@ mod tests {
             let text = fs::read_to_string(&path).unwrap_or_else(|_| panic!("{id}: there is no {}", path.display()));
             let topic = Json::parse(&text).unwrap();
             assert_eq!(topic["id"].as_str(), *id);
-            assert_eq!(
-                topic["sources"]["rust"].as_str(),
-                rust_source(id),
-                "{id}: the rust entry of sources"
-            );
+            assert_eq!(topic["sources"]["rust"].as_str(), rust_source(id), "{id}: the rust entry of sources");
         }
     }
 
@@ -111,11 +107,7 @@ mod tests {
                     if let Some(source) = topic["sources"].get("rust") {
                         let id = topic["id"].as_str();
                         assert_eq!(source.as_str(), rust_source(id), "{id}: the rust entry of sources");
-                        assert!(
-                            topics::TOPICS.iter().any(|(known, _)| *known == id),
-                            "{id}: no {}",
-                            source.as_str()
-                        );
+                        assert!(topics::TOPICS.iter().any(|(known, _)| *known == id), "{id}: no {}", source.as_str());
                     }
                 }
             }

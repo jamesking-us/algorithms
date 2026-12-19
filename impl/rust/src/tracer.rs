@@ -70,13 +70,7 @@ pub struct Tracer {
 
 impl Tracer {
     fn with_sink(sink: Sink) -> Tracer {
-        Tracer {
-            inner: Rc::new(RefCell::new(Inner {
-                sink,
-                paused: false,
-                kinds: HashMap::new(),
-            })),
-        }
+        Tracer { inner: Rc::new(RefCell::new(Inner { sink, paused: false, kinds: HashMap::new() })) }
     }
 
     /// A tracer that writes JSON Lines to `out`. Give it a buffered writer.
@@ -141,11 +135,7 @@ impl Tracer {
     /// `Json::Null` removes it.
     #[track_caller]
     pub fn set(&self, name: impl AsRef<str>, value: impl Into<Json>) {
-        self.emit(
-            "var",
-            fields!["name" => name.as_ref(), "value" => value.into()],
-            Location::caller(),
-        );
+        self.emit("var", fields!["name" => name.as_ref(), "value" => value.into()], Location::caller());
     }
 
     /// Push a frame on the displayed call stack: `t.enter("sort", &[("lo", lo.into()), ("hi", hi.into())])`.
@@ -215,10 +205,7 @@ impl Tracer {
     /// An empty table with one row and one column per label.
     #[track_caller]
     pub fn table<R: AsRef<str>, C: AsRef<str>>(&self, id: &str, row_labels: &[R], col_labels: &[C]) -> TracedGrid {
-        let spec = Json::object(vec![
-            ("row_labels", strings(row_labels)),
-            ("col_labels", strings(col_labels)),
-        ]);
+        let spec = Json::object(vec![("row_labels", strings(row_labels)), ("col_labels", strings(col_labels))]);
         TracedGrid::new(self, id, &spec, Location::caller())
     }
 
@@ -231,13 +218,7 @@ impl Tracer {
     /// Buckets headed by `labels` rather than 0, 1, 2, ...
     #[track_caller]
     pub fn labelled_buckets<S: AsRef<str>>(&self, id: &str, count: impl Int, labels: &[S]) -> TracedBuckets {
-        TracedBuckets::new(
-            self,
-            id,
-            crate::num::index(count),
-            Some(strings(labels)),
-            Location::caller(),
-        )
+        TracedBuckets::new(self, id, crate::num::index(count), Some(strings(labels)), Location::caller())
     }
 
     /// A pool of linked nodes drawn as a "list" or as a "tree".
@@ -274,15 +255,7 @@ impl Tracer {
         y_label: impl Into<Option<&'a str>>,
     ) -> TracedPlot {
         let series: Vec<String> = series.iter().map(|s| s.as_ref().to_string()).collect();
-        TracedPlot::new(
-            self,
-            id,
-            series,
-            x_label.into(),
-            y_label.into(),
-            &PlotOptions::default(),
-            Location::caller(),
-        )
+        TracedPlot::new(self, id, series, x_label.into(), y_label.into(), &PlotOptions::default(), Location::caller())
     }
 
     /// A line chart with options: a log scale, a fixed range or step series.
@@ -296,15 +269,7 @@ impl Tracer {
         options: &PlotOptions,
     ) -> TracedPlot {
         let series: Vec<String> = series.iter().map(|s| s.as_ref().to_string()).collect();
-        TracedPlot::new(
-            self,
-            id,
-            series,
-            x_label.into(),
-            y_label.into(),
-            options,
-            Location::caller(),
-        )
+        TracedPlot::new(self, id, series, x_label.into(), y_label.into(), options, Location::caller())
     }
 
     /// A picture of a layered neural network. `layers` gives the number of neurons in each
@@ -319,14 +284,7 @@ impl Tracer {
     ) -> TracedNet {
         let layers: Vec<i64> = layers.iter().map(|n| n.to_i64()).collect();
         let names = |list: Json| if list.is_empty() { Json::Null } else { list };
-        TracedNet::new(
-            self,
-            id,
-            layers,
-            names(strings(inputs)),
-            names(strings(outputs)),
-            Location::caller(),
-        )
+        TracedNet::new(self, id, layers, names(strings(inputs)), names(strings(outputs)), Location::caller())
     }
 
     /// A first-in, first-out queue of integers. The element type is inferred from the first push.
@@ -425,11 +383,7 @@ impl Tracer {
         {
             // The player draws one view per id: a second kind of structure under the same id
             // would replace the first on screen.
-            let known = inner
-                .kinds
-                .entry(id.clone())
-                .or_insert_with(|| kind.to_string())
-                .clone();
+            let known = inner.kinds.entry(id.clone()).or_insert_with(|| kind.to_string()).clone();
             if known != kind {
                 drop(inner);
                 panic!("id {id:?} is already used by a {known}");

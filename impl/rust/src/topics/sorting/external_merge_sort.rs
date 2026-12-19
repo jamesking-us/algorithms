@@ -219,11 +219,7 @@ impl ExternalMergeSort {
 }
 
 pub fn run(input: &Json, t: &Tracer) {
-    let mut sorter = ExternalMergeSort::new(
-        t,
-        input["values"].as_i64_vec(),
-        input["memory"].as_i64(),
-        input["fan_in"].as_i64(),
-    );
+    let mut sorter =
+        ExternalMergeSort::new(t, input["values"].as_i64_vec(), input["memory"].as_i64(), input["fan_in"].as_i64());
     sorter.sort();
 }

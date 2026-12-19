@@ -24,10 +24,7 @@ static NULL: Json = Json::Null;
 impl Json {
     /// Parse a whole JSON text.
     pub fn parse(text: &str) -> Result<Json, String> {
-        let mut parser = Parser {
-            text: text.as_bytes(),
-            pos: 0,
-        };
+        let mut parser = Parser { text: text.as_bytes(), pos: 0 };
         let value = parser.value()?;
         parser.skip_space();
         if parser.pos != parser.text.len() {
@@ -390,10 +387,7 @@ impl Parser<'_> {
 
     fn peek(&mut self) -> Result<u8, String> {
         self.skip_space();
-        self.text
-            .get(self.pos)
-            .copied()
-            .ok_or_else(|| self.error("unexpected end"))
+        self.text.get(self.pos).copied().ok_or_else(|| self.error("unexpected end"))
     }
 
     fn take(&mut self, c: u8) -> Result<bool, String> {
@@ -471,10 +465,7 @@ impl Parser<'_> {
     }
 
     fn hex4(&mut self) -> Result<u32, String> {
-        let digits = self
-            .text
-            .get(self.pos..self.pos + 4)
-            .ok_or_else(|| self.error("bad \\u escape"))?;
+        let digits = self.text.get(self.pos..self.pos + 4).ok_or_else(|| self.error("bad \\u escape"))?;
         let digits = std::str::from_utf8(digits).map_err(|_| self.error("bad \\u escape"))?;
         let code = u32::from_str_radix(digits, 16).map_err(|_| self.error("bad \\u escape"))?;
         self.pos += 4;
@@ -485,10 +476,7 @@ impl Parser<'_> {
         let mut out: Vec<u8> = Vec::new();
         self.pos += 1;
         loop {
-            let c = *self
-                .text
-                .get(self.pos)
-                .ok_or_else(|| self.error("unterminated string"))?;
+            let c = *self.text.get(self.pos).ok_or_else(|| self.error("unterminated string"))?;
             self.pos += 1;
             if c == b'"' {
                 break;
@@ -497,10 +485,7 @@ impl Parser<'_> {
                 out.push(c);
                 continue;
             }
-            let e = *self
-                .text
-                .get(self.pos)
-                .ok_or_else(|| self.error("unterminated escape"))?;
+            let e = *self.text.get(self.pos).ok_or_else(|| self.error("unterminated escape"))?;
             self.pos += 1;
             match e {
                 b'n' => out.push(b'\n'),
@@ -545,8 +530,6 @@ impl Parser<'_> {
             return Ok(Json::Int(i));
         }
         // Rust's parser rounds correctly, as every other language's does.
-        text.parse::<f64>()
-            .map(Json::Real)
-            .map_err(|_| self.error("bad number"))
+        text.parse::<f64>().map(Json::Real).map_err(|_| self.error("bad number"))
     }
 }
