@@ -1,0 +1,37 @@
+{"trace": 1, "topic": "mathematics/shamir-secret-sharing", "input": "three-of-five"}
+{"op": "legend", "state": "target", "name": "Corrupted"}
+{"op": "var", "name": "modulus", "value": 17}
+{"op": "note", "text": "The secret, 11, is a0, the constant term of a polynomial of degree 2 whose other coefficients are random. Share x is the polynomial's value at x, for x = 1 to 5"}
+{"op": "array.new", "id": "coefficients", "values": [11, 10, 11], "labels": ["a0", "a1", "a2"]}
+{"op": "grid.new", "id": "shares", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["dealt", "received"], "col_labels": ["x=1", "x=2", "x=3", "x=4", "x=5"]}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 0, "value": 15}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 1, "value": 7}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 2, "value": 4}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 3, "value": 6}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 4, "value": 13}
+{"op": "var", "name": "check value", "value": "2bd7"}
+{"op": "grid.set", "id": "shares", "r": 1, "c": 0, "value": 15}
+{"op": "grid.set", "id": "shares", "r": 1, "c": 2, "value": 4}
+{"op": "grid.set", "id": "shares", "r": 1, "c": 4, "value": 13}
+{"op": "grid.new", "id": "interpolation", "rows": 3, "cols": 6, "walls": [], "values": null, "row_labels": ["share x=1", "share x=3", "share x=5"], "col_labels": ["x", "y", "numerator", "denominator", "inverse", "term"]}
+{"op": "note", "text": "Any 3 shares fix the polynomial. Its value at x = 0 is the secret: Lagrange's formula with x = 0"}
+{"op": "grid.set", "id": "interpolation", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "interpolation", "r": 0, "c": 1, "value": 15}
+{"op": "grid.set", "id": "interpolation", "r": 1, "c": 0, "value": 3}
+{"op": "grid.set", "id": "interpolation", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "interpolation", "r": 2, "c": 0, "value": 5}
+{"op": "grid.set", "id": "interpolation", "r": 2, "c": 1, "value": 13}
+{"op": "grid.set", "id": "interpolation", "r": 0, "c": 2, "value": 15}
+{"op": "grid.set", "id": "interpolation", "r": 0, "c": 3, "value": 8}
+{"op": "grid.set", "id": "interpolation", "r": 0, "c": 4, "value": 15}
+{"op": "grid.set", "id": "interpolation", "r": 0, "c": 5, "value": 9}
+{"op": "grid.set", "id": "interpolation", "r": 1, "c": 2, "value": 5}
+{"op": "grid.set", "id": "interpolation", "r": 1, "c": 3, "value": 13}
+{"op": "grid.set", "id": "interpolation", "r": 1, "c": 4, "value": 4}
+{"op": "grid.set", "id": "interpolation", "r": 1, "c": 5, "value": 12}
+{"op": "grid.set", "id": "interpolation", "r": 2, "c": 2, "value": 3}
+{"op": "grid.set", "id": "interpolation", "r": 2, "c": 3, "value": 8}
+{"op": "grid.set", "id": "interpolation", "r": 2, "c": 4, "value": 15}
+{"op": "grid.set", "id": "interpolation", "r": 2, "c": 5, "value": 7}
+{"op": "var", "name": "rebuilt secret", "value": 11}
+{"op": "note", "text": "The rebuilt secret is 11, and its fingerprint matches the check value 2bd7"}

@@ -1,0 +1,83 @@
+{"trace": 1, "topic": "graphs/approximation-algorithms", "input": "christofides"}
+{"op": "legend", "state": "tree", "name": "Spanning tree"}
+{"op": "legend", "state": "frontier", "name": "Odd degree"}
+{"op": "legend", "state": "path", "name": "Matching"}
+{"op": "legend", "state": "done", "name": "Tour"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [], "edges": []}
+{"op": "graph.add_node", "id": "g", "node": 0, "label": "A", "x": 0.14, "y": 0.32}
+{"op": "graph.add_node", "id": "g", "node": 1, "label": "B", "x": 0.05, "y": 0.9500000000000001}
+{"op": "graph.add_node", "id": "g", "node": 2, "label": "C", "x": 0.77, "y": 0.5900000000000001}
+{"op": "graph.add_node", "id": "g", "node": 3, "label": "D", "x": 0.32, "y": 0.5900000000000001}
+{"op": "graph.add_node", "id": "g", "node": 4, "label": "E", "x": 0.77, "y": 0.22999999999999998}
+{"op": "graph.add_node", "id": "g", "node": 5, "label": "F", "x": 0.5900000000000001, "y": 0.86}
+{"op": "graph.add_node", "id": "g", "node": 6, "label": "G", "x": 0.5, "y": 0.22999999999999998}
+{"op": "note", "text": "Distances are city-block distances, which obey the triangle inequality. Step 1: a minimum spanning tree"}
+{"op": "graph.add_edge", "id": "g", "u": 0, "v": 3, "weight": 5}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 3, "state": "tree"}
+{"op": "graph.add_edge", "id": "g", "u": 3, "v": 2, "weight": 5}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 2, "state": "tree"}
+{"op": "graph.add_edge", "id": "g", "u": 2, "v": 4, "weight": 4}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 4, "state": "tree"}
+{"op": "graph.add_edge", "id": "g", "u": 4, "v": 6, "weight": 3}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 6, "state": "tree"}
+{"op": "graph.add_edge", "id": "g", "u": 2, "v": 5, "weight": 5}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 5, "state": "tree"}
+{"op": "graph.add_edge", "id": "g", "u": 3, "v": 1, "weight": 7}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 1, "state": "tree"}
+{"op": "var", "name": "tree", "value": 29}
+{"op": "graph.node", "id": "g", "node": 0, "state": "frontier"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "frontier"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "frontier"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "frontier"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "frontier"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "frontier"}
+{"op": "note", "text": "Step 2: 6 points have odd degree. Pair them up as cheaply as possible (tried every pairing)"}
+{"op": "graph.add_edge", "id": "g", "u": 0, "v": 6, "weight": 5}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 6, "state": "path"}
+{"op": "graph.label", "id": "g", "u": 1, "v": 3, "text": "7 x2"}
+{"op": "graph.label", "id": "g", "u": 2, "v": 5, "text": "5 x2"}
+{"op": "var", "name": "matching", "value": 17}
+{"op": "seq.new", "id": "Euler tour", "kind": "list", "of": null}
+{"op": "note", "text": "Step 3: now every point has even degree, so one closed walk uses every edge once"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "A"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "D"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "B"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "D"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "C"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "F"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "C"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "E"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "G"}
+{"op": "seq.push_back", "id": "Euler tour", "value": "A"}
+{"op": "note", "text": "Step 4: follow the walk, skipping points already visited. By the triangle inequality a shortcut is never longer"}
+{"op": "seq.new", "id": "tour", "kind": "list", "of": null}
+{"op": "seq.push_back", "id": "tour", "value": "A"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "done"}
+{"op": "seq.push_back", "id": "tour", "value": "D"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "seq.push_back", "id": "tour", "value": "B"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "seq.push_back", "id": "tour", "value": "C"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "seq.push_back", "id": "tour", "value": "F"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "seq.push_back", "id": "tour", "value": "E"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "seq.push_back", "id": "tour", "value": "G"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "done"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 3, "state": "done"}
+{"op": "graph.remove_edge", "id": "g", "u": 3, "v": 2}
+{"op": "graph.remove_edge", "id": "g", "u": 2, "v": 4}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 6, "state": "done"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 5, "state": "done"}
+{"op": "graph.label", "id": "g", "u": 2, "v": 5, "text": null}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 1, "state": "done"}
+{"op": "graph.label", "id": "g", "u": 3, "v": 1, "text": null}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 6, "state": "done"}
+{"op": "graph.add_edge", "id": "g", "u": 1, "v": 2, "weight": 12}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "done"}
+{"op": "graph.add_edge", "id": "g", "u": 5, "v": 4, "weight": 9}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 4, "state": "done"}
+{"op": "var", "name": "tour", "value": 46}
+{"op": "var", "name": "shortest tour", "value": 36}
+{"op": "note", "text": "The tree weighs at most the shortest tour (36), the matching at most half of it, so the tour, 46, is at most 1.5 times the shortest. Trying every order: ratio 1.28"}

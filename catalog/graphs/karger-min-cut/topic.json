@@ -1,0 +1,33 @@
+{
+  "id": "graphs/karger-min-cut",
+  "title": "Karger's randomised min cut",
+  "module": "F",
+  "tier": 2,
+  "summary": "Merge the two ends of a randomly chosen edge, again and again, until only two groups of nodes remain: the edges between them are a cut, and repeating the whole process enough times finds a minimum cut with high probability.",
+  "complexity": {
+    "best": "O(E) per run with union-find",
+    "average": "O(n² log n) runs for success with high probability",
+    "worst": "O(n⁴ log n) in all as written",
+    "space": "O(n + E)"
+  },
+  "inputs": [
+    {
+      "id": "two-clusters",
+      "title": "Two clusters joined by light edges"
+    },
+    {
+      "id": "paper",
+      "title": "Stoer and Wagner's example: the minimum is found in about one run in five"
+    },
+    {
+      "id": "ring",
+      "title": "A ring: every pair of edges is a minimum cut, so every run succeeds"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/karger_min_cut.py",
+    "cpp": "impl/cpp/topics/graphs/karger_min_cut.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/KargerMinCut.cs",
+    "java": "impl/java/src/main/java/topics/graphs/KargerMinCut.java"
+  }
+}

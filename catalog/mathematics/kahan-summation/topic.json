@@ -1,0 +1,33 @@
+{
+  "id": "mathematics/kahan-summation",
+  "title": "Kahan summation",
+  "module": "J",
+  "tier": 2,
+  "summary": "Add floating-point numbers while carrying, in a second variable, the low-order part that each addition rounds away, and feed it back into the next one: compared with naive, smallest-first and pairwise addition against the exact sum.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n), four additions per term",
+    "worst": "O(n); the error stays near two roundings of the sum of the sizes, against n roundings for naive addition",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "one-large-many-small",
+      "title": "One large term and thirty ones: naive addition loses them all"
+    },
+    {
+      "id": "drift",
+      "title": "Thirty terms of similar size: rounding errors pile up"
+    },
+    {
+      "id": "alternating-signs",
+      "title": "Large terms that cancel: Kahan's compensation goes wrong"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/kahan_summation.py",
+    "cpp": "impl/cpp/topics/mathematics/kahan_summation.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/KahanSummation.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/KahanSummation.java"
+  }
+}
