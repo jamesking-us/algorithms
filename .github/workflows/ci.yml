@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# On main, let a running build finish and deploy; a newer push waits behind it
+# (GitHub keeps only the newest waiting run). Elsewhere, a newer push cancels.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
