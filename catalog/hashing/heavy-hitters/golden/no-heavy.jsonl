@@ -1,0 +1,163 @@
+{"trace": 1, "topic": "hashing/heavy-hitters", "input": "no-heavy"}
+{"op": "legend", "state": "target", "name": "Heavy"}
+{"op": "seq.new", "id": "stream", "kind": "queue", "of": null}
+{"op": "seq.push_back", "id": "stream", "value": "ls"}
+{"op": "seq.push_back", "id": "stream", "value": "git"}
+{"op": "seq.push_back", "id": "stream", "value": "read"}
+{"op": "seq.push_back", "id": "stream", "value": "test"}
+{"op": "seq.push_back", "id": "stream", "value": "grep"}
+{"op": "seq.push_back", "id": "stream", "value": "edit"}
+{"op": "seq.push_back", "id": "stream", "value": "git"}
+{"op": "seq.push_back", "id": "stream", "value": "ls"}
+{"op": "seq.push_back", "id": "stream", "value": "test"}
+{"op": "seq.push_back", "id": "stream", "value": "read"}
+{"op": "seq.push_back", "id": "stream", "value": "edit"}
+{"op": "seq.push_back", "id": "stream", "value": "grep"}
+{"op": "seq.push_back", "id": "stream", "value": "read"}
+{"op": "seq.push_back", "id": "stream", "value": "ls"}
+{"op": "seq.push_back", "id": "stream", "value": "git"}
+{"op": "seq.push_back", "id": "stream", "value": "test"}
+{"op": "grid.new", "id": "Misra-Gries", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["1", "2", "3"], "col_labels": ["item", "count"]}
+{"op": "grid.new", "id": "Space-Saving", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["1", "2", "3"], "col_labels": ["item", "count", "over"]}
+{"op": "var", "name": "threshold", "value": "more than 16/4"}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 0, "c": 0, "text": "ls"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 0, "c": 0, "text": "ls"}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 2, "value": 0}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 1, "c": 0, "text": "git"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 1, "c": 0, "text": "git"}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 2, "value": 0}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 2, "c": 0, "text": "read"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 2, "c": 0, "text": "read"}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 2, "value": 0}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "var", "name": "decrement rounds", "value": 1}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": null}
+{"op": "grid.text", "id": "Space-Saving", "r": 0, "c": 0, "text": "test"}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 2, "value": 1}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 0, "c": 0, "text": "grep"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 1, "c": 0, "text": "grep"}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 2, "value": 1}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 1, "c": 0, "text": "edit"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 2, "c": 0, "text": "edit"}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 2, "value": 1}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 2, "c": 0, "text": "git"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 0, "c": 0, "text": "git"}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 2, "value": 2}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "var", "name": "decrement rounds", "value": 2}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": null}
+{"op": "grid.text", "id": "Space-Saving", "r": 1, "c": 0, "text": "ls"}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 2, "value": 2}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 0, "c": 0, "text": "test"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 2, "c": 0, "text": "test"}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 2, "value": 2}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 1, "c": 0, "text": "read"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 0, "c": 0, "text": "read"}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 2, "value": 3}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 2, "c": 0, "text": "edit"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 1, "c": 0, "text": "edit"}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 2, "value": 3}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "var", "name": "decrement rounds", "value": 3}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": null}
+{"op": "grid.text", "id": "Space-Saving", "r": 2, "c": 0, "text": "grep"}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 1, "value": 4}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 2, "value": 3}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 0, "c": 0, "text": "read"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 1, "value": 5}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 1, "c": 0, "text": "ls"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 1, "c": 0, "text": "ls"}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 1, "value": 5}
+{"op": "grid.set", "id": "Space-Saving", "r": 1, "c": 2, "value": 4}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "grid.text", "id": "Misra-Gries", "r": 2, "c": 0, "text": "git"}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": 1}
+{"op": "grid.text", "id": "Space-Saving", "r": 2, "c": 0, "text": "git"}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 1, "value": 5}
+{"op": "grid.set", "id": "Space-Saving", "r": 2, "c": 2, "value": 4}
+{"op": "seq.pop_front", "id": "stream"}
+{"op": "var", "name": "decrement rounds", "value": 4}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "Misra-Gries", "r": 2, "c": 1, "value": null}
+{"op": "grid.text", "id": "Space-Saving", "r": 0, "c": 0, "text": "test"}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 1, "value": 6}
+{"op": "grid.set", "id": "Space-Saving", "r": 0, "c": 2, "value": 5}
+{"op": "grid.new", "id": "counts", "rows": 6, "cols": 4, "walls": [], "values": null, "row_labels": ["ls", "git", "read", "test", "grep", "edit"], "col_labels": ["exact", "Misra-Gries", "Space-Saving", "Count-Min"]}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 2, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 0, "c": 3, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 2, "value": 5}
+{"op": "grid.set", "id": "counts", "r": 1, "c": 3, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 1, "value": 0}
+{"op": "grid.text", "id": "counts", "r": 2, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "counts", "r": 2, "c": 3, "value": 7}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 0, "value": 3}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 1, "value": 0}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 2, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 3, "c": 3, "value": 6}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 1, "value": 0}
+{"op": "grid.text", "id": "counts", "r": 4, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "counts", "r": 4, "c": 3, "value": 7}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 0, "value": 2}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 1, "value": 0}
+{"op": "grid.text", "id": "counts", "r": 5, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "counts", "r": 5, "c": 3, "value": 2}
+{"op": "note", "text": "No item is seen more than 16/4 times: the counters promise nothing"}
+{"op": "note", "text": "Misra-Gries counts are at most 4 too low; Space-Saving counts at most 'over' too high"}

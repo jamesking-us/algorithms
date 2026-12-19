@@ -1,0 +1,33 @@
+{
+  "id": "hashing/heavy-hitters",
+  "title": "Heavy hitters (Misra-Gries)",
+  "module": "B",
+  "tier": 2,
+  "summary": "Find the items that fill a large share of a stream with only k counters: Misra-Gries decrements them all when a newcomer finds none free, Space-Saving gives the newcomer the smallest one; every item above n/(k+1) survives in both.",
+  "complexity": {
+    "best": "O(1) per item with a hash map of the counters",
+    "average": "O(1) per item, amortised",
+    "worst": "O(k) per item",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "tool-calls",
+      "title": "Tool calls: two heavy hitters among many light ones"
+    },
+    {
+      "id": "no-heavy",
+      "title": "No item above n/(k+1): the counters promise nothing"
+    },
+    {
+      "id": "late-burst",
+      "title": "A burst of one error code at the end"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/heavy_hitters.py",
+    "cpp": "impl/cpp/topics/hashing/heavy_hitters.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/HeavyHitters.cs",
+    "java": "impl/java/src/main/java/topics/hashing/HeavyHitters.java"
+  }
+}

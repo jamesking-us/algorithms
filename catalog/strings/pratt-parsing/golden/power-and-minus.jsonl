@@ -1,0 +1,160 @@
+{"trace": 1, "topic": "strings/pratt-parsing", "input": "power-and-minus"}
+{"op": "legend", "state": "done", "name": "Read"}
+{"op": "legend", "state": "path", "name": "Compiled"}
+{"op": "grid.new", "id": "binding powers", "rows": 5, "cols": 2, "walls": [], "values": null, "row_labels": ["+ -", "*", "^", "prefix -", "call ("], "col_labels": ["left", "right"]}
+{"op": "grid.set", "id": "binding powers", "r": 0, "c": 0, "value": 10}
+{"op": "grid.set", "id": "binding powers", "r": 0, "c": 1, "value": 11}
+{"op": "grid.set", "id": "binding powers", "r": 1, "c": 0, "value": 20}
+{"op": "grid.set", "id": "binding powers", "r": 1, "c": 1, "value": 21}
+{"op": "grid.set", "id": "binding powers", "r": 2, "c": 0, "value": 31}
+{"op": "grid.set", "id": "binding powers", "r": 2, "c": 1, "value": 30}
+{"op": "grid.text", "id": "binding powers", "r": 3, "c": 0, "text": "-"}
+{"op": "grid.set", "id": "binding powers", "r": 3, "c": 1, "value": 25}
+{"op": "grid.set", "id": "binding powers", "r": 4, "c": 0, "value": 40}
+{"op": "grid.text", "id": "binding powers", "r": 4, "c": 1, "text": "-"}
+{"op": "text.new", "id": "source", "text": "2 ^ 3 ^ 2 - -4 ^ 2"}
+{"op": "nodes.new", "id": "tree", "layout": "tree"}
+{"op": "call", "name": "expression", "args": {"min_power": 0}}
+{"op": "text.range", "id": "source", "name": "token", "lo": 0, "hi": 0}
+{"op": "text.mark", "id": "source", "i": 0, "state": "done"}
+{"op": "nodes.add", "id": "tree", "node": 0, "value": 2, "label": "2"}
+{"op": "grid.get", "id": "binding powers", "r": 2, "c": 0}
+{"op": "text.range", "id": "source", "name": "token", "lo": 2, "hi": 2}
+{"op": "text.mark", "id": "source", "i": 2, "state": "done"}
+{"op": "grid.get", "id": "binding powers", "r": 2, "c": 1}
+{"op": "nodes.add", "id": "tree", "node": 1, "value": 0, "label": "^"}
+{"op": "nodes.children", "id": "tree", "node": 1, "children": [0]}
+{"op": "call", "name": "expression", "args": {"min_power": 30}}
+{"op": "text.range", "id": "source", "name": "token", "lo": 4, "hi": 4}
+{"op": "text.mark", "id": "source", "i": 4, "state": "done"}
+{"op": "nodes.add", "id": "tree", "node": 2, "value": 3, "label": "3"}
+{"op": "grid.get", "id": "binding powers", "r": 2, "c": 0}
+{"op": "text.range", "id": "source", "name": "token", "lo": 6, "hi": 6}
+{"op": "text.mark", "id": "source", "i": 6, "state": "done"}
+{"op": "grid.get", "id": "binding powers", "r": 2, "c": 1}
+{"op": "nodes.add", "id": "tree", "node": 3, "value": 0, "label": "^"}
+{"op": "nodes.children", "id": "tree", "node": 3, "children": [2]}
+{"op": "call", "name": "expression", "args": {"min_power": 30}}
+{"op": "text.range", "id": "source", "name": "token", "lo": 8, "hi": 8}
+{"op": "text.mark", "id": "source", "i": 8, "state": "done"}
+{"op": "nodes.add", "id": "tree", "node": 4, "value": 2, "label": "2"}
+{"op": "grid.get", "id": "binding powers", "r": 0, "c": 0}
+{"op": "note", "text": "- binds with 10 < 30: return, and the operator before takes the operand"}
+{"op": "return"}
+{"op": "nodes.children", "id": "tree", "node": 3, "children": [2, 4]}
+{"op": "grid.get", "id": "binding powers", "r": 0, "c": 0}
+{"op": "note", "text": "- binds with 10 < 30: return, and the operator before takes the operand"}
+{"op": "return"}
+{"op": "nodes.children", "id": "tree", "node": 1, "children": [0, 3]}
+{"op": "grid.get", "id": "binding powers", "r": 0, "c": 0}
+{"op": "text.range", "id": "source", "name": "token", "lo": 10, "hi": 10}
+{"op": "text.mark", "id": "source", "i": 10, "state": "done"}
+{"op": "grid.get", "id": "binding powers", "r": 0, "c": 1}
+{"op": "nodes.add", "id": "tree", "node": 5, "value": 0, "label": "-"}
+{"op": "nodes.children", "id": "tree", "node": 5, "children": [1]}
+{"op": "call", "name": "expression", "args": {"min_power": 11}}
+{"op": "text.range", "id": "source", "name": "token", "lo": 12, "hi": 12}
+{"op": "text.mark", "id": "source", "i": 12, "state": "done"}
+{"op": "grid.get", "id": "binding powers", "r": 3, "c": 1}
+{"op": "nodes.add", "id": "tree", "node": 6, "value": 0, "label": "neg"}
+{"op": "call", "name": "expression", "args": {"min_power": 25}}
+{"op": "text.range", "id": "source", "name": "token", "lo": 13, "hi": 13}
+{"op": "text.mark", "id": "source", "i": 13, "state": "done"}
+{"op": "nodes.add", "id": "tree", "node": 7, "value": 4, "label": "4"}
+{"op": "grid.get", "id": "binding powers", "r": 2, "c": 0}
+{"op": "text.range", "id": "source", "name": "token", "lo": 15, "hi": 15}
+{"op": "text.mark", "id": "source", "i": 15, "state": "done"}
+{"op": "grid.get", "id": "binding powers", "r": 2, "c": 1}
+{"op": "nodes.add", "id": "tree", "node": 8, "value": 0, "label": "^"}
+{"op": "nodes.children", "id": "tree", "node": 8, "children": [7]}
+{"op": "call", "name": "expression", "args": {"min_power": 30}}
+{"op": "text.range", "id": "source", "name": "token", "lo": 17, "hi": 17}
+{"op": "text.mark", "id": "source", "i": 17, "state": "done"}
+{"op": "nodes.add", "id": "tree", "node": 9, "value": 2, "label": "2"}
+{"op": "return"}
+{"op": "nodes.children", "id": "tree", "node": 8, "children": [7, 9]}
+{"op": "return"}
+{"op": "nodes.children", "id": "tree", "node": 6, "children": [8]}
+{"op": "return"}
+{"op": "nodes.children", "id": "tree", "node": 5, "children": [1, 6]}
+{"op": "return"}
+{"op": "text.range", "id": "source", "name": "token", "lo": 1, "hi": 0}
+{"op": "note", "text": "Compile the tree in post-order: operands first, then the operation that uses them"}
+{"op": "grid.new", "id": "bytecode", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["op", "arg"]}
+{"op": "grid.add_row", "id": "bytecode", "label": "0"}
+{"op": "grid.text", "id": "bytecode", "r": 0, "c": 0, "text": "push"}
+{"op": "grid.set", "id": "bytecode", "r": 0, "c": 1, "value": 2}
+{"op": "nodes.mark", "id": "tree", "node": 0, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "1"}
+{"op": "grid.text", "id": "bytecode", "r": 1, "c": 0, "text": "push"}
+{"op": "grid.set", "id": "bytecode", "r": 1, "c": 1, "value": 3}
+{"op": "nodes.mark", "id": "tree", "node": 2, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "2"}
+{"op": "grid.text", "id": "bytecode", "r": 2, "c": 0, "text": "push"}
+{"op": "grid.set", "id": "bytecode", "r": 2, "c": 1, "value": 2}
+{"op": "nodes.mark", "id": "tree", "node": 4, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "3"}
+{"op": "grid.text", "id": "bytecode", "r": 3, "c": 0, "text": "pow"}
+{"op": "nodes.mark", "id": "tree", "node": 3, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "4"}
+{"op": "grid.text", "id": "bytecode", "r": 4, "c": 0, "text": "pow"}
+{"op": "nodes.mark", "id": "tree", "node": 1, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "5"}
+{"op": "grid.text", "id": "bytecode", "r": 5, "c": 0, "text": "push"}
+{"op": "grid.set", "id": "bytecode", "r": 5, "c": 1, "value": 4}
+{"op": "nodes.mark", "id": "tree", "node": 7, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "6"}
+{"op": "grid.text", "id": "bytecode", "r": 6, "c": 0, "text": "push"}
+{"op": "grid.set", "id": "bytecode", "r": 6, "c": 1, "value": 2}
+{"op": "nodes.mark", "id": "tree", "node": 9, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "7"}
+{"op": "grid.text", "id": "bytecode", "r": 7, "c": 0, "text": "pow"}
+{"op": "nodes.mark", "id": "tree", "node": 8, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "8"}
+{"op": "grid.text", "id": "bytecode", "r": 8, "c": 0, "text": "neg"}
+{"op": "nodes.mark", "id": "tree", "node": 6, "state": "path"}
+{"op": "grid.add_row", "id": "bytecode", "label": "9"}
+{"op": "grid.text", "id": "bytecode", "r": 9, "c": 0, "text": "sub"}
+{"op": "nodes.mark", "id": "tree", "node": 5, "state": "path"}
+{"op": "seq.new", "id": "stack", "kind": "stack", "of": null}
+{"op": "grid.mark", "id": "bytecode", "r": 0, "c": 0, "state": "active"}
+{"op": "seq.push_back", "id": "stack", "value": 2}
+{"op": "grid.mark", "id": "bytecode", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 1, "c": 0, "state": "active"}
+{"op": "seq.push_back", "id": "stack", "value": 3}
+{"op": "grid.mark", "id": "bytecode", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 2, "c": 0, "state": "active"}
+{"op": "seq.push_back", "id": "stack", "value": 2}
+{"op": "grid.mark", "id": "bytecode", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 3, "c": 0, "state": "active"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.push_back", "id": "stack", "value": 9}
+{"op": "grid.mark", "id": "bytecode", "r": 3, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 4, "c": 0, "state": "active"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.push_back", "id": "stack", "value": 512}
+{"op": "grid.mark", "id": "bytecode", "r": 4, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 5, "c": 0, "state": "active"}
+{"op": "seq.push_back", "id": "stack", "value": 4}
+{"op": "grid.mark", "id": "bytecode", "r": 5, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 6, "c": 0, "state": "active"}
+{"op": "seq.push_back", "id": "stack", "value": 2}
+{"op": "grid.mark", "id": "bytecode", "r": 6, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 7, "c": 0, "state": "active"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.push_back", "id": "stack", "value": 16}
+{"op": "grid.mark", "id": "bytecode", "r": 7, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 8, "c": 0, "state": "active"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.push_back", "id": "stack", "value": -16}
+{"op": "grid.mark", "id": "bytecode", "r": 8, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bytecode", "r": 9, "c": 0, "state": "active"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "seq.push_back", "id": "stack", "value": 528}
+{"op": "grid.mark", "id": "bytecode", "r": 9, "c": 0, "state": "done"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "var", "name": "result", "value": 528}

@@ -1,0 +1,37 @@
+{
+  "id": "searching/compressed-posting-lists",
+  "title": "Compressed posting lists and Roaring bitmaps",
+  "module": "E",
+  "tier": 3,
+  "summary": "Store each word's sorted document ids as gaps in variable-byte or Elias-gamma codes, intersect two lists by merging or by galloping through the longer, and pack blocks of ids as arrays or bitmaps, whichever is smaller.",
+  "complexity": {
+    "best": "O(m log(n/m)) to intersect by galloping, m ≤ n",
+    "average": "O(n + m) to intersect by merging",
+    "worst": "O(n + m)",
+    "space": "about 2·log₂(average gap) + 1 bits per id in Elias gamma"
+  },
+  "inputs": [
+    {
+      "id": "rare-and-common",
+      "title": "A rare word and a common one: galloping wins"
+    },
+    {
+      "id": "similar-lengths",
+      "title": "Two lists of the same length: galloping saves nothing"
+    },
+    {
+      "id": "dense",
+      "title": "A word in almost every document: gaps of 1, bitmaps"
+    },
+    {
+      "id": "sparse",
+      "title": "A rare word with wide gaps: variable bytes beat gamma"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/searching/compressed_posting_lists.py",
+    "cpp": "impl/cpp/topics/searching/compressed_posting_lists.cpp",
+    "csharp": "impl/csharp/Topics/Searching/CompressedPostingLists.cs",
+    "java": "impl/java/src/main/java/topics/searching/CompressedPostingLists.java"
+  }
+}

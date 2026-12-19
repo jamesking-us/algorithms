@@ -1,0 +1,37 @@
+{
+  "id": "hashing/streaming-quantiles",
+  "title": "Streaming quantiles (KLL sketch)",
+  "module": "B",
+  "tier": 3,
+  "summary": "Answer median and percentile queries over a stream from a few dozen stored items: full levels are sorted and halved, every other item kept from a random start, and the survivors move up a level with double weight.",
+  "complexity": {
+    "best": "O(1) amortised per item",
+    "average": "O(log(n/k)) amortised per item, with sorting",
+    "worst": "O(k log k) for one insert that compacts",
+    "space": "O(k log(n/k)) items"
+  },
+  "inputs": [
+    {
+      "id": "random",
+      "title": "40 values in random order, k = 8"
+    },
+    {
+      "id": "sorted",
+      "title": "The same values sorted: the bound does not depend on the order"
+    },
+    {
+      "id": "fixed-offsets",
+      "title": "Always keeping the first of each pair: errors pile up on one side"
+    },
+    {
+      "id": "small-k",
+      "title": "k = 4: less memory, a looser bound"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/streaming_quantiles.py",
+    "cpp": "impl/cpp/topics/hashing/streaming_quantiles.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/StreamingQuantiles.cs",
+    "java": "impl/java/src/main/java/topics/hashing/StreamingQuantiles.java"
+  }
+}
