@@ -121,13 +121,6 @@ func (tr *tree) startsWith(prefix string) []string {
 	return found
 }
 
-// words returns every stored word in alphabetical order, untraced.
-func (tr *tree) words() []string {
-	var found []string
-	tr.gather(tr.root, "", &found)
-	return found
-}
-
 // split puts a node on the link label below above, after its first shared letters. It
 // returns the new node.
 func (tr *tree) split(above *algoviz.Node, label string, shared int, rest string) *algoviz.Node {
@@ -239,18 +232,6 @@ func (tr *tree) clearMarks() {
 		node.Mark("done")
 	}
 	tr.marked = tr.marked[:0]
-}
-
-func (tr *tree) gather(node *algoviz.Node, text string, found *[]string) {
-	if tr.endsWord[node.ID()] {
-		*found = append(*found, text)
-	}
-	for i := 0; i < len(alphabet); i++ {
-		label := tr.labelFor(node, alphabet[i])
-		if label != "" {
-			tr.gather(node.Child(label), text+label, found)
-		}
-	}
 }
 
 func Run(input algoviz.JSON, t *algoviz.Tracer) {

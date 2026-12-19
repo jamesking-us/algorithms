@@ -103,24 +103,6 @@ func (tr *tree) height(node *algoviz.Node) int {
 	return tr.heights[node.ID()]
 }
 
-// keys returns the keys in increasing order, untraced.
-func (tr *tree) keys() []int {
-	var keys []int
-	var stack []*algoviz.Node
-	node := tr.root
-	for len(stack) > 0 || node != nil {
-		for node != nil {
-			stack = append(stack, node)
-			node = node.Left()
-		}
-		node = stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-		keys = append(keys, node.Peek())
-		node = node.Right()
-	}
-	return keys
-}
-
 // rebalance rotates if one side of node is two levels taller. It returns the top of the subtree.
 func (tr *tree) rebalance(node *algoviz.Node) *algoviz.Node {
 	tr.updateHeight(node)

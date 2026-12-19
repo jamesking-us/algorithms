@@ -144,24 +144,6 @@ func (tr *tree) findAll(low, high int) []*algoviz.Node {
 
 func (tr *tree) maxOf(node *algoviz.Node) int { return tr.maxes[node.ID()] }
 
-// intervals returns the intervals in increasing order, untraced.
-func (tr *tree) intervals() [][2]int {
-	var intervals [][2]int
-	var stack []*algoviz.Node
-	node := tr.root
-	for len(stack) > 0 || node != nil {
-		for node != nil {
-			stack = append(stack, node)
-			node = node.Left()
-		}
-		node = stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-		intervals = append(intervals, [2]int{node.PeekKey(low0), node.PeekKey(high1)})
-		node = node.Right()
-	}
-	return intervals
-}
-
 // collect adds the overlapping intervals of this subtree to found, in order, skipping what
 // cannot overlap.
 func (tr *tree) collect(node *algoviz.Node, low, high int, found *[]*algoviz.Node) {

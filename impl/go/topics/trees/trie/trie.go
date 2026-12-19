@@ -3,8 +3,6 @@ package trie
 
 import "algoviz"
 
-const alphabet = "abcdefghijklmnopqrstuvwxyz"
-
 // trie stores words: non-empty strings of lowercase letters.
 type trie struct {
 	t        *algoviz.Tracer
@@ -72,13 +70,6 @@ func (tr *trie) startsWith(prefix string) bool {
 	return end != nil
 }
 
-// words returns every stored word in alphabetical order, untraced.
-func (tr *trie) words() []string {
-	var found []string
-	tr.collect(tr.root, "", &found)
-	return found
-}
-
 // walk follows the letters of text down from the root. It returns the node reached, or nil.
 func (tr *trie) walk(text string) *algoviz.Node {
 	cur := tr.root
@@ -94,19 +85,6 @@ func (tr *trie) walk(text string) *algoviz.Node {
 		tr.nodes.Pointer("cur", cur)
 	}
 	return cur
-}
-
-func (tr *trie) collect(node *algoviz.Node, prefix string, found *[]string) {
-	if tr.endsWord[node.ID()] {
-		*found = append(*found, prefix)
-	}
-	for i := 0; i < len(alphabet); i++ {
-		letter := alphabet[i : i+1]
-		child := node.Child(letter)
-		if child != nil {
-			tr.collect(child, prefix+letter, found)
-		}
-	}
 }
 
 func Run(input algoviz.JSON, t *algoviz.Tracer) {

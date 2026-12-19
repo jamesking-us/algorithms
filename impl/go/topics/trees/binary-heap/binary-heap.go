@@ -66,11 +66,6 @@ func (h *heap) extractMin() (int, bool) {
 	return smallest, true
 }
 
-// values returns the values in array order, untraced.
-func (h *heap) values() []int {
-	return h.items.Values()[:h.size]
-}
-
 // padded returns the values followed by zeros, one slot for each unit of capacity.
 func padded(values []int, capacity int) []int {
 	out := make([]int, capacity)
