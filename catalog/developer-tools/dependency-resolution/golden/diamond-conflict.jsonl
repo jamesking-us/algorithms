@@ -1,0 +1,60 @@
+{"trace": 1, "topic": "developer-tools/dependency-resolution", "input": "diamond-conflict"}
+{"op": "legend", "state": "done", "name": "Chosen"}
+{"op": "legend", "state": "target", "name": "Clashes with a choice already made"}
+{"op": "legend", "state": "frontier", "name": "Tried: led to a dead end"}
+{"op": "legend", "state": "visited", "name": "Skipped: a learned conflict rules it out"}
+{"op": "grid.new", "id": "versions", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["app", "left", "right", "base"], "col_labels": ["v3", "v2", "v1"]}
+{"op": "grid.set", "id": "versions", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "versions", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "versions", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "versions", "r": 2, "c": 2, "value": 1}
+{"op": "grid.set", "id": "versions", "r": 3, "c": 0, "value": 3}
+{"op": "grid.set", "id": "versions", "r": 3, "c": 1, "value": 2}
+{"op": "grid.set", "id": "versions", "r": 3, "c": 2, "value": 1}
+{"op": "grid.new", "id": "learned conflicts", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["times used"]}
+{"op": "var", "name": "versions tried", "value": 0}
+{"op": "var", "name": "versions tried", "value": 1}
+{"op": "grid.mark", "id": "versions", "r": 0, "c": 2, "state": "done"}
+{"op": "var", "name": "versions tried", "value": 2}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 1, "state": "done"}
+{"op": "var", "name": "versions tried", "value": 3}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 0, "state": "target"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 1, "state": "target"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.add_row", "id": "learned conflicts", "label": "left 2 + right 1: no base"}
+{"op": "grid.set", "id": "learned conflicts", "r": 0, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.add_row", "id": "learned conflicts", "label": "app 1 + left 2: no right"}
+{"op": "grid.set", "id": "learned conflicts", "r": 1, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 1, "state": "frontier"}
+{"op": "var", "name": "versions tried", "value": 4}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 2, "state": "done"}
+{"op": "var", "name": "versions tried", "value": 5}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 0, "state": "target"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 1, "state": "target"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "versions", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.add_row", "id": "learned conflicts", "label": "left 1 + right 1: no base"}
+{"op": "grid.set", "id": "learned conflicts", "r": 2, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "versions", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.add_row", "id": "learned conflicts", "label": "app 1 + left 1: no right"}
+{"op": "grid.set", "id": "learned conflicts", "r": 3, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "versions", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.add_row", "id": "learned conflicts", "label": "app 1: no left"}
+{"op": "grid.set", "id": "learned conflicts", "r": 4, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "versions", "r": 0, "c": 2, "state": "frontier"}
+{"op": "grid.mark", "id": "versions", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.add_row", "id": "learned conflicts", "label": "whatever is chosen: no app"}
+{"op": "grid.set", "id": "learned conflicts", "r": 5, "c": 0, "value": 0}
+{"op": "note", "text": "There is no solution, found after trying 5 versions. The learned conflicts, read from the top, are the explanation: each follows from the ranges and the lines above it"}

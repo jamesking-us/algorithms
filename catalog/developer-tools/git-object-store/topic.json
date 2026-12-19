@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/git-object-store",
+  "title": "Git object store",
+  "module": "S",
+  "tier": 2,
+  "summary": "Keep every file, directory listing and commit under the hash of its own content, so that anything written twice is stored once and a commit that changes one file adds one blob, one tree and one commit.",
+  "complexity": {
+    "best": "O(s) to hash s bytes; nothing is written if the hash is already stored",
+    "average": "k blobs, one tree and one commit for a commit that changes k files",
+    "worst": "n blobs, one tree and one commit for a first commit of n files",
+    "space": "one object for each distinct content"
+  },
+  "inputs": [
+    {
+      "id": "one-file-changed",
+      "title": "A second commit changes one file: one blob, one tree and one commit are new"
+    },
+    {
+      "id": "first-commit",
+      "title": "A first commit of three files: three blobs, a tree and a commit"
+    },
+    {
+      "id": "identical-files",
+      "title": "Two files with the same content are one blob"
+    },
+    {
+      "id": "branch-and-merge",
+      "title": "Two branches and a merge: a commit with two parents and no new blob"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/git_object_store.py",
+    "cpp": "impl/cpp/topics/developer_tools/git_object_store.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/GitObjectStore.cs",
+    "java": "impl/java/src/main/java/topics/developertools/GitObjectStore.java"
+  }
+}

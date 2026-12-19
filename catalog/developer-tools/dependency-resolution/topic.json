@@ -1,0 +1,41 @@
+{
+  "id": "developer-tools/dependency-resolution",
+  "title": "Dependency resolution",
+  "module": "S",
+  "tier": 3,
+  "summary": "Choose one version of every needed package so that all version ranges are met: backtrack over versions newest first, and at each dead end record which choices caused it so the search never repeats it.",
+  "complexity": {
+    "best": "O(p) choices when the newest version of each of p packages fits",
+    "average": "depends on the registry; learned conflicts cut most repeated dead ends",
+    "worst": "exponential: the problem is NP-complete",
+    "space": "O(p) for the choices, plus the learned conflicts"
+  },
+  "inputs": [
+    {
+      "id": "backtrack-once",
+      "title": "The newest ui needs a cert that net cannot use: go back and take the older ui"
+    },
+    {
+      "id": "newest-works",
+      "title": "The newest version of everything fits"
+    },
+    {
+      "id": "diamond-conflict",
+      "title": "A diamond with no solution, and the chain of reasons why"
+    },
+    {
+      "id": "thrashing",
+      "title": "A late dead end caused by an early choice, without learning"
+    },
+    {
+      "id": "thrashing-learned",
+      "title": "The same registry with conflict learning"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/dependency_resolution.py",
+    "cpp": "impl/cpp/topics/developer_tools/dependency_resolution.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/DependencyResolution.cs",
+    "java": "impl/java/src/main/java/topics/developertools/DependencyResolution.java"
+  }
+}

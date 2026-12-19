@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/syntax-tree-diff",
+  "title": "Syntax-tree diff",
+  "module": "S",
+  "tier": 3,
+  "summary": "Compare two versions of a program as syntax trees: match identical subtrees by hash from the top down, match the remaining nodes by shared children from the bottom up, and read inserts, deletes, updates and moves off the matching.",
+  "complexity": {
+    "best": "O(n + m) to hash when the trees are identical",
+    "average": "O(n·m) as written, for trees of n and m nodes",
+    "worst": "O(n·m) node comparisons; the result is not guaranteed to be shortest",
+    "space": "O(n + m)"
+  },
+  "inputs": [
+    {
+      "id": "renamed-variable",
+      "title": "A variable is renamed: one update, where a line diff replaces the whole line"
+    },
+    {
+      "id": "moved-function",
+      "title": "A function is moved: one move, where a line diff deletes it and adds it again"
+    },
+    {
+      "id": "added-argument",
+      "title": "An argument is added to a call: one insert"
+    },
+    {
+      "id": "rewritten",
+      "title": "A rewrite: nothing matches, and the script deletes and inserts everything"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/syntax_tree_diff.py",
+    "cpp": "impl/cpp/topics/developer_tools/syntax_tree_diff.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/SyntaxTreeDiff.cs",
+    "java": "impl/java/src/main/java/topics/developertools/SyntaxTreeDiff.java"
+  }
+}

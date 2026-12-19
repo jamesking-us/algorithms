@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/operational-transformation",
+  "title": "Operational transformation",
+  "module": "S",
+  "tier": 3,
+  "summary": "Let two clients edit one text at once: each operation carries a position, and before it is applied to a copy that has already taken a concurrent operation its position is shifted to allow for it.",
+  "complexity": {
+    "best": "O(1) to transform one operation against another",
+    "average": "O(k) for an operation that arrives after k concurrent ones",
+    "worst": "O(k) for each operation",
+    "space": "O(1) for each operation; the text itself is stored plain"
+  },
+  "inputs": [
+    {
+      "id": "different-positions",
+      "title": "Two insertions at different places: the later one shifts"
+    },
+    {
+      "id": "same-position",
+      "title": "Two insertions at the same place: the client id breaks the tie"
+    },
+    {
+      "id": "insert-against-delete",
+      "title": "An insertion against a deletion, then the same character deleted twice"
+    },
+    {
+      "id": "untransformed",
+      "title": "The first case with no transformation: the copies diverge"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/operational_transformation.py",
+    "cpp": "impl/cpp/topics/developer_tools/operational_transformation.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/OperationalTransformation.cs",
+    "java": "impl/java/src/main/java/topics/developertools/OperationalTransformation.java"
+  }
+}
