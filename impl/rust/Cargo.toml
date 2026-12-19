@@ -1,0 +1,28 @@
+[package]
+name = "algoviz"
+version = "0.1.0"
+edition = "2024"
+description = "The Rust tracer library and runner of the algorithm visualizer"
+publish = false
+build = "build.rs"
+
+# No dependencies: the JSON reader and writer, the Prng and fmath are written out in src/.
+
+[lib]
+name = "algoviz"
+path = "src/lib.rs"
+
+[[bin]]
+name = "algoviz-runner"
+path = "src/main.rs"
+
+[profile.release]
+# Rust never fuses a multiply and an add (no fp-contract, no fast-math), so release builds
+# compute exactly what the other languages compute. Keep it that way: no target-cpu flags
+# that change results, no f64::mul_add in topics.
+panic = "unwind"
+# Python's integers never overflow. An overflow in a port is a bug (or a hash that should use
+# wrapping_mul), so it panics, in release builds too, instead of wrapping silently.
+overflow-checks = true
+# Rebuilding after a change to one topic recompiles only what changed.
+incremental = true
