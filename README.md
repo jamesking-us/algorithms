@@ -50,3 +50,10 @@ python3 ../tools/algoviz.py export site/public/traces           # traces for the
 npm run dev                                                     # http://localhost:4321
 npm run typecheck && npm test
 ```
+
+## License
+
+© 2027 James King. The code is under the [MIT License](LICENSE): use it, adapt it and teach with it freely.
+The written content (lessons, topic descriptions and the site's text) is under
+[CC BY-NC 4.0](LICENSE-CONTENT.md): share and adapt it for any non-commercial purpose, teaching included,
+with credit to Visual Algorithms.
