@@ -1,0 +1,33 @@
+{
+  "id": "developer-tools/symbolic-execution",
+  "title": "Symbolic execution",
+  "module": "S",
+  "tier": 3,
+  "summary": "Run a function on unknown inputs: fork at each branch, carry the condition every path needs, drop paths no input satisfies, and solve the condition of a failing path to get a concrete input that triggers it.",
+  "complexity": {
+    "best": "O(p · s)",
+    "average": "O(p · s) solver calls aside",
+    "worst": "O(2^b · s)",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "nested-conditions",
+      "title": "A bug behind three nested conditions: 2 inputs in 10000 reach it"
+    },
+    {
+      "id": "infeasible-branch",
+      "title": "A branch no input can take is pruned; the real bug is elsewhere"
+    },
+    {
+      "id": "loop",
+      "title": "A loop on an unknown bound: one more path per iteration, cut off after four"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/symbolic_execution.py",
+    "cpp": "impl/cpp/topics/developer_tools/symbolic_execution.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/SymbolicExecution.cs",
+    "java": "impl/java/src/main/java/topics/developertools/SymbolicExecution.java"
+  }
+}

@@ -1,0 +1,1 @@
+{"sources": ["fetch"], "sanitisers": ["quote"], "sinks": ["shell", "send"], "body": [{"def": "page", "call": "fetch", "args": ["'news'"]}, {"def": "safe", "call": "quote", "args": ["page"]}, {"def": "cmd", "expr": ["'echo '", "+", "safe"]}, {"call": "shell", "args": ["cmd"]}, {"def": "note", "expr": ["'seen '", "+", "page"]}, {"call": "send", "args": ["note"]}]}

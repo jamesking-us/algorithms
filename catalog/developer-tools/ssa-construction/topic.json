@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/ssa-construction",
+  "title": "SSA construction",
+  "module": "S",
+  "tier": 3,
+  "summary": "Turn a control-flow graph into static single assignment form: compute dominators and dominance frontiers, place a phi function wherever two definitions of a variable can meet, and rename so that every name is assigned once.",
+  "complexity": {
+    "best": "O(b + s)",
+    "average": "O(b² + s)",
+    "worst": "O(b² · v + s)",
+    "space": "O(b² + s)"
+  },
+  "inputs": [
+    {
+      "id": "branch-and-join",
+      "title": "A branch and a join: one phi where two definitions of x meet"
+    },
+    {
+      "id": "straight-line",
+      "title": "Straight-line code: no phi, only new names"
+    },
+    {
+      "id": "loop",
+      "title": "A loop: phis at the header, completed after the body is renamed"
+    },
+    {
+      "id": "branch-in-loop",
+      "title": "A branch inside a loop: s needs two phis, n needs none"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/ssa_construction.py",
+    "cpp": "impl/cpp/topics/developer_tools/ssa_construction.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/SsaConstruction.cs",
+    "java": "impl/java/src/main/java/topics/developertools/SsaConstruction.java"
+  }
+}

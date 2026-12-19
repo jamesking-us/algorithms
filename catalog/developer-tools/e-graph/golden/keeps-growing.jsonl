@@ -1,0 +1,111 @@
+{"trace": 1, "topic": "developer-tools/e-graph", "input": "keeps-growing"}
+{"op": "legend", "state": "rejected", "name": "Copy of an earlier node"}
+{"op": "legend", "state": "path", "name": "In the cheapest term"}
+{"op": "grid.new", "id": "rules", "rows": 2, "cols": 2, "walls": [], "values": null, "row_labels": ["swap: ?x + ?y => ?y + ?x", "regroup: ?x + (?y + ?z) => (?x + ?y) + ?z"], "col_labels": ["matches", "merges"]}
+{"op": "var", "name": "start cost", "value": 10}
+{"op": "text.new", "id": "rewriting", "text": "a+(b+(c+d))"}
+{"op": "var", "name": "greedy step", "value": "1: swap"}
+{"op": "text.splice", "id": "rewriting", "i": 0, "count": 11, "text": "(b+(c+d))+a"}
+{"op": "var", "name": "greedy step", "value": "2: swap"}
+{"op": "text.splice", "id": "rewriting", "i": 0, "count": 11, "text": "a+(b+(c+d))"}
+{"op": "var", "name": "greedy step", "value": "3: swap"}
+{"op": "text.splice", "id": "rewriting", "i": 0, "count": 11, "text": "(b+(c+d))+a"}
+{"op": "var", "name": "greedy step", "value": "4: swap"}
+{"op": "text.splice", "id": "rewriting", "i": 0, "count": 11, "text": "a+(b+(c+d))"}
+{"op": "var", "name": "greedy step", "value": "5: swap"}
+{"op": "text.splice", "id": "rewriting", "i": 0, "count": 11, "text": "(b+(c+d))+a"}
+{"op": "var", "name": "greedy step", "value": "6: swap"}
+{"op": "text.splice", "id": "rewriting", "i": 0, "count": 11, "text": "a+(b+(c+d))"}
+{"op": "note", "text": "Stopped after 6 steps with a rule still fitting"}
+{"op": "var", "name": "greedy cost", "value": 10}
+{"op": "grid.new", "id": "e-nodes", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["class", "cost"]}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e0: a"}
+{"op": "grid.set", "id": "e-nodes", "r": 0, "c": 0, "value": 0}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e1: b"}
+{"op": "grid.set", "id": "e-nodes", "r": 1, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e2: c"}
+{"op": "grid.set", "id": "e-nodes", "r": 2, "c": 0, "value": 2}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e3: d"}
+{"op": "grid.set", "id": "e-nodes", "r": 3, "c": 0, "value": 3}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e4: e2 + e3"}
+{"op": "grid.set", "id": "e-nodes", "r": 4, "c": 0, "value": 4}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e5: e1 + e4"}
+{"op": "grid.set", "id": "e-nodes", "r": 5, "c": 0, "value": 5}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e6: e0 + e5"}
+{"op": "grid.set", "id": "e-nodes", "r": 6, "c": 0, "value": 6}
+{"op": "var", "name": "iteration", "value": 1}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 0, "value": 2}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e7: e3 + e2"}
+{"op": "grid.set", "id": "e-nodes", "r": 7, "c": 0, "value": 7}
+{"op": "grid.set", "id": "e-nodes", "r": 7, "c": 0, "value": 4}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e8: e4 + e1"}
+{"op": "grid.set", "id": "e-nodes", "r": 8, "c": 0, "value": 8}
+{"op": "grid.set", "id": "e-nodes", "r": 8, "c": 0, "value": 5}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 2}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e9: e5 + e0"}
+{"op": "grid.set", "id": "e-nodes", "r": 9, "c": 0, "value": 9}
+{"op": "grid.set", "id": "e-nodes", "r": 9, "c": 0, "value": 6}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 3}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e10: e1 + e2"}
+{"op": "grid.set", "id": "e-nodes", "r": 10, "c": 0, "value": 10}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e11: e10 + e3"}
+{"op": "grid.set", "id": "e-nodes", "r": 11, "c": 0, "value": 11}
+{"op": "grid.set", "id": "e-nodes", "r": 11, "c": 0, "value": 5}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e12: e0 + e1"}
+{"op": "grid.set", "id": "e-nodes", "r": 12, "c": 0, "value": 12}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e13: e12 + e4"}
+{"op": "grid.set", "id": "e-nodes", "r": 13, "c": 0, "value": 13}
+{"op": "grid.set", "id": "e-nodes", "r": 13, "c": 0, "value": 6}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 1, "value": 2}
+{"op": "var", "name": "e-nodes", "value": 14}
+{"op": "var", "name": "iteration", "value": 2}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 0, "value": 10}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 0, "value": 7}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e14: e3 + e10"}
+{"op": "grid.set", "id": "e-nodes", "r": 14, "c": 0, "value": 14}
+{"op": "grid.set", "id": "e-nodes", "r": 14, "c": 0, "value": 5}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 4}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e15: e4 + e12"}
+{"op": "grid.set", "id": "e-nodes", "r": 15, "c": 0, "value": 15}
+{"op": "grid.set", "id": "e-nodes", "r": 15, "c": 0, "value": 6}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 5}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e16: e2 + e1"}
+{"op": "grid.set", "id": "e-nodes", "r": 16, "c": 0, "value": 16}
+{"op": "grid.set", "id": "e-nodes", "r": 16, "c": 0, "value": 10}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 6}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e17: e1 + e0"}
+{"op": "grid.set", "id": "e-nodes", "r": 17, "c": 0, "value": 17}
+{"op": "grid.set", "id": "e-nodes", "r": 17, "c": 0, "value": 12}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 7}
+{"op": "var", "name": "e-nodes", "value": 18}
+{"op": "note", "text": "Stopped at the limit with 18 e-nodes and rules still adding more: the answer is the best form found so far, not the best there is"}
+{"op": "grid.set", "id": "e-nodes", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 4, "c": 1, "value": 4}
+{"op": "grid.set", "id": "e-nodes", "r": 5, "c": 1, "value": 7}
+{"op": "grid.set", "id": "e-nodes", "r": 6, "c": 1, "value": 10}
+{"op": "grid.set", "id": "e-nodes", "r": 7, "c": 1, "value": 4}
+{"op": "grid.set", "id": "e-nodes", "r": 8, "c": 1, "value": 7}
+{"op": "grid.set", "id": "e-nodes", "r": 9, "c": 1, "value": 10}
+{"op": "grid.set", "id": "e-nodes", "r": 10, "c": 1, "value": 4}
+{"op": "grid.set", "id": "e-nodes", "r": 11, "c": 1, "value": 7}
+{"op": "grid.set", "id": "e-nodes", "r": 12, "c": 1, "value": 4}
+{"op": "grid.set", "id": "e-nodes", "r": 13, "c": 1, "value": 10}
+{"op": "grid.set", "id": "e-nodes", "r": 14, "c": 1, "value": 7}
+{"op": "grid.set", "id": "e-nodes", "r": 15, "c": 1, "value": 10}
+{"op": "grid.set", "id": "e-nodes", "r": 16, "c": 1, "value": 4}
+{"op": "grid.set", "id": "e-nodes", "r": 17, "c": 1, "value": 4}
+{"op": "grid.mark", "id": "e-nodes", "r": 6, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "e-nodes", "r": 0, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "e-nodes", "r": 5, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "e-nodes", "r": 1, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "e-nodes", "r": 4, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "e-nodes", "r": 2, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "e-nodes", "r": 3, "c": 1, "state": "path"}
+{"op": "var", "name": "best", "value": "a + (b + (c + d))"}
+{"op": "var", "name": "best cost", "value": 10}
