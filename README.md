@@ -4,6 +4,8 @@ A teaching aid for college professors and senior engineers. Every commonly taugh
 and data structure, implemented in C++, C#, Java and Python, and watchable as it executes in
 a web-based rendering.
 
+**Live site: [visualalgorithms.org](https://visualalgorithms.org)**
+
 Every animation is a recording of real code. Each implementation emits a language-neutral
 **trace** of what it did; one web player renders traces. All four languages must produce the
 same trace for the same input, which is checked in CI.
@@ -40,6 +42,6 @@ gradle -p impl/java test
 
 cd web && npm install
 python3 ../tools/algoviz.py export site/public/traces           # traces for the site
-SITE_BASE=/ npm run dev                                         # http://localhost:4321
+npm run dev                                                     # http://localhost:4321
 npm run typecheck && npm test
 ```
