@@ -1,0 +1,37 @@
+{
+  "id": "language-models/product-quantization",
+  "title": "Product quantization for vector search",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Split each vector into parts, replace each part by the nearest of a few k-means centroids, and rank database vectors for a query by adding up looked-up part distances instead of computing full ones.",
+  "complexity": {
+    "best": "O(n x M) per query with table lookups, plus O(M x k x d/M) to build the tables",
+    "average": "O(n x M + k x d)",
+    "worst": "O(n x M + k x d)",
+    "space": "O(n x M) codes plus O(M x k x d/M) centroids"
+  },
+  "inputs": [
+    {
+      "id": "clustered",
+      "title": "Clustered vectors: part centroids fit the data and the approximate nearest match the true ones"
+    },
+    {
+      "id": "uniform",
+      "title": "Uniform vectors: no clusters to find, so codes lose more and the rankings differ"
+    },
+    {
+      "id": "small-codebook",
+      "title": "Two centroids per part: codes too coarse to tell vectors apart"
+    },
+    {
+      "id": "more-parts",
+      "title": "Four parts of two coordinates: finer codes recover more of the true nearest"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/product_quantization.py",
+    "cpp": "impl/cpp/topics/language_models/product_quantization.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/ProductQuantization.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/ProductQuantization.java"
+  }
+}

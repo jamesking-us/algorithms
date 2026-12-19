@@ -1,0 +1,185 @@
+{"trace": 1, "topic": "language-models/paged-kv-cache", "input": "shared-prefix"}
+{"op": "legend", "state": "visited", "name": "Shared page"}
+{"op": "grid.new", "id": "pages", "rows": 10, "cols": 6, "walls": [], "values": null, "row_labels": ["page 0", "page 1", "page 2", "page 3", "page 4", "page 5", "page 6", "page 7", "page 8", "page 9"], "col_labels": ["1", "2", "3", "4", "refs", "used by"]}
+{"op": "grid.new", "id": "block tables", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["A", "B", "C"], "col_labels": ["1-4", "5-8", "9-12", "13-16"]}
+{"op": "seq.new", "id": "free pages", "kind": "queue", "of": null}
+{"op": "seq.push_back", "id": "free pages", "value": 0}
+{"op": "seq.push_back", "id": "free pages", "value": 1}
+{"op": "seq.push_back", "id": "free pages", "value": 2}
+{"op": "seq.push_back", "id": "free pages", "value": 3}
+{"op": "seq.push_back", "id": "free pages", "value": 4}
+{"op": "seq.push_back", "id": "free pages", "value": 5}
+{"op": "seq.push_back", "id": "free pages", "value": 6}
+{"op": "seq.push_back", "id": "free pages", "value": 7}
+{"op": "seq.push_back", "id": "free pages", "value": 8}
+{"op": "seq.push_back", "id": "free pages", "value": 9}
+{"op": "plot.new", "id": "memory", "series": ["tokens", "paged", "contiguous"], "x_label": "step", "y_label": "slots", "styles": ["step", "step", "step"]}
+{"op": "plot.reference", "id": "memory", "name": "pool", "y": 40}
+{"op": "seq.new", "id": "waiting", "kind": "queue", "of": null}
+{"op": "var", "name": "step", "value": 0}
+{"op": "seq.push_back", "id": "waiting", "value": "A"}
+{"op": "seq.push_back", "id": "waiting", "value": "B"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "seq.pop_front", "id": "free pages"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 5, "text": "A"}
+{"op": "grid.set", "id": "block tables", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 0, "text": "tell"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 1, "text": "me"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 2, "text": "a"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 3, "text": "story"}
+{"op": "seq.pop_front", "id": "free pages"}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 5, "text": "A"}
+{"op": "grid.set", "id": "block tables", "r": 0, "c": 1, "value": 1}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 0, "text": "about"}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 1, "text": "foxes"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 4, "value": 2}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 4, "state": "visited"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 5, "text": "A,B"}
+{"op": "grid.set", "id": "block tables", "r": 1, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "block tables", "r": 1, "c": 0, "state": "visited"}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 4, "value": 2}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 4, "state": "visited"}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 5, "text": "A,B"}
+{"op": "grid.set", "id": "block tables", "r": 1, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "block tables", "r": 1, "c": 1, "state": "visited"}
+{"op": "note", "text": "B starts with the same 6 tokens as A: it shares 2 page(s) instead of computing them again"}
+{"op": "seq.pop_front", "id": "free pages"}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 5, "text": "A"}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 0, "text": "about"}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 1, "text": "foxes"}
+{"op": "note", "text": "Copy on write: A is about to write into page 1, which 1 other request(s) also use, so it copies the page to page 2 first"}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 5, "text": "B"}
+{"op": "grid.set", "id": "block tables", "r": 0, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "block tables", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 2, "text": "once"}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 2, "text": "a"}
+{"op": "plot.add", "id": "memory", "series": "tokens", "x": 0, "y": 14}
+{"op": "plot.add", "id": "memory", "series": "paged", "x": 0, "y": 12}
+{"op": "plot.add", "id": "memory", "series": "contiguous", "x": 0, "y": 32}
+{"op": "var", "name": "step", "value": 1}
+{"op": "seq.push_back", "id": "waiting", "value": "C"}
+{"op": "seq.pop_front", "id": "waiting"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 4, "value": 3}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 4, "state": "visited"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 5, "text": "A,B,C"}
+{"op": "grid.set", "id": "block tables", "r": 2, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "block tables", "r": 2, "c": 0, "state": "visited"}
+{"op": "note", "text": "C starts with the same 4 tokens as A: it shares 1 page(s) instead of computing them again"}
+{"op": "seq.pop_front", "id": "free pages"}
+{"op": "grid.set", "id": "pages", "r": 3, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 3, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 3, "c": 5, "text": "C"}
+{"op": "grid.set", "id": "block tables", "r": 2, "c": 1, "value": 3}
+{"op": "grid.text", "id": "pages", "r": 3, "c": 0, "text": "about"}
+{"op": "grid.text", "id": "pages", "r": 3, "c": 1, "text": "whales"}
+{"op": "grid.text", "id": "pages", "r": 2, "c": 3, "text": "upon"}
+{"op": "grid.text", "id": "pages", "r": 1, "c": 3, "text": "fox"}
+{"op": "grid.text", "id": "pages", "r": 3, "c": 2, "text": "deep"}
+{"op": "plot.add", "id": "memory", "series": "tokens", "x": 1, "y": 23}
+{"op": "plot.add", "id": "memory", "series": "paged", "x": 1, "y": 16}
+{"op": "plot.add", "id": "memory", "series": "contiguous", "x": 1, "y": 48}
+{"op": "var", "name": "step", "value": 2}
+{"op": "seq.pop_front", "id": "free pages"}
+{"op": "grid.set", "id": "pages", "r": 4, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 4, "c": 5, "text": "A"}
+{"op": "grid.set", "id": "block tables", "r": 0, "c": 2, "value": 4}
+{"op": "grid.text", "id": "pages", "r": 4, "c": 0, "text": "a"}
+{"op": "seq.pop_front", "id": "free pages"}
+{"op": "grid.set", "id": "pages", "r": 5, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 5, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 5, "c": 5, "text": "B"}
+{"op": "grid.set", "id": "block tables", "r": 1, "c": 2, "value": 5}
+{"op": "grid.text", "id": "pages", "r": 5, "c": 0, "text": "lived"}
+{"op": "note", "text": "B is done: 9 tokens in 3 page(s), 3 slot(s) unused. A contiguous reservation of 16 would leave 7 unused"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 4, "value": 2}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 4, "state": "visited"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 5, "text": "A,C"}
+{"op": "grid.set", "id": "block tables", "r": 1, "c": 0, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 2, "value": null}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 3, "value": null}
+{"op": "seq.push_back", "id": "free pages", "value": 1}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "pages", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 1, "c": 5, "value": null}
+{"op": "grid.set", "id": "block tables", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 5, "c": 0, "value": null}
+{"op": "grid.set", "id": "pages", "r": 5, "c": 1, "value": null}
+{"op": "grid.set", "id": "pages", "r": 5, "c": 2, "value": null}
+{"op": "grid.set", "id": "pages", "r": 5, "c": 3, "value": null}
+{"op": "seq.push_back", "id": "free pages", "value": 5}
+{"op": "grid.set", "id": "pages", "r": 5, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "pages", "r": 5, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 5, "c": 5, "value": null}
+{"op": "grid.set", "id": "block tables", "r": 1, "c": 2, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 3, "c": 3, "text": "below"}
+{"op": "note", "text": "C is done: 8 tokens in 2 page(s), 0 slot(s) unused. A contiguous reservation of 16 would leave 8 unused"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 4, "value": 1}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "pages", "r": 0, "c": 5, "text": "A"}
+{"op": "grid.set", "id": "block tables", "r": 2, "c": 0, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 3, "c": 0, "value": null}
+{"op": "grid.set", "id": "pages", "r": 3, "c": 1, "value": null}
+{"op": "grid.set", "id": "pages", "r": 3, "c": 2, "value": null}
+{"op": "grid.set", "id": "pages", "r": 3, "c": 3, "value": null}
+{"op": "seq.push_back", "id": "free pages", "value": 3}
+{"op": "grid.set", "id": "pages", "r": 3, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "pages", "r": 3, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 3, "c": 5, "value": null}
+{"op": "grid.set", "id": "block tables", "r": 2, "c": 1, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 2, "c": 1, "state": "idle"}
+{"op": "plot.add", "id": "memory", "series": "tokens", "x": 2, "y": 9}
+{"op": "plot.add", "id": "memory", "series": "paged", "x": 2, "y": 12}
+{"op": "plot.add", "id": "memory", "series": "contiguous", "x": 2, "y": 16}
+{"op": "var", "name": "step", "value": 3}
+{"op": "grid.text", "id": "pages", "r": 4, "c": 1, "text": "time"}
+{"op": "note", "text": "A is done: 10 tokens in 3 page(s), 2 slot(s) unused. A contiguous reservation of 16 would leave 6 unused"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 3, "value": null}
+{"op": "seq.push_back", "id": "free pages", "value": 0}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "pages", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 0, "c": 5, "value": null}
+{"op": "grid.set", "id": "block tables", "r": 0, "c": 0, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 1, "value": null}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 2, "value": null}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 3, "value": null}
+{"op": "seq.push_back", "id": "free pages", "value": 2}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "pages", "r": 2, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 2, "c": 5, "value": null}
+{"op": "grid.set", "id": "block tables", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 4, "c": 0, "value": null}
+{"op": "grid.set", "id": "pages", "r": 4, "c": 1, "value": null}
+{"op": "grid.set", "id": "pages", "r": 4, "c": 2, "value": null}
+{"op": "grid.set", "id": "pages", "r": 4, "c": 3, "value": null}
+{"op": "seq.push_back", "id": "free pages", "value": 4}
+{"op": "grid.set", "id": "pages", "r": 4, "c": 4, "value": 0}
+{"op": "grid.mark", "id": "pages", "r": 4, "c": 4, "state": "idle"}
+{"op": "grid.set", "id": "pages", "r": 4, "c": 5, "value": null}
+{"op": "grid.set", "id": "block tables", "r": 0, "c": 2, "value": null}
+{"op": "grid.mark", "id": "block tables", "r": 0, "c": 2, "state": "idle"}
+{"op": "plot.add", "id": "memory", "series": "tokens", "x": 3, "y": 0}
+{"op": "plot.add", "id": "memory", "series": "paged", "x": 3, "y": 0}
+{"op": "plot.add", "id": "memory", "series": "contiguous", "x": 3, "y": 0}
+{"op": "note", "text": "At the peak, pages held 16 slots; contiguous reservations of 16 would have needed 48 of the 40 slots in the pool"}

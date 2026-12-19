@@ -1,0 +1,37 @@
+{
+  "id": "language-models/preference-learning",
+  "title": "Preference learning: reward models and DPO",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Fit a reward model to pairwise preferences with the Bradley-Terry likelihood, then train a policy directly on the same pairs with DPO and compare it with the reference reweighted by exp(reward / beta).",
+  "complexity": {
+    "best": "O(E x P) for E epochs over P pairs",
+    "average": "O(E x P)",
+    "worst": "O(E x P)",
+    "space": "O(P + answers)"
+  },
+  "inputs": [
+    {
+      "id": "clean",
+      "title": "A noise-free labeller: the reward model ranks the answers as their quality does"
+    },
+    {
+      "id": "noisy",
+      "title": "A noisy labeller: fewer clear wins, so rewards and the policy spread out"
+    },
+    {
+      "id": "beta",
+      "title": "Two values of beta: a small beta lets the policy move far from the reference, a large one keeps it close"
+    },
+    {
+      "id": "length-bias",
+      "title": "A labeller who likes long answers: the reward model learns the bias too"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/preference_learning.py",
+    "cpp": "impl/cpp/topics/language_models/preference_learning.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/PreferenceLearning.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/PreferenceLearning.java"
+  }
+}

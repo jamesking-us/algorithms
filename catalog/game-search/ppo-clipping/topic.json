@@ -1,0 +1,37 @@
+{
+  "id": "game-search/ppo-clipping",
+  "title": "PPO clipping",
+  "module": "M",
+  "tier": 3,
+  "summary": "Reuse one batch of experience for several gradient steps, but stop each sample from pushing once the new policy's probability ratio leaves a band of 1 plus or minus epsilon.",
+  "complexity": {
+    "best": "O(E x B x A) per iteration for E epochs, a batch of B and A arms",
+    "average": "O(E x B x A)",
+    "worst": "O(E x B x A)",
+    "space": "O(B + A)"
+  },
+  "inputs": [
+    {
+      "id": "unclipped-collapses",
+      "title": "Without clipping, a lucky batch locks the policy onto a bad arm"
+    },
+    {
+      "id": "clipped-stable",
+      "title": "Clip 0.2 settles on the best arm where the unclipped run locks onto a worse one"
+    },
+    {
+      "id": "epsilon-too-small",
+      "title": "Epsilon 0.02: every update is cut short, so learning is slow"
+    },
+    {
+      "id": "epsilon-large",
+      "title": "Epsilon 5: the band is so wide that clipping almost never acts"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/ppo_clipping.py",
+    "cpp": "impl/cpp/topics/game_search/ppo_clipping.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/PpoClipping.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/PpoClipping.java"
+  }
+}
