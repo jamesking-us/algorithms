@@ -30,6 +30,10 @@ def paths(topic_id: str) -> dict[str, str]:
         "cpp": f"impl/cpp/topics/{snake_dirs}/{snake}.cpp",
         "csharp": f"impl/csharp/Topics/{'/'.join(pascal(d) for d in dirs)}/{pascal(name)}.cs",
         "java": f"impl/java/src/main/java/topics/{'/'.join(d.replace('-', '') for d in dirs)}/{pascal(name)}.java",
+        "typescript": f"impl/typescript/topics/{topic_id}.ts",
+        "go": f"impl/go/topics/{topic_id}/{name}.go",
+        "rust": f"impl/rust/src/topics/{snake_dirs}/{snake}.rs",
+        "c": f"impl/c/topics/{snake_dirs}/{snake}.c",
     }
 
 
@@ -90,6 +94,40 @@ public final class {cls} {{
         throw new UnsupportedOperationException();
     }}
 }}
+''',
+        "typescript": f'''// {title}.
+import type {{ Tracer }} from '#algoviz';
+
+export function run(_input: unknown, _t: Tracer): void {{
+  throw new Error('not implemented');
+}}
+''',
+        "go": f'''// {title}.
+package {name.replace("-", "")}
+
+import "algoviz"
+
+func Run(input algoviz.JSON, t *algoviz.Tracer) {{
+	panic("not implemented")
+}}
+''',
+        "rust": f'''//! {title}.
+
+use algoviz::prelude::*;
+
+pub fn run(_input: &Json, _t: &Tracer) {{
+    unimplemented!()
+}}
+''',
+        "c": f'''// {title}.
+#include "algoviz/topic.h"
+
+static void run(const AvJson *input, AvTracer *t) {{
+  (void)input;
+  (void)t;
+}}
+
+ALGOVIZ_TOPIC("{topic_id}", run);
 ''',
     }
 
