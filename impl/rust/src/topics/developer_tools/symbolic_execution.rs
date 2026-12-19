@@ -79,7 +79,7 @@ fn parse(source: &Json, depth: usize, labels: &mut Vec<String>) -> Rc<Vec<Statem
             statement.tokens = item["if"].as_string_vec();
             labels.push(format!("{indent}if {}:", spaced(&item["if"])));
             statement.then = parse(&item["then"], depth + 1, labels);
-            if item.contains("else") && item["else"].len() > 0 {
+            if item.contains("else") && !item["else"].is_empty() {
                 labels.push(format!("{indent}else:"));
                 statement.otherwise = parse(&item["else"], depth + 1, labels);
             }

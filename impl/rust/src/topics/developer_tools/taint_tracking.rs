@@ -157,7 +157,7 @@ impl Program {
                 statement.comparison = condition[1].clone();
                 self.labels.push(format!("{indent}if {}:", condition.join(" ")));
                 statement.then = self.parse(&item["then"], in_scope, depth + 1);
-                if item.contains("else") && item["else"].len() > 0 {
+                if item.contains("else") && !item["else"].is_empty() {
                     self.labels.push(format!("{indent}else:"));
                     statement.otherwise = self.parse(&item["else"], in_scope, depth + 1);
                 }

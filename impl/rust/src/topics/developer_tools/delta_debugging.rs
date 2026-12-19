@@ -95,9 +95,8 @@ impl Reducer {
                 chunks.push(current[k * size / pieces..(k + 1) * size / pieces].to_vec());
             }
             let mut reduced = false;
-            for k in 0..pieces {
+            for (k, chunk) in chunks.iter().enumerate() {
                 // does one chunk fail alone?
-                let chunk = &chunks[k];
                 if self.test(&format!("only {} of {pieces}", k + 1), chunk, &current) {
                     current = chunk.clone();
                     pieces = 2;
@@ -107,8 +106,7 @@ impl Reducer {
             }
             if !reduced && pieces > 2 {
                 // does the input fail without one chunk? (With two chunks that is the other chunk.)
-                for k in 0..pieces {
-                    let chunk = &chunks[k];
+                for (k, chunk) in chunks.iter().enumerate() {
                     let mut rest = Vec::new();
                     for &i in &current {
                         if !chunk.contains(&i) {

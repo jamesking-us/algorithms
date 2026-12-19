@@ -261,7 +261,7 @@ impl<'a> IntervalAnalysis<'a> {
                 }
                 let lo = state[2 * v];
                 let hi = state[2 * v + 1];
-                let safe = lo >= 0 && hi <= self.length - 1;
+                let safe = lo >= 0 && hi < self.length;
                 verdicts.push(if safe { "safe" } else { "alarm" });
                 self.table().mark(row, 2 * v, if safe { "done" } else { "target" });
                 self.table().mark(row, 2 * v + 1, if safe { "done" } else { "target" });
@@ -303,7 +303,7 @@ impl<'a> IntervalAnalysis<'a> {
         }
         for item in input["guards"].as_array() {
             let mut guard =
-                Guard { present: item.len() > 0, variable: String::new(), comparison: String::new(), constant: 0 };
+                Guard { present: !item.is_empty(), variable: String::new(), comparison: String::new(), constant: 0 };
             if guard.present {
                 guard.variable = item[0].as_str().to_string();
                 guard.comparison = item[1].as_str().to_string();
