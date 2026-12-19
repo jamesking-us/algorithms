@@ -462,9 +462,14 @@ def test_least_squares_matches_numpy(seed, degree, extra):
     expected = np.linalg.solve(rows.T @ rows + cv.RIDGE * np.eye(degree + 1), rows.T @ np.array(ys))
     assert np.allclose(found, expected, atol=1e-6, rtol=1e-6)
     if extra > degree:
-        # With enough points the ridge hardly matters: the plain least-squares answer is close.
+        # The ridge moves the fit only a little: going from plain least squares to a ridge of lambda
+        # changes the fitted values by at most lambda * |c| / s_min, where c is the plain solution and
+        # s_min the smallest singular value of the rows. (A fixed tolerance on the coefficients is not
+        # true: when the powers of x are nearly dependent the tiny ridge can move them a lot.)
         plain = np.linalg.lstsq(rows, np.array(ys), rcond=None)[0]
-        assert np.allclose(found, plain, atol=1e-3)
+        s_min = np.linalg.svd(rows, compute_uv=False)[-1]
+        bound = cv.RIDGE * np.linalg.norm(plain) / s_min
+        assert np.linalg.norm(rows @ np.array(found) - rows @ plain) <= bound * 1.01 + 1e-9
 
 
 @given(st.lists(st.floats(-3, 3), min_size=1, max_size=8), st.floats(-2, 2))
