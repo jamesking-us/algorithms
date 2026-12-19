@@ -1,0 +1,93 @@
+{"trace": 1, "topic": "game-search/htn-planning", "input": "no-plan"}
+{"op": "legend", "state": "active", "name": "Expanding"}
+{"op": "legend", "state": "frontier", "name": "Method chosen"}
+{"op": "legend", "state": "done", "name": "Done"}
+{"op": "legend", "state": "rejected", "name": "Failed"}
+{"op": "nodes.new", "id": "decomposition", "layout": "tree"}
+{"op": "grid.new", "id": "state", "rows": 1, "cols": 3, "walls": [], "values": null, "row_labels": ["now"], "col_labels": ["at", "cash", "ticket"]}
+{"op": "seq.new", "id": "plan", "kind": "stack", "of": null}
+{"op": "nodes.add", "id": "decomposition", "node": 0, "value": 0, "label": "travel(home,office)"}
+{"op": "grid.text", "id": "state", "r": 0, "c": 0, "text": "home"}
+{"op": "grid.set", "id": "state", "r": 0, "c": 1, "value": 6}
+{"op": "grid.text", "id": "state", "r": 0, "c": 2, "text": "no"}
+{"op": "var", "name": "tasks expanded", "value": 1}
+{"op": "nodes.mark", "id": "decomposition", "node": 0, "state": "active"}
+{"op": "nodes.add", "id": "decomposition", "node": 1, "value": 1, "label": "by taxi"}
+{"op": "nodes.link", "id": "decomposition", "node": 0, "field": "m1", "to": 1}
+{"op": "nodes.mark", "id": "decomposition", "node": 1, "state": "rejected"}
+{"op": "nodes.add", "id": "decomposition", "node": 2, "value": 2, "label": "on foot"}
+{"op": "nodes.link", "id": "decomposition", "node": 0, "field": "m2", "to": 2}
+{"op": "nodes.mark", "id": "decomposition", "node": 2, "state": "rejected"}
+{"op": "nodes.add", "id": "decomposition", "node": 3, "value": 3, "label": "by train"}
+{"op": "nodes.link", "id": "decomposition", "node": 0, "field": "m3", "to": 3}
+{"op": "nodes.mark", "id": "decomposition", "node": 3, "state": "frontier"}
+{"op": "nodes.add", "id": "decomposition", "node": 4, "value": 1, "label": "travel(home,A)"}
+{"op": "nodes.link", "id": "decomposition", "node": 3, "field": "s1", "to": 4}
+{"op": "nodes.add", "id": "decomposition", "node": 5, "value": 2, "label": "buy(A)"}
+{"op": "nodes.link", "id": "decomposition", "node": 3, "field": "s2", "to": 5}
+{"op": "nodes.add", "id": "decomposition", "node": 6, "value": 3, "label": "train(A,B)"}
+{"op": "nodes.link", "id": "decomposition", "node": 3, "field": "s3", "to": 6}
+{"op": "nodes.add", "id": "decomposition", "node": 7, "value": 4, "label": "travel(B,office)"}
+{"op": "nodes.link", "id": "decomposition", "node": 3, "field": "s4", "to": 7}
+{"op": "var", "name": "tasks expanded", "value": 2}
+{"op": "nodes.mark", "id": "decomposition", "node": 4, "state": "active"}
+{"op": "nodes.add", "id": "decomposition", "node": 8, "value": 1, "label": "by taxi"}
+{"op": "nodes.link", "id": "decomposition", "node": 4, "field": "m1", "to": 8}
+{"op": "nodes.mark", "id": "decomposition", "node": 8, "state": "frontier"}
+{"op": "nodes.add", "id": "decomposition", "node": 9, "value": 1, "label": "taxi(home,A)"}
+{"op": "nodes.link", "id": "decomposition", "node": 8, "field": "s1", "to": 9}
+{"op": "var", "name": "tasks expanded", "value": 3}
+{"op": "nodes.mark", "id": "decomposition", "node": 9, "state": "active"}
+{"op": "seq.push_back", "id": "plan", "value": "taxi(home,A)"}
+{"op": "nodes.mark", "id": "decomposition", "node": 9, "state": "done"}
+{"op": "grid.text", "id": "state", "r": 0, "c": 0, "text": "A"}
+{"op": "grid.set", "id": "state", "r": 0, "c": 1, "value": 2}
+{"op": "var", "name": "tasks expanded", "value": 4}
+{"op": "nodes.mark", "id": "decomposition", "node": 5, "state": "active"}
+{"op": "nodes.mark", "id": "decomposition", "node": 5, "state": "rejected"}
+{"op": "note", "text": "buy(A) cannot be done: a precondition is false"}
+{"op": "seq.pop_back", "id": "plan"}
+{"op": "grid.text", "id": "state", "r": 0, "c": 0, "text": "home"}
+{"op": "grid.set", "id": "state", "r": 0, "c": 1, "value": 6}
+{"op": "nodes.mark", "id": "decomposition", "node": 8, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 9, "state": "rejected"}
+{"op": "note", "text": "travel(home,A) by taxi leads to a dead end: back up and try the next method"}
+{"op": "nodes.add", "id": "decomposition", "node": 10, "value": 2, "label": "on foot"}
+{"op": "nodes.link", "id": "decomposition", "node": 4, "field": "m2", "to": 10}
+{"op": "nodes.mark", "id": "decomposition", "node": 10, "state": "frontier"}
+{"op": "nodes.add", "id": "decomposition", "node": 11, "value": 1, "label": "walk(home,A)"}
+{"op": "nodes.link", "id": "decomposition", "node": 10, "field": "s1", "to": 11}
+{"op": "var", "name": "tasks expanded", "value": 5}
+{"op": "nodes.mark", "id": "decomposition", "node": 11, "state": "active"}
+{"op": "seq.push_back", "id": "plan", "value": "walk(home,A)"}
+{"op": "nodes.mark", "id": "decomposition", "node": 11, "state": "done"}
+{"op": "grid.text", "id": "state", "r": 0, "c": 0, "text": "A"}
+{"op": "var", "name": "tasks expanded", "value": 6}
+{"op": "nodes.mark", "id": "decomposition", "node": 5, "state": "active"}
+{"op": "nodes.mark", "id": "decomposition", "node": 5, "state": "rejected"}
+{"op": "note", "text": "buy(A) cannot be done: a precondition is false"}
+{"op": "seq.pop_back", "id": "plan"}
+{"op": "grid.text", "id": "state", "r": 0, "c": 0, "text": "home"}
+{"op": "nodes.mark", "id": "decomposition", "node": 10, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 11, "state": "rejected"}
+{"op": "note", "text": "travel(home,A) on foot leads to a dead end: back up and try the next method"}
+{"op": "nodes.add", "id": "decomposition", "node": 12, "value": 3, "label": "by train"}
+{"op": "nodes.link", "id": "decomposition", "node": 4, "field": "m3", "to": 12}
+{"op": "nodes.mark", "id": "decomposition", "node": 12, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 4, "state": "rejected"}
+{"op": "note", "text": "No method of travel(home,A) works from here: it fails, and so does the choice above it"}
+{"op": "nodes.mark", "id": "decomposition", "node": 3, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 4, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 8, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 9, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 10, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 11, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 12, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 5, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 6, "state": "rejected"}
+{"op": "nodes.mark", "id": "decomposition", "node": 7, "state": "rejected"}
+{"op": "note", "text": "travel(home,office) by train leads to a dead end: back up and try the next method"}
+{"op": "nodes.mark", "id": "decomposition", "node": 0, "state": "rejected"}
+{"op": "note", "text": "Every method has been tried: there is no way to do travel(home,office) with 6 in cash"}
+{"op": "var", "name": "flat search expanded", "value": 12}
+{"op": "note", "text": "A breadth-first search over the primitive actions expands all 12 reachable states and also finds no plan"}

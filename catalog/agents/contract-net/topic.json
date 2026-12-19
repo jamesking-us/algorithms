@@ -1,0 +1,37 @@
+{
+  "id": "agents/contract-net",
+  "title": "Contract-net task allocation",
+  "module": "R",
+  "tier": 2,
+  "summary": "Allocate tasks among agents by auction: a manager announces each task, workers with the skill bid when they would finish it, the earliest bid wins and full workers decline; compared with dealing the tasks round robin and with work stealing, it wins when skills differ and loses when the bids are wrong.",
+  "complexity": {
+    "best": "O(w) messages per task",
+    "average": "2w + 1 messages per task for w workers",
+    "worst": "O(t · w) messages, and a schedule as bad as the worst estimate",
+    "space": "O(t · w) bids"
+  },
+  "inputs": [
+    {
+      "id": "skills-matter",
+      "title": "A coder, a writer and a tester: bids send each task to the worker suited to it"
+    },
+    {
+      "id": "busy-workers-decline",
+      "title": "Each worker takes at most two tasks: the coder declines, and the last code tasks wait"
+    },
+    {
+      "id": "bad-estimate",
+      "title": "W2 bids as if it coded eight times faster than it does: it wins, and the work finishes late"
+    },
+    {
+      "id": "same-skills",
+      "title": "Three identical workers: bidding balances the load, as stealing does, for four times the messages"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/contract_net.py",
+    "cpp": "impl/cpp/topics/agents/contract_net.cpp",
+    "csharp": "impl/csharp/Topics/Agents/ContractNet.cs",
+    "java": "impl/java/src/main/java/topics/agents/ContractNet.java"
+  }
+}

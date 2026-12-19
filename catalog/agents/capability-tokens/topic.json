@@ -1,0 +1,37 @@
+{
+  "id": "agents/capability-tokens",
+  "title": "Capability tokens with caveats",
+  "module": "R",
+  "tier": 2,
+  "summary": "Hand an agent a token it can narrow but not widen: each caveat (a path prefix, read-only, an expiry) is signed with the previous signature as the key, so a holder can add caveats without the root key but cannot remove one, and the service recomputes the chain and checks every caveat.",
+  "complexity": {
+    "best": "O(c) hashes to check a token with c caveats",
+    "average": "O(c · L) for caveats of length L",
+    "worst": "O(c · L)",
+    "space": "O(c) caveats and one signature"
+  },
+  "inputs": [
+    {
+      "id": "narrowed-token",
+      "title": "The service, an agent and a subagent each narrow the token: reads inside every limit are allowed"
+    },
+    {
+      "id": "dropped-caveat",
+      "title": "A write fails the read-only caveat; deleting that caveat, or the expiry, breaks the signature"
+    },
+    {
+      "id": "expired",
+      "title": "The same read is allowed at times 20 and 49 and denied at 50 by 'expires 50'"
+    },
+    {
+      "id": "outside-prefix",
+      "title": "A subagent adds 'path /' to widen the token: every earlier prefix still applies"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/capability_tokens.py",
+    "cpp": "impl/cpp/topics/agents/capability_tokens.cpp",
+    "csharp": "impl/csharp/Topics/Agents/CapabilityTokens.cs",
+    "java": "impl/java/src/main/java/topics/agents/CapabilityTokens.java"
+  }
+}

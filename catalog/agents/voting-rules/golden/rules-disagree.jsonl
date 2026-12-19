@@ -1,0 +1,153 @@
+{"trace": 1, "topic": "agents/voting-rules", "input": "rules-disagree"}
+{"op": "legend", "state": "frontier", "name": "Counted"}
+{"op": "legend", "state": "done", "name": "Wins"}
+{"op": "legend", "state": "rejected", "name": "Eliminated"}
+{"op": "grid.new", "id": "ballots", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["2 judges", "4 judges", "3 judges", "4 judges"], "col_labels": ["1st", "2nd", "3rd", "4th"]}
+{"op": "grid.text", "id": "ballots", "r": 0, "c": 0, "text": "D"}
+{"op": "grid.text", "id": "ballots", "r": 0, "c": 1, "text": "C"}
+{"op": "grid.text", "id": "ballots", "r": 0, "c": 2, "text": "A"}
+{"op": "grid.text", "id": "ballots", "r": 0, "c": 3, "text": "B"}
+{"op": "grid.text", "id": "ballots", "r": 1, "c": 0, "text": "A"}
+{"op": "grid.text", "id": "ballots", "r": 1, "c": 1, "text": "C"}
+{"op": "grid.text", "id": "ballots", "r": 1, "c": 2, "text": "B"}
+{"op": "grid.text", "id": "ballots", "r": 1, "c": 3, "text": "D"}
+{"op": "grid.text", "id": "ballots", "r": 2, "c": 0, "text": "B"}
+{"op": "grid.text", "id": "ballots", "r": 2, "c": 1, "text": "C"}
+{"op": "grid.text", "id": "ballots", "r": 2, "c": 2, "text": "A"}
+{"op": "grid.text", "id": "ballots", "r": 2, "c": 3, "text": "D"}
+{"op": "grid.text", "id": "ballots", "r": 3, "c": 0, "text": "D"}
+{"op": "grid.text", "id": "ballots", "r": 3, "c": 1, "text": "B"}
+{"op": "grid.text", "id": "ballots", "r": 3, "c": 2, "text": "C"}
+{"op": "grid.text", "id": "ballots", "r": 3, "c": 3, "text": "A"}
+{"op": "grid.new", "id": "scores", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D"], "col_labels": ["plurality", "Borda", "runoff", "pairwise wins"]}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 0}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 2}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 0, "value": 4}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 0, "value": 3}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 0, "value": 6}
+{"op": "grid.mark", "id": "scores", "r": 3, "c": 0, "state": "done"}
+{"op": "var", "name": "plurality winner", "value": "D"}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 6}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 4}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 14}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 12}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 13}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 18}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 1, "value": 17}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 1, "value": 18}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 1, "value": 21}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 1, "value": 22}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 1, "state": "done"}
+{"op": "var", "name": "Borda winner", "value": "C"}
+{"op": "var", "name": "runoff round", "value": 1}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 2, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 6}
+{"op": "grid.text", "id": "scores", "r": 2, "c": 2, "text": "out 1"}
+{"op": "grid.mark", "id": "scores", "r": 2, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 1, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 2, "state": "rejected"}
+{"op": "note", "text": "Runoff round 1: no majority, so C, with the fewest first choices (0), is removed and its ballots go to their next choice"}
+{"op": "var", "name": "runoff round", "value": 2}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 6}
+{"op": "grid.text", "id": "scores", "r": 1, "c": 2, "text": "out 2"}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 2, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 1, "state": "rejected"}
+{"op": "note", "text": "Runoff round 2: no majority, so B, with the fewest first choices (3), is removed and its ballots go to their next choice"}
+{"op": "var", "name": "runoff round", "value": 3}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 2, "value": 7}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 2, "value": 6}
+{"op": "grid.mark", "id": "scores", "r": 0, "c": 2, "state": "done"}
+{"op": "note", "text": "Runoff round 3: A has 7 of 13 first choices, a majority"}
+{"op": "var", "name": "runoff winner", "value": "A"}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "ballots", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.new", "id": "head to head", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D"], "col_labels": ["A", "B", "C", "D"]}
+{"op": "grid.text", "id": "head to head", "r": 0, "c": 0, "text": "-"}
+{"op": "grid.set", "id": "head to head", "r": 0, "c": 1, "value": 6}
+{"op": "grid.set", "id": "head to head", "r": 0, "c": 2, "value": 4}
+{"op": "grid.set", "id": "head to head", "r": 0, "c": 3, "value": 7}
+{"op": "grid.mark", "id": "head to head", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "scores", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "head to head", "r": 1, "c": 0, "value": 7}
+{"op": "grid.mark", "id": "head to head", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "head to head", "r": 1, "c": 1, "text": "-"}
+{"op": "grid.set", "id": "head to head", "r": 1, "c": 2, "value": 7}
+{"op": "grid.mark", "id": "head to head", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "head to head", "r": 1, "c": 3, "value": 7}
+{"op": "grid.mark", "id": "head to head", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "scores", "r": 1, "c": 3, "value": 3}
+{"op": "grid.set", "id": "head to head", "r": 2, "c": 0, "value": 9}
+{"op": "grid.mark", "id": "head to head", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "head to head", "r": 2, "c": 1, "value": 6}
+{"op": "grid.text", "id": "head to head", "r": 2, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "head to head", "r": 2, "c": 3, "value": 7}
+{"op": "grid.mark", "id": "head to head", "r": 2, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "scores", "r": 2, "c": 3, "value": 2}
+{"op": "grid.set", "id": "head to head", "r": 3, "c": 0, "value": 6}
+{"op": "grid.set", "id": "head to head", "r": 3, "c": 1, "value": 6}
+{"op": "grid.set", "id": "head to head", "r": 3, "c": 2, "value": 6}
+{"op": "grid.text", "id": "head to head", "r": 3, "c": 3, "text": "-"}
+{"op": "grid.set", "id": "scores", "r": 3, "c": 3, "value": 0}
+{"op": "grid.mark", "id": "scores", "r": 1, "c": 3, "state": "done"}
+{"op": "var", "name": "Condorcet winner", "value": "B"}
+{"op": "note", "text": "Plurality elects D, the Borda count C, instant runoff A; B beats every other candidate head to head"}

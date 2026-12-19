@@ -1,0 +1,221 @@
+{"trace": 1, "topic": "developer-tools/log-template-mining", "input": "lengths-split"}
+{"op": "legend", "state": "active", "name": "Route"}
+{"op": "legend", "state": "done", "name": "Agrees"}
+{"op": "legend", "state": "rejected", "name": "Differs"}
+{"op": "legend", "state": "frontier", "name": "Wildcard"}
+{"op": "graph.new", "id": "parse tree", "directed": true, "nodes": [], "edges": [], "layout": "layers-down"}
+{"op": "graph.add_node", "id": "parse tree", "node": 0, "label": "root", "x": null, "y": null}
+{"op": "grid.new", "id": "compare", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["line", "template"], "col_labels": ["1", "2", "3", "4", "5"]}
+{"op": "var", "name": "threshold", "value": "60%"}
+{"op": "var", "name": "line", "value": "1 of 8: 12 requests queued for worker-a"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 0, "text": "12"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 1, "text": "requests"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 2, "text": "queued"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 4, "text": "worker-a"}
+{"op": "grid.mark", "id": "compare", "r": 0, "c": 0, "state": "active"}
+{"op": "graph.add_node", "id": "parse tree", "node": 1, "label": "len 5", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 0, "v": 1, "weight": 1}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "active"}
+{"op": "graph.add_node", "id": "parse tree", "node": 2, "label": "<*>", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 1, "v": 2, "weight": 1}
+{"op": "graph.node", "id": "parse tree", "node": 2, "state": "active"}
+{"op": "var", "name": "similarity", "value": "no template in this leaf yet"}
+{"op": "graph.add_node", "id": "parse tree", "node": 3, "label": "T1", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 2, "v": 3, "weight": 1}
+{"op": "var", "name": "template", "value": "T1: 12 requests queued for worker-a"}
+{"op": "graph.value", "id": "parse tree", "node": 3, "value": 1}
+{"op": "graph.node", "id": "parse tree", "node": 3, "state": "active"}
+{"op": "var", "name": "line", "value": "2 of 8: opened session for alice"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 3, "state": "idle"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 0, "text": "opened"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 1, "text": "session"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 2, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "alice"}
+{"op": "grid.set", "id": "compare", "r": 0, "c": 4, "value": null}
+{"op": "note", "text": "The first line with 4 tokens: it can only join a template of the same length"}
+{"op": "graph.add_node", "id": "parse tree", "node": 4, "label": "len 4", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 0, "v": 4, "weight": 1}
+{"op": "graph.node", "id": "parse tree", "node": 4, "state": "active"}
+{"op": "graph.add_node", "id": "parse tree", "node": 5, "label": "opened", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 4, "v": 5, "weight": 1}
+{"op": "graph.node", "id": "parse tree", "node": 5, "state": "active"}
+{"op": "var", "name": "template", "value": null}
+{"op": "var", "name": "similarity", "value": "no template in this leaf yet"}
+{"op": "graph.add_node", "id": "parse tree", "node": 6, "label": "T2", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 5, "v": 6, "weight": 1}
+{"op": "var", "name": "template", "value": "T2: opened session for alice"}
+{"op": "graph.value", "id": "parse tree", "node": 6, "value": 1}
+{"op": "graph.node", "id": "parse tree", "node": 6, "state": "active"}
+{"op": "var", "name": "line", "value": "3 of 8: 7 requests queued for worker-b"}
+{"op": "graph.node", "id": "parse tree", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 5, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 6, "state": "idle"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 0, "text": "7"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 1, "text": "requests"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 2, "text": "queued"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 4, "text": "worker-b"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "parse tree", "node": 2, "state": "active"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 0, "text": "12"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 1, "text": "requests"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 2, "text": "queued"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 3, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 4, "text": "worker-a"}
+{"op": "var", "name": "template", "value": "T1: 12 requests queued for worker-a"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 4, "state": "rejected"}
+{"op": "var", "name": "similarity", "value": "T1: 3/5 = 60%"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 0, "text": "<*>"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 4, "text": "<*>"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 4, "state": "frontier"}
+{"op": "note", "text": "T1 absorbs the line: the positions that differ become <*>"}
+{"op": "var", "name": "template", "value": "T1: <*> requests queued for <*>"}
+{"op": "graph.value", "id": "parse tree", "node": 3, "value": 2}
+{"op": "graph.node", "id": "parse tree", "node": 3, "state": "active"}
+{"op": "var", "name": "line", "value": "4 of 8: opened session for bob lee"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 3, "state": "idle"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 0, "text": "opened"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 1, "text": "session"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 2, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "bob"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 4, "text": "lee"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "active"}
+{"op": "graph.add_node", "id": "parse tree", "node": 7, "label": "opened", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 1, "v": 7, "weight": 1}
+{"op": "graph.node", "id": "parse tree", "node": 7, "state": "active"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 0, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 2, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 3, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 4, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 4, "state": "idle"}
+{"op": "var", "name": "template", "value": null}
+{"op": "var", "name": "similarity", "value": "no template in this leaf yet"}
+{"op": "graph.add_node", "id": "parse tree", "node": 8, "label": "T3", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 7, "v": 8, "weight": 1}
+{"op": "var", "name": "template", "value": "T3: opened session for bob lee"}
+{"op": "graph.value", "id": "parse tree", "node": 8, "value": 1}
+{"op": "graph.node", "id": "parse tree", "node": 8, "state": "active"}
+{"op": "var", "name": "line", "value": "5 of 8: opened session for carol"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 7, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 8, "state": "idle"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "carol"}
+{"op": "grid.set", "id": "compare", "r": 0, "c": 4, "value": null}
+{"op": "graph.node", "id": "parse tree", "node": 4, "state": "active"}
+{"op": "graph.node", "id": "parse tree", "node": 5, "state": "active"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 0, "text": "opened"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 1, "text": "session"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 2, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 3, "text": "alice"}
+{"op": "var", "name": "template", "value": "T2: opened session for alice"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "rejected"}
+{"op": "var", "name": "similarity", "value": "T2: 3/4 = 75%"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 3, "text": "<*>"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "frontier"}
+{"op": "note", "text": "T2 absorbs the line: the positions that differ become <*>"}
+{"op": "var", "name": "template", "value": "T2: opened session for <*>"}
+{"op": "graph.value", "id": "parse tree", "node": 6, "value": 2}
+{"op": "graph.node", "id": "parse tree", "node": 6, "state": "active"}
+{"op": "var", "name": "line", "value": "6 of 8: closed session for alice"}
+{"op": "graph.node", "id": "parse tree", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 5, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 6, "state": "idle"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 0, "text": "closed"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "alice"}
+{"op": "graph.node", "id": "parse tree", "node": 4, "state": "active"}
+{"op": "graph.add_node", "id": "parse tree", "node": 9, "label": "closed", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 4, "v": 9, "weight": 1}
+{"op": "graph.node", "id": "parse tree", "node": 9, "state": "active"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 0, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 2, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.set", "id": "compare", "r": 1, "c": 3, "value": null}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "idle"}
+{"op": "var", "name": "template", "value": null}
+{"op": "var", "name": "similarity", "value": "no template in this leaf yet"}
+{"op": "graph.add_node", "id": "parse tree", "node": 10, "label": "T4", "x": null, "y": null}
+{"op": "graph.add_edge", "id": "parse tree", "u": 9, "v": 10, "weight": 1}
+{"op": "var", "name": "template", "value": "T4: closed session for alice"}
+{"op": "graph.value", "id": "parse tree", "node": 10, "value": 1}
+{"op": "graph.node", "id": "parse tree", "node": 10, "state": "active"}
+{"op": "var", "name": "line", "value": "7 of 8: 30 requests queued for worker-c"}
+{"op": "graph.node", "id": "parse tree", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 9, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 10, "state": "idle"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 0, "text": "30"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 1, "text": "requests"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 2, "text": "queued"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 4, "text": "worker-c"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "parse tree", "node": 2, "state": "active"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 0, "text": "<*>"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 1, "text": "requests"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 2, "text": "queued"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 3, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 4, "text": "<*>"}
+{"op": "var", "name": "template", "value": "T1: <*> requests queued for <*>"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 4, "state": "frontier"}
+{"op": "var", "name": "similarity", "value": "T1: 3/5 = 60%"}
+{"op": "graph.value", "id": "parse tree", "node": 3, "value": 3}
+{"op": "graph.node", "id": "parse tree", "node": 3, "state": "active"}
+{"op": "var", "name": "line", "value": "8 of 8: opened session for dana ray"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "parse tree", "node": 3, "state": "idle"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 0, "text": "opened"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 1, "text": "session"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 2, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 3, "text": "dana"}
+{"op": "grid.text", "id": "compare", "r": 0, "c": 4, "text": "ray"}
+{"op": "graph.node", "id": "parse tree", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "parse tree", "node": 7, "state": "active"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 0, "text": "opened"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 1, "text": "session"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 2, "text": "for"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 3, "text": "bob"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 4, "text": "lee"}
+{"op": "var", "name": "template", "value": "T3: opened session for bob lee"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "rejected"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 4, "state": "rejected"}
+{"op": "var", "name": "similarity", "value": "T3: 3/5 = 60%"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 3, "text": "<*>"}
+{"op": "grid.text", "id": "compare", "r": 1, "c": 4, "text": "<*>"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 3, "state": "frontier"}
+{"op": "grid.mark", "id": "compare", "r": 1, "c": 4, "state": "frontier"}
+{"op": "note", "text": "T3 absorbs the line: the positions that differ become <*>"}
+{"op": "var", "name": "template", "value": "T3: opened session for <*> <*>"}
+{"op": "graph.value", "id": "parse tree", "node": 8, "value": 2}
+{"op": "graph.node", "id": "parse tree", "node": 8, "state": "active"}
+{"op": "seq.new", "id": "templates", "kind": "list", "of": null}
+{"op": "seq.push_back", "id": "templates", "value": "T1 (3): <*> requests queued for <*>"}
+{"op": "seq.push_back", "id": "templates", "value": "T2 (2): opened session for <*>"}
+{"op": "seq.push_back", "id": "templates", "value": "T3 (2): opened session for <*> <*>"}
+{"op": "seq.push_back", "id": "templates", "value": "T4 (1): closed session for alice"}
+{"op": "note", "text": "8 lines, 4 templates at a threshold of 60%"}
