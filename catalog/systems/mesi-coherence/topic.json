@@ -1,0 +1,37 @@
+{
+  "id": "systems/mesi-coherence",
+  "title": "MESI cache coherence",
+  "module": "O",
+  "tier": 3,
+  "summary": "Cores keep private copies of memory lines, each Modified, Exclusive, Shared or Invalid; misses and writes go out on a shared bus, and the other caches snoop it, writing back, sharing or dropping their copies so that a line has one writer or many readers.",
+  "complexity": {
+    "best": "O(1): a hit needs no bus message",
+    "average": "O(1) bus messages per access",
+    "worst": "O(cores) snoops per message",
+    "space": "O(cores x lines)"
+  },
+  "inputs": [
+    {
+      "id": "write-invalidates",
+      "title": "Three readers share a line; one writes and the other copies are invalidated"
+    },
+    {
+      "id": "read-sharing",
+      "title": "Reads only: the first reader holds the line Exclusive, later readers share it, no write-backs"
+    },
+    {
+      "id": "false-sharing",
+      "title": "Two cores write different words of one line and bounce it; on separate lines the traffic stops"
+    },
+    {
+      "id": "producer-consumer",
+      "title": "A producer writes data then a flag; the consumer spins on its own cached copy of the flag"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/mesi_coherence.py",
+    "cpp": "impl/cpp/topics/systems/mesi_coherence.cpp",
+    "csharp": "impl/csharp/Topics/Systems/MesiCoherence.cs",
+    "java": "impl/java/src/main/java/topics/systems/MesiCoherence.java"
+  }
+}

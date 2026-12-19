@@ -1,0 +1,72 @@
+{"trace": 1, "topic": "systems/spinlocks-and-rcu", "input": "test-and-set"}
+{"op": "legend", "state": "path", "name": "Holds the lock"}
+{"op": "legend", "state": "frontier", "name": "Waiting"}
+{"op": "legend", "state": "done", "name": "Finished"}
+{"op": "grid.new", "id": "threads", "rows": 2, "cols": 3, "walls": [], "values": null, "row_labels": ["T0", "T1"], "col_labels": ["doing", "acquired", "spins"]}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 0}
+{"op": "plot.new", "id": "times acquired", "series": ["T0", "T1"], "x_label": "step", "y_label": "acquisitions", "styles": ["step", "step"]}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 0, "y": 0}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 0, "y": 0}
+{"op": "var", "name": "lock", "value": 0}
+{"op": "var", "name": "lock", "value": 1}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "waiting"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 2}
+{"op": "var", "name": "lock", "value": 0}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 1}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 6, "y": 1}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "outside"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "idle"}
+{"op": "var", "name": "lock", "value": 1}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 3}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 4}
+{"op": "var", "name": "lock", "value": 0}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 2}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 12, "y": 2}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "outside"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "idle"}
+{"op": "var", "name": "lock", "value": 1}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 5}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 6}
+{"op": "var", "name": "lock", "value": 0}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 3}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 18, "y": 3}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "lock", "value": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "path"}
+{"op": "var", "name": "lock", "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 1}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 26, "y": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "outside"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "idle"}
+{"op": "var", "name": "lock", "value": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "path"}
+{"op": "var", "name": "lock", "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 2}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 34, "y": 2}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "outside"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "idle"}
+{"op": "var", "name": "lock", "value": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "path"}
+{"op": "var", "name": "lock", "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 3}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 42, "y": 3}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 42, "y": 3}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 42, "y": 3}
+{"op": "note", "text": "Finished after 42 steps. Steps spent spinning: T0 0, T1 6"}

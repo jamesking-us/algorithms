@@ -1,0 +1,41 @@
+{
+  "id": "systems/pid-controller",
+  "title": "PID controller",
+  "module": "O",
+  "tier": 2,
+  "summary": "A controller sets a heater from three terms of the error against a target: proportional, integral and derivative; a simulated room with lag shows steady error with P alone, oscillation with too much gain, overshoot with PI, a tuned PID, and integral windup when the heater is at its limit.",
+  "complexity": {
+    "best": "O(1) per tick",
+    "average": "O(1) per tick",
+    "worst": "O(1) per tick",
+    "space": "O(1), plus the delayed readings"
+  },
+  "inputs": [
+    {
+      "id": "pid",
+      "title": "All three terms, tuned: the room reaches 20 with less than a degree of overshoot"
+    },
+    {
+      "id": "p-only",
+      "title": "Proportional only: the room settles at 10, because the heater needs an error to run at all"
+    },
+    {
+      "id": "p-too-high",
+      "title": "Too much proportional gain for the lag: the temperature swings and never settles"
+    },
+    {
+      "id": "pi",
+      "title": "Proportional and integral: the error is removed, after an overshoot of nearly five degrees"
+    },
+    {
+      "id": "windup",
+      "title": "A window opens and the heater is at its limit: the integral winds up and the room overshoots"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/pid_controller.py",
+    "cpp": "impl/cpp/topics/systems/pid_controller.cpp",
+    "csharp": "impl/csharp/Topics/Systems/PidController.cs",
+    "java": "impl/java/src/main/java/topics/systems/PidController.java"
+  }
+}

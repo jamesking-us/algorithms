@@ -1,0 +1,190 @@
+{"trace": 1, "topic": "systems/tomasulo", "input": "long-divide"}
+{"op": "legend", "state": "frontier", "name": "Waiting for an operand"}
+{"op": "legend", "state": "active", "name": "Executing"}
+{"op": "legend", "state": "target", "name": "Result waiting for the bus"}
+{"op": "legend", "state": "done", "name": "Result written"}
+{"op": "grid.new", "id": "instructions", "rows": 5, "cols": 3, "walls": [], "values": null, "row_labels": ["1 DIV F0,F2,F3", "2 ADD F4,F0,F5", "3 SUB F6,F0,F7", "4 ADD F7,F2,F5", "5 MUL F1,F2,F3"], "col_labels": ["issue", "execute", "write"]}
+{"op": "grid.new", "id": "stations", "rows": 4, "cols": 6, "walls": [], "values": null, "row_labels": ["Add1", "Add2", "Mult1", "Mult2"], "col_labels": ["op", "Vj", "Vk", "Qj", "Qk", "left"]}
+{"op": "grid.new", "id": "registers", "rows": 2, "cols": 8, "walls": [], "values": null, "row_labels": ["value", "waiting for"], "col_labels": ["F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7"]}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 2, "value": 12}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 3, "value": 4}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 4, "value": 5}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 5, "value": 3}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 6, "value": 9}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 7, "value": 2}
+{"op": "var", "name": "cycle", "value": 1}
+{"op": "grid.set", "id": "instructions", "r": 0, "c": 0, "value": 1}
+{"op": "grid.text", "id": "stations", "r": 2, "c": 0, "text": "1 DIV"}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 2}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 1, "value": 12}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 3}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 2, "value": 4}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 0, "text": "Mult1"}
+{"op": "var", "name": "cycle", "value": 2}
+{"op": "grid.text", "id": "instructions", "r": 0, "c": 1, "text": "2-"}
+{"op": "grid.mark", "id": "instructions", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 7}
+{"op": "grid.set", "id": "instructions", "r": 1, "c": 0, "value": 2}
+{"op": "grid.text", "id": "stations", "r": 0, "c": 0, "text": "2 ADD"}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "stations", "r": 0, "c": 3, "text": "Mult1"}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 5}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 2, "value": 3}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 4, "text": "Add1"}
+{"op": "var", "name": "cycle", "value": 3}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 6}
+{"op": "grid.set", "id": "instructions", "r": 2, "c": 0, "value": 3}
+{"op": "grid.text", "id": "stations", "r": 1, "c": 0, "text": "3 SUB"}
+{"op": "grid.mark", "id": "stations", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "stations", "r": 1, "c": 3, "text": "Mult1"}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 7}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 2, "value": 2}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 6, "text": "Add2"}
+{"op": "var", "name": "cycle", "value": 4}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 5}
+{"op": "note", "text": "No add station is free: instruction 4 cannot issue, and the ones behind it wait too, since issue is in order"}
+{"op": "var", "name": "cycle", "value": 5}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 4}
+{"op": "var", "name": "cycle", "value": 6}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 3}
+{"op": "var", "name": "cycle", "value": 7}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 2}
+{"op": "var", "name": "cycle", "value": 8}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 1}
+{"op": "var", "name": "cycle", "value": 9}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 0}
+{"op": "grid.text", "id": "instructions", "r": 0, "c": 1, "text": "2-9"}
+{"op": "grid.mark", "id": "instructions", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "target"}
+{"op": "var", "name": "cycle", "value": 10}
+{"op": "grid.set", "id": "instructions", "r": 0, "c": 2, "value": 10}
+{"op": "grid.mark", "id": "instructions", "r": 0, "c": 2, "state": "done"}
+{"op": "var", "name": "common data bus", "value": "Mult1 = 3"}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 3, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 3, "value": null}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "registers", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 1, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 2, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 3, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 4, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": null}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "idle"}
+{"op": "var", "name": "cycle", "value": 11}
+{"op": "var", "name": "common data bus", "value": null}
+{"op": "grid.text", "id": "instructions", "r": 1, "c": 1, "text": "11-"}
+{"op": "grid.mark", "id": "instructions", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 5, "value": 1}
+{"op": "grid.text", "id": "instructions", "r": 2, "c": 1, "text": "11-"}
+{"op": "grid.mark", "id": "instructions", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "stations", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 5, "value": 1}
+{"op": "var", "name": "cycle", "value": 12}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 5, "value": 0}
+{"op": "grid.text", "id": "instructions", "r": 1, "c": 1, "text": "11-12"}
+{"op": "grid.mark", "id": "instructions", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 5, "value": 0}
+{"op": "grid.text", "id": "instructions", "r": 2, "c": 1, "text": "11-12"}
+{"op": "grid.mark", "id": "instructions", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "stations", "r": 1, "c": 0, "state": "target"}
+{"op": "var", "name": "cycle", "value": 13}
+{"op": "grid.set", "id": "instructions", "r": 1, "c": 2, "value": 13}
+{"op": "grid.mark", "id": "instructions", "r": 1, "c": 2, "state": "done"}
+{"op": "var", "name": "common data bus", "value": "Add1 = 6"}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 4, "value": 6}
+{"op": "grid.set", "id": "registers", "r": 1, "c": 4, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 3, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 4, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 5, "value": null}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "instructions", "r": 3, "c": 0, "value": 13}
+{"op": "grid.text", "id": "stations", "r": 0, "c": 0, "text": "4 ADD"}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 2}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 1, "value": 12}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 5}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 2, "value": 3}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 7, "text": "Add1"}
+{"op": "var", "name": "cycle", "value": 14}
+{"op": "grid.set", "id": "instructions", "r": 2, "c": 2, "value": 14}
+{"op": "grid.mark", "id": "instructions", "r": 2, "c": 2, "state": "done"}
+{"op": "var", "name": "common data bus", "value": "Add2 = 1"}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 6, "value": 1}
+{"op": "grid.set", "id": "registers", "r": 1, "c": 6, "value": null}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 2, "value": null}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 3, "value": null}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 4, "value": null}
+{"op": "grid.set", "id": "stations", "r": 1, "c": 5, "value": null}
+{"op": "grid.mark", "id": "stations", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.text", "id": "instructions", "r": 3, "c": 1, "text": "14-"}
+{"op": "grid.mark", "id": "instructions", "r": 3, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 5, "value": 1}
+{"op": "grid.set", "id": "instructions", "r": 4, "c": 0, "value": 14}
+{"op": "grid.text", "id": "stations", "r": 2, "c": 0, "text": "5 MUL"}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 2}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 1, "value": 12}
+{"op": "grid.get", "id": "registers", "r": 0, "c": 3}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 2, "value": 4}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 1, "text": "Mult1"}
+{"op": "var", "name": "cycle", "value": 15}
+{"op": "var", "name": "common data bus", "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 5, "value": 0}
+{"op": "grid.text", "id": "instructions", "r": 3, "c": 1, "text": "14-15"}
+{"op": "grid.mark", "id": "instructions", "r": 3, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "instructions", "r": 4, "c": 1, "text": "15-"}
+{"op": "grid.mark", "id": "instructions", "r": 4, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 3}
+{"op": "var", "name": "cycle", "value": 16}
+{"op": "grid.set", "id": "instructions", "r": 3, "c": 2, "value": 16}
+{"op": "grid.mark", "id": "instructions", "r": 3, "c": 2, "state": "done"}
+{"op": "var", "name": "common data bus", "value": "Add1 = 15"}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 7, "value": 15}
+{"op": "grid.set", "id": "registers", "r": 1, "c": 7, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 3, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 4, "value": null}
+{"op": "grid.set", "id": "stations", "r": 0, "c": 5, "value": null}
+{"op": "grid.mark", "id": "stations", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 2}
+{"op": "var", "name": "cycle", "value": 17}
+{"op": "var", "name": "common data bus", "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 1}
+{"op": "var", "name": "cycle", "value": 18}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": 0}
+{"op": "grid.text", "id": "instructions", "r": 4, "c": 1, "text": "15-18"}
+{"op": "grid.mark", "id": "instructions", "r": 4, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "target"}
+{"op": "var", "name": "cycle", "value": 19}
+{"op": "grid.set", "id": "instructions", "r": 4, "c": 2, "value": 19}
+{"op": "grid.mark", "id": "instructions", "r": 4, "c": 2, "state": "done"}
+{"op": "var", "name": "common data bus", "value": "Mult1 = 48"}
+{"op": "grid.set", "id": "registers", "r": 0, "c": 1, "value": 48}
+{"op": "grid.set", "id": "registers", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 0, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 1, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 2, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 3, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 4, "value": null}
+{"op": "grid.set", "id": "stations", "r": 2, "c": 5, "value": null}
+{"op": "grid.mark", "id": "stations", "r": 2, "c": 0, "state": "idle"}
+{"op": "note", "text": "5 instructions in 19 cycles; one at a time, issue, execute and write would take 28"}

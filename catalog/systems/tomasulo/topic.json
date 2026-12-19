@@ -1,0 +1,37 @@
+{
+  "id": "systems/tomasulo",
+  "title": "Tomasulo's algorithm",
+  "module": "O",
+  "tier": 3,
+  "summary": "Instructions issue in order into reservation stations, execute out of order as soon as their operands arrive, and broadcast results on a common data bus; register renaming through station tags removes write-after-read and write-after-write hazards.",
+  "complexity": {
+    "best": "one instruction issued per cycle",
+    "average": "bounded by true dependences and latencies",
+    "worst": "a chain of dependences runs one at a time",
+    "space": "O(stations + registers)"
+  },
+  "inputs": [
+    {
+      "id": "renaming",
+      "title": "A slow divide, then reuse of its registers: renaming lets later instructions go ahead"
+    },
+    {
+      "id": "independent",
+      "title": "Four independent instructions overlap: done in 8 cycles instead of 18"
+    },
+    {
+      "id": "chain",
+      "title": "Each instruction needs the one before: they run one after another"
+    },
+    {
+      "id": "long-divide",
+      "title": "Two instructions wait for a divide and fill the add stations: issue stalls behind them"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/tomasulo.py",
+    "cpp": "impl/cpp/topics/systems/tomasulo.cpp",
+    "csharp": "impl/csharp/Topics/Systems/Tomasulo.cs",
+    "java": "impl/java/src/main/java/topics/systems/Tomasulo.java"
+  }
+}
