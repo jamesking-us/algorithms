@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/adversarial-examples",
+  "title": "Adversarial examples",
+  "module": "N",
+  "tier": 2,
+  "summary": "Train a small classifier, then move one correctly classified point a small step in the direction of the sign of the loss gradient until the answer flips, and compare with random steps of the same size.",
+  "complexity": {
+    "best": "O(e · n · d · h)",
+    "average": "O(e · n · d · h)",
+    "worst": "O(e · n · d · h)",
+    "space": "O(n · d + d · h)"
+  },
+  "inputs": [
+    {
+      "id": "near-boundary",
+      "title": "A point near the boundary: a tiny step flips it"
+    },
+    {
+      "id": "far-point",
+      "title": "A confident point under a small network: a larger step is needed"
+    },
+    {
+      "id": "random-steps",
+      "title": "Random steps of the same size, in two dimensions"
+    },
+    {
+      "id": "twenty-inputs",
+      "title": "Twenty inputs: small changes add up, and random steps do not flip it"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/adversarial_examples.py",
+    "cpp": "impl/cpp/topics/machine_learning/adversarial_examples.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/AdversarialExamples.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/AdversarialExamples.java"
+  }
+}

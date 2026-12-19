@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/residual-connections",
+  "title": "Residual connections and normalisation",
+  "module": "N",
+  "tier": 2,
+  "summary": "Train the same twelve-layer, four-wide network three ways, plain, with skip connections, and with skip connections and normalisation, and watch how much error signal reaches each layer.",
+  "complexity": {
+    "best": "O(e · n · d · w²)",
+    "average": "O(e · n · d · w²)",
+    "worst": "O(e · n · d · w²)",
+    "space": "O(d · w² + n · d · w)"
+  },
+  "inputs": [
+    {
+      "id": "plain-deep",
+      "title": "Plain, twelve layers: the error signal fades and the loss stalls"
+    },
+    {
+      "id": "residual",
+      "title": "Skip connections: the signal arrives, but only a small rate is stable"
+    },
+    {
+      "id": "residual-norm",
+      "title": "Skip connections with normalisation: trains at the full rate"
+    },
+    {
+      "id": "plain-shallow",
+      "title": "Plain, two layers: a shallow network needs none of this"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/residual_connections.py",
+    "cpp": "impl/cpp/topics/machine_learning/residual_connections.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/ResidualConnections.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/ResidualConnections.java"
+  }
+}

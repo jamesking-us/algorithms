@@ -1,0 +1,135 @@
+{"trace": 1, "topic": "machine-learning/linear-probe", "input": "both-layers"}
+{"op": "legend", "state": "target", "name": "Probe wrong"}
+{"op": "legend", "state": "done", "name": "Read by the probe"}
+{"op": "net.new", "id": "network", "layers": [2, 4, 4, 1], "inputs": ["x", "y"], "outputs": ["same sign"]}
+{"op": "net.weights", "id": "network", "layer": 1, "weights": [[1, 0], [-1, 0], [0, 1], [0, -1]], "biases": [0, 0, 0, 0]}
+{"op": "net.weights", "id": "network", "layer": 2, "weights": [[1, -1, 1, -1], [-1, 1, -1, 1], [1, -1, -1, 1], [-1, 1, 1, -1]], "biases": [0, 0, 0, 0]}
+{"op": "net.weights", "id": "network", "layer": 3, "weights": [[1, 1, -1, -1]], "biases": [0]}
+{"op": "net.activate", "id": "network", "layer": 0, "values": [0.4148779706510419, 0.6419627473022063]}
+{"op": "net.activate", "id": "network", "layer": 1, "values": [0.4148779706510419, 0.0, 0.6419627473022063, 0.0]}
+{"op": "net.activate", "id": "network", "layer": 2, "values": [1.0568407179532482, 0.0, 0.0, 0.22708477665116433]}
+{"op": "net.activate", "id": "network", "layer": 3, "values": [0.8297559413020839]}
+{"op": "plane.new", "id": "held-out points", "x_min": -1.0, "x_max": 1.0, "y_min": -1.0, "y_max": 1.0, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "held-out points", "point": 0, "x": 0.4148779706510419, "y": 0.6419627473022063, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 1, "x": -0.049034281468375074, "y": -0.9990365102288439, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 2, "x": 0.5754857750757147, "y": -0.25293998135373386, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 3, "x": -0.818859283711362, "y": 0.32222645339551725, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 4, "x": -0.4862163808394375, "y": 0.4618893574349905, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 5, "x": -0.7649019476223722, "y": 0.21055296957326064, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 6, "x": -0.5958359149983423, "y": 0.764410213251792, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 7, "x": 0.5715377155590269, "y": 0.01348027626944881, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 8, "x": 0.5106347907929119, "y": 0.7434109043432715, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 9, "x": -0.5990525753803326, "y": -0.5958228435087107, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 10, "x": 0.749189344782522, "y": -0.2079831456132344, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 11, "x": -0.7460474604440643, "y": -0.35409804306877524, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 12, "x": -0.4973138067262419, "y": -0.45530412023184774, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 13, "x": -0.06726889794398772, "y": 0.5862307369164028, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 14, "x": -0.05571551032815192, "y": 0.19716460695630444, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 15, "x": -0.28617498705193967, "y": 0.39210692528763147, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 16, "x": 0.05095096356684281, "y": -0.5218491048125979, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 17, "x": -0.9951148419345106, "y": 0.8189633880268294, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 18, "x": 0.8517141046112366, "y": 0.5263583323640706, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 19, "x": -0.38439613818168983, "y": 0.3882716324054283, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 20, "x": -0.30530566891326183, "y": -0.04933149773253631, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 21, "x": -0.6739908258109015, "y": 0.8580906948089231, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 22, "x": 0.14973659653113525, "y": -0.5817031026756352, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 23, "x": 0.10504478019733154, "y": 0.2973634460774779, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 24, "x": -0.513427828611188, "y": -0.15588943052659054, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 25, "x": -0.5426411595662504, "y": 0.957640753077766, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 26, "x": 0.9632104366290981, "y": -0.288798248509621, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 27, "x": -0.9312643400212532, "y": 0.4916669145266419, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 28, "x": -0.1818742788723584, "y": -0.045444307291519825, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 29, "x": 0.32872121889811123, "y": -0.5948540791871655, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 30, "x": 0.8410148876774832, "y": 0.6207741336642254, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 31, "x": -0.19321805823408122, "y": -0.4538335864888601, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 32, "x": -0.6390474330506519, "y": -0.4806918149837829, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 33, "x": 0.730886729746397, "y": -0.28083250909814184, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 34, "x": 0.5768559090087579, "y": 0.015080198436588699, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 35, "x": -0.9765702360247297, "y": 0.38198036183108397, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 36, "x": 0.4129447138262212, "y": 0.34676566512781926, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 37, "x": 0.26099054926537657, "y": 0.9132783676805196, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 38, "x": -0.9561895551768667, "y": -0.16883345635517877, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 39, "x": 0.5666589388805812, "y": 0.0012367382249338643, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 40, "x": -0.07871385477141057, "y": 0.719792869481811, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 41, "x": 0.8166176359772646, "y": 0.00796472484366495, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 42, "x": -0.3056454464457634, "y": 0.736688722718039, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 43, "x": 0.9170908587067119, "y": 0.4951744296767451, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 44, "x": 0.7269937185748625, "y": -0.7096159813835494, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 45, "x": 0.8507783497665977, "y": 0.6378124645853267, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 46, "x": 0.5522679784043205, "y": 0.7471114337744584, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 47, "x": 0.26418901236861037, "y": 0.3329985036539431, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 48, "x": 0.7104664265752207, "y": -0.6109809290994082, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 49, "x": 0.552588557887358, "y": 0.7137597999737137, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 50, "x": 0.8234158273667596, "y": -0.18390578111449485, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 51, "x": 0.2524310660869986, "y": -0.22687468950001022, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 52, "x": 0.21998510749690237, "y": 0.7735441987159999, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 53, "x": -0.9016135035406503, "y": 0.6030568158333303, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 54, "x": 0.061770447153923325, "y": -0.9783028590773297, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 55, "x": -0.6274010337538258, "y": 0.22082893715601193, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 56, "x": -0.5664532333503474, "y": 0.061576607009356854, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 57, "x": -0.09400841371889035, "y": 0.8665150413268818, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "held-out points", "point": 58, "x": 0.6347368610975688, "y": 0.34253659044334395, "label": null, "shape": "diamond"}
+{"op": "plane.add", "id": "held-out points", "point": 59, "x": 0.572782643369484, "y": -0.25173763427554907, "label": null, "shape": "diamond"}
+{"op": "var", "name": "property", "value": "right half"}
+{"op": "note", "text": "Diamonds have the property 'right half', dots do not; the probes never train on these points"}
+{"op": "plot.new", "id": "probe loss", "series": ["layer 1", "layer 2", "layer 1 shuffled", "layer 2 shuffled"], "x_label": "epoch", "y_label": "loss on the training points"}
+{"op": "grid.new", "id": "accuracy", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["layer 1", "layer 2"], "col_labels": ["train %", "held-out %", "shuffled train %", "shuffled held-out %"]}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 0, "y": 0.6931471805599451}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 30, "y": 0.35123895809135774}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 60, "y": 0.26628049978022117}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 90, "y": 0.22548227252070124}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 120, "y": 0.2003451817513888}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 150, "y": 0.18277524467864556}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 180, "y": 0.16953095065679794}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 210, "y": 0.15903565967068475}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 240, "y": 0.15041970848911054}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 270, "y": 0.14315896558190472}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1", "x": 300, "y": 0.13691600679122834}
+{"op": "grid.set", "id": "accuracy", "r": 0, "c": 0, "value": 100}
+{"op": "grid.set", "id": "accuracy", "r": 0, "c": 1, "value": 100}
+{"op": "plane.mark", "id": "held-out points", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59], "state": "idle"}
+{"op": "grid.mark", "id": "accuracy", "r": 0, "c": 1, "state": "done"}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 0, "y": 0.6931471805599451}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 30, "y": 0.678876212636625}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 60, "y": 0.6763816513581344}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 90, "y": 0.6753244654023691}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 120, "y": 0.6747241684464559}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 150, "y": 0.6743601615408241}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 180, "y": 0.6741360377379076}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 210, "y": 0.6739974264248692}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 240, "y": 0.6739115492888877}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 270, "y": 0.6738582914087418}
+{"op": "plot.add", "id": "probe loss", "series": "layer 1 shuffled", "x": 300, "y": 0.6738252398292915}
+{"op": "grid.set", "id": "accuracy", "r": 0, "c": 2, "value": 57}
+{"op": "grid.set", "id": "accuracy", "r": 0, "c": 3, "value": 50}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 0, "y": 0.6931471805599451}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 30, "y": 0.2633168116913534}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 60, "y": 0.19827793893763265}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 90, "y": 0.16792652565002483}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 120, "y": 0.14912131466810627}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 150, "y": 0.13584421906006675}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 180, "y": 0.1257426370283346}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 210, "y": 0.1176779542491663}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 240, "y": 0.11102016713390192}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 270, "y": 0.1053870004707689}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2", "x": 300, "y": 0.10053029002877122}
+{"op": "grid.set", "id": "accuracy", "r": 1, "c": 0, "value": 100}
+{"op": "grid.set", "id": "accuracy", "r": 1, "c": 1, "value": 100}
+{"op": "plane.mark", "id": "held-out points", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59], "state": "idle"}
+{"op": "grid.mark", "id": "accuracy", "r": 1, "c": 1, "state": "done"}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 0, "y": 0.6931471805599451}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 30, "y": 0.6786128899336147}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 60, "y": 0.6781593352632128}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 90, "y": 0.6780570159056076}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 120, "y": 0.6780183830542078}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 150, "y": 0.6780004970550954}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 180, "y": 0.6779914022272268}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 210, "y": 0.6779865953783645}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 240, "y": 0.6779840169439871}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 270, "y": 0.6779826262042744}
+{"op": "plot.add", "id": "probe loss", "series": "layer 2 shuffled", "x": 300, "y": 0.677981874537359}
+{"op": "grid.set", "id": "accuracy", "r": 1, "c": 2, "value": 60}
+{"op": "grid.set", "id": "accuracy", "r": 1, "c": 3, "value": 40}
+{"op": "note", "text": "'right half' can be read with a straight cut at every layer probed"}
+{"op": "var", "name": "probe along output weights %", "value": 9}
+{"op": "note", "text": "The output's weights are almost at right angles to the probe's (9%): readable here, but the output does not read along this direction"}

@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/linear-probe",
+  "title": "Linear probe",
+  "module": "N",
+  "tier": 2,
+  "summary": "Fit a logistic-regression probe to each layer of a small fixed network to ask where a property can be read with a straight cut, and fit the same probe to shuffled labels to see what the probe could do on its own.",
+  "complexity": {
+    "best": "O(L · e · n · w)",
+    "average": "O(L · e · n · w)",
+    "worst": "O(L · e · n · w)",
+    "space": "O(n · w)"
+  },
+  "inputs": [
+    {
+      "id": "second-layer-only",
+      "title": "Same sign: unreadable at layer 1, readable at layer 2"
+    },
+    {
+      "id": "both-layers",
+      "title": "Right half: readable at both layers, though the output does not use it"
+    },
+    {
+      "id": "control-task",
+      "title": "Ten training points: the probe fits shuffled labels too"
+    },
+    {
+      "id": "not-linear",
+      "title": "Checkerboard: held in the layers, but no straight cut reads it"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/linear_probe.py",
+    "cpp": "impl/cpp/topics/machine_learning/linear_probe.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/LinearProbe.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/LinearProbe.java"
+  }
+}

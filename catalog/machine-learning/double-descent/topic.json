@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/double-descent",
+  "title": "Double descent",
+  "module": "N",
+  "tier": 3,
+  "summary": "Fit twelve noisy points with more and more features by minimum-norm least squares and watch the test error fall, spike where the features just equal the points, and fall again.",
+  "complexity": {
+    "best": "O(s · n · p · min(n, p))",
+    "average": "O(s · n · p · min(n, p))",
+    "worst": "O(s · n · p · min(n, p))",
+    "space": "O(n · p)"
+  },
+  "inputs": [
+    {
+      "id": "noisy",
+      "title": "Noisy data: test error spikes at twelve features and falls again"
+    },
+    {
+      "id": "no-noise",
+      "title": "No noise: the spike is gone"
+    },
+    {
+      "id": "ridge",
+      "title": "A visible ridge penalty: the spike is flattened"
+    },
+    {
+      "id": "ten-points",
+      "title": "Ten points: the spike moves to ten features"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/double_descent.py",
+    "cpp": "impl/cpp/topics/machine_learning/double_descent.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/DoubleDescent.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/DoubleDescent.java"
+  }
+}
