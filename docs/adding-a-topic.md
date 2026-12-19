@@ -7,8 +7,8 @@ procedure and the rules.
 ## Steps
 
 1. **Scaffold.** `tools/new_topic.py sorting/bubble-sort "Bubble sort" --module D --tier 1`
-   creates the catalog entry and a stub in Python, C++, C# and Java. Use the id listed for the topic in
-   `catalog/modules.json`.
+   creates the catalog entry and a stub in Python, C++, C#, Java, TypeScript, Go, Rust and C. Use the id
+   listed for the topic in `catalog/modules.json`.
 2. **Write the Python implementation first.** It is the reference.
 3. **Write inputs.** Each `catalog/<id>/inputs/<name>.json` is one preset, listed in
    `topic.json`. Choose inputs that teach: a typical case, the worst case, an awkward case.
