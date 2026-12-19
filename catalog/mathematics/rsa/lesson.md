@@ -86,12 +86,13 @@ only two multiplications.
 ## Pitfalls
 
 - **Overflow.** Two numbers below `n` have a product close to `n²`. With `n` below 2³¹,
-  the C++, C# and Java versions keep `result` and `square` in 64-bit variables. Real keys
+  the C, C++, C#, Go, Java and Rust versions keep `result` and `square` in 64-bit variables;
+  a TypeScript number is a double, exact only to 2⁵³, so that version multiplies with BigInt. Real keys
   need arbitrary-precision arithmetic.
 - **A negative `d`.** The extended Euclidean algorithm can end with a negative `y`, as it
   does in the textbook example (−367). Adding `φ` gives the same exponent in the usual
-  range. Taking `y % φ` works in Python but not in C, C++, C# or Java, where the remainder
-  keeps the sign of `y`.
+  range. Taking `y % φ` works in Python but not in C, C++, C#, Go, Java, Rust or TypeScript,
+  where the remainder keeps the sign of `y`.
 - **An `e` with no inverse.** If `e` shares a factor with `φ`, the remainder column never
   reaches 1. The check must come before Euclid, as it does here.
 - **Textbook RSA is not secure.** The same message always encrypts to the same number, so

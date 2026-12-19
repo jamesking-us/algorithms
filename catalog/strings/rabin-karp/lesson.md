@@ -58,7 +58,7 @@ needs. The hashing was pure overhead.
 ## Pitfalls
 
 - **Negative remainders.** `hash − leaving · high` can be negative, and `%` then gives a
-  negative result in C, C++, C# and Java. The code adds the modulus before subtracting so
+  negative result in C, C++, C#, Go, Java, Rust and TypeScript. The code adds the modulus before subtracting so
   that every operand stays non-negative.
 - **Overflow.** `hash · base + entering` must fit in the integer type. With a modulus near
   2³¹ that product needs 64 bits; with a modulus near 2⁶¹ it needs 128-bit multiplication.

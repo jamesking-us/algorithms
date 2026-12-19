@@ -49,7 +49,7 @@ hundred steps.
   `0.89·√n` in two dimensions); the square root of the mean *squared* distance is.
 - **Biased random numbers.** Picking a direction with `random() % 4` from a poor generator,
   or rounding a floating-point number badly, makes the walk drift. Here each language uses
-  the same SplitMix64 generator, so all four draw the same walks.
+  the same SplitMix64 generator, so all eight draw the same walks.
 
 ## In practice
 

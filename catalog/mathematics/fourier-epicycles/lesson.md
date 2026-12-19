@@ -74,7 +74,7 @@ compresses shapes (Fourier descriptors keep a handful of coefficients per outlin
 them useful for comparing and recognising shapes), filters signals, and underlies audio and image
 codecs, where small coefficients are dropped much as short rods are here.
 
-The square root in the code is Newton's iteration written out by hand, so that the four language
+The square root in the code is Newton's iteration written out by hand, so that the eight language
 versions agree to the last digit; in your own code call the library's sqrt. Sines and cosines
 come from this project's shared routines for the same reason. The mathematics is otherwise exactly
 what is shown: the circles on screen are the coefficients, to scale.

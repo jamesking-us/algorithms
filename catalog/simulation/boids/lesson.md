@@ -58,7 +58,7 @@ when the density is bounded.
   much cohesion makes a tight ball, too much separation a lattice, too little alignment a
   swarm with no direction.
 - **Reproducibility.** The positions are floating-point numbers, so every language must
-  do the same operations in the same order to draw the same flock. The site's four
+  do the same operations in the same order to draw the same flock. The site's eight
   versions do, and use one random number generator.
 
 ## In practice

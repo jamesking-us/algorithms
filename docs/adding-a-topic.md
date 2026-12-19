@@ -7,8 +7,8 @@ procedure and the rules.
 ## Steps
 
 1. **Scaffold.** `tools/new_topic.py sorting/bubble-sort "Bubble sort" --module D --tier 1`
-   creates the catalog entry and a stub in Python, C++, C#, Java, TypeScript, Go, Rust and C. Use the id
-   listed for the topic in `catalog/modules.json`.
+   creates the catalog entry, with all eight languages in its `sources`, and a stub in Python, C++,
+   C#, Java, TypeScript, Go, Rust and C. Use the id listed for the topic in `catalog/modules.json`.
 2. **Write the Python implementation first.** It is the reference.
 3. **Write inputs.** Each `catalog/<id>/inputs/<name>.json` is one preset, listed in
    `topic.json`. Choose inputs that teach: a typical case, the worst case, an awkward case.
@@ -18,10 +18,12 @@ procedure and the rules.
 5. **Add a fuzz generator** in `impl/python/fuzzing/<module>.py`.
 6. **Record the golden traces:** `tools/algoviz.py record <id>`. Read one. Does the sequence
    of events tell the story of the algorithm?
-7. **Port to C++, C# and Java**, keeping the traced operations in the same order. Ports to
-   TypeScript, Go, Rust and C follow the same rules; see [Porting a topic](#porting-a-topic).
+7. **Port to the other seven languages**, keeping the traced operations in the same order as
+   the Python: C++, C# and Java, then TypeScript, Go, Rust and C, each by its own page
+   ([TypeScript](lang-typescript.md), [Go](lang-go.md), [Rust](lang-rust.md), [C](lang-c.md)).
+   A topic is not finished until all eight are written; see [Porting a topic](#porting-a-topic).
 8. **Check:** `tools/algoviz.py check <id>` and `tools/algoviz.py fuzz <id>` must pass for
-   every language the topic's `sources` lists.
+   all eight languages.
 9. **Write the lesson** in `catalog/<id>/lesson.md`: the idea, why it works (the invariant),
    cost, pitfalls, in practice. Refer to what the reader can see on screen.
 10. **Watch it.** Build the site and play every input in every language tab.
@@ -433,8 +435,9 @@ list is edited, so many topics can be added in parallel without conflicts.
 
 ## The newer languages
 
-TypeScript, Go, Rust and C are being added to every topic. Each has a page with its tracer API,
-where a topic's file goes, how the runner finds it, and the pitfalls of porting from Python:
+TypeScript, Go, Rust and C came after the first four languages, and every topic is in them too.
+Each has a page with its tracer API, where a topic's file goes, how the runner finds it, and the
+pitfalls of porting from Python:
 
 | Language | Page | Library | Its own tests |
 |---|---|---|---|
@@ -450,16 +453,16 @@ as an object, `t.plot("c", series, "x", null, { logY: true, yRange: [0, 1], step
 
 ## Porting a topic
 
-A port adds one implementation of an existing topic. The Python is the reference and the golden
-traces are already recorded: never re-record them for a port.
+A port is one implementation of a topic in a language other than Python (step 7 above). The Python
+is the reference and the golden traces are already recorded: never re-record them for a port.
 
 1. **Read the Python, its golden trace and one other port.** The C++, C# or Java version shows how
    Python's conveniences (unbounded ints, `//`, tuples, `sorted` with a key) were made explicit.
 2. **Write the file** where the language's page says, keeping the Python's functions, their order,
    their names (in the language's style) and the order of every traced call and every `Prng`
    draw. Put each traced call in its own statement, as in C++.
-3. **Add its line to `sources`** in `catalog/<id>/topic.json`, keeping the order python, cpp,
-   csharp, java, typescript, go, rust, c.
+3. **Check its line in `sources`** in `catalog/<id>/topic.json`: `tools/new_topic.py` writes all
+   eight, in the order python, cpp, csharp, java, typescript, go, rust, c.
 4. **Check and fuzz:** `tools/algoviz.py check <id> --langs <language>` against the golden traces,
    then `tools/algoviz.py fuzz <id> --runs 100 --langs <language>` against Python on random inputs.
    Fix the port, never the golden trace.

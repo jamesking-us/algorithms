@@ -61,7 +61,7 @@ have something to draw: it generates the moves of a position when it gets there.
   answer is only as good as that function, and cutting off in the middle of an exchange of
   pieces gives nonsense.
 - **Ties.** When two moves have the same value, this implementation keeps the first. That is
-  a rule you must choose, and the four language versions here have to choose the same one.
+  a rule you must choose, and the eight language versions here have to choose the same one.
 
 ## In practice
 

@@ -68,7 +68,7 @@ A Bloom filter goes in front of something slow. Storage engines such as RocksDB,
 and HBase keep one per data file, so that a lookup can skip the files that definitely do
 not hold the key without reading them from disk.
 
-None of the four standard libraries includes one. Guava's `BloomFilter` is a widely used
+None of the eight standard libraries includes one. Guava's `BloomFilter` is a widely used
 Java implementation, and its query method is named `mightContain` for the reason above.
 
 Real implementations rarely compute k unrelated hashes. Two hash values a and b are enough:

@@ -54,7 +54,7 @@ The sort takes `O(n log n)`. The pass takes `O(n)`.
   `v₂ / w₂` by testing `v₁ × w₂ > v₂ × w₁`, which is exact in integers. The products need
   64 bits.
 - **Integer division.** The value of a part is `value × take / weight`. With integer
-  operands C++, C# and Java round the quotient down. Convert to floating point first, and
+  operands C, C++, C#, Go, Java and Rust round the quotient down. Convert to floating point first, and
   multiply before dividing.
 - **Items that cannot be cut.** The greedy rule is wrong for them, as shown above. That is
   the 0/1 knapsack problem, which needs dynamic programming.

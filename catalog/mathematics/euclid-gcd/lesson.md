@@ -69,8 +69,10 @@ digits the divisions themselves are the cost.
 
 ## In practice
 
-Every standard library has it: `math.gcd` in Python, `std::gcd` in C++,
-`BigInteger.GreatestCommonDivisor` in .NET and `BigInteger.gcd` in Java. It reduces
+Most standard libraries have it: `math.gcd` in Python, `std::gcd` in C++,
+`BigInteger.GreatestCommonDivisor` in .NET, `BigInteger.gcd` in Java and `big.Int.GCD` in Go.
+C, Rust and JavaScript leave it to the programmer or to a library, such as Rust's
+`num-integer`. It reduces
 fractions to lowest terms, gives the least common multiple, and decides whether two
 numbers are coprime, which is the question asked when RSA keys are made.
 

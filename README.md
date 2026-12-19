@@ -1,9 +1,8 @@
 # Visual Algorithms
 
 A teaching aid for college professors and senior engineers. Every commonly taught algorithm
-and data structure, implemented in up to eight languages (Python, C++, C#, Java, TypeScript, Go,
-Rust and C), and watchable as it executes in a web-based rendering. Every topic is in Python, C++,
-C# and Java; TypeScript, Go, Rust and C are being added topic by topic.
+and data structure, implemented in eight languages (Python, C++, C#, Java, TypeScript, Go, Rust and C), and
+watchable as it executes in a web-based rendering.
 
 **Live site: [visualalgorithms.org](https://visualalgorithms.org)**
 

@@ -57,9 +57,10 @@ the code keeps just those two.
 ## Pitfalls
 
 - **Negative coefficients.** One of `x` and `y` is almost always negative. An inverse is
-  expected in the range 0 to `m − 1`, so it has to be brought back into range. In C++,
-  Java and C# the `%` operator keeps the sign of the left operand, so `y % m` can be
-  negative. Use `(y % m + m) % m`, or `Math.floorMod` in Java.
+  expected in the range 0 to `m − 1`, so it has to be brought back into range. In C, C++,
+  C#, Go, Java, Rust and TypeScript the `%` operator keeps the sign of the left operand, so
+  `y % m` can be negative. Use `(y % m + m) % m`, `Math.floorMod` in Java or `rem_euclid` in
+  Rust.
 - **Not checking the gcd.** When the gcd is not 1 the algorithm still returns a `y`. It is
   not an inverse.
 - **Unsigned integers.** The coefficients alternate in sign. Unsigned types wrap around

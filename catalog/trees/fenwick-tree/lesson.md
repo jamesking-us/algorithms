@@ -101,5 +101,5 @@ among scores that keep arriving, and finding the k-th smallest of a changing set
 prefix sums over a table of counts. A two-dimensional version, a Fenwick tree of Fenwick
 trees, gives sums over rectangles.
 
-No standard library in Python, C++, C# or Java includes one. It is about ten lines, and it
+None of the eight languages here has one in its standard library. It is about ten lines, and it
 is usually written where it is needed.

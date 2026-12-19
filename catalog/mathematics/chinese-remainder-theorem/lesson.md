@@ -68,10 +68,10 @@ difference between 2003 tries and a dozen divisions.
   `((a − x)/g) · inverse` is nearly `(m/g)²`. With the final modulus below 2³¹, 64-bit
   arithmetic suffices; in general it needs numbers twice as wide as the answer, or
   arbitrary precision.
-- **Negative remainders.** `a − x` is often negative, and in C, C++, C# and Java the `%`
-  operator then returns a negative result. The code reduces with
+- **Negative remainders.** `a − x` is often negative, and in C, C++, C#, Go, Java, Rust and
+  TypeScript the `%` operator then returns a negative result. The code reduces with
   `((value % m) + m) % m` before multiplying. Python's `%` would be correct on its own, but
-  writing it the same way keeps the four versions alike.
+  writing it the same way keeps the eight versions alike.
 - **Assuming coprime moduli.** The textbook formula `x = Σ aᵢ·Mᵢ·(Mᵢ⁻¹ mod mᵢ)`, with
   `Mᵢ = M/mᵢ`, needs every pair of moduli to be coprime. It silently gives a wrong answer for
   12, 18 and 8. Merging two at a time with `g` handles every case and detects the
