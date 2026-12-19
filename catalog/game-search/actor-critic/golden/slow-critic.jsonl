@@ -1,0 +1,216 @@
+{"trace": 1, "topic": "game-search/actor-critic", "input": "slow-critic"}
+{"op": "legend", "state": "active", "name": "Agent"}
+{"op": "legend", "state": "target", "name": "Goal"}
+{"op": "legend", "state": "path", "name": "Likeliest moves"}
+{"op": "grid.new", "id": "policy", "rows": 3, "cols": 4, "walls": [[1, 1], [1, 2]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 3, "state": "target"}
+{"op": "grid.new", "id": "critic", "rows": 3, "cols": 4, "walls": [[1, 1], [1, 2]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "critic", "r": 2, "c": 3, "state": "target"}
+{"op": "plot.new", "id": "return", "series": ["actor-critic"], "x_label": "episode", "y_label": "return per episode"}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 0, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 1, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 1, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 2, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 3, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 1, "c": 0, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 1, "c": 3, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 3, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 0, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 1, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 2, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": 0.0}
+{"op": "var", "name": "episode", "value": 1}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": 0.0}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 0, "c": 1, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 0, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 1, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": 0.0}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": 0.0}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.01}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.01}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.01}
+{"op": "var", "name": "TD error", "value": -0.99}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.01}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 2, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": 0.0}
+{"op": "var", "name": "TD error", "value": -1.01}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "active"}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.01}
+{"op": "var", "name": "TD error", "value": -1.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.02}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "active"}
+{"op": "var", "name": "episode", "value": 1}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 0, "text": "←"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": -0.01}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 1, "c": 0, "text": "←"}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": -0.01}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 3, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 0, "text": "↓"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.01}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 1, "text": "↓"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.02}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 2, "text": "→"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "idle"}
+{"op": "var", "name": "TD error", "value": null}
+{"op": "note", "text": "Later episodes repeat exactly this. From here on the tables are brought up to date after episodes 4, 16, 64 and so on"}
+{"op": "var", "name": "episode", "value": 4}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": -0.03}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.text", "id": "policy", "r": 1, "c": 0, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": -0.06}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.04}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.04}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": -0.02}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 8, "y": -22.75}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 16, "y": -20.25}
+{"op": "var", "name": "episode", "value": 16}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 0, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": -0.1}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 1, "text": "→"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 1, "value": -0.07}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 2, "text": "←"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 2, "value": -0.02}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 3, "text": "←"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 3, "value": -0.02}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": -0.14}
+{"op": "grid.text", "id": "policy", "r": 1, "c": 3, "text": "↓"}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 3, "value": -0.02}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.19}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 1, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.09}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": -0.04}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 24, "y": -16.5}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 32, "y": -16.625}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 40, "y": -19.0}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 48, "y": -17.5}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 56, "y": -16.875}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 64, "y": -18.0}
+{"op": "var", "name": "episode", "value": 64}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": -0.31}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 1, "value": -0.2}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 2, "text": "↑"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 2, "value": -0.11}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 3, "text": "→"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 3, "value": -0.07}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": -0.43}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 3, "value": -0.03}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -0.6}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 1, "text": "→"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.38}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": -0.21}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 72, "y": -17.875}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 80, "y": -14.625}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 88, "y": -15.375}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 96, "y": -7.75}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 104, "y": -11.75}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 112, "y": -11.25}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 120, "y": -14.625}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 128, "y": -14.125}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 136, "y": -9.75}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 144, "y": -9.75}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 152, "y": -15.0}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 160, "y": -13.125}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 168, "y": -13.875}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 176, "y": -11.875}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 184, "y": -9.5}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 192, "y": -6.75}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 200, "y": -13.0}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 208, "y": -10.375}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 216, "y": -7.125}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 224, "y": -11.375}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 232, "y": -9.0}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 240, "y": -5.25}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 248, "y": -5.75}
+{"op": "plot.add", "id": "return", "series": "actor-critic", "x": 256, "y": -3.75}
+{"op": "var", "name": "episode", "value": 256}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 0, "value": -0.91}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 1, "value": -0.6}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 2, "value": -0.57}
+{"op": "grid.text", "id": "policy", "r": 0, "c": 3, "text": "↓"}
+{"op": "grid.set", "id": "critic", "r": 0, "c": 3, "value": -0.37}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 0, "value": -0.82}
+{"op": "grid.text", "id": "policy", "r": 1, "c": 3, "text": "←"}
+{"op": "grid.set", "id": "critic", "r": 1, "c": 3, "value": -0.17}
+{"op": "grid.text", "id": "policy", "r": 2, "c": 0, "text": "→"}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 0, "value": -1.31}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 1, "value": -0.85}
+{"op": "grid.set", "id": "critic", "r": 2, "c": 2, "value": -0.55}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "policy", "r": 2, "c": 2, "state": "path"}
+{"op": "note", "text": "The likeliest moves from the start reach the goal in 3 steps"}

@@ -1,0 +1,59 @@
+{"trace": 1, "topic": "machine-learning/belief-propagation", "input": "tree"}
+{"op": "legend", "state": "path", "name": "Message sent"}
+{"op": "legend", "state": "done", "name": "Agrees with the exact answer"}
+{"op": "legend", "state": "target", "name": "Differs from the exact answer"}
+{"op": "graph.new", "id": "model", "directed": true, "nodes": [{"label": "A", "x": 0.5, "y": 0.12}, {"label": "B", "x": 0.25, "y": 0.5}, {"label": "C", "x": 0.75, "y": 0.5}, {"label": "D", "x": 0.1, "y": 0.88}, {"label": "E", "x": 0.4, "y": 0.88}, {"label": "F", "x": 0.75, "y": 0.88}], "edges": [[0, 1, 1], [1, 0, 1], [0, 2, 1], [2, 0, 1], [1, 3, 1], [3, 1, 1], [1, 4, 1], [4, 1, 1], [2, 5, 1], [5, 2, 1]]}
+{"op": "grid.new", "id": "marginals", "rows": 6, "cols": 3, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D", "E", "F"], "col_labels": ["evidence", "belief", "exact"]}
+{"op": "grid.text", "id": "marginals", "r": 0, "c": 0, "text": ".500"}
+{"op": "grid.text", "id": "marginals", "r": 1, "c": 0, "text": ".500"}
+{"op": "grid.text", "id": "marginals", "r": 2, "c": 0, "text": ".500"}
+{"op": "grid.text", "id": "marginals", "r": 3, "c": 0, "text": ".950"}
+{"op": "grid.text", "id": "marginals", "r": 4, "c": 0, "text": ".500"}
+{"op": "grid.text", "id": "marginals", "r": 5, "c": 0, "text": ".500"}
+{"op": "note", "text": "The graph is a tree. First sweep: every variable sends towards A, leaves first"}
+{"op": "graph.label", "id": "model", "u": 3, "v": 1, "text": "0.86"}
+{"op": "graph.edge", "id": "model", "u": 3, "v": 1, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 4, "v": 1, "text": "0.50"}
+{"op": "graph.edge", "id": "model", "u": 4, "v": 1, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 1, "v": 0, "text": "0.72"}
+{"op": "graph.edge", "id": "model", "u": 1, "v": 0, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 5, "v": 2, "text": "0.50"}
+{"op": "graph.edge", "id": "model", "u": 5, "v": 2, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 2, "v": 0, "text": "0.50"}
+{"op": "graph.edge", "id": "model", "u": 2, "v": 0, "state": "path"}
+{"op": "note", "text": "Second sweep: A sends back out, and each variable passes it on"}
+{"op": "graph.label", "id": "model", "u": 0, "v": 1, "text": "0.50"}
+{"op": "graph.edge", "id": "model", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 1, "v": 3, "text": "0.50"}
+{"op": "graph.edge", "id": "model", "u": 1, "v": 3, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 1, "v": 4, "text": "0.72"}
+{"op": "graph.edge", "id": "model", "u": 1, "v": 4, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 0, "v": 2, "text": "0.59"}
+{"op": "graph.edge", "id": "model", "u": 0, "v": 2, "state": "path"}
+{"op": "graph.label", "id": "model", "u": 2, "v": 5, "text": "0.53"}
+{"op": "graph.edge", "id": "model", "u": 2, "v": 5, "state": "path"}
+{"op": "graph.value", "id": "model", "node": 0, "value": 0.716}
+{"op": "graph.value", "id": "model", "node": 1, "value": 0.86}
+{"op": "graph.value", "id": "model", "node": 2, "value": 0.586}
+{"op": "graph.value", "id": "model", "node": 3, "value": 0.95}
+{"op": "graph.value", "id": "model", "node": 4, "value": 0.716}
+{"op": "graph.value", "id": "model", "node": 5, "value": 0.535}
+{"op": "grid.text", "id": "marginals", "r": 0, "c": 1, "text": ".716"}
+{"op": "grid.text", "id": "marginals", "r": 0, "c": 2, "text": ".716"}
+{"op": "grid.mark", "id": "marginals", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "marginals", "r": 1, "c": 1, "text": ".860"}
+{"op": "grid.text", "id": "marginals", "r": 1, "c": 2, "text": ".860"}
+{"op": "grid.mark", "id": "marginals", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "marginals", "r": 2, "c": 1, "text": ".586"}
+{"op": "grid.text", "id": "marginals", "r": 2, "c": 2, "text": ".586"}
+{"op": "grid.mark", "id": "marginals", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "marginals", "r": 3, "c": 1, "text": ".950"}
+{"op": "grid.text", "id": "marginals", "r": 3, "c": 2, "text": ".950"}
+{"op": "grid.mark", "id": "marginals", "r": 3, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "marginals", "r": 4, "c": 1, "text": ".716"}
+{"op": "grid.text", "id": "marginals", "r": 4, "c": 2, "text": ".716"}
+{"op": "grid.mark", "id": "marginals", "r": 4, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "marginals", "r": 5, "c": 1, "text": ".535"}
+{"op": "grid.text", "id": "marginals", "r": 5, "c": 2, "text": ".535"}
+{"op": "grid.mark", "id": "marginals", "r": 5, "c": 1, "state": "done"}
+{"op": "note", "text": "Two sweeps, one message each way on every edge. Every belief equals the marginal found by adding up all 64 assignments"}

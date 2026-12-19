@@ -1,0 +1,289 @@
+{"trace": 1, "topic": "game-search/rrt-motion-planning", "input": "narrow-passage"}
+{"op": "legend", "state": "visited", "name": "Obstacle"}
+{"op": "legend", "state": "tree", "name": "Tree"}
+{"op": "legend", "state": "pivot", "name": "Start"}
+{"op": "legend", "state": "target", "name": "Goal"}
+{"op": "legend", "state": "active", "name": "Sample"}
+{"op": "legend", "state": "frontier", "name": "Blocked step"}
+{"op": "legend", "state": "path", "name": "Route"}
+{"op": "plane.new", "id": "space", "x_min": 0.0, "x_max": 10.0, "y_min": 0.0, "y_max": 10.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "space", "name": "obstacle 1", "points": [[4, 0], [6, 0], [6, 6.75], [4, 6.75]], "closed": true, "state": "visited"}
+{"op": "plane.path", "id": "space", "name": "obstacle 2", "points": [[4, 7.25], [6, 7.25], [6, 10], [4, 10]], "closed": true, "state": "visited"}
+{"op": "plane.add", "id": "space", "point": 0, "x": 1, "y": 2, "label": "start", "shape": "dot"}
+{"op": "plane.mark", "id": "space", "points": [0], "state": "pivot"}
+{"op": "plane.add", "id": "space", "point": 1, "x": 9, "y": 2, "label": "goal", "shape": "dot"}
+{"op": "plane.mark", "id": "space", "points": [1], "state": "target"}
+{"op": "plane.add", "id": "space", "point": 2, "x": 9.39463266780566, "y": 2.347388172488516, "label": "sample", "shape": "diamond"}
+{"op": "plane.mark", "id": "space", "points": [2], "state": "active"}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 0}
+{"op": "plane.add", "id": "space", "point": 3, "x": 1.9991448558845133, "y": 2.0413467889867483, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 1", "points": [[1, 2], [1.9991448558845133, 2.0413467889867483]], "closed": false, "state": "tree"}
+{"op": "var", "name": "samples", "value": 1}
+{"op": "plane.move", "id": "space", "point": 2, "x": 8.521656934051157, "y": 2.941240064995635}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 3}
+{"op": "plane.add", "id": "space", "point": 4, "x": 2.9897611239631523, "y": 2.178019424938318, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 2", "points": [[1.9991448558845133, 2.0413467889867483], [2.9897611239631523, 2.178019424938318]], "closed": false, "state": "tree"}
+{"op": "var", "name": "samples", "value": 2}
+{"op": "plane.move", "id": "space", "point": 2, "x": 7.505254077939691, "y": 3.170319712804366}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 4}
+{"op": "plane.add", "id": "space", "point": 5, "x": 3.966455862126479, "y": 2.392652573459395, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 3", "points": [[2.9897611239631523, 2.178019424938318], [3.966455862126479, 2.392652573459395]], "closed": false, "state": "tree"}
+{"op": "var", "name": "samples", "value": 3}
+{"op": "plane.move", "id": "space", "point": 2, "x": 9.353219406691728, "y": 6.766328707016721}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 5}
+{"op": "plane.path", "id": "space", "name": "blocked", "points": [[3.966455862126479, 2.392652573459395], [4.742786300038411, 3.0229787201259195]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "samples", "value": 4}
+{"op": "plane.move", "id": "space", "point": 2, "x": 0.6701300774488461, "y": 6.003315292166822}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 0}
+{"op": "plane.add", "id": "space", "point": 6, "x": 0.9178791270975102, "y": 2.9966223769481264, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 4", "points": [[1, 2], [0.9178791270975102, 2.9966223769481264]], "closed": false, "state": "tree"}
+{"op": "var", "name": "samples", "value": 5}
+{"op": "plane.move", "id": "space", "point": 2, "x": 9.053238681972879, "y": 6.205712456413027}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 5}
+{"op": "plane.path", "id": "space", "name": "blocked", "points": [[3.966455862126479, 2.392652573459395], [4.766608900616163, 2.9924484679066037]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "samples", "value": 6}
+{"op": "plane.move", "id": "space", "point": 2, "x": 7.277125716034769, "y": 6.223722853346915}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 5}
+{"op": "plane.path", "id": "space", "name": "blocked", "points": [[3.966455862126479, 2.392652573459395], [4.6203040124125865, 3.149278370248955]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "samples", "value": 7}
+{"op": "plane.move", "id": "space", "point": 2, "x": 3.058063533371602, "y": 5.606943850554308}
+{"op": "plane.pair", "id": "space", "a": 2, "b": 5}
+{"op": "plane.add", "id": "space", "point": 7, "x": 3.6944972867448542, "y": 3.3549615328255626, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 5", "points": [[3.966455862126479, 2.392652573459395], [3.6944972867448542, 3.3549615328255626]], "closed": false, "state": "tree"}
+{"op": "var", "name": "samples", "value": 8}
+{"op": "plane.remove", "id": "space", "points": [2]}
+{"op": "plane.path", "id": "space", "name": "blocked", "points": [], "closed": false, "state": null}
+{"op": "note", "text": "Every round is the same. From here on only the nodes that are added are shown"}
+{"op": "plane.add", "id": "space", "point": 8, "x": 3.609500908291514, "y": 4.202456767478681, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 6", "points": [[3.6944972867448542, 3.3549615328255626], [3.609500908291514, 4.202456767478681]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 9, "x": 2.9559918716617437, "y": 4.959375481108639, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 7", "points": [[3.609500908291514, 4.202456767478681], [2.9559918716617437, 4.959375481108639]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 10, "x": 2.0160559958975544, "y": 5.300726545925208, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 8", "points": [[2.9559918716617437, 4.959375481108639], [2.0160559958975544, 5.300726545925208]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 11, "x": 3.330901900180167, "y": 5.886436682171608, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 9", "points": [[2.9559918716617437, 4.959375481108639], [3.330901900180167, 5.886436682171608]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 12, "x": 2.087581694260426, "y": 6.29816530317986, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 10", "points": [[2.0160559958975544, 5.300726545925208], [2.087581694260426, 6.29816530317986]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 13, "x": 1.7259125550802579, "y": 3.5857590158210195, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 11", "points": [[0.9178791270975102, 2.9966223769481264], [1.7259125550802579, 3.5857590158210195]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 14, "x": 2.85739242114457, "y": 3.8423874220430743, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 12", "points": [[3.609500908291514, 4.202456767478681], [2.85739242114457, 3.8423874220430743]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 15, "x": 1.9055437133459459, "y": 7.281456802942051, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 13", "points": [[2.087581694260426, 6.29816530317986], [1.9055437133459459, 7.281456802942051]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 16, "x": 1.8714497683876363, "y": 3.1666360766991506, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 14", "points": [[1.7259125550802579, 3.5857590158210195], [1.8714497683876363, 3.1666360766991506]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 17, "x": 1.9066572229453993, "y": 1.5469786403502106, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 15", "points": [[1.9991448558845133, 2.0413467889867483], [1.9066572229453993, 1.5469786403502106]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 18, "x": 1.0371764732409257, "y": 5.505164507477193, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 16", "points": [[2.0160559958975544, 5.300726545925208], [1.0371764732409257, 5.505164507477193]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 19, "x": 2.351110318715782, "y": 8.176705595278126, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 17", "points": [[1.9055437133459459, 7.281456802942051], [2.351110318715782, 8.176705595278126]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 20, "x": 1.4680005855794893, "y": 8.645872089435526, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 18", "points": [[2.351110318715782, 8.176705595278126], [1.4680005855794893, 8.645872089435526]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 21, "x": 1.2633232114537984, "y": 5.21799818083633, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 19", "points": [[1.0371764732409257, 5.505164507477193], [1.2633232114537984, 5.21799818083633]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 22, "x": 0.5140358499703604, "y": 8.345953295069108, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 20", "points": [[1.4680005855794893, 8.645872089435526], [0.5140358499703604, 8.345953295069108]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 23, "x": 3.315296930646231, "y": 8.441930362926401, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 21", "points": [[2.351110318715782, 8.176705595278126], [3.315296930646231, 8.441930362926401]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 24, "x": 1.890907700265988, "y": 4.47465489392574, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 22", "points": [[2.0160559958975544, 5.300726545925208], [1.890907700265988, 4.47465489392574]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 25, "x": 1.662411129802075, "y": 2.487150389769881, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 23", "points": [[1.9991448558845133, 2.0413467889867483], [1.662411129802075, 2.487150389769881]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 26, "x": 3.749011805427865, "y": 3.5672357703759836, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 24", "points": [[3.6944972867448542, 3.3549615328255626], [3.749011805427865, 3.5672357703759836]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 27, "x": 1.5612649573998072, "y": 3.035942053921418, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 25", "points": [[1.8714497683876363, 3.1666360766991506], [1.5612649573998072, 3.035942053921418]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 28, "x": 1.7895417984439965, "y": 1.3662372662485833, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 26", "points": [[1.9066572229453993, 1.5469786403502106], [1.7895417984439965, 1.3662372662485833]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 29, "x": 2.5409519929809123, "y": 0.7064018931849726, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 27", "points": [[1.7895417984439965, 1.3662372662485833], [2.5409519929809123, 0.7064018931849726]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 30, "x": 0.20640075772960675, "y": 3.3255053462700856, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 28", "points": [[0.9178791270975102, 2.9966223769481264], [0.20640075772960675, 3.3255053462700856]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 31, "x": 2.315878069899181, "y": 6.1809006602288905, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 29", "points": [[2.087581694260426, 6.29816530317986], [2.315878069899181, 6.1809006602288905]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 32, "x": 2.817397211108177, "y": 3.432940374065673, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 30", "points": [[2.85739242114457, 3.8423874220430743], [2.817397211108177, 3.432940374065673]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 33, "x": 0.7739542206157235, "y": 1.623090123595582, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 31", "points": [[1, 2], [0.7739542206157235, 1.623090123595582]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 34, "x": 3.071659379403185, "y": 9.411796716412432, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 32", "points": [[3.315296930646231, 8.441930362926401], [3.071659379403185, 9.411796716412432]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 35, "x": 3.535652988020046, "y": 0.6035917260410704, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 33", "points": [[2.5409519929809123, 0.7064018931849726], [3.535652988020046, 0.6035917260410704]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 36, "x": 2.500586323768361, "y": 8.385472671080572, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 34", "points": [[2.351110318715782, 8.176705595278126], [2.500586323768361, 8.385472671080572]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 37, "x": 0.868578160162794, "y": 0.7490501925625803, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 35", "points": [[0.7739542206157235, 1.623090123595582], [0.868578160162794, 0.7490501925625803]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 38, "x": 0.7712551838717707, "y": 6.46915925220366, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 36", "points": [[1.0371764732409257, 5.505164507477193], [0.7712551838717707, 6.46915925220366]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 39, "x": 3.0116677743121123, "y": 4.082856816495752, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 37", "points": [[2.85739242114457, 3.8423874220430743], [3.0116677743121123, 4.082856816495752]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 40, "x": 1.786956517120336, "y": 2.638245986810036, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 38", "points": [[1.662411129802075, 2.487150389769881], [1.786956517120336, 2.638245986810036]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 41, "x": 2.5373402402363157, "y": 6.676173296413612, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 39", "points": [[2.315878069899181, 6.1809006602288905], [2.5373402402363157, 6.676173296413612]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 42, "x": 1.8127268135893015, "y": 5.0270249532967, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 40", "points": [[2.0160559958975544, 5.300726545925208], [1.8127268135893015, 5.0270249532967]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 43, "x": 1.3374673927264957, "y": 4.571068947634456, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 41", "points": [[1.890907700265988, 4.47465489392574], [1.3374673927264957, 4.571068947634456]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 44, "x": 3.40705292238673, "y": 8.607469645343324, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 42", "points": [[3.315296930646231, 8.441930362926401], [3.40705292238673, 8.607469645343324]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 45, "x": 2.0779318529962687, "y": 6.484092066719657, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 43", "points": [[2.087581694260426, 6.29816530317986], [2.0779318529962687, 6.484092066719657]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 46, "x": 0.5407216877915888, "y": 2.3731172487856247, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 44", "points": [[1, 2], [0.5407216877915888, 2.3731172487856247]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 47, "x": 2.0144875038753227, "y": 9.24276348658437, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 45", "points": [[1.4680005855794893, 8.645872089435526], [2.0144875038753227, 9.24276348658437]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 48, "x": 3.6465795355312816, "y": 4.457130620738996, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 46", "points": [[3.609500908291514, 4.202456767478681], [3.6465795355312816, 4.457130620738996]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 49, "x": 2.2083413092729165, "y": 6.965149246413111, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 47", "points": [[1.9055437133459459, 7.281456802942051], [2.2083413092729165, 6.965149246413111]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 50, "x": 3.2636106528577624, "y": 7.917858542285391, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 48", "points": [[3.315296930646231, 8.441930362926401], [3.2636106528577624, 7.917858542285391]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 51, "x": 1.2692200207145865, "y": 3.1014041013795057, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 49", "points": [[1.5612649573998072, 3.035942053921418], [1.2692200207145865, 3.1014041013795057]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 52, "x": 3.31241956654984, "y": 0.10316820123147163, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 50", "points": [[3.535652988020046, 0.6035917260410704], [3.31241956654984, 0.10316820123147163]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 53, "x": 2.800496895626763, "y": 5.960160047484438, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 51", "points": [[2.315878069899181, 6.1809006602288905], [2.800496895626763, 5.960160047484438]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 54, "x": 2.1588468584359664, "y": 3.3707452918768177, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 52", "points": [[1.8714497683876363, 3.1666360766991506], [2.1588468584359664, 3.3707452918768177]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 55, "x": 2.7492153011304756, "y": 6.9065114138448935, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 53", "points": [[2.5373402402363157, 6.676173296413612], [2.7492153011304756, 6.9065114138448935]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 56, "x": 2.1984934435698045, "y": 9.429859175780468, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 54", "points": [[2.0144875038753227, 9.24276348658437], [2.1984934435698045, 9.429859175780468]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 57, "x": 1.1692507674565178, "y": 2.4201264710739787, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 55", "points": [[1, 2], [1.1692507674565178, 2.4201264710739787]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 58, "x": 0.08582928594881523, "y": 8.999633713174822, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 56", "points": [[0.5140358499703604, 8.345953295069108], [0.08582928594881523, 8.999633713174822]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 59, "x": 1.0020523558030536, "y": 7.05789372129912, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 57", "points": [[0.7712551838717707, 6.46915925220366], [1.0020523558030536, 7.05789372129912]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 60, "x": 0.5273745474045366, "y": 9.272351945858944, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 58", "points": [[0.08582928594881523, 8.999633713174822], [0.5273745474045366, 9.272351945858944]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 61, "x": 1.1673174751927262, "y": 6.86731291677712, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 59", "points": [[1.0020523558030536, 7.05789372129912], [1.1673174751927262, 6.86731291677712]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 62, "x": 3.369914832357783, "y": 8.354124327354402, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 60", "points": [[3.315296930646231, 8.441930362926401], [3.369914832357783, 8.354124327354402]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 63, "x": 1.2100488060444492, "y": 7.3513322437705195, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 61", "points": [[1.0020523558030536, 7.05789372129912], [1.2100488060444492, 7.3513322437705195]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 64, "x": 2.1861918672958156, "y": 4.219074891476463, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 62", "points": [[1.890907700265988, 4.47465489392574], [2.1861918672958156, 4.219074891476463]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 65, "x": 3.7612187520463722, "y": 7.5934977650769655, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 63", "points": [[3.2636106528577624, 7.917858542285391], [3.7612187520463722, 7.5934977650769655]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 66, "x": 3.5818194848017146, "y": 3.1792743341245346, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 64", "points": [[3.6944972867448542, 3.3549615328255626], [3.5818194848017146, 3.1792743341245346]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 67, "x": 0.2983142453658194, "y": 8.964573714839561, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 65", "points": [[0.08582928594881523, 8.999633713174822], [0.2983142453658194, 8.964573714839561]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 68, "x": 1.9657595855002286, "y": 9.520799522683408, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 66", "points": [[2.1984934435698045, 9.429859175780468], [1.9657595855002286, 9.520799522683408]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 69, "x": 0.7114382446190093, "y": 9.50635954291233, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 67", "points": [[0.5273745474045366, 9.272351945858944], [0.7114382446190093, 9.50635954291233]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 70, "x": 2.806642831569872, "y": 2.27571543445534, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 68", "points": [[2.9897611239631523, 2.178019424938318], [2.806642831569872, 2.27571543445534]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 71, "x": 3.0013610350291273, "y": 7.407405403712922, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 69", "points": [[2.7492153011304756, 6.9065114138448935], [3.0013610350291273, 7.407405403712922]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 72, "x": 2.92962903280767, "y": 9.648533840820612, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 70", "points": [[3.071659379403185, 9.411796716412432], [2.92962903280767, 9.648533840820612]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 73, "x": 1.7474769472434803, "y": 9.423744876414679, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 71", "points": [[1.9657595855002286, 9.520799522683408], [1.7474769472434803, 9.423744876414679]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 74, "x": 1.0298534085570965, "y": 9.680581447408949, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 72", "points": [[0.7114382446190093, 9.50635954291233], [1.0298534085570965, 9.680581447408949]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 75, "x": 1.4344887973088705, "y": 0.770891657868632, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 73", "points": [[0.868578160162794, 0.7490501925625803], [1.4344887973088705, 0.770891657868632]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 76, "x": 2.138081796292002, "y": 6.142413012958599, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 74", "points": [[2.087581694260426, 6.29816530317986], [2.138081796292002, 6.142413012958599]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 77, "x": 0.20706881711866854, "y": 1.1064799522127489, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 75", "points": [[0.868578160162794, 0.7490501925625803], [0.20706881711866854, 1.1064799522127489]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 78, "x": 2.7215355737474467, "y": 4.234287943594181, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 76", "points": [[3.0116677743121123, 4.082856816495752], [2.7215355737474467, 4.234287943594181]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 79, "x": 0.11473472751653335, "y": 2.8408951779906886, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 77", "points": [[0.20640075772960675, 3.3255053462700856], [0.11473472751653335, 2.8408951779906886]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 80, "x": 3.0308940220399014, "y": 9.729421924467163, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 78", "points": [[2.92962903280767, 9.648533840820612], [3.0308940220399014, 9.729421924467163]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 81, "x": 1.5590049274463391, "y": 1.4594008451069784, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 79", "points": [[1.7895417984439965, 1.3662372662485833], [1.5590049274463391, 1.4594008451069784]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 82, "x": 0.73078536811088, "y": 4.955922232966285, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 80", "points": [[1.2633232114537984, 5.21799818083633], [0.73078536811088, 4.955922232966285]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 83, "x": 4.3252824300559825, "y": 6.767766472736491, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 81", "points": [[3.7612187520463722, 7.5934977650769655], [4.3252824300559825, 6.767766472736491]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 84, "x": 0.07589605060260185, "y": 8.077916880063487, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 82", "points": [[0.5140358499703604, 8.345953295069108], [0.07589605060260185, 8.077916880063487]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 85, "x": 2.5386294266715836, "y": 6.694220537067657, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 83", "points": [[2.5373402402363157, 6.676173296413612], [2.5386294266715836, 6.694220537067657]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 86, "x": 2.701612415836514, "y": 1.4864020532971156, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 84", "points": [[2.9897611239631523, 2.178019424938318], [2.701612415836514, 1.4864020532971156]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 87, "x": 0.956965548694898, "y": 6.554419946416111, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 85", "points": [[0.7712551838717707, 6.46915925220366], [0.956965548694898, 6.554419946416111]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 88, "x": 3.446592294238604, "y": 3.530363323238248, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 86", "points": [[3.6944972867448542, 3.3549615328255626], [3.446592294238604, 3.530363323238248]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 89, "x": 1.1147887862739736, "y": 4.645795072693809, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 87", "points": [[1.3374673927264957, 4.571068947634456], [1.1147887862739736, 4.645795072693809]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 90, "x": 0.6999807925555679, "y": 3.354990636087729, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 88", "points": [[0.9178791270975102, 2.9966223769481264], [0.6999807925555679, 3.354990636087729]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 91, "x": 2.7380300908938047, "y": 2.0144445886985993, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 89", "points": [[2.806642831569872, 2.27571543445534], [2.7380300908938047, 2.0144445886985993]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 92, "x": 2.0739050501091185, "y": 0.5223958880826329, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 90", "points": [[2.5409519929809123, 0.7064018931849726], [2.0739050501091185, 0.5223958880826329]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 93, "x": 1.780393196383021, "y": 4.63618437810449, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 91", "points": [[1.890907700265988, 4.47465489392574], [1.780393196383021, 4.63618437810449]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 94, "x": 2.5099086410594165, "y": 8.027696171201143, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 92", "points": [[2.351110318715782, 8.176705595278126], [2.5099086410594165, 8.027696171201143]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 95, "x": 0.642623209628097, "y": 6.241226044370435, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 93", "points": [[0.7712551838717707, 6.46915925220366], [0.642623209628097, 6.241226044370435]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 96, "x": 0.14573604442555954, "y": 2.1358477212265434, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 94", "points": [[0.5407216877915888, 2.3731172487856247], [0.14573604442555954, 2.1358477212265434]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 97, "x": 5.325147123580237, "y": 6.751316711533098, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 95", "points": [[4.3252824300559825, 6.767766472736491], [5.325147123580237, 6.751316711533098]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 98, "x": 0.32890081957008044, "y": 0.20256087404733503, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 96", "points": [[0.868578160162794, 0.7490501925625803], [0.32890081957008044, 0.20256087404733503]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 99, "x": 2.58919726404202, "y": 0.743375632679224, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 97", "points": [[2.5409519929809123, 0.7064018931849726], [2.58919726404202, 0.743375632679224]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 100, "x": 0.2804812176971472, "y": 5.5947040684411835, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 98", "points": [[0.642623209628097, 6.241226044370435], [0.2804812176971472, 5.5947040684411835]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 101, "x": 6.31292518266083, "y": 6.907183661201642, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 99", "points": [[5.325147123580237, 6.751316711533098], [6.31292518266083, 6.907183661201642]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 102, "x": 0.5309106401633634, "y": 2.69783396926334, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 100", "points": [[0.5407216877915888, 2.3731172487856247], [0.5309106401633634, 2.69783396926334]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 103, "x": 3.1229046344336875, "y": 0.3555651070264476, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 101", "points": [[3.31241956654984, 0.10316820123147163], [3.1229046344336875, 0.3555651070264476]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 104, "x": 6.908043509646303, "y": 7.710821749451578, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 102", "points": [[6.31292518266083, 6.907183661201642], [6.908043509646303, 7.710821749451578]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 105, "x": 7.255173432294329, "y": 8.304234151243183, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 103", "points": [[6.908043509646303, 7.710821749451578], [7.255173432294329, 8.304234151243183]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 106, "x": 4.879763397642796, "y": 7.108738667218032, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 104", "points": [[5.325147123580237, 6.751316711533098], [4.879763397642796, 7.108738667218032]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 107, "x": 0.7738338741439321, "y": 0.8939589971776873, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 105", "points": [[0.868578160162794, 0.7490501925625803], [0.7738338741439321, 0.8939589971776873]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 108, "x": 6.653603525443604, "y": 5.967003749291807, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 106", "points": [[6.31292518266083, 6.907183661201642], [6.653603525443604, 5.967003749291807]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 109, "x": 6.66979655038746, "y": 6.554329768486671, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 107", "points": [[6.31292518266083, 6.907183661201642], [6.66979655038746, 6.554329768486671]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 110, "x": 6.943306958123244, "y": 5.009887287677217, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 108", "points": [[6.653603525443604, 5.967003749291807], [6.943306958123244, 5.009887287677217]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 111, "x": 2.508396651043551, "y": 5.779692220667582, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 109", "points": [[2.800496895626763, 5.960160047484438], [2.508396651043551, 5.779692220667582]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 112, "x": 3.4617754713879725, "y": 7.521128242430105, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 110", "points": [[3.7612187520463722, 7.5934977650769655], [3.4617754713879725, 7.521128242430105]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 113, "x": 1.8576056781775596, "y": 4.728698047968275, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 111", "points": [[1.780393196383021, 4.63618437810449], [1.8576056781775596, 4.728698047968275]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 114, "x": 7.660784586600284, "y": 6.420379359442691, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 112", "points": [[6.66979655038746, 6.554329768486671], [7.660784586600284, 6.420379359442691]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 115, "x": 7.642486395164114, "y": 4.294941055559576, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 113", "points": [[6.943306958123244, 5.009887287677217], [7.642486395164114, 4.294941055559576]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 116, "x": 2.194938466780533, "y": 0.6477357867765998, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 114", "points": [[2.0739050501091185, 0.5223958880826329], [2.194938466780533, 0.6477357867765998]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 117, "x": 7.122228574482841, "y": 4.474440071965484, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 115", "points": [[7.642486395164114, 4.294941055559576], [7.122228574482841, 4.474440071965484]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 118, "x": 8.214023781006814, "y": 3.474365028256747, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 116", "points": [[7.642486395164114, 4.294941055559576], [8.214023781006814, 3.474365028256747]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 119, "x": 7.9910119567856945, "y": 2.4995492886128035, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 117", "points": [[8.214023781006814, 3.474365028256747], [7.9910119567856945, 2.4995492886128035]], "closed": false, "state": "tree"}
+{"op": "plane.add", "id": "space", "point": 120, "x": 8.887188999558166, "y": 2.055852648995611, "label": null, "shape": "dot"}
+{"op": "plane.path", "id": "space", "name": "edge 118", "points": [[7.9910119567856945, 2.4995492886128035], [8.887188999558166, 2.055852648995611]], "closed": false, "state": "tree"}
+{"op": "var", "name": "samples", "value": 268}
+{"op": "var", "name": "nodes", "value": 119}
+{"op": "var", "name": "blocked steps", "value": 150}
+{"op": "plane.path", "id": "space", "name": "route", "points": [[1, 2], [1.9991448558845133, 2.0413467889867483], [2.9897611239631523, 2.178019424938318], [3.966455862126479, 2.392652573459395], [3.6944972867448542, 3.3549615328255626], [3.609500908291514, 4.202456767478681], [2.9559918716617437, 4.959375481108639], [2.0160559958975544, 5.300726545925208], [2.087581694260426, 6.29816530317986], [1.9055437133459459, 7.281456802942051], [2.351110318715782, 8.176705595278126], [3.315296930646231, 8.441930362926401], [3.2636106528577624, 7.917858542285391], [3.7612187520463722, 7.5934977650769655], [4.3252824300559825, 6.767766472736491], [5.325147123580237, 6.751316711533098], [6.31292518266083, 6.907183661201642], [6.653603525443604, 5.967003749291807], [6.943306958123244, 5.009887287677217], [7.642486395164114, 4.294941055559576], [8.214023781006814, 3.474365028256747], [7.9910119567856945, 2.4995492886128035], [8.887188999558166, 2.055852648995611]], "closed": false, "state": "path"}
+{"op": "plane.mark", "id": "space", "points": [3, 4, 5, 7, 8, 9, 10, 12, 15, 19, 23, 50, 65, 83, 97, 101, 108, 110, 115, 118, 119, 120], "state": "path"}
+{"op": "var", "name": "route length", "value": 21.0}
+{"op": "note", "text": "A node is within reach of the goal after 268 samples. Its parents lead back to the start: a route of 22 steps"}

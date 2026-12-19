@@ -1,0 +1,33 @@
+{
+  "id": "game-search/imitation-learning",
+  "title": "Imitation learning and DAgger",
+  "module": "M",
+  "tier": 3,
+  "summary": "Learn to act by copying an expert: cloning copies the expert's own runs and is lost one slip off them, DAgger asks the expert what to do in the states the learner itself reaches.",
+  "complexity": {
+    "best": "O(d · L)",
+    "average": "O(r · k · L)",
+    "worst": "O(r · k · L)",
+    "space": "O(states)"
+  },
+  "inputs": [
+    {
+      "id": "dagger",
+      "title": "DAgger: the expert labels the cells the learner falls into"
+    },
+    {
+      "id": "cloning",
+      "title": "Cloning alone: more demonstrations do not help off the path"
+    },
+    {
+      "id": "no-slips",
+      "title": "No slips: cloning is all that is needed"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/imitation_learning.py",
+    "cpp": "impl/cpp/topics/game_search/imitation_learning.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/ImitationLearning.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/ImitationLearning.java"
+  }
+}

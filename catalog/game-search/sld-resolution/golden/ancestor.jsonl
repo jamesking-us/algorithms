@@ -1,0 +1,195 @@
+{"trace": 1, "topic": "game-search/sld-resolution", "input": "ancestor"}
+{"op": "grid.new", "id": "program", "rows": 5, "cols": 1, "walls": [], "values": null, "row_labels": ["1: parent(tom, bob).", "2: parent(bob, pat).", "3: parent(pat, jim).", "4: anc(X, Y) :- parent(X, Y).", "5: anc(X, Y) :- parent(X, Z), anc(Z, Y)."], "col_labels": ["used"]}
+{"op": "seq.new", "id": "goals", "kind": "stack", "of": null}
+{"op": "seq.new", "id": "bindings", "kind": "stack", "of": null}
+{"op": "grid.new", "id": "answers", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["W"]}
+{"op": "note", "text": "Query: anc(tom, W)?"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, W)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X1 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y1 = W"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 1}
+{"op": "seq.push_back", "id": "goals", "value": "parent(tom, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(tom, W)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "W = bob"}
+{"op": "grid.set", "id": "program", "r": 0, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "answers", "label": "answer 1"}
+{"op": "grid.text", "id": "answers", "r": 0, "c": 0, "text": "bob"}
+{"op": "note", "text": "Nothing is left to prove: W = bob. Go back for more answers"}
+{"op": "var", "name": "goal", "value": "parent(tom, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "note", "text": "No clause is left for parent(tom, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(tom, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 4, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X1 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y1 = W"}
+{"op": "grid.set", "id": "program", "r": 4, "c": 0, "value": 1}
+{"op": "seq.push_back", "id": "goals", "value": "anc(Z1, W)"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(tom, Z1)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(tom, Z1)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "Z1 = bob"}
+{"op": "grid.set", "id": "program", "r": 0, "c": 0, "value": 2}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(bob, W)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X3 = bob"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y3 = W"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 2}
+{"op": "seq.push_back", "id": "goals", "value": "parent(bob, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(bob, W)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "W = pat"}
+{"op": "grid.set", "id": "program", "r": 1, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "answers", "label": "answer 2"}
+{"op": "grid.text", "id": "answers", "r": 1, "c": 0, "text": "pat"}
+{"op": "note", "text": "Nothing is left to prove: W = pat. Go back for more answers"}
+{"op": "var", "name": "goal", "value": "parent(bob, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "note", "text": "No clause is left for parent(bob, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(bob, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(bob, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 4, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X3 = bob"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y3 = W"}
+{"op": "grid.set", "id": "program", "r": 4, "c": 0, "value": 2}
+{"op": "seq.push_back", "id": "goals", "value": "anc(Z3, W)"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(bob, Z3)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(bob, Z3)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "Z3 = pat"}
+{"op": "grid.set", "id": "program", "r": 1, "c": 0, "value": 2}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(pat, W)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X5 = pat"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y5 = W"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 3}
+{"op": "seq.push_back", "id": "goals", "value": "parent(pat, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(pat, W)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "W = jim"}
+{"op": "grid.set", "id": "program", "r": 2, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "answers", "label": "answer 3"}
+{"op": "grid.text", "id": "answers", "r": 2, "c": 0, "text": "jim"}
+{"op": "note", "text": "Nothing is left to prove: W = jim. Go back for more answers"}
+{"op": "var", "name": "goal", "value": "parent(pat, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "note", "text": "No clause is left for parent(pat, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(pat, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(pat, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 4, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X5 = pat"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y5 = W"}
+{"op": "grid.set", "id": "program", "r": 4, "c": 0, "value": 3}
+{"op": "seq.push_back", "id": "goals", "value": "anc(Z5, W)"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(pat, Z5)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(pat, Z5)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "Z5 = jim"}
+{"op": "grid.set", "id": "program", "r": 2, "c": 0, "value": 2}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(jim, W)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X7 = jim"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y7 = W"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 4}
+{"op": "seq.push_back", "id": "goals", "value": "parent(jim, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(jim, W)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "note", "text": "No clause is left for parent(jim, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(jim, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(jim, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 4, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X7 = jim"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y7 = W"}
+{"op": "grid.set", "id": "program", "r": 4, "c": 0, "value": 4}
+{"op": "seq.push_back", "id": "goals", "value": "anc(Z7, W)"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(jim, Z7)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "parent(jim, Z7)"}
+{"op": "grid.get", "id": "program", "r": 0, "c": 0}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "note", "text": "No clause is left for parent(jim, Z7): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(jim, Z7)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(jim, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "note", "text": "No clause is left for anc(jim, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(Z5, W)"}
+{"op": "var", "name": "goal", "value": "parent(pat, Z5)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "note", "text": "No clause is left for parent(pat, Z5): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(pat, Z5)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(pat, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "note", "text": "No clause is left for anc(pat, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(Z3, W)"}
+{"op": "var", "name": "goal", "value": "parent(bob, Z3)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "note", "text": "No clause is left for parent(bob, Z3): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(bob, Z3)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(bob, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "note", "text": "No clause is left for anc(bob, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(Z1, W)"}
+{"op": "var", "name": "goal", "value": "parent(tom, Z1)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "grid.get", "id": "program", "r": 1, "c": 0}
+{"op": "grid.get", "id": "program", "r": 2, "c": 0}
+{"op": "note", "text": "No clause is left for parent(tom, Z1): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "parent(tom, Z1)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, W)"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "seq.pop_back", "id": "bindings"}
+{"op": "note", "text": "No clause is left for anc(tom, W): go back to the choice before it"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, W)"}
+{"op": "var", "name": "goal", "value": null}
+{"op": "var", "name": "steps", "value": 32}
+{"op": "note", "text": "No clause is left to try: 3 answers in all"}

@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/program-synthesis",
+  "title": "Program synthesis by example",
+  "module": "S",
+  "tier": 3,
+  "summary": "Find a program from input-output examples: build every expression from small to large, keep one per distinct behaviour on the examples, and stop at the first that matches.",
+  "complexity": {
+    "best": "O(e)",
+    "average": "O(k · b² · e)",
+    "worst": "O(c^s · e)",
+    "space": "O(b · e)"
+  },
+  "inputs": [
+    {
+      "id": "found",
+      "title": "2x² − 1 from three examples, with one expression kept per behaviour"
+    },
+    {
+      "id": "no-pruning",
+      "title": "Without pruning the same search runs out of budget"
+    },
+    {
+      "id": "too-few-examples",
+      "title": "Two examples: a smaller program fits them and is wrong"
+    },
+    {
+      "id": "outside-the-language",
+      "title": "No expression of + − × can double at every step"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/program_synthesis.py",
+    "cpp": "impl/cpp/topics/developer_tools/program_synthesis.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/ProgramSynthesis.cs",
+    "java": "impl/java/src/main/java/topics/developertools/ProgramSynthesis.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "game-search/sld-resolution",
+  "title": "Prolog-style resolution",
+  "module": "M",
+  "tier": 3,
+  "summary": "Answer a query against facts and rules the way Prolog does: resolve the first goal with the first clause whose head unifies, and go back to the next clause when a goal fails.",
+  "complexity": {
+    "best": "O(d)",
+    "average": "O(b^d)",
+    "worst": "unbounded",
+    "space": "O(d)"
+  },
+  "inputs": [
+    {
+      "id": "grandchildren",
+      "title": "Three grandchildren, found one after another by backtracking"
+    },
+    {
+      "id": "ancestor",
+      "title": "A recursive rule walks down a chain of parents"
+    },
+    {
+      "id": "left-recursion",
+      "title": "The same rule written the other way round never returns"
+    },
+    {
+      "id": "no-answer",
+      "title": "Every branch fails: the answer is no"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/sld_resolution.py",
+    "cpp": "impl/cpp/topics/game_search/sld_resolution.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/SldResolution.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/SldResolution.java"
+  }
+}
