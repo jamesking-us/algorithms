@@ -135,16 +135,17 @@ func Run(input algoviz.JSON, t *algoviz.Tracer) {
 	buffer := newGapBuffer(t, input.Get("capacity").Int(), input.Get("text").Str())
 	for _, operation := range input.Get("operations").Items() {
 		name := operation.At(0).Str()
-		if name == "insert" {
+		switch name {
+		case "insert":
 			text := operation.At(1).Str()
 			for i := 0; i < len(text); i++ {
 				buffer.insert(text[i])
 			}
-		} else if name == "backspace" {
+		case "backspace":
 			for k := 0; k < operation.At(1).Int(); k++ {
 				buffer.backspace()
 			}
-		} else if name == "move" {
+		case "move":
 			buffer.moveTo(min(operation.At(1).Int(), buffer.length()))
 		}
 		buffer.show()

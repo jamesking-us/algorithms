@@ -195,11 +195,12 @@ func Run(input algoviz.JSON, t *algoviz.Tracer) {
 		}
 		setName := operation.At(1).Str()
 		set := slices.Index(names, setName)
-		if name == "add" {
+		switch name {
+		case "add":
 			sets.add(set, operation.At(2).Int())
-		} else if name == "remove" {
+		case "remove":
 			sets.remove(set, operation.At(2).Int())
-		} else if name == "contains" {
+		case "contains":
 			x := operation.At(2).Int()
 			found := sets.contains(set, x)
 			not := "not "
@@ -207,7 +208,7 @@ func Run(input algoviz.JSON, t *algoviz.Tracer) {
 				not = ""
 			}
 			t.Note(strconv.Itoa(x) + " is " + not + "in " + setName)
-		} else {
+		default:
 			total := sets.count(set)
 			t.Note(setName + " has " + strconv.Itoa(total) + " elements")
 		}

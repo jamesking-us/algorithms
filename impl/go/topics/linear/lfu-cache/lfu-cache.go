@@ -169,9 +169,10 @@ func Run(input algoviz.JSON, t *algoviz.Tracer) {
 	for _, operation := range input.Get("operations").Items() {
 		name := operation.At(0).Str()
 		key := operation.At(1).Int()
-		if name == "get" {
+		switch name {
+		case "get":
 			cache.get(key)
-		} else if name == "put" {
+		case "put":
 			cache.put(key, operation.At(2).Int())
 		}
 	}
