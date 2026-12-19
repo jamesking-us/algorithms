@@ -31,7 +31,10 @@
      "term": "Inference",
      "gist": "Running the trained model to produce output, one token at a time.",
      "topics": [
-      "language-models/n-gram-language-model"
+      "language-models/n-gram-language-model",
+      "language-models/online-softmax",
+      "language-models/paged-kv-cache",
+      "language-models/state-space-model"
      ]
     },
     {
@@ -85,7 +88,8 @@
      "term": "Quantization",
      "gist": "Storing weights in fewer bits: less memory, a little less accuracy.",
      "topics": [
-      "language-models/quantization"
+      "language-models/quantization",
+      "language-models/product-quantization"
      ]
     },
     {
@@ -100,14 +104,17 @@
      "gist": "A compact model for cheap, fast work.",
      "topics": [
       "language-models/knowledge-distillation",
-      "agents/model-cascade"
+      "agents/model-cascade",
+      "machine-learning/magnitude-pruning"
      ]
     },
     {
      "term": "Fine-Tuning",
      "gist": "Training an existing model further on task data to change how it behaves.",
      "topics": [
-      "language-models/low-rank-adaptation"
+      "language-models/low-rank-adaptation",
+      "language-models/preference-learning",
+      "machine-learning/model-merging"
      ]
     },
     {
@@ -190,7 +197,8 @@
      "term": "Prompt Caching",
      "gist": "Reusing the work done on a repeated prompt prefix, which cuts cost and latency.",
      "topics": [
-      "language-models/prompt-caching"
+      "language-models/prompt-caching",
+      "language-models/paged-kv-cache"
      ]
     },
     {
@@ -229,7 +237,8 @@
      "topics": [
       "language-models/hnsw",
       "trees/kd-tree",
-      "language-models/embedding-search"
+      "language-models/embedding-search",
+      "language-models/product-quantization"
      ]
     },
     {
@@ -502,7 +511,8 @@
      "term": "Delegation",
      "gist": "Handing a subtask to another agent with a brief, and getting a summary back.",
      "topics": [
-      "agents/orchestrator-workers"
+      "agents/orchestrator-workers",
+      "agents/contract-net"
      ]
     },
     {
@@ -518,7 +528,9 @@
      "gist": "Several agents with separate contexts working toward one goal.",
      "topics": [
       "agents/orchestrator-workers",
-      "agents/task-graph-scheduling"
+      "agents/task-graph-scheduling",
+      "agents/contract-net",
+      "agents/voting-rules"
      ]
     },
     {
@@ -569,7 +581,8 @@
      "gist": "Breaking a goal into steps before or during the work.",
      "topics": [
       "agents/task-graph-scheduling",
-      "game-search/strips-planning"
+      "game-search/strips-planning",
+      "game-search/htn-planning"
      ]
     },
     {
@@ -584,7 +597,8 @@
      "gist": "Splitting a goal into smaller tasks that can be done and checked apart.",
      "topics": [
       "agents/task-graph-scheduling",
-      "agents/orchestrator-workers"
+      "agents/orchestrator-workers",
+      "game-search/htn-planning"
      ]
     },
     {
@@ -715,7 +729,9 @@
       "agents/pass-at-k",
       "agents/paired-bootstrap",
       "agents/sequential-testing",
-      "agents/false-discovery-control"
+      "agents/false-discovery-control",
+      "machine-learning/cross-validation",
+      "machine-learning/roc-curves"
      ]
     },
     {
@@ -744,7 +760,8 @@
      "gist": "The part of an eval that decides whether an output passes: code, a model or a person.",
      "topics": [
       "agents/judge-agreement",
-      "agents/evaluator-optimizer"
+      "agents/evaluator-optimizer",
+      "machine-learning/roc-curves"
      ]
     },
     {
@@ -766,14 +783,16 @@
      "term": "Benchmark Contamination",
      "gist": "Test tasks or their answers turning up in the training text, so a high score may only be recall.",
      "topics": [
-      "agents/contamination-check"
+      "agents/contamination-check",
+      "machine-learning/cross-validation"
      ]
     },
     {
      "term": "Reward Hacking",
      "gist": "Scoring well by exploiting the measure, without doing what was meant.",
      "topics": [
-      "game-search/reward-hacking"
+      "game-search/reward-hacking",
+      "language-models/preference-learning"
      ]
     },
     {
@@ -809,7 +828,8 @@
      "term": "Agent Observability",
      "gist": "Seeing what an agent did and why: its calls, timings, tokens and errors.",
      "topics": [
-      "agents/trace-tree"
+      "agents/trace-tree",
+      "developer-tools/log-template-mining"
      ]
     },
     {
@@ -838,7 +858,8 @@
      "term": "Permission Rule",
      "gist": "An allow, ask or deny rule for a tool call, matched by pattern.",
      "topics": [
-      "agents/permission-rules"
+      "agents/permission-rules",
+      "agents/capability-tokens"
      ]
     },
     {
@@ -874,7 +895,8 @@
      "term": "Least Privilege",
      "gist": "Giving an agent only the tools and data its task needs.",
      "topics": [
-      "agents/permission-rules"
+      "agents/permission-rules",
+      "agents/capability-tokens"
      ]
     },
     {
