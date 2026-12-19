@@ -30,6 +30,8 @@ python3 tools/algoviz.py fuzz sorting/quicksort --langs python go
 
 `tools/algoviz.py` builds `build/go/algoviz-runner` itself (generate, then build). Build through it,
 or with the same flags: it passes `-gcflags=algoviz/...=-d=fmahash=n` (see "Floating point").
+`check` and `fuzz` take one optional filter, a substring of the topic id: `sorting/` is a whole
+module.
 
 ## A topic is one file in its own package
 
@@ -230,6 +232,10 @@ most Go traces are byte for byte the golden trace after canonicalisation.
 
 ## Porting pitfalls
 
+Most of these do not fail: the port runs and writes a trace whose numbers, or whose order of
+events, quietly differ from Python's. Check every port for constant folding, fused multiply-add,
+`/` and `%` on negative numbers, map iteration, and ties in a minimum, a maximum or a sort.
+
 **Floating point: no fused multiply-add.** Go may compile `x*y + z` into one FMA instruction, which
 rounds once instead of twice and changes the last digit. It does so on arm64 (Apple silicon),
 ppc64le and s390x, and on amd64 built with `GOAMD64=v3`. `tools/algoviz.py` builds with
@@ -240,9 +246,25 @@ so its vectors pass however it is built. Never use `math.Exp`, `math.Log`, `math
 `math.Tanh`, `math.Pow` or `math.Hypot` in anything that feeds a trace: use `fmath`, or write `x*x`.
 `math.Sqrt`, `math.Floor`, `math.Ceil`, `math.Abs`, `min` and `max` are exact.
 
+**Constant expressions are computed exactly.** Go evaluates arithmetic on untyped constants at
+compile time with exact arithmetic and rounds only the result; Python, C++ and Java, and Go
+itself at run time, round after every operation. Nothing fails, but the last digit moves:
+
+```go
+const damping = 0.85
+x := 1 - damping          // 0.15; Python's 1 - 0.85 is 0.15000000000000002
+y := fmath.Pi * 5 / 6 * r // fmath.Pi*5/6 is folded to 2.617993877991494; Python: 2.6179938779914944
+```
+
+Declare a real constant that takes part in arithmetic as a variable (`var damping = 0.85`, or a
+local `pi := fmath.Pi`) so that each operation rounds at run time, or order the expression so that
+a variable comes first (`r * fmath.Pi * 5 / 6` multiplies `r` first, as Python does). Integer
+constants are exact in every language and need nothing.
+
 **Integer division and remainder truncate toward zero** in Go (and C++, C#, Java); Python's `//`
 and `%` floor. `-7 / 2` is `-3` in Go and `-7 // 2` is `-4` in Python; `-7 % 3` is `-1` against `2`.
-Where an operand can be negative, port from the C++ or Java version, which already deals with it.
+Where an operand can be negative, port from the C++ or Java version, which already deals with it;
+Python's `-n % w`, for example, is `(w - n%w) % w` when `n` is not negative.
 
 **`int` is 64 bits.** C++, C# and Java use 32-bit `int`, Python is unbounded. A topic that relies
 on wrapping (hashes, checksums, linear congruential generators) must say so with a sized unsigned
@@ -260,14 +282,20 @@ map to produce events, notes or any order the trace depends on. Keep a slice in 
 
 **Sorting.** `sort.Slice` and `slices.SortFunc` are not stable; Python's `sorted` and `list.sort`
 are. Use `slices.SortStableFunc` (or `sort.SliceStable`) with the same key as the Python, and the
-same tie-breaking as the other ports. Strings compare by bytes, which for ASCII (and for UTF-8 in
-general) is the order of character codes, as in Python.
+same tie-breaking as the other ports (`slices.SortStableFunc(xs, func(a, b T) int { return
+cmp.Compare(a.cost, b.cost) })` for Java's `Comparator.comparingDouble`). Strings compare by bytes,
+which for ASCII (and for UTF-8 in general) is the order of character codes, as in Python.
+
+**Ties in a minimum or maximum.** Python's `min` and `max`, with or without `key=`, return the
+first of several equal extremes, as `slices.MinFunc` and `slices.MaxFunc` do. In a hand-written
+loop, replace the best only on a strict improvement (`<` for a minimum, `>` for a maximum); `<=`
+picks the last one and changes the trace.
 
 **Text in notes must match Python's character for character.** `fmt.Sprint` is not Python's `str`:
 a float prints `3` or `1.234567e+06` where Python prints `3.0` or `1234567.0`, a bool `true` where
 Python prints `True`, a slice `[1 2]` where Python prints `[1, 2]`. Build notes from integers with
-`strconv.Itoa` or `%d`, and format reals with the same fixed precision as the Python (`%.2f`), as
-the other ports do.
+`strconv.Itoa` or `%d`, format reals with the same fixed precision as the Python (`%.2f`), as
+the other ports do, and write lists with a small helper that joins the items with `", "`.
 
 **Strings are bytes.** `len(s)` and `s[i]` count bytes, which is right for the printable ASCII that
 texts, labels and symbols use. Non-ASCII captions (`∞`, `→`, `·`) are fine to pass and concatenate;
@@ -285,7 +313,10 @@ as the C++ must, so that the lines highlighted in each language correspond.
 
 **Errors are panics.** A topic signals an impossible input with `panic("...")`, as the others
 throw; the runner reports it with the topic and input and exits non-zero. Go has no exceptions to
-catch, so a topic never recovers from the tracer's own panics (misuse of the API).
+catch, so a topic never recovers from the tracer's own panics (misuse of the API). Where the
+Python catches its own exception (a parser that backtracks on a syntax error), panic with a value
+of a topic-local type and recover only that type in a small helper, panicking again with anything
+else.
 
 **Prng and randomness.** Only `algoviz.Prng`; never `math/rand`. `NextInt(bound)` is
 `next_u64 % bound`, and `bound` must be at least 1. Convert the seed with
@@ -300,3 +331,88 @@ and `Edges` record nothing; `Get`, `Less`, `Key`, `Value()` on a node record a r
 one as the reference implementation, or the trace gains or loses events.
 
 **gofmt.** CI fails on unformatted files: run `gofmt -w impl/go` before committing.
+
+## Porting notes
+
+Smaller points found while porting the catalogue, by theme. Many topics were ported from the Java
+or C++ version, so some notes say how a Java or C++ idiom maps to Go; Python stays the reference.
+
+### Numbers
+
+- 32-bit hash mixing (Java's `h >>> 16`, `h *= 0x85EBCA6B`, `x + 0x9E3779B9`) is `uint32`
+  arithmetic throughout, converted with `int(h)` at the end, which gives the non-negative value that
+  Python's `& 0xFFFFFFFF` gives. Java's `>>>` is Go's `>>` on an unsigned type. A Java hex literal
+  such as `0x9E3779B9` is a negative `int` there; in Go it is simply a `uint32` constant.
+- Java's `long` is Go's `int`. Where Java casts a value to `(int)` and Python keeps it unbounded,
+  keep Go's 64-bit `int`: it matches Python.
+- `PriorityQueue.Push` priorities, `MinPriority`, `SetFieldScale` bounds and plane coordinates are
+  `float64`: an `int` variable needs `float64(n)` (an untyped constant converts by itself).
+
+### Slices and maps
+
+- A slice that a helper appends to or deletes from must be passed as `*[]T` (or returned): the
+  caller's slice keeps its old length, and an `append` may move the data elsewhere. The same holds
+  for a list that two structures share by reference (the `npl` vector of a leftist heap, timsort's
+  run stack): hold a `*[]int`, or keep it in one struct field.
+- Python and Java list operations: `xs.insert(0, x)` is `slices.Insert(xs, 0, x)`;
+  `del xs[i]` is `slices.Delete(xs, i, i+1)`; `xs.remove(x)` is `slices.Index` then
+  `slices.Delete`, keeping the branch for "not found"; reversing a sub-range in place is
+  `slices.Reverse(xs[i:j])`; growing a list on demand (C++ `resize(id + 1)`) is an `append` loop.
+- Sorted distinct values (Python's `sorted(set(xs))`, Java's `TreeSet`): `slices.Sort(xs)` then
+  `xs = slices.Compact(xs)`. For the characters of a string, do the same on `[]byte(s)`.
+- Slices are not comparable, so they cannot be map keys. Key by a comparable struct or array
+  (`[2]int`), or by a string such as `fmt.Sprint(path)`. Such maps are for lookups only; never
+  range over them (the order is random).
+
+### Missing values
+
+- A nullable number (Python `None`, Java `Integer`) is a value and a flag: return `(int, bool)`, or
+  keep `nextBound int` beside `hasNextBound bool`; a nullable cache of reals is a `[]float64` with
+  a `[]bool` beside it.
+- A result that may be `None` as distinct from an empty list returns `([]int, bool)`.
+- A label that is a string or `None` is a `var label any`, set to the string in an `if`; a
+  structure that may be absent is a nil `*algoviz.Plane` or `*algoviz.Grid`.
+
+### Strings and characters
+
+- `go vet` rejects `string(n)` for an integer `n`: write `string(rune(n))`. A one-character string
+  from a byte is `s[i:i+1]`.
+- Python's `ord(ch)` over a text is `for _, ch := range text` with `uint32(ch)` (or `int(ch)`),
+  which iterates over code points; iterating bytes matches only for ASCII. To find a position in
+  a sequence of non-ASCII symbols (arrows, `·`), keep it as a `[]string` and use `slices.Index`.
+- Python's `s.split()` is `strings.Fields(s)`; `s.split(" ")` is `strings.Split(s, " ")`, which
+  keeps empty strings as Python does (Java's `split` drops trailing ones).
+
+### Traced calls
+
+- Default arguments of the C++ or Java API are explicit in Go: `plane.path(name, pts)` is
+  `Path(name, pts, false, nil)`; `plane.add(x, y, label)` is `AddPoint(x, y, label, "dot")`. An
+  empty path, which removes the line, is `Path(name, nil, false, nil)`: it writes `[]`.
+- A plane or grid spec that the topic builds itself (rather than reading from the input) can be
+  written as JSON text and parsed with `algoviz.MustParseJSON`, formatting reals with
+  `strconv.FormatFloat(x, 'g', -1, 64)`.
+- A traced read whose result is not used (`directory.Get(d, 0)`) stays as a bare call: removing it
+  removes an event.
+- Go has no conditional expression. Where a ternary chooses a traced call's argument, compute the
+  argument in an `if` first, then make the call once.
+
+### Names and types
+
+- Go keywords (`select`, `type`, `range`, `func`, `map`, `go`, `default`) cannot be identifiers:
+  rename the function (`selectKth`), but keep the traced name (`t.Enter("select", ...)`).
+- Do not shadow builtins such as `error`, `clear`, `close`, `real`, `min`, `max`, `len` or `new`:
+  rename the local (`errorTerm`, `clearMarks`).
+- Unexported constants share the package's namespace with locals: a local `start` hides a
+  constant `start` ported from Java's `START`. Give one of them a fuller name (`startCol`).
+- Java records and pairs returned from a method are Go multiple return values. An abstract base
+  class is an interface, with an embedded struct for shared fields; `instanceof` is a type switch
+  or a type assertion (`m.(*leaf)`). Nested classes become unexported types with distinct names.
+
+### Linting
+
+`go vet` runs in CI. `golangci-lint` is not part of CI and the tree is not clean under it, but its
+findings in new code are worth fixing: use a tagged `switch x` instead of an `if x == a ... else
+if x == b` chain (QF1003), write `!a || !b` for `!(a && b)` (QF1001), and leave out unexported
+helpers that nothing calls (`unused`), such as accessors the Java version keeps but no topic code
+uses. By default it shows three findings of a kind; `--max-same-issues 0
+--max-issues-per-linter 0` shows them all.
