@@ -3,8 +3,19 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-export type Lang = 'python' | 'cpp' | 'csharp' | 'java';
-export const LANGS: Lang[] = ['python', 'cpp', 'csharp', 'java'];
+/** Every language a topic can be implemented in, in the order of the source tabs. */
+export type Lang = 'python' | 'cpp' | 'csharp' | 'java' | 'typescript' | 'go' | 'rust' | 'c';
+export const LANGS: Lang[] = ['python', 'cpp', 'csharp', 'java', 'typescript', 'go', 'rust', 'c'];
+export const LANG_NAMES: Record<Lang, string> = {
+  python: 'Python',
+  cpp: 'C++',
+  csharp: 'C#',
+  java: 'Java',
+  typescript: 'TypeScript',
+  go: 'Go',
+  rust: 'Rust',
+  c: 'C',
+};
 
 export interface Topic {
   id: string;
@@ -96,6 +107,31 @@ export function anchor(name: string): string {
 export function keywords(): Record<string, string> {
   const path = join(CATALOG, 'keywords.json');
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : {};
+}
+
+/** The languages a topic is implemented in, in tab order. */
+export function languages(topic: Topic): Lang[] {
+  return LANGS.filter((lang) => source(topic, lang) !== null);
+}
+
+/** Names joined for a sentence: "C++, C#, Java and Python". */
+export function listed(names: string[]): string {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+let counts: { lang: Lang; name: string; topics: number }[] | null = null;
+
+/** How many topics each language implements, in tab order. Languages with none are left out. */
+export function languageCounts(): { lang: Lang; name: string; topics: number }[] {
+  counts ??= LANGS.map((lang) => ({
+    lang,
+    name: LANG_NAMES[lang],
+    topics: topics().filter((topic) => {
+      const path = topic.sources[lang];
+      return path !== undefined && existsSync(join(ROOT, path));
+    }).length,
+  })).filter((entry) => entry.topics > 0);
+  return counts;
 }
 
 export function source(topic: Topic, lang: Lang): string | null {

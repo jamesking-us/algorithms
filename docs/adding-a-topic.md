@@ -7,7 +7,7 @@ procedure and the rules.
 ## Steps
 
 1. **Scaffold.** `tools/new_topic.py sorting/bubble-sort "Bubble sort" --module D --tier 1`
-   creates the catalog entry and a stub in each language. Use the id listed for the topic in
+   creates the catalog entry and a stub in Python, C++, C# and Java. Use the id listed for the topic in
    `catalog/modules.json`.
 2. **Write the Python implementation first.** It is the reference.
 3. **Write inputs.** Each `catalog/<id>/inputs/<name>.json` is one preset, listed in
@@ -18,9 +18,10 @@ procedure and the rules.
 5. **Add a fuzz generator** in `impl/python/fuzzing/<module>.py`.
 6. **Record the golden traces:** `tools/algoviz.py record <id>`. Read one. Does the sequence
    of events tell the story of the algorithm?
-7. **Port to C++, C# and Java**, keeping the traced operations in the same order.
+7. **Port to C++, C# and Java**, keeping the traced operations in the same order. Ports to
+   TypeScript, Go, Rust and C follow the same rules; see [Porting a topic](#porting-a-topic).
 8. **Check:** `tools/algoviz.py check <id>` and `tools/algoviz.py fuzz <id>` must pass for
-   all four languages.
+   every language the topic's `sources` lists.
 9. **Write the lesson** in `catalog/<id>/lesson.md`: the idea, why it works (the invariant),
    cost, pitfalls, in practice. Refer to what the reader can see on screen.
 10. **Watch it.** Build the site and play every input in every language tab.
@@ -30,7 +31,7 @@ procedure and the rules.
 **It is teaching code.** A reader should be able to follow it with the textbook open.
 Prefer clear names and the standard formulation over cleverness.
 
-**The four versions must do the same traced operations in the same order.** Everything
+**Every version must do the same traced operations in the same order.** Everything
 between traced operations is free: write each language idiomatically.
 
 **Traced calls are made from the topic's own file.** The tracer records the line number of
@@ -39,14 +40,14 @@ the call, and the code panel highlights that line.
 **One traced call per expression in C++.** C++ does not fix the order in which function
 arguments and operands are evaluated, so `std::max(dp.get(i - 1, j), dp.get(i, j - 1))` may
 record its two reads in either order. Read into named locals first, one statement each, and
-do the same in the other three languages so the lines correspond.
+do the same in the other languages so the lines correspond.
 
 **Be deterministic.**
 
 - Randomness comes only from the tracer library's `Prng`.
 - Never iterate over a hash map or hash set in traced code.
 - Graph neighbours come in input order; do not sort or reorder them.
-- Break ties explicitly and identically in all four languages.
+- Break ties explicitly and identically in every language.
 
 **Keep instrumentation light.** Reads, writes, comparisons, swaps, pushes and pops are
 recorded by the traced structures themselves. Add `mark`, `range`, `pointer`, `enter`/`exit`
@@ -58,7 +59,9 @@ and calls the algorithm. Keep it at the bottom of the file.
 
 ## The tracer API
 
-The same operations exist in every language, named in that language's style.
+The same operations exist in every language, named in that language's style. The tables below give
+Python, C++, C# and Java. TypeScript, Go, Rust and C have the same operations; each has its own page
+with the complete API (see [The newer languages](#the-newer-languages)).
 
 ### Tracer
 
@@ -92,7 +95,7 @@ instead: `symbol_stack` the operators of an expression parser or the open bracke
 found, `symbol_priority_queue` jobs by deadline. They have the same methods as their integer
 counterparts (below), taking and returning strings. A priority queue of strings breaks ties by
 character code (ordinal order), so keep the strings to printable ASCII. In Python the ordinary
-`queue`, `list` and `priority_queue` also take strings; the `symbol_` names exist so the four
+`queue`, `list` and `priority_queue` also take strings; the `symbol_` names exist so the
 languages read alike. `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
 
 ### Array
@@ -418,15 +421,83 @@ new ones in a topic; propose an addition to the specification instead.
 | C++ | `impl/cpp/topics/<module>/<topic>.cpp` |
 | C# | `impl/csharp/Topics/<Module>/<Topic>.cs` |
 | Java | `impl/java/src/main/java/topics/<module>/<Topic>.java` |
+| TypeScript | `impl/typescript/topics/<module>/<topic>.ts` (the id exactly, hyphens included) |
+| Go, Rust, C | as their pages say: [Go](lang-go.md), [Rust](lang-rust.md), [C](lang-c.md) |
 | Python oracle tests | `impl/python/tests/test_<module>.py` |
 | Fuzz generators | `impl/python/fuzzing/<module>.py` |
 
 Runners find topics by name, so no registry needs editing. In C++ the file registers itself
-with `ALGOVIZ_TOPIC("<id>", run)`.
+with `ALGOVIZ_TOPIC("<id>", run)`; in TypeScript the runner imports the file whose path is the id.
+In every language adding a topic is adding its one file (and its line in `sources`): no shared
+list is edited, so many topics can be added in parallel without conflicts.
+
+## The newer languages
+
+TypeScript, Go, Rust and C are being added to every topic. Each has a page with its tracer API,
+where a topic's file goes, how the runner finds it, and the pitfalls of porting from Python:
+
+| Language | Page | Library | Its own tests |
+|---|---|---|---|
+| TypeScript | [lang-typescript.md](lang-typescript.md) | `impl/typescript/algoviz/` | `cd impl/typescript && npm ci && npm test` |
+| Go | [lang-go.md](lang-go.md) | `impl/go/` | see its page |
+| Rust | [lang-rust.md](lang-rust.md) | `impl/rust/` | see its page |
+| C | [lang-c.md](lang-c.md) | `impl/c/` | see its page |
+
+In TypeScript the API is the Java one, in camelCase, with optional arguments as trailing
+parameters and `null` for Python's `None`: `t.enter("sort", { lo, hi })`, `t.labelledArray(...)`,
+`g.neighbors(u)` as a generator, `n.value` and `n.next` as properties as in Python, and plot options
+as an object, `t.plot("c", series, "x", null, { logY: true, yRange: [0, 1], steps: ["q"] })`.
+
+## Porting a topic
+
+A port adds one implementation of an existing topic. The Python is the reference and the golden
+traces are already recorded: never re-record them for a port.
+
+1. **Read the Python, its golden trace and one other port.** The C++, C# or Java version shows how
+   Python's conveniences (unbounded ints, `//`, tuples, `sorted` with a key) were made explicit.
+2. **Write the file** where the language's page says, keeping the Python's functions, their order,
+   their names (in the language's style) and the order of every traced call and every `Prng`
+   draw. Put each traced call in its own statement, as in C++.
+3. **Add its line to `sources`** in `catalog/<id>/topic.json`, keeping the order python, cpp,
+   csharp, java, typescript, go, rust, c.
+4. **Check and fuzz:** `tools/algoviz.py check <id> --langs <language>` against the golden traces,
+   then `tools/algoviz.py fuzz <id> --runs 100 --langs <language>` against Python on random inputs.
+   Fix the port, never the golden trace.
+5. **Read the source panel** on the topic's page: the highlighted line should be the one doing
+   what the caption says.
+
+The usual causes of a mismatch, in every language:
+
+- **Integer overflow and signedness.** Python's ints are unbounded. Where Python multiplies or
+  hashes, check the largest intermediate value: use 64-bit integers (C `int64_t`, Go `int64`,
+  Rust `i64`), and `bigint` in TypeScript beyond 2^53. Unsigned arithmetic (C `unsigned`, Rust
+  `u64`, Go `uint64`) wraps silently, and `a - b` of two unsigned values below zero is huge.
+  Rust panics on overflow in debug builds: use `wrapping_*` where wrapping is meant.
+- **Division and remainder of negative numbers.** Python floors (`-7 // 2 == -4`, `-7 % 3 == 2`);
+  C, Go, Rust, Java and TypeScript truncate (`-3`, `-1`).
+- **Float printing in strings.** A real formatted into a note or a label must read as Python's
+  does: port the topic's own formatting function rather than `printf("%g")`, `{}` or `toFixed`.
+  Traced numbers themselves are compared as numbers and may be printed in any exact form.
+- **String escaping and encoding.** Traces are UTF-8 JSON: escape `"`, `\` and control
+  characters, and write `∞` or `→` as UTF-8 (or `\u` escapes), not as bytes of another encoding.
+  Strings are compared by character code, never by locale.
+- **Map iteration order.** Go randomises map iteration on purpose, Rust's `HashMap` and C hash
+  tables have no order, and TypeScript objects put integer-like keys first. Iterate over a slice
+  or vector of keys in the order Python would, or use an ordered map.
+- **Sorting.** Use a stable sort (Go `sort.SliceStable` or `slices.SortStableFunc`, Rust `sort_by`,
+  TypeScript `Array.prototype.sort`) or, in C, which has none, break ties explicitly (`qsort` is
+  not stable); with the same key and the same tie-break as the Python.
+- **`Prng` and `fmath`.** Draw random numbers in the same order, one draw per statement, and use
+  the library's `fmath` for `exp`, `log`, `sin`, `cos`, `tanh` and `sigmoid`. Never let the
+  compiler fuse a multiply and an add (C is built with `-ffp-contract=off`; Go fuses `x*y + z` on
+  some platforms unless the product is converted explicitly, `float64(x*y) + z`).
+- **Evaluation order.** C, like C++, may evaluate function arguments and operands in either
+  order: read each traced value into a local first. Go, Rust, Java, C# and TypeScript evaluate left
+  to right, but keep one traced call per statement anyway, so that the lines correspond.
 
 ## Extending the trace vocabulary
 
 If a topic needs a kind of event that does not exist: add it to `spec/trace-v1.md`, implement
-it in all four tracer libraries, teach the player's model (`web/player/src/model.ts`), the
+it in every tracer library, teach the player's model (`web/player/src/model.ts`), the
 narration (`narrate.ts`) and a scene or panel to draw it, and add a tracer test in each
 language. Do this in a separate change from the topic that needs it.

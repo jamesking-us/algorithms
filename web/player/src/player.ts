@@ -778,7 +778,7 @@ export class AlgoPlayer extends HTMLElement {
       case 'End': this.command('end'); break;
       case 'f': case 'F': this.command('full'); break;
       case 't': case 'T': this.command('theme'); break;
-      case '1': case '2': case '3': case '4': {
+      case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8': {
         const lang = Array.from(this.sources.keys())[Number(event.key) - 1];
         if (lang) this.setLang(lang);
         break;

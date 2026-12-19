@@ -1,8 +1,9 @@
 # Roadmap: A Visual Guide to Algorithms and Data Structures
 
 A teaching aid for college professors and senior engineers. Every commonly taught
-algorithm and data structure is implemented in **C++, C#, Java and Python**, and every
-implementation can be *watched* executing in a high-quality, web-based rendering.
+algorithm and data structure is implemented in **C++, C#, Java and Python**, with **TypeScript,
+Go, Rust and C** being added (so up to eight languages per topic), and every implementation can be
+*watched* executing in a high-quality, web-based rendering.
 
 This document is the plan: what gets built, how it fits together, in what order, and
 what has to be true before each phase is called done.
@@ -25,7 +26,7 @@ what has to be true before each phase is called done.
 
 The catalog is the source of truth for what exists: `python3 tools/algoviz.py coverage` lists
 every topic and the languages it is implemented in, and `python3 tools/algoviz.py check`
-proves that the four implementations of each produce the same trace.
+proves that every implementation of each produces the same trace.
 
 Decisions taken (section 11): Three.js; a shared trace format with one web player;
 open source on GitHub Pages. How to add a topic: [docs/adding-a-topic.md](docs/adding-a-topic.md).

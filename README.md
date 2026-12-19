@@ -1,17 +1,21 @@
 # Visual Algorithms
 
 A teaching aid for college professors and senior engineers. Every commonly taught algorithm
-and data structure, implemented in C++, C#, Java and Python, and watchable as it executes in
-a web-based rendering.
+and data structure, implemented in up to eight languages (Python, C++, C#, Java, TypeScript, Go,
+Rust and C), and watchable as it executes in a web-based rendering. Every topic is in Python, C++,
+C# and Java; TypeScript, Go, Rust and C are being added topic by topic.
 
 **Live site: [visualalgorithms.org](https://visualalgorithms.org)**
 
 Every animation is a recording of real code. Each implementation emits a language-neutral
-**trace** of what it did; one web player renders traces. All four languages must produce the
-same trace for the same input, which is checked in CI.
+**trace** of what it did; one web player renders traces. Every language a topic is implemented
+in must produce the same trace for the same input, which is checked in CI.
 
 - [ROADMAP.md](ROADMAP.md): the plan, the catalog of 664 topics and what is done so far
-- [docs/adding-a-topic.md](docs/adding-a-topic.md): how to add a topic
+- [docs/adding-a-topic.md](docs/adding-a-topic.md): how to add a topic, and how to port one to
+  another language
+- `docs/lang-<language>.md`: each newer language's tracer library and porting notes, such as
+  [docs/lang-typescript.md](docs/lang-typescript.md)
 - [spec/trace-v1.md](spec/trace-v1.md): the trace format
 
 ## Layout
@@ -19,7 +23,7 @@ same trace for the same input, which is checked in CI.
 ```
 spec/        Trace format and shared random-number test vectors
 catalog/     One folder per topic: metadata, inputs, golden traces, lesson
-impl/        The four language projects: tracer library, topics, tests
+impl/        One project per language: tracer library, topics, tests
 web/player/  The player: state model, Three.js stage and scenes
 web/site/    The Astro site, generated from catalog/
 tools/       Record, check, fuzz and export traces
@@ -28,7 +32,8 @@ tools/       Record, check, fuzz and export traces
 ## Working on it
 
 You need Python 3.12+, a C++20 compiler with CMake and Ninja, .NET 10, JDK 21 with Gradle,
-and Node 22.
+Node 22 (22.18 or later, which runs TypeScript directly), Go 1.24, Rust with Cargo and a C11
+compiler. A language whose toolchain is missing can be left out with `--langs`.
 
 ```sh
 python3 tools/algoviz.py check       # every language against the golden traces
@@ -39,6 +44,7 @@ python3 -m pytest impl/python                                   # Python tests
 cmake -S impl/cpp -B build/cpp -G Ninja && cmake --build build/cpp && ctest --test-dir build/cpp
 dotnet test impl/csharp/Algoviz.Tests
 gradle -p impl/java test
+(cd impl/typescript && npm ci && npm test)                      # TypeScript tests and type check
 
 cd web && npm install
 python3 ../tools/algoviz.py export site/public/traces           # traces for the site

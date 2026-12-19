@@ -66,6 +66,11 @@ jobs:
           cmake -S impl/c -B build/c -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/c
           ctest --test-dir build/c --output-on-failure
+      - name: TypeScript tests
+        run: |
+          npm ci
+          npm test
+        working-directory: impl/typescript
 
       - name: Conformance (all languages match the golden traces)
         run: python tools/algoviz.py check

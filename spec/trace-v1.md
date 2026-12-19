@@ -24,7 +24,7 @@ values, with two relaxations:
 - numbers compare equal when they differ by at most `1e-9` relative or absolute. `1` and
   `1.0` are the same number.
 
-For a given topic and input, the implementations in all four languages must produce
+For a given topic and input, the implementations in every language must produce
 equivalent traces. The reference trace is stored in `catalog/<topic>/golden/<input>.jsonl`.
 
 ## Determinism rules
@@ -324,7 +324,7 @@ sequence holds either numbers or strings, not both.
 A **priority queue** is kept in order of increasing priority, so the next item to leave is
 always at the front. Ties are broken by smaller value, then by earlier insertion. Strings are
 compared by character code, one character at a time (ordinal order, not alphabetical by locale), so
-keep them to printable ASCII. Every tracer library implements exactly this order, so all four
+keep them to printable ASCII. Every tracer library implements exactly this order, so all the
 languages pop in the same sequence.
 
 ## Skipping ahead
