@@ -94,6 +94,10 @@ export class HeapView implements SceneView {
     }
   }
 
+  readable(): number {
+    return 28;
+  }
+
   size(): { width: number; height: number } {
     const rowSize = this.row.size();
     return {

@@ -6,6 +6,7 @@
 
 import './player.css';
 
+import { treeFrames } from './forest';
 import { Model, type State, type TextState } from './model';
 import { describe } from './narrate';
 import { GAP, question, type Question } from './quiz';
@@ -24,6 +25,7 @@ import { PegsView } from './scenes/pegs';
 import { PlotView } from './scenes/plot';
 import { TextView } from './scenes/text';
 import { Stage, type SceneView } from './stage';
+import { sampleValues } from './table';
 import { clampSplit, splitAt, SPLIT_KEY, SPLIT_MAX, SPLIT_MIN, SPLIT_STEP } from './split';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
@@ -70,6 +72,21 @@ const ICONS = {
 
 function icon(name: keyof typeof ICONS): string {
   return `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${ICONS[name]}</svg>`;
+}
+
+/**
+ * Pixels per world unit at which a view of this kind is comfortable to read, for views that do
+ * not say so themselves. A plane or a chart is read as a picture, so it asks for a width in pixels.
+ */
+function readableFor(kind: string, view: SceneView): number | undefined {
+  switch (kind) {
+    case 'graph': return 26;
+    case 'array': return 28;
+    case 'net': return 30;
+    case 'plane': return 340 / view.size().width;
+    case 'plot': return 260 / view.size().width;
+    default: return undefined;
+  }
 }
 
 function currentTheme(): Theme {
@@ -154,11 +171,11 @@ export class AlgoPlayer extends HTMLElement {
           <button type="button" data-do="theme" aria-label="Switch between stage and projector themes" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
           <button type="button" data-do="full" aria-label="Lecture mode" title="Lecture mode: full screen (F)">${icon('full')}</button>
         </div>
-        <div class="ap-tray"></div>
       </div>
       <div class="ap-divider" role="separator" aria-orientation="vertical" tabindex="0"
         aria-label="Width of the source panel" aria-valuemin="${SPLIT_MIN}" aria-valuemax="${SPLIT_MAX}"
         title="Drag to resize the source panel; double-click to reset"></div>
+      <div class="ap-side">
       <aside class="ap-code">
         <div class="ap-code-head">
           <div class="ap-tabs" role="tablist"></div>
@@ -166,6 +183,8 @@ export class AlgoPlayer extends HTMLElement {
         </div>
         <div class="ap-sources"></div>
       </aside>
+      <div class="ap-tray"></div>
+      </div>
     `);
 
     const q = <T extends HTMLElement>(selector: string) => this.querySelector<T>(selector)!;
@@ -331,6 +350,7 @@ export class AlgoPlayer extends HTMLElement {
     const final = structuredClone(this.model.stateAt(this.model.length));
 
     this.views = [];
+    let frames: ReturnType<typeof treeFrames> | undefined;
     for (const id of final.order) {
       const structure = final.structures[id];
       if (structure.kind === 'array') {
@@ -345,7 +365,7 @@ export class AlgoPlayer extends HTMLElement {
       else if (structure.kind === 'grid') {
         // Queues and stacks live in the tray; anything else on the stage makes a table worth naming.
         const titled = final.order.filter((other) => other !== id && final.structures[other].kind !== 'seq').length > 0;
-        this.views.push({ id, view: new GridView(structure, { titled }) });
+        this.views.push({ id, view: new GridView(structure, { titled, sample: sampleValues(structure, bundle.events) }) });
       }
       else if (structure.kind === 'buckets') {
         const titled = final.order.filter((other) => final.structures[other].kind === 'buckets').length > 1;
@@ -353,7 +373,8 @@ export class AlgoPlayer extends HTMLElement {
       }
       else if (structure.kind === 'nodes') {
         const titled = final.order.filter((other) => final.structures[other].kind === 'nodes').length > 1;
-        this.views.push({ id, view: new NodesView(structure, { titled }) });
+        frames ??= treeFrames(bundle.events);
+        this.views.push({ id, view: new NodesView(structure, { titled, frame: frames.get(id) }) });
       }
       else if (structure.kind === 'net') this.views.push({ id, view: new NetView(structure) });
       else if (structure.kind === 'plane') this.views.push({ id, view: new PlaneView(structure) });
@@ -365,7 +386,12 @@ export class AlgoPlayer extends HTMLElement {
         this.views.push({ id, view: new TextView(structure, guests as TextState[]) });
       }
     }
-    this.stage.setViews(this.views.map((v) => v.view));
+    this.stage.setViews(
+      this.views.map((v) => v.view),
+      this.views.map((v) => readableFor(final.structures[v.id].kind, v.view)),
+      // A chart or a plane is a picture, but its ticks and labels are small print too.
+      this.views.map((v) => (['plane', 'plot'].includes(final.structures[v.id].kind) ? 0.8 : undefined)),
+    );
     this.tray = new Tray(this.el.tray, final, bundle.events.some((e) => e.op === 'call'));
     this.buildLegend(bundle.events);
     this.stage.layout();

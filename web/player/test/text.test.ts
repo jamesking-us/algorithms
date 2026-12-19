@@ -102,3 +102,42 @@ describe('text', () => {
     expect(text.marks).toEqual([null, null, null, null, null, 'done']);
   });
 });
+
+describe('wrapping long texts', () => {
+  it('keeps a short text on one band and cuts a long one into equal bands', async () => {
+    const { wrapWidth } = await import('../src/text');
+    expect(wrapWidth(21)).toEqual({ bands: 1, width: 21 });
+    expect(wrapWidth(32)).toEqual({ bands: 1, width: 32 });
+    expect(wrapWidth(40)).toEqual({ bands: 2, width: 20 });
+    expect(wrapWidth(90)).toEqual({ bands: 3, width: 30 });
+  });
+
+  it('puts every character of an aligned text under the character it lines up with', async () => {
+    const { bandOf, wrapWidth } = await import('../src/text');
+    const wrap = wrapWidth(64);
+    for (let offset = 0; offset < 60; offset++) {
+      for (let i = 0; i < 5; i++) {
+        // The pattern's character i is placed at the text's position offset + i, so it is in the
+        // band and column of the text's character there.
+        const { band, column } = bandOf(offset + i, wrap);
+        expect(band * wrap.width + column).toBe(offset + i);
+        expect(column).toBeGreaterThanOrEqual(0);
+        expect(column).toBeLessThan(wrap.width);
+      }
+    }
+  });
+
+  it('slides a character across the end of a band to the start of the next', async () => {
+    const { bandOf, wrapWidth } = await import('../src/text');
+    const wrap = wrapWidth(40);
+    expect(bandOf(19, wrap)).toEqual({ band: 0, column: 19 });
+    expect(bandOf(19.4, wrap).band).toBe(0);
+    expect(bandOf(19.6, wrap)).toEqual({ band: 1, column: expect.closeTo(-0.4, 6) });
+    expect(bandOf(20, wrap)).toEqual({ band: 1, column: 0 });
+  });
+
+  it('leaves a text on one band exactly where it was', async () => {
+    const { bandOf, wrapWidth } = await import('../src/text');
+    expect(bandOf(7.25, wrapWidth(12))).toEqual({ band: 0, column: 7.25 });
+  });
+});

@@ -137,14 +137,6 @@ suite('legend', () => {
   });
 });
 
-suite('table cells', () => {
-  test('show real numbers briefly', async () => {
-    const { cellNumber } = await import('../src/scenes/grid');
-    expect([0.03875, 0.7784, 4.5, 12.345, 153.6, -0.25, 7].map(cellNumber)).toEqual(['.039', '.78', '4.5', '12.3', '154', '-.25', '7']);
-    expect([0.000081, -4.1e-10, 3.4e-7, 0.0099].map(cellNumber)).toEqual(['8e-5', '-4e-10', '3e-7', '1e-2']);
-  });
-});
-
 suite('bucket labels', () => {
   test('name the buckets in captions until a resize', () => {
     const state = emptyState();

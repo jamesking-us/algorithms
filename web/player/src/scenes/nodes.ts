@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { Structure } from '../model';
+import { labelFit, layoutForest, onPlate, TREE_DX, type Forest } from '../forest';
 import { KEY_COLUMNS, nodeText, type LinkedNode, type NodesState } from '../nodes';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
@@ -17,13 +18,15 @@ const BORDER = 0.075;
 /** List: column spacing, box size, how far an unspliced node floats above the row. */
 const LIST = { dx: 2.25, width: 1.3, height: 1.1, raise: 1.9, row: 0.5 };
 /** Tree: column and level spacing, disc radius. */
-const TREE = { dx: 1.32, dy: 1.8, radius: 0.58 };
+const TREE = { dx: TREE_DX, dy: 1.8, radius: 0.58 };
 /** Height of the title row, when there is one. */
 const TITLE = 0.9;
 const SEGMENTS = 20;
 const ARROW = 0.3;
 /** Pointers that name a fixed end of the structure rather than a position in a walk. */
 const ANCHORS = new Set(['head', 'tail', 'root', 'front', 'back', 'top']);
+/** Height of one pointer tag, for stacking several on one node. */
+const TAG = 0.62;
 /** Fills for painted nodes. The same in every theme: the colours are the names the algorithm uses. */
 const PAINT = { red: '#d23645', black: '#11141b' };
 /** A node that holds several keys is a box with one cell for each key. */
@@ -114,7 +117,10 @@ const scratch = { a: new THREE.Vector2(), b: new THREE.Vector2(), c: new THREE.V
 export class NodesView implements SceneView {
   readonly group = new THREE.Group();
   private readonly isList: boolean;
+  /** List: the most columns and rows. Tree: the widest the layout gets in world units, and the most levels. */
   private readonly extent: { width: number; height: number };
+  /** The tree layout at the step on screen. */
+  private forest: Forest | null = null;
   private readonly outer: THREE.BufferGeometry;
   private readonly inner: THREE.BufferGeometry;
   private readonly triangle = new THREE.CircleGeometry(ARROW * 0.62, 3);
@@ -135,9 +141,15 @@ export class NodesView implements SceneView {
    * `final` is the structure at the end of the trace; its largest extent fixes the frame. `titled`
    * names it above the nodes, for when several lists or trees share the stage.
    */
-  constructor(final: NodesState, options: { titled?: boolean } = {}) {
+  constructor(final: NodesState, options: { titled?: boolean; frame?: { width: number; levels: number } } = {}) {
     this.isList = final.layout === 'list';
-    this.extent = { ...final.extent };
+    if (this.isList) this.extent = { ...final.extent };
+    else {
+      // The frame is the largest the layout gets over the whole trace; without one, the end decides.
+      const end = layoutForest(final);
+      const frame = options.frame ?? { width: end.right - end.left, levels: end.levels };
+      this.extent = { width: frame.width, height: Math.max(1, frame.levels, final.extent.height) };
+    }
     this.top = options.titled ? TITLE : 0;
     if (options.titled) {
       const title = label('ap-title', final.id);
@@ -163,10 +175,14 @@ export class NodesView implements SceneView {
     }
   }
 
+  readable(): number {
+    return this.isList ? 26 : 28;
+  }
+
   size(): { width: number; height: number } {
     if (this.isList) return { width: Math.max(4, this.extent.width) * LIST.dx + 1, height: 7.6 + this.top };
     return {
-      width: Math.max(5, this.extent.width) * TREE.dx + 3,
+      width: Math.max(5 * TREE.dx, this.extent.width) + 3,
       height: Math.max(3, this.extent.height) * TREE.dy + 2.4 + this.top,
     };
   }
@@ -176,12 +192,23 @@ export class NodesView implements SceneView {
     if (this.last) this.sync(this.last.s, this.last.focus);
   }
 
-  /** Where a node at layout position (x, y) is drawn. `width` is the current number of columns. */
+  /**
+   * Where a node is drawn. In a list, (x, y) is its layout position and `width` is unused. In a
+   * tree, x is its centre in the tree layout, y its level, and `width` the middle of the layout,
+   * which is kept in the middle of the frame.
+   */
   private place(out: THREE.Vector3, x: number, y: number, raised: boolean, width: number): THREE.Vector3 {
     if (this.isList) {
       return out.set((x - (this.extent.width - 1) / 2) * LIST.dx, LIST.row + (raised ? LIST.raise : 0) - this.top / 2, 0);
     }
-    return out.set((x - (width - 1) / 2) * TREE.dx + 0.4, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1 - this.top / 2, 0);
+    return out.set(x - width, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1 - this.top / 2, 0);
+  }
+
+  /** The position a node is drawn at, in this view's terms: see `place`. */
+  private spot(out: THREE.Vector3, node: LinkedNode, middle: number): THREE.Vector3 {
+    if (this.isList) return this.place(out, node.x, node.y, node.raised, middle);
+    const at = this.forest?.at.get(node.id) ?? { x: 0, level: 0 };
+    return this.place(out, at.x, at.level, false, middle);
   }
 
   private addNode(node: LinkedNode, at: THREE.Vector3): NodeVisual {
@@ -296,7 +323,8 @@ export class NodesView implements SceneView {
     const mine = focus && focus.id === s.id ? focus : null;
     const theme = this.theme;
     const boost = theme.bloom > 0 ? 1.35 : 1;
-    const width = s.nodes.reduce((most, node) => Math.max(most, node.x + 1), 1);
+    this.forest = this.isList ? null : layoutForest(s);
+    const width = this.forest ? (this.forest.left + this.forest.right) / 2 : 0;
     const walking = new Set(s.pointers.filter((p) => p.node !== null && !ANCHORS.has(p.name)).map((p) => p.node));
 
     // Nodes.
@@ -304,7 +332,7 @@ export class NodesView implements SceneView {
     const at = new THREE.Vector3();
     for (const node of s.nodes) {
       live.add(node.id);
-      this.place(at, node.x, node.y, node.raised, width);
+      this.spot(at, node, width);
       let visual = this.nodes.get(node.id);
       if (!visual) {
         // A new node appears where it belongs, a little high, and drops into place.
@@ -318,9 +346,10 @@ export class NodesView implements SceneView {
         const text = nodeText(node);
         setText(visual.text, text);
         // A label too long for the disc is set smaller, on a plate of its own once it is wider than the disc.
-        const long = !this.isList && text.length > 3;
-        visual.text.element.dataset.long = long ? (text.length > 5 ? 'plate' : 'small') : '';
-        const fit = long ? Math.max(0.6, 3.3 / text.length) : !this.isList && text.length === 3 ? 0.86 : 1;
+        const length = [...text].length;
+        const long = !this.isList && length > 3;
+        visual.text.element.dataset.long = long ? (onPlate(length) ? 'plate' : 'small') : '';
+        const fit = this.isList ? 1 : labelFit(length);
         visual.text.element.style.setProperty('--fit', String(fit));
       }
       setText(visual.note, node.note ?? '');
@@ -379,7 +408,7 @@ export class NodesView implements SceneView {
           edge = undefined;
         }
         edge ??= this.addEdge(key, node.id, to, field);
-        edge.span = target.x - node.x;
+        edge.span = this.isList ? target.x - node.x : 0;
         edge.drop = node.keys && /^\d+$/.test(field) ? (Number(field) - node.keys.length / 2) * BOX.cell : null;
         edge.floating = node.raised || target.raised;
         const changed = mine?.op === 'nodes.link' && mine.node === node.id && mine.field === field;
@@ -415,19 +444,20 @@ export class NodesView implements SceneView {
     }
     for (const key of [...this.edges.keys()]) if (!wanted.has(key)) this.removeEdge(key);
 
-    // Named pointers: tags beside the node they refer to, stacked when several share one.
-    // In a list they sit underneath. In a tree the links to the children run underneath,
-    // so the root's tag sits above it and a pointer that walks the tree sits to the left.
+    // Named pointers: tags by the node they refer to, stacked when several share one, so that
+    // no tag covers another or a neighbouring node. In a list they sit underneath. In a tree the
+    // links to the children run underneath, so every tag sits above its node, on a backing that
+    // keeps it readable where it crosses the link from the parent.
     const names = new Set<string>();
     const stack = new Map<string, number>();
+    // Boxes of keys stand side by side, so a pointer that walks them sits above the first key.
+    const boxed = !this.isList && s.nodes.some((node) => node.keys);
     for (const pointer of s.pointers) {
       names.add(pointer.name);
-      // Boxes of keys stand side by side, so a pointer that walks them sits above the first key instead.
-      const boxed = !this.isList && s.nodes.some((node) => node.keys);
-      const side = this.isList ? 'below' : ANCHORS.has(pointer.name) || boxed ? 'above' : 'left';
+      const side = this.isList ? 'below' : 'above';
       let visual = this.pointers.get(pointer.name);
       if (!visual) {
-        const tag = label(side === 'below' ? 'ap-pointer' : side === 'above' ? 'ap-pointer ap-above' : 'ap-pointer ap-side ap-end', pointer.name);
+        const tag = label(side === 'below' ? 'ap-pointer' : 'ap-pointer ap-above ap-tag', pointer.name);
         this.group.add(tag);
         visual = { tag, position: new THREE.Vector3(), target: new THREE.Vector3(), placed: false };
         this.pointers.set(pointer.name, visual);
@@ -436,18 +466,17 @@ export class NodesView implements SceneView {
       const slot = `${pointer.node}:${side}`;
       const level = stack.get(slot) ?? 0;
       stack.set(slot, level + 1);
-      if (node) this.place(visual.target, node.x, node.y, node.raised, width);
+      if (node) this.spot(visual.target, node, width);
       else visual.target.copy(this.terminalTarget);
       const half = (node && this.nodes.get(node.id)?.half) || { w: TREE.radius, h: TREE.radius };
-      if (!node) visual.target.y -= 0.6 + level * 0.62;
-      else if (side === 'below') visual.target.y -= LIST.height / 2 + 0.42 + level * 0.62;
-      else if (side === 'above') {
-        visual.target.y += half.h + 0.42 + level * 0.62;
+      if (!node) visual.target.y -= 0.6 + level * TAG;
+      else if (side === 'below') visual.target.y -= LIST.height / 2 + 0.42 + level * TAG;
+      else {
+        visual.target.y += half.h + 0.42 + level * TAG;
         if (boxed && !ANCHORS.has(pointer.name) && node.keys && node.keys.length > 1) {
           visual.target.x -= half.w - BOX.pad / 2 - BOX.cell / 2;
         }
       }
-      else visual.target.set(visual.target.x - half.w - 0.22, visual.target.y + 0.12 - level * 0.52, 0);
       visual.tag.element.classList.toggle('ap-hidden', !node && !this.terminal);
       if (!visual.placed) {
         visual.position.copy(visual.target);

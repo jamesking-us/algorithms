@@ -70,6 +70,10 @@ export class PegsView implements SceneView {
     });
   }
 
+  readable(): number {
+    return 22;
+  }
+
   size(): { width: number; height: number } {
     return { width: this.count * this.spacing + 1.2, height: this.pegHeight + this.cruise + BASE + 1.6 };
   }

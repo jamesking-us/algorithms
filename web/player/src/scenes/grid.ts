@@ -7,6 +7,7 @@ import type { GridState, Structure } from '../model';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
+import { tableDecimals, tileNumber } from '../table';
 import { label, removeLabel, setText } from './labels';
 
 const TILE = 0.92;
@@ -17,6 +18,8 @@ const HEADER = 0.9;
 const TITLE = 0.9;
 /** Column headings longer than this are slanted rather than shrunk. */
 const SLANT_AFTER = 5;
+/** Pixels per world unit at which the numbers in the tiles are comfortable to read. */
+const READABLE = 32;
 
 interface Cell {
   mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
@@ -38,11 +41,15 @@ export class GridView implements SceneView {
   private readonly rows: number;
   private readonly cols: number;
   private readonly labelled: boolean;
+  /** Whether the grid holds text or numbers at some time, rather than only walls and colours. */
+  private readonly texty: boolean;
   /** Room to the left of the cells for the row headings, as wide as the longest of them needs. */
   private readonly left: number;
   /** Room to the right of the table for slanted column headings. */
   private readonly right: number;
   private readonly top: number;
+  /** Decimals for the reals in each tile, one number for a whole column or row. */
+  private decimals: (number | null)[];
   private theme!: Theme;
   private last: { g: GridState; focus: TraceEvent | null } | null = null;
 
@@ -51,10 +58,12 @@ export class GridView implements SceneView {
    * row by row has room for every row from the start. `titled` says the grid
    * shares the stage with other structures, so its name is shown above it.
    */
-  constructor(final: GridState, options: { titled?: boolean } = {}) {
+  constructor(final: GridState, options: { titled?: boolean; sample?: (number | string | null)[] } = {}) {
     this.rows = final.rows;
     this.cols = final.cols;
+    this.decimals = tableDecimals(options.sample ?? final.values, final.rows, final.cols);
     this.labelled = !!(final.rowLabels || final.colLabels);
+    this.texty = this.labelled || final.values.some((value) => value !== null);
     const longest = Math.max(0, ...(final.rowLabels ?? []).map((text) => text.length));
     this.left = this.labelled ? Math.max(HEADER, 0.27 * longest + 0.3) : 0;
     // Column headings longer than a few characters are slanted, so they keep their size and need
@@ -106,6 +115,16 @@ export class GridView implements SceneView {
 
   private get margin(): number {
     return this.labelled ? HEADER : 0;
+  }
+
+  /** Small print is lost first, so this view keeps more of its size than the pictures when room is short. */
+  yields(): number {
+    return this.texty ? 0.6 : 1;
+  }
+
+  /** A table of numbers or names asks for room to read them; a map of walls reads at any size. */
+  readable(): number {
+    return this.texty ? READABLE : 16;
   }
 
   size(): { width: number; height: number } {
@@ -176,7 +195,7 @@ export class GridView implements SceneView {
         this.group.add(cell.value);
       }
       if (cell.value) {
-        const text = value === null ? '' : typeof value === 'string' ? value : cellNumber(value);
+        const text = value === null ? '' : typeof value === 'string' ? value : tileNumber(value, this.decimals[k] ?? null);
         setText(cell.value, text);
         // A number of four or more characters is set smaller so that it stays inside its tile.
         cell.value.element.style.setProperty('--fit', String(Math.min(1, 3.1 / text.length)));
@@ -212,22 +231,4 @@ export class GridView implements SceneView {
     for (const header of this.headers) removeLabel(header);
     this.box.dispose();
   }
-}
-
-/**
- * A real number short enough to read inside a tile: one significant figure and a power of ten
- * below 0.01 (8e-5), two significant figures below 1, without the leading zero (.039, .78), three
- * up to 100 (4.5, 12.3), whole numbers above. The caption gives it in full.
- */
-export function cellNumber(value: number): string {
-  if (Number.isInteger(value)) return String(value);
-  const size = Math.abs(value);
-  if (size >= 100) return String(Math.round(value));
-  if (size < 0.01) {
-    // One significant figure and a power of ten, so a tiny error still fits its tile: 8e-5, -4e-10.
-    const [mantissa, power] = value.toExponential(0).split('e');
-    return `${mantissa}e${Number(power)}`;
-  }
-  const text = String(parseFloat(value.toPrecision(size < 1 ? 2 : 3)));
-  return size < 1 ? text.replace(/^(-?)0\./, '$1.') : text;
 }
