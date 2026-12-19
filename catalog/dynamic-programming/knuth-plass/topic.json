@@ -1,0 +1,33 @@
+{
+  "id": "dynamic-programming/knuth-plass",
+  "title": "Knuth-Plass line breaking",
+  "module": "H",
+  "tier": 2,
+  "summary": "Break a paragraph into lines of a fixed width: first fit fills each line as it goes, while dynamic programming over every possible break minimises the total squared slack.",
+  "complexity": {
+    "best": "O(n·w)",
+    "average": "O(n·w)",
+    "worst": "O(n²)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "loose-line",
+      "title": "Width 16: first fit leaves one very loose line"
+    },
+    {
+      "id": "one-column-wider",
+      "title": "Width 17: first fit is already the best"
+    },
+    {
+      "id": "long-word",
+      "title": "A word as long as the line forces a loose line either way"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/dynamic_programming/knuth_plass.py",
+    "cpp": "impl/cpp/topics/dynamic_programming/knuth_plass.cpp",
+    "csharp": "impl/csharp/Topics/DynamicProgramming/KnuthPlass.cs",
+    "java": "impl/java/src/main/java/topics/dynamicprogramming/KnuthPlass.java"
+  }
+}

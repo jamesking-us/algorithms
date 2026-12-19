@@ -1,0 +1,33 @@
+{
+  "id": "geometry/floyd-steinberg-dithering",
+  "title": "Floyd-Steinberg dithering",
+  "module": "K",
+  "tier": 2,
+  "summary": "Show a grey image in black and white: a plain threshold makes bands, an ordered Bayer pattern keeps the average, and Floyd-Steinberg error diffusion passes each pixel's rounding error to its neighbours.",
+  "complexity": {
+    "best": "O(w·h)",
+    "average": "O(w·h)",
+    "worst": "O(w·h)",
+    "space": "O(w·h)"
+  },
+  "inputs": [
+    {
+      "id": "grey-ramp",
+      "title": "A grey ramp from black to white"
+    },
+    {
+      "id": "flat-grey",
+      "title": "Flat grey at 44%: the threshold loses it all"
+    },
+    {
+      "id": "ball",
+      "title": "A shaded ball on a wall"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/floyd_steinberg_dithering.py",
+    "cpp": "impl/cpp/topics/geometry/floyd_steinberg_dithering.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/FloydSteinbergDithering.cs",
+    "java": "impl/java/src/main/java/topics/geometry/FloydSteinbergDithering.java"
+  }
+}

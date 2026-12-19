@@ -1,0 +1,103 @@
+{"trace": 1, "topic": "geometry/collision-detection", "input": "touching"}
+{"op": "legend", "state": "frontier", "name": "A"}
+{"op": "legend", "state": "tree", "name": "B"}
+{"op": "legend", "state": "active", "name": "Simplex"}
+{"op": "legend", "state": "path", "name": "Push-out"}
+{"op": "plane.new", "id": "shapes", "x_min": -6.0, "x_max": 5.0, "y_min": -6.0, "y_max": 5.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "shapes", "name": "A", "points": [[-4.0, -2.0], [0.0, -2.0], [0.0, 2.0], [-4.0, 2.0]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.path", "id": "shapes", "name": "B", "points": [[0.0, -1.0], [3.0, -1.0], [3.0, 3.0], [0.0, 3.0]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.path", "id": "shapes", "name": "box A", "points": [[-4.0, -2.0], [0.0, -2.0], [0.0, 2.0], [-4.0, 2.0]], "closed": true, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "box B", "points": [[0.0, -1.0], [3.0, -1.0], [3.0, 3.0], [0.0, 3.0]], "closed": true, "state": "tree"}
+{"op": "note", "text": "The bounding boxes overlap, so look closer"}
+{"op": "grid.new", "id": "axes", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["A from", "A to", "B from", "B to", "overlap"]}
+{"op": "grid.add_row", "id": "axes", "label": "A1"}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 0, "value": -2.0}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 1, "value": 2.0}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 2, "value": -3.0}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 3, "value": 1.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-0.0, 11.0], [0.0, -11.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-0.0, 2.0], [0.0, -2.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[-0.0, 3.0], [0.0, -1.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 4, "value": 3.0}
+{"op": "grid.mark", "id": "axes", "r": 0, "c": 4, "state": "path"}
+{"op": "grid.add_row", "id": "axes", "label": "A2"}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 0, "value": -4.0}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 3, "value": 3.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-11.0, -0.0], [11.0, 0.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-4.0, -0.0], [0.0, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[0.0, 0.0], [3.0, 0.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 4, "value": 0.0}
+{"op": "grid.mark", "id": "axes", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "axes", "r": 1, "c": 4, "state": "path"}
+{"op": "grid.add_row", "id": "axes", "label": "A3"}
+{"op": "grid.set", "id": "axes", "r": 2, "c": 0, "value": -2.0}
+{"op": "grid.set", "id": "axes", "r": 2, "c": 1, "value": 2.0}
+{"op": "grid.set", "id": "axes", "r": 2, "c": 2, "value": -1.0}
+{"op": "grid.set", "id": "axes", "r": 2, "c": 3, "value": 3.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-0.0, -11.0], [0.0, 11.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-0.0, -2.0], [0.0, 2.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[-0.0, -1.0], [0.0, 3.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 2, "c": 4, "value": 3.0}
+{"op": "grid.add_row", "id": "axes", "label": "A4"}
+{"op": "grid.set", "id": "axes", "r": 3, "c": 0, "value": -0.0}
+{"op": "grid.set", "id": "axes", "r": 3, "c": 1, "value": 4.0}
+{"op": "grid.set", "id": "axes", "r": 3, "c": 2, "value": -3.0}
+{"op": "grid.set", "id": "axes", "r": 3, "c": 3, "value": -0.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[11.0, -0.0], [-11.0, 0.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[0.0, -0.0], [-4.0, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[3.0, -0.0], [0.0, -0.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 3, "c": 4, "value": 0.0}
+{"op": "grid.add_row", "id": "axes", "label": "B1"}
+{"op": "grid.set", "id": "axes", "r": 4, "c": 0, "value": -2.0}
+{"op": "grid.set", "id": "axes", "r": 4, "c": 1, "value": 2.0}
+{"op": "grid.set", "id": "axes", "r": 4, "c": 2, "value": -3.0}
+{"op": "grid.set", "id": "axes", "r": 4, "c": 3, "value": 1.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-0.0, 11.0], [0.0, -11.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-0.0, 2.0], [0.0, -2.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[-0.0, 3.0], [0.0, -1.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 4, "c": 4, "value": 3.0}
+{"op": "grid.add_row", "id": "axes", "label": "B2"}
+{"op": "grid.set", "id": "axes", "r": 5, "c": 0, "value": -4.0}
+{"op": "grid.set", "id": "axes", "r": 5, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "axes", "r": 5, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "axes", "r": 5, "c": 3, "value": 3.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-11.0, -0.0], [11.0, 0.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-4.0, -0.0], [0.0, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[0.0, 0.0], [3.0, 0.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 5, "c": 4, "value": 0.0}
+{"op": "grid.add_row", "id": "axes", "label": "B3"}
+{"op": "grid.set", "id": "axes", "r": 6, "c": 0, "value": -2.0}
+{"op": "grid.set", "id": "axes", "r": 6, "c": 1, "value": 2.0}
+{"op": "grid.set", "id": "axes", "r": 6, "c": 2, "value": -1.0}
+{"op": "grid.set", "id": "axes", "r": 6, "c": 3, "value": 3.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-0.0, -11.0], [0.0, 11.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-0.0, -2.0], [0.0, 2.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[-0.0, -1.0], [0.0, 3.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 6, "c": 4, "value": 3.0}
+{"op": "grid.add_row", "id": "axes", "label": "B4"}
+{"op": "grid.set", "id": "axes", "r": 7, "c": 0, "value": -0.0}
+{"op": "grid.set", "id": "axes", "r": 7, "c": 1, "value": 4.0}
+{"op": "grid.set", "id": "axes", "r": 7, "c": 2, "value": -3.0}
+{"op": "grid.set", "id": "axes", "r": 7, "c": 3, "value": -0.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[11.0, -0.0], [-11.0, 0.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[0.0, -0.0], [-4.0, 0.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[3.0, -0.0], [0.0, -0.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 7, "c": 4, "value": 0.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [], "closed": false, "state": null}
+{"op": "note", "text": "Every axis overlaps, the least by nothing: the shapes touch"}
+{"op": "plane.new", "id": "A - B", "x_min": -9.0, "x_max": 5.0, "y_min": -9.0, "y_max": 5.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "A - B", "name": "A - B", "points": [[-7.0, -5.0], [0.0, -5.0], [0.0, 3.0], [-7.0, 3.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "A - B", "point": 0, "x": 0.0, "y": 0.0, "label": "origin", "shape": "diamond"}
+{"op": "plane.mark", "id": "A - B", "points": [0], "state": "target"}
+{"op": "note", "text": "GJK: does A - B contain the origin?"}
+{"op": "plane.path", "id": "A - B", "name": "simplex", "points": [[0.0, -1.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "A - B", "name": "direction", "points": [[0.0, -1.0], [0.0, -0.5]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "support", "value": "(0, 3)"}
+{"op": "plane.path", "id": "A - B", "name": "simplex", "points": [[0.0, -1.0], [0.0, 3.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "A - B", "name": "direction", "points": [], "closed": false, "state": null}
+{"op": "note", "text": "The origin lies on the segment between the two points: A - B reaches it, so the shapes meet"}
+{"op": "var", "name": "GJK", "value": "meet"}
