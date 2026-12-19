@@ -263,7 +263,9 @@
             ["game-search/policy-gradient", "Adjust the policy itself, with no table of values."],
             ["game-search/actor-critic", "A learned value estimate steadies the policy gradient."],
             ["game-search/imitation-learning", "Learning from an expert, and what goes wrong one step off the expert’s path."],
-            ["game-search/reward-hacking", "The agent does what the reward says, not what was meant. A good seminar topic."]
+            ["game-search/reward-hacking", "The agent does what the reward says, not what was meant. A good seminar topic."],
+            ["game-search/dyna-q", "Learn a model of the world, then practise in it between real steps."],
+            ["game-search/ppo-clipping", "Keep each policy update close to the last, and see what happens without the clip."]
           ]
         }
       ]
@@ -523,7 +525,8 @@
             ["language-models/constrained-decoding", "Masking tokens the grammar forbids. Links to the automata unit of a theory course."],
             ["language-models/multi-head-attention", "Several heads, each looking at something different, and the mask that hides the future."],
             ["language-models/rotary-position-encoding", "Position as rotation: the score depends on how far apart two tokens are."],
-            ["language-models/kv-cache", "Why the hundredth token costs no more than the tenth."]
+            ["language-models/kv-cache", "Why the hundredth token costs no more than the tenth."],
+            ["language-models/state-space-model", "A fixed-size state instead of a growing cache, and gates that choose what it keeps."]
           ]
         },
         {
@@ -534,7 +537,9 @@
             ["language-models/mixture-of-experts", "Only two experts run per token; watch the load."],
             ["language-models/output-watermarking", "A statistical signature in the choice of words, and how editing weakens it."],
             ["language-models/semantic-cache", "Answering from a stored reply when the question is close enough, and the risk in \"close enough\"."],
-            ["agents/hedged-requests", "A second request sent when the first is slow, to cut the tail."]
+            ["agents/hedged-requests", "A second request sent when the first is slow, to cut the tail."],
+            ["language-models/online-softmax", "Softmax in one pass, a tile at a time, rescaling as the maximum grows."],
+            ["language-models/paged-kv-cache", "The cache in pages, shared between requests, so little memory is reserved and unused."]
           ]
         },
         {
@@ -546,7 +551,8 @@
             ["language-models/reciprocal-rank-fusion", "Two rankings into one, without comparing their scores."],
             ["language-models/maximal-marginal-relevance", "Relevance against redundancy, one pick at a time."],
             ["language-models/hnsw", "How the search stays fast at a million vectors. Assumes skip lists."],
-            ["language-models/retrieval-augmented-generation", "The whole pipeline in one run, and what happens without it."]
+            ["language-models/retrieval-augmented-generation", "The whole pipeline in one run, and what happens without it."],
+            ["language-models/product-quantization", "Vectors stored as a few code numbers, and distances read from tables."]
           ]
         },
         {
@@ -623,6 +629,12 @@
             ["agents/lethal-trifecta", "Three capabilities that are safe apart and dangerous together."],
             ["agents/hash-chain-audit-log", "Change one entry and every later hash breaks."],
             ["agents/secret-scanning", "Patterns and entropy, and the false positives of each."]
+          ]
+        },
+        {
+          "title": "Learning from preferences",
+          "topics": [
+            ["language-models/preference-learning", "A reward fitted to pairwise choices, and a policy moved towards them on a leash."]
           ]
         },
         {
