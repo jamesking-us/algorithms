@@ -1,0 +1,37 @@
+{
+  "id": "strings/lr-parsing",
+  "title": "LR parsing",
+  "module": "I",
+  "tier": 3,
+  "summary": "Parse bottom-up with a table built from the grammar's LR(0) item sets: shift tokens onto a stack, reduce the top of the stack by a rule when the table says so, and grow the parse tree from the leaves.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(n) stack, O(states · symbols) table"
+  },
+  "inputs": [
+    {
+      "id": "precedence",
+      "title": "x+x*x: the grammar makes * bind tighter than +"
+    },
+    {
+      "id": "brackets",
+      "title": "(x+x)*x with a bracket rule: a larger table, a deeper stack"
+    },
+    {
+      "id": "syntax-error",
+      "title": "x+*x: the error is found at the * and the table says what was expected"
+    },
+    {
+      "id": "conflict",
+      "title": "E → E+E | E*E | x: shift-reduce conflicts when the table is built"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/lr_parsing.py",
+    "cpp": "impl/cpp/topics/strings/lr_parsing.cpp",
+    "csharp": "impl/csharp/Topics/Strings/LrParsing.cs",
+    "java": "impl/java/src/main/java/topics/strings/LrParsing.java"
+  }
+}

@@ -1,0 +1,101 @@
+{"trace": 1, "topic": "developer-tools/register-allocation", "input": "gap-in-an-interval"}
+{"op": "legend", "state": "done", "name": "Live after this line"}
+{"op": "legend", "state": "visited", "name": "In the interval, not live"}
+{"op": "legend", "state": "rejected", "name": "Removed from the graph"}
+{"op": "legend", "state": "frontier", "name": "May have to be spilled"}
+{"op": "legend", "state": "target", "name": "Spilled to memory"}
+{"op": "legend", "state": "path", "name": "In register r1"}
+{"op": "legend", "state": "tree", "name": "In register r2"}
+{"op": "var", "name": "registers", "value": 2}
+{"op": "grid.new", "id": "live", "rows": 7, "cols": 5, "walls": [], "values": null, "row_labels": ["1: a = read()", "2: b = a + 1", "3: c = b * 2", "4: d = b + c", "5: a = d * d", "6: e = a + d", "7: return e"], "col_labels": ["a", "b", "c", "d", "e"]}
+{"op": "grid.new", "id": "registers", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["linear scan", "colouring"], "col_labels": ["a", "b", "c", "d", "e"]}
+{"op": "grid.text", "id": "live", "r": 6, "c": 4, "text": "use"}
+{"op": "grid.mark", "id": "live", "r": 5, "c": 4, "state": "done"}
+{"op": "grid.text", "id": "live", "r": 5, "c": 4, "text": "def"}
+{"op": "grid.text", "id": "live", "r": 5, "c": 0, "text": "use"}
+{"op": "grid.text", "id": "live", "r": 5, "c": 3, "text": "use"}
+{"op": "grid.mark", "id": "live", "r": 4, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "live", "r": 4, "c": 3, "state": "done"}
+{"op": "grid.text", "id": "live", "r": 4, "c": 0, "text": "def"}
+{"op": "grid.text", "id": "live", "r": 4, "c": 3, "text": "use"}
+{"op": "grid.mark", "id": "live", "r": 3, "c": 3, "state": "done"}
+{"op": "grid.text", "id": "live", "r": 3, "c": 3, "text": "def"}
+{"op": "grid.text", "id": "live", "r": 3, "c": 1, "text": "use"}
+{"op": "grid.text", "id": "live", "r": 3, "c": 2, "text": "use"}
+{"op": "grid.mark", "id": "live", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "live", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.text", "id": "live", "r": 2, "c": 2, "text": "def"}
+{"op": "grid.text", "id": "live", "r": 2, "c": 1, "text": "use"}
+{"op": "grid.mark", "id": "live", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "live", "r": 1, "c": 1, "text": "def"}
+{"op": "grid.text", "id": "live", "r": 1, "c": 0, "text": "use"}
+{"op": "grid.mark", "id": "live", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "live", "r": 0, "c": 0, "text": "def"}
+{"op": "grid.mark", "id": "live", "r": 1, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "live", "r": 2, "c": 0, "state": "visited"}
+{"op": "grid.mark", "id": "live", "r": 3, "c": 0, "state": "visited"}
+{"op": "note", "text": "Some intervals have gaps in which the value is not needed. Linear scan keeps the register through the gap; the interference graph does not join temporaries across it"}
+{"op": "grid.text", "id": "registers", "r": 0, "c": 0, "text": "r1"}
+{"op": "grid.mark", "id": "registers", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "active", "value": "a"}
+{"op": "grid.text", "id": "registers", "r": 0, "c": 1, "text": "r2"}
+{"op": "grid.mark", "id": "registers", "r": 0, "c": 1, "state": "tree"}
+{"op": "var", "name": "active", "value": "b a"}
+{"op": "note", "text": "No register is free for c: a is needed for longer, so it is spilled and c takes its register"}
+{"op": "grid.text", "id": "registers", "r": 0, "c": 0, "text": "mem"}
+{"op": "grid.mark", "id": "registers", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "registers", "r": 0, "c": 2, "text": "r1"}
+{"op": "grid.mark", "id": "registers", "r": 0, "c": 2, "state": "path"}
+{"op": "var", "name": "active", "value": "b c"}
+{"op": "grid.text", "id": "registers", "r": 0, "c": 3, "text": "r1"}
+{"op": "grid.mark", "id": "registers", "r": 0, "c": 3, "state": "path"}
+{"op": "var", "name": "active", "value": "d"}
+{"op": "grid.text", "id": "registers", "r": 0, "c": 4, "text": "r1"}
+{"op": "grid.mark", "id": "registers", "r": 0, "c": 4, "state": "path"}
+{"op": "var", "name": "active", "value": "e"}
+{"op": "var", "name": "active", "value": null}
+{"op": "graph.new", "id": "interference", "directed": false, "nodes": [{"label": "a", "x": null, "y": null}, {"label": "b", "x": null, "y": null}, {"label": "c", "x": null, "y": null}, {"label": "d", "x": null, "y": null}, {"label": "e", "x": null, "y": null}], "edges": [[1, 2, 1], [0, 3, 1]]}
+{"op": "graph.value", "id": "interference", "node": 0, "value": 1}
+{"op": "graph.value", "id": "interference", "node": 1, "value": 1}
+{"op": "graph.value", "id": "interference", "node": 2, "value": 1}
+{"op": "graph.value", "id": "interference", "node": 3, "value": 1}
+{"op": "graph.value", "id": "interference", "node": 4, "value": 0}
+{"op": "seq.new", "id": "stack", "kind": "stack", "of": "interference"}
+{"op": "seq.push_back", "id": "stack", "value": 0}
+{"op": "graph.node", "id": "interference", "node": 0, "state": "rejected"}
+{"op": "graph.value", "id": "interference", "node": 3, "value": 0}
+{"op": "seq.push_back", "id": "stack", "value": 1}
+{"op": "graph.node", "id": "interference", "node": 1, "state": "rejected"}
+{"op": "graph.value", "id": "interference", "node": 2, "value": 0}
+{"op": "seq.push_back", "id": "stack", "value": 2}
+{"op": "graph.node", "id": "interference", "node": 2, "state": "rejected"}
+{"op": "seq.push_back", "id": "stack", "value": 3}
+{"op": "graph.node", "id": "interference", "node": 3, "state": "rejected"}
+{"op": "seq.push_back", "id": "stack", "value": 4}
+{"op": "graph.node", "id": "interference", "node": 4, "state": "rejected"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "graph.node", "id": "interference", "node": 4, "state": "path"}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 4, "text": "r1"}
+{"op": "grid.mark", "id": "registers", "r": 1, "c": 4, "state": "path"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "graph.inspect", "id": "interference", "u": 3, "v": 0}
+{"op": "graph.node", "id": "interference", "node": 3, "state": "path"}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 3, "text": "r1"}
+{"op": "grid.mark", "id": "registers", "r": 1, "c": 3, "state": "path"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "graph.inspect", "id": "interference", "u": 2, "v": 1}
+{"op": "graph.node", "id": "interference", "node": 2, "state": "path"}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 2, "text": "r1"}
+{"op": "grid.mark", "id": "registers", "r": 1, "c": 2, "state": "path"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "graph.inspect", "id": "interference", "u": 1, "v": 2}
+{"op": "graph.node", "id": "interference", "node": 1, "state": "tree"}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 1, "text": "r2"}
+{"op": "grid.mark", "id": "registers", "r": 1, "c": 1, "state": "tree"}
+{"op": "seq.pop_back", "id": "stack"}
+{"op": "graph.inspect", "id": "interference", "u": 0, "v": 3}
+{"op": "graph.node", "id": "interference", "node": 0, "state": "tree"}
+{"op": "grid.text", "id": "registers", "r": 1, "c": 0, "text": "r2"}
+{"op": "grid.mark", "id": "registers", "r": 1, "c": 0, "state": "tree"}
+{"op": "var", "name": "spilled by linear scan", "value": 1}
+{"op": "var", "name": "spilled by colouring", "value": 0}

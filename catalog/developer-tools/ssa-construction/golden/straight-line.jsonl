@@ -1,0 +1,66 @@
+{"trace": 1, "topic": "developer-tools/ssa-construction", "input": "straight-line"}
+{"op": "legend", "state": "done", "name": "Assigns the variable"}
+{"op": "legend", "state": "target", "name": "Gets a phi"}
+{"op": "legend", "state": "visited", "name": "Renamed"}
+{"op": "legend", "state": "active", "name": "Being renamed"}
+{"op": "graph.new", "id": "cfg", "directed": true, "nodes": [{"label": "B1", "x": 0.5, "y": 0.1}, {"label": "B2", "x": 0.5, "y": 0.5}, {"label": "B3", "x": 0.5, "y": 0.9}], "edges": [[0, 1, 1], [1, 2, 1]]}
+{"op": "grid.new", "id": "code", "rows": 5, "cols": 3, "walls": [], "values": null, "row_labels": ["B1: x = 1", "B1: y = x + 2", "B2: x = x + y", "B3: y = x * 2", "B3: return y"], "col_labels": ["defines", "arg 1", "arg 2"]}
+{"op": "var", "name": "dom B1", "value": "B1"}
+{"op": "var", "name": "dom B2", "value": "B1 B2 B3"}
+{"op": "var", "name": "dom B3", "value": "B1 B2 B3"}
+{"op": "var", "name": "pass", "value": 1}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "var", "name": "dom B2", "value": "B1 B2"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 2}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "idle"}
+{"op": "var", "name": "pass", "value": 2}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 2}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "idle"}
+{"op": "var", "name": "pass", "value": null}
+{"op": "var", "name": "dom B1", "value": null}
+{"op": "var", "name": "dom B2", "value": null}
+{"op": "var", "name": "dom B3", "value": null}
+{"op": "var", "name": "idom B2", "value": "B1"}
+{"op": "var", "name": "idom B3", "value": "B2"}
+{"op": "var", "name": "variable", "value": "x"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "done"}
+{"op": "note", "text": "No phi for x: the blocks that assign it have empty dominance frontiers"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "idle"}
+{"op": "var", "name": "variable", "value": "y"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "done"}
+{"op": "note", "text": "No phi for y: the blocks that assign it have empty dominance frontiers"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "idle"}
+{"op": "var", "name": "variable", "value": null}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "active"}
+{"op": "grid.text", "id": "code", "r": 0, "c": 0, "text": "x1"}
+{"op": "var", "name": "in SSA form", "value": "x1 = 1"}
+{"op": "grid.text", "id": "code", "r": 1, "c": 1, "text": "x1"}
+{"op": "grid.text", "id": "code", "r": 1, "c": 0, "text": "y1"}
+{"op": "var", "name": "in SSA form", "value": "y1 = x1 + 2"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "active"}
+{"op": "grid.text", "id": "code", "r": 2, "c": 1, "text": "x1"}
+{"op": "grid.text", "id": "code", "r": 2, "c": 2, "text": "y1"}
+{"op": "grid.text", "id": "code", "r": 2, "c": 0, "text": "x2"}
+{"op": "var", "name": "in SSA form", "value": "x2 = x1 + y1"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "active"}
+{"op": "grid.text", "id": "code", "r": 3, "c": 1, "text": "x2"}
+{"op": "grid.text", "id": "code", "r": 3, "c": 0, "text": "y2"}
+{"op": "var", "name": "in SSA form", "value": "y2 = x2 * 2"}
+{"op": "grid.text", "id": "code", "r": 4, "c": 1, "text": "y2"}
+{"op": "var", "name": "in SSA form", "value": "return y2"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "visited"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "visited"}
+{"op": "var", "name": "in SSA form", "value": null}
+{"op": "note", "text": "No two definitions of a variable ever meet, so no phi was needed: every name is assigned once"}

@@ -1,0 +1,33 @@
+{
+  "id": "developer-tools/e-graph",
+  "title": "E-graphs and equality saturation",
+  "module": "S",
+  "tier": 3,
+  "summary": "Store many equivalent forms of an expression in one graph of equivalence classes, apply rewrite rules without discarding what they match until nothing new appears, then extract the cheapest form.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(r · n · m) per iteration",
+    "worst": "exponential in the term size",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "shift-or-cancel",
+      "title": "(a * 2) / 2: rewriting step by step gets stuck at a shift; saturation finds a"
+    },
+    {
+      "id": "saturates-quickly",
+      "title": "(0 + a) * 1: three rules, saturated in three rounds"
+    },
+    {
+      "id": "keeps-growing",
+      "title": "a + (b + (c + d)) with swap and regroup: the graph hits its limit"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/e_graph.py",
+    "cpp": "impl/cpp/topics/developer_tools/e_graph.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/EGraph.cs",
+    "java": "impl/java/src/main/java/topics/developertools/EGraph.java"
+  }
+}

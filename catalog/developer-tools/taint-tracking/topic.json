@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/taint-tracking",
+  "title": "Taint tracking",
+  "module": "S",
+  "tier": 2,
+  "summary": "Follow untrusted data through a program without running it: mark what sources return, propagate the mark through assignments, joins and calls, and report every route by which it reaches a sink.",
+  "complexity": {
+    "best": "O(n · s)",
+    "average": "O(n · s)",
+    "worst": "O(n · s · c) with calls inlined",
+    "space": "O(v · s)"
+  },
+  "inputs": [
+    {
+      "id": "direct-flow",
+      "title": "A fetched page reaches the shell; a greeting built from clean text does not"
+    },
+    {
+      "id": "sanitiser",
+      "title": "A sanitiser cuts one flow; the raw copy still reaches a sink"
+    },
+    {
+      "id": "helper-function",
+      "title": "Taint passes through a helper, call by call"
+    },
+    {
+      "id": "false-alarm",
+      "title": "A branch that never runs: a flow is reported that cannot happen"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/taint_tracking.py",
+    "cpp": "impl/cpp/topics/developer_tools/taint_tracking.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/TaintTracking.cs",
+    "java": "impl/java/src/main/java/topics/developertools/TaintTracking.java"
+  }
+}

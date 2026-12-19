@@ -1,0 +1,62 @@
+{"trace": 1, "topic": "developer-tools/e-graph", "input": "shift-or-cancel"}
+{"op": "legend", "state": "rejected", "name": "Copy of an earlier node"}
+{"op": "legend", "state": "path", "name": "In the cheapest term"}
+{"op": "grid.new", "id": "rules", "rows": 4, "cols": 2, "walls": [], "values": null, "row_labels": ["shift: ?x * 2 => ?x << 1", "regroup: (?x * ?y) / ?z => ?x * (?y / ?z)", "self-divide: ?x / ?x => 1", "times-one: ?x * 1 => ?x"], "col_labels": ["matches", "merges"]}
+{"op": "var", "name": "start cost", "value": 15}
+{"op": "text.new", "id": "rewriting", "text": "(a*2)/2"}
+{"op": "var", "name": "greedy step", "value": "1: shift"}
+{"op": "text.splice", "id": "rewriting", "i": 0, "count": 7, "text": "(a<<1)/2"}
+{"op": "note", "text": "No rule fits (a << 1) / 2: rewriting one step at a time ends here"}
+{"op": "var", "name": "greedy cost", "value": 13}
+{"op": "grid.new", "id": "e-nodes", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["class", "cost"]}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e0: a"}
+{"op": "grid.set", "id": "e-nodes", "r": 0, "c": 0, "value": 0}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e1: 2"}
+{"op": "grid.set", "id": "e-nodes", "r": 1, "c": 0, "value": 1}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e2: e0 * e1"}
+{"op": "grid.set", "id": "e-nodes", "r": 2, "c": 0, "value": 2}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e3: e2 / e1"}
+{"op": "grid.set", "id": "e-nodes", "r": 3, "c": 0, "value": 3}
+{"op": "var", "name": "iteration", "value": 1}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "rules", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "rules", "r": 3, "c": 0, "value": 0}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e4: 1"}
+{"op": "grid.set", "id": "e-nodes", "r": 4, "c": 0, "value": 4}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e5: e0 << e4"}
+{"op": "grid.set", "id": "e-nodes", "r": 5, "c": 0, "value": 5}
+{"op": "grid.set", "id": "e-nodes", "r": 5, "c": 0, "value": 2}
+{"op": "grid.set", "id": "rules", "r": 0, "c": 1, "value": 1}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e6: e1 / e1"}
+{"op": "grid.set", "id": "e-nodes", "r": 6, "c": 0, "value": 6}
+{"op": "grid.add_row", "id": "e-nodes", "label": "e7: e0 * e6"}
+{"op": "grid.set", "id": "e-nodes", "r": 7, "c": 0, "value": 7}
+{"op": "grid.set", "id": "e-nodes", "r": 7, "c": 0, "value": 3}
+{"op": "grid.set", "id": "rules", "r": 1, "c": 1, "value": 1}
+{"op": "var", "name": "e-nodes", "value": 8}
+{"op": "var", "name": "iteration", "value": 2}
+{"op": "grid.set", "id": "rules", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 6, "c": 0, "value": 4}
+{"op": "grid.set", "id": "rules", "r": 2, "c": 1, "value": 1}
+{"op": "var", "name": "e-nodes", "value": 8}
+{"op": "var", "name": "iteration", "value": 3}
+{"op": "grid.set", "id": "rules", "r": 3, "c": 0, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "e-nodes", "r": 7, "c": 0, "value": 0}
+{"op": "grid.set", "id": "rules", "r": 3, "c": 1, "value": 1}
+{"op": "var", "name": "e-nodes", "value": 8}
+{"op": "var", "name": "iteration", "value": 4}
+{"op": "var", "name": "e-nodes", "value": 8}
+{"op": "note", "text": "A whole round added nothing: the e-graph is saturated with 8 e-nodes, and holds every form the rules can reach"}
+{"op": "grid.set", "id": "e-nodes", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 2, "c": 1, "value": 6}
+{"op": "grid.set", "id": "e-nodes", "r": 3, "c": 1, "value": 13}
+{"op": "grid.set", "id": "e-nodes", "r": 4, "c": 1, "value": 1}
+{"op": "grid.set", "id": "e-nodes", "r": 5, "c": 1, "value": 4}
+{"op": "grid.set", "id": "e-nodes", "r": 6, "c": 1, "value": 10}
+{"op": "grid.set", "id": "e-nodes", "r": 7, "c": 1, "value": 6}
+{"op": "grid.mark", "id": "e-nodes", "r": 0, "c": 1, "state": "path"}
+{"op": "var", "name": "best", "value": "a"}
+{"op": "var", "name": "best cost", "value": 1}

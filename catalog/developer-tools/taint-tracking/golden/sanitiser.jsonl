@@ -1,0 +1,35 @@
+{"trace": 1, "topic": "developer-tools/taint-tracking", "input": "sanitiser"}
+{"op": "legend", "state": "target", "name": "Tainted"}
+{"op": "legend", "state": "done", "name": "Clean"}
+{"op": "legend", "state": "path", "name": "On a reported flow"}
+{"op": "legend", "state": "visited", "name": "Did not happen in the run"}
+{"op": "grid.new", "id": "code", "rows": 6, "cols": 5, "walls": [], "values": null, "row_labels": ["1: page = fetch('news')", "2: safe = quote(page)", "3: cmd = 'echo ' + safe", "4: shell(cmd)", "5: note = 'seen ' + page", "6: send(note)"], "col_labels": ["page", "safe", "cmd", "note", "ran"]}
+{"op": "grid.new", "id": "flows", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["steps", "in the run"]}
+{"op": "grid.text", "id": "code", "r": 0, "c": 0, "text": "S1"}
+{"op": "grid.mark", "id": "code", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.text", "id": "code", "r": 1, "c": 1, "text": "ok"}
+{"op": "grid.mark", "id": "code", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "code", "r": 2, "c": 2, "text": "ok"}
+{"op": "grid.mark", "id": "code", "r": 2, "c": 2, "state": "done"}
+{"op": "grid.text", "id": "code", "r": 3, "c": 2, "text": "ok"}
+{"op": "grid.mark", "id": "code", "r": 3, "c": 2, "state": "done"}
+{"op": "grid.text", "id": "code", "r": 4, "c": 3, "text": "S1"}
+{"op": "grid.mark", "id": "code", "r": 4, "c": 3, "state": "target"}
+{"op": "grid.text", "id": "code", "r": 5, "c": 3, "text": "S1"}
+{"op": "grid.mark", "id": "code", "r": 5, "c": 3, "state": "target"}
+{"op": "grid.mark", "id": "code", "r": 4, "c": 3, "state": "path"}
+{"op": "grid.mark", "id": "code", "r": 0, "c": 0, "state": "path"}
+{"op": "grid.add_row", "id": "flows", "label": "S1 to send(): lines 1 > 5 > 6"}
+{"op": "grid.set", "id": "flows", "r": 0, "c": 0, "value": 2}
+{"op": "note", "text": "Flow: what the source on line 1 returned can reach send() on line 6"}
+{"op": "note", "text": "Now one real run of the program, to see which lines execute and what the sinks really receive"}
+{"op": "grid.text", "id": "code", "r": 0, "c": 4, "text": "✓"}
+{"op": "grid.text", "id": "code", "r": 1, "c": 4, "text": "✓"}
+{"op": "grid.text", "id": "code", "r": 2, "c": 4, "text": "✓"}
+{"op": "grid.text", "id": "code", "r": 3, "c": 4, "text": "✓"}
+{"op": "grid.text", "id": "code", "r": 4, "c": 4, "text": "✓"}
+{"op": "grid.text", "id": "code", "r": 5, "c": 4, "text": "✓"}
+{"op": "grid.text", "id": "flows", "r": 0, "c": 1, "text": "yes"}
+{"op": "grid.mark", "id": "flows", "r": 0, "c": 1, "state": "target"}
+{"op": "var", "name": "flows reported", "value": 1}
+{"op": "var", "name": "flows in the run", "value": 1}

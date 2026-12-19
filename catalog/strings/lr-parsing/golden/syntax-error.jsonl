@@ -1,0 +1,87 @@
+{"trace": 1, "topic": "strings/lr-parsing", "input": "syntax-error"}
+{"op": "legend", "state": "target", "name": "Conflict or syntax error"}
+{"op": "legend", "state": "done", "name": "Read"}
+{"op": "text.new", "id": "input", "text": "x+*x$"}
+{"op": "var", "name": "rule 1", "value": "E → E+T"}
+{"op": "var", "name": "rule 2", "value": "E → T"}
+{"op": "var", "name": "rule 3", "value": "T → T*F"}
+{"op": "var", "name": "rule 4", "value": "T → F"}
+{"op": "var", "name": "rule 5", "value": "F → x"}
+{"op": "grid.new", "id": "table", "rows": 9, "cols": 7, "walls": [], "values": null, "row_labels": ["0: E'→·E", "1: E'→E·  E→E·+T", "2: E→T·  T→T·*F", "3: T→F·", "4: F→x·", "5: E→E+·T", "6: T→T*·F", "7: E→E+T·  T→T·*F", "8: T→T*F·"], "col_labels": ["+", "*", "x", "$", "E", "T", "F"]}
+{"op": "grid.set", "id": "table", "r": 0, "c": 4, "value": 1}
+{"op": "grid.set", "id": "table", "r": 0, "c": 5, "value": 2}
+{"op": "grid.set", "id": "table", "r": 0, "c": 6, "value": 3}
+{"op": "grid.text", "id": "table", "r": 0, "c": 2, "text": "s4"}
+{"op": "grid.text", "id": "table", "r": 1, "c": 0, "text": "s5"}
+{"op": "grid.text", "id": "table", "r": 1, "c": 3, "text": "acc"}
+{"op": "grid.text", "id": "table", "r": 2, "c": 1, "text": "s6"}
+{"op": "grid.text", "id": "table", "r": 2, "c": 0, "text": "r2"}
+{"op": "grid.text", "id": "table", "r": 2, "c": 3, "text": "r2"}
+{"op": "grid.text", "id": "table", "r": 3, "c": 0, "text": "r4"}
+{"op": "grid.text", "id": "table", "r": 3, "c": 1, "text": "r4"}
+{"op": "grid.text", "id": "table", "r": 3, "c": 3, "text": "r4"}
+{"op": "grid.text", "id": "table", "r": 4, "c": 0, "text": "r5"}
+{"op": "grid.text", "id": "table", "r": 4, "c": 1, "text": "r5"}
+{"op": "grid.text", "id": "table", "r": 4, "c": 3, "text": "r5"}
+{"op": "grid.set", "id": "table", "r": 5, "c": 5, "value": 7}
+{"op": "grid.set", "id": "table", "r": 5, "c": 6, "value": 3}
+{"op": "grid.text", "id": "table", "r": 5, "c": 2, "text": "s4"}
+{"op": "grid.set", "id": "table", "r": 6, "c": 6, "value": 8}
+{"op": "grid.text", "id": "table", "r": 6, "c": 2, "text": "s4"}
+{"op": "grid.text", "id": "table", "r": 7, "c": 1, "text": "s6"}
+{"op": "grid.text", "id": "table", "r": 7, "c": 0, "text": "r1"}
+{"op": "grid.text", "id": "table", "r": 7, "c": 3, "text": "r1"}
+{"op": "grid.text", "id": "table", "r": 8, "c": 0, "text": "r3"}
+{"op": "grid.text", "id": "table", "r": 8, "c": 1, "text": "r3"}
+{"op": "grid.text", "id": "table", "r": 8, "c": 3, "text": "r3"}
+{"op": "seq.new", "id": "states", "kind": "stack", "of": null}
+{"op": "seq.new", "id": "symbols", "kind": "stack", "of": null}
+{"op": "nodes.new", "id": "parse tree", "layout": "tree"}
+{"op": "seq.push_back", "id": "states", "value": 0}
+{"op": "text.pointer", "id": "input", "name": "next", "i": 0}
+{"op": "grid.get", "id": "table", "r": 0, "c": 2}
+{"op": "seq.push_back", "id": "symbols", "value": "x"}
+{"op": "seq.push_back", "id": "states", "value": 4}
+{"op": "nodes.add", "id": "parse tree", "node": 0, "value": 0, "label": "x"}
+{"op": "text.mark", "id": "input", "i": 0, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "next", "i": 1}
+{"op": "grid.get", "id": "table", "r": 4, "c": 0}
+{"op": "var", "name": "reduce", "value": "F → x"}
+{"op": "seq.pop_back", "id": "symbols"}
+{"op": "seq.pop_back", "id": "states"}
+{"op": "nodes.add", "id": "parse tree", "node": 1, "value": 0, "label": "F"}
+{"op": "nodes.link", "id": "parse tree", "node": 1, "field": "0", "to": 0}
+{"op": "grid.get", "id": "table", "r": 0, "c": 6}
+{"op": "seq.push_back", "id": "symbols", "value": "F"}
+{"op": "seq.push_back", "id": "states", "value": 3}
+{"op": "text.pointer", "id": "input", "name": "next", "i": 1}
+{"op": "grid.get", "id": "table", "r": 3, "c": 0}
+{"op": "var", "name": "reduce", "value": "T → F"}
+{"op": "seq.pop_back", "id": "symbols"}
+{"op": "seq.pop_back", "id": "states"}
+{"op": "nodes.add", "id": "parse tree", "node": 2, "value": 0, "label": "T"}
+{"op": "nodes.link", "id": "parse tree", "node": 2, "field": "0", "to": 1}
+{"op": "grid.get", "id": "table", "r": 0, "c": 5}
+{"op": "seq.push_back", "id": "symbols", "value": "T"}
+{"op": "seq.push_back", "id": "states", "value": 2}
+{"op": "text.pointer", "id": "input", "name": "next", "i": 1}
+{"op": "grid.get", "id": "table", "r": 2, "c": 0}
+{"op": "var", "name": "reduce", "value": "E → T"}
+{"op": "seq.pop_back", "id": "symbols"}
+{"op": "seq.pop_back", "id": "states"}
+{"op": "nodes.add", "id": "parse tree", "node": 3, "value": 0, "label": "E"}
+{"op": "nodes.link", "id": "parse tree", "node": 3, "field": "0", "to": 2}
+{"op": "grid.get", "id": "table", "r": 0, "c": 4}
+{"op": "seq.push_back", "id": "symbols", "value": "E"}
+{"op": "seq.push_back", "id": "states", "value": 1}
+{"op": "text.pointer", "id": "input", "name": "next", "i": 1}
+{"op": "grid.get", "id": "table", "r": 1, "c": 0}
+{"op": "seq.push_back", "id": "symbols", "value": "+"}
+{"op": "seq.push_back", "id": "states", "value": 5}
+{"op": "nodes.add", "id": "parse tree", "node": 4, "value": 0, "label": "+"}
+{"op": "text.mark", "id": "input", "i": 1, "state": "done"}
+{"op": "text.pointer", "id": "input", "name": "next", "i": 2}
+{"op": "grid.get", "id": "table", "r": 5, "c": 1}
+{"op": "text.mark", "id": "input", "i": 2, "state": "target"}
+{"op": "note", "text": "Syntax error at position 3: found '*', expected x"}
+{"op": "var", "name": "accepted", "value": "no"}

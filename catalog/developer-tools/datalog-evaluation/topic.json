@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/datalog-evaluation",
+  "title": "Datalog evaluation",
+  "module": "S",
+  "tier": 3,
+  "summary": "Derive every fact that follows from a set of facts and rules, bottom-up: naive evaluation re-applies every rule to everything each round, semi-naive evaluation joins only with the facts that are new.",
+  "complexity": {
+    "best": "O(f)",
+    "average": "O(rounds · joins) naive, O(joins) semi-naive",
+    "worst": "O(n^k) for k variables in a rule",
+    "space": "O(n^a) for arity a"
+  },
+  "inputs": [
+    {
+      "id": "call-chain",
+      "title": "A call chain, naive evaluation: which functions can reach wipe?"
+    },
+    {
+      "id": "call-cycle",
+      "title": "A cycle in the call graph: it still ends, because facts form a set"
+    },
+    {
+      "id": "naive-against-semi-naive",
+      "title": "Naive, then semi-naive, on the same facts: 66 rule firings against 17"
+    },
+    {
+      "id": "two-relations",
+      "title": "A third rule joins two relations: risky functions reach one that deletes"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/datalog_evaluation.py",
+    "cpp": "impl/cpp/topics/developer_tools/datalog_evaluation.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/DatalogEvaluation.cs",
+    "java": "impl/java/src/main/java/topics/developertools/DatalogEvaluation.java"
+  }
+}

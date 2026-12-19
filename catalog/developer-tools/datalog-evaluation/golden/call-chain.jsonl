@@ -1,0 +1,118 @@
+{"trace": 1, "topic": "developer-tools/datalog-evaluation", "input": "call-chain"}
+{"op": "legend", "state": "frontier", "name": "Derived fact about the function"}
+{"op": "legend", "state": "done", "name": "Derived again by the second method"}
+{"op": "legend", "state": "path", "name": "Answers the query"}
+{"op": "graph.new", "id": "functions", "directed": true, "nodes": [{"label": "main", "x": 0.08, "y": 0.5}, {"label": "load", "x": 0.3, "y": 0.25}, {"label": "parse", "x": 0.5, "y": 0.6}, {"label": "clean", "x": 0.72, "y": 0.25}, {"label": "wipe", "x": 0.92, "y": 0.6}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1]]}
+{"op": "graph.node", "id": "functions", "node": 4, "state": "target"}
+{"op": "grid.new", "id": "reaches", "rows": 5, "cols": 5, "walls": [], "values": null, "row_labels": ["main", "load", "parse", "clean", "wipe"], "col_labels": ["main", "load", "parse", "clean", "wipe"]}
+{"op": "grid.new", "id": "rule firings", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["naive"]}
+{"op": "legend", "state": "target", "name": "deletes (given)"}
+{"op": "var", "name": "rule 1", "value": "reaches(X, Y) :- calls(X, Y)"}
+{"op": "var", "name": "rule 2", "value": "reaches(X, Z) :- calls(X, Y), reaches(Y, Z)"}
+{"op": "var", "name": "round", "value": 1}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.set", "id": "reaches", "r": 0, "c": 1, "value": 1}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.set", "id": "reaches", "r": 1, "c": 2, "value": 1}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.set", "id": "reaches", "r": 2, "c": 3, "value": 1}
+{"op": "graph.inspect", "id": "functions", "u": 3, "v": 4}
+{"op": "grid.set", "id": "reaches", "r": 3, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "rule firings", "label": "round 1"}
+{"op": "grid.set", "id": "rule firings", "r": 0, "c": 0, "value": 4}
+{"op": "var", "name": "round", "value": 2}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 1}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 2}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.get", "id": "reaches", "r": 2, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 3, "v": 4}
+{"op": "grid.get", "id": "reaches", "r": 3, "c": 4}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.set", "id": "reaches", "r": 0, "c": 2, "value": 2}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.set", "id": "reaches", "r": 1, "c": 3, "value": 2}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.set", "id": "reaches", "r": 2, "c": 4, "value": 2}
+{"op": "grid.add_row", "id": "rule firings", "label": "round 2"}
+{"op": "grid.set", "id": "rule firings", "r": 1, "c": 0, "value": 7}
+{"op": "var", "name": "round", "value": 3}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 1}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 2}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.get", "id": "reaches", "r": 2, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 3, "v": 4}
+{"op": "grid.get", "id": "reaches", "r": 3, "c": 4}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 2}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.set", "id": "reaches", "r": 0, "c": 3, "value": 3}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.set", "id": "reaches", "r": 1, "c": 4, "value": 3}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.get", "id": "reaches", "r": 2, "c": 4}
+{"op": "grid.add_row", "id": "rule firings", "label": "round 3"}
+{"op": "grid.set", "id": "rule firings", "r": 2, "c": 0, "value": 9}
+{"op": "var", "name": "round", "value": 4}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 1}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 2}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.get", "id": "reaches", "r": 2, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 3, "v": 4}
+{"op": "grid.get", "id": "reaches", "r": 3, "c": 4}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 2}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.set", "id": "reaches", "r": 0, "c": 4, "value": 4}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 4}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.get", "id": "reaches", "r": 2, "c": 4}
+{"op": "grid.add_row", "id": "rule firings", "label": "round 4"}
+{"op": "grid.set", "id": "rule firings", "r": 3, "c": 0, "value": 10}
+{"op": "var", "name": "round", "value": 5}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 1}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 2}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.get", "id": "reaches", "r": 2, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 3, "v": 4}
+{"op": "grid.get", "id": "reaches", "r": 3, "c": 4}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 2}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 0, "v": 1}
+{"op": "grid.get", "id": "reaches", "r": 0, "c": 4}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 3}
+{"op": "graph.inspect", "id": "functions", "u": 1, "v": 2}
+{"op": "grid.get", "id": "reaches", "r": 1, "c": 4}
+{"op": "graph.inspect", "id": "functions", "u": 2, "v": 3}
+{"op": "grid.get", "id": "reaches", "r": 2, "c": 4}
+{"op": "grid.add_row", "id": "rule firings", "label": "round 5"}
+{"op": "grid.set", "id": "rule firings", "r": 4, "c": 0, "value": 10}
+{"op": "var", "name": "round", "value": null}
+{"op": "grid.add_row", "id": "rule firings", "label": "total"}
+{"op": "grid.set", "id": "rule firings", "r": 5, "c": 0, "value": 40}
+{"op": "grid.mark", "id": "reaches", "r": 3, "c": 4, "state": "path"}
+{"op": "graph.node", "id": "functions", "node": 3, "state": "path"}
+{"op": "grid.mark", "id": "reaches", "r": 2, "c": 4, "state": "path"}
+{"op": "graph.node", "id": "functions", "node": 2, "state": "path"}
+{"op": "grid.mark", "id": "reaches", "r": 1, "c": 4, "state": "path"}
+{"op": "graph.node", "id": "functions", "node": 1, "state": "path"}
+{"op": "grid.mark", "id": "reaches", "r": 0, "c": 4, "state": "path"}
+{"op": "graph.node", "id": "functions", "node": 0, "state": "path"}
+{"op": "note", "text": "reaches(X, wipe) holds for clean, parse, load, main"}

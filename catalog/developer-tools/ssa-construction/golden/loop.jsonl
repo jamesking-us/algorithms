@@ -1,0 +1,102 @@
+{"trace": 1, "topic": "developer-tools/ssa-construction", "input": "loop"}
+{"op": "legend", "state": "done", "name": "Assigns the variable"}
+{"op": "legend", "state": "target", "name": "Gets a phi"}
+{"op": "legend", "state": "visited", "name": "Renamed"}
+{"op": "legend", "state": "active", "name": "Being renamed"}
+{"op": "graph.new", "id": "cfg", "directed": true, "nodes": [{"label": "B1", "x": 0.5, "y": 0.08}, {"label": "B2", "x": 0.5, "y": 0.4}, {"label": "B3", "x": 0.85, "y": 0.65}, {"label": "B4", "x": 0.5, "y": 0.92}], "edges": [[0, 1, 1], [1, 2, 1], [2, 1, 1], [1, 3, 1]]}
+{"op": "grid.new", "id": "code", "rows": 6, "cols": 3, "walls": [], "values": null, "row_labels": ["B1: i = 0", "B1: s = 0", "B2: if i < 4", "B3: s = s + i", "B3: i = i + 1", "B4: return s"], "col_labels": ["defines", "arg 1", "arg 2"]}
+{"op": "var", "name": "dom B1", "value": "B1"}
+{"op": "var", "name": "dom B2", "value": "B1 B2 B3 B4"}
+{"op": "var", "name": "dom B3", "value": "B1 B2 B3 B4"}
+{"op": "var", "name": "dom B4", "value": "B1 B2 B3 B4"}
+{"op": "var", "name": "pass", "value": 1}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cfg", "u": 2, "v": 1}
+{"op": "var", "name": "dom B2", "value": "B1 B2"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 2}
+{"op": "var", "name": "dom B3", "value": "B1 B2 B3"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 3}
+{"op": "var", "name": "dom B4", "value": "B1 B2 B4"}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "idle"}
+{"op": "var", "name": "pass", "value": 2}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cfg", "u": 2, "v": 1}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 2}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "active"}
+{"op": "graph.inspect", "id": "cfg", "u": 1, "v": 3}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "idle"}
+{"op": "var", "name": "pass", "value": null}
+{"op": "var", "name": "dom B1", "value": null}
+{"op": "var", "name": "dom B2", "value": null}
+{"op": "var", "name": "dom B3", "value": null}
+{"op": "var", "name": "dom B4", "value": null}
+{"op": "var", "name": "idom B2", "value": "B1"}
+{"op": "var", "name": "idom B3", "value": "B2"}
+{"op": "var", "name": "idom B4", "value": "B2"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "cfg", "u": 2, "v": 1}
+{"op": "var", "name": "DF B3", "value": "B2"}
+{"op": "var", "name": "DF B2", "value": "B2"}
+{"op": "var", "name": "variable", "value": "i"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "target"}
+{"op": "grid.add_row", "id": "code", "label": "B2: i = phi"}
+{"op": "grid.mark", "id": "code", "r": 6, "c": 0, "state": "target"}
+{"op": "note", "text": "Phi for i at B2: it is in the dominance frontier of B3, which assigns i"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "idle"}
+{"op": "var", "name": "variable", "value": "s"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "target"}
+{"op": "grid.add_row", "id": "code", "label": "B2: s = phi"}
+{"op": "grid.mark", "id": "code", "r": 7, "c": 0, "state": "target"}
+{"op": "note", "text": "Phi for s at B2: it is in the dominance frontier of B3, which assigns s"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "idle"}
+{"op": "var", "name": "variable", "value": null}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "active"}
+{"op": "grid.text", "id": "code", "r": 0, "c": 0, "text": "i1"}
+{"op": "var", "name": "in SSA form", "value": "i1 = 0"}
+{"op": "grid.text", "id": "code", "r": 1, "c": 0, "text": "s1"}
+{"op": "var", "name": "in SSA form", "value": "s1 = 0"}
+{"op": "graph.inspect", "id": "cfg", "u": 0, "v": 1}
+{"op": "grid.text", "id": "code", "r": 6, "c": 1, "text": "i1"}
+{"op": "grid.text", "id": "code", "r": 7, "c": 1, "text": "s1"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "active"}
+{"op": "grid.text", "id": "code", "r": 6, "c": 0, "text": "i2"}
+{"op": "grid.text", "id": "code", "r": 7, "c": 0, "text": "s2"}
+{"op": "grid.text", "id": "code", "r": 2, "c": 1, "text": "i2"}
+{"op": "var", "name": "in SSA form", "value": "if i2 < 4"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "active"}
+{"op": "grid.text", "id": "code", "r": 3, "c": 1, "text": "s2"}
+{"op": "grid.text", "id": "code", "r": 3, "c": 2, "text": "i2"}
+{"op": "grid.text", "id": "code", "r": 3, "c": 0, "text": "s3"}
+{"op": "var", "name": "in SSA form", "value": "s3 = s2 + i2"}
+{"op": "grid.text", "id": "code", "r": 4, "c": 1, "text": "i2"}
+{"op": "grid.text", "id": "code", "r": 4, "c": 0, "text": "i3"}
+{"op": "var", "name": "in SSA form", "value": "i3 = i2 + 1"}
+{"op": "graph.inspect", "id": "cfg", "u": 2, "v": 1}
+{"op": "grid.text", "id": "code", "r": 6, "c": 2, "text": "i3"}
+{"op": "grid.text", "id": "code", "r": 7, "c": 2, "text": "s3"}
+{"op": "graph.node", "id": "cfg", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "active"}
+{"op": "grid.text", "id": "code", "r": 5, "c": 1, "text": "s2"}
+{"op": "var", "name": "in SSA form", "value": "return s2"}
+{"op": "graph.node", "id": "cfg", "node": 3, "state": "visited"}
+{"op": "graph.node", "id": "cfg", "node": 1, "state": "visited"}
+{"op": "graph.node", "id": "cfg", "node": 0, "state": "visited"}
+{"op": "var", "name": "in SSA form", "value": null}
+{"op": "note", "text": "2 phi functions placed: every name is now assigned exactly once"}

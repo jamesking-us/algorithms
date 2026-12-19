@@ -1,0 +1,60 @@
+{"trace": 1, "topic": "developer-tools/symbolic-execution", "input": "nested-conditions"}
+{"op": "legend", "state": "done", "name": "Ends normally"}
+{"op": "legend", "state": "target", "name": "Reaches fail()"}
+{"op": "legend", "state": "rejected", "name": "No input takes this path"}
+{"op": "legend", "state": "frontier", "name": "Cut off: loop limit reached"}
+{"op": "grid.new", "id": "code", "rows": 6, "cols": 1, "walls": [], "values": null, "row_labels": ["f(x, y):", "z = x + y", "if x > 90:", "· if y == 7:", "· · if z < 100:", "· · · fail()"], "col_labels": ["runs"]}
+{"op": "nodes.new", "id": "paths", "layout": "tree"}
+{"op": "seq.new", "id": "path condition", "kind": "stack", "of": null}
+{"op": "nodes.add", "id": "paths", "node": 0, "value": 0, "label": "start"}
+{"op": "grid.set", "id": "code", "r": 1, "c": 0, "value": 1}
+{"op": "var", "name": "z", "value": "x + y"}
+{"op": "grid.set", "id": "code", "r": 2, "c": 0, "value": 1}
+{"op": "nodes.add", "id": "paths", "node": 1, "value": 0, "label": "x>90"}
+{"op": "nodes.link", "id": "paths", "node": 0, "field": "0", "to": 1}
+{"op": "seq.push_back", "id": "path condition", "value": "x > 90"}
+{"op": "var", "name": "solver calls", "value": 1}
+{"op": "grid.set", "id": "code", "r": 3, "c": 0, "value": 1}
+{"op": "nodes.add", "id": "paths", "node": 2, "value": 0, "label": "y==7"}
+{"op": "nodes.link", "id": "paths", "node": 1, "field": "0", "to": 2}
+{"op": "seq.push_back", "id": "path condition", "value": "y == 7"}
+{"op": "var", "name": "solver calls", "value": 2}
+{"op": "grid.set", "id": "code", "r": 4, "c": 0, "value": 1}
+{"op": "nodes.add", "id": "paths", "node": 3, "value": 0, "label": "z<100"}
+{"op": "nodes.link", "id": "paths", "node": 2, "field": "0", "to": 3}
+{"op": "seq.push_back", "id": "path condition", "value": "x + y < 100"}
+{"op": "var", "name": "solver calls", "value": 3}
+{"op": "grid.set", "id": "code", "r": 5, "c": 0, "value": 1}
+{"op": "var", "name": "solver calls", "value": 4}
+{"op": "var", "name": "paths", "value": 1}
+{"op": "nodes.note", "id": "paths", "node": 3, "text": "BUG"}
+{"op": "nodes.mark", "id": "paths", "node": 3, "state": "target"}
+{"op": "note", "text": "fail() is reached. Solving the path condition gives x = 91, y = 7; 2 of the 10000 possible inputs take this path"}
+{"op": "seq.pop_back", "id": "path condition"}
+{"op": "nodes.add", "id": "paths", "node": 4, "value": 0, "label": "z>=100"}
+{"op": "nodes.link", "id": "paths", "node": 2, "field": "1", "to": 4}
+{"op": "seq.push_back", "id": "path condition", "value": "x + y >= 100"}
+{"op": "var", "name": "solver calls", "value": 5}
+{"op": "var", "name": "paths", "value": 2}
+{"op": "nodes.note", "id": "paths", "node": 4, "text": "ok"}
+{"op": "nodes.mark", "id": "paths", "node": 4, "state": "done"}
+{"op": "seq.pop_back", "id": "path condition"}
+{"op": "seq.pop_back", "id": "path condition"}
+{"op": "nodes.add", "id": "paths", "node": 5, "value": 0, "label": "y!=7"}
+{"op": "nodes.link", "id": "paths", "node": 1, "field": "1", "to": 5}
+{"op": "seq.push_back", "id": "path condition", "value": "y != 7"}
+{"op": "var", "name": "solver calls", "value": 6}
+{"op": "var", "name": "paths", "value": 3}
+{"op": "nodes.note", "id": "paths", "node": 5, "text": "ok"}
+{"op": "nodes.mark", "id": "paths", "node": 5, "state": "done"}
+{"op": "seq.pop_back", "id": "path condition"}
+{"op": "seq.pop_back", "id": "path condition"}
+{"op": "nodes.add", "id": "paths", "node": 6, "value": 0, "label": "x<=90"}
+{"op": "nodes.link", "id": "paths", "node": 0, "field": "1", "to": 6}
+{"op": "seq.push_back", "id": "path condition", "value": "x <= 90"}
+{"op": "var", "name": "solver calls", "value": 7}
+{"op": "var", "name": "paths", "value": 4}
+{"op": "nodes.note", "id": "paths", "node": 6, "text": "ok"}
+{"op": "nodes.mark", "id": "paths", "node": 6, "state": "done"}
+{"op": "seq.pop_back", "id": "path condition"}
+{"op": "note", "text": "4 paths explored with 7 solver calls; 1 reach fail()"}
