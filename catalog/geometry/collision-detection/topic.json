@@ -1,0 +1,33 @@
+{
+  "id": "geometry/collision-detection",
+  "title": "Collision detection: SAT and GJK",
+  "module": "K",
+  "tier": 3,
+  "summary": "Decide whether two convex polygons collide: bounding boxes first, then the separating axis theorem (a gap on some edge normal, or the smallest push-out) and GJK on the Minkowski difference.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(n + m) per axis, O(n + m) axes",
+    "worst": "O((n + m)²) for SAT",
+    "space": "O(n + m)"
+  },
+  "inputs": [
+    {
+      "id": "overlapping",
+      "title": "Overlapping: every axis overlaps, and the smallest overlap pushes B out"
+    },
+    {
+      "id": "boxes-overlap",
+      "title": "The boxes overlap but the triangles do not"
+    },
+    {
+      "id": "touching",
+      "title": "Two squares sharing part of an edge"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/collision_detection.py",
+    "cpp": "impl/cpp/topics/geometry/collision_detection.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/CollisionDetection.cs",
+    "java": "impl/java/src/main/java/topics/geometry/CollisionDetection.java"
+  }
+}

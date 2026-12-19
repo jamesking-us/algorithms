@@ -1,0 +1,47 @@
+{"trace": 1, "topic": "geometry/collision-detection", "input": "boxes-overlap"}
+{"op": "legend", "state": "frontier", "name": "A"}
+{"op": "legend", "state": "tree", "name": "B"}
+{"op": "legend", "state": "active", "name": "Simplex"}
+{"op": "legend", "state": "path", "name": "Push-out"}
+{"op": "plane.new", "id": "shapes", "x_min": -7.0, "x_max": 5.0, "y_min": -7.0, "y_max": 5.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "shapes", "name": "A", "points": [[-5.0, -4.0], [1.0, -4.0], [-5.0, 2.0]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.path", "id": "shapes", "name": "B", "points": [[2.0, 0.0], [2.0, 3.0], [-1.0, 3.0]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.path", "id": "shapes", "name": "box A", "points": [[-5.0, -4.0], [1.0, -4.0], [1.0, 2.0], [-5.0, 2.0]], "closed": true, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "box B", "points": [[-1.0, 0.0], [2.0, 0.0], [2.0, 3.0], [-1.0, 3.0]], "closed": true, "state": "tree"}
+{"op": "note", "text": "The bounding boxes overlap, so look closer"}
+{"op": "grid.new", "id": "axes", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["A from", "A to", "B from", "B to", "overlap"]}
+{"op": "grid.add_row", "id": "axes", "label": "A1"}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 0, "value": -2.0}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 1, "value": 4.0}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 2, "value": -3.0}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 3, "value": 0.0}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-0.0, 12.0], [0.0, -12.0]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-0.0, 2.0], [0.0, -4.0]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[-0.0, 3.0], [0.0, -0.0]], "closed": false, "state": "tree"}
+{"op": "grid.set", "id": "axes", "r": 0, "c": 4, "value": 2.0}
+{"op": "grid.mark", "id": "axes", "r": 0, "c": 4, "state": "path"}
+{"op": "grid.add_row", "id": "axes", "label": "A2"}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 0, "value": -6.363961030678927}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 1, "value": -2.1213203435596424}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 2, "value": 1.414213562373095}
+{"op": "grid.set", "id": "axes", "r": 1, "c": 3, "value": 3.5355339059327373}
+{"op": "plane.path", "id": "shapes", "name": "axis", "points": [[-8.48528137423857, -8.48528137423857], [8.48528137423857, 8.48528137423857]], "closed": false, "state": null}
+{"op": "plane.path", "id": "shapes", "name": "A on axis", "points": [[-4.5, -4.5], [-1.5, -1.5]], "closed": false, "state": "frontier"}
+{"op": "plane.path", "id": "shapes", "name": "B on axis", "points": [[1.0, 1.0], [2.5, 2.5]], "closed": false, "state": "tree"}
+{"op": "grid.text", "id": "axes", "r": 1, "c": 4, "text": "gap"}
+{"op": "grid.mark", "id": "axes", "r": 1, "c": 4, "state": "rejected"}
+{"op": "note", "text": "Axis A2 shows a gap: a line along edge A2 separates the shapes"}
+{"op": "plane.new", "id": "A - B", "x_min": -9.0, "x_max": 4.0, "y_min": -9.0, "y_max": 4.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "A - B", "name": "A - B", "points": [[-7.0, -7.0], [2.0, -7.0], [-7.0, 2.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "A - B", "point": 0, "x": 0.0, "y": 0.0, "label": "origin", "shape": "diamond"}
+{"op": "plane.mark", "id": "A - B", "points": [0], "state": "target"}
+{"op": "note", "text": "GJK: does A - B contain the origin?"}
+{"op": "plane.path", "id": "A - B", "name": "simplex", "points": [[2.0, -7.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "A - B", "name": "direction", "points": [[2.0, -7.0], [1.0, -3.5]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "support", "value": "(-7, 2)"}
+{"op": "plane.path", "id": "A - B", "name": "simplex", "points": [[2.0, -7.0], [-7.0, 2.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "A - B", "name": "direction", "points": [[-7.0, 2.0], [-2.5, 6.5]], "closed": false, "state": "frontier"}
+{"op": "var", "name": "support", "value": "(-1, -4)"}
+{"op": "plane.path", "id": "A - B", "name": "direction", "points": [], "closed": false, "state": null}
+{"op": "note", "text": "The furthest point of A - B in that direction stops short of the origin: the shapes are apart"}
+{"op": "var", "name": "GJK", "value": "apart"}

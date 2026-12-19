@@ -1,0 +1,37 @@
+{
+  "id": "geometry/edge-detection",
+  "title": "Edge detection and the Hough transform",
+  "module": "K",
+  "tier": 3,
+  "summary": "Find the edges of a small image with Canny (blur, Sobel gradient, non-maximum suppression, two thresholds and hysteresis), then the straight lines through them with a Hough transform.",
+  "complexity": {
+    "best": "O(w·h + e·a)",
+    "average": "O(w·h + e·a)",
+    "worst": "O(w·h + e·a)",
+    "space": "O(w·h + a·r)"
+  },
+  "inputs": [
+    {
+      "id": "square",
+      "title": "A bright square: four edges, four lines"
+    },
+    {
+      "id": "fading-square",
+      "title": "A square that fades into its background: hysteresis keeps the faint side"
+    },
+    {
+      "id": "noisy-square",
+      "title": "A noisy square: weak specks with no strong neighbour are dropped"
+    },
+    {
+      "id": "triangle",
+      "title": "A triangle: lines at 45, 90 and 135 degrees"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/edge_detection.py",
+    "cpp": "impl/cpp/topics/geometry/edge_detection.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/EdgeDetection.cs",
+    "java": "impl/java/src/main/java/topics/geometry/EdgeDetection.java"
+  }
+}

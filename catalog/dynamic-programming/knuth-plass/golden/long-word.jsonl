@@ -1,0 +1,183 @@
+{"trace": 1, "topic": "dynamic-programming/knuth-plass", "input": "long-word"}
+{"op": "legend", "state": "rejected", "name": "Room left over"}
+{"op": "legend", "state": "target", "name": "Right margin"}
+{"op": "array.new", "id": "words", "values": [2, 5, 4, 2, 3, 16, 2, 3, 3, 2, 2], "labels": ["my", "uncle", "said", "it", "was", "incomprehensible", "to", "him", "and", "to", "us"]}
+{"op": "var", "name": "width", "value": 16}
+{"op": "note", "text": "First fit: put each word on the current line if it fits there"}
+{"op": "array.get", "id": "words", "i": 0}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 0}
+{"op": "array.get", "id": "words", "i": 1}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 1}
+{"op": "array.get", "id": "words", "i": 2}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 2}
+{"op": "array.get", "id": "words", "i": 3}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 3}
+{"op": "array.get", "id": "words", "i": 4}
+{"op": "array.range", "id": "words", "name": "line", "lo": 4, "hi": 4}
+{"op": "array.get", "id": "words", "i": 5}
+{"op": "array.range", "id": "words", "name": "line", "lo": 5, "hi": 5}
+{"op": "array.get", "id": "words", "i": 6}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 6}
+{"op": "array.get", "id": "words", "i": 7}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 7}
+{"op": "array.get", "id": "words", "i": 8}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 8}
+{"op": "array.get", "id": "words", "i": 9}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 9}
+{"op": "array.get", "id": "words", "i": 10}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 10}
+{"op": "array.range", "id": "words", "name": "line", "lo": 1, "hi": 0}
+{"op": "var", "name": "first fit badness", "value": 169}
+{"op": "plane.new", "id": "first fit", "x_min": -1.0, "x_max": 17.0, "y_min": -4.0, "y_max": 1.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "first fit", "name": "margin", "points": [[16, 0.6], [16, -3.6]], "closed": false, "state": "target"}
+{"op": "plane.path", "id": "first fit", "name": "word 1", "points": [[0, -0.3], [2, -0.3], [2, 0.3], [0, 0.3]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 0, "x": 1.0, "y": 0, "label": "my", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 2", "points": [[3, -0.3], [8, -0.3], [8, 0.3], [3, 0.3]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 1, "x": 5.5, "y": 0, "label": "uncle", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 3", "points": [[9, -0.3], [13, -0.3], [13, 0.3], [9, 0.3]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 2, "x": 11.0, "y": 0, "label": "said", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 4", "points": [[14, -0.3], [16, -0.3], [16, 0.3], [14, 0.3]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 3, "x": 15.0, "y": 0, "label": "it", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 5", "points": [[0, -1.3], [3, -1.3], [3, -0.7], [0, -0.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 4, "x": 1.5, "y": -1, "label": "was", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "room 2", "points": [[3, -1.3], [16, -1.3], [16, -0.7], [3, -0.7]], "closed": true, "state": "rejected", "fill": true}
+{"op": "plane.path", "id": "first fit", "name": "word 6", "points": [[0, -2.3], [16, -2.3], [16, -1.7], [0, -1.7]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 5, "x": 8.0, "y": -2, "label": "incomprehensible", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 7", "points": [[0, -3.3], [2, -3.3], [2, -2.7], [0, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 6, "x": 1.0, "y": -3, "label": "to", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 8", "points": [[3, -3.3], [6, -3.3], [6, -2.7], [3, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 7, "x": 4.5, "y": -3, "label": "him", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 9", "points": [[7, -3.3], [10, -3.3], [10, -2.7], [7, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 8, "x": 8.5, "y": -3, "label": "and", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 10", "points": [[11, -3.3], [13, -3.3], [13, -2.7], [11, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 9, "x": 12.0, "y": -3, "label": "to", "shape": "dot"}
+{"op": "plane.path", "id": "first fit", "name": "word 11", "points": [[14, -3.3], [16, -3.3], [16, -2.7], [14, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "first fit", "point": 10, "x": 15.0, "y": -3, "label": "us", "shape": "dot"}
+{"op": "note", "text": "Least badness: best[j] is the least total badness of the paragraph up to a line ending after word j"}
+{"op": "grid.new", "id": "best", "rows": 2, "cols": 12, "walls": [], "values": null, "row_labels": ["badness", "line starts"], "col_labels": ["start", "my", "uncle", "said", "it", "was", "incomprehensible", "to", "him", "and", "to", "us"]}
+{"op": "grid.set", "id": "best", "r": 0, "c": 0, "value": 0}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 0}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 0}
+{"op": "grid.get", "id": "best", "r": 0, "c": 0}
+{"op": "grid.set", "id": "best", "r": 0, "c": 1, "value": 196}
+{"op": "grid.text", "id": "best", "r": 1, "c": 1, "text": "my"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 1}
+{"op": "array.range", "id": "words", "name": "line", "lo": 1, "hi": 1}
+{"op": "grid.get", "id": "best", "r": 0, "c": 1}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 1}
+{"op": "grid.get", "id": "best", "r": 0, "c": 0}
+{"op": "grid.set", "id": "best", "r": 0, "c": 2, "value": 64}
+{"op": "grid.text", "id": "best", "r": 1, "c": 2, "text": "my"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 2}
+{"op": "array.range", "id": "words", "name": "line", "lo": 2, "hi": 2}
+{"op": "grid.get", "id": "best", "r": 0, "c": 2}
+{"op": "array.range", "id": "words", "name": "line", "lo": 1, "hi": 2}
+{"op": "grid.get", "id": "best", "r": 0, "c": 1}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 2}
+{"op": "grid.get", "id": "best", "r": 0, "c": 0}
+{"op": "grid.set", "id": "best", "r": 0, "c": 3, "value": 9}
+{"op": "grid.text", "id": "best", "r": 1, "c": 3, "text": "my"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 3}
+{"op": "array.range", "id": "words", "name": "line", "lo": 3, "hi": 3}
+{"op": "grid.get", "id": "best", "r": 0, "c": 3}
+{"op": "array.range", "id": "words", "name": "line", "lo": 2, "hi": 3}
+{"op": "grid.get", "id": "best", "r": 0, "c": 2}
+{"op": "array.range", "id": "words", "name": "line", "lo": 1, "hi": 3}
+{"op": "grid.get", "id": "best", "r": 0, "c": 1}
+{"op": "array.range", "id": "words", "name": "line", "lo": 0, "hi": 3}
+{"op": "grid.get", "id": "best", "r": 0, "c": 0}
+{"op": "grid.set", "id": "best", "r": 0, "c": 4, "value": 0}
+{"op": "grid.text", "id": "best", "r": 1, "c": 4, "text": "my"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 4}
+{"op": "array.range", "id": "words", "name": "line", "lo": 4, "hi": 4}
+{"op": "grid.get", "id": "best", "r": 0, "c": 4}
+{"op": "array.range", "id": "words", "name": "line", "lo": 3, "hi": 4}
+{"op": "grid.get", "id": "best", "r": 0, "c": 3}
+{"op": "array.range", "id": "words", "name": "line", "lo": 2, "hi": 4}
+{"op": "grid.get", "id": "best", "r": 0, "c": 2}
+{"op": "grid.set", "id": "best", "r": 0, "c": 5, "value": 89}
+{"op": "grid.text", "id": "best", "r": 1, "c": 5, "text": "said"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 5}
+{"op": "array.range", "id": "words", "name": "line", "lo": 5, "hi": 5}
+{"op": "grid.get", "id": "best", "r": 0, "c": 5}
+{"op": "grid.set", "id": "best", "r": 0, "c": 6, "value": 89}
+{"op": "grid.text", "id": "best", "r": 1, "c": 6, "text": "incomprehensible"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 6}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 6}
+{"op": "grid.get", "id": "best", "r": 0, "c": 6}
+{"op": "grid.set", "id": "best", "r": 0, "c": 7, "value": 285}
+{"op": "grid.text", "id": "best", "r": 1, "c": 7, "text": "to"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 7}
+{"op": "array.range", "id": "words", "name": "line", "lo": 7, "hi": 7}
+{"op": "grid.get", "id": "best", "r": 0, "c": 7}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 7}
+{"op": "grid.get", "id": "best", "r": 0, "c": 6}
+{"op": "grid.set", "id": "best", "r": 0, "c": 8, "value": 189}
+{"op": "grid.text", "id": "best", "r": 1, "c": 8, "text": "to"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 8}
+{"op": "array.range", "id": "words", "name": "line", "lo": 8, "hi": 8}
+{"op": "grid.get", "id": "best", "r": 0, "c": 8}
+{"op": "array.range", "id": "words", "name": "line", "lo": 7, "hi": 8}
+{"op": "grid.get", "id": "best", "r": 0, "c": 7}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 8}
+{"op": "grid.get", "id": "best", "r": 0, "c": 6}
+{"op": "grid.set", "id": "best", "r": 0, "c": 9, "value": 125}
+{"op": "grid.text", "id": "best", "r": 1, "c": 9, "text": "to"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 9}
+{"op": "array.range", "id": "words", "name": "line", "lo": 9, "hi": 9}
+{"op": "grid.get", "id": "best", "r": 0, "c": 9}
+{"op": "array.range", "id": "words", "name": "line", "lo": 8, "hi": 9}
+{"op": "grid.get", "id": "best", "r": 0, "c": 8}
+{"op": "array.range", "id": "words", "name": "line", "lo": 7, "hi": 9}
+{"op": "grid.get", "id": "best", "r": 0, "c": 7}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 9}
+{"op": "grid.get", "id": "best", "r": 0, "c": 6}
+{"op": "grid.set", "id": "best", "r": 0, "c": 10, "value": 98}
+{"op": "grid.text", "id": "best", "r": 1, "c": 10, "text": "to"}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": 10}
+{"op": "array.range", "id": "words", "name": "line", "lo": 10, "hi": 10}
+{"op": "grid.get", "id": "best", "r": 0, "c": 10}
+{"op": "array.range", "id": "words", "name": "line", "lo": 9, "hi": 10}
+{"op": "grid.get", "id": "best", "r": 0, "c": 9}
+{"op": "array.range", "id": "words", "name": "line", "lo": 8, "hi": 10}
+{"op": "grid.get", "id": "best", "r": 0, "c": 8}
+{"op": "array.range", "id": "words", "name": "line", "lo": 7, "hi": 10}
+{"op": "grid.get", "id": "best", "r": 0, "c": 7}
+{"op": "array.range", "id": "words", "name": "line", "lo": 6, "hi": 10}
+{"op": "grid.get", "id": "best", "r": 0, "c": 6}
+{"op": "grid.set", "id": "best", "r": 0, "c": 11, "value": 89}
+{"op": "grid.text", "id": "best", "r": 1, "c": 11, "text": "to"}
+{"op": "array.range", "id": "words", "name": "line", "lo": 1, "hi": 0}
+{"op": "array.pointer", "id": "words", "name": "line ends", "i": -1}
+{"op": "grid.mark", "id": "best", "r": 0, "c": 11, "state": "path"}
+{"op": "grid.mark", "id": "best", "r": 0, "c": 6, "state": "path"}
+{"op": "grid.mark", "id": "best", "r": 0, "c": 5, "state": "path"}
+{"op": "grid.mark", "id": "best", "r": 0, "c": 2, "state": "path"}
+{"op": "grid.mark", "id": "best", "r": 0, "c": 0, "state": "path"}
+{"op": "var", "name": "least badness", "value": 89}
+{"op": "plane.new", "id": "least badness", "x_min": -1.0, "x_max": 17.0, "y_min": -4.0, "y_max": 1.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "least badness", "name": "margin", "points": [[16, 0.6], [16, -3.6]], "closed": false, "state": "target"}
+{"op": "plane.path", "id": "least badness", "name": "word 1", "points": [[0, -0.3], [2, -0.3], [2, 0.3], [0, 0.3]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 0, "x": 1.0, "y": 0, "label": "my", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 2", "points": [[3, -0.3], [8, -0.3], [8, 0.3], [3, 0.3]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 1, "x": 5.5, "y": 0, "label": "uncle", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "room 1", "points": [[8, -0.3], [16, -0.3], [16, 0.3], [8, 0.3]], "closed": true, "state": "rejected", "fill": true}
+{"op": "plane.path", "id": "least badness", "name": "word 3", "points": [[0, -1.3], [4, -1.3], [4, -0.7], [0, -0.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 2, "x": 2.0, "y": -1, "label": "said", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 4", "points": [[5, -1.3], [7, -1.3], [7, -0.7], [5, -0.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 3, "x": 6.0, "y": -1, "label": "it", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 5", "points": [[8, -1.3], [11, -1.3], [11, -0.7], [8, -0.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 4, "x": 9.5, "y": -1, "label": "was", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "room 2", "points": [[11, -1.3], [16, -1.3], [16, -0.7], [11, -0.7]], "closed": true, "state": "rejected", "fill": true}
+{"op": "plane.path", "id": "least badness", "name": "word 6", "points": [[0, -2.3], [16, -2.3], [16, -1.7], [0, -1.7]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 5, "x": 8.0, "y": -2, "label": "incomprehensible", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 7", "points": [[0, -3.3], [2, -3.3], [2, -2.7], [0, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 6, "x": 1.0, "y": -3, "label": "to", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 8", "points": [[3, -3.3], [6, -3.3], [6, -2.7], [3, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 7, "x": 4.5, "y": -3, "label": "him", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 9", "points": [[7, -3.3], [10, -3.3], [10, -2.7], [7, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 8, "x": 8.5, "y": -3, "label": "and", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 10", "points": [[11, -3.3], [13, -3.3], [13, -2.7], [11, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 9, "x": 12.0, "y": -3, "label": "to", "shape": "dot"}
+{"op": "plane.path", "id": "least badness", "name": "word 11", "points": [[14, -3.3], [16, -3.3], [16, -2.7], [14, -2.7]], "closed": true, "state": "tree", "fill": true}
+{"op": "plane.add", "id": "least badness", "point": 10, "x": 15.0, "y": -3, "label": "us", "shape": "dot"}

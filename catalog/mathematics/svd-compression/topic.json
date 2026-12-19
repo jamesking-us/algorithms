@@ -1,0 +1,37 @@
+{
+  "id": "mathematics/svd-compression",
+  "title": "Singular value decomposition",
+  "module": "J",
+  "tier": 3,
+  "summary": "Split a small grey image into rank-one layers, strongest first, by power iteration and deflation, and keep only the first few: a smooth picture survives with a few layers, noise does not.",
+  "complexity": {
+    "best": "O(k·i·m·n)",
+    "average": "O(k·i·m·n)",
+    "worst": "O(k·i·m·n)",
+    "space": "O(m·n)"
+  },
+  "inputs": [
+    {
+      "id": "smooth-hill",
+      "title": "A smooth hill: one layer holds almost all of it"
+    },
+    {
+      "id": "house",
+      "title": "A drawing of a house: seven layers rebuild it exactly"
+    },
+    {
+      "id": "plus-sign",
+      "title": "A plus sign: two layers, and nothing is left"
+    },
+    {
+      "id": "noise",
+      "title": "Random noise: every layer matters, and storage outgrows the image"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/svd_compression.py",
+    "cpp": "impl/cpp/topics/mathematics/svd_compression.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/SvdCompression.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/SvdCompression.java"
+  }
+}

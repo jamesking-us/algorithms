@@ -1,0 +1,33 @@
+{
+  "id": "graphs/flow-field-pathfinding",
+  "title": "Crowd pathfinding: flow fields and funnels",
+  "module": "F",
+  "tier": 2,
+  "summary": "Search once from the goal to give every grid cell its distance, point each cell at its nearest neighbour, and let many agents follow the arrows; then pull one agent's path tight with the funnel algorithm.",
+  "complexity": {
+    "best": "O(cells)",
+    "average": "O(cells + agents·steps)",
+    "worst": "O(cells + agents·steps)",
+    "space": "O(cells)"
+  },
+  "inputs": [
+    {
+      "id": "crowd",
+      "title": "Six agents behind a wall: one search serves them all"
+    },
+    {
+      "id": "one-agent",
+      "title": "One agent: a single A* search is cheaper"
+    },
+    {
+      "id": "winding",
+      "title": "A winding corridor: the funnel finds the corners"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/flow_field_pathfinding.py",
+    "cpp": "impl/cpp/topics/graphs/flow_field_pathfinding.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/FlowFieldPathfinding.cs",
+    "java": "impl/java/src/main/java/topics/graphs/FlowFieldPathfinding.java"
+  }
+}
