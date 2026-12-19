@@ -1,0 +1,37 @@
+{
+  "id": "game-search/htn-planning",
+  "title": "Hierarchical task network planning",
+  "module": "M",
+  "tier": 3,
+  "summary": "Plan a trip by decomposing the task travel(home, office) with methods (by taxi, on foot, by train) into subtasks until only actions remain, backtracking to the next method when a later step fails, and compare the tasks expanded with a breadth-first search over the bare actions.",
+  "complexity": {
+    "best": "O(d) tasks when the first method of each task works",
+    "average": "O(m^d) for m methods and decomposition depth d",
+    "worst": "O(m^d)",
+    "space": "O(d) agenda and tree path"
+  },
+  "inputs": [
+    {
+      "id": "backtrack",
+      "title": "12 in cash: the taxi leaves too little for the ticket, so the planner backs up and walks"
+    },
+    {
+      "id": "bigger-town",
+      "title": "A ten-place town: the methods find the plan in 7 tasks where a flat search expands 105 states"
+    },
+    {
+      "id": "backtrack-across-the-trip",
+      "title": "The last leg fails, and the planner backs up to the first leg of the trip"
+    },
+    {
+      "id": "no-plan",
+      "title": "6 in cash: every method fails and the search ends with no plan"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/htn_planning.py",
+    "cpp": "impl/cpp/topics/game_search/htn_planning.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/HtnPlanning.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/HtnPlanning.java"
+  }
+}

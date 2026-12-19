@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/log-template-mining",
+  "title": "Log template mining",
+  "module": "S",
+  "tier": 2,
+  "summary": "Turn raw log lines into templates the way Drain does: route each line down a fixed-depth tree by its length and first token, compare it with the few templates in that leaf, and either merge it, turning the positions that differ into <*>, or start a new template.",
+  "complexity": {
+    "best": "O(n) per line of n tokens when its leaf is empty",
+    "average": "O(c · n) per line for c templates in the leaf",
+    "worst": "O(T · n) per line when every template lands in one leaf",
+    "space": "O(T · n) for T templates"
+  },
+  "inputs": [
+    {
+      "id": "threshold-60",
+      "title": "A threshold of 60%: one template per kind of event, logged in and logged out kept apart"
+    },
+    {
+      "id": "threshold-too-low",
+      "title": "A threshold of 40%: logged in and logged out merge into one template"
+    },
+    {
+      "id": "threshold-too-high",
+      "title": "A threshold of 85%: no two lines merge, so every line is its own template"
+    },
+    {
+      "id": "lengths-split",
+      "title": "A name with a space gives the same event a different length and a second template"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/log_template_mining.py",
+    "cpp": "impl/cpp/topics/developer_tools/log_template_mining.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/LogTemplateMining.cs",
+    "java": "impl/java/src/main/java/topics/developertools/LogTemplateMining.java"
+  }
+}

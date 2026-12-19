@@ -1,0 +1,88 @@
+{"trace": 1, "topic": "systems/quorum-replication", "input": "sloppy-quorum"}
+{"op": "legend", "state": "done", "name": "Up to date"}
+{"op": "legend", "state": "rejected", "name": "Stale"}
+{"op": "legend", "state": "frontier", "name": "Holds a hint"}
+{"op": "legend", "state": "pivot", "name": "Down"}
+{"op": "graph.new", "id": "ring", "directed": false, "nodes": [{"label": "A", "x": 0.5, "y": 0.08}, {"label": "B", "x": 0.9, "y": 0.37}, {"label": "C", "x": 0.75, "y": 0.84}, {"label": "D", "x": 0.25, "y": 0.84}, {"label": "E", "x": 0.1, "y": 0.37}, {"label": "client", "x": 0.5, "y": 0.48}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 0, 1], [5, 0, 1], [5, 1, 1], [5, 2, 1], [5, 3, 1], [5, 4, 1]]}
+{"op": "grid.new", "id": "replicas", "rows": 5, "cols": 3, "walls": [], "values": null, "row_labels": ["A", "B", "C", "D", "E"], "col_labels": ["version", "value", "hint for"]}
+{"op": "var", "name": "N", "value": 3}
+{"op": "var", "name": "R", "value": 2}
+{"op": "var", "name": "W", "value": 2}
+{"op": "grid.set", "id": "replicas", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "replicas", "r": 0, "c": 1, "value": 5}
+{"op": "grid.set", "id": "replicas", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "replicas", "r": 1, "c": 1, "value": 5}
+{"op": "grid.set", "id": "replicas", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "replicas", "r": 2, "c": 1, "value": 5}
+{"op": "graph.node", "id": "ring", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "ring", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "ring", "node": 2, "state": "done"}
+{"op": "var", "name": "operation", "value": "B goes down"}
+{"op": "graph.node", "id": "ring", "node": 1, "state": "pivot"}
+{"op": "var", "name": "operation", "value": "write 7 as version 2"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 0, "text": "put #2"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 2, "text": "put #2"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 3, "text": "put #2"}
+{"op": "note", "text": "B is down: D takes its copy, with a hint that it belongs to B"}
+{"op": "graph.inspect", "id": "ring", "u": 5, "v": 0}
+{"op": "grid.set", "id": "replicas", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "replicas", "r": 0, "c": 1, "value": 7}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 0, "text": "ack"}
+{"op": "graph.inspect", "id": "ring", "u": 5, "v": 3}
+{"op": "grid.set", "id": "replicas", "r": 3, "c": 0, "value": 2}
+{"op": "grid.set", "id": "replicas", "r": 3, "c": 1, "value": 7}
+{"op": "grid.text", "id": "replicas", "r": 3, "c": 2, "text": "B"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 3, "text": "ack"}
+{"op": "var", "name": "acknowledged", "value": 2}
+{"op": "note", "text": "W = 2 acknowledged: the client is told the write succeeded"}
+{"op": "graph.inspect", "id": "ring", "u": 5, "v": 2}
+{"op": "grid.set", "id": "replicas", "r": 2, "c": 0, "value": 2}
+{"op": "grid.set", "id": "replicas", "r": 2, "c": 1, "value": 7}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 2, "text": "ack"}
+{"op": "graph.node", "id": "ring", "node": 3, "state": "frontier"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 0, "text": null}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 2, "text": null}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 3, "text": null}
+{"op": "var", "name": "operation", "value": "read"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 0, "text": "get"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 2, "text": "get"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 3, "text": "get"}
+{"op": "graph.inspect", "id": "ring", "u": 3, "v": 5}
+{"op": "grid.get", "id": "replicas", "r": 3, "c": 0}
+{"op": "grid.get", "id": "replicas", "r": 3, "c": 1}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 3, "text": "#2 = 7"}
+{"op": "graph.inspect", "id": "ring", "u": 2, "v": 5}
+{"op": "grid.get", "id": "replicas", "r": 2, "c": 0}
+{"op": "grid.get", "id": "replicas", "r": 2, "c": 1}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 2, "text": "#2 = 7"}
+{"op": "var", "name": "read", "value": 7}
+{"op": "note", "text": "Replies from R = 2: the newest is version 2, so the read returns 7"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 0, "text": null}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 2, "text": null}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 3, "text": null}
+{"op": "var", "name": "operation", "value": "B comes back"}
+{"op": "graph.add_edge", "id": "ring", "u": 3, "v": 1, "weight": 1}
+{"op": "graph.label", "id": "ring", "u": 3, "v": 1, "text": "handoff #2"}
+{"op": "grid.set", "id": "replicas", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "replicas", "r": 1, "c": 1, "value": 7}
+{"op": "note", "text": "Hinted handoff: D gives B the copy it kept for it, then deletes its own"}
+{"op": "grid.set", "id": "replicas", "r": 3, "c": 0, "value": null}
+{"op": "grid.set", "id": "replicas", "r": 3, "c": 1, "value": null}
+{"op": "grid.set", "id": "replicas", "r": 3, "c": 2, "value": null}
+{"op": "graph.remove_edge", "id": "ring", "u": 3, "v": 1}
+{"op": "graph.node", "id": "ring", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "ring", "node": 3, "state": "idle"}
+{"op": "var", "name": "operation", "value": "read"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 0, "text": "get"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 1, "text": "get"}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 2, "text": "get"}
+{"op": "graph.inspect", "id": "ring", "u": 1, "v": 5}
+{"op": "grid.get", "id": "replicas", "r": 1, "c": 0}
+{"op": "grid.get", "id": "replicas", "r": 1, "c": 1}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 1, "text": "#2 = 7"}
+{"op": "graph.inspect", "id": "ring", "u": 0, "v": 5}
+{"op": "grid.get", "id": "replicas", "r": 0, "c": 0}
+{"op": "grid.get", "id": "replicas", "r": 0, "c": 1}
+{"op": "graph.label", "id": "ring", "u": 5, "v": 0, "text": "#2 = 7"}
+{"op": "var", "name": "read", "value": 7}
+{"op": "note", "text": "Replies from R = 2: the newest is version 2, so the read returns 7"}

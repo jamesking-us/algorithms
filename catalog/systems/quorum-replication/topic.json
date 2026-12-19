@@ -1,0 +1,37 @@
+{
+  "id": "systems/quorum-replication",
+  "title": "Quorum replication",
+  "module": "O",
+  "tier": 3,
+  "summary": "Keep a key on N replicas, acknowledge a write once W have stored it and answer a read once R have replied: with R + W > N every read meets the latest acknowledged write, read repair fixes the stale replicas it meets, and a sloppy quorum with hinted handoff keeps writes going while a replica is down.",
+  "complexity": {
+    "best": "N messages per request",
+    "average": "N messages, wait for the fastest W or R",
+    "worst": "a request fails when fewer than W or R reply",
+    "space": "N copies of each key"
+  },
+  "inputs": [
+    {
+      "id": "overlapping-quorums",
+      "title": "N = 3, R = 2, W = 2: each write misses one replica, yet every read meets the new version and repairs the stale one"
+    },
+    {
+      "id": "stale-read",
+      "title": "R = 1, W = 1: the one reply the read waits for comes from a stale replica"
+    },
+    {
+      "id": "sloppy-quorum",
+      "title": "B is down: D keeps B's copy with a hint, serves it to a read, and hands it back when B returns"
+    },
+    {
+      "id": "failed-write-visible",
+      "title": "W = 3 and one put is lost: the write is reported failed, but a read still returns it"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/quorum_replication.py",
+    "cpp": "impl/cpp/topics/systems/quorum_replication.cpp",
+    "csharp": "impl/csharp/Topics/Systems/QuorumReplication.cs",
+    "java": "impl/java/src/main/java/topics/systems/QuorumReplication.java"
+  }
+}

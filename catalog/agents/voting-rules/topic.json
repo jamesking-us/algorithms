@@ -1,0 +1,37 @@
+{
+  "id": "agents/voting-rules",
+  "title": "Voting rules for aggregating judges",
+  "module": "R",
+  "tier": 2,
+  "summary": "Combine judges' rankings of candidate answers into one winner by plurality, the Borda count, instant runoff and head-to-head (Condorcet) comparison: on the same ballots the rules can elect four different answers, majorities can run in a cycle, and a candidate who cannot win can change the plurality winner.",
+  "complexity": {
+    "best": "O(b · m) for plurality over b ballots and m candidates",
+    "average": "O(b · m²) for every rule",
+    "worst": "O(b · m²) for runoff and head to head",
+    "space": "O(m²) for the head-to-head table"
+  },
+  "inputs": [
+    {
+      "id": "rules-disagree",
+      "title": "Thirteen judges, four answers: plurality, Borda, runoff and head to head elect four different winners"
+    },
+    {
+      "id": "condorcet-cycle",
+      "title": "A beats B, B beats C, C beats A: no Condorcet winner"
+    },
+    {
+      "id": "spoiler",
+      "title": "C cannot win, but standing takes first places from A and hands plurality to B"
+    },
+    {
+      "id": "majority-loses-borda",
+      "title": "A is first for three of five judges, yet the Borda count elects B"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/voting_rules.py",
+    "cpp": "impl/cpp/topics/agents/voting_rules.cpp",
+    "csharp": "impl/csharp/Topics/Agents/VotingRules.cs",
+    "java": "impl/java/src/main/java/topics/agents/VotingRules.java"
+  }
+}

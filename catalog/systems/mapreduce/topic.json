@@ -1,0 +1,37 @@
+{
+  "id": "systems/mapreduce",
+  "title": "MapReduce",
+  "module": "O",
+  "tier": 2,
+  "summary": "Count words in parallel: map tasks emit (word, 1) pairs, a partition function hash(word) mod R sends each word to one reducer, reducers sort their pairs and add them up; a combiner shrinks the shuffle, a hot key overloads one reducer, and a backup copy rescues a job from a slow worker.",
+  "complexity": {
+    "best": "O(n / M + n / R) with even splits and keys",
+    "average": "O(n / M + n / R + shuffle)",
+    "worst": "O(n) when one key holds every pair",
+    "space": "O(n) pairs in the shuffle"
+  },
+  "inputs": [
+    {
+      "id": "word-count",
+      "title": "Three short documents, two reducers: every pair crosses the network"
+    },
+    {
+      "id": "combiner",
+      "title": "The same documents with a combiner: repeated words leave each map task as one pair"
+    },
+    {
+      "id": "skewed-key",
+      "title": "Page views per user, one user a crawler: one reducer gets 12 of 21 pairs"
+    },
+    {
+      "id": "straggler",
+      "title": "M3 runs on a worker four times slower: a backup copy finishes first"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/mapreduce.py",
+    "cpp": "impl/cpp/topics/systems/mapreduce.cpp",
+    "csharp": "impl/csharp/Topics/Systems/Mapreduce.cs",
+    "java": "impl/java/src/main/java/topics/systems/Mapreduce.java"
+  }
+}

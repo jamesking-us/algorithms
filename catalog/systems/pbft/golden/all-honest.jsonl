@@ -1,0 +1,94 @@
+{"trace": 1, "topic": "systems/pbft", "input": "all-honest"}
+{"op": "legend", "state": "active", "name": "Primary"}
+{"op": "legend", "state": "frontier", "name": "Prepared"}
+{"op": "legend", "state": "done", "name": "Executed"}
+{"op": "legend", "state": "pivot", "name": "Byzantine"}
+{"op": "graph.new", "id": "replicas", "directed": false, "nodes": [{"label": "R0", "x": 0.5, "y": 0.6}, {"label": "R1", "x": 0.5, "y": 0.06}, {"label": "R2", "x": 0.94, "y": 0.94}, {"label": "R3", "x": 0.06, "y": 0.94}], "edges": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [1, 2, 1], [2, 3, 1], [3, 1, 1]]}
+{"op": "grid.new", "id": "log", "rows": 4, "cols": 7, "walls": [], "values": null, "row_labels": ["R0", "R1", "R2", "R3"], "col_labels": ["pre-prepare", "prepare a", "prepare b", "commit a", "commit b", "executed", "view changes"]}
+{"op": "var", "name": "view", "value": 0}
+{"op": "var", "name": "primary", "value": "R0"}
+{"op": "graph.node", "id": "replicas", "node": 0, "state": "active"}
+{"op": "grid.text", "id": "log", "r": 0, "c": 0, "text": "a"}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 1, "text": "pre-prepare a"}
+{"op": "grid.text", "id": "log", "r": 1, "c": 0, "text": "a"}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 2, "text": "pre-prepare a"}
+{"op": "grid.text", "id": "log", "r": 2, "c": 0, "text": "a"}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 3, "text": "pre-prepare a"}
+{"op": "grid.text", "id": "log", "r": 3, "c": 0, "text": "a"}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 1, "text": null}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 2, "text": null}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 3, "text": null}
+{"op": "grid.set", "id": "log", "r": 1, "c": 1, "value": 1}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 0, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 0, "c": 1, "value": 1}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 2, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 2, "c": 1, "value": 1}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 3, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "log", "r": 2, "c": 1, "value": 2}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 0, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 0, "c": 1, "value": 2}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 1, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 1, "c": 1, "value": 2}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 3, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 3, "c": 1, "value": 2}
+{"op": "grid.set", "id": "log", "r": 3, "c": 1, "value": 3}
+{"op": "graph.label", "id": "replicas", "u": 3, "v": 0, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 0, "c": 1, "value": 3}
+{"op": "graph.label", "id": "replicas", "u": 3, "v": 1, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 1, "c": 1, "value": 3}
+{"op": "graph.label", "id": "replicas", "u": 3, "v": 2, "text": "prepare a"}
+{"op": "grid.set", "id": "log", "r": 2, "c": 1, "value": 3}
+{"op": "graph.node", "id": "replicas", "node": 0, "state": "frontier"}
+{"op": "graph.node", "id": "replicas", "node": 1, "state": "frontier"}
+{"op": "graph.node", "id": "replicas", "node": 2, "state": "frontier"}
+{"op": "graph.node", "id": "replicas", "node": 3, "state": "frontier"}
+{"op": "note", "text": "R0, R1, R2, R3 prepared a: each has the pre-prepare and 2f = 2 matching prepares"}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 0, "text": null}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 2, "text": null}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 3, "text": null}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 0, "text": null}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 3, "text": null}
+{"op": "graph.label", "id": "replicas", "u": 3, "v": 0, "text": null}
+{"op": "grid.set", "id": "log", "r": 0, "c": 3, "value": 1}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 1, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 1, "c": 3, "value": 1}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 2, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 2, "c": 3, "value": 1}
+{"op": "graph.label", "id": "replicas", "u": 0, "v": 3, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 3, "c": 3, "value": 1}
+{"op": "grid.set", "id": "log", "r": 1, "c": 3, "value": 2}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 0, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 0, "c": 3, "value": 2}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 2, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 2, "c": 3, "value": 2}
+{"op": "graph.label", "id": "replicas", "u": 1, "v": 3, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 3, "c": 3, "value": 2}
+{"op": "grid.set", "id": "log", "r": 2, "c": 3, "value": 3}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 0, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 0, "c": 3, "value": 3}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 1, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 1, "c": 3, "value": 3}
+{"op": "graph.label", "id": "replicas", "u": 2, "v": 3, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 3, "c": 3, "value": 3}
+{"op": "grid.set", "id": "log", "r": 3, "c": 3, "value": 4}
+{"op": "graph.label", "id": "replicas", "u": 3, "v": 0, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 0, "c": 3, "value": 4}
+{"op": "graph.label", "id": "replicas", "u": 3, "v": 1, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 1, "c": 3, "value": 4}
+{"op": "graph.label", "id": "replicas", "u": 3, "v": 2, "text": "commit a"}
+{"op": "grid.set", "id": "log", "r": 2, "c": 3, "value": 4}
+{"op": "grid.text", "id": "log", "r": 0, "c": 5, "text": "a"}
+{"op": "graph.node", "id": "replicas", "node": 0, "state": "done"}
+{"op": "grid.text", "id": "log", "r": 1, "c": 5, "text": "a"}
+{"op": "graph.node", "id": "replicas", "node": 1, "state": "done"}
+{"op": "grid.text", "id": "log", "r": 2, "c": 5, "text": "a"}
+{"op": "graph.node", "id": "replicas", "node": 2, "state": "done"}
+{"op": "grid.text", "id": "log", "r": 3, "c": 5, "text": "a"}
+{"op": "graph.node", "id": "replicas", "node": 3, "state": "done"}
+{"op": "note", "text": "R0, R1, R2, R3 executed a: each has 2f + 1 = 3 matching commits"}
+{"op": "var", "name": "replies", "value": "a: 1, b: 0"}
+{"op": "var", "name": "replies", "value": "a: 2, b: 0"}
+{"op": "var", "name": "client accepts", "value": "a"}
+{"op": "var", "name": "replies", "value": "a: 3, b: 0"}
+{"op": "var", "name": "replies", "value": "a: 4, b: 0"}
