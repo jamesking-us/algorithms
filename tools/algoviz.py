@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 BUILD = ROOT / "build"
-LANGS = ["python", "cpp", "csharp", "java", "typescript", "rust", "c"]
+LANGS = ["python", "cpp", "csharp", "java", "typescript", "go", "rust", "c"]
 W = max(len(lang) for lang in LANGS)  # column width for a language name
 TOLERANCE = 1e-9
 
@@ -80,6 +80,12 @@ def build(lang: str) -> None:
         sh(["cmake", "--build", "build/c", "--target", "algoviz-runner"])
     elif lang == "typescript":
         pass  # Node runs the .ts files directly, stripping the types; `npm test` type-checks them.
+    elif lang == "go":
+        # topics_gen.go registers every package under impl/go/topics. fmahash=n stops the compiler
+        # fusing x*y + z into one multiply-add (it does on arm64), which would change the digits.
+        sh(["go", "-C", "impl/go", "generate", "./cmd/algoviz-runner"])
+        sh(["go", "-C", "impl/go", "build", "-gcflags=algoviz/...=-d=fmahash=n",
+            "-o", "../../build/go/algoviz-runner", "./cmd/algoviz-runner"])
 
 
 def runner(lang: str) -> list[str]:
@@ -91,6 +97,7 @@ def runner(lang: str) -> list[str]:
         "rust": ["build/rust/release/algoviz-runner"],
         "c": ["build/c/algoviz-runner"],
         "typescript": ["node", "impl/typescript/algoviz/runner.ts"],
+        "go": ["build/go/algoviz-runner"],
     }[lang]
 
 
