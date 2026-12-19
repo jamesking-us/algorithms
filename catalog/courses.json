@@ -204,7 +204,8 @@
             ["graphs/dijkstra", "Uniform-cost search under its other name."],
             ["graphs/greedy-best-first-search", "A heuristic alone: fast and sometimes wrong."],
             ["graphs/a-star", "Cost so far plus heuristic. Compare side by side with greedy search on the wall."],
-            ["graphs/bidirectional-search", "Meeting in the middle."]
+            ["graphs/bidirectional-search", "Meeting in the middle."],
+            ["game-search/rrt-motion-planning", "Search in continuous space: a tree grown towards random points."]
           ]
         },
         {
@@ -231,7 +232,9 @@
           "topics": [
             ["recursion/n-queens", "Backtracking on a constraint problem."],
             ["game-search/constraint-satisfaction", "Forward checking, the fewest-values heuristic and AC-3 on one map."],
-            ["graphs/graph-colouring", "Greedy colouring and how the order matters."]
+            ["graphs/graph-colouring", "Greedy colouring and how the order matters."],
+            ["game-search/cdcl-sat-solver", "Backtracking that learns a clause from every conflict."],
+            ["game-search/sld-resolution", "Logic programming: answering a query by unifying against rules."]
           ]
         },
         {
@@ -241,6 +244,7 @@
             ["game-search/q-learning", "The same world learned by trial and error."],
             ["dynamic-programming/viterbi", "The most likely hidden path."],
             ["machine-learning/naive-bayes", "Bayes' rule as a classifier."],
+            ["machine-learning/belief-propagation", "Probabilities passed as messages along a graph: exact on a tree, overconfident round a loop."],
             ["game-search/thompson-sampling", "Explore in proportion to the chance of being best."]
           ]
         },
@@ -256,6 +260,8 @@
             ["machine-learning/multilayer-perceptron", "XOR learned; forward pass, backward pass, weights changing."],
             ["machine-learning/k-means", "Learning without labels."],
             ["game-search/policy-gradient", "Adjust the policy itself, with no table of values."],
+            ["game-search/actor-critic", "A learned value estimate steadies the policy gradient."],
+            ["game-search/imitation-learning", "Learning from an expert, and what goes wrong one step off the expert’s path."],
             ["game-search/reward-hacking", "The agent does what the reward says, not what was meant. A good seminar topic."]
           ]
         }
@@ -509,7 +515,9 @@
             ["language-models/continuous-batching", "Slots refilled the moment they free up. Compare the waiting times."],
             ["language-models/speculative-decoding", "A small model drafts, the large one checks. Ask when it stops paying."],
             ["language-models/mixture-of-experts", "Only two experts run per token; watch the load."],
-            ["language-models/output-watermarking", "A statistical signature in the choice of words, and how editing weakens it."]
+            ["language-models/output-watermarking", "A statistical signature in the choice of words, and how editing weakens it."],
+            ["language-models/semantic-cache", "Answering from a stored reply when the question is close enough, and the risk in \"close enough\"."],
+            ["agents/hedged-requests", "A second request sent when the first is slow, to cut the tail."]
           ]
         },
         {
@@ -544,6 +552,7 @@
             ["agents/self-consistency-voting", "Several samples and a vote. Pairs with temperature."],
             ["agents/orchestrator-workers", "Each worker has its own context; only summaries come back."],
             ["agents/evaluator-optimizer", "Generate, check, repeat. Ask what makes the checker trustworthy."],
+            ["agents/reflexion", "A failed attempt leaves a written lesson for the next one."],
             ["agents/task-graph-scheduling", "Dependencies decide what can run in parallel."],
             ["agents/durable-execution", "Crash it halfway and watch it resume."],
             ["agents/tree-of-thoughts", "Search over partial solutions, where the loop alone would commit to one."],
@@ -557,7 +566,8 @@
             ["agents/circuit-breaker", "Stop calling a tool that is down, and probe before trusting it again."],
             ["agents/idempotency-keys", "A retry must not charge the card twice."],
             ["agents/file-leases", "Claims that expire, and the number that stops a stale writer."],
-            ["agents/saga-compensation", "No transaction spans four systems, so undo in reverse."]
+            ["agents/saga-compensation", "No transaction spans four systems, so undo in reverse."],
+            ["agents/workspace-snapshots", "Checkpoints of the files, so a bad step can be rewound. The message already sent stays sent."]
           ]
         },
         {
@@ -581,6 +591,10 @@
             ["agents/model-cascade", "Small model first, large one only when needed."],
             ["agents/retry-with-backoff", "What to do about a rate limit, and why jitter matters."],
             ["agents/paired-bootstrap", "Is the difference between two systems real? Resample and see."],
+            ["agents/sequential-testing", "Looking at the results early without fooling yourself."],
+            ["agents/false-discovery-control", "Twenty comparisons, and how many of the wins are luck."],
+            ["agents/item-response-theory", "Hard tasks and easy ones tell you different things about a model."],
+            ["agents/contamination-check", "Has the test leaked into the training text? Shared runs of words, and the reworded copy they miss."],
             ["machine-learning/calibration", "Does 80% confident mean right 80% of the time?"],
             ["game-search/thompson-sampling", "An A/B test that shifts traffic to the winner as it learns."]
           ]
@@ -617,7 +631,8 @@
             ["developer-tools/delta-debugging", "The failing input cut down to the lines that matter."],
             ["agents/property-based-shrinking", "The same idea for generated inputs."],
             ["developer-tools/coverage-guided-fuzzing", "Inputs kept because they reached new code."],
-            ["agents/mutation-testing", "Would the tests notice if the code were wrong?"]
+            ["agents/mutation-testing", "Would the tests notice if the code were wrong?"],
+            ["developer-tools/automated-program-repair", "Candidate patches, and the tests that accept one. Ask what the tests cannot see."]
           ]
         },
         {
@@ -638,6 +653,25 @@
             ["developer-tools/merkle-tree-sync", "Finding what changed since the last index."],
             ["developer-tools/dataflow-analysis", "Facts about a program, iterated to a fixed point."],
             ["developer-tools/type-inference", "Types worked out by solving equations."]
+          ]
+        },
+        {
+          "title": "Inside the compiler",
+          "topics": [
+            ["strings/lr-parsing", "A stack and a table turn tokens into a tree."],
+            ["developer-tools/ssa-construction", "Every variable assigned once, and the joins that makes necessary."],
+            ["developer-tools/register-allocation", "Many variables, few registers: linear scan against graph colouring, and which variable each spills."],
+            ["developer-tools/e-graph", "Keep every rewrite at once, then pick the cheapest."]
+          ]
+        },
+        {
+          "title": "Reasoning about programs",
+          "topics": [
+            ["developer-tools/abstract-interpretation", "Run the program on ranges of values, and see why loops need widening."],
+            ["developer-tools/symbolic-execution", "Run it on symbols, and solve for the input that reaches a branch."],
+            ["developer-tools/taint-tracking", "Follow untrusted data from where it enters to where it must not arrive."],
+            ["developer-tools/datalog-evaluation", "Analyses written as rules, run until nothing new follows."],
+            ["developer-tools/program-synthesis", "Search for a program that fits the examples."]
           ]
         },
         {
