@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/content-defined-chunking",
+  "title": "Content-defined chunking",
+  "module": "S",
+  "tier": 2,
+  "summary": "Cut data into chunks wherever a rolling hash of the last few bytes shows a chosen pattern, so that an insertion changes only the chunk around it and every other chunk is found in the store by its hash.",
+  "complexity": {
+    "best": "O(n), one pass",
+    "average": "O(n), constant work for each byte",
+    "worst": "O(n)",
+    "space": "O(w) for a window of w bytes, and one stored hash for each distinct chunk"
+  },
+  "inputs": [
+    {
+      "id": "insert-at-front",
+      "title": "One byte inserted at the front: every fixed-size chunk changes, one content-defined chunk does"
+    },
+    {
+      "id": "original-only",
+      "title": "Both ways of cutting the same data"
+    },
+    {
+      "id": "edit-in-the-middle",
+      "title": "One byte inserted in the middle"
+    },
+    {
+      "id": "no-cut-point",
+      "title": "A long stretch with no cut point: the largest size takes over"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/content_defined_chunking.py",
+    "cpp": "impl/cpp/topics/developer_tools/content_defined_chunking.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/ContentDefinedChunking.cs",
+    "java": "impl/java/src/main/java/topics/developertools/ContentDefinedChunking.java"
+  }
+}

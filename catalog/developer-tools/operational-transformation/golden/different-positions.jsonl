@@ -1,0 +1,32 @@
+{"trace": 1, "topic": "developer-tools/operational-transformation", "input": "different-positions"}
+{"op": "legend", "state": "done", "name": "Typed on this copy"}
+{"op": "legend", "state": "path", "name": "Arrived from elsewhere"}
+{"op": "legend", "state": "frontier", "name": "Changed by transformation"}
+{"op": "text.new", "id": "client A", "text": "helo wrld"}
+{"op": "text.new", "id": "server", "text": "helo wrld"}
+{"op": "text.new", "id": "client B", "text": "helo wrld"}
+{"op": "grid.new", "id": "where each operation acts", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["at the server", "at the other client"]}
+{"op": "var", "name": "phase", "value": "both clients edit"}
+{"op": "grid.add_row", "id": "where each operation acts", "label": "A: insert l at 3"}
+{"op": "text.splice", "id": "client A", "i": 3, "count": 0, "text": "l"}
+{"op": "text.mark", "id": "client A", "i": 3, "state": "done"}
+{"op": "grid.add_row", "id": "where each operation acts", "label": "B: insert o at 6"}
+{"op": "text.splice", "id": "client B", "i": 6, "count": 0, "text": "o"}
+{"op": "text.mark", "id": "client B", "i": 6, "state": "done"}
+{"op": "var", "name": "phase", "value": "the server orders them"}
+{"op": "text.splice", "id": "server", "i": 3, "count": 0, "text": "l"}
+{"op": "text.mark", "id": "server", "i": 3, "state": "path"}
+{"op": "grid.set", "id": "where each operation acts", "r": 0, "c": 0, "value": 3}
+{"op": "text.splice", "id": "server", "i": 7, "count": 0, "text": "o"}
+{"op": "text.mark", "id": "server", "i": 7, "state": "path"}
+{"op": "grid.set", "id": "where each operation acts", "r": 1, "c": 0, "value": 7}
+{"op": "grid.mark", "id": "where each operation acts", "r": 1, "c": 0, "state": "frontier"}
+{"op": "var", "name": "phase", "value": "the clients catch up"}
+{"op": "text.splice", "id": "client A", "i": 7, "count": 0, "text": "o"}
+{"op": "text.mark", "id": "client A", "i": 7, "state": "path"}
+{"op": "grid.set", "id": "where each operation acts", "r": 1, "c": 1, "value": 7}
+{"op": "grid.mark", "id": "where each operation acts", "r": 1, "c": 1, "state": "frontier"}
+{"op": "text.splice", "id": "client B", "i": 3, "count": 0, "text": "l"}
+{"op": "text.mark", "id": "client B", "i": 3, "state": "path"}
+{"op": "grid.set", "id": "where each operation acts", "r": 0, "c": 1, "value": 3}
+{"op": "note", "text": "All three copies read hello world. On each copy, an operation that arrived from elsewhere was first adjusted for what that copy had already taken"}

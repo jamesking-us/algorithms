@@ -1,0 +1,41 @@
+{
+  "id": "developer-tools/blame",
+  "title": "Line blame",
+  "module": "S",
+  "tier": 2,
+  "summary": "For each line of a file, find the commit that last changed it: walk the history backwards, diff each version against its parent, and pass every unchanged line on to the parent.",
+  "complexity": {
+    "best": "one diff, when the newest commit wrote every line",
+    "average": "one diff for each commit walked, each O(n·m)",
+    "worst": "O(h·n·m) over a history of h commits",
+    "space": "O(n·m) for one diff, O(n) for the lines being traced"
+  },
+  "inputs": [
+    {
+      "id": "three-commits",
+      "title": "Lines added and changed over three commits"
+    },
+    {
+      "id": "inserted-above",
+      "title": "Lines pushed down by insertions above them keep their commit"
+    },
+    {
+      "id": "reformatted",
+      "title": "A commit that only adds spaces takes the blame for every line it touched"
+    },
+    {
+      "id": "reformat-ignored",
+      "title": "The same history with the reformatting commit ignored"
+    },
+    {
+      "id": "deleted-and-re-added",
+      "title": "A line deleted and later put back is blamed on the commit that put it back"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/blame.py",
+    "cpp": "impl/cpp/topics/developer_tools/blame.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/Blame.cs",
+    "java": "impl/java/src/main/java/topics/developertools/Blame.java"
+  }
+}

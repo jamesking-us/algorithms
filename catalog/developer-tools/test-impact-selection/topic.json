@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/test-impact-selection",
+  "title": "Test impact selection",
+  "module": "S",
+  "tier": 2,
+  "summary": "After a change, run only the tests it can affect: search the dependency graph backwards from the changed file and select the tests that are reached.",
+  "complexity": {
+    "best": "O(1) when nothing imports the changed file",
+    "average": "O(V + E) for the search",
+    "worst": "O(V + E), with every test selected",
+    "space": "O(V + E) for the stored graph"
+  },
+  "inputs": [
+    {
+      "id": "leaf-change",
+      "title": "A change near the tests: two of five tests are selected"
+    },
+    {
+      "id": "shared-utility",
+      "title": "A change to a shared utility: nearly every test is selected"
+    },
+    {
+      "id": "untested-file",
+      "title": "A change to a file no test reaches: nothing is selected"
+    },
+    {
+      "id": "dynamic-import",
+      "title": "A dependency the graph does not have: an affected test is skipped"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/test_impact_selection.py",
+    "cpp": "impl/cpp/topics/developer_tools/test_impact_selection.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/TestImpactSelection.cs",
+    "java": "impl/java/src/main/java/topics/developertools/TestImpactSelection.java"
+  }
+}

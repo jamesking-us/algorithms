@@ -1,0 +1,44 @@
+{"trace": 1, "topic": "developer-tools/rebase", "input": "clean-rebase"}
+{"op": "legend", "state": "rejected", "name": "Not made yet"}
+{"op": "legend", "state": "visited", "name": "Ancestor of the new base"}
+{"op": "legend", "state": "frontier", "name": "On the branch only"}
+{"op": "legend", "state": "pivot", "name": "Merge base"}
+{"op": "legend", "state": "active", "name": "Being replayed"}
+{"op": "legend", "state": "done", "name": "New commit, and the lines it changed"}
+{"op": "legend", "state": "path", "name": "Replayed: the old commit is left behind"}
+{"op": "legend", "state": "tree", "name": "Dropped: already in the new base"}
+{"op": "legend", "state": "target", "name": "Conflict"}
+{"op": "graph.new", "id": "history", "directed": true, "nodes": [{"label": "c1", "x": 0.1, "y": 0.25}, {"label": "c2", "x": 0.3, "y": 0.25}, {"label": "c3", "x": 0.5, "y": 0.25}, {"label": "c4", "x": 0.3, "y": 0.8}, {"label": "c5", "x": 0.5, "y": 0.8}, {"label": "c4'", "x": 0.7, "y": 0.25}, {"label": "c5'", "x": 0.9, "y": 0.25}], "edges": [[1, 0, 1], [2, 1, 1], [3, 0, 1], [4, 3, 1], [5, 2, 1], [6, 5, 1]]}
+{"op": "graph.node", "id": "history", "node": 5, "state": "rejected"}
+{"op": "graph.node", "id": "history", "node": 6, "state": "rejected"}
+{"op": "text.new", "id": "parent", "text": ""}
+{"op": "text.new", "id": "commit", "text": ""}
+{"op": "text.new", "id": "new tip", "text": "AXCYDEFGH"}
+{"op": "graph.node", "id": "history", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "history", "node": 1, "state": "visited"}
+{"op": "graph.node", "id": "history", "node": 0, "state": "visited"}
+{"op": "graph.node", "id": "history", "node": 4, "state": "frontier"}
+{"op": "graph.node", "id": "history", "node": 3, "state": "frontier"}
+{"op": "graph.node", "id": "history", "node": 0, "state": "pivot"}
+{"op": "var", "name": "merge base", "value": "c1"}
+{"op": "graph.node", "id": "history", "node": 3, "state": "active"}
+{"op": "var", "name": "replaying", "value": "c4"}
+{"op": "text.splice", "id": "parent", "i": 0, "count": 0, "text": "ABCDEFGH"}
+{"op": "text.splice", "id": "commit", "i": 0, "count": 0, "text": "ABCDEFQH"}
+{"op": "text.mark", "id": "commit", "i": 6, "state": "frontier"}
+{"op": "text.splice", "id": "new tip", "i": 7, "count": 1, "text": "Q"}
+{"op": "text.mark", "id": "new tip", "i": 7, "state": "done"}
+{"op": "graph.node", "id": "history", "node": 5, "state": "done"}
+{"op": "graph.node", "id": "history", "node": 3, "state": "path"}
+{"op": "note", "text": "c4' makes the change of c4 on a new parent, so it is a new commit: id aeb0, where c4 is 9564"}
+{"op": "graph.node", "id": "history", "node": 4, "state": "active"}
+{"op": "var", "name": "replaying", "value": "c5"}
+{"op": "text.splice", "id": "parent", "i": 0, "count": 8, "text": "ABCDEFQH"}
+{"op": "text.splice", "id": "commit", "i": 0, "count": 8, "text": "ABCDEPFQH"}
+{"op": "text.mark", "id": "commit", "i": 5, "state": "frontier"}
+{"op": "text.splice", "id": "new tip", "i": 6, "count": 0, "text": "P"}
+{"op": "text.mark", "id": "new tip", "i": 6, "state": "done"}
+{"op": "graph.node", "id": "history", "node": 6, "state": "done"}
+{"op": "graph.node", "id": "history", "node": 4, "state": "path"}
+{"op": "note", "text": "c5' makes the change of c5 on a new parent, so it is a new commit: id bebb, where c5 is 1433"}
+{"op": "note", "text": "The branch now ends at c5', in one line after c3, as if the work had started there. The commits are new ones; the old ones are left behind with no branch on them"}

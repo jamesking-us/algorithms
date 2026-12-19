@@ -1,0 +1,58 @@
+{"trace": 1, "topic": "developer-tools/syntax-tree-diff", "input": "rewritten"}
+{"op": "legend", "state": "done", "name": "Matched: an identical subtree"}
+{"op": "legend", "state": "visited", "name": "Matched: same kind, enough children in common"}
+{"op": "legend", "state": "path", "name": "Update: same node, new name"}
+{"op": "legend", "state": "frontier", "name": "Move: same node, new place"}
+{"op": "legend", "state": "target", "name": "Inserted or deleted"}
+{"op": "nodes.new", "id": "old tree", "layout": "tree"}
+{"op": "nodes.add", "id": "old tree", "node": 0, "value": 0, "label": "mod"}
+{"op": "nodes.add", "id": "old tree", "node": 1, "value": 1, "label": "="}
+{"op": "nodes.add", "id": "old tree", "node": 2, "value": 2, "label": "x"}
+{"op": "nodes.add", "id": "old tree", "node": 3, "value": 3, "label": "1"}
+{"op": "nodes.add", "id": "old tree", "node": 4, "value": 4, "label": "print"}
+{"op": "nodes.add", "id": "old tree", "node": 5, "value": 5, "label": "x"}
+{"op": "nodes.children", "id": "old tree", "node": 0, "children": [1, 4]}
+{"op": "nodes.children", "id": "old tree", "node": 1, "children": [2, 3]}
+{"op": "nodes.children", "id": "old tree", "node": 4, "children": [5]}
+{"op": "nodes.new", "id": "new tree", "layout": "tree"}
+{"op": "nodes.add", "id": "new tree", "node": 0, "value": 0, "label": "mod"}
+{"op": "nodes.add", "id": "new tree", "node": 1, "value": 1, "label": "while"}
+{"op": "nodes.add", "id": "new tree", "node": 2, "value": 2, "label": "ok"}
+{"op": "nodes.add", "id": "new tree", "node": 3, "value": 3, "label": "step"}
+{"op": "nodes.children", "id": "new tree", "node": 0, "children": [1]}
+{"op": "nodes.children", "id": "new tree", "node": 1, "children": [2, 3]}
+{"op": "grid.new", "id": "edit script", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["step"]}
+{"op": "nodes.mark", "id": "new tree", "node": 0, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "insert mod"}
+{"op": "grid.set", "id": "edit script", "r": 0, "c": 0, "value": 1}
+{"op": "nodes.mark", "id": "new tree", "node": 1, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "insert while"}
+{"op": "grid.set", "id": "edit script", "r": 1, "c": 0, "value": 2}
+{"op": "nodes.mark", "id": "new tree", "node": 2, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "insert ok"}
+{"op": "grid.set", "id": "edit script", "r": 2, "c": 0, "value": 3}
+{"op": "nodes.mark", "id": "new tree", "node": 3, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "insert step"}
+{"op": "grid.set", "id": "edit script", "r": 3, "c": 0, "value": 4}
+{"op": "nodes.mark", "id": "old tree", "node": 2, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "delete x"}
+{"op": "grid.set", "id": "edit script", "r": 4, "c": 0, "value": 5}
+{"op": "nodes.mark", "id": "old tree", "node": 3, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "delete 1"}
+{"op": "grid.set", "id": "edit script", "r": 5, "c": 0, "value": 6}
+{"op": "nodes.mark", "id": "old tree", "node": 1, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "delete ="}
+{"op": "grid.set", "id": "edit script", "r": 6, "c": 0, "value": 7}
+{"op": "nodes.mark", "id": "old tree", "node": 5, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "delete x"}
+{"op": "grid.set", "id": "edit script", "r": 7, "c": 0, "value": 8}
+{"op": "nodes.mark", "id": "old tree", "node": 4, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "delete print"}
+{"op": "grid.set", "id": "edit script", "r": 8, "c": 0, "value": 9}
+{"op": "nodes.mark", "id": "old tree", "node": 0, "state": "target"}
+{"op": "grid.add_row", "id": "edit script", "label": "delete mod"}
+{"op": "grid.set", "id": "edit script", "r": 9, "c": 0, "value": 10}
+{"op": "var", "name": "tree diff: edits", "value": 10}
+{"op": "var", "name": "line diff: lines removed", "value": 2}
+{"op": "var", "name": "line diff: lines added", "value": 2}
+{"op": "note", "text": "Nothing could be matched: the tree diff deletes all 6 old nodes and inserts all 4 new ones, and says no more than the line diff does"}

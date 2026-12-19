@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/rebase",
+  "title": "Rebasing commits",
+  "module": "S",
+  "tier": 2,
+  "summary": "Move a branch onto a new base: find the merge base by walking back through parents, then replay each commit of the branch as a three-way merge onto the new tip, making new commits with new ids.",
+  "complexity": {
+    "best": "O(d) to walk d commits back to the merge base when nothing has to be replayed",
+    "average": "k three-way merges for a branch of k commits, each O(n·m)",
+    "worst": "O(k·n·m), and one stop for every conflict",
+    "space": "O(n·m) for one alignment"
+  },
+  "inputs": [
+    {
+      "id": "clean-rebase",
+      "title": "Two commits replayed onto the new base: two new commits"
+    },
+    {
+      "id": "already-upstream",
+      "title": "The first commit's change is already upstream: it is dropped"
+    },
+    {
+      "id": "conflict-at-second",
+      "title": "The second commit conflicts with the new base: the replay stops half way"
+    },
+    {
+      "id": "merge-instead",
+      "title": "The same history merged instead: one commit with two parents"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/rebase.py",
+    "cpp": "impl/cpp/topics/developer_tools/rebase.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/Rebase.cs",
+    "java": "impl/java/src/main/java/topics/developertools/Rebase.java"
+  }
+}
