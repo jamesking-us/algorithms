@@ -52,8 +52,8 @@ search that also does arithmetic.
 
 ## In practice
 
-It is uncommon. None of the standard libraries of C++, Python, Java or .NET includes it;
-their functions for searching sorted data are binary searches. Interpolation pays off when
+It is uncommon. None of the standard libraries of the eight languages here includes it;
+those that search sorted data at all use binary search. Interpolation pays off when
 each probe is expensive, such as a disk read or a network request, and the keys are known to
 be evenly spread, as timestamps and sequential identifiers often are. One compromise is to
 interpolate for the first probe or two and then switch to binary search, which keeps the

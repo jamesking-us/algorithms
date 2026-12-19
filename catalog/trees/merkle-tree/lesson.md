@@ -21,7 +21,7 @@ their parent, the next two leaves, their parent, the parent of those two, and so
 time a parent is made, its two children are read first.
 
 The hash here is a toy, so that it fits in a node: 32-bit FNV-1a, folded to 16 bits, with
-every step written out in each of the four languages. A real tree uses a cryptographic
+every step written out in each of the eight languages. A real tree uses a cryptographic
 hash such as SHA-256, with 256 bits.
 
 ## Why it works

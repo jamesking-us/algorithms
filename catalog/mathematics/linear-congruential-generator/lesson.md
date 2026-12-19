@@ -73,8 +73,9 @@ real generator stores nothing but its last number.
   every later number. Never use such a generator for passwords, tokens or keys. Those need
   a cryptographic generator.
 - **Overflow.** `a × previous` must be computed without overflow, or with the overflow
-  that the modulus intends. The C++, C# and Java versions here multiply in 64 bits, which
-  is safe for a modulus below 2³¹.
+  that the modulus intends. The C, C++, C#, Go and Java versions here multiply in 64 bits,
+  which is safe for a modulus below 2³¹. The Rust version multiplies in 128 bits and the
+  TypeScript version with BigInt.
 - **Inventing constants.** Most choices of `a` and `c` are poor. Take constants from
   published tables.
 

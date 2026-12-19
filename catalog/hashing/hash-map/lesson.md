@@ -60,8 +60,9 @@ added. A real map grows and rehashes, exactly as in separate chaining.
   differ only in what was ignored all collide.
 - **Arithmetic that overflows.** Multiplying by 31 soon exceeds 32 bits, and languages
   disagree about what happens then: Python's integers just grow, Java's wrap round, and in
-  C++ overflowing a signed integer is undefined. This code computes in 64 bits and masks
-  the result, so all four versions agree.
+  C++ overflowing a signed integer is undefined. This code computes in 64 bits (TypeScript
+  in doubles, which are exact at this size) and masks the result to 31 bits after every step,
+  so all eight versions agree.
 - **Confusing "no entry" with "zero".** `get` reports a missing word differently from a
   word whose count happens to be 0.
 - **Changing a key that is in the map.** Its hash code changes and the entry is stranded.
@@ -70,10 +71,13 @@ added. A real map grows and rehashes, exactly as in separate chaining.
 
 ## In practice
 
-Every one of the four languages has this structure built in: Python's `dict`, C++'s
-`std::unordered_map`, C#'s `Dictionary<TKey, TValue>` and Java's `HashMap`. All of them
-compare keys, not just hash codes. Python's `dict` also remembers the order in which keys
-were inserted; `std::unordered_map` and `HashMap` promise no order at all.
+Seven of the eight languages have this structure built in: Python's `dict`, C++'s
+`std::unordered_map`, C#'s `Dictionary<TKey, TValue>`, Java's `HashMap`, TypeScript's (that
+is, JavaScript's) `Map`, Go's `map` and Rust's `HashMap` in `std::collections`. C's standard
+library has none, so C programs write their own or use a library. All of them compare keys,
+not just hash codes. Python's `dict` and JavaScript's `Map` also remember the order in which
+keys were inserted; `std::unordered_map`, Java's and Rust's `HashMap` and Go's `map` promise
+no order at all.
 
 Java's `String.hashCode` is this same polynomial with the multiplier 31, wrapping in 32
 bits. Python deliberately hashes strings differently in every run of a program, so that

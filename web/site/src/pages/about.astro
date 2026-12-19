@@ -1,19 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { base, languageCounts, listed, topics } from '../lib/catalog';
+import { base, topics } from '../lib/catalog';
 
 const total = topics().length;
-const counts = languageCounts();
-const coverage = listed(
-  counts.map(({ name, topics: n }, k) => `${name}${k === 0 ? ' has' : ''} ${n === total ? `all ${n}` : n}`),
-);
 ---
 
 <Base title="How it works · Visual Algorithms">
   <article class="prose">
     <h1>How it works</h1>
     <p>
-      Nothing on this site is a hand-drawn animation. Every topic is ordinary code, written in up to eight
+      Nothing on this site is a hand-drawn animation. Every topic is ordinary code, written in eight
       languages: Python, C++, C#, Java, TypeScript, Go, Rust and C. When that code runs, a small library records what it does to its data: which
       elements it compared, what it swapped, which edge it followed. The recording is called a
       <strong>trace</strong>, and the player on each page replays it.
@@ -26,8 +22,7 @@ const coverage = listed(
       lets you switch language tabs in the middle of a run and land on the corresponding line.
     </p>
     <p>
-      Not every topic is in every language yet: of the {total} topics, {coverage}. The tabs above the code
-      show the languages a topic has.
+      All {total} topics are in all eight languages. The tabs above the code switch between them.
     </p>
 
     <h2>What you can do with it</h2>

@@ -50,8 +50,8 @@ The price is one more link per node, and twice as many links to keep right on ev
 - **The ends.** A node with no `prev` is the head, so `head` must move; a node with no `next`
   is the tail, so `tail` must move. The only node is both. **Remove from the middle, the head
   and the tail** exercises each case.
-- **Using a node after releasing it.** In C++ that is undefined behaviour; in the other three
-  languages the garbage collector hides the mistake.
+- **Using a node after releasing it.** In C and C++ that is undefined behaviour; in Python, C#,
+  Java, Go and TypeScript the garbage collector hides the mistake.
 
 ## In practice
 

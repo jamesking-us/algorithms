@@ -82,6 +82,6 @@ after an Euler tour of a tree, and the minimum over a window of a fixed time ser
 operation for which combining a value with itself changes nothing works the same way:
 greatest common divisor, bitwise AND and OR.
 
-Nothing in the Python, C++, C# or Java standard libraries provides one; it is a dozen lines
+Nothing in the standard libraries of the eight languages here provides one; it is a dozen lines
 when needed. When the build cost or memory matters, a block decomposition with a sparse
 table over block minimums brings the build down to `O(n)` while keeping `O(1)` queries.

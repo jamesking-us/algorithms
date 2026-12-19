@@ -51,11 +51,13 @@ sorted array or a hash set.
 
 ## Pitfalls
 
-- **Signed shifts.** In C, C++, C# and Java, shifting a 1 into the sign bit of an `int`, or
-  right-shifting a negative word, behaves in ways that surprise. Use unsigned words (`uint64_t`,
-  `ulong`) or Java's `>>>`.
+- **Signed shifts.** In C, C++, C#, Go, Java, Rust and TypeScript, shifting a 1 into the sign bit
+  of a signed integer, or right-shifting a negative word, behaves in ways that surprise. Use
+  unsigned words (`uint64_t`, `ulong`, `uint64` in Go, `u64` in Rust) or the `>>>` of Java and
+  TypeScript.
 - **Shifting by the word size or more.** `1 << 64` on a 64-bit word is undefined in C and C++, and
-  in Java and C# the shift count wraps around. Compute `x % w` first.
+  in Java and C# the shift count wraps around. TypeScript's shifts work on 32 bits and wrap the
+  count the same way; Go gives 0, and Rust panics in a debug build. Compute `x % w` first.
 - **Elements outside the universe.** A bitset has a fixed size. Check the range, or grow the word
   array as Java's `BitSet` does.
 - **Forgetting the extra bits.** If n is not a multiple of w, the last word has bits that stand

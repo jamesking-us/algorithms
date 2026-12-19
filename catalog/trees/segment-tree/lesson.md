@@ -89,7 +89,7 @@ hold 0, which changes no sum. The node that would stand for positions 4 to 7 has
 
 ## In practice
 
-No standard library in Python, C++, C# or Java has a segment tree; it is written when it is
+None of the eight languages here has a segment tree in its standard library; it is written when it is
 needed. It fits anywhere a summary of a range is wanted over data that changes: totals and
 minimums over a window of measurements, "how many scores lie between a and b" on a live
 leaderboard, the first block with enough free space in an allocator, and sweep-line

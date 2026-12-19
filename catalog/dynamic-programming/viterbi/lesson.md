@@ -65,7 +65,7 @@ back 45 times: 15 cells, each at the 3 cells of the column before.
 - **Ties.** In **A fair and a loaded coin** both cells of the last column hold 68. This
   version keeps the earlier state on a tie and answers that the coin was fair throughout,
   but a coin that was loaded throughout is exactly as likely.
-- **Rounded costs.** Whole-number costs keep the four implementations identical here. In a
+- **Rounded costs.** Whole-number costs keep the eight implementations identical here. In a
   close race the rounding could change the winner, so real code keeps the logarithms as
   floating-point numbers.
 - **The most likely sequence is not the most likely state at each step.** That is a

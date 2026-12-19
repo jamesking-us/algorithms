@@ -75,9 +75,10 @@ length of both factors would make it 400.
 
 ## In practice
 
-Every language has arbitrary-precision integers built in or in its standard library:
-Python's `int`, Java's `BigInteger`, C#'s `System.Numerics.BigInteger`, and GMP for C and
-C++. They are what make cryptography with 2048-bit numbers possible. For multiplication
+Most languages have arbitrary-precision integers built in or in their standard library:
+Python's `int`, JavaScript's `BigInt`, Java's `BigInteger`, C#'s `System.Numerics.BigInteger`
+and Go's `math/big`. C and C++ use a library such as GMP, and Rust a crate such as
+`num-bigint`. They are what make cryptography with 2048-bit numbers possible. For multiplication
 they switch algorithms with size: schoolbook for small numbers, Karatsuba (its own topic)
 from a few dozen words, Toom-Cook beyond that, and multiplication through the fast Fourier
 transform for numbers of many thousands of digits, in time close to `O(n log n)`.

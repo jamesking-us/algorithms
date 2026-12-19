@@ -119,7 +119,7 @@ arrays; the transform itself works in place.
   the first number leaves room for the last carry.
 - **Floating point that differs between machines.** Library sines and cosines may differ
   in the last bit from one platform to the next. That is harmless for one product, but
-  here four languages must produce identical traces, so the code uses its own `fmath`
+  here eight languages must produce identical traces, so the code uses its own `fmath`
   functions built from exactly rounded operations.
 
 ## In practice

@@ -70,7 +70,8 @@ which is far cheaper than factorising each.
 ## Pitfalls
 
 - **Overflow in `p · p`.** For a prime near 2³¹, trial division runs `p` past 46340, and
-  `p · p` passes 2³¹. The C++, C# and Java versions compute it in 64 bits.
+  `p · p` passes 2³¹. The C, C++, C#, Go, Java and Rust versions
+  compute it in 64 bits; in TypeScript it is a double, which holds it exactly.
 - **Multiplying before dividing.** `phi * (p − 1) / p` can overflow even when the answer
   fits. `phi / p * (p − 1)` is exact and never grows.
 - **Counting a prime twice.** Divide `p` out completely before moving on; otherwise a

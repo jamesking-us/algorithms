@@ -32,7 +32,7 @@ are each made of one original corner and two midpoints. The H-tree call needs on
 centre and the size of its H; the tips are its four corners.
 
 Angles come from `cos` and `sin` of multiples of 60°. Every language computes them with the
-same arithmetic here, so the four implementations draw the same points exactly.
+same arithmetic here, so the eight implementations draw the same points exactly.
 
 ## Cost
 

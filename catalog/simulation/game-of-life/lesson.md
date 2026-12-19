@@ -56,8 +56,9 @@ repeated blocks and can jump billions of generations ahead on regular patterns.
 - **Counting the cell itself.** The neighbourhood is the eight cells around a cell, not
   nine.
 - **Edges.** Decide whether the board is bounded or wrapped, and handle negative indices
-  explicitly: `-1 % 16` is 15 in Python but -1 in C, C# and Java. The code adds the board
-  size before taking the remainder so that all four languages agree.
+  explicitly: `-1 % 16` is 15 in Python but -1 in C, C++, C#, Go, Java, Rust and
+  TypeScript. The code adds the board size before taking the remainder so that all eight
+  languages agree.
 - **Stopping.** A board can settle into a still life, an oscillator or a moving pattern.
   Detecting "nothing changed" is easy, as the soup shows; detecting a cycle of any length
   needs a record of earlier boards (or their hashes).

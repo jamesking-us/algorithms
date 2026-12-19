@@ -86,7 +86,7 @@ space stays O(capacity) however long the cache runs.
 
 ## In practice
 
-None of the four languages' standard libraries has an LFU cache. The constant-time
+None of the eight languages' standard libraries has an LFU cache. The constant-time
 construction shown here, with a list for each count, was described by Shah, Mitra and
 Matani in 2010; before it, LFU caches usually kept their keys in a heap ordered by count,
 at O(log n) per operation.

@@ -74,6 +74,6 @@ one letter of this one", which branch into the `<` and `>` sides where needed. T
 answer prefix queries and give the words in sorted order, which a hash table cannot.
 
 Bentley and Sedgewick described them in 1997, and Sedgewick's textbooks use the sentence in
-**Insert seven words** as their running example. No standard library in Python, C++, C# or Java includes one. Where memory is
+**Insert seven words** as their running example. None of the eight languages here has one in its standard library. Where memory is
 the concern, a radix tree (a trie whose single-child chains are merged) is the main
 alternative; where speed matters more than order, a hash set of words is simpler.

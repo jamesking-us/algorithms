@@ -87,7 +87,7 @@ ends while that move is still the most visited, and the answer is wrong.
   the first impressions are wrong and take many iterations to correct. Serious programs
   play their games out with a quick rule of thumb, or replace them by a learned estimate.
 - **Reproducing a run.** The scores decide which node is added next, so the last digit of a
-  square root can change the whole tree. To make the four language versions agree, this
+  square root can change the whole tree. To make the eight language versions agree, this
   implementation computes the logarithm and the square root itself from + − × ÷, the
   square root by a fixed number of Newton steps.
 

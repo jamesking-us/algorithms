@@ -112,7 +112,7 @@ four or eight children to a node, so that several boxes are tested with one vect
 
 What is on screen is the real algorithm in two dimensions with one circle per leaf; real leaves
 hold a few triangles each. The square root in the circle test is computed by Newton's iteration only
-so that the four language versions print the same digits; use the library's function in real code.
+so that the eight language versions print the same digits; use the library's function in real code.
 
 The same box-in-box idea answers range and nearest-neighbour questions in the
 [R-tree](../../trees/r-tree/). A [k-d tree](../../trees/kd-tree/) is the alternative that cuts space

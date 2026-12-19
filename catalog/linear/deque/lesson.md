@@ -47,7 +47,7 @@ Space is the fixed capacity.
 
 ## Pitfalls
 
-- **Stepping backward with `%`.** In C++, C# and Java, `(0 - 1) % capacity` is -1, not the
+- **Stepping backward with `%`.** In C, C++, C#, Go, Java, Rust and TypeScript, `(0 - 1) % capacity` is -1, not the
   last slot. Add the capacity first: `(i - 1 + capacity) % capacity`. Python's `%` already
   gives the last slot.
 - **Which slot an end rests on.** Here `front` is on a value and `back` is on a free slot.

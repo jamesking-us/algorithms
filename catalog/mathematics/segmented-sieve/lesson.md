@@ -73,8 +73,9 @@ of its prime factors up to `√high`: 1001 = 7 · 11 · 13 is crossed three time
   `max(p · p, first multiple)`. Starting at the first multiple would cross out `p` itself.
 - **0 and 1.** They are not crossed out by any prime, so they must be excluded by hand.
 - **Overflow near the top of the range.** With `high` close to 2³¹ − 1, `lo + block`, the
-  rounded-up first multiple, and `multiple + p` can all pass 2³¹. The C++, C# and Java
-  versions keep positions in 64 bits.
+  rounded-up first multiple, and `multiple + p` can all pass 2³¹. The C, C++, C#, Go, Java
+  and Rust versions keep positions in 64 bits; TypeScript numbers are doubles, exact far
+  beyond 2³¹.
 - **Rounding the first multiple.** The first multiple of `p` at or above `lo` is
   `⌈lo / p⌉ · p`, computed in integers as `(lo + p − 1) / p · p`. Rounding down instead
   starts before the block.

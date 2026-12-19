@@ -59,8 +59,9 @@ small count matter more.
 ## Pitfalls
 
 - **Overflow before the remainder is taken.** Two numbers below `m` have a product close
-  to `m²`. For a modulus near 2³¹ that needs 64 bits, which is why the C++, C# and Java
-  versions keep `result` and `square` in 64-bit variables. A 64-bit modulus needs a
+  to `m²`. For a modulus near 2³¹ that needs 64 bits, which is why the C, C++, C#, Go, Java
+  and Rust versions keep `result` and `square` in 64-bit variables and the TypeScript version
+  multiplies with BigInt. A 64-bit modulus needs a
   128-bit product.
 - **Leaving out the modulus.** The exact value of `3¹⁰⁰⁰` has 1585 bits. Without a modulus
   the numbers grow until the multiplications are no longer cheap.
