@@ -24,10 +24,24 @@ python3 tools/algoviz.py check <id> --langs rust
 python3 tools/algoviz.py fuzz <id> --runs 100 --langs python rust
 ```
 
-Inside `impl/rust/`, `.cargo/config.toml` sends the build to `build/rust` as well, so plain
-`cargo build --release`, `cargo test --release`, `cargo clippy --release --all-targets` and
-`cargo fmt` work there. The release profile keeps overflow checks on (see the pitfalls).
-Builds and tests are warning-free, clippy included; keep them so.
+From the repository root always pass `--target-dir build/rust`, as above; without it Cargo makes
+an untracked `impl/rust/target/`. Inside `impl/rust/`, `.cargo/config.toml` sends the build to
+`build/rust` already, so plain `cargo build --release`, `cargo test --release` and
+`cargo clippy --release --all-targets` work there. The release profile keeps overflow checks on
+(see the pitfalls). Builds and tests are warning-free, clippy included; keep them so.
+
+`check` and `fuzz` take at most one filter, a substring of the topic id (`quicksort`,
+`hashing/`), not a list of ids: to check several unrelated topics, run them one at a time.
+
+**Formatting.** Format the files you touch with
+
+```
+rustfmt --edition 2024 --config-path impl/rust/rustfmt.toml <files>
+```
+
+`cargo fmt` is not enough: it formats `build.rs`, the library, the runner and the tests, but not
+the topics. `build.rs` declares the topic modules in a file it generates, which `main.rs` pulls in
+with `include!`, and rustfmt does not look inside macros, so it never sees a topic file.
 
 ## Adding a topic: one file, no registry
 
@@ -123,8 +137,12 @@ they were made.
 | `t.pause()`, `t.resume()` | the same |
 | `Tracer.none()` | `Tracer::none()`; `Tracer::in_memory()` and `t.output()` for tests |
 
-An empty list of labels needs its type: `t.table("log", NO_LABELS, &columns)` (a table that grows
-with `add_labelled_row`). Labels are any slice of `&str` or `String`.
+An empty list of labels needs its type: `t.table("log", NO_LABELS, &columns)`. A table made by
+`t.table` has row labels even when the list is empty, so it grows with `add_labelled_row(label)`;
+`add_row()` is for a grid whose spec has no `row_labels`, and panics on a table. Labels are any
+slice of `&str` or `String`. Where a single label is optional (the axis labels of `plot`, the
+label of `add_with`, the state of `path`), a `String` goes in as `label.as_str()`: `&label` and
+`&format!(..)` do not convert to `Option<&str>`.
 
 The integer sequences are generic over the integer type, inferred from the first push: a queue
 that is pushed `usize` graph nodes pops `usize`. Give the type when nothing else fixes it:
@@ -153,7 +171,14 @@ The tables in [adding-a-topic.md](adding-a-topic.md) hold for Rust with these di
 `input["key"]` is a member of an object (`Json::Null` if absent) and `input["a"][2]` an element of
 an array. Read values with `as_i64`, `as_usize`, `as_u64` (Prng seeds), `as_f64`, `as_str`,
 `as_bool`, `as_array`, `as_i64_vec`, `as_f64_vec`, `as_string_vec`, `len`, `is_null`, `get(key)`
-(an `Option`) and `contains(key)`. A wrong type panics with the value shown.
+(an `Option`) and `contains(key)`. A wrong type panics with the value shown; so do `len` and
+`is_empty` on a null, that is on an absent key: test `contains` or `is_null` first.
+
+To build a spec in code (`t.graph`, `t.grid`, `t.plane` from computed values) use `Json::from`
+for numbers, strings, `Vec`s, slices, arrays and `Option`s (`None` is null);
+`Json::object(vec![("key", value), ...])`, which keeps the keys in the order given; and
+`Json::Null`. An array that mixes nulls and values is
+`Json::Array(vec![Json::from(3), Json::Null])`.
 
 `Prng::new(input["seed"].as_u64())`; `next_u64`, `next_double`, `next_gaussian`, `shuffle(&mut v)`
 as specified. `next_int(bound)` returns the type of `bound`: `prng.next_int(n)` with `n: usize` is
@@ -250,3 +275,149 @@ per statement anyway, as the other languages do, so the lines correspond.
 **Input numbers.** `as_i64` truncates a real (an input may say `3.0`); `as_f64` reads an integer as
 a real. Python sometimes keeps an input number as an integer where the trace shows it; numbers are
 compared as numbers, so emitting `3.0` where Python emits `3` is fine.
+
+### Porting notes from C++
+
+Notes collected while porting topics from the C++ files. The first group matters most: each of
+those compiles, runs and looks right, and still gives a trace that differs from the Python.
+
+**Silent trace mismatches**
+
+- **Create traced members in the Python's order.** Every `t.array`, `t.graph`, `t.list` records an
+  event when it is made, so the order of creation is the order of events. C++ builds members in
+  the order they are *declared* in the class, whatever the order of its initializer list; write
+  the Rust struct literal, or the `let`s before it, in that declaration order (a struct literal
+  runs its field expressions in the order they are written, not the order of the struct's
+  definition). A structure the Python creates lazily, on first use, stays lazy: hold an `Option`
+  and create it in place with `let out = out.get_or_insert_with(|| t.list("removed"));`.
+- **Negating a real gives `-0.0`.** `-(h as f64)` at `h = 0` is `-0.0`, where Python and C++ negate
+  the integer and get `0`. Negate before converting, `(-h) as f64 / 100.0`, or subtract,
+  `0.0 - h as f64`. A `-0.0` in a number field passes `check` (numbers are compared as numbers),
+  but it prints as `-0` or `-0.00` in a note or label, and it changes `signum`,
+  `is_sign_negative`, `total_cmp` and `1.0 / x`.
+- **`%` and `/` on anything that can be negative.** Python's `%` and `//` floor; Rust's and C++'s
+  truncate. A hash, a bucket index, a wrapped position or a sum of signed terms is
+  `key.rem_euclid(n)` and `key.div_euclid(n)`, also where the C++ writes `((k % n) + n) % n` or a
+  plain `%` that only ever sees non-negative keys in the examples: `fuzz` finds the negative ones.
+- **Running maxima and minima keep the first.** `std::max(acc, x)`, `std::max({a, b, c})`,
+  `max_element` and Python's `max` keep the earliest of equal values. Port them as a loop with a
+  strict comparison, `if acc < x { acc = x; }`, in the source's order; not `f64::max` and not
+  `max_by_key`, which keeps the last. Where the comparisons are traced (`a.less(i, j)`), the same
+  loop also gives the same comparisons in the same order.
+- **`swap_remove` is C++'s back-swap.** `c[k] = c.back(); c.pop_back();` is `c.swap_remove(k)`,
+  which moves the last element into the hole. `c.remove(k)` shifts the rest instead: the same
+  set, a different order, and every later loop over it differs.
+
+**Sentinels and Option**
+
+- A C++ `-1` meaning "none" or "not found" becomes an `Option` (`Option<usize>` for an index).
+  Check what each helper returns on failure first: some return a fallback value, not "none".
+- `best == -1 || x < key[best]` is `best.is_none_or(|b| x < key[b])`; the strict `<` keeps the
+  first of equal candidates, as the C++ does.
+- Python's `labels.index(x)` is `labels.iter().position(|l| l == x)`, which also finds the first.
+- `std::optional<TracedPlane>` (or a queue) filled in later is an `Option<TracedPlane>`: fill it
+  with `let plane = slot.insert(t.plane(..));` and lend it with `slot.as_ref()` or
+  `slot.as_mut()`. A traced graph built from fields computed in a constructor is an
+  `Option<TracedGraph>` set at the end of `new`.
+- A null in the trace (`t.set(name, nullptr)` in C++) is `Json::Null`; a `Node` link to nothing
+  is `None`.
+
+**Borrowing and ownership of traced structures**
+
+- A C++ class holding `TracedGraph&` and `Tracer&` becomes
+  `struct Search<'a> { g: &'a TracedGraph, t: &'a Tracer, .. }`, since recording methods take
+  `&self`. If the class changes the graph (`add_edge`, `remove_edge`, `set_weight` take
+  `&mut self`), hold `&'a mut TracedGraph`. Where other code changes the same structure too, let
+  one owner hold it and pass it to the others as a parameter.
+- Give your own methods `&self` when they only read and record, so they can be called inside an
+  index expression or alongside other borrows.
+- Two structures that share one `TracedNodes` pool in C++: keep the pool in one place and pass
+  `&mut TracedNodes` (or a small context struct) to each method. A recursive owned structure (a
+  van Emde Boas tree) keeps the tracer, the pool and its marks in a context struct beside it.
+- A tree of pointers (`deque<Position*>`) becomes a `Vec` of nodes indexed by number next to the
+  `TracedNodes`, in one struct; recursion takes `&mut` of that struct.
+- A C++ helper that returns a reference to one of two member arrays, or that may write into one
+  of its own inputs (`multiply(result, power, result)`): put the two in `[TracedArray; 2]` (or
+  `[TracedGrid; 2]`) and pass indices, one borrow per statement.
+- Where C++ swaps two `Side*` pointers each round (bidirectional search), keep a `bool` turn and
+  borrow `(&mut a, &b)` or `(&mut b, &a)` afresh each round.
+- A lambda that captures several traced structures becomes a small free function taking them as
+  `&mut` arguments; a tree-walking predictor becomes a free function over
+  `(&TracedNodes, &[Rule])`.
+- `g.neighbors(u)` owns its list, so its loop may call `&mut self` methods. A plain slice does
+  not: copy it (`let next = g.adjacent(u).to_vec();`, or `self.adj[u].clone()`) before a loop
+  that changes the graph or recurses through `&mut self`.
+- A struct that holds `&mut TracedGrid` can lend its grids to a second, paused instance by passing
+  reborrowed fields (`&mut *self.grid`).
+- `nodes.next(n)` and the other link getters are untraced reads returning `Option<Node>`, which is
+  `Copy`: `nodes.set_next(n, nodes.next(m))` compiles as it is.
+- A traced read whose result C++ ignores stays a plain statement, `a.get(i);`: the event is the
+  point, and the getters are not `#[must_use]`.
+- A temporary such as `&Vec::new()` inside an `if` expression argument is dropped too early: bind
+  it to a local first.
+
+**Numbers**
+
+- A C++ `int` index that can reach `-1` is `i64`, not `usize`; `for (i = n - 1; i >= 0; --i)` is
+  `for i in (0..n).rev()`.
+- C++ `int` arithmetic that Python does unbounded is `i64` at least (see the pitfalls).
+- A 32-bit hash (FNV, murmur style) is `u32` with `wrapping_mul` and `wrapping_add`, which wrap at
+  2^32 exactly as the C++ `uint32_t` does. Hashes masked to 31 bits, and
+  `x * 2654435761 % 2^32` with `x` below 2^31, fit in `i64` without wrapping.
+- A file-level table that C++ computes in a function is
+  `static LEONARDO: LazyLock<Vec<i64>> = LazyLock::new(leonardo_numbers);`.
+
+**Sorting and ties**
+
+- `std::stable_sort` with a "greater" comparator is `order.sort_by(|&i, &j| key(j).cmp(&key(i)))`,
+  or `sort_by_key(|&i| Reverse(key(i)))`; both are stable, so equal keys keep their order.
+- `std::stable_sort` with a boolean `less` becomes a comparator that says `Equal` when neither is
+  less (with `use std::cmp::Ordering::*;`):
+
+  ```rust
+  v.sort_by(|a, b| if less(a, b) { Less } else if less(b, a) { Greater } else { Equal });
+  ```
+
+**C++ defaults that Rust writes out**
+
+Rust has no default arguments; the call gives every value the C++ left out.
+
+| C++ | Rust |
+|---|---|
+| `plane.add(x, y, "a")` | `plane.add_with(x, y, "a", "dot")`; an optional label is `if i == 0 { Some("a") } else { None }` |
+| `plane.path(name, points)` | `plane.path(name, &points, false, None)`; clearing a path is `plane.path(name, &[], false, None)` |
+| `text.remove(i)` | `text.remove(i, 1)` |
+| `t.plot(id, series, x, y, PlotOptions{.steps = {...}})` | `t.plot_with(id, &series, x, y, &PlotOptions { steps: &names, ..Default::default() })`; `steps` is `&[&str]`, so turn a `Vec<String>` into a `Vec<&str>` first |
+| `t.buckets(id, n, labels)` | `t.labelled_buckets(id, n, &labels)` |
+| `table.put(b, key, label)`, `put(b, key, value, label)` | `put_labelled(b, key, label)`, `put_value_labelled(b, key, value, label)` |
+| `t.queue("beam", "map")` | `t.queue_of::<usize>("beam", "map")`; likewise `priority_queue_of` |
+
+**C++ constructs**
+
+- A virtual base class with a shared `simulate()` is a trait with a default method, the variants
+  held as `Box<dyn Trait>`.
+- A `throw` inside a recursive parser is a `Result<_, ParseError>` passed up with `?`;
+  `return Err(self.fail(..))` lets `fail` record its note and mark first.
+- A topic's own `struct Entry` or `enum Edge` clashes with `std::collections::hash_map::Entry`
+  and with the prelude's `Edge`: import `std::collections::hash_map` and write
+  `hash_map::Entry::Vacant(..)`, and bring the variants of a local `Edge` in with
+  `use self::Edge::{..};`.
+
+**Clippy rules this repository hits**
+
+| Lint | Accepted fix |
+|---|---|
+| `approx_constant` (`6.283185307179586`) | `std::f64::consts::TAU`, `LN_10` and so on: the same bits |
+| `collapsible_if` | merging `if a { x } else if b { x }` into `if a \|\| b { x }` keeps the events: `\|\|` short-circuits, so a traced read in `b` still happens only when `a` is false |
+| `int_plus_one` | `x <= n - 1` is `x < n`; `i - r - 1 >= 0` is `i - r > 0` |
+| `len_zero` | `!item[key].is_empty()` (it panics on null, as `len` does) |
+| `manual_is_multiple_of` | `x.is_multiple_of(2)` for `x % 2 == 0` on an unsigned `x` (on a signed one, `x % 2 == 1` is not Python's: use `rem_euclid`) |
+| `manual_clamp` | `x.clamp(lo, hi)` for a ternary clamp (it panics if `lo > hi`) |
+| `manual_pop_if` | `v.pop_if(\|x\| ..)` when the branch only pops; when it does more, test `!v.is_empty() && cond(&v[v.len() - 1])` |
+| `mut_range_bound` | a bound changed inside `for i in a..b` has no effect; loop over `chunks.iter().enumerate()` or write a `while` |
+| `needless_late_init` | `let x;` assigned in branches becomes `let x = if .. { .. } else { .. };` |
+| `unnecessary_sort_by` | `sort_by_key`, with `Reverse(..)` for a descending tuple key |
+| `too_many_arguments` | group the traced views into a small struct, or the settings into a `Copy` struct built with `..base` |
+
+An unused-assignment warning on a variable that only one branch reads goes away when the variable
+becomes a `let` inside that branch.
