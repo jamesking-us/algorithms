@@ -23,7 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 BUILD = ROOT / "build"
-LANGS = ["python", "cpp", "csharp", "java"]
+LANGS = ["python", "cpp", "csharp", "java", "typescript"]
+W = max(len(lang) for lang in LANGS)  # column width for a language name
 TOLERANCE = 1e-9
 
 
@@ -71,6 +72,8 @@ def build(lang: str) -> None:
             "-o", "build/csharp", "--nologo", "-v", "quiet"])
     elif lang == "java":
         sh(["gradle", "-p", "impl/java", "-q", "classes"])
+    elif lang == "typescript":
+        pass  # Node runs the .ts files directly, stripping the types; `npm test` type-checks them.
 
 
 def runner(lang: str) -> list[str]:
@@ -79,6 +82,7 @@ def runner(lang: str) -> list[str]:
         "cpp": ["build/cpp/algoviz-runner"],
         "csharp": ["dotnet", "build/csharp/Algoviz.dll"],
         "java": ["java", "-cp", "impl/java/build/classes/java/main", "algoviz.Runner"],
+        "typescript": ["node", "impl/typescript/algoviz/runner.ts"],
     }[lang]
 
 
@@ -201,8 +205,8 @@ def check(selected: list[dict], langs: list[str]) -> dict[str, dict[tuple[str, s
                     problem = f"unreadable trace: {error}"
             if problem:
                 bad += 1
-                print(f"FAIL {lang:7} {topic_id} {name}\n    {problem}")
-        print(f"{lang:7} {len(outputs) - bad}/{len(outputs)} traces match golden")
+                print(f"FAIL {lang:{W}} {topic_id} {name}\n    {problem}")
+        print(f"{lang:{W}} {len(outputs) - bad}/{len(outputs)} traces match golden")
         failures += bad
     if failures:
         sys.exit(f"{failures} trace(s) do not match")
@@ -235,30 +239,31 @@ def cmd_fuzz(args) -> None:
             jobs.append((topic["id"], f"fuzz-{index}", path))
         jobs_by_topic[topic["id"]] = jobs
 
-    reference = None
+    # Python is the reference: every other language present for a topic must match it, and so
+    # each other. It runs even when --langs leaves it out.
+    reference = run("python", [job for topic in selected for job in jobs_by_topic[topic["id"]]], tag="fuzz")
+    print(f"{'python':{W}} generated {len(reference)} reference traces")
     failures = 0
     for lang in args.langs:
+        if lang == "python":
+            continue
         jobs = [
             job
             for topic in selected
             if lang in topic.get("sources", {})
-            for job in jobs_by_topic.get(topic["id"], [])
+            for job in jobs_by_topic[topic["id"]]
         ]
         if not jobs:
             continue
         build(lang)
         outputs = run(lang, jobs, tag="fuzz")
-        if lang == "python":
-            reference = outputs
-            print(f"python  generated {len(outputs)} reference traces")
-            continue
         bad = 0
         for key, path in outputs.items():
             problem = difference(canonical(*read_trace(reference[key])), canonical(*read_trace(path)))
             if problem:
                 bad += 1
-                print(f"FAIL {lang:7} {key[0]} {key[1]}\n    {problem}")
-        print(f"{lang:7} {len(outputs) - bad}/{len(outputs)} fuzz traces match Python")
+                print(f"FAIL {lang:{W}} {key[0]} {key[1]}\n    {problem}")
+        print(f"{lang:{W}} {len(outputs) - bad}/{len(outputs)} fuzz traces match Python")
         failures += bad
     if failures:
         sys.exit(f"{failures} fuzz trace(s) do not match")
@@ -320,15 +325,19 @@ def write_python_archive(path: Path) -> None:
 
 
 def cmd_coverage(args) -> None:
+    """One row per topic, one column per language, and how many topics each language has."""
     selected = topics(None)
-    print(f"{'topic':44} " + " ".join(f"{lang:7}" for lang in LANGS))
+    totals = dict.fromkeys(LANGS, 0)
+    print(f"{'topic':44} " + " ".join(f"{lang:{W}}" for lang in LANGS))
     for topic in selected:
         cells = []
         for lang in LANGS:
             source = topic.get("sources", {}).get(lang)
-            cells.append(f"{'yes' if source and (ROOT / source).exists() else '-':7}")
+            present = bool(source) and (ROOT / source).exists()
+            totals[lang] += present
+            cells.append(f"{'yes' if present else '-':{W}}")
         print(f"{topic['id']:44} " + " ".join(cells))
-    print(f"{len(selected)} topic(s)")
+    print(f"{f'{len(selected)} topic(s)':44} " + " ".join(f"{totals[lang]:<{W}}" for lang in LANGS))
 
 
 def main() -> None:

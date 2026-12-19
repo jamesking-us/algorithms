@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
-import { anchor, base, concepts, modules, topics, type Topic } from '../../lib/catalog';
+import { anchor, base, concepts, languages, modules, topics, type Topic } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return topics().map((topic) => ({ params: { id: topic.id }, props: { topic } }));
@@ -17,6 +17,7 @@ const module = modules().find((m) => m.letter === topic.module);
 const lesson = await getEntry('lessons', topic.id);
 const Lesson = lesson ? (await render(lesson)).Content : null;
 const complexity = Object.entries(topic.complexity ?? {});
+const langs = languages(topic);
 const shows = concepts().flatMap((group) => group.terms.filter((concept) => concept.topics.includes(topic.id)));
 ---
 
@@ -36,7 +37,7 @@ const shows = concepts().flatMap((group) => group.terms.filter((concept) => conc
 
   <p class="keys">
     <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> ten steps ·
-    <kbd>Home</kbd> <kbd>End</kbd> · <kbd>1</kbd>–<kbd>4</kbd> language · <kbd>T</kbd> projector theme · <kbd>F</kbd> lecture mode ·
+    <kbd>Home</kbd> <kbd>End</kbd> · <kbd>1</kbd>–<kbd>{langs.length}</kbd> language · <kbd>T</kbd> projector theme · <kbd>F</kbd> lecture mode ·
     <kbd>Q</kbd> predict the next step · <kbd>D</kbd> describe the picture to a screen reader ·
     <kbd>S</kbd> save the step as an image.
     Drag the bar between the animation and the code to give either more room; double-click it to reset.

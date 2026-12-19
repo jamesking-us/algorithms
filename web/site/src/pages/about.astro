@@ -1,29 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import { base } from '../lib/catalog';
+import { base, languageCounts, listed, topics } from '../lib/catalog';
+
+const total = topics().length;
+const counts = languageCounts();
+const coverage = listed(
+  counts.map(({ name, topics: n }, k) => `${name}${k === 0 ? ' has' : ''} ${n === total ? `all ${n}` : n}`),
+);
 ---
 
 <Base title="How it works · Visual Algorithms">
   <article class="prose">
     <h1>How it works</h1>
     <p>
-      Nothing on this site is a hand-drawn animation. Every topic is ordinary code, written four times, in
-      C++, C#, Java and Python. When that code runs, a small library records what it does to its data: which
+      Nothing on this site is a hand-drawn animation. Every topic is ordinary code, written in up to eight
+      languages: Python, C++, C#, Java, TypeScript, Go, Rust and C. When that code runs, a small library records what it does to its data: which
       elements it compared, what it swapped, which edge it followed. The recording is called a
       <strong>trace</strong>, and the player on each page replays it.
     </p>
 
-    <h2>One recording, four languages</h2>
+    <h2>One recording, every language</h2>
     <p>
-      For the same input, all four implementations must produce the same trace, event for event. That is
-      checked automatically on every change, on hand-picked inputs and on randomly generated ones. It is what
+      For the same input, every implementation of a topic must produce the same trace, event for event. That
+      is checked automatically on every change, on hand-picked inputs and on randomly generated ones. It is what
       lets you switch language tabs in the middle of a run and land on the corresponding line.
+    </p>
+    <p>
+      Not every topic is in every language yet: of the {total} topics, {coverage}. The tabs above the code
+      show the languages a topic has.
     </p>
 
     <h2>What you can do with it</h2>
     <ul>
       <li>Step forwards and backwards, or drag the slider to any point in the run.</li>
-      <li>Follow the highlighted source line in any of the four languages.</li>
+      <li>Follow the highlighted source line in any of the topic's languages.</li>
       <li>Choose inputs that show the best case, the worst case and the awkward cases.</li>
       <li>Press <code>F</code> for lecture mode and <code>T</code> for a high-contrast projector theme.</li>
       <li>Copy the address bar to link to the exact step you are looking at.</li>

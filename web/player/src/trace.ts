@@ -1,14 +1,18 @@
 // Types for trace bundles. The format itself is specified in spec/trace-v1.md.
 
-export type Lang = 'python' | 'cpp' | 'csharp' | 'java';
+export type Lang = 'python' | 'cpp' | 'csharp' | 'java' | 'typescript' | 'go' | 'rust' | 'c';
 
-export const LANGS: Lang[] = ['python', 'cpp', 'csharp', 'java'];
+export const LANGS: Lang[] = ['python', 'cpp', 'csharp', 'java', 'typescript', 'go', 'rust', 'c'];
 
 export const LANG_NAMES: Record<Lang, string> = {
   python: 'Python',
   cpp: 'C++',
   csharp: 'C#',
   java: 'Java',
+  typescript: 'TypeScript',
+  go: 'Go',
+  rust: 'Rust',
+  c: 'C',
 };
 
 export interface TraceEvent {
