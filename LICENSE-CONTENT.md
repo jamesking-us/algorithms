@@ -16,4 +16,5 @@ including teaching in a course, as long as you credit "Visual Algorithms by
 James King" and link to https://visualalgorithms.org. The full legal terms are
 at <https://creativecommons.org/licenses/by-nc/4.0/legalcode>.
 
-The source code is licensed separately under the MIT License; see [LICENSE](LICENSE).
+The source code (the implementations, the tools, the web player and site code, and the inputs and
+traces) is licensed separately under the MIT License; see [LICENSE](LICENSE).
