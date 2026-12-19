@@ -26,7 +26,7 @@ import { PlotView } from './scenes/plot';
 import { TextView } from './scenes/text';
 import { Stage, type SceneView } from './stage';
 import { sampleValues } from './table';
-import { clampSplit, splitAt, SPLIT_KEY, SPLIT_MAX, SPLIT_MIN, SPLIT_STEP } from './split';
+import { clampSplit, fitSplit, splitAt, SPLIT_KEY, SPLIT_MAX, SPLIT_MIN, SPLIT_STEP } from './split';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
 
@@ -115,6 +115,7 @@ export class AlgoPlayer extends HTMLElement {
   private custom: Bundle | null = null;
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   private themeObserver: MutationObserver | null = null;
+  private resizeObserver: ResizeObserver | null = null;
 
   private el!: {
     stage: HTMLElement; legend: HTMLElement; message: HTMLElement; stepNo: HTMLElement; caption: HTMLElement;
@@ -258,9 +259,36 @@ export class AlgoPlayer extends HTMLElement {
     document.removeEventListener('keydown', this.onKey);
     window.removeEventListener('hashchange', this.onHash);
     this.themeObserver?.disconnect();
+    this.resizeObserver?.disconnect();
   }
 
   // -- the divider between the stage and the source -------------------------------------
+
+  /** Set the source panel's share; `keep` stores it as the reader's choice, and null goes back to fitting. */
+  private applySplit: (share: number | null, keep: boolean) => void = () => {};
+
+  /**
+   * Until the reader moves the divider, widen the source panel to show its longest line, as far as
+   * FIT_MAX allows. On a wide screen that shows the whole program with no sideways scrolling.
+   */
+  private fitCode(): void {
+    if (this.compact || localStorage.getItem(SPLIT_KEY) !== null || this.classList.contains('ap-resizing')) return;
+    if (window.matchMedia('(max-width: 960px)').matches) return;
+    const source = this.sources.get(this.language);
+    const pre = source?.querySelector<HTMLElement>('pre');
+    const code = this.querySelector<HTMLElement>('.ap-code');
+    if (!source || !pre || !code || source.hidden) return;
+    // The longest line, measured apart from the panel's present width, plus what frames it.
+    pre.style.width = 'max-content';
+    const lines = pre.getBoundingClientRect().width;
+    pre.style.width = '';
+    const frame = code.offsetWidth - code.clientWidth + (source.offsetWidth - source.clientWidth) + 2;
+    const style = getComputedStyle(this);
+    const width = this.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const base = document.fullscreenElement === this ? 38 : 42;
+    const share = fitSplit(lines + frame, width, base);
+    this.applySplit(share === base ? null : share, false);
+  }
 
   /** Let the reader drag the divider, or move it with the arrow keys, and remember where they left it. */
   private setUpDivider(divider: HTMLElement): void {
@@ -268,13 +296,17 @@ export class AlgoPlayer extends HTMLElement {
       if (share === null) {
         this.style.removeProperty('--ap-code-width');
         divider.removeAttribute('aria-valuenow');
-        if (keep) localStorage.removeItem(SPLIT_KEY);
+        if (keep) {
+          localStorage.removeItem(SPLIT_KEY);
+          this.fitCode();
+        }
         return;
       }
       this.style.setProperty('--ap-code-width', `${share}%`);
       divider.setAttribute('aria-valuenow', String(share));
       if (keep) localStorage.setItem(SPLIT_KEY, String(share));
     };
+    this.applySplit = apply;
     /** The share on screen now, measured, so the keys work before anything has been stored. */
     const current = () => {
       const whole = this.getBoundingClientRect().width;
@@ -282,6 +314,17 @@ export class AlgoPlayer extends HTMLElement {
       return whole > 0 ? (code / whole) * 100 : SPLIT_MIN;
     };
     apply(clampSplit(localStorage.getItem(SPLIT_KEY)), false);
+
+    // Refit when the player changes width (a resized window, lecture mode) and once the code font is in.
+    let lastWidth = 0;
+    this.resizeObserver = new ResizeObserver(() => {
+      const width = Math.round(this.getBoundingClientRect().width);
+      if (width === lastWidth) return;
+      lastWidth = width;
+      this.fitCode();
+    });
+    this.resizeObserver.observe(this);
+    void document.fonts?.ready.then(() => this.fitCode());
 
     let dragging = false;
     divider.addEventListener('pointerdown', (event) => {
@@ -709,6 +752,7 @@ export class AlgoPlayer extends HTMLElement {
       tab.setAttribute('aria-selected', String(tab.dataset.lang === lang));
     }
     this.highlightLine();
+    this.fitCode();
     if (this.model) this.writeHash();
   }
 
