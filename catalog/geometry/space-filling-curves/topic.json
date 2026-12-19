@@ -1,0 +1,37 @@
+{
+  "id": "geometry/space-filling-curves",
+  "title": "Space-filling curves: Z-order and Hilbert",
+  "module": "K",
+  "tier": 2,
+  "summary": "Number the cells of a 2^k by 2^k grid along one path: the Z-order curve by interleaving the bits of x and y, the Hilbert curve by rotating each quadrant so that neighbours on the curve are neighbours on the grid. A rectangle of cells becomes a few ranges of the numbering.",
+  "complexity": {
+    "best": "O(k) to encode a point",
+    "average": "O(k) per point either way",
+    "worst": "O(k) per point; a query of m cells costs O(m log m) here to list its ranges",
+    "space": "O(1) per point"
+  },
+  "inputs": [
+    {
+      "id": "across-the-middle",
+      "title": "A rectangle across the middle: 6 ranges on Z, 3 on Hilbert"
+    },
+    {
+      "id": "aligned-quadrant",
+      "title": "A whole quadrant is one range on either curve"
+    },
+    {
+      "id": "one-row",
+      "title": "One row of cells: Hilbert is no better here"
+    },
+    {
+      "id": "small-grid",
+      "title": "A 4 by 4 grid, small enough to check by hand"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/space_filling_curves.py",
+    "cpp": "impl/cpp/topics/geometry/space_filling_curves.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/SpaceFillingCurves.cs",
+    "java": "impl/java/src/main/java/topics/geometry/SpaceFillingCurves.java"
+  }
+}

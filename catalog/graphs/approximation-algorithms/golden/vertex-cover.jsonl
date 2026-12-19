@@ -1,0 +1,43 @@
+{"trace": 1, "topic": "graphs/approximation-algorithms", "input": "vertex-cover"}
+{"op": "legend", "state": "path", "name": "Taken edge"}
+{"op": "legend", "state": "done", "name": "In the cover"}
+{"op": "legend", "state": "visited", "name": "Already covered"}
+{"op": "legend", "state": "target", "name": "In a smallest cover"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "A", "x": 0.1, "y": 0.2}, {"label": "B", "x": 0.4, "y": 0.1}, {"label": "C", "x": 0.7, "y": 0.2}, {"label": "D", "x": 0.9, "y": 0.5}, {"label": "E", "x": 0.7, "y": 0.85}, {"label": "F", "x": 0.4, "y": 0.9}, {"label": "G", "x": 0.1, "y": 0.7}, {"label": "H", "x": 0.45, "y": 0.5}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 0, 1], [7, 1, 1], [7, 3, 1], [7, 5, 1]]}
+{"op": "note", "text": "Take any edge with neither end covered, and put both its ends in the cover"}
+{"op": "graph.inspect", "id": "g", "u": 0, "v": 1}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "var", "name": "cover", "value": 2}
+{"op": "graph.inspect", "id": "g", "u": 1, "v": 2}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 2, "v": 3}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "var", "name": "cover", "value": 4}
+{"op": "graph.inspect", "id": "g", "u": 3, "v": 4}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 4, "v": 5}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "path"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "var", "name": "cover", "value": 6}
+{"op": "graph.inspect", "id": "g", "u": 5, "v": 6}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 6, "v": 0}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 0, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 1}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 1, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 3}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 3, "state": "visited"}
+{"op": "graph.inspect", "id": "g", "u": 7, "v": 5}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 5, "state": "visited"}
+{"op": "note", "text": "The 3 taken edges share no ends, so any cover needs a different node for each of them: at least 3 nodes. This cover has 6, so it is at most twice the smallest"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "target"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "target"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "target"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "target"}
+{"op": "var", "name": "smallest cover", "value": 4}
+{"op": "note", "text": "Trying every set of nodes finds a smallest cover: A, B, D, F, 4 nodes. The ratio is 1.5"}

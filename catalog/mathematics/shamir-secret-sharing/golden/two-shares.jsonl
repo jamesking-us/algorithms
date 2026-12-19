@@ -1,0 +1,34 @@
+{"trace": 1, "topic": "mathematics/shamir-secret-sharing", "input": "two-shares"}
+{"op": "legend", "state": "target", "name": "Corrupted"}
+{"op": "var", "name": "modulus", "value": 17}
+{"op": "note", "text": "The secret, 11, is a0, the constant term of a polynomial of degree 2 whose other coefficients are random. Share x is the polynomial's value at x, for x = 1 to 5"}
+{"op": "array.new", "id": "coefficients", "values": [11, 10, 11], "labels": ["a0", "a1", "a2"]}
+{"op": "grid.new", "id": "shares", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["dealt", "received"], "col_labels": ["x=1", "x=2", "x=3", "x=4", "x=5"]}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 0, "value": 15}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 1, "value": 7}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 2, "value": 4}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 3, "value": 6}
+{"op": "grid.set", "id": "shares", "r": 0, "c": 4, "value": 13}
+{"op": "var", "name": "check value", "value": "2bd7"}
+{"op": "grid.set", "id": "shares", "r": 1, "c": 1, "value": 7}
+{"op": "grid.set", "id": "shares", "r": 1, "c": 3, "value": 6}
+{"op": "note", "text": "Only 2 shares. Try each possible secret s: the polynomial through (0, s) and the shares exists for every s. Below, the value it gives share 1"}
+{"op": "array.new", "id": "share 1 for each guess", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "labels": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]}
+{"op": "array.set", "id": "share 1 for each guess", "i": 0, "value": 13}
+{"op": "array.set", "id": "share 1 for each guess", "i": 1, "value": 7}
+{"op": "array.set", "id": "share 1 for each guess", "i": 2, "value": 1}
+{"op": "array.set", "id": "share 1 for each guess", "i": 3, "value": 12}
+{"op": "array.set", "id": "share 1 for each guess", "i": 4, "value": 6}
+{"op": "array.set", "id": "share 1 for each guess", "i": 5, "value": 0}
+{"op": "array.set", "id": "share 1 for each guess", "i": 6, "value": 11}
+{"op": "array.set", "id": "share 1 for each guess", "i": 7, "value": 5}
+{"op": "array.set", "id": "share 1 for each guess", "i": 8, "value": 16}
+{"op": "array.set", "id": "share 1 for each guess", "i": 9, "value": 10}
+{"op": "array.set", "id": "share 1 for each guess", "i": 10, "value": 4}
+{"op": "array.set", "id": "share 1 for each guess", "i": 11, "value": 15}
+{"op": "array.set", "id": "share 1 for each guess", "i": 12, "value": 9}
+{"op": "array.set", "id": "share 1 for each guess", "i": 13, "value": 3}
+{"op": "array.set", "id": "share 1 for each guess", "i": 14, "value": 14}
+{"op": "array.set", "id": "share 1 for each guess", "i": 15, "value": 8}
+{"op": "array.set", "id": "share 1 for each guess", "i": 16, "value": 2}
+{"op": "note", "text": "Every guess fits, and each gives share 1 a different value: the 2 shares say nothing at all about the secret"}

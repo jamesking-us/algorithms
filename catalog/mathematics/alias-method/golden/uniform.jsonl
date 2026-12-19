@@ -1,0 +1,58 @@
+{"trace": 1, "topic": "mathematics/alias-method", "input": "uniform"}
+{"op": "legend", "state": "frontier", "name": "Below 1: small"}
+{"op": "legend", "state": "visited", "name": "1 or more: large"}
+{"op": "legend", "state": "done", "name": "Own share"}
+{"op": "legend", "state": "path", "name": "Alias share"}
+{"op": "plane.new", "id": "columns", "x_min": 0.0, "x_max": 4.0, "y_min": 0.0, "y_max": 1.15, "x_label": "column", "y_label": "probability times n"}
+{"op": "plane.path", "id": "columns", "name": "full", "points": [[0.0, 1.0], [4.0, 1.0]], "closed": false, "state": null}
+{"op": "seq.new", "id": "small", "kind": "stack", "of": null}
+{"op": "seq.new", "id": "large", "kind": "stack", "of": null}
+{"op": "plane.path", "id": "columns", "name": "N", "points": [[0.1, 0.0], [0.9, 0.0], [0.9, 1.0], [0.1, 1.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "E", "points": [[1.1, 0.0], [1.9, 0.0], [1.9, 1.0], [1.1, 1.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "S", "points": [[2.1, 0.0], [2.9, 0.0], [2.9, 1.0], [2.1, 1.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "W", "points": [[3.1, 0.0], [3.9, 0.0], [3.9, 1.0], [3.1, 1.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "seq.push_back", "id": "large", "value": "N"}
+{"op": "seq.push_back", "id": "large", "value": "E"}
+{"op": "seq.push_back", "id": "large", "value": "S"}
+{"op": "seq.push_back", "id": "large", "value": "W"}
+{"op": "note", "text": "Each outcome's probability times n is drawn as a bar: a full column is 1. Bars below 1 go on the small list, the rest on the large list"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "W", "points": [[3.1, 0.0], [3.9, 0.0], [3.9, 1.0], [3.1, 1.0]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 0, "x": 3.5, "y": 0.5, "label": "W", "shape": "dot"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "S", "points": [[2.1, 0.0], [2.9, 0.0], [2.9, 1.0], [2.1, 1.0]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 1, "x": 2.5, "y": 0.5, "label": "S", "shape": "dot"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "E", "points": [[1.1, 0.0], [1.9, 0.0], [1.9, 1.0], [1.1, 1.0]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 2, "x": 1.5, "y": 0.5, "label": "E", "shape": "dot"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "N", "points": [[0.1, 0.0], [0.9, 0.0], [0.9, 1.0], [0.1, 1.0]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 3, "x": 0.5, "y": 0.5, "label": "N", "shape": "dot"}
+{"op": "note", "text": "Every column is full and holds at most two outcomes. To sample: pick a column (1 in 4), then keep its own outcome with probability equal to its own height, else take its alias"}
+{"op": "array.new", "id": "samples", "values": [0, 0, 0, 0], "labels": ["N", "E", "S", "W"]}
+{"op": "plane.probe", "id": "columns", "point": 3}
+{"op": "array.set", "id": "samples", "i": 0, "value": 1}
+{"op": "plane.probe", "id": "columns", "point": 1}
+{"op": "array.set", "id": "samples", "i": 2, "value": 1}
+{"op": "plane.probe", "id": "columns", "point": 2}
+{"op": "array.set", "id": "samples", "i": 1, "value": 1}
+{"op": "plane.probe", "id": "columns", "point": 3}
+{"op": "array.set", "id": "samples", "i": 0, "value": 2}
+{"op": "plane.probe", "id": "columns", "point": 2}
+{"op": "array.set", "id": "samples", "i": 1, "value": 2}
+{"op": "note", "text": "Skipping ahead: 3995 more samples, each one column and one coin"}
+{"op": "array.set", "id": "samples", "i": 0, "value": 981}
+{"op": "array.set", "id": "samples", "i": 1, "value": 988}
+{"op": "array.set", "id": "samples", "i": 2, "value": 995}
+{"op": "array.set", "id": "samples", "i": 3, "value": 1036}
+{"op": "grid.new", "id": "check", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["target", "drawn"], "col_labels": ["N", "E", "S", "W"]}
+{"op": "grid.set", "id": "check", "r": 0, "c": 0, "value": 1000}
+{"op": "grid.set", "id": "check", "r": 1, "c": 0, "value": 981}
+{"op": "grid.set", "id": "check", "r": 0, "c": 1, "value": 1000}
+{"op": "grid.set", "id": "check", "r": 1, "c": 1, "value": 988}
+{"op": "grid.set", "id": "check", "r": 0, "c": 2, "value": 1000}
+{"op": "grid.set", "id": "check", "r": 1, "c": 2, "value": 995}
+{"op": "grid.set", "id": "check", "r": 0, "c": 3, "value": 1000}
+{"op": "grid.set", "id": "check", "r": 1, "c": 3, "value": 1036}
+{"op": "var", "name": "linear search comparisons", "value": 10171}
+{"op": "note", "text": "The target row is samples x probability, rounded down. Drawing the same number by walking the running sum took 2.54 comparisons per sample on average; the alias table takes one column and one coin, however many outcomes there are"}

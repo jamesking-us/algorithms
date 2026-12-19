@@ -1,0 +1,33 @@
+{
+  "id": "mathematics/shamir-secret-sharing",
+  "title": "Shamir secret sharing",
+  "module": "J",
+  "tier": 2,
+  "summary": "Hide a secret as the constant term of a random polynomial of degree k − 1 over a prime field and hand out its values at n points: any k of them rebuild the secret by Lagrange interpolation at zero, and any k − 1 are consistent with every possible secret.",
+  "complexity": {
+    "best": "O(n·k) to deal",
+    "average": "O(k²) to rebuild",
+    "worst": "O(k²) multiplications and k inverses to rebuild",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "three-of-five",
+      "title": "Three of five shares rebuild the secret"
+    },
+    {
+      "id": "two-shares",
+      "title": "Two shares fit every possible secret"
+    },
+    {
+      "id": "corrupted-share",
+      "title": "A corrupted share rebuilds the wrong secret, and the check value notices"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/shamir_secret_sharing.py",
+    "cpp": "impl/cpp/topics/mathematics/shamir_secret_sharing.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/ShamirSecretSharing.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/ShamirSecretSharing.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "graphs/approximation-algorithms",
+  "title": "Approximation algorithms: vertex cover, set cover, Christofides",
+  "module": "F",
+  "tier": 3,
+  "summary": "Fast algorithms with a proof of how far from optimal they can be: a vertex cover from a maximal matching (at most twice the smallest), greedy set cover (within a logarithmic factor) and Christofides' tour for metric travelling salesman (at most 1.5 times the shortest), each checked against the optimum by brute force.",
+  "complexity": {
+    "best": "O(E) vertex cover",
+    "average": "O(sets · elements) per greedy round",
+    "worst": "O(n³) Christofides with a polynomial matching; the brute-force matching here is exponential",
+    "space": "O(n²)"
+  },
+  "inputs": [
+    {
+      "id": "vertex-cover",
+      "title": "Vertex cover: take both ends of every uncovered edge"
+    },
+    {
+      "id": "set-cover",
+      "title": "Greedy set cover takes three sets where two suffice"
+    },
+    {
+      "id": "christofides",
+      "title": "Christofides: tree, matching, Euler tour, shortcuts"
+    },
+    {
+      "id": "tight",
+      "title": "Vertex cover on K3,3: exactly twice the optimum"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/graphs/approximation_algorithms.py",
+    "cpp": "impl/cpp/topics/graphs/approximation_algorithms.cpp",
+    "csharp": "impl/csharp/Topics/Graphs/ApproximationAlgorithms.cs",
+    "java": "impl/java/src/main/java/topics/graphs/ApproximationAlgorithms.java"
+  }
+}

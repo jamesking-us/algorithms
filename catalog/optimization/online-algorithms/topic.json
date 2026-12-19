@@ -1,0 +1,37 @@
+{
+  "id": "optimization/online-algorithms",
+  "title": "Online algorithms: ski rental, secretary, paging",
+  "module": "L",
+  "tier": 2,
+  "summary": "Decide without seeing the future and compare with the best decision in hindsight: rent skis until the rent would reach the price (never more than twice the best), watch the first n/e candidates and then hire the first better one (the best with probability about 1/e), and evict the least recently used page (at most k times Belady's offline optimum).",
+  "complexity": {
+    "best": "O(1) per decision for ski rental and the secretary rule",
+    "average": "O(k) per request for LRU as written",
+    "worst": "O(n · k) per request for Belady, which needs the whole future",
+    "space": "O(k) frames"
+  },
+  "inputs": [
+    {
+      "id": "ski-rental",
+      "title": "Ski rental: the season ends on the day the skis are bought"
+    },
+    {
+      "id": "secretary",
+      "title": "The secretary problem: watch n/e, then take the first better one"
+    },
+    {
+      "id": "paging-adversary",
+      "title": "Paging against an adversary: LRU faults on every request"
+    },
+    {
+      "id": "paging-locality",
+      "title": "Paging with locality: LRU stays close to Belady"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/online_algorithms.py",
+    "cpp": "impl/cpp/topics/optimization/online_algorithms.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/OnlineAlgorithms.cs",
+    "java": "impl/java/src/main/java/topics/optimization/OnlineAlgorithms.java"
+  }
+}

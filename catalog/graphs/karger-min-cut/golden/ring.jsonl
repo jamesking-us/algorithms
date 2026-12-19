@@ -1,0 +1,127 @@
+{"trace": 1, "topic": "graphs/karger-min-cut", "input": "ring"}
+{"op": "legend", "state": "tree", "name": "Contracted"}
+{"op": "legend", "state": "rejected", "name": "Inside a group"}
+{"op": "legend", "state": "target", "name": "Cut edge"}
+{"op": "legend", "state": "active", "name": "Side of the first node"}
+{"op": "legend", "state": "done", "name": "Other side"}
+{"op": "graph.new", "id": "g", "directed": false, "nodes": [{"label": "A", "x": 0.5, "y": 0.1}, {"label": "B", "x": 0.783, "y": 0.217}, {"label": "C", "x": 0.9, "y": 0.5}, {"label": "D", "x": 0.783, "y": 0.783}, {"label": "E", "x": 0.5, "y": 0.9}, {"label": "F", "x": 0.217, "y": 0.783}, {"label": "G", "x": 0.1, "y": 0.5}, {"label": "H", "x": 0.217, "y": 0.217}], "edges": [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1], [7, 0, 1]]}
+{"op": "plot.new", "id": "cuts", "series": ["cut found", "best so far"], "x_label": "run", "y_label": "cut weight", "styles": ["line", "step"]}
+{"op": "plot.reference", "id": "cuts", "name": "minimum cut", "y": 2}
+{"op": "var", "name": "run", "value": 1}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "tree"}
+{"op": "var", "name": "groups", "value": 7}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "tree"}
+{"op": "var", "name": "groups", "value": 6}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "tree"}
+{"op": "var", "name": "groups", "value": 5}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "tree"}
+{"op": "var", "name": "groups", "value": 4}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "tree"}
+{"op": "var", "name": "groups", "value": 3}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "tree"}
+{"op": "var", "name": "groups", "value": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "done"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "target"}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 0, "state": "target"}
+{"op": "note", "text": "Run 1: two groups remain, and the edges between them weigh 2"}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 1, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 1, "y": 2}
+{"op": "var", "name": "run", "value": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 0, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "tree"}
+{"op": "var", "name": "groups", "value": 7}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "tree"}
+{"op": "var", "name": "groups", "value": 6}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 0, "state": "tree"}
+{"op": "var", "name": "groups", "value": 5}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "tree"}
+{"op": "var", "name": "groups", "value": 4}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "tree"}
+{"op": "var", "name": "groups", "value": 3}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "tree"}
+{"op": "var", "name": "groups", "value": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "active"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "active"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "active"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "active"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "target"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "target"}
+{"op": "note", "text": "Run 2: two groups remain, and the edges between them weigh 2"}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 2, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 2, "y": 2}
+{"op": "note", "text": "Skipping ahead: the other 10 runs are shown only on the chart"}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 3, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 3, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 4, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 4, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 5, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 5, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 6, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 6, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 7, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 7, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 8, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 8, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 9, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 9, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 10, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 10, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 11, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 11, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "cut found", "x": 12, "y": 2}
+{"op": "plot.add", "id": "cuts", "series": "best so far", "x": 12, "y": 2}
+{"op": "graph.node", "id": "g", "node": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 1, "v": 2, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 2, "v": 3, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 3, "v": 4, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 4, "v": 5, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 5, "v": 6, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 6, "v": 7, "state": "idle"}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 0, "state": "idle"}
+{"op": "graph.node", "id": "g", "node": 0, "state": "active"}
+{"op": "graph.node", "id": "g", "node": 1, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 2, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 3, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 4, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 5, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 6, "state": "done"}
+{"op": "graph.node", "id": "g", "node": 7, "state": "done"}
+{"op": "graph.edge", "id": "g", "u": 0, "v": 1, "state": "target"}
+{"op": "graph.edge", "id": "g", "u": 7, "v": 0, "state": "target"}
+{"op": "var", "name": "best cut", "value": 2}
+{"op": "var", "name": "runs that found the minimum", "value": 12}
+{"op": "note", "text": "12 of 12 runs found a cut of weight 2, the minimum. For 8 nodes the theory promises at least 1 run in 28: 28 runs all miss with probability below 1/e, and 28 times ln n runs below 1/n"}

@@ -1,0 +1,61 @@
+{"trace": 1, "topic": "geometry/space-filling-curves", "input": "small-grid"}
+{"op": "legend", "state": "visited", "name": "Curve"}
+{"op": "legend", "state": "frontier", "name": "Query"}
+{"op": "legend", "state": "target", "name": "Range read"}
+{"op": "plane.new", "id": "Z-order", "x_min": -0.5, "x_max": 3.5, "y_min": -0.5, "y_max": 3.5, "x_label": "x", "y_label": "y"}
+{"op": "plane.new", "id": "Hilbert", "x_min": -0.5, "x_max": 3.5, "y_min": -0.5, "y_max": 3.5, "x_label": "x", "y_label": "y"}
+{"op": "note", "text": "The grid is 4 by 4. The Z-order curve visits the cells in the order of their interleaved bits"}
+{"op": "plane.path", "id": "Z-order", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0]], "closed": false, "state": "visited"}
+{"op": "plane.path", "id": "Z-order", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, 0.0], [3.0, 0.0], [2.0, 1.0], [3.0, 1.0]], "closed": false, "state": "visited"}
+{"op": "plane.path", "id": "Z-order", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, 0.0], [3.0, 0.0], [2.0, 1.0], [3.0, 1.0], [0.0, 2.0], [1.0, 2.0], [0.0, 3.0], [1.0, 3.0]], "closed": false, "state": "visited"}
+{"op": "plane.path", "id": "Z-order", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, 0.0], [3.0, 0.0], [2.0, 1.0], [3.0, 1.0], [0.0, 2.0], [1.0, 2.0], [0.0, 3.0], [1.0, 3.0], [2.0, 2.0], [3.0, 2.0], [2.0, 3.0], [3.0, 3.0]], "closed": false, "state": "visited"}
+{"op": "var", "name": "Z jumps", "value": 7}
+{"op": "note", "text": "The Hilbert curve visits the same cells, turning each quadrant so that every step is to a neighbour"}
+{"op": "plane.path", "id": "Hilbert", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]], "closed": false, "state": "visited"}
+{"op": "plane.path", "id": "Hilbert", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0], [0.0, 2.0], [0.0, 3.0], [1.0, 3.0], [1.0, 2.0]], "closed": false, "state": "visited"}
+{"op": "plane.path", "id": "Hilbert", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0], [0.0, 2.0], [0.0, 3.0], [1.0, 3.0], [1.0, 2.0], [2.0, 2.0], [2.0, 3.0], [3.0, 3.0], [3.0, 2.0]], "closed": false, "state": "visited"}
+{"op": "plane.path", "id": "Hilbert", "name": "curve", "points": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0], [0.0, 2.0], [0.0, 3.0], [1.0, 3.0], [1.0, 2.0], [2.0, 2.0], [2.0, 3.0], [3.0, 3.0], [3.0, 2.0], [3.0, 1.0], [2.0, 1.0], [2.0, 0.0], [3.0, 0.0]], "closed": false, "state": "visited"}
+{"op": "var", "name": "Hilbert jumps", "value": 0}
+{"op": "plane.add", "id": "Z-order", "point": 0, "x": 2, "y": 1, "label": "P", "shape": "diamond"}
+{"op": "plane.add", "id": "Hilbert", "point": 0, "x": 2, "y": 1, "label": "P", "shape": "diamond"}
+{"op": "grid.new", "id": "encoding", "rows": 2, "cols": 6, "walls": [], "values": null, "row_labels": ["bit 1", "bit 0"], "col_labels": ["x", "y", "Z digit", "Hilbert x", "Hilbert y", "Hilbert digit"]}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 2, "value": 1}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 2, "value": 2}
+{"op": "var", "name": "Z index", "value": 6}
+{"op": "note", "text": "P = (2, 1). Its Z index is its digits read top to bottom, two bits each: 6. The Hilbert digits come from the same bits after each level's rotation"}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 4, "value": 0}
+{"op": "grid.set", "id": "encoding", "r": 0, "c": 5, "value": 3}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 3, "value": 0}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 4, "value": 1}
+{"op": "grid.set", "id": "encoding", "r": 1, "c": 5, "value": 1}
+{"op": "var", "name": "Hilbert index", "value": 13}
+{"op": "plane.path", "id": "Z-order", "name": "query", "points": [[0.5, -0.5], [2.5, -0.5], [2.5, 3.5], [0.5, 3.5]], "closed": true, "state": "frontier"}
+{"op": "seq.new", "id": "Z ranges", "kind": "list", "of": null}
+{"op": "plane.path", "id": "Z-order", "name": "range 1", "points": [[0.75, 0.0], [1.25, 0.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Z ranges", "value": "1"}
+{"op": "plane.path", "id": "Z-order", "name": "range 2", "points": [[1.0, 1.0], [2.0, 0.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Z ranges", "value": "3-4"}
+{"op": "plane.path", "id": "Z-order", "name": "range 3", "points": [[1.75, 1.0], [2.25, 1.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Z ranges", "value": "6"}
+{"op": "plane.path", "id": "Z-order", "name": "range 4", "points": [[0.75, 2.0], [1.25, 2.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Z ranges", "value": "9"}
+{"op": "plane.path", "id": "Z-order", "name": "range 5", "points": [[1.0, 3.0], [2.0, 2.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Z ranges", "value": "11-12"}
+{"op": "plane.path", "id": "Z-order", "name": "range 6", "points": [[1.75, 3.0], [2.25, 3.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Z ranges", "value": "14"}
+{"op": "var", "name": "Z ranges", "value": 6}
+{"op": "plane.path", "id": "Hilbert", "name": "query", "points": [[0.5, -0.5], [2.5, -0.5], [2.5, 3.5], [0.5, 3.5]], "closed": true, "state": "frontier"}
+{"op": "seq.new", "id": "Hilbert ranges", "kind": "list", "of": null}
+{"op": "plane.path", "id": "Hilbert", "name": "range 1", "points": [[1.0, 0.0], [1.0, 1.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Hilbert ranges", "value": "1-2"}
+{"op": "plane.path", "id": "Hilbert", "name": "range 2", "points": [[1.0, 3.0], [1.0, 2.0], [2.0, 2.0], [2.0, 3.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Hilbert ranges", "value": "6-9"}
+{"op": "plane.path", "id": "Hilbert", "name": "range 3", "points": [[2.0, 1.0], [2.0, 0.0]], "closed": false, "state": "target"}
+{"op": "seq.push_back", "id": "Hilbert ranges", "value": "13-14"}
+{"op": "var", "name": "Hilbert ranges", "value": 3}
+{"op": "note", "text": "The query covers 8 cells. Read from an index sorted along the curve, it takes 6 ranges on the Z curve and 3 on the Hilbert curve"}

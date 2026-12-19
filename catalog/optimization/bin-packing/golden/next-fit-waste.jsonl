@@ -1,0 +1,250 @@
+{"trace": 1, "topic": "optimization/bin-packing", "input": "next-fit-waste"}
+{"op": "legend", "state": "done", "name": "Optimal"}
+{"op": "legend", "state": "rejected", "name": "More than optimal"}
+{"op": "plane.new", "id": "bins", "x_min": 0.0, "x_max": 9.0, "y_min": 0.0, "y_max": 10.0, "x_label": "bin", "y_label": "space used"}
+{"op": "grid.new", "id": "bins used", "rows": 6, "cols": 1, "walls": [], "values": null, "row_labels": ["next fit", "first fit", "best fit", "first fit decreasing", "lower bound", "optimum"], "col_labels": ["bins"]}
+{"op": "grid.set", "id": "bins used", "r": 4, "c": 0, "value": 6}
+{"op": "note", "text": "Total size 56, capacity 10: no packing can use fewer than 6 bins"}
+{"op": "array.new", "id": "items", "values": [5, 9, 8, 5, 7, 9, 2, 9, 2], "labels": ["a", "b", "c", "d", "e", "f", "g", "h", "i"]}
+{"op": "var", "name": "rule", "value": "next fit"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 0}
+{"op": "array.get", "id": "items", "i": 0}
+{"op": "plane.path", "id": "bins", "name": "bin 1", "points": [[0.05, 0.0], [0.95, 0.0], [0.95, 10.0], [0.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "a", "points": [[0.15, 0.1], [0.85, 0.1], [0.85, 4.9], [0.15, 4.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 0, "x": 0.5, "y": 2.5, "label": "a 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 1}
+{"op": "array.get", "id": "items", "i": 1}
+{"op": "plane.path", "id": "bins", "name": "bin 2", "points": [[1.05, 0.0], [1.95, 0.0], [1.95, 10.0], [1.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "b", "points": [[1.15, 0.1], [1.85, 0.1], [1.85, 8.9], [1.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 1, "x": 1.5, "y": 4.5, "label": "b 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 2}
+{"op": "array.get", "id": "items", "i": 2}
+{"op": "plane.path", "id": "bins", "name": "bin 3", "points": [[2.05, 0.0], [2.95, 0.0], [2.95, 10.0], [2.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "c", "points": [[2.15, 0.1], [2.85, 0.1], [2.85, 7.9], [2.15, 7.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 2, "x": 2.5, "y": 4.0, "label": "c 8", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 3}
+{"op": "array.get", "id": "items", "i": 3}
+{"op": "plane.path", "id": "bins", "name": "bin 4", "points": [[3.05, 0.0], [3.95, 0.0], [3.95, 10.0], [3.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "d", "points": [[3.15, 0.1], [3.85, 0.1], [3.85, 4.9], [3.15, 4.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 3, "x": 3.5, "y": 2.5, "label": "d 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 4}
+{"op": "array.get", "id": "items", "i": 4}
+{"op": "plane.path", "id": "bins", "name": "bin 5", "points": [[4.05, 0.0], [4.95, 0.0], [4.95, 10.0], [4.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "e", "points": [[4.15, 0.1], [4.85, 0.1], [4.85, 6.9], [4.15, 6.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 4, "x": 4.5, "y": 3.5, "label": "e 7", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 5}
+{"op": "array.get", "id": "items", "i": 5}
+{"op": "plane.path", "id": "bins", "name": "bin 6", "points": [[5.05, 0.0], [5.95, 0.0], [5.95, 10.0], [5.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "f", "points": [[5.15, 0.1], [5.85, 0.1], [5.85, 8.9], [5.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 5, "x": 5.5, "y": 4.5, "label": "f 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 6}
+{"op": "array.get", "id": "items", "i": 6}
+{"op": "plane.path", "id": "bins", "name": "bin 7", "points": [[6.05, 0.0], [6.95, 0.0], [6.95, 10.0], [6.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "g", "points": [[6.15, 0.1], [6.85, 0.1], [6.85, 1.9], [6.15, 1.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 6, "x": 6.5, "y": 1.0, "label": "g 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 7}
+{"op": "array.get", "id": "items", "i": 7}
+{"op": "plane.path", "id": "bins", "name": "bin 8", "points": [[7.05, 0.0], [7.95, 0.0], [7.95, 10.0], [7.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "h", "points": [[7.15, 0.1], [7.85, 0.1], [7.85, 8.9], [7.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 7, "x": 7.5, "y": 4.5, "label": "h 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 8}
+{"op": "array.get", "id": "items", "i": 8}
+{"op": "plane.path", "id": "bins", "name": "bin 9", "points": [[8.05, 0.0], [8.95, 0.0], [8.95, 10.0], [8.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "i", "points": [[8.15, 0.1], [8.85, 0.1], [8.85, 1.9], [8.15, 1.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 8, "x": 8.5, "y": 1.0, "label": "i 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": -1}
+{"op": "grid.set", "id": "bins used", "r": 0, "c": 0, "value": 9}
+{"op": "plane.remove", "id": "bins", "points": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+{"op": "plane.path", "id": "bins", "name": "a", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "b", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "c", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "d", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "e", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "f", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "g", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "h", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "i", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 4", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 5", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 6", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 7", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 8", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 9", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "rule", "value": "first fit"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 0}
+{"op": "array.get", "id": "items", "i": 0}
+{"op": "plane.path", "id": "bins", "name": "bin 1", "points": [[0.05, 0.0], [0.95, 0.0], [0.95, 10.0], [0.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "a", "points": [[0.15, 0.1], [0.85, 0.1], [0.85, 4.9], [0.15, 4.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 9, "x": 0.5, "y": 2.5, "label": "a 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 1}
+{"op": "array.get", "id": "items", "i": 1}
+{"op": "plane.path", "id": "bins", "name": "bin 2", "points": [[1.05, 0.0], [1.95, 0.0], [1.95, 10.0], [1.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "b", "points": [[1.15, 0.1], [1.85, 0.1], [1.85, 8.9], [1.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 10, "x": 1.5, "y": 4.5, "label": "b 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 2}
+{"op": "array.get", "id": "items", "i": 2}
+{"op": "plane.path", "id": "bins", "name": "bin 3", "points": [[2.05, 0.0], [2.95, 0.0], [2.95, 10.0], [2.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "c", "points": [[2.15, 0.1], [2.85, 0.1], [2.85, 7.9], [2.15, 7.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 11, "x": 2.5, "y": 4.0, "label": "c 8", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 3}
+{"op": "array.get", "id": "items", "i": 3}
+{"op": "plane.path", "id": "bins", "name": "d", "points": [[0.15, 5.1], [0.85, 5.1], [0.85, 9.9], [0.15, 9.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 12, "x": 0.5, "y": 7.5, "label": "d 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 4}
+{"op": "array.get", "id": "items", "i": 4}
+{"op": "plane.path", "id": "bins", "name": "bin 4", "points": [[3.05, 0.0], [3.95, 0.0], [3.95, 10.0], [3.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "e", "points": [[3.15, 0.1], [3.85, 0.1], [3.85, 6.9], [3.15, 6.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 13, "x": 3.5, "y": 3.5, "label": "e 7", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 5}
+{"op": "array.get", "id": "items", "i": 5}
+{"op": "plane.path", "id": "bins", "name": "bin 5", "points": [[4.05, 0.0], [4.95, 0.0], [4.95, 10.0], [4.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "f", "points": [[4.15, 0.1], [4.85, 0.1], [4.85, 8.9], [4.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 14, "x": 4.5, "y": 4.5, "label": "f 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 6}
+{"op": "array.get", "id": "items", "i": 6}
+{"op": "plane.path", "id": "bins", "name": "g", "points": [[2.15, 8.1], [2.85, 8.1], [2.85, 9.9], [2.15, 9.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 15, "x": 2.5, "y": 9.0, "label": "g 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 7}
+{"op": "array.get", "id": "items", "i": 7}
+{"op": "plane.path", "id": "bins", "name": "bin 6", "points": [[5.05, 0.0], [5.95, 0.0], [5.95, 10.0], [5.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "h", "points": [[5.15, 0.1], [5.85, 0.1], [5.85, 8.9], [5.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 16, "x": 5.5, "y": 4.5, "label": "h 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 8}
+{"op": "array.get", "id": "items", "i": 8}
+{"op": "plane.path", "id": "bins", "name": "i", "points": [[3.15, 7.1], [3.85, 7.1], [3.85, 8.9], [3.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 17, "x": 3.5, "y": 8.0, "label": "i 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": -1}
+{"op": "grid.set", "id": "bins used", "r": 1, "c": 0, "value": 6}
+{"op": "plane.remove", "id": "bins", "points": [9, 10, 11, 12, 13, 14, 15, 16, 17]}
+{"op": "plane.path", "id": "bins", "name": "a", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "b", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "c", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "d", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "e", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "f", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "g", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "h", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "i", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 4", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 5", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 6", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "rule", "value": "best fit"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 0}
+{"op": "array.get", "id": "items", "i": 0}
+{"op": "plane.path", "id": "bins", "name": "bin 1", "points": [[0.05, 0.0], [0.95, 0.0], [0.95, 10.0], [0.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "a", "points": [[0.15, 0.1], [0.85, 0.1], [0.85, 4.9], [0.15, 4.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 18, "x": 0.5, "y": 2.5, "label": "a 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 1}
+{"op": "array.get", "id": "items", "i": 1}
+{"op": "plane.path", "id": "bins", "name": "bin 2", "points": [[1.05, 0.0], [1.95, 0.0], [1.95, 10.0], [1.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "b", "points": [[1.15, 0.1], [1.85, 0.1], [1.85, 8.9], [1.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 19, "x": 1.5, "y": 4.5, "label": "b 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 2}
+{"op": "array.get", "id": "items", "i": 2}
+{"op": "plane.path", "id": "bins", "name": "bin 3", "points": [[2.05, 0.0], [2.95, 0.0], [2.95, 10.0], [2.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "c", "points": [[2.15, 0.1], [2.85, 0.1], [2.85, 7.9], [2.15, 7.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 20, "x": 2.5, "y": 4.0, "label": "c 8", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 3}
+{"op": "array.get", "id": "items", "i": 3}
+{"op": "plane.path", "id": "bins", "name": "d", "points": [[0.15, 5.1], [0.85, 5.1], [0.85, 9.9], [0.15, 9.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 21, "x": 0.5, "y": 7.5, "label": "d 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 4}
+{"op": "array.get", "id": "items", "i": 4}
+{"op": "plane.path", "id": "bins", "name": "bin 4", "points": [[3.05, 0.0], [3.95, 0.0], [3.95, 10.0], [3.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "e", "points": [[3.15, 0.1], [3.85, 0.1], [3.85, 6.9], [3.15, 6.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 22, "x": 3.5, "y": 3.5, "label": "e 7", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 5}
+{"op": "array.get", "id": "items", "i": 5}
+{"op": "plane.path", "id": "bins", "name": "bin 5", "points": [[4.05, 0.0], [4.95, 0.0], [4.95, 10.0], [4.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "f", "points": [[4.15, 0.1], [4.85, 0.1], [4.85, 8.9], [4.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 23, "x": 4.5, "y": 4.5, "label": "f 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 6}
+{"op": "array.get", "id": "items", "i": 6}
+{"op": "plane.path", "id": "bins", "name": "g", "points": [[2.15, 8.1], [2.85, 8.1], [2.85, 9.9], [2.15, 9.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 24, "x": 2.5, "y": 9.0, "label": "g 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 7}
+{"op": "array.get", "id": "items", "i": 7}
+{"op": "plane.path", "id": "bins", "name": "bin 6", "points": [[5.05, 0.0], [5.95, 0.0], [5.95, 10.0], [5.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "h", "points": [[5.15, 0.1], [5.85, 0.1], [5.85, 8.9], [5.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 25, "x": 5.5, "y": 4.5, "label": "h 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": 8}
+{"op": "array.get", "id": "items", "i": 8}
+{"op": "plane.path", "id": "bins", "name": "i", "points": [[3.15, 7.1], [3.85, 7.1], [3.85, 8.9], [3.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 26, "x": 3.5, "y": 8.0, "label": "i 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items", "name": "item", "i": -1}
+{"op": "grid.set", "id": "bins used", "r": 2, "c": 0, "value": 6}
+{"op": "array.new", "id": "items, largest first", "values": [9, 9, 9, 8, 7, 5, 5, 2, 2], "labels": ["b", "f", "h", "c", "e", "a", "d", "g", "i"]}
+{"op": "note", "text": "First fit decreasing: sort the items, largest first, then use first fit"}
+{"op": "plane.remove", "id": "bins", "points": [18, 19, 20, 21, 22, 23, 24, 25, 26]}
+{"op": "plane.path", "id": "bins", "name": "a", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "b", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "c", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "d", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "e", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "f", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "g", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "h", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "i", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 1", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 2", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 3", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 4", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 5", "points": [], "closed": false, "state": null}
+{"op": "plane.path", "id": "bins", "name": "bin 6", "points": [], "closed": false, "state": null}
+{"op": "var", "name": "rule", "value": "first fit decreasing"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 0}
+{"op": "array.get", "id": "items, largest first", "i": 0}
+{"op": "plane.path", "id": "bins", "name": "bin 1", "points": [[0.05, 0.0], [0.95, 0.0], [0.95, 10.0], [0.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "b", "points": [[0.15, 0.1], [0.85, 0.1], [0.85, 8.9], [0.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 27, "x": 0.5, "y": 4.5, "label": "b 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 1}
+{"op": "array.get", "id": "items, largest first", "i": 1}
+{"op": "plane.path", "id": "bins", "name": "bin 2", "points": [[1.05, 0.0], [1.95, 0.0], [1.95, 10.0], [1.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "f", "points": [[1.15, 0.1], [1.85, 0.1], [1.85, 8.9], [1.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 28, "x": 1.5, "y": 4.5, "label": "f 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 2}
+{"op": "array.get", "id": "items, largest first", "i": 2}
+{"op": "plane.path", "id": "bins", "name": "bin 3", "points": [[2.05, 0.0], [2.95, 0.0], [2.95, 10.0], [2.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "h", "points": [[2.15, 0.1], [2.85, 0.1], [2.85, 8.9], [2.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 29, "x": 2.5, "y": 4.5, "label": "h 9", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 3}
+{"op": "array.get", "id": "items, largest first", "i": 3}
+{"op": "plane.path", "id": "bins", "name": "bin 4", "points": [[3.05, 0.0], [3.95, 0.0], [3.95, 10.0], [3.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "c", "points": [[3.15, 0.1], [3.85, 0.1], [3.85, 7.9], [3.15, 7.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 30, "x": 3.5, "y": 4.0, "label": "c 8", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 4}
+{"op": "array.get", "id": "items, largest first", "i": 4}
+{"op": "plane.path", "id": "bins", "name": "bin 5", "points": [[4.05, 0.0], [4.95, 0.0], [4.95, 10.0], [4.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "e", "points": [[4.15, 0.1], [4.85, 0.1], [4.85, 6.9], [4.15, 6.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 31, "x": 4.5, "y": 3.5, "label": "e 7", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 5}
+{"op": "array.get", "id": "items, largest first", "i": 5}
+{"op": "plane.path", "id": "bins", "name": "bin 6", "points": [[5.05, 0.0], [5.95, 0.0], [5.95, 10.0], [5.05, 10.0]], "closed": true, "state": null}
+{"op": "plane.path", "id": "bins", "name": "a", "points": [[5.15, 0.1], [5.85, 0.1], [5.85, 4.9], [5.15, 4.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 32, "x": 5.5, "y": 2.5, "label": "a 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 6}
+{"op": "array.get", "id": "items, largest first", "i": 6}
+{"op": "plane.path", "id": "bins", "name": "d", "points": [[5.15, 5.1], [5.85, 5.1], [5.85, 9.9], [5.15, 9.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 33, "x": 5.5, "y": 7.5, "label": "d 5", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 7}
+{"op": "array.get", "id": "items, largest first", "i": 7}
+{"op": "plane.path", "id": "bins", "name": "g", "points": [[3.15, 8.1], [3.85, 8.1], [3.85, 9.9], [3.15, 9.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 34, "x": 3.5, "y": 9.0, "label": "g 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": 8}
+{"op": "array.get", "id": "items, largest first", "i": 8}
+{"op": "plane.path", "id": "bins", "name": "i", "points": [[4.15, 7.1], [4.85, 7.1], [4.85, 8.9], [4.15, 8.9]], "closed": true, "state": "visited", "fill": true}
+{"op": "plane.add", "id": "bins", "point": 35, "x": 4.5, "y": 8.0, "label": "i 2", "shape": "dot"}
+{"op": "array.pointer", "id": "items, largest first", "name": "item", "i": -1}
+{"op": "grid.set", "id": "bins used", "r": 3, "c": 0, "value": 6}
+{"op": "grid.set", "id": "bins used", "r": 5, "c": 0, "value": 6}
+{"op": "grid.mark", "id": "bins used", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "bins used", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bins used", "r": 2, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "bins used", "r": 3, "c": 0, "state": "done"}
+{"op": "note", "text": "Trying every placement finds 6 bins. Next fit used 9, first fit 6, best fit 6, first fit decreasing 6"}

@@ -1,0 +1,101 @@
+{"trace": 1, "topic": "mathematics/alias-method", "input": "loaded-die"}
+{"op": "legend", "state": "frontier", "name": "Below 1: small"}
+{"op": "legend", "state": "visited", "name": "1 or more: large"}
+{"op": "legend", "state": "done", "name": "Own share"}
+{"op": "legend", "state": "path", "name": "Alias share"}
+{"op": "plane.new", "id": "columns", "x_min": 0.0, "x_max": 6.0, "y_min": 0.0, "y_max": 3.4499999999999997, "x_label": "column", "y_label": "probability times n"}
+{"op": "plane.path", "id": "columns", "name": "full", "points": [[0.0, 1.0], [6.0, 1.0]], "closed": false, "state": null}
+{"op": "seq.new", "id": "small", "kind": "stack", "of": null}
+{"op": "seq.new", "id": "large", "kind": "stack", "of": null}
+{"op": "plane.path", "id": "columns", "name": "1", "points": [[0.1, 0.0], [0.9, 0.0], [0.9, 0.6], [0.1, 0.6]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "2", "points": [[1.1, 0.0], [1.9, 0.0], [1.9, 0.6], [1.1, 0.6]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "3", "points": [[2.1, 0.0], [2.9, 0.0], [2.9, 0.6], [2.1, 0.6]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "4", "points": [[3.1, 0.0], [3.9, 0.0], [3.9, 0.6], [3.1, 0.6]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "5", "points": [[4.1, 0.0], [4.9, 0.0], [4.9, 0.6], [4.1, 0.6]], "closed": true, "state": "frontier", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "6", "points": [[5.1, 0.0], [5.9, 0.0], [5.9, 3.0], [5.1, 3.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "seq.push_back", "id": "small", "value": "1"}
+{"op": "seq.push_back", "id": "small", "value": "2"}
+{"op": "seq.push_back", "id": "small", "value": "3"}
+{"op": "seq.push_back", "id": "small", "value": "4"}
+{"op": "seq.push_back", "id": "small", "value": "5"}
+{"op": "seq.push_back", "id": "large", "value": "6"}
+{"op": "note", "text": "Each outcome's probability times n is drawn as a bar: a full column is 1. Bars below 1 go on the small list, the rest on the large list"}
+{"op": "seq.pop_back", "id": "small"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "5", "points": [[4.1, 0.0], [4.9, 0.0], [4.9, 0.6], [4.1, 0.6]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "6 in column 5", "points": [[4.1, 0.6], [4.9, 0.6], [4.9, 1.0], [4.1, 1.0]], "closed": true, "state": "path", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 0, "x": 4.5, "y": 0.3, "label": "5", "shape": "dot"}
+{"op": "plane.add", "id": "columns", "point": 1, "x": 4.5, "y": 0.8, "label": "6", "shape": "diamond"}
+{"op": "plane.path", "id": "columns", "name": "6", "points": [[5.1, 0.0], [5.9, 0.0], [5.9, 2.6], [5.1, 2.6]], "closed": true, "state": "visited", "fill": true}
+{"op": "seq.push_back", "id": "large", "value": "6"}
+{"op": "seq.pop_back", "id": "small"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "4", "points": [[3.1, 0.0], [3.9, 0.0], [3.9, 0.6], [3.1, 0.6]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "6 in column 4", "points": [[3.1, 0.6], [3.9, 0.6], [3.9, 1.0], [3.1, 1.0]], "closed": true, "state": "path", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 2, "x": 3.5, "y": 0.3, "label": "4", "shape": "dot"}
+{"op": "plane.add", "id": "columns", "point": 3, "x": 3.5, "y": 0.8, "label": "6", "shape": "diamond"}
+{"op": "plane.path", "id": "columns", "name": "6", "points": [[5.1, 0.0], [5.9, 0.0], [5.9, 2.2], [5.1, 2.2]], "closed": true, "state": "visited", "fill": true}
+{"op": "seq.push_back", "id": "large", "value": "6"}
+{"op": "seq.pop_back", "id": "small"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "3", "points": [[2.1, 0.0], [2.9, 0.0], [2.9, 0.6], [2.1, 0.6]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "6 in column 3", "points": [[2.1, 0.6], [2.9, 0.6], [2.9, 1.0], [2.1, 1.0]], "closed": true, "state": "path", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 4, "x": 2.5, "y": 0.3, "label": "3", "shape": "dot"}
+{"op": "plane.add", "id": "columns", "point": 5, "x": 2.5, "y": 0.8, "label": "6", "shape": "diamond"}
+{"op": "plane.path", "id": "columns", "name": "6", "points": [[5.1, 0.0], [5.9, 0.0], [5.9, 1.8], [5.1, 1.8]], "closed": true, "state": "visited", "fill": true}
+{"op": "seq.push_back", "id": "large", "value": "6"}
+{"op": "seq.pop_back", "id": "small"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "2", "points": [[1.1, 0.0], [1.9, 0.0], [1.9, 0.6], [1.1, 0.6]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "6 in column 2", "points": [[1.1, 0.6], [1.9, 0.6], [1.9, 1.0], [1.1, 1.0]], "closed": true, "state": "path", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 6, "x": 1.5, "y": 0.3, "label": "2", "shape": "dot"}
+{"op": "plane.add", "id": "columns", "point": 7, "x": 1.5, "y": 0.8, "label": "6", "shape": "diamond"}
+{"op": "plane.path", "id": "columns", "name": "6", "points": [[5.1, 0.0], [5.9, 0.0], [5.9, 1.4], [5.1, 1.4]], "closed": true, "state": "visited", "fill": true}
+{"op": "seq.push_back", "id": "large", "value": "6"}
+{"op": "seq.pop_back", "id": "small"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "1", "points": [[0.1, 0.0], [0.9, 0.0], [0.9, 0.6], [0.1, 0.6]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.path", "id": "columns", "name": "6 in column 1", "points": [[0.1, 0.6], [0.9, 0.6], [0.9, 1.0], [0.1, 1.0]], "closed": true, "state": "path", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 8, "x": 0.5, "y": 0.3, "label": "1", "shape": "dot"}
+{"op": "plane.add", "id": "columns", "point": 9, "x": 0.5, "y": 0.8, "label": "6", "shape": "diamond"}
+{"op": "plane.path", "id": "columns", "name": "6", "points": [[5.1, 0.0], [5.9, 0.0], [5.9, 1.0], [5.1, 1.0]], "closed": true, "state": "visited", "fill": true}
+{"op": "seq.push_back", "id": "large", "value": "6"}
+{"op": "seq.pop_back", "id": "large"}
+{"op": "plane.path", "id": "columns", "name": "6", "points": [[5.1, 0.0], [5.9, 0.0], [5.9, 1.0], [5.1, 1.0]], "closed": true, "state": "done", "fill": true}
+{"op": "plane.add", "id": "columns", "point": 10, "x": 5.5, "y": 0.5, "label": "6", "shape": "dot"}
+{"op": "note", "text": "Every column is full and holds at most two outcomes. To sample: pick a column (1 in 6), then keep its own outcome with probability equal to its own height, else take its alias"}
+{"op": "array.new", "id": "samples", "values": [0, 0, 0, 0, 0, 0], "labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "plane.probe", "id": "columns", "point": 1}
+{"op": "array.set", "id": "samples", "i": 5, "value": 1}
+{"op": "plane.probe", "id": "columns", "point": 3}
+{"op": "array.set", "id": "samples", "i": 5, "value": 2}
+{"op": "plane.probe", "id": "columns", "point": 7}
+{"op": "array.set", "id": "samples", "i": 5, "value": 3}
+{"op": "plane.probe", "id": "columns", "point": 4}
+{"op": "array.set", "id": "samples", "i": 2, "value": 1}
+{"op": "plane.probe", "id": "columns", "point": 2}
+{"op": "array.set", "id": "samples", "i": 3, "value": 1}
+{"op": "plane.probe", "id": "columns", "point": 10}
+{"op": "array.set", "id": "samples", "i": 5, "value": 4}
+{"op": "note", "text": "Skipping ahead: 5994 more samples, each one column and one coin"}
+{"op": "array.set", "id": "samples", "i": 0, "value": 651}
+{"op": "array.set", "id": "samples", "i": 1, "value": 634}
+{"op": "array.set", "id": "samples", "i": 2, "value": 586}
+{"op": "array.set", "id": "samples", "i": 3, "value": 600}
+{"op": "array.set", "id": "samples", "i": 4, "value": 581}
+{"op": "array.set", "id": "samples", "i": 5, "value": 2948}
+{"op": "grid.new", "id": "check", "rows": 2, "cols": 6, "walls": [], "values": null, "row_labels": ["target", "drawn"], "col_labels": ["1", "2", "3", "4", "5", "6"]}
+{"op": "grid.set", "id": "check", "r": 0, "c": 0, "value": 600}
+{"op": "grid.set", "id": "check", "r": 1, "c": 0, "value": 651}
+{"op": "grid.set", "id": "check", "r": 0, "c": 1, "value": 600}
+{"op": "grid.set", "id": "check", "r": 1, "c": 1, "value": 634}
+{"op": "grid.set", "id": "check", "r": 0, "c": 2, "value": 600}
+{"op": "grid.set", "id": "check", "r": 1, "c": 2, "value": 586}
+{"op": "grid.set", "id": "check", "r": 0, "c": 3, "value": 600}
+{"op": "grid.set", "id": "check", "r": 1, "c": 3, "value": 600}
+{"op": "grid.set", "id": "check", "r": 0, "c": 4, "value": 600}
+{"op": "grid.set", "id": "check", "r": 1, "c": 4, "value": 581}
+{"op": "grid.set", "id": "check", "r": 0, "c": 5, "value": 3000}
+{"op": "grid.set", "id": "check", "r": 1, "c": 5, "value": 2948}
+{"op": "var", "name": "linear search comparisons", "value": 26893}
+{"op": "note", "text": "The target row is samples x probability, rounded down. Drawing the same number by walking the running sum took 4.48 comparisons per sample on average; the alias table takes one column and one coin, however many outcomes there are"}

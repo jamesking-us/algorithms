@@ -1,0 +1,33 @@
+{
+  "id": "optimization/bin-packing",
+  "title": "Bin packing",
+  "module": "L",
+  "tier": 2,
+  "summary": "Put items of given sizes into as few bins of a fixed capacity as possible: next fit, first fit, best fit and first fit decreasing, against the lower bound of total size over capacity and the optimum found by exhaustive search.",
+  "complexity": {
+    "best": "O(n) next fit",
+    "average": "O(n · bins) first and best fit as written; O(n log n) with a search tree",
+    "worst": "Finding the optimum is NP-hard: exponential search",
+    "space": "O(bins)"
+  },
+  "inputs": [
+    {
+      "id": "first-fit-worse",
+      "title": "First fit uses 7 bins where 5 suffice; sorting first finds 5"
+    },
+    {
+      "id": "next-fit-waste",
+      "title": "Next fit never looks back and opens a bin for nearly every item"
+    },
+    {
+      "id": "decreasing-not-optimal",
+      "title": "Largest first is not always best: 3 bins where 2 suffice"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/bin_packing.py",
+    "cpp": "impl/cpp/topics/optimization/bin_packing.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/BinPacking.cs",
+    "java": "impl/java/src/main/java/topics/optimization/BinPacking.java"
+  }
+}
