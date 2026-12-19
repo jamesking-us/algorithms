@@ -1,0 +1,37 @@
+{
+  "id": "language-models/state-space-model",
+  "title": "State-space models",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Carry a fixed-size state through a sequence, h = a*h + b*x per token; fixed decays forget at a set pace, while gates computed from each token decide what to keep and what to write.",
+  "complexity": {
+    "best": "O(n) for n tokens",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(1) state per channel, whatever the length"
+  },
+  "inputs": [
+    {
+      "id": "fixed-decay",
+      "title": "Fixed decays: each channel forgets at its own pace, whatever the tokens say"
+    },
+    {
+      "id": "selective-gates",
+      "title": "Selective gates: a marked value is written, kept, then wiped on command"
+    },
+    {
+      "id": "state-against-attention",
+      "title": "State against attention: both recall the value; attention pays for every token it looks back over"
+    },
+    {
+      "id": "long-sequence",
+      "title": "A long sequence: the state's cost stays flat while attention's grows with every token"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/state_space_model.py",
+    "cpp": "impl/cpp/topics/language_models/state_space_model.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/StateSpaceModel.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/StateSpaceModel.java"
+  }
+}

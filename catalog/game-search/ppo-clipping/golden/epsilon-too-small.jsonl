@@ -1,0 +1,304 @@
+{"trace": 1, "topic": "game-search/ppo-clipping", "input": "epsilon-too-small"}
+{"op": "legend", "state": "rejected", "name": "Outside the clip band"}
+{"op": "plot.new", "id": "return", "series": ["clip 0.02", "clip 0.2"], "x_label": "iteration", "y_label": "expected reward"}
+{"op": "plot.reference", "id": "return", "name": "best arm", "y": 3.0}
+{"op": "plot.new", "id": "ratio", "series": ["A", "B", "C"], "x_label": "iteration", "y_label": "new / old probability", "y_scale": "log"}
+{"op": "plot.reference", "id": "ratio", "name": "1 + epsilon", "y": 1.02}
+{"op": "plot.reference", "id": "ratio", "name": "1 - epsilon", "y": 0.98}
+{"op": "grid.new", "id": "batch", "rows": 3, "cols": 6, "walls": [], "values": null, "row_labels": ["A", "B", "C"], "col_labels": ["mean", "pulls", "advantage", "old", "new", "ratio"]}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 0, "value": 2.0}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 0, "value": 3.0}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 0, "y": 2.0}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 0, "y": 2.0}
+{"op": "var", "name": "iteration", "value": 1}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -0.6235964603092088}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.3333333333333333}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.34724131705990485}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 1.0417239511797147}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 1, "y": 1.0417239511797147}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": 2.0008615642483414}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.3333333333333333}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.44842701450573624}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 1.345281043517209}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 1, "y": 1.345281043517209}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": -3.5081988515081903}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.3333333333333333}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.204331668434359}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 0.612995005303077}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 1, "y": 0.612995005303077}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 1, "y": 1.8570903513744543}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 1, "y": 1.839844924711973}
+{"op": "var", "name": "iteration", "value": 2}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -1.631964304473116}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.34724131705990485}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.3069299677878845}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.8839096982659297}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 2, "y": 0.8839096982659297}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": 0.6527425051295634}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.44842701450573624}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.45264799052474924}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 1.009412849544012}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "idle"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 2, "y": 1.009412849544012}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 0.32647929421399}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.204331668434359}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.2404220416873664}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.1766264305946357}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 2, "y": 1.1766264305946357}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 2, "y": 1.9334920738994823}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 2, "y": 2.044039079171518}
+{"op": "var", "name": "iteration", "value": 3}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -1.1288783848398931}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.3069299677878845}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.29344884203154237}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.956077518746365}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 3, "y": 0.956077518746365}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": -1.361309732182359}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.45264799052474924}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.41442910041680153}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 0.9155659786236077}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 3, "y": 0.9155659786236077}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 1.958941090513977}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.2404220416873664}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.2921220575516561}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.2150385859026935}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 3, "y": 1.2150385859026935}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 3, "y": 1.9986732155201137}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 3, "y": 2.2825261491791333}
+{"op": "var", "name": "iteration", "value": 4}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": 0.6635306111976049}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.29344884203154237}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.33631976001930214}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 1.1460933281963732}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 4, "y": 1.1460933281963732}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 5}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": -0.3805321165511465}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.41442910041680153}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.3620416260060427}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 0.8735912261999184}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 4, "y": 0.8735912261999184}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 0.575599360360523}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.2921220575516561}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.301638613974655}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.0325773291574056}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 4, "y": 1.0325773291574056}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 4, "y": 1.9653188539553528}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 4, "y": 2.6600612093396894}
+{"op": "var", "name": "iteration", "value": 5}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 6}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -0.16634521438245475}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.33631976001930214}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.41554725374627705}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 1.2355719263192502}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 5, "y": 1.2355719263192502}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": 0.49903564314736415}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.3620416260060427}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.3277378830785769}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 0.9052491745054385}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 5, "y": 0.9052491745054385}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 0}
+{"op": "grid.text", "id": "batch", "r": 2, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.301638613974655}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.2567148631751461}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 0.8510676394923243}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 5, "y": 0.8510676394923243}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 5, "y": 1.841167609428869}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 5, "y": 2.7850369175325844}
+{"op": "var", "name": "iteration", "value": 6}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -0.14575051599282918}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.41554725374627705}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.41018516015081985}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.9870963084291464}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "idle"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 6, "y": 0.9870963084291464}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": 0.14575051599282912}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.3277378830785769}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.2841878505560408}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 0.8671193207405482}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 6, "y": 0.8671193207405482}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 0}
+{"op": "grid.text", "id": "batch", "r": 2, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.2567148631751461}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.30562698929313936}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.1905309474996097}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 6, "y": 1.1905309474996097}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 6, "y": 1.8954418291423196}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 6, "y": 2.845097752114575}
+{"op": "var", "name": "iteration", "value": 7}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -0.19663682160772722}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.41018516015081985}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.3166054989785248}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.7718599543243179}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 7, "y": 0.7718599543243179}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": -0.6071994859565633}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.2841878505560408}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.28012627720649125}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 0.9857081386779812}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "idle"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 7, "y": 0.9857081386779812}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 0.4645822574624907}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.30562698929313936}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.40326822381498395}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.319478442488575}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 7, "y": 1.319478442488575}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 7, "y": 2.086662724836459}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 7, "y": 2.94451494523424}
+{"op": "var", "name": "iteration", "value": 8}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -0.3078928420488718}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.3166054989785248}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.2922579264410729}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.9230980743669793}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 8, "y": 0.9230980743669793}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": 3.2520728314407696}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.28012627720649125}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.3793091414307178}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 1.3540648353782079}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 8, "y": 1.3540648353782079}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": -0.6735004877484269}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.40326822381498395}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.32843293212820934}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 0.8144279978749122}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 8, "y": 0.8144279978749122}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 8, "y": 2.0361750056871366}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 8, "y": 2.94451494523424}
+{"op": "var", "name": "iteration", "value": 9}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -2.1947594375095463}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.2922579264410729}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.12324504946988468}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.4216995958695896}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 9, "y": 0.4216995958695896}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 0}
+{"op": "grid.text", "id": "batch", "r": 1, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.3793091414307178}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.4623558033304851}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 1.2189418941671777}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 9, "y": 1.2189418941671777}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 5}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 1.3168556625057277}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.32843293212820934}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.4143991471996303}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.2617466358028389}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 9, "y": 1.2617466358028389}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 9, "y": 2.2911540977297458}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 9, "y": 2.9771813168509977}
+{"op": "var", "name": "iteration", "value": 10}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -1.470083312011898}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.12324504946988468}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.06616435335215695}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.5368520166672043}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 10, "y": 0.5368520166672043}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": 0.28620596985046154}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.4623558033304851}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.49649836461645946}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 1.073844777204126}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 10, "y": 1.073844777204126}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 0.8976713723109748}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.4143991471996303}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.43733728203138367}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.0553527558798361}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 10, "y": 1.0553527558798361}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 10, "y": 2.371172928679227}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 10, "y": 2.986157817840921}
+{"op": "var", "name": "iteration", "value": 11}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 2, "value": -2.350097234862991}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.06616435335215695}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.04075005651523425}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.6158914045202529}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 11, "y": 0.6158914045202529}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": 0.4062328120731091}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.49649836461645946}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.386702850730678}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 0.7788602708276844}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 11, "y": 0.7788602708276844}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 4}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 0.28284969966091555}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.43733728203138367}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.5725470927540877}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.309165983047842}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 11, "y": 1.309165983047842}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 11, "y": 2.5317970362388533}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 11, "y": 2.990889803233041}
+{"op": "var", "name": "iteration", "value": 12}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 1, "value": 0}
+{"op": "grid.text", "id": "batch", "r": 0, "c": 2, "text": "-"}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 3, "value": 0.04075005651523425}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 4, "value": 0.024668863136550288}
+{"op": "grid.set", "id": "batch", "r": 0, "c": 5, "value": 0.6053700349428455}
+{"op": "grid.mark", "id": "batch", "r": 0, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "A", "x": 12, "y": 0.6053700349428455}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 1, "value": 5}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 2, "value": -1.773423602904732}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 3, "value": 0.386702850730678}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 4, "value": 0.093256409156164}
+{"op": "grid.set", "id": "batch", "r": 1, "c": 5, "value": 0.24115780108668786}
+{"op": "grid.mark", "id": "batch", "r": 1, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "B", "x": 12, "y": 0.24115780108668786}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 2, "value": 2.95570600484122}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 3, "value": 0.5725470927540877}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 4, "value": 0.8820747277072856}
+{"op": "grid.set", "id": "batch", "r": 2, "c": 5, "value": 1.5406151544046733}
+{"op": "grid.mark", "id": "batch", "r": 2, "c": 5, "state": "rejected"}
+{"op": "plot.add", "id": "ratio", "series": "C", "x": 12, "y": 1.5406151544046733}
+{"op": "plot.add", "id": "return", "series": "clip 0.02", "x": 12, "y": 2.857405864570735}
+{"op": "plot.add", "id": "return", "series": "clip 0.2", "x": 12, "y": 2.990889803233041}
+{"op": "note", "text": "clip 0.02: expected reward 2.86 of a possible 3; the policy pulls C 88% of the time"}
+{"op": "note", "text": "clip 0.2: expected reward 2.99 of a possible 3; the policy pulls C 99% of the time"}
+{"op": "note", "text": "Trained again with seeds 1 to 40: clip 0.02 ends locked onto a worse arm in 1 and earns 2.72 on average; clip 0.2 ends locked onto a worse arm in 2 and earns 2.79 on average"}

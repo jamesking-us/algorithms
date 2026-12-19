@@ -1,0 +1,37 @@
+{
+  "id": "language-models/paged-kv-cache",
+  "title": "Paged KV cache",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Store each request's keys and values in fixed-size pages listed in a block table, so memory grows a page at a time, freed pages are reused at once, and requests with the same prompt share pages until one of them writes.",
+  "complexity": {
+    "best": "O(1) per token appended",
+    "average": "O(1) per token",
+    "worst": "O(pages) when a request is evicted",
+    "space": "O(tokens + pages) with at most one partly used page per request"
+  },
+  "inputs": [
+    {
+      "id": "three-requests",
+      "title": "Three requests: pages are taken one at a time as each request grows"
+    },
+    {
+      "id": "shared-prefix",
+      "title": "Two requests with the same prompt share its pages, and copy the last one before writing"
+    },
+    {
+      "id": "free-and-reuse",
+      "title": "A small pool: pages freed by a finished request go straight to the next"
+    },
+    {
+      "id": "out-of-pages",
+      "title": "Out of pages: the newest request is evicted and waits for its turn again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/paged_kv_cache.py",
+    "cpp": "impl/cpp/topics/language_models/paged_kv_cache.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/PagedKvCache.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/PagedKvCache.java"
+  }
+}

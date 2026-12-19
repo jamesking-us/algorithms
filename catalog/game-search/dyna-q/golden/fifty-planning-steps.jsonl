@@ -1,0 +1,149 @@
+{"trace": 1, "topic": "game-search/dyna-q", "input": "fifty-planning-steps"}
+{"op": "legend", "state": "target", "name": "Goal"}
+{"op": "legend", "state": "active", "name": "Start"}
+{"op": "legend", "state": "rejected", "name": "Wall that moves / corrected by experience"}
+{"op": "grid.new", "id": "maze", "rows": 4, "cols": 6, "walls": [[0, 3], [1, 1], [1, 3], [2, 1], [3, 3]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "maze", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "maze", "r": 0, "c": 5, "state": "target"}
+{"op": "grid.new", "id": "model", "rows": 0, "cols": 4, "walls": [], "values": null, "row_labels": [], "col_labels": ["↑", "→", "↓", "←"]}
+{"op": "plot.new", "id": "steps per episode", "series": ["n = 0", "n = 5", "n = 50"], "x_label": "episode", "y_label": "moves", "y_scale": "log"}
+{"op": "plot.reference", "id": "steps per episode", "name": "shortest", "y": 8}
+{"op": "var", "name": "planning n", "value": 50}
+{"op": "var", "name": "episode", "value": 1}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 1, "y": 170}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 1, "y": 49}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 1, "y": 26}
+{"op": "grid.text", "id": "maze", "r": 0, "c": 4, "text": "→"}
+{"op": "grid.text", "id": "maze", "r": 1, "c": 4, "text": "↑"}
+{"op": "grid.add_row", "id": "model", "label": "3,0"}
+{"op": "grid.text", "id": "model", "r": 0, "c": 2, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 0, "c": 3, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 0, "c": 1, "text": "3,1"}
+{"op": "grid.add_row", "id": "model", "label": "3,1"}
+{"op": "grid.text", "id": "model", "r": 1, "c": 1, "text": "3,2"}
+{"op": "grid.add_row", "id": "model", "label": "3,2"}
+{"op": "grid.text", "id": "model", "r": 2, "c": 3, "text": "3,1"}
+{"op": "grid.text", "id": "model", "r": 1, "c": 0, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 2, "c": 1, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 2, "c": 0, "text": "2,2"}
+{"op": "grid.add_row", "id": "model", "label": "2,2"}
+{"op": "grid.text", "id": "model", "r": 3, "c": 3, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 3, "c": 0, "text": "1,2"}
+{"op": "grid.add_row", "id": "model", "label": "1,2"}
+{"op": "grid.text", "id": "model", "r": 4, "c": 3, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 4, "c": 2, "text": "2,2"}
+{"op": "grid.text", "id": "model", "r": 3, "c": 1, "text": "2,3"}
+{"op": "grid.add_row", "id": "model", "label": "2,3"}
+{"op": "grid.text", "id": "model", "r": 5, "c": 2, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 5, "c": 0, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 5, "c": 1, "text": "2,4"}
+{"op": "grid.add_row", "id": "model", "label": "2,4"}
+{"op": "grid.text", "id": "model", "r": 6, "c": 1, "text": "2,5"}
+{"op": "grid.add_row", "id": "model", "label": "2,5"}
+{"op": "grid.text", "id": "model", "r": 7, "c": 0, "text": "1,5"}
+{"op": "grid.add_row", "id": "model", "label": "1,5"}
+{"op": "grid.text", "id": "model", "r": 8, "c": 3, "text": "1,4"}
+{"op": "grid.add_row", "id": "model", "label": "1,4"}
+{"op": "grid.text", "id": "model", "r": 9, "c": 0, "text": "0,4"}
+{"op": "grid.add_row", "id": "model", "label": "0,4"}
+{"op": "grid.text", "id": "model", "r": 10, "c": 3, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 10, "c": 1, "text": "0,5"}
+{"op": "var", "name": "episode", "value": 2}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 2, "y": 238}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 2, "y": 40}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 2, "y": 13}
+{"op": "grid.text", "id": "maze", "r": 1, "c": 2, "text": "↓"}
+{"op": "grid.text", "id": "maze", "r": 1, "c": 5, "text": "←"}
+{"op": "grid.text", "id": "maze", "r": 2, "c": 2, "text": "→"}
+{"op": "grid.text", "id": "maze", "r": 2, "c": 3, "text": "→"}
+{"op": "grid.text", "id": "maze", "r": 2, "c": 4, "text": "→"}
+{"op": "grid.text", "id": "maze", "r": 2, "c": 5, "text": "↑"}
+{"op": "grid.text", "id": "maze", "r": 3, "c": 0, "text": "→"}
+{"op": "grid.text", "id": "maze", "r": 3, "c": 1, "text": "→"}
+{"op": "grid.text", "id": "maze", "r": 3, "c": 2, "text": "↑"}
+{"op": "grid.text", "id": "model", "r": 2, "c": 2, "text": "stays"}
+{"op": "var", "name": "episode", "value": 3}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 3, "y": 110}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 3, "y": 10}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 3, "y": 10}
+{"op": "var", "name": "episode", "value": 4}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 4, "y": 192}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 4, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 4, "y": 12}
+{"op": "var", "name": "episode", "value": 5}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 5, "y": 37}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 5, "y": 9}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 5, "y": 12}
+{"op": "var", "name": "episode", "value": 6}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 6, "y": 61}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 6, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 6, "y": 8}
+{"op": "grid.text", "id": "model", "r": 8, "c": 0, "text": "0,5"}
+{"op": "var", "name": "episode", "value": 7}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 7, "y": 46}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 7, "y": 17}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 7, "y": 8}
+{"op": "grid.text", "id": "maze", "r": 1, "c": 5, "text": "↑"}
+{"op": "var", "name": "episode", "value": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 8, "y": 10}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 8, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 8, "y": 9}
+{"op": "grid.text", "id": "model", "r": 7, "c": 1, "text": "stays"}
+{"op": "var", "name": "episode", "value": 9}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 9, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 9, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 9, "y": 9}
+{"op": "var", "name": "episode", "value": 10}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 10, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 10, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 10, "y": 8}
+{"op": "var", "name": "episode", "value": 11}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 11, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 11, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 11, "y": 8}
+{"op": "var", "name": "episode", "value": 12}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 12, "y": 19}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 12, "y": 12}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 12, "y": 8}
+{"op": "var", "name": "episode", "value": 13}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 13, "y": 15}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 13, "y": 9}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 13, "y": 11}
+{"op": "grid.text", "id": "model", "r": 1, "c": 3, "text": "3,0"}
+{"op": "var", "name": "episode", "value": 14}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 14, "y": 9}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 14, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 14, "y": 9}
+{"op": "var", "name": "episode", "value": 15}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 15, "y": 10}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 15, "y": 10}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 15, "y": 8}
+{"op": "var", "name": "episode", "value": 16}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 16, "y": 9}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 16, "y": 9}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 16, "y": 12}
+{"op": "grid.text", "id": "model", "r": 7, "c": 3, "text": "2,4"}
+{"op": "var", "name": "episode", "value": 17}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 17, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 17, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 17, "y": 11}
+{"op": "grid.text", "id": "maze", "r": 3, "c": 4, "text": "↑"}
+{"op": "grid.text", "id": "model", "r": 6, "c": 2, "text": "3,4"}
+{"op": "grid.add_row", "id": "model", "label": "3,4"}
+{"op": "grid.text", "id": "model", "r": 11, "c": 3, "text": "stays"}
+{"op": "grid.text", "id": "model", "r": 11, "c": 0, "text": "2,4"}
+{"op": "var", "name": "episode", "value": 18}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 18, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 18, "y": 17}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 18, "y": 9}
+{"op": "var", "name": "episode", "value": 19}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 19, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 19, "y": 12}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 19, "y": 8}
+{"op": "var", "name": "episode", "value": 20}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 0", "x": 20, "y": 8}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 5", "x": 20, "y": 11}
+{"op": "plot.add", "id": "steps per episode", "series": "n = 50", "x": 20, "y": 11}
+{"op": "note", "text": "n = 0: following its best moves from the start, it would reach the goal in 8 moves"}
+{"op": "note", "text": "n = 5: following its best moves from the start, it would reach the goal in 8 moves"}
+{"op": "note", "text": "n = 50: following its best moves from the start, it would reach the goal in 8 moves"}

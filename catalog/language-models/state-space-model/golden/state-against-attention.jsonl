@@ -1,0 +1,133 @@
+{"trace": 1, "topic": "language-models/state-space-model", "input": "state-against-attention"}
+{"op": "legend", "state": "target", "name": "Marked to remember"}
+{"op": "legend", "state": "rejected", "name": "Wipe / forget"}
+{"op": "legend", "state": "active", "name": "Write"}
+{"op": "array.new", "id": "tokens", "values": [4, 2, 7, 5, 1, 3, 6, 2, 8, 1, 4, 3, 0], "labels": ["4", "2", "*7", "5", "1", "3", "6", "2", "8", "1", "4", "3", "?"]}
+{"op": "array.mark", "id": "tokens", "i": 2, "state": "target"}
+{"op": "grid.new", "id": "state", "rows": 2, "cols": 3, "walls": [], "values": null, "row_labels": ["a=0.9", "selective"], "col_labels": ["keep a", "write b", "h"]}
+{"op": "grid.set", "id": "state", "r": 0, "c": 0, "value": 0.9}
+{"op": "grid.set", "id": "state", "r": 0, "c": 1, "value": 1.0}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 0.0}
+{"op": "plot.new", "id": "memory", "series": ["a=0.9", "selective"], "x_label": "token", "y_label": "state h"}
+{"op": "plot.new", "id": "work per token", "series": ["state", "attention"], "x_label": "token", "y_label": "multiply-adds"}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 0}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 0.0013414005218659124}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 1, "y": 0.0}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 1, "y": 0.0013414005218659124}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 1, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 1, "y": 2}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 1}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 0.002011650943958853}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 2, "y": 0.0}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 2, "y": 0.002011650943958853}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 2, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 2, "y": 4}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 2}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 7.0}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.997653223694142}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 1, "state": "active"}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 3, "y": 7.0}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 3, "y": 6.997653223694142}
+{"op": "plot.reference", "id": "memory", "name": "to recall", "y": 7}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 3, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 3, "y": 6}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 3}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 6.3}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.99698331042495}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 1, "state": "idle"}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 4, "y": 6.3}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 4, "y": 6.99698331042495}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 4, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 4, "y": 8}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 4}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 5.67}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.9949722212893946}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 5, "y": 5.67}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 5, "y": 6.9949722212893946}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 5, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 5, "y": 10}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 5}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 5.103}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.993632506833777}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 6, "y": 5.103}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 6, "y": 6.993632506833777}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 6, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 6, "y": 12}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 6}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 4.5927}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.993299292042975}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 7, "y": 4.5927}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 7, "y": 6.993299292042975}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 7, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 7, "y": 14}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 7}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 4.13343}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.991624788473931}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 8, "y": 4.13343}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 8, "y": 6.991624788473931}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 8, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 8, "y": 16}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 8}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 3.720087}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.991962947232676}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 9, "y": 3.720087}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 9, "y": 6.991962947232676}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 9, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 9, "y": 18}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 9}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 3.3480783}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.989953541676573}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 10, "y": 3.3480783}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 10, "y": 6.989953541676573}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 10, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 10, "y": 20}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 10}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 3.01327047}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.988950860366283}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 11, "y": 3.01327047}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 11, "y": 6.988950860366283}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 11, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 11, "y": 22}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 11}
+{"op": "grid.set", "id": "state", "r": 0, "c": 2, "value": 2.711943423}
+{"op": "grid.set", "id": "state", "r": 1, "c": 0, "value": 0.9996646498695336}
+{"op": "grid.set", "id": "state", "r": 1, "c": 1, "value": 0.0003353501304664781}
+{"op": "grid.set", "id": "state", "r": 1, "c": 2, "value": 6.987613165174836}
+{"op": "plot.add", "id": "memory", "series": "a=0.9", "x": 12, "y": 2.711943423}
+{"op": "plot.add", "id": "memory", "series": "selective", "x": 12, "y": 6.987613165174836}
+{"op": "plot.add", "id": "work per token", "series": "state", "x": 12, "y": 4}
+{"op": "plot.add", "id": "work per token", "series": "attention", "x": 12, "y": 24}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": 12}
+{"op": "array.pointer", "id": "tokens", "name": "t", "i": -1}
+{"op": "grid.mark", "id": "state", "r": 0, "c": 2, "state": "rejected"}
+{"op": "note", "text": "a=0.9 answers 2.71: wrong, the value to recall is 7"}
+{"op": "grid.mark", "id": "state", "r": 1, "c": 2, "state": "done"}
+{"op": "note", "text": "selective answers 6.99: right, the value to recall is 7"}
+{"op": "note", "text": "Attention over all 12 tokens answers 7: right. It kept 12 keys and values; the state kept 2 number(s)"}

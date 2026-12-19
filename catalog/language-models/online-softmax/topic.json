@@ -1,0 +1,37 @@
+{
+  "id": "language-models/online-softmax",
+  "title": "Online softmax and tiled attention",
+  "module": "Q",
+  "tier": 3,
+  "summary": "Compute a softmax and the attention output it weights in one pass over the scores, a tile at a time, rescaling a running sum whenever the running maximum grows.",
+  "complexity": {
+    "best": "O(n) for n scores",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(tile) besides the output"
+  },
+  "inputs": [
+    {
+      "id": "increasing",
+      "title": "Scores that rise: the maximum grows in every tile and the sum is rescaled each time"
+    },
+    {
+      "id": "largest-first",
+      "title": "The largest score comes first: nothing is ever rescaled"
+    },
+    {
+      "id": "huge-score",
+      "title": "A score of 1000: the naive exp overflows, the running maximum does not"
+    },
+    {
+      "id": "tile-of-one",
+      "title": "Tiles of one score: a rescale at every new maximum"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/online_softmax.py",
+    "cpp": "impl/cpp/topics/language_models/online_softmax.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/OnlineSoftmax.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/OnlineSoftmax.java"
+  }
+}

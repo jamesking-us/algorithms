@@ -1,0 +1,37 @@
+{
+  "id": "game-search/dyna-q",
+  "title": "Dyna-Q: planning with a learned model",
+  "module": "M",
+  "tier": 3,
+  "summary": "Q-learning that also records where each move led and replays remembered moves between real ones, so the value of the goal spreads through a maze in far fewer episodes.",
+  "complexity": {
+    "best": "O(n) updates per real move with n planning steps",
+    "average": "O(n) per move",
+    "worst": "O(n) per move",
+    "space": "O(states x moves) for Q values and the model"
+  },
+  "inputs": [
+    {
+      "id": "no-planning",
+      "title": "No planning (n = 0) drawn: plain Q-learning needs many long episodes"
+    },
+    {
+      "id": "five-planning-steps",
+      "title": "Five planning steps per move drawn, with its model: the goal's value spreads between moves"
+    },
+    {
+      "id": "fifty-planning-steps",
+      "title": "Fifty planning steps per move drawn: close to the shortest path after two episodes"
+    },
+    {
+      "id": "maze-changes",
+      "title": "The maze changes: the shortcut closes and a wall opens, and the model is wrong until experience corrects it"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/dyna_q.py",
+    "cpp": "impl/cpp/topics/game_search/dyna_q.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/DynaQ.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/DynaQ.java"
+  }
+}

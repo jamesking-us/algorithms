@@ -1,0 +1,132 @@
+{"trace": 1, "topic": "language-models/online-softmax", "input": "tile-of-one"}
+{"op": "legend", "state": "active", "name": "Rescaled"}
+{"op": "array.new", "id": "scores", "values": [3, 1, 4, 1, 5, 9, 2, 6], "labels": ["k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8"]}
+{"op": "grid.new", "id": "values", "rows": 8, "cols": 3, "walls": [], "values": null, "row_labels": ["k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8"], "col_labels": ["v1", "v2", "weight"]}
+{"op": "grid.set", "id": "values", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "values", "r": 0, "c": 1, "value": -1}
+{"op": "grid.set", "id": "values", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "values", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "values", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "values", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "values", "r": 3, "c": 0, "value": -2}
+{"op": "grid.set", "id": "values", "r": 3, "c": 1, "value": 2}
+{"op": "grid.set", "id": "values", "r": 4, "c": 0, "value": 3}
+{"op": "grid.set", "id": "values", "r": 4, "c": 1, "value": 0}
+{"op": "grid.set", "id": "values", "r": 5, "c": 0, "value": 1}
+{"op": "grid.set", "id": "values", "r": 5, "c": 1, "value": -2}
+{"op": "grid.set", "id": "values", "r": 6, "c": 0, "value": 2}
+{"op": "grid.set", "id": "values", "r": 6, "c": 1, "value": 2}
+{"op": "grid.set", "id": "values", "r": 7, "c": 0, "value": -1}
+{"op": "grid.set", "id": "values", "r": 7, "c": 1, "value": 1}
+{"op": "grid.new", "id": "running", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["max m", "rescale", "sum l", "out 1", "out 2"]}
+{"op": "var", "name": "tile size", "value": 1}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 0, "hi": 0}
+{"op": "grid.add_row", "id": "running", "label": "1"}
+{"op": "array.get", "id": "scores", "i": 0}
+{"op": "grid.text", "id": "running", "r": 0, "c": 1, "text": "-"}
+{"op": "grid.get", "id": "values", "r": 0, "c": 0}
+{"op": "grid.get", "id": "values", "r": 0, "c": 1}
+{"op": "grid.set", "id": "running", "r": 0, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "running", "r": 0, "c": 2, "value": 1.0}
+{"op": "grid.set", "id": "running", "r": 0, "c": 3, "value": 2.0}
+{"op": "grid.set", "id": "running", "r": 0, "c": 4, "value": -1.0}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 1, "hi": 1}
+{"op": "grid.add_row", "id": "running", "label": "2"}
+{"op": "array.get", "id": "scores", "i": 1}
+{"op": "grid.text", "id": "running", "r": 1, "c": 1, "text": "-"}
+{"op": "grid.get", "id": "values", "r": 1, "c": 0}
+{"op": "grid.get", "id": "values", "r": 1, "c": 1}
+{"op": "grid.set", "id": "running", "r": 1, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "running", "r": 1, "c": 2, "value": 1.1353352832366128}
+{"op": "grid.set", "id": "running", "r": 1, "c": 3, "value": 2.0}
+{"op": "grid.set", "id": "running", "r": 1, "c": 4, "value": -0.5939941502901619}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 2, "hi": 2}
+{"op": "grid.add_row", "id": "running", "label": "3"}
+{"op": "array.get", "id": "scores", "i": 2}
+{"op": "note", "text": "The maximum grows from 3 to 4: everything summed so far is multiplied by exp(3 - 4) = 0.37"}
+{"op": "grid.set", "id": "running", "r": 2, "c": 1, "value": 0.36787944117144233}
+{"op": "grid.mark", "id": "running", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.get", "id": "values", "r": 2, "c": 0}
+{"op": "grid.get", "id": "values", "r": 2, "c": 1}
+{"op": "grid.set", "id": "running", "r": 2, "c": 0, "value": 4.0}
+{"op": "grid.set", "id": "running", "r": 2, "c": 2, "value": 1.4176665095393064}
+{"op": "grid.set", "id": "running", "r": 2, "c": 3, "value": 1.7357588823428847}
+{"op": "grid.set", "id": "running", "r": 2, "c": 4, "value": 0.7814817639321495}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 3, "hi": 3}
+{"op": "grid.add_row", "id": "running", "label": "4"}
+{"op": "array.get", "id": "scores", "i": 3}
+{"op": "grid.text", "id": "running", "r": 3, "c": 1, "text": "-"}
+{"op": "grid.get", "id": "values", "r": 3, "c": 0}
+{"op": "grid.get", "id": "values", "r": 3, "c": 1}
+{"op": "grid.set", "id": "running", "r": 3, "c": 0, "value": 4.0}
+{"op": "grid.set", "id": "running", "r": 3, "c": 2, "value": 1.4674535779071702}
+{"op": "grid.set", "id": "running", "r": 3, "c": 3, "value": 1.6361847456071568}
+{"op": "grid.set", "id": "running", "r": 3, "c": 4, "value": 0.8810559006678774}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 4, "hi": 4}
+{"op": "grid.add_row", "id": "running", "label": "5"}
+{"op": "array.get", "id": "scores", "i": 4}
+{"op": "note", "text": "The maximum grows from 4 to 5: everything summed so far is multiplied by exp(4 - 5) = 0.37"}
+{"op": "grid.set", "id": "running", "r": 4, "c": 1, "value": 0.36787944117144233}
+{"op": "grid.mark", "id": "running", "r": 4, "c": 1, "state": "active"}
+{"op": "grid.get", "id": "values", "r": 4, "c": 0}
+{"op": "grid.get", "id": "values", "r": 4, "c": 1}
+{"op": "grid.set", "id": "running", "r": 4, "c": 0, "value": 5.0}
+{"op": "grid.set", "id": "running", "r": 4, "c": 2, "value": 1.5398460021855234}
+{"op": "grid.set", "id": "running", "r": 4, "c": 3, "value": 3.6019187298671995}
+{"op": "grid.set", "id": "running", "r": 4, "c": 4, "value": 0.32412235237850057}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 5, "hi": 5}
+{"op": "grid.add_row", "id": "running", "label": "6"}
+{"op": "array.get", "id": "scores", "i": 5}
+{"op": "note", "text": "The maximum grows from 5 to 9: everything summed so far is multiplied by exp(5 - 9) = 0.02"}
+{"op": "grid.set", "id": "running", "r": 5, "c": 1, "value": 0.01831563888873418}
+{"op": "grid.mark", "id": "running", "r": 5, "c": 1, "state": "active"}
+{"op": "grid.get", "id": "values", "r": 5, "c": 0}
+{"op": "grid.get", "id": "values", "r": 5, "c": 1}
+{"op": "grid.set", "id": "running", "r": 5, "c": 0, "value": 9.0}
+{"op": "grid.set", "id": "running", "r": 5, "c": 2, "value": 1.028203263320291}
+{"op": "grid.set", "id": "running", "r": 5, "c": 3, "value": 1.0659714427628157}
+{"op": "grid.set", "id": "running", "r": 5, "c": 4, "value": -1.9940634920380684}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 6, "hi": 6}
+{"op": "grid.add_row", "id": "running", "label": "7"}
+{"op": "array.get", "id": "scores", "i": 6}
+{"op": "grid.text", "id": "running", "r": 6, "c": 1, "text": "-"}
+{"op": "grid.get", "id": "values", "r": 6, "c": 0}
+{"op": "grid.get", "id": "values", "r": 6, "c": 1}
+{"op": "grid.set", "id": "running", "r": 6, "c": 0, "value": 9.0}
+{"op": "grid.set", "id": "running", "r": 6, "c": 2, "value": 1.0291151452858456}
+{"op": "grid.set", "id": "running", "r": 6, "c": 3, "value": 1.0677952066939247}
+{"op": "grid.set", "id": "running", "r": 6, "c": 4, "value": -1.9922397281069595}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 7, "hi": 7}
+{"op": "grid.add_row", "id": "running", "label": "8"}
+{"op": "array.get", "id": "scores", "i": 7}
+{"op": "grid.text", "id": "running", "r": 7, "c": 1, "text": "-"}
+{"op": "grid.get", "id": "values", "r": 7, "c": 0}
+{"op": "grid.get", "id": "values", "r": 7, "c": 1}
+{"op": "grid.set", "id": "running", "r": 7, "c": 0, "value": 9.0}
+{"op": "grid.set", "id": "running", "r": 7, "c": 2, "value": 1.0789022136537094}
+{"op": "grid.set", "id": "running", "r": 7, "c": 3, "value": 1.0180081383260609}
+{"op": "grid.set", "id": "running", "r": 7, "c": 4, "value": -1.9424526597390956}
+{"op": "array.range", "id": "scores", "name": "tile", "lo": 1, "hi": 0}
+{"op": "var", "name": "rescales", "value": 3}
+{"op": "grid.add_row", "id": "running", "label": "o / l"}
+{"op": "grid.set", "id": "running", "r": 8, "c": 3, "value": 0.9435592266314569}
+{"op": "grid.set", "id": "running", "r": 8, "c": 4, "value": -1.8003973253154861}
+{"op": "grid.mark", "id": "running", "r": 8, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "running", "r": 8, "c": 4, "state": "done"}
+{"op": "note", "text": "Attention output (0.94, -1.8) after one pass; the two-pass computation gives (0.94, -1.8): equal to 12 decimal places. The weights themselves need a second read of the scores"}
+{"op": "array.get", "id": "scores", "i": 0}
+{"op": "grid.set", "id": "values", "r": 0, "c": 2, "value": 0.002297476217304299}
+{"op": "array.get", "id": "scores", "i": 1}
+{"op": "grid.set", "id": "values", "r": 1, "c": 2, "value": 0.0003109295945982588}
+{"op": "array.get", "id": "scores", "i": 2}
+{"op": "grid.set", "id": "values", "r": 2, "c": 2, "value": 0.006245187852815099}
+{"op": "array.get", "id": "scores", "i": 3}
+{"op": "grid.set", "id": "values", "r": 3, "c": 2, "value": 0.0003109295945982588}
+{"op": "array.get", "id": "scores", "i": 4}
+{"op": "grid.set", "id": "values", "r": 4, "c": 2, "value": 0.016976180655620444}
+{"op": "array.get", "id": "scores", "i": 5}
+{"op": "grid.set", "id": "values", "r": 5, "c": 2, "value": 0.926868058425326}
+{"op": "array.get", "id": "scores", "i": 6}
+{"op": "grid.set", "id": "values", "r": 6, "c": 2, "value": 0.0008451942669265845}
+{"op": "array.get", "id": "scores", "i": 7}
+{"op": "grid.set", "id": "values", "r": 7, "c": 2, "value": 0.046146043392811024}
