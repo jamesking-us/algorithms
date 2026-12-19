@@ -1,0 +1,33 @@
+{
+  "id": "strings/pratt-parsing",
+  "title": "Pratt parsing and a stack machine",
+  "module": "I",
+  "tier": 2,
+  "summary": "Parse every operator with one loop and a table of binding powers, so precedence and associativity are numbers rather than grammar rules; then compile the tree to bytecode and run it on a stack machine.",
+  "complexity": {
+    "best": "O(n)",
+    "average": "O(n)",
+    "worst": "O(n)",
+    "space": "O(depth) for the recursion, O(n) for the tree and the code"
+  },
+  "inputs": [
+    {
+      "id": "precedence",
+      "title": "1 + 2 * 3 - 4: * binds tighter, - groups to the left"
+    },
+    {
+      "id": "power-and-minus",
+      "title": "^ groups to the right, prefix minus binds looser than ^"
+    },
+    {
+      "id": "calls",
+      "title": "Calls and parentheses: max(2, 3 * 4, 1) - (5 - 2) * 2"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/strings/pratt_parsing.py",
+    "cpp": "impl/cpp/topics/strings/pratt_parsing.cpp",
+    "csharp": "impl/csharp/Topics/Strings/PrattParsing.cs",
+    "java": "impl/java/src/main/java/topics/strings/PrattParsing.java"
+  }
+}
