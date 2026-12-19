@@ -11,6 +11,9 @@ use algoviz::prelude::*;
 type Points = Vec<(f64, f64)>;
 
 /// Newton's method for the square root, written out so every language rounds the same way.
+/// Not inlined: rustc 1.100 in a non-incremental release build (as in CI) unrolls the 60 steps at every
+/// call site and takes over an hour to compile this file.
+#[inline(never)]
 fn square_root(x: f64) -> f64 {
     if x <= 0.0 {
         return 0.0;
