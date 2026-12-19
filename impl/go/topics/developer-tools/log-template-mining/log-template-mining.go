@@ -45,9 +45,10 @@ func split(line string) []string {
 func similarity(template, tokens []string) (int, int) {
 	same, wildcards := 0, 0
 	for k := 0; k < min(len(template), len(tokens)); k++ {
-		if template[k] == wildcard {
+		switch template[k] {
+		case wildcard:
 			wildcards++
-		} else if template[k] == tokens[k] {
+		case tokens[k]:
 			same++
 		}
 	}
@@ -211,11 +212,12 @@ func (m *miner) add(line string) int {
 		m.showRow(templateRow, template)
 		m.showTemplate(number)
 		for k := 0; k < len(template); k++ {
-			if template[k] == wildcard {
+			switch template[k] {
+			case wildcard:
 				m.markCell(templateRow, k, "frontier")
-			} else if template[k] == tokens[k] {
+			case tokens[k]:
 				m.markCell(templateRow, k, "done")
-			} else {
+			default:
 				m.markCell(templateRow, k, "rejected")
 			}
 		}

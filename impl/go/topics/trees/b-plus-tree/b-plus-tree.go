@@ -127,24 +127,6 @@ func (tr *tree) rangeScan(low, high int, found *algoviz.List[int]) {
 	tr.nodes.Drop("cur")
 }
 
-// firstLeaf returns the leftmost leaf, untraced.
-func (tr *tree) firstLeaf() *algoviz.Node {
-	node := tr.root
-	for node != nil && node.ChildCount() > 0 {
-		node = node.ChildAt(0)
-	}
-	return node
-}
-
-// keys returns the keys in increasing order, read along the chain of leaves, untraced.
-func (tr *tree) keys() []int {
-	var keys []int
-	for leaf := tr.firstLeaf(); leaf != nil; leaf = leaf.Next() {
-		keys = append(keys, leaf.Keys()...)
-	}
-	return keys
-}
-
 // childFor returns the child of an internal node to follow for key: one past the last
 // separator that is not greater.
 func (tr *tree) childFor(node *algoviz.Node, key int) int {

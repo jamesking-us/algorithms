@@ -114,15 +114,6 @@ func (q *queue) changePriority(item, priority int) bool {
 	return true
 }
 
-// entries returns the waiting entries in heap order, untraced.
-func (q *queue) entries() []entry {
-	var out []entry
-	for i := 0; i < q.size; i++ {
-		out = append(out, entry{q.itemAt[i], q.priority.Peek(i)})
-	}
-	return out
-}
-
 func describe(e entry) string {
 	return "item " + strconv.Itoa(e.item) + ", priority " + strconv.Itoa(e.priority)
 }

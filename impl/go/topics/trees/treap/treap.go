@@ -189,24 +189,6 @@ func (tr *treap) height() int {
 	return tallest
 }
 
-// keys returns the keys in increasing order, untraced.
-func (tr *treap) keys() []int {
-	var keys []int
-	var stack []*algoviz.Node
-	node := tr.root
-	for len(stack) > 0 || node != nil {
-		for node != nil {
-			stack = append(stack, node)
-			node = node.Left()
-		}
-		node = stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-		keys = append(keys, node.Peek())
-		node = node.Right()
-	}
-	return keys
-}
-
 // rotateUp rotates node over its parent, then hangs it where the parent was: under above, or
 // as the root.
 func (tr *treap) rotateUp(node, parent, above *algoviz.Node) {

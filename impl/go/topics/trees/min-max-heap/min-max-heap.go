@@ -84,11 +84,6 @@ func (h *heap) deleteMax() (int, bool) {
 	return h.removeAt(at, "max"), true
 }
 
-// values returns the values in array order, untraced.
-func (h *heap) values() []int {
-	return h.items.Values()[:h.size]
-}
-
 // pushUp compares the new value with its parent once to learn which kind of level it belongs
 // to, then climbs by grandparents.
 func (h *heap) pushUp(i int) {

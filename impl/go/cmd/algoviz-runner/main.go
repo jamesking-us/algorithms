@@ -13,6 +13,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -81,8 +82,12 @@ func runOne(topic, inputName, inputPath, outputPath string) (err error) {
 	t := algoviz.NewTracer(out)
 	defer func() {
 		if r := recover(); r != nil {
-			out.Flush()
+			// Keep what was traced before the panic. The panic is the error; a failed write of
+			// the partial trace is reported with it rather than lost.
 			err = fmt.Errorf("%v", r)
+			if flushErr := out.Flush(); flushErr != nil {
+				err = errors.Join(err, flushErr)
+			}
 		}
 	}()
 	t.Header(topic, inputName)

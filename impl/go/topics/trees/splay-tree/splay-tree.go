@@ -129,24 +129,6 @@ func (tr *tree) height() int {
 	return tallest
 }
 
-// keys returns the keys in increasing order, untraced.
-func (tr *tree) keys() []int {
-	var keys []int
-	var stack []*algoviz.Node
-	node := tr.root
-	for len(stack) > 0 || node != nil {
-		for node != nil {
-			stack = append(stack, node)
-			node = node.Left()
-		}
-		node = stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-		keys = append(keys, node.Peek())
-		node = node.Right()
-	}
-	return keys
-}
-
 // descend walks down towards the key. The path ends at its node, or at the last node before
 // the walk fell off.
 func (tr *tree) descend(key int) []*algoviz.Node {

@@ -121,24 +121,6 @@ func (tr *tree) remove(key int) bool {
 	return true
 }
 
-// keys returns the keys in increasing order, untraced.
-func (tr *tree) keys() []int {
-	var keys []int
-	var stack []*algoviz.Node
-	node := tr.root
-	for len(stack) > 0 || node != nil {
-		for node != nil {
-			stack = append(stack, node)
-			node = node.Left()
-		}
-		node = stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-		keys = append(keys, node.Peek())
-		node = node.Right()
-	}
-	return keys
-}
-
 func Run(input algoviz.JSON, t *algoviz.Tracer) {
 	tr := newTree(t)
 	for _, operation := range input.Get("operations").Items() {
