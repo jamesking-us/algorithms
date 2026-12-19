@@ -1,0 +1,87 @@
+{"trace": 1, "topic": "systems/generational-gc", "input": "remembered-set"}
+{"op": "legend", "state": "frontier", "name": "Young"}
+{"op": "legend", "state": "visited", "name": "Reached"}
+{"op": "legend", "state": "done", "name": "Old"}
+{"op": "legend", "state": "rejected", "name": "Freed"}
+{"op": "graph.new", "id": "heap", "directed": true, "nodes": [], "edges": []}
+{"op": "graph.add_node", "id": "heap", "node": 0, "label": "roots", "x": null, "y": null}
+{"op": "grid.new", "id": "young generation", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["nursery", "survivor"], "col_labels": ["0", "1", "2", "3"]}
+{"op": "seq.new", "id": "old generation", "kind": "list", "of": null}
+{"op": "seq.new", "id": "remembered set", "kind": "queue", "of": null}
+{"op": "var", "name": "program", "value": "new O"}
+{"op": "graph.add_node", "id": "heap", "node": 1, "label": "O", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 0, "text": "O"}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "frontier"}
+{"op": "var", "name": "program", "value": "root O"}
+{"op": "graph.add_edge", "id": "heap", "u": 0, "v": 1, "weight": 1}
+{"op": "var", "name": "program", "value": "collect"}
+{"op": "var", "name": "minor collections", "value": 1}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 1}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "visited"}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 0, "value": null}
+{"op": "grid.text", "id": "young generation", "r": 1, "c": 0, "text": "O"}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "frontier"}
+{"op": "var", "name": "last collection", "value": "traced 1, freed 0, promoted 0"}
+{"op": "var", "name": "program", "value": "collect"}
+{"op": "var", "name": "minor collections", "value": 2}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 1}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "visited"}
+{"op": "seq.push_back", "id": "old generation", "value": "O"}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "done"}
+{"op": "note", "text": "O has survived a second collection: it is promoted to the old generation and no minor collection will look at it again"}
+{"op": "grid.set", "id": "young generation", "r": 1, "c": 0, "value": null}
+{"op": "var", "name": "last collection", "value": "traced 1, freed 0, promoted 1"}
+{"op": "var", "name": "program", "value": "new Y"}
+{"op": "graph.add_node", "id": "heap", "node": 2, "label": "Y", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 0, "text": "Y"}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "frontier"}
+{"op": "var", "name": "program", "value": "link O -> Y"}
+{"op": "graph.add_edge", "id": "heap", "u": 1, "v": 2, "weight": 1}
+{"op": "seq.push_back", "id": "remembered set", "value": "O"}
+{"op": "note", "text": "O is old and now points to the young Y: the write barrier puts O in the remembered set"}
+{"op": "var", "name": "program", "value": "new T"}
+{"op": "graph.add_node", "id": "heap", "node": 3, "label": "T", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 1, "text": "T"}
+{"op": "graph.node", "id": "heap", "node": 3, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new Z"}
+{"op": "graph.add_node", "id": "heap", "node": 4, "label": "Z", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 2, "text": "Z"}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "frontier"}
+{"op": "var", "name": "program", "value": "root Z"}
+{"op": "graph.add_edge", "id": "heap", "u": 0, "v": 4, "weight": 1}
+{"op": "var", "name": "program", "value": "collect"}
+{"op": "var", "name": "minor collections", "value": 3}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 4}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "visited"}
+{"op": "seq.pop_front", "id": "remembered set"}
+{"op": "note", "text": "O is in the remembered set: the collector follows its pointers as if it were a root, without tracing the rest of the old generation"}
+{"op": "graph.inspect", "id": "heap", "u": 1, "v": 2}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "visited"}
+{"op": "graph.node", "id": "heap", "node": 3, "state": "rejected"}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 2, "value": null}
+{"op": "grid.text", "id": "young generation", "r": 1, "c": 0, "text": "Z"}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "frontier"}
+{"op": "grid.text", "id": "young generation", "r": 1, "c": 1, "text": "Y"}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "frontier"}
+{"op": "seq.push_back", "id": "remembered set", "value": "O"}
+{"op": "var", "name": "last collection", "value": "traced 2, freed 1, promoted 0"}
+{"op": "var", "name": "program", "value": "collect"}
+{"op": "var", "name": "minor collections", "value": 4}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 1}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 4}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "visited"}
+{"op": "seq.pop_front", "id": "remembered set"}
+{"op": "graph.inspect", "id": "heap", "u": 1, "v": 2}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "visited"}
+{"op": "seq.push_back", "id": "old generation", "value": "Z"}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "done"}
+{"op": "seq.push_back", "id": "old generation", "value": "Y"}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "done"}
+{"op": "grid.set", "id": "young generation", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 1, "c": 1, "value": null}
+{"op": "var", "name": "last collection", "value": "traced 2, freed 0, promoted 2"}
+{"op": "var", "name": "program", "value": null}
+{"op": "note", "text": "After 4 minor collections the old generation holds 3 objects"}

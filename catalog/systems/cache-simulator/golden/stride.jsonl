@@ -1,0 +1,170 @@
+{"trace": 1, "topic": "systems/cache-simulator", "input": "stride"}
+{"op": "legend", "state": "done", "name": "Hit"}
+{"op": "legend", "state": "frontier", "name": "Compulsory miss"}
+{"op": "legend", "state": "target", "name": "Capacity miss"}
+{"op": "legend", "state": "rejected", "name": "Conflict miss"}
+{"op": "grid.new", "id": "memory", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["block 0", "block 4", "block 8"], "col_labels": ["+0", "+1", "+2", "+3"]}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 2, "value": 2}
+{"op": "grid.set", "id": "memory", "r": 0, "c": 3, "value": 3}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 0, "value": 16}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 1, "value": 17}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 2, "value": 18}
+{"op": "grid.set", "id": "memory", "r": 1, "c": 3, "value": 19}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 0, "value": 32}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 1, "value": 33}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 2, "value": 34}
+{"op": "grid.set", "id": "memory", "r": 2, "c": 3, "value": 35}
+{"op": "grid.new", "id": "cache", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["set 0", "set 1", "set 2", "set 3"], "col_labels": ["tag", "words", "last use"]}
+{"op": "grid.new", "id": "misses", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["direct-mapped", "2-way", "4-way"], "col_labels": ["hits", "compulsory", "capacity", "conflict"]}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 1, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 2, "value": 0}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 3, "value": 0}
+{"op": "var", "name": "address", "value": "0 = tag 0, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 1, "value": 1}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 1, "value": 1}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "0-3"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 0}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "frontier"}
+{"op": "note", "text": "Block 0 has never been read: a compulsory miss brings in all 4 words, 0 to 3"}
+{"op": "var", "name": "address", "value": "16 = tag 1, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 1, "value": 2}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 1}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "16-19"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 1}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 0, "state": "frontier"}
+{"op": "var", "name": "address", "value": "32 = tag 2, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 1, "value": 3}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 1, "value": 3}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 1, "value": 3}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 2}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "32-35"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 2}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "frontier"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 0, "state": "frontier"}
+{"op": "var", "name": "address", "value": "0 = tag 0, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 1}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 1}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "0-3"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 3}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "rejected"}
+{"op": "note", "text": "Block 0 was pushed out of set 0 by other blocks that map to it, though a fully associative cache of the same size still holds it: a conflict miss. It replaces tag 2"}
+{"op": "var", "name": "address", "value": "16 = tag 1, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 2}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 2}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 2}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 1}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "16-19"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 4}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "32 = tag 2, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 3}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 3}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 3}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 2}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "32-35"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 5}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "0 = tag 0, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 4}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 4}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 4}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "0-3"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 6}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "16 = tag 1, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 5}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 5}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 5}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 1}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "16-19"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 7}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "32 = tag 2, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 6}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 6}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 6}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 2}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "32-35"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 8}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "0 = tag 0, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 7}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 7}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 7}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "0-3"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 9}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "16 = tag 1, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 8}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 8}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 8}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 1}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "16-19"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 10}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "32 = tag 2, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 9}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 9}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 9}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 2}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "32-35"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 11}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "0 = tag 0, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 10}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 10}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 10}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 0}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "0-3"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 12}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "16 = tag 1, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 11}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 11}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 11}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 1}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "16-19"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 13}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 0, "state": "rejected"}
+{"op": "var", "name": "address", "value": "32 = tag 2, set 0, offset 0"}
+{"op": "grid.set", "id": "misses", "r": 0, "c": 3, "value": 12}
+{"op": "grid.set", "id": "misses", "r": 1, "c": 3, "value": 12}
+{"op": "grid.set", "id": "misses", "r": 2, "c": 0, "value": 12}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": 2}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 1, "text": "32-35"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 2, "value": 14}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "rejected"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 0, "state": "rejected"}
+{"op": "note", "text": "Hits out of 15: direct-mapped 0, 2-way 0, 4-way 12"}

@@ -1,0 +1,37 @@
+{
+  "id": "systems/power-of-two-choices",
+  "title": "Power of two choices",
+  "module": "O",
+  "tier": 2,
+  "summary": "Balls go into bins one at a time: into a random bin, into the less loaded of two random bins, or into the least loaded bin of all. Two choices bring the fullest bin close to the average; on stale loads, least loaded herds a whole batch onto one bin.",
+  "complexity": {
+    "best": "O(1) per ball for random and two choices",
+    "average": "O(1) per ball for two choices, O(bins) for least loaded",
+    "worst": "O(bins) per ball for least loaded",
+    "space": "O(bins)"
+  },
+  "inputs": [
+    {
+      "id": "fresh",
+      "title": "40 balls in 10 bins: random reaches 8, two choices 5, least loaded 4"
+    },
+    {
+      "id": "stale",
+      "title": "Loads seen only every 10 balls: least loaded herds each batch onto one bin"
+    },
+    {
+      "id": "slightly-stale",
+      "title": "Loads 3 balls old: least loaded already does worse than two choices"
+    },
+    {
+      "id": "few-bins",
+      "title": "40 balls in 5 bins: random reaches 11 against an average of 8, two choices matches least loaded"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/power_of_two_choices.py",
+    "cpp": "impl/cpp/topics/systems/power_of_two_choices.cpp",
+    "csharp": "impl/csharp/Topics/Systems/PowerOfTwoChoices.cs",
+    "java": "impl/java/src/main/java/topics/systems/PowerOfTwoChoices.java"
+  }
+}

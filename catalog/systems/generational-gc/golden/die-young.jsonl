@@ -1,0 +1,107 @@
+{"trace": 1, "topic": "systems/generational-gc", "input": "die-young"}
+{"op": "legend", "state": "frontier", "name": "Young"}
+{"op": "legend", "state": "visited", "name": "Reached"}
+{"op": "legend", "state": "done", "name": "Old"}
+{"op": "legend", "state": "rejected", "name": "Freed"}
+{"op": "graph.new", "id": "heap", "directed": true, "nodes": [], "edges": []}
+{"op": "graph.add_node", "id": "heap", "node": 0, "label": "roots", "x": null, "y": null}
+{"op": "grid.new", "id": "young generation", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["nursery", "survivor"], "col_labels": ["0", "1", "2", "3"]}
+{"op": "seq.new", "id": "old generation", "kind": "list", "of": null}
+{"op": "seq.new", "id": "remembered set", "kind": "queue", "of": null}
+{"op": "var", "name": "program", "value": "new A"}
+{"op": "graph.add_node", "id": "heap", "node": 1, "label": "A", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 0, "text": "A"}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "frontier"}
+{"op": "var", "name": "program", "value": "root A"}
+{"op": "graph.add_edge", "id": "heap", "u": 0, "v": 1, "weight": 1}
+{"op": "var", "name": "program", "value": "new B"}
+{"op": "graph.add_node", "id": "heap", "node": 2, "label": "B", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 1, "text": "B"}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new C"}
+{"op": "graph.add_node", "id": "heap", "node": 3, "label": "C", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 2, "text": "C"}
+{"op": "graph.node", "id": "heap", "node": 3, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new D"}
+{"op": "graph.add_node", "id": "heap", "node": 4, "label": "D", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 3, "text": "D"}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new E"}
+{"op": "note", "text": "The nursery is full: a minor collection runs before E can be allocated"}
+{"op": "var", "name": "minor collections", "value": 1}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 1}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "visited"}
+{"op": "graph.node", "id": "heap", "node": 2, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 3, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 4, "state": "rejected"}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 3, "value": null}
+{"op": "grid.text", "id": "young generation", "r": 1, "c": 0, "text": "A"}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "frontier"}
+{"op": "var", "name": "last collection", "value": "traced 1, freed 3, promoted 0"}
+{"op": "graph.add_node", "id": "heap", "node": 5, "label": "E", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 0, "text": "E"}
+{"op": "graph.node", "id": "heap", "node": 5, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new F"}
+{"op": "graph.add_node", "id": "heap", "node": 6, "label": "F", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 1, "text": "F"}
+{"op": "graph.node", "id": "heap", "node": 6, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new G"}
+{"op": "graph.add_node", "id": "heap", "node": 7, "label": "G", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 2, "text": "G"}
+{"op": "graph.node", "id": "heap", "node": 7, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new H"}
+{"op": "graph.add_node", "id": "heap", "node": 8, "label": "H", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 3, "text": "H"}
+{"op": "graph.node", "id": "heap", "node": 8, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new I"}
+{"op": "var", "name": "minor collections", "value": 2}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 1}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "visited"}
+{"op": "seq.push_back", "id": "old generation", "value": "A"}
+{"op": "graph.node", "id": "heap", "node": 1, "state": "done"}
+{"op": "note", "text": "A has survived a second collection: it is promoted to the old generation and no minor collection will look at it again"}
+{"op": "graph.node", "id": "heap", "node": 5, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 6, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 7, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 8, "state": "rejected"}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 3, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 1, "c": 0, "value": null}
+{"op": "var", "name": "last collection", "value": "traced 1, freed 4, promoted 1"}
+{"op": "graph.add_node", "id": "heap", "node": 9, "label": "I", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 0, "text": "I"}
+{"op": "graph.node", "id": "heap", "node": 9, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new J"}
+{"op": "graph.add_node", "id": "heap", "node": 10, "label": "J", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 1, "text": "J"}
+{"op": "graph.node", "id": "heap", "node": 10, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new K"}
+{"op": "graph.add_node", "id": "heap", "node": 11, "label": "K", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 2, "text": "K"}
+{"op": "graph.node", "id": "heap", "node": 11, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new L"}
+{"op": "graph.add_node", "id": "heap", "node": 12, "label": "L", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 3, "text": "L"}
+{"op": "graph.node", "id": "heap", "node": 12, "state": "frontier"}
+{"op": "var", "name": "program", "value": "new M"}
+{"op": "var", "name": "minor collections", "value": 3}
+{"op": "graph.inspect", "id": "heap", "u": 0, "v": 1}
+{"op": "graph.node", "id": "heap", "node": 9, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 10, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 11, "state": "rejected"}
+{"op": "graph.node", "id": "heap", "node": 12, "state": "rejected"}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "young generation", "r": 0, "c": 3, "value": null}
+{"op": "var", "name": "last collection", "value": "traced 0, freed 4, promoted 0"}
+{"op": "graph.add_node", "id": "heap", "node": 13, "label": "M", "x": null, "y": null}
+{"op": "grid.text", "id": "young generation", "r": 0, "c": 0, "text": "M"}
+{"op": "graph.node", "id": "heap", "node": 13, "state": "frontier"}
+{"op": "var", "name": "program", "value": null}
+{"op": "note", "text": "After 3 minor collections the old generation holds 1 object"}

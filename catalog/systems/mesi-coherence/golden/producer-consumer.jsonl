@@ -1,0 +1,108 @@
+{"trace": 1, "topic": "systems/mesi-coherence", "input": "producer-consumer"}
+{"op": "legend", "state": "path", "name": "Modified"}
+{"op": "legend", "state": "done", "name": "Exclusive"}
+{"op": "legend", "state": "tree", "name": "Shared"}
+{"op": "legend", "state": "rejected", "name": "Invalid"}
+{"op": "grid.new", "id": "caches", "rows": 3, "cols": 2, "walls": [], "values": null, "row_labels": ["core 0", "core 1", "memory"], "col_labels": ["A", "B"]}
+{"op": "grid.new", "id": "bus messages", "rows": 4, "cols": 1, "walls": [], "values": null, "row_labels": ["read", "read-excl", "invalidate", "write-back"], "col_labels": ["sent"]}
+{"op": "grid.set", "id": "bus messages", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "bus messages", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "bus messages", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "bus messages", "r": 3, "c": 0, "value": 0}
+{"op": "grid.text", "id": "caches", "r": 2, "c": 0, "text": "0,0"}
+{"op": "grid.text", "id": "caches", "r": 2, "c": 1, "text": "0,0"}
+{"op": "seq.new", "id": "program", "kind": "queue", "of": null}
+{"op": "seq.push_back", "id": "program", "value": "c1 read A0"}
+{"op": "seq.push_back", "id": "program", "value": "c1 read A0"}
+{"op": "seq.push_back", "id": "program", "value": "c0 write B0=7"}
+{"op": "seq.push_back", "id": "program", "value": "c0 write B1=8"}
+{"op": "seq.push_back", "id": "program", "value": "c0 write A0=1"}
+{"op": "seq.push_back", "id": "program", "value": "c1 read A0"}
+{"op": "seq.push_back", "id": "program", "value": "c1 read B0"}
+{"op": "seq.push_back", "id": "program", "value": "c1 read B1"}
+{"op": "seq.push_back", "id": "program", "value": "c0 write B0=9"}
+{"op": "seq.push_back", "id": "program", "value": "c0 write A0=2"}
+{"op": "seq.push_back", "id": "program", "value": "c1 read A0"}
+{"op": "seq.push_back", "id": "program", "value": "c1 read B0"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 1: read A"}
+{"op": "grid.set", "id": "bus messages", "r": 0, "c": 0, "value": 1}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 0, "text": "E 0,0"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 0, "state": "done"}
+{"op": "note", "text": "No other cache has A: core 1 gets it Exclusive, and may later write it without asking anyone"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "nothing: core 1 has A (E)"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 0: read-exclusive B"}
+{"op": "grid.set", "id": "bus messages", "r": 1, "c": 0, "value": 1}
+{"op": "note", "text": "Core 0 does not have B: it reads it for ownership, which invalidates every other copy in the same message"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 1, "text": "M 7,0"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 1, "state": "path"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "nothing: core 0 owns B"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 1, "text": "M 7,8"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 1, "state": "path"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 0: read-exclusive A"}
+{"op": "grid.set", "id": "bus messages", "r": 1, "c": 0, "value": 2}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 0, "text": "I"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 0, "text": "M 1,0"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 0, "state": "path"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 1: read A"}
+{"op": "grid.set", "id": "bus messages", "r": 0, "c": 0, "value": 2}
+{"op": "note", "text": "Core 0 holds A modified, so memory is stale: it writes the line back as it answers core 1"}
+{"op": "grid.set", "id": "bus messages", "r": 3, "c": 0, "value": 1}
+{"op": "grid.text", "id": "caches", "r": 2, "c": 0, "text": "1,0"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 0, "text": "S 1,0"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 0, "state": "tree"}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 0, "text": "S 1,0"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 0, "state": "tree"}
+{"op": "note", "text": "Another cache has A too: both copies are Shared, and either core must ask before writing"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 1: read B"}
+{"op": "grid.set", "id": "bus messages", "r": 0, "c": 0, "value": 3}
+{"op": "grid.set", "id": "bus messages", "r": 3, "c": 0, "value": 2}
+{"op": "grid.text", "id": "caches", "r": 2, "c": 1, "text": "7,8"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 1, "text": "S 7,8"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 1, "state": "tree"}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 1, "text": "S 7,8"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 1, "state": "tree"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "nothing: core 1 has B (S)"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 0: invalidate B"}
+{"op": "grid.set", "id": "bus messages", "r": 2, "c": 0, "value": 1}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 1, "text": "I"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 1, "state": "rejected"}
+{"op": "note", "text": "Core 0 has B Shared: before writing it tells the other caches to drop their copies"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 1, "text": "M 9,8"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 1, "state": "path"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 0: invalidate A"}
+{"op": "grid.set", "id": "bus messages", "r": 2, "c": 0, "value": 2}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 0, "text": "I"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 0, "state": "rejected"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 0, "text": "M 2,0"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 0, "state": "path"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 1: read A"}
+{"op": "grid.set", "id": "bus messages", "r": 0, "c": 0, "value": 4}
+{"op": "grid.set", "id": "bus messages", "r": 3, "c": 0, "value": 3}
+{"op": "grid.text", "id": "caches", "r": 2, "c": 0, "text": "2,0"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 0, "text": "S 2,0"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 0, "state": "tree"}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 0, "text": "S 2,0"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 0, "state": "tree"}
+{"op": "seq.pop_front", "id": "program"}
+{"op": "var", "name": "bus", "value": "core 1: read B"}
+{"op": "grid.set", "id": "bus messages", "r": 0, "c": 0, "value": 5}
+{"op": "grid.set", "id": "bus messages", "r": 3, "c": 0, "value": 4}
+{"op": "grid.text", "id": "caches", "r": 2, "c": 1, "text": "9,8"}
+{"op": "grid.text", "id": "caches", "r": 0, "c": 1, "text": "S 9,8"}
+{"op": "grid.mark", "id": "caches", "r": 0, "c": 1, "state": "tree"}
+{"op": "grid.text", "id": "caches", "r": 1, "c": 1, "text": "S 9,8"}
+{"op": "grid.mark", "id": "caches", "r": 1, "c": 1, "state": "tree"}
+{"op": "var", "name": "bus", "value": null}
+{"op": "note", "text": "Bus messages: 13 for 12 operations, 4 of them write-backs to memory"}

@@ -1,0 +1,37 @@
+{
+  "id": "systems/cache-simulator",
+  "title": "CPU cache simulator",
+  "module": "O",
+  "tier": 2,
+  "summary": "A small CPU cache: each address splits into tag, set and offset; direct-mapped, set-associative and fully associative caches with LRU replacement read the same addresses, and every miss is classified as compulsory, capacity or conflict.",
+  "complexity": {
+    "best": "O(1) per access",
+    "average": "O(ways) per access",
+    "worst": "O(ways) per access",
+    "space": "O(lines)"
+  },
+  "inputs": [
+    {
+      "id": "row-order",
+      "title": "A matrix read row by row: one miss per block of four words, then three hits"
+    },
+    {
+      "id": "column-order",
+      "title": "The same matrix read column by column: eight blocks do not fit in four lines, every read misses"
+    },
+    {
+      "id": "stride",
+      "title": "Three blocks a cache size apart: they fight over one set until the cache is 4-way"
+    },
+    {
+      "id": "working-set",
+      "title": "Five blocks in a loop, one more than fits: LRU evicts exactly the block needed next"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/cache_simulator.py",
+    "cpp": "impl/cpp/topics/systems/cache_simulator.cpp",
+    "csharp": "impl/csharp/Topics/Systems/CacheSimulator.cs",
+    "java": "impl/java/src/main/java/topics/systems/CacheSimulator.java"
+  }
+}

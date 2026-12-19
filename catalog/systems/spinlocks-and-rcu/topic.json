@@ -1,0 +1,41 @@
+{
+  "id": "systems/spinlocks-and-rcu",
+  "title": "Fair spinlocks and read-copy-update",
+  "module": "O",
+  "tier": 3,
+  "summary": "Threads interleaved step by step: a test-and-set spinlock lets one thread starve, a ticket lock serves threads in order, an MCS lock queues them on their own nodes, and read-copy-update lets readers run without a lock while a writer publishes a copy and waits out a grace period before freeing the old version.",
+  "complexity": {
+    "best": "O(1) steps to take a free lock",
+    "average": "O(1) shared-memory operations per acquisition, plus waiting",
+    "worst": "unbounded waiting for test-and-set; at most the threads ahead for ticket and MCS",
+    "space": "O(threads)"
+  },
+  "inputs": [
+    {
+      "id": "test-and-set",
+      "title": "Test-and-set: T0 re-takes the lock every time it lets go, and T1 starves"
+    },
+    {
+      "id": "ticket",
+      "title": "The same schedule with a ticket lock: the threads take turns"
+    },
+    {
+      "id": "mcs",
+      "title": "MCS: three threads queue up, each spinning on its own node, and the lock is handed on"
+    },
+    {
+      "id": "rcu",
+      "title": "RCU: the writer publishes a copy and frees the old version once its readers have left"
+    },
+    {
+      "id": "rcu-no-grace-period",
+      "title": "The same schedule without the grace period: readers use freed memory"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/spinlocks_and_rcu.py",
+    "cpp": "impl/cpp/topics/systems/spinlocks_and_rcu.cpp",
+    "csharp": "impl/csharp/Topics/Systems/SpinlocksAndRcu.cs",
+    "java": "impl/java/src/main/java/topics/systems/SpinlocksAndRcu.java"
+  }
+}

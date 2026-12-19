@@ -1,0 +1,37 @@
+{
+  "id": "systems/generational-gc",
+  "title": "Generational garbage collection",
+  "module": "O",
+  "tier": 3,
+  "summary": "New objects go into a small nursery; a minor collection traces only young objects from the roots and the remembered set, keeps survivors and promotes those that survive twice; the write barrier records old objects that point to young ones, and without it a live young object is freed.",
+  "complexity": {
+    "best": "O(live young objects) per minor collection",
+    "average": "O(live young objects + remembered set) per minor collection",
+    "worst": "O(heap) when most objects survive",
+    "space": "O(heap) plus the remembered set"
+  },
+  "inputs": [
+    {
+      "id": "remembered-set",
+      "title": "An old object points to a young one: the remembered set keeps the young one alive"
+    },
+    {
+      "id": "die-young",
+      "title": "Most objects die young: each minor collection traces one object and frees the rest"
+    },
+    {
+      "id": "promotion",
+      "title": "A long-lived list survives two collections and is promoted to the old generation"
+    },
+    {
+      "id": "no-barrier",
+      "title": "The same program without the write barrier: a live young object is freed"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/generational_gc.py",
+    "cpp": "impl/cpp/topics/systems/generational_gc.cpp",
+    "csharp": "impl/csharp/Topics/Systems/GenerationalGc.cs",
+    "java": "impl/java/src/main/java/topics/systems/GenerationalGc.java"
+  }
+}

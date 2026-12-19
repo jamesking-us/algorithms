@@ -1,0 +1,102 @@
+{"trace": 1, "topic": "systems/spinlocks-and-rcu", "input": "rcu-no-grace-period"}
+{"op": "legend", "state": "path", "name": "Reading"}
+{"op": "legend", "state": "frontier", "name": "Writing"}
+{"op": "legend", "state": "rejected", "name": "Unsafe"}
+{"op": "legend", "state": "done", "name": "Finished"}
+{"op": "grid.new", "id": "threads", "rows": 3, "cols": 4, "walls": [], "values": null, "row_labels": ["writer", "reader 1", "reader 2"], "col_labels": ["doing", "finished", "spins", "sees"]}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 2, "value": 0}
+{"op": "nodes.new", "id": "versions", "layout": "list"}
+{"op": "nodes.add", "id": "versions", "node": 0, "value": 1, "label": "v1"}
+{"op": "nodes.pointer", "id": "versions", "name": "current", "node": 0}
+{"op": "nodes.pointer", "id": "versions", "name": "reader 1", "node": 0}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 3, "text": "v1"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "reading"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "path"}
+{"op": "nodes.read", "id": "versions", "node": 0}
+{"op": "nodes.add", "id": "versions", "node": 1, "value": 1, "label": "v2"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "copying"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "frontier"}
+{"op": "nodes.value", "id": "versions", "node": 1, "value": 2}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "editing"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "frontier"}
+{"op": "nodes.pointer", "id": "versions", "name": "reader 2", "node": 0}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 3, "text": "v1"}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "reading"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "path"}
+{"op": "nodes.pointer", "id": "versions", "name": "current", "node": 1}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "freeing"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "rejected"}
+{"op": "nodes.read", "id": "versions", "node": 0}
+{"op": "nodes.read", "id": "versions", "node": 0}
+{"op": "note", "text": "The writer frees v1 while reader 1, reader 2 may still be reading it"}
+{"op": "nodes.free", "id": "versions", "node": 0}
+{"op": "var", "name": "grace period", "value": null}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 1}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "outside"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "idle"}
+{"op": "note", "text": "The writer has freed v1, which reader 1 still holds: it reads memory that may already hold something else"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "unsafe"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "rejected"}
+{"op": "var", "name": "grace period", "value": "waiting for reader 2"}
+{"op": "nodes.drop", "id": "versions", "name": "reader 1"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 3, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "outside"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "idle"}
+{"op": "nodes.pointer", "id": "versions", "name": "reader 1", "node": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 3, "text": "v2"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "reading"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "path"}
+{"op": "nodes.read", "id": "versions", "node": 1}
+{"op": "nodes.add", "id": "versions", "node": 2, "value": 2, "label": "v3"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "copying"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "frontier"}
+{"op": "nodes.read", "id": "versions", "node": 1}
+{"op": "note", "text": "The writer has freed v1, which reader 2 still holds: it reads memory that may already hold something else"}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "unsafe"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "rejected"}
+{"op": "var", "name": "grace period", "value": "over"}
+{"op": "nodes.drop", "id": "versions", "name": "reader 2"}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 3, "value": null}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 1, "value": 1}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "outside"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "idle"}
+{"op": "nodes.value", "id": "versions", "node": 2, "value": 3}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "editing"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "frontier"}
+{"op": "nodes.pointer", "id": "versions", "name": "current", "node": 2}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "freeing"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "rejected"}
+{"op": "note", "text": "The writer frees v2 while reader 1 may still be reading it"}
+{"op": "nodes.free", "id": "versions", "node": 1}
+{"op": "var", "name": "grace period", "value": null}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 2}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "done"}
+{"op": "note", "text": "The writer has freed v2, which reader 1 still holds: it reads memory that may already hold something else"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "unsafe"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "rejected"}
+{"op": "nodes.pointer", "id": "versions", "name": "reader 2", "node": 2}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 3, "text": "v3"}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "reading"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "path"}
+{"op": "nodes.read", "id": "versions", "node": 2}
+{"op": "var", "name": "grace period", "value": "over"}
+{"op": "nodes.drop", "id": "versions", "name": "reader 1"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 3, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 2}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "done"}
+{"op": "nodes.read", "id": "versions", "node": 2}
+{"op": "nodes.read", "id": "versions", "node": 2}
+{"op": "nodes.drop", "id": "versions", "name": "reader 2"}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 3, "value": null}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 1, "value": 2}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "done"}
+{"op": "note", "text": "Finished after 34 steps. Steps spent spinning: writer 0, reader 1 0, reader 2 0"}

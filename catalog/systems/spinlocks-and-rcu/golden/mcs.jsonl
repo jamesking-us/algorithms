@@ -1,0 +1,70 @@
+{"trace": 1, "topic": "systems/spinlocks-and-rcu", "input": "mcs"}
+{"op": "legend", "state": "path", "name": "Holds the lock"}
+{"op": "legend", "state": "frontier", "name": "Waiting"}
+{"op": "legend", "state": "done", "name": "Finished"}
+{"op": "grid.new", "id": "threads", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["T0", "T1", "T2"], "col_labels": ["doing", "acquired", "spins"]}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 1, "value": 0}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 2, "value": 0}
+{"op": "plot.new", "id": "times acquired", "series": ["T0", "T1", "T2"], "x_label": "step", "y_label": "acquisitions", "styles": ["step", "step", "step"]}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 0, "y": 0}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 0, "y": 0}
+{"op": "plot.add", "id": "times acquired", "series": "T2", "x": 0, "y": 0}
+{"op": "nodes.new", "id": "queue", "layout": "list"}
+{"op": "nodes.add", "id": "queue", "node": 0, "value": 1, "label": "T0"}
+{"op": "nodes.pointer", "id": "queue", "name": "tail", "node": 0}
+{"op": "nodes.value", "id": "queue", "node": 0, "value": 0}
+{"op": "nodes.mark", "id": "queue", "node": 0, "state": "path"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "path"}
+{"op": "nodes.add", "id": "queue", "node": 1, "value": 1, "label": "T1"}
+{"op": "nodes.pointer", "id": "queue", "name": "tail", "node": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "linking"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "frontier"}
+{"op": "nodes.add", "id": "queue", "node": 2, "value": 1, "label": "T2"}
+{"op": "nodes.pointer", "id": "queue", "name": "tail", "node": 2}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "linking"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "frontier"}
+{"op": "nodes.link", "id": "queue", "node": 0, "field": "next", "to": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "waiting"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "frontier"}
+{"op": "nodes.value", "id": "queue", "node": 1, "value": 0}
+{"op": "nodes.free", "id": "queue", "node": 0}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": 1}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 7, "y": 1}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "done"}
+{"op": "nodes.read", "id": "queue", "node": 1}
+{"op": "nodes.mark", "id": "queue", "node": 1, "state": "path"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "path"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "handoff"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "frontier"}
+{"op": "note", "text": "T1 finds no successor linked, but the tail is no longer its node: a thread is between its swap and its link. T1 must wait for it"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": 1}
+{"op": "nodes.link", "id": "queue", "node": 1, "field": "next", "to": 2}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "waiting"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "frontier"}
+{"op": "nodes.value", "id": "queue", "node": 2, "value": 0}
+{"op": "nodes.free", "id": "queue", "node": 1}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": 1}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 14, "y": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "done"}
+{"op": "nodes.read", "id": "queue", "node": 2}
+{"op": "nodes.mark", "id": "queue", "node": 2, "state": "path"}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "holding"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "path"}
+{"op": "nodes.drop", "id": "queue", "name": "tail"}
+{"op": "nodes.free", "id": "queue", "node": 2}
+{"op": "grid.set", "id": "threads", "r": 2, "c": 1, "value": 1}
+{"op": "plot.add", "id": "times acquired", "series": "T2", "x": 26, "y": 1}
+{"op": "grid.text", "id": "threads", "r": 2, "c": 0, "text": "done"}
+{"op": "grid.mark", "id": "threads", "r": 2, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "times acquired", "series": "T0", "x": 26, "y": 1}
+{"op": "plot.add", "id": "times acquired", "series": "T1", "x": 26, "y": 1}
+{"op": "plot.add", "id": "times acquired", "series": "T2", "x": 26, "y": 1}
+{"op": "note", "text": "Finished after 26 steps. Steps spent spinning: T0 0, T1 1, T2 0"}
