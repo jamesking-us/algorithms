@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
 BUILD = ROOT / "build"
-LANGS = ["python", "cpp", "csharp", "java"]
+LANGS = ["python", "cpp", "csharp", "java", "c"]
 TOLERANCE = 1e-9
 
 
@@ -71,6 +71,9 @@ def build(lang: str) -> None:
             "-o", "build/csharp", "--nologo", "-v", "quiet"])
     elif lang == "java":
         sh(["gradle", "-p", "impl/java", "-q", "classes"])
+    elif lang == "c":
+        sh(["cmake", "-S", "impl/c", "-B", "build/c", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release"])
+        sh(["cmake", "--build", "build/c", "--target", "algoviz-runner"])
 
 
 def runner(lang: str) -> list[str]:
@@ -79,6 +82,7 @@ def runner(lang: str) -> list[str]:
         "cpp": ["build/cpp/algoviz-runner"],
         "csharp": ["dotnet", "build/csharp/Algoviz.dll"],
         "java": ["java", "-cp", "impl/java/build/classes/java/main", "algoviz.Runner"],
+        "c": ["build/c/algoviz-runner"],
     }[lang]
 
 

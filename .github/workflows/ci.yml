@@ -54,6 +54,11 @@ jobs:
         run: dotnet test impl/csharp/Algoviz.Tests --nologo
       - name: Java tests
         run: gradle -p impl/java test
+      - name: C tests
+        run: |
+          cmake -S impl/c -B build/c -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/c
+          ctest --test-dir build/c --output-on-failure
 
       - name: Conformance (all languages match the golden traces)
         run: python tools/algoviz.py check
