@@ -31,6 +31,8 @@ python3 tools/algoviz.py fuzz sorting/quicksort --runs 100 --langs typescript   
 `check` and `fuzz` run `node impl/typescript/algoviz/runner.ts <manifest>`, which reads the same
 manifest as the other runners (topic id, input name, input path, output path, tab-separated) and
 runs every job in one process.
+Both take one optional filter, a substring of the topic id: `check sorting/` checks a whole
+module, `check quick` every id containing `quick`.
 
 ## A topic: one file, no registry
 
@@ -128,6 +130,11 @@ Structures, where the name differs from Python's:
 
 ## Porting a topic from Python: the pitfalls
 
+Most of these do not fail: the port runs and writes a trace whose numbers, or whose order of
+events, quietly differ from Python's. The ones to check in every port are integers above 2^53,
+the 32-bit bitwise operators, `//` and `%` on negative numbers, and ties in a minimum, a maximum
+or a sort. `fuzz` finds them only if the generated inputs reach them.
+
 **Integers.** A `number` is a double: integers are exact up to 2^53, so products of two
 values below 2^26 are safe, but a hash that multiplies two 32-bit numbers, a modular product
 `a * b % m` with `m` near 2^31, or any 64-bit arithmetic is not. Python's ints never overflow and
@@ -171,7 +178,13 @@ seeds are small). `shuffle` shuffles a plain array in place.
 always pass one, `(a, b) => a - b`. `Array.prototype.sort` is stable, like Python's `sorted`; give
 it the same key, and for tuples compare field by field (`a[0] - b[0] || a[1] - b[1]`). Strings
 compare by UTF-16 code unit with `<`, which for ASCII is Python's order; do not use
-`localeCompare`.
+`localeCompare`, and never subtract strings in a comparator: `(a, b) => a - b` on strings gives
+`NaN` and leaves the array silently unsorted. Write `(a, b) => (a < b ? -1 : a > b ? 1 : 0)`.
+
+**Ties in a minimum or maximum.** Python's `min` and `max`, with or without `key=`, return the
+first of several equal extremes. Port them as a loop that replaces the best only on a strict
+improvement (`<` for a minimum, `>` for a maximum); `<=` picks the last one and changes the trace.
+A sort key such as `key=lambda k: (-score(k), k)` becomes an explicit comparator on both parts.
 
 **Collections.** `Map` and `Set` iterate in insertion order, as Python's `dict` does. A Python `set`
 has no such order, so traced code never iterates over one unsorted; where the Python sorts a set
@@ -202,6 +215,111 @@ A missing JSON field reads as `undefined`: write `input.labels ?? null`.
 
 **Exceptions.** `raise ValueError(...)` is `throw new Error(...)`. A topic that raises on bad input
 must raise in the same cases.
+
+## Porting notes
+
+Smaller points found while porting the catalogue, by theme. Like the pitfalls above, most of those
+under numbers, collections and strings change a trace without any error.
+
+### Numbers and bits
+
+- 32-bit hashes: a product such as `h * 0x85EBCA6B` or FNV's `h * 16777619` can pass 2^53 before
+  the mask is applied, so `(h * C) & 0xFFFFFFFF` loses bits. Multiply with `Math.imul` and read the
+  result as unsigned with `>>> 0`; fold with `>>>`, never `>>`, which sign-extends above 2^31:
+
+  ```ts
+  h = Math.imul(h, 0x85ebca6b) >>> 0;   // Python: h = (h * 0x85EBCA6B) & 0xFFFFFFFF
+  h = (h ^ (h >>> 16)) >>> 0;           // Python: h ^= h >> 16
+  ```
+
+  A small multiplier is safe without `Math.imul`: `(h * 31 + c) & 0x7FFFFFFF` stays below 2^53 while
+  `h` is below 2^31.
+- Products pass 2^53 sooner than expected: two numbers below 10^8 (Karatsuba), an in-circle
+  determinant (products of four coordinates), `a * b % m` with `m` near 2^31
+  (modular exponentiation, Miller-Rabin, RSA, Pollard's rho, LCGs). Compute these in `bigint`,
+  with a small `mulMod` helper for the modular case; compare with `0n` (`det > 0n`), and print with
+  `String(x)`, which writes a `bigint` in full.
+- Python's `%` on a negative left operand: `-len(xs) % w` is `(w - xs.length % w) % w`.
+- `int(x)` truncates: `int(x + 0.5)` is `Math.trunc(x + 0.5)`, which differs from `Math.floor`
+  when `x + 0.5` is negative.
+- Fixed point: `(x * k) >> 16` overflows the 32-bit shift once `x * k` reaches 2^31; write
+  `Math.floor((x * k) / 65536)`.
+- Bit counting: `n.bit_length()` is `32 - Math.clz32(n)`, the index of the lowest set bit
+  (`(w & -w).bit_length() - 1`) is `31 - Math.clz32(w & -w)`, both for values below 2^32;
+  `bin(m).count('1')` is a short popcount loop.
+- Precedence: Python's `x & (x - 1) == 0` means `(x & (x - 1)) == 0`, but in JavaScript `===` binds
+  tighter than `&`. Write the brackets: `(x & (x - 1)) === 0`.
+- `max(xs, default=0)` is `xs.length > 0 ? Math.max(...xs) : 0`; `Math.max()` of nothing is
+  `-Infinity`.
+
+### Collections and equality
+
+- `includes`, `indexOf` and `===` compare arrays by reference, Python's `in` and `==` by value:
+  `[[1, 2]].includes([1, 2])` is `false`. Write a small helper (`samePath(a, b)`, or
+  `xs.some((x) => same(x, y))`) for list membership and list equality.
+- A JSON object used as a lookup table inherits `constructor`, `toString` and the like, so
+  `table[key]` is not `undefined` for those keys. Use `new Map(Object.entries(obj))`.
+- `for (const x of xs)` sees elements pushed during the loop, as Python's `for` does; where the
+  Python iterates over a copy (`for x in list(xs)`), iterate over `[...xs]`.
+- `d.pop(k)` is `d.get(k)` followed by `d.delete(k)` (check for `undefined` where the Python
+  checks `k in d`); `dict(pairs)` is `new Map(pairs)`; `all(...)` and `any(...)` are `every` and
+  `some`, which stop at the same element.
+- Slices: `xs[:-1]` is `xs.slice(0, -1)` (negative ends behave as in Python, do not clamp),
+  `xs[-2::-1]` is `xs.slice(0, -1).reverse()`, `del xs[i]` is `xs.splice(i, 1)`, `del xs[k:]` is
+  `xs.splice(k)`.
+- `sorted(set(s))` is `[...new Set(s)].sort(cmp)` with an explicit comparator;
+  `sorted(range(n), key=cmp_to_key(f))` is `[...Array(n).keys()].sort(f)` (both stable).
+- `TracedNode.children()` and `keys()` return copies and `setChildren` copies its argument, as in
+  Python.
+
+### Strings and characters
+
+- `s.replace(a, b)` in Python replaces every occurrence; JavaScript's `replace` with a string
+  replaces only the first. Use `replaceAll`.
+- `s.split()` with no argument is `s.split(/\s+/).filter((w) => w !== '')`; `s.split(' ')` is the
+  same in both languages.
+- `s.capitalize()` also lower-cases the rest:
+  `s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()`.
+- `head, _, tail = s.partition(' ')` is an `indexOf(' ')` and two slices, with an empty tail when
+  there is no space.
+- `chr(65 + p)` is `String.fromCharCode(65 + p)`. Where Python hashes or indexes characters with
+  `ord` and the text may go beyond the BMP, work in code points: `for (const ch of text)` with
+  `ch.codePointAt(0)!`, and keep a parser's input as `[...s]` so that positions match Python's.
+
+### Traced calls
+
+- Never spread a traced generator: `[...g.neighbors(u)]` records every inspection up front.
+  Python's `enumerate(g.neighbors(u))` is a `for...of` with a counter.
+- A traced read made only for its event stays: write it as `void node.value;`.
+- Python keyword arguments become positional, with the skipped ones given their defaults:
+  `plane.path(name, pts, state=s, fill=True)` is `plane.path(name, pts, false, s, true)`.
+- A method passed as a function loses its `this`: `plane.set_field(..., forest.share)` is
+  `plane.setField(..., (x, y) => forest.share(x, y))`.
+
+### Control flow, classes and exceptions
+
+- `next(... for r in ... for c in ...)` over a nested loop is a labelled `break`.
+- A variable assigned inside `while (true)` and used after it is declared with `let` before the
+  loop.
+- A Python base class whose methods raise `NotImplementedError` is an `abstract class` with
+  `protected abstract` methods. A subclass cannot touch `this` before `super()`: compute the value
+  in a local first.
+- An exception the topic catches itself is a small `class ... extends Error`; catch it with
+  `instanceof` and rethrow anything else. A function that always throws returns `never`.
+- Python names that are reserved words in JavaScript (`new`, `default`, `delete`, `function`,
+  `var`, `this`, `switch`) must be renamed.
+
+### The type check
+
+- `noUnusedLocals` and `noUnusedParameters` are on (error TS6133). Drop an unused parameter (or
+  prefix it with `_` where the signature is fixed), drop a `private` field that the Python stores
+  but never reads, and drop a loop variable or bound that the port no longer needs.
+- Mixed operation lists type well as `[string, ...number[]][]` or a union of tuple types; nested
+  lists such as game trees as `type Tree = number | Tree[]`. Both avoid `!` and casts.
+- An input field the Python tests with `"k" in input` is optional in the `Input` interface
+  (`k?: number`) and tested with `input.k !== undefined`.
+- A traced structure created only in some cases is typed `TracedArray | null` and narrowed by
+  testing the structure itself.
 
 ## Exemplars
 
