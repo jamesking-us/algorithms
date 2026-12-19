@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/roc-curves",
+  "title": "ROC curves, AUC and precision-recall",
+  "module": "N",
+  "tier": 2,
+  "summary": "Lower a threshold through a classifier's scores, drawing the ROC curve and the precision-recall curve point by point, and compute the area under the ROC curve both by trapezoids and as the share of correctly ordered pairs.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "separated",
+      "title": "Scores that mostly separate the classes: AUC 0.875"
+    },
+    {
+      "id": "coarse-scores",
+      "title": "Scores rounded to tens: ties make diagonal steps worth half"
+    },
+    {
+      "id": "no-skill",
+      "title": "Scores that do not separate the classes: the curve follows the diagonal"
+    },
+    {
+      "id": "imbalanced",
+      "title": "Four positives among 44: a fine ROC curve, poor precision"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/roc_curves.py",
+    "cpp": "impl/cpp/topics/machine_learning/roc_curves.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/RocCurves.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/RocCurves.java"
+  }
+}

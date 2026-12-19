@@ -1,0 +1,50 @@
+{"trace": 1, "topic": "machine-learning/integrated-gradients", "input": "few-steps"}
+{"op": "legend", "state": "target", "name": "Gradient near zero, feature still matters"}
+{"op": "grid.new", "id": "features", "rows": 3, "cols": 6, "walls": [], "values": null, "row_labels": ["a", "b", "c"], "col_labels": ["input", "gradient", "grad x input", "baseline zeros", "IG from zeros", "Shapley from zeros"]}
+{"op": "grid.set", "id": "features", "r": 0, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 1, "value": 9.079161547181531e-05}
+{"op": "grid.set", "id": "features", "r": 0, "c": 2, "value": 0.0002723748464154459}
+{"op": "grid.set", "id": "features", "r": 1, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 1, "value": 9.079161547181531e-05}
+{"op": "grid.set", "id": "features", "r": 1, "c": 2, "value": 0.0002723748464154459}
+{"op": "grid.set", "id": "features", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 1, "value": 4.5395807735907655e-05}
+{"op": "grid.set", "id": "features", "r": 2, "c": 2, "value": 4.5395807735907655e-05}
+{"op": "var", "name": "sum of grad x input", "value": 0.0005901455005667994}
+{"op": "var", "name": "f(input)", "value": 0.9999546021312976}
+{"op": "plot.new", "id": "along the path", "series": ["from zeros"], "x_label": "alpha", "y_label": "model output"}
+{"op": "plot.reference", "id": "along the path", "name": "f(input)", "y": 0.9999546021312976}
+{"op": "note", "text": "Gradient times input uses the slope at the input alone. Integrated gradients averages the slope at 3 points on the straight path from a baseline"}
+{"op": "grid.set", "id": "features", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 3, "value": 0.0}
+{"op": "plot.reference", "id": "along the path", "name": "f(zeros)", "y": 0.04742587317756678}
+{"op": "plot.new", "id": "attribution from zeros", "series": ["a", "b", "c"], "x_label": "alpha", "y_label": "attribution so far"}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.16666666666666666, "y": 0.3029407160345927}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.16666666666666666, "y": 0.42233527720608194}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.16666666666666666, "y": 0.42233527720608194}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.16666666666666666, "y": 0.07038921286768032}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.5, "y": 0.9706877692486436}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.5, "y": 0.47924132496555316}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.5, "y": 0.47924132496555316}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.5, "y": 0.07987355416092552}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.8333333333333334, "y": 0.9996038547246713}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.8333333333333334, "y": 0.4800333016540523}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.8333333333333334, "y": 0.4800333016540523}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.8333333333333334, "y": 0.08000555027567538}
+{"op": "grid.set", "id": "features", "r": 0, "c": 4, "value": 0.4800333016540523}
+{"op": "grid.set", "id": "features", "r": 0, "c": 5, "value": 0.4593819130156471}
+{"op": "grid.set", "id": "features", "r": 1, "c": 4, "value": 0.4800333016540523}
+{"op": "grid.set", "id": "features", "r": 1, "c": 5, "value": 0.4593819130156471}
+{"op": "grid.set", "id": "features", "r": 2, "c": 4, "value": 0.08000555027567538}
+{"op": "grid.set", "id": "features", "r": 2, "c": 5, "value": 0.03376490292243659}
+{"op": "var", "name": "f(input) - f(zeros)", "value": 0.9525287289537309}
+{"op": "var", "name": "sum of IG from zeros", "value": 1.04007215358378}
+{"op": "note", "text": "From zeros: the attributions miss f(input) - f(zeros) by 0.088: 3 steps are too few for this path"}
+{"op": "grid.mark", "id": "features", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 0, "c": 4, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 1, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 1, "c": 4, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 2, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 2, "c": 4, "state": "target"}
+{"op": "note", "text": "The model is saturated at the input: the gradient is almost flat there, so gradient times input gives 3 of the 3 features almost no credit, though the path shows the output climbing as they move"}

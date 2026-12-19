@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/active-learning",
+  "title": "Active learning",
+  "module": "N",
+  "tier": 2,
+  "summary": "Pool-based active learning: a logistic regression asks for the label of the point it is least sure about, round after round, raced against asking at random, including pools where asking near the boundary misleads it.",
+  "complexity": {
+    "best": "O(q · (s · q + n))",
+    "average": "O(q · (s · q + n))",
+    "worst": "O(q · (s · q + n))",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "two-blobs",
+      "title": "Two clusters: labels near the boundary are worth more"
+    },
+    {
+      "id": "missed-cluster",
+      "title": "A cluster far from the boundary: uncertainty sampling never asks about it"
+    },
+    {
+      "id": "overlap",
+      "title": "Heavily overlapping classes: the most uncertain points are the noisiest"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/active_learning.py",
+    "cpp": "impl/cpp/topics/machine_learning/active_learning.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/ActiveLearning.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/ActiveLearning.java"
+  }
+}

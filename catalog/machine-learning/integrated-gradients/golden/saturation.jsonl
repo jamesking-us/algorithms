@@ -1,0 +1,118 @@
+{"trace": 1, "topic": "machine-learning/integrated-gradients", "input": "saturation"}
+{"op": "legend", "state": "target", "name": "Gradient near zero, feature still matters"}
+{"op": "grid.new", "id": "features", "rows": 3, "cols": 6, "walls": [], "values": null, "row_labels": ["a", "b", "c"], "col_labels": ["input", "gradient", "grad x input", "baseline zeros", "IG from zeros", "Shapley from zeros"]}
+{"op": "grid.set", "id": "features", "r": 0, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 1, "value": 9.079161547181531e-05}
+{"op": "grid.set", "id": "features", "r": 0, "c": 2, "value": 0.0002723748464154459}
+{"op": "grid.set", "id": "features", "r": 1, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 1, "value": 9.079161547181531e-05}
+{"op": "grid.set", "id": "features", "r": 1, "c": 2, "value": 0.0002723748464154459}
+{"op": "grid.set", "id": "features", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 1, "value": 4.5395807735907655e-05}
+{"op": "grid.set", "id": "features", "r": 2, "c": 2, "value": 4.5395807735907655e-05}
+{"op": "var", "name": "sum of grad x input", "value": 0.0005901455005667994}
+{"op": "var", "name": "f(input)", "value": 0.9999546021312976}
+{"op": "plot.new", "id": "along the path", "series": ["from zeros"], "x_label": "alpha", "y_label": "model output"}
+{"op": "plot.reference", "id": "along the path", "name": "f(input)", "y": 0.9999546021312976}
+{"op": "note", "text": "Gradient times input uses the slope at the input alone. Integrated gradients averages the slope at 20 points on the straight path from a baseline"}
+{"op": "grid.set", "id": "features", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 3, "value": 0.0}
+{"op": "plot.reference", "id": "along the path", "name": "f(zeros)", "y": 0.04742587317756678}
+{"op": "plot.new", "id": "attribution from zeros", "series": ["a", "b", "c"], "x_label": "alpha", "y_label": "attribution so far"}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.025, "y": 0.06446476583758966}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.025, "y": 0.01809271794092832}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.025, "y": 0.01809271794092832}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.025, "y": 0.0030154529901547196}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.075, "y": 0.11660296916113944}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.075, "y": 0.04899473296411207}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.075, "y": 0.04899473296411207}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.075, "y": 0.00816578882735201}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.125, "y": 0.20181322226037884}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.125, "y": 0.0973201266384906}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.125, "y": 0.0973201266384906}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.125, "y": 0.0162200211064151}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.175, "y": 0.32629290054547855}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.175, "y": 0.1632678797182197}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.175, "y": 0.1632678797182197}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.175, "y": 0.02721131328636995}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.225, "y": 0.4812587841214649}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.225, "y": 0.23816250976643794}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.225, "y": 0.23816250976643794}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.225, "y": 0.03969375162773966}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.275, "y": 0.6399160967377342}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.275, "y": 0.3072895555285411}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.275, "y": 0.3072895555285411}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.275, "y": 0.051214925921423515}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.325, "y": 0.7729422593967386}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.325, "y": 0.35994031243916214}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.325, "y": 0.35994031243916214}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.325, "y": 0.05999005207319369}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.375, "y": 0.8670357598021706}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.375, "y": 0.39452573774709515}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.375, "y": 0.39452573774709515}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.375, "y": 0.06575428962451586}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.425, "y": 0.9258759348093368}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.425, "y": 0.4151146441921772}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.425, "y": 0.4151146441921772}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.425, "y": 0.06918577403202954}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.475, "y": 0.9598825680419544}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.475, "y": 0.42666705127551835}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.475, "y": 0.42666705127551835}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.475, "y": 0.07111117521258639}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.525, "y": 0.9786474438389795}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.525, "y": 0.43293603862744173}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.525, "y": 0.43293603862744173}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.525, "y": 0.07215600643790696}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.575, "y": 0.9887380539426343}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.575, "y": 0.43627657301595174}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.575, "y": 0.43627657301595174}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.575, "y": 0.07271276216932529}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.625, "y": 0.9940889311437562}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.625, "y": 0.43803941145231784}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.625, "y": 0.43803941145231784}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.625, "y": 0.07300656857538632}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.675, "y": 0.9969054085648383}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.675, "y": 0.43896491593402126}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.675, "y": 0.43896491593402126}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.675, "y": 0.07316081932233687}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.725, "y": 0.9983820886013329}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.725, "y": 0.43944950406243316}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.725, "y": 0.43944950406243316}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.725, "y": 0.07324158401040552}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.775, "y": 0.9991547225445895}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.775, "y": 0.43970287295086335}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.775, "y": 0.43970287295086335}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.775, "y": 0.07328381215847722}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.825, "y": 0.9995585481259198}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.825, "y": 0.4398352500491603}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.825, "y": 0.4398352500491603}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.825, "y": 0.07330587500819338}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.875, "y": 0.9997694932780068}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.875, "y": 0.43990438612575355}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.875, "y": 0.43990438612575355}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.875, "y": 0.0733173976876256}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.925, "y": 0.9998796516802942}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.925, "y": 0.43994048627654986}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.925, "y": 0.43994048627654986}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.925, "y": 0.07332341437942498}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.975, "y": 0.9999371690538591}
+{"op": "plot.add", "id": "attribution from zeros", "series": "a", "x": 0.975, "y": 0.4399593343760738}
+{"op": "plot.add", "id": "attribution from zeros", "series": "b", "x": 0.975, "y": 0.4399593343760738}
+{"op": "plot.add", "id": "attribution from zeros", "series": "c", "x": 0.975, "y": 0.07332655572934563}
+{"op": "grid.set", "id": "features", "r": 0, "c": 4, "value": 0.4399593343760738}
+{"op": "grid.set", "id": "features", "r": 0, "c": 5, "value": 0.4593819130156471}
+{"op": "grid.set", "id": "features", "r": 1, "c": 4, "value": 0.4399593343760738}
+{"op": "grid.set", "id": "features", "r": 1, "c": 5, "value": 0.4593819130156471}
+{"op": "grid.set", "id": "features", "r": 2, "c": 4, "value": 0.07332655572934563}
+{"op": "grid.set", "id": "features", "r": 2, "c": 5, "value": 0.03376490292243659}
+{"op": "var", "name": "f(input) - f(zeros)", "value": 0.9525287289537309}
+{"op": "var", "name": "sum of IG from zeros", "value": 0.9532452244814933}
+{"op": "note", "text": "From zeros: the attributions add up to f(input) - f(zeros), as completeness promises"}
+{"op": "grid.mark", "id": "features", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 0, "c": 4, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 1, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 1, "c": 4, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 2, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "features", "r": 2, "c": 4, "state": "target"}
+{"op": "note", "text": "The model is saturated at the input: the gradient is almost flat there, so gradient times input gives 3 of the 3 features almost no credit, though the path shows the output climbing as they move"}

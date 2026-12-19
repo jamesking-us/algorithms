@@ -1,0 +1,33 @@
+{
+  "id": "game-search/regret-matching",
+  "title": "Regret matching",
+  "module": "M",
+  "tier": 2,
+  "summary": "Two players learn rock-paper-scissors by regret matching: regrets add up, each plays in proportion to positive regret, the current strategy cycles while the average converges to the Nash equilibrium, and against a fixed opponent it finds the best reply.",
+  "complexity": {
+    "best": "O(T · a)",
+    "average": "O(T · a)",
+    "worst": "O(T · a)",
+    "space": "O(a)"
+  },
+  "inputs": [
+    {
+      "id": "rock-paper-scissors",
+      "title": "Rock-paper-scissors: the average strategy settles at a third each"
+    },
+    {
+      "id": "biased",
+      "title": "Rock beats scissors by 2: the equilibrium moves to half paper"
+    },
+    {
+      "id": "fixed-opponent",
+      "title": "An opponent that plays rock half the time: regret matching learns paper"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/regret_matching.py",
+    "cpp": "impl/cpp/topics/game_search/regret_matching.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/RegretMatching.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/RegretMatching.java"
+  }
+}

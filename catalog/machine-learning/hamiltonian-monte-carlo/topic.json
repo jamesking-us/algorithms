@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/hamiltonian-monte-carlo",
+  "title": "Hamiltonian Monte Carlo",
+  "module": "N",
+  "tier": 3,
+  "summary": "Sample a correlated normal and a banana-shaped density by Hamiltonian Monte Carlo: random momentum, a leapfrog trajectory drawn on the plane, accept or reject by the energy error, raced against a random-walk Metropolis-Hastings chain.",
+  "complexity": {
+    "best": "O(n · L)",
+    "average": "O(n · L)",
+    "worst": "O(n · L)",
+    "space": "O(n + L)"
+  },
+  "inputs": [
+    {
+      "id": "well-tuned",
+      "title": "A well-tuned step: long moves, almost all accepted"
+    },
+    {
+      "id": "step-too-large",
+      "title": "A step near the stability limit: energy errors and rejections"
+    },
+    {
+      "id": "too-few-steps",
+      "title": "One leapfrog step per sample: no better than a random walk"
+    },
+    {
+      "id": "banana",
+      "title": "A banana-shaped density: trajectories follow the curve"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/hamiltonian_monte_carlo.py",
+    "cpp": "impl/cpp/topics/machine_learning/hamiltonian_monte_carlo.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/HamiltonianMonteCarlo.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/HamiltonianMonteCarlo.java"
+  }
+}

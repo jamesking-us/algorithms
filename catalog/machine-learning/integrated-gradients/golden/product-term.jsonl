@@ -1,0 +1,72 @@
+{"trace": 1, "topic": "machine-learning/integrated-gradients", "input": "product-term"}
+{"op": "legend", "state": "target", "name": "Gradient near zero, feature still matters"}
+{"op": "grid.new", "id": "features", "rows": 3, "cols": 6, "walls": [], "values": null, "row_labels": ["rooms", "age", "garden"], "col_labels": ["input", "gradient", "grad x input", "baseline zeros", "IG from zeros", "Shapley from zeros"]}
+{"op": "grid.set", "id": "features", "r": 0, "c": 0, "value": 4.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 1, "value": 5.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 2, "value": 20.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 0, "value": 6.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 1, "value": -0.5}
+{"op": "grid.set", "id": "features", "r": 1, "c": 2, "value": -3.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 1, "value": 8.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 2, "value": 8.0}
+{"op": "var", "name": "sum of grad x input", "value": 25.0}
+{"op": "var", "name": "f(input)", "value": 27.0}
+{"op": "plot.new", "id": "along the path", "series": ["from zeros"], "x_label": "alpha", "y_label": "model output"}
+{"op": "plot.reference", "id": "along the path", "name": "f(input)", "y": 27.0}
+{"op": "note", "text": "Gradient times input uses the slope at the input alone. Integrated gradients averages the slope at 10 points on the straight path from a baseline"}
+{"op": "grid.set", "id": "features", "r": 0, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 3, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 3, "value": 0.0}
+{"op": "plot.reference", "id": "along the path", "name": "f(zeros)", "y": 10.0}
+{"op": "plot.new", "id": "attribution from zeros", "series": ["rooms", "age", "garden"], "x_label": "alpha", "y_label": "attribution so far"}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.05, "y": 10.469999999999999}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.05, "y": 1.24}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.05, "y": -0.3}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.05, "y": 0.04}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.15, "y": 11.530000000000001}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.15, "y": 2.56}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.15, "y": -0.6}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.15, "y": 0.16}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.25, "y": 12.75}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.25, "y": 3.96}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.25, "y": -0.9}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.25, "y": 0.36}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.35, "y": 14.129999999999999}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.35, "y": 5.44}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.35, "y": -1.2}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.35, "y": 0.64}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.45, "y": 15.670000000000002}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.45, "y": 7.0}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.45, "y": -1.5}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.45, "y": 1.0}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.55, "y": 17.37}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.55, "y": 8.64}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.55, "y": -1.8}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.55, "y": 1.44}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.65, "y": 19.23}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.65, "y": 10.360000000000001}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.65, "y": -2.1}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.65, "y": 1.9600000000000002}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.75, "y": 21.25}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.75, "y": 12.16}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.75, "y": -2.4}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.75, "y": 2.56}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.85, "y": 23.43}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.85, "y": 14.040000000000001}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.85, "y": -2.7}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.85, "y": 3.2399999999999998}
+{"op": "plot.add", "id": "along the path", "series": "from zeros", "x": 0.95, "y": 25.769999999999996}
+{"op": "plot.add", "id": "attribution from zeros", "series": "rooms", "x": 0.95, "y": 16.0}
+{"op": "plot.add", "id": "attribution from zeros", "series": "age", "x": 0.95, "y": -3.0}
+{"op": "plot.add", "id": "attribution from zeros", "series": "garden", "x": 0.95, "y": 4.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 4, "value": 16.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 5, "value": 15.999999999999998}
+{"op": "grid.set", "id": "features", "r": 1, "c": 4, "value": -3.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 5, "value": -3.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 4, "value": 4.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 5, "value": 4.0}
+{"op": "var", "name": "f(input) - f(zeros)", "value": 17.0}
+{"op": "var", "name": "sum of IG from zeros", "value": 17.0}
+{"op": "note", "text": "From zeros: the attributions add up to f(input) - f(zeros), as completeness promises"}
+{"op": "note", "text": "Gradient times input adds up to something else than f(input) - f(zeros): it carries no such guarantee"}
