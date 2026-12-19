@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/conformal-prediction",
+  "title": "Conformal prediction",
+  "module": "N",
+  "tier": 2,
+  "summary": "Turn a classifier's probabilities into prediction sets that hold the true class a chosen fraction of the time, using only a held-out calibration set and one quantile.",
+  "complexity": {
+    "best": "O(n² + m · k)",
+    "average": "O(n² + m · k)",
+    "worst": "O(n² + m · k)",
+    "space": "O(n + k)"
+  },
+  "inputs": [
+    {
+      "id": "good-classifier",
+      "title": "A good classifier at 90%: small sets"
+    },
+    {
+      "id": "poor-classifier",
+      "title": "A poor classifier at 90%: the same coverage, larger sets"
+    },
+    {
+      "id": "tiny-calibration",
+      "title": "Nine calibration points, six runs: coverage varies run to run"
+    },
+    {
+      "id": "shifted",
+      "title": "Test data unlike the calibration data: coverage breaks"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/conformal_prediction.py",
+    "cpp": "impl/cpp/topics/machine_learning/conformal_prediction.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/ConformalPrediction.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/ConformalPrediction.java"
+  }
+}

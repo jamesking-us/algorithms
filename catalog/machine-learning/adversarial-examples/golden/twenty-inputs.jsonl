@@ -1,0 +1,110 @@
+{"trace": 1, "topic": "machine-learning/adversarial-examples", "input": "twenty-inputs"}
+{"op": "legend", "state": "target", "name": "Flipped"}
+{"op": "legend", "state": "pivot", "name": "The point attacked"}
+{"op": "legend", "state": "done", "name": "Gradient-sign step"}
+{"op": "legend", "state": "visited", "name": "Random step"}
+{"op": "plot.new", "id": "loss", "series": ["loss"], "x_label": "epoch", "y_label": "training loss"}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 0, "y": 0.6931471805599456}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 20, "y": 0.21023889879674423}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 40, "y": 0.16569815880375866}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 60, "y": 0.1430770862639056}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 80, "y": 0.12818705085217075}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 100, "y": 0.11720587915068095}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 120, "y": 0.10856962465660411}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 140, "y": 0.1014913287480591}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 160, "y": 0.09552147783523791}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 180, "y": 0.09037993206230752}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 200, "y": 0.08588056278918046}
+{"op": "var", "name": "training accuracy %", "value": 99}
+{"op": "grid.new", "id": "attack", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["step size", "true class %", "flipped"]}
+{"op": "var", "name": "true class % before", "value": 99}
+{"op": "array.new", "id": "input x 100", "values": [-156, -121, -24, 67, 26, -12, -73, 77, 68, -63, 72, -121, -49, -42, 17, -125, -50, 26, 75, -138]}
+{"op": "note", "text": "A class 0 point with 20 inputs, given 99%; each bar is one input, in hundredths"}
+{"op": "grid.add_row", "id": "attack", "label": "sign step"}
+{"op": "grid.set", "id": "attack", "r": 0, "c": 0, "value": 0.02}
+{"op": "grid.set", "id": "attack", "r": 0, "c": 1, "value": 98}
+{"op": "grid.text", "id": "attack", "r": 0, "c": 2, "text": "no"}
+{"op": "grid.add_row", "id": "attack", "label": "sign step"}
+{"op": "grid.set", "id": "attack", "r": 1, "c": 0, "value": 0.05}
+{"op": "grid.set", "id": "attack", "r": 1, "c": 1, "value": 97}
+{"op": "grid.text", "id": "attack", "r": 1, "c": 2, "text": "no"}
+{"op": "grid.add_row", "id": "attack", "label": "sign step"}
+{"op": "grid.set", "id": "attack", "r": 2, "c": 0, "value": 0.1}
+{"op": "grid.set", "id": "attack", "r": 2, "c": 1, "value": 93}
+{"op": "grid.text", "id": "attack", "r": 2, "c": 2, "text": "no"}
+{"op": "grid.add_row", "id": "attack", "label": "sign step"}
+{"op": "grid.set", "id": "attack", "r": 3, "c": 0, "value": 0.2}
+{"op": "grid.set", "id": "attack", "r": 3, "c": 1, "value": 70}
+{"op": "grid.text", "id": "attack", "r": 3, "c": 2, "text": "no"}
+{"op": "grid.add_row", "id": "attack", "label": "sign step"}
+{"op": "grid.set", "id": "attack", "r": 4, "c": 0, "value": 0.3}
+{"op": "grid.set", "id": "attack", "r": 4, "c": 1, "value": 28}
+{"op": "grid.text", "id": "attack", "r": 4, "c": 2, "text": "yes"}
+{"op": "grid.mark", "id": "attack", "r": 4, "c": 2, "state": "target"}
+{"op": "var", "name": "smallest step that flips", "value": 0.3}
+{"op": "plot.new", "id": "score", "series": ["sign step", "random step"], "x_label": "inputs changed", "y_label": "score (below 0 is class 0)"}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 0, "y": -4.415752646114073}
+{"op": "array.set", "id": "input x 100", "i": 0, "value": -126}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 1, "y": -3.8098121885211675}
+{"op": "array.set", "id": "input x 100", "i": 1, "value": -91}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 2, "y": -3.675367267275025}
+{"op": "array.set", "id": "input x 100", "i": 2, "value": 6}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 3, "y": -3.4237701257293613}
+{"op": "array.set", "id": "input x 100", "i": 3, "value": 97}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 4, "y": -3.0728598405370513}
+{"op": "array.set", "id": "input x 100", "i": 4, "value": 56}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 5, "y": -3.053272863658654}
+{"op": "array.set", "id": "input x 100", "i": 5, "value": 18}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 6, "y": -2.5180956416829647}
+{"op": "array.set", "id": "input x 100", "i": 6, "value": -43}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 7, "y": -2.1877188269081875}
+{"op": "array.set", "id": "input x 100", "i": 7, "value": 107}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 8, "y": -1.7786272272216874}
+{"op": "array.set", "id": "input x 100", "i": 8, "value": 98}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 9, "y": -1.702481224025314}
+{"op": "array.set", "id": "input x 100", "i": 9, "value": -33}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 10, "y": -1.3200357927527588}
+{"op": "array.set", "id": "input x 100", "i": 10, "value": 102}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 11, "y": -1.1674957011597122}
+{"op": "array.set", "id": "input x 100", "i": 11, "value": -91}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 12, "y": -1.141494793150784}
+{"op": "array.set", "id": "input x 100", "i": 12, "value": -19}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 13, "y": -0.7857130533231687}
+{"op": "array.set", "id": "input x 100", "i": 13, "value": -12}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 14, "y": -0.6787199784743447}
+{"op": "array.set", "id": "input x 100", "i": 14, "value": 47}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 15, "y": -0.24133992878335098}
+{"op": "array.set", "id": "input x 100", "i": 15, "value": -95}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 16, "y": 0.06342378570460427}
+{"op": "array.set", "id": "input x 100", "i": 16, "value": -20}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 17, "y": 0.18091050076890536}
+{"op": "array.set", "id": "input x 100", "i": 17, "value": 56}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 18, "y": 0.2524743500984019}
+{"op": "array.set", "id": "input x 100", "i": 18, "value": 105}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 19, "y": 0.7132143969593927}
+{"op": "array.set", "id": "input x 100", "i": 19, "value": -108}
+{"op": "plot.add", "id": "score", "series": "sign step", "x": 20, "y": 0.9610816221434533}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 0, "y": -4.415752646114073}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 1, "y": -3.8098121885211675}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 2, "y": -3.944257109767311}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 3, "y": -4.195854251312976}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 4, "y": -4.546764536505287}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 5, "y": -4.52717755962689}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 6, "y": -3.9920003376512003}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 7, "y": -3.6616235228764227}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 8, "y": -3.252531923189922}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 9, "y": -3.3286779263862956}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 10, "y": -2.946232495113741}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 11, "y": -3.098772586706787}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 12, "y": -3.1247734947157153}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 13, "y": -2.7689917548881}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 14, "y": -2.6619986800392756}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 15, "y": -2.224618630348282}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 16, "y": -2.529382344836238}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 17, "y": -2.6468690599005384}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 18, "y": -2.718432909230035}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 19, "y": -3.1791729560910262}
+{"op": "plot.add", "id": "score", "series": "random step", "x": 20, "y": -3.4270401812750864}
+{"op": "var", "name": "random steps tried", "value": 200}
+{"op": "var", "name": "random steps that flipped", "value": 0}
+{"op": "note", "text": "Each input moved by 30 hundredths; all 20 changes push the score the same way and add up. Of 200 random steps of the same size, 0 flipped the answer"}

@@ -1,0 +1,282 @@
+{"trace": 1, "topic": "machine-learning/residual-connections", "input": "residual"}
+{"op": "legend", "state": "target", "name": "The network's curve"}
+{"op": "plane.new", "id": "fit", "x_min": -1.0, "x_max": 1.0, "y_min": -1.5, "y_max": 1.5, "x_label": "x", "y_label": "y"}
+{"op": "plane.add", "id": "fit", "point": 0, "x": -1.0, "y": -1.224646799076922e-16, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 1, "x": -0.8666666666666667, "y": -0.4067366430758, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 2, "x": -0.7333333333333334, "y": -0.7431448254773942, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 3, "x": -0.6, "y": -0.9510565162951536, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 4, "x": -0.4666666666666667, "y": -0.9945218953682733, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 5, "x": -0.33333333333333337, "y": -0.8660254037844387, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 6, "x": -0.19999999999999996, "y": -0.587785252292473, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 7, "x": -0.06666666666666665, "y": -0.2079116908177593, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 8, "x": 0.06666666666666665, "y": 0.2079116908177593, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 9, "x": 0.19999999999999996, "y": 0.587785252292473, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 10, "x": 0.33333333333333326, "y": 0.8660254037844385, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 11, "x": 0.46666666666666656, "y": 0.9945218953682733, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 12, "x": 0.6000000000000001, "y": 0.9510565162951535, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 13, "x": 0.7333333333333334, "y": 0.7431448254773942, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 14, "x": 0.8666666666666667, "y": 0.4067366430758, "label": null, "shape": "dot"}
+{"op": "plane.add", "id": "fit", "point": 15, "x": 1.0, "y": 1.224646799076922e-16, "label": null, "shape": "dot"}
+{"op": "array.new", "id": "error signal per layer", "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+{"op": "array.pointer", "id": "error signal per layer", "name": "nearest the input", "i": 0}
+{"op": "array.pointer", "id": "error signal per layer", "name": "nearest the output", "i": 11}
+{"op": "plot.new", "id": "loss", "series": ["loss", "fitted below this"], "x_label": "epoch", "y_label": "mean squared error"}
+{"op": "plot.add", "id": "loss", "series": "fitted below this", "x": 0, "y": 0.02}
+{"op": "plot.add", "id": "loss", "series": "fitted below this", "x": 400, "y": 0.02}
+{"op": "var", "name": "wiring", "value": "residual"}
+{"op": "var", "name": "rate", "value": 0.001}
+{"op": "var", "name": "signal after the last layer, % of the first", "value": 1212}
+{"op": "note", "text": "Every layer adds to the signal it reads, so the signal grows from layer to layer, and so does the error coming back"}
+{"op": "var", "name": "epoch", "value": 0}
+{"op": "var", "name": "loss x 1000", "value": 112530}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 0, "y": 112.53022434283898}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 100}
+{"op": "array.set", "id": "error signal per layer", "i": 1, "value": 58}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 50}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 46}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 35}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 28}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 9}
+{"op": "array.set", "id": "error signal per layer", "i": 8, "value": 12}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 8}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 5}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 3}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -1.5], [-0.8666666666666667, -1.5], [-0.7333333333333334, -1.5], [-0.6, -1.5], [-0.4666666666666667, -1.5], [-0.33333333333333337, -1.5], [-0.19999999999999996, -1.5], [-0.06666666666666665, -0.5491451440384533], [0.06666666666666665, -1.4956449297285959], [0.19999999999999996, -1.5], [0.33333333333333326, -1.5], [0.46666666666666656, -1.5], [0.6000000000000001, -1.5], [0.7333333333333334, -1.5], [0.8666666666666667, -1.5], [1.0, -1.5]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 20}
+{"op": "var", "name": "loss x 1000", "value": 482}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 20, "y": 0.4822988341355898}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 60}
+{"op": "array.set", "id": "error signal per layer", "i": 1, "value": 0}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 34}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 15}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 26}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 0}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 26}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 30}
+{"op": "array.set", "id": "error signal per layer", "i": 8, "value": 100}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 5}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, 0.5561893919344741], [-0.8666666666666667, 0.20224730300868732], [-0.7333333333333334, -0.015988863963975683], [-0.6, -0.06952934724925752], [-0.4666666666666667, -0.12441086906355371], [-0.33333333333333337, -0.12500275143775758], [-0.19999999999999996, -0.09593037576667418], [-0.06666666666666665, -0.11125158488578454], [0.06666666666666665, -0.1349162515087518], [0.19999999999999996, -0.13918636591759864], [0.33333333333333326, -0.06453660456711074], [0.46666666666666656, -0.025106796096943773], [0.6000000000000001, -0.020659260184640982], [0.7333333333333334, 0.008373477577691246], [0.8666666666666667, 0.044971471139851116], [1.0, 0.08156946470201076]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 40}
+{"op": "var", "name": "loss x 1000", "value": 254}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 40, "y": 0.253862733609086}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 40}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 28}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 13}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 33}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 24}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 22}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 51}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 2}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 47}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 6}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, 0.13883892814595458], [-0.8666666666666667, -0.17011764735771034], [-0.7333333333333334, -0.26692742894751154], [-0.6, -0.27790857702000926], [-0.4666666666666667, -0.17773326580286866], [-0.33333333333333337, -0.09586631878428362], [-0.19999999999999996, -0.07107465671416341], [-0.06666666666666665, -0.034498788982715745], [0.06666666666666665, 0.0017221614420135367], [0.19999999999999996, 0.027683715125714214], [0.33333333333333326, 0.2059189811765556], [0.46666666666666656, 0.3506107298992588], [0.6000000000000001, 0.4496110843795593], [0.7333333333333334, 0.5024182440554623], [0.8666666666666667, 0.5276337110780687], [1.0, 0.4676263322828902]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 60}
+{"op": "var", "name": "loss x 1000", "value": 111}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 60, "y": 0.11147168776066828}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 63}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 41}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 34}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 43}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 35}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 21}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 71}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 3}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 65}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 4}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.03386378372540505], [-0.8666666666666667, -0.26660835243704273], [-0.7333333333333334, -0.40455666210990715], [-0.6, -0.48322043137506404], [-0.4666666666666667, -0.4952289973053138], [-0.33333333333333337, -0.376445536121794], [-0.19999999999999996, -0.2549398284520158], [-0.06666666666666665, -0.17531726649573626], [0.06666666666666665, 0.0011057622521092325], [0.19999999999999996, 0.2809956281916224], [0.33333333333333326, 0.47763485781145665], [0.46666666666666656, 0.6229901199439394], [0.6000000000000001, 0.6787764532703757], [0.7333333333333334, 0.656453553814115], [0.8666666666666667, 0.5880514179233518], [1.0, 0.5367708518872318]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 80}
+{"op": "var", "name": "loss x 1000", "value": 57}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 80, "y": 0.056774991636681926}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 72}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 49}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 44}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 35}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 23}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 74}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 6}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 55}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 7}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.14866790193066967], [-0.8666666666666667, -0.29430435460146864], [-0.7333333333333334, -0.492709831092721], [-0.6, -0.6227828747846917], [-0.4666666666666667, -0.615648027694043], [-0.33333333333333337, -0.5840716737612093], [-0.19999999999999996, -0.4443223785748926], [-0.06666666666666665, -0.21134792788375034], [0.06666666666666665, 0.12568003695155072], [0.19999999999999996, 0.44978523565402995], [0.33333333333333326, 0.6782901005779742], [0.46666666666666656, 0.7616179600028343], [0.6000000000000001, 0.719581953192145], [0.7333333333333334, 0.6366023649961168], [0.8666666666666667, 0.5536227768000874], [1.0, 0.5076776260274221]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 100}
+{"op": "var", "name": "loss x 1000", "value": 37}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 100, "y": 0.03663313041972979}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 69}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 54}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 52}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 39}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 16}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 68}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 62}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.20286163895614923], [-0.8666666666666667, -0.3816723896898189], [-0.7333333333333334, -0.5758580116604806], [-0.6, -0.7145515582696957], [-0.4666666666666667, -0.7036004611202926], [-0.33333333333333337, -0.6730472488270791], [-0.19999999999999996, -0.567503849614432], [-0.06666666666666665, -0.17614801576063022], [0.06666666666666665, 0.19809961820144117], [0.19999999999999996, 0.5476301262476042], [0.33333333333333326, 0.7542574446818271], [0.46666666666666656, 0.7937403358125581], [0.6000000000000001, 0.7129692433514414], [0.7333333333333334, 0.6153855280898257], [0.8666666666666667, 0.5178018128282085], [1.0, 0.44415757876200734]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 120}
+{"op": "var", "name": "loss x 1000", "value": 22}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 120, "y": 0.021925050169900668}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 78}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 76}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 30}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 16}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 14}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 72}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 5}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 54}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.14513799001620478], [-0.8666666666666667, -0.40181641866520007], [-0.7333333333333334, -0.6086075446585321], [-0.6, -0.7492039313220354], [-0.4666666666666667, -0.7644566967071305], [-0.33333333333333337, -0.7733661873012012], [-0.19999999999999996, -0.6236981773451857], [-0.06666666666666665, -0.20207813763894722], [0.06666666666666665, 0.18437559764060185], [0.19999999999999996, 0.5567484453598093], [0.33333333333333326, 0.800449321379479], [0.46666666666666656, 0.8767705981119756], [0.6000000000000001, 0.7484552965860785], [0.7333333333333334, 0.6130598046841909], [0.8666666666666667, 0.4776643127823017], [1.0, 0.3540401030431899]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 140}
+{"op": "var", "name": "loss x 1000", "value": 15}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 140, "y": 0.015074963583062387}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 51}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 69}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 31}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 17}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 17}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 67}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 4}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 63}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.0966261356532995], [-0.8666666666666667, -0.4030979864149292], [-0.7333333333333334, -0.6368302686954542], [-0.6, -0.7839473683595295], [-0.4666666666666667, -0.8220689752457695], [-0.33333333333333337, -0.8273454770269866], [-0.19999999999999996, -0.6319737263133508], [-0.06666666666666665, -0.1908664498408318], [0.06666666666666665, 0.21149683806438402], [0.19999999999999996, 0.6020319291240006], [0.33333333333333326, 0.8404782740636589], [0.46666666666666656, 0.9083142790512053], [0.6000000000000001, 0.7633068397170912], [0.7333333333333334, 0.6182994003829778], [0.8666666666666667, 0.4732919610488642], [1.0, 0.30915343381026017]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 160}
+{"op": "var", "name": "loss x 1000", "value": 10}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 160, "y": 0.0101260067294662}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 49}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 66}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 29}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 19}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 63}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 5}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 61}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 6}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.08611782888241251], [-0.8666666666666667, -0.4119381660660726], [-0.7333333333333334, -0.6721414606895955], [-0.6, -0.8358739910227874], [-0.4666666666666667, -0.8706015641749046], [-0.33333333333333337, -0.8465151843458635], [-0.19999999999999996, -0.6309392743831734], [-0.06666666666666665, -0.19193977304947862], [0.06666666666666665, 0.2172158611399524], [0.19999999999999996, 0.6189466080233841], [0.33333333333333326, 0.8532785297523704], [0.46666666666666656, 0.9355080488831122], [0.6000000000000001, 0.7824553102416374], [0.7333333333333334, 0.6259118868385398], [0.8666666666666667, 0.4452915812152014], [1.0, 0.2646712755918632]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 180}
+{"op": "var", "name": "loss x 1000", "value": 8}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 180, "y": 0.007670827683494913}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 51}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 60}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 19}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 30}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 17}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 62}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 8}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 57}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 5}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.06262972672969488], [-0.8666666666666667, -0.4207360696702334], [-0.7333333333333334, -0.6886757713870526], [-0.6, -0.8707604748641302], [-0.4666666666666667, -0.9038249319932785], [-0.33333333333333337, -0.8612348622560704], [-0.19999999999999996, -0.6375393747693815], [-0.06666666666666665, -0.19872114636496552], [0.06666666666666665, 0.21544651850197583], [0.19999999999999996, 0.6225075693403639], [0.33333333333333326, 0.8592077226625312], [0.46666666666666656, 0.9589320431064638], [0.6000000000000001, 0.8082147943740252], [0.7333333333333334, 0.6202147239010698], [0.8666666666666667, 0.4322146534281146], [1.0, 0.24423633889652985]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 200}
+{"op": "var", "name": "loss x 1000", "value": 7}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 200, "y": 0.006574573310689578}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 43}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 55}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 22}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 51}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 6}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 58}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 4}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.040029279739813156], [-0.8666666666666667, -0.40485479809729863], [-0.7333333333333334, -0.6948654882065748], [-0.6, -0.890627772048513], [-0.4666666666666667, -0.9262144278970407], [-0.33333333333333337, -0.8687164815628318], [-0.19999999999999996, -0.6416050766414756], [-0.06666666666666665, -0.19814980958875084], [0.06666666666666665, 0.21948725497632116], [0.19999999999999996, 0.6246291558700352], [0.33333333333333326, 0.8664459744842405], [0.46666666666666656, 0.9711695607657094], [0.6000000000000001, 0.813327485698413], [0.7333333333333334, 0.6190982312406124], [0.8666666666666667, 0.42486897678281244], [1.0, 0.23068840621367692]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 220}
+{"op": "var", "name": "loss x 1000", "value": 6}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 220, "y": 0.005832595262851639}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 42}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 57}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 24}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 17}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 22}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 52}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 5}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 3}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.034921806673461675], [-0.8666666666666667, -0.4035964629909288], [-0.7333333333333334, -0.706231429258371], [-0.6, -0.9096238388121671], [-0.4666666666666667, -0.9411303470706635], [-0.33333333333333337, -0.8661446734407892], [-0.19999999999999996, -0.6420548404872288], [-0.06666666666666665, -0.19715715012056256], [0.06666666666666665, 0.22226559268240664], [0.19999999999999996, 0.6225185626256711], [0.33333333333333326, 0.8709407464587515], [0.46666666666666656, 0.9751932897210105], [0.6000000000000001, 0.8208660962304006], [0.7333333333333334, 0.6212176070057491], [0.8666666666666667, 0.42156911778109585], [1.0, 0.22193548157993948]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 240}
+{"op": "var", "name": "loss x 1000", "value": 5}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 240, "y": 0.0052693739182674195}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 41}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 21}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 23}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 18}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 49}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 57}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.02856595822209279], [-0.8666666666666667, -0.399980784071972], [-0.7333333333333334, -0.7112525511554488], [-0.6, -0.9230085171428778], [-0.4666666666666667, -0.9540200141433245], [-0.33333333333333337, -0.8636740941538386], [-0.19999999999999996, -0.6436160863765297], [-0.06666666666666665, -0.19733026929729258], [0.06666666666666665, 0.22137048203867438], [0.19999999999999996, 0.6175462816801967], [0.33333333333333326, 0.8737891403533193], [0.46666666666666656, 0.977627545290207], [0.6000000000000001, 0.8286299669748582], [0.7333333333333334, 0.6239093514390173], [0.8666666666666667, 0.4191887359031756], [1.0, 0.2144681203673342]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 260}
+{"op": "var", "name": "loss x 1000", "value": 5}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 260, "y": 0.004793116310415434}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 35}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 22}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 19}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 39}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 2}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 58}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 2}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.023079365655665818], [-0.8666666666666667, -0.3986720369808977], [-0.7333333333333334, -0.7152906412931928], [-0.6, -0.9333258387012323], [-0.4666666666666667, -0.9644425115458968], [-0.33333333333333337, -0.8617552171094153], [-0.19999999999999996, -0.6407914666838218], [-0.06666666666666665, -0.19319536955242367], [0.06666666666666665, 0.21809641788292988], [0.19999999999999996, 0.6146737456237854], [0.33333333333333326, 0.8765691894050038], [0.46666666666666656, 0.9799283834416865], [0.6000000000000001, 0.8360175424472533], [0.7333333333333334, 0.6264193330485917], [0.8666666666666667, 0.41682112364992996], [1.0, 0.20722291425126782]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 280}
+{"op": "var", "name": "loss x 1000", "value": 4}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 280, "y": 0.004371749586404549}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 33}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 56}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 17}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 3}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 56}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.013558038783242188], [-0.8666666666666667, -0.400970897804542], [-0.7333333333333334, -0.7196720069283158], [-0.6, -0.9401823905092064], [-0.4666666666666667, -0.9709091125096125], [-0.33333333333333337, -0.8662795337817488], [-0.19999999999999996, -0.638784025333179], [-0.06666666666666665, -0.1905061182562907], [0.06666666666666665, 0.2141957260637084], [0.19999999999999996, 0.6108877212599544], [0.33333333333333326, 0.8805358554873179], [0.46666666666666656, 0.9837045418397625], [0.6000000000000001, 0.8433700314859913], [0.7333333333333334, 0.6289068693796578], [0.8666666666666667, 0.41444370727332447], [1.0, 0.19998345542062812]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 300}
+{"op": "var", "name": "loss x 1000", "value": 4}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 300, "y": 0.004020629953167343}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 55}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 21}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 37}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 2}
+{"op": "array.set", "id": "error signal per layer", "i": 11, "value": 1}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.00710150806950216], [-0.8666666666666667, -0.40502578612718415], [-0.7333333333333334, -0.7236137483393748], [-0.6, -0.9463755874298267], [-0.4666666666666667, -0.9760056807900814], [-0.33333333333333337, -0.8712194633330633], [-0.19999999999999996, -0.635555480977796], [-0.06666666666666665, -0.18680232468430247], [0.06666666666666665, 0.21141351033898448], [0.19999999999999996, 0.6080034928763638], [0.33333333333333326, 0.8824593946188437], [0.46666666666666656, 0.9854123837911117], [0.6000000000000001, 0.8497036365632189], [0.7333333333333334, 0.6306267523927811], [0.8666666666666667, 0.4115498682223442], [1.0, 0.19247318983139117]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 320}
+{"op": "var", "name": "loss x 1000", "value": 4}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 320, "y": 0.0037074008440540866}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 31}
+{"op": "array.set", "id": "error signal per layer", "i": 3, "value": 22}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 21}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 34}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 0}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 58}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, -0.0007086630743212696], [-0.8666666666666667, -0.4064849861116313], [-0.7333333333333334, -0.7250608386924656], [-0.6, -0.9499346193248743], [-0.4666666666666667, -0.9798701177053715], [-0.33333333333333337, -0.874905161135254], [-0.19999999999999996, -0.6309459764478051], [-0.06666666666666665, -0.18729586532782305], [0.06666666666666665, 0.2092394057993472], [0.19999999999999996, 0.605774676926518], [0.33333333333333326, 0.8835358238597417], [0.46666666666666656, 0.9862980476410717], [0.6000000000000001, 0.8572963096262611], [0.7333333333333334, 0.633856210086396], [0.8666666666666667, 0.41041611054653226], [1.0, 0.18697601100666805]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 340}
+{"op": "var", "name": "loss x 1000", "value": 3}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 340, "y": 0.0034172410893268178}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 33}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 57}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 22}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 16}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 35}
+{"op": "array.set", "id": "error signal per layer", "i": 10, "value": 56}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, 0.0024264398888121375], [-0.8666666666666667, -0.4079640541711194], [-0.7333333333333334, -0.7260146453261455], [-0.6, -0.9528627402903451], [-0.4666666666666667, -0.9819961064776619], [-0.33333333333333337, -0.8753538809881721], [-0.19999999999999996, -0.623601905533522], [-0.06666666666666665, -0.18831327887703386], [0.06666666666666665, 0.20823835899422605], [0.19999999999999996, 0.6047899968654853], [0.33333333333333326, 0.88365636650204], [0.46666666666666656, 0.9861485520856739], [0.6000000000000001, 0.8630309359808099], [0.7333333333333334, 0.6353797723782089], [0.8666666666666667, 0.40772860877560824], [1.0, 0.18007744517300628]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 360}
+{"op": "var", "name": "loss x 1000", "value": 3}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 360, "y": 0.0031646844927631984}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 34}
+{"op": "array.set", "id": "error signal per layer", "i": 2, "value": 58}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 21}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 13}
+{"op": "array.set", "id": "error signal per layer", "i": 6, "value": 17}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 1}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, 0.003907123500881016], [-0.8666666666666667, -0.40950653961805317], [-0.7333333333333334, -0.7269762989997006], [-0.6, -0.9547540847560888], [-0.4666666666666667, -0.983558455868379], [-0.33333333333333337, -0.8749393953826822], [-0.19999999999999996, -0.6199770466140407], [-0.06666666666666665, -0.19017227155433591], [0.06666666666666665, 0.20651336685749033], [0.19999999999999996, 0.6031990052693175], [0.33333333333333326, 0.8839731365485741], [0.46666666666666656, 0.9863212104664223], [0.6000000000000001, 0.8697455127923173], [0.7333333333333334, 0.6380428310442976], [0.8666666666666667, 0.4063401492962768], [1.0, 0.17464045535403194]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 380}
+{"op": "var", "name": "loss x 1000", "value": 3}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 380, "y": 0.0029569287277328733}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 20}
+{"op": "array.set", "id": "error signal per layer", "i": 5, "value": 14}
+{"op": "array.set", "id": "error signal per layer", "i": 7, "value": 36}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 2}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, 0.003148365504290762], [-0.8666666666666667, -0.4127611702289353], [-0.7333333333333334, -0.7288771696363225], [-0.6, -0.9566578377095997], [-0.4666666666666667, -0.9840338912861244], [-0.33333333333333337, -0.8738203659291782], [-0.19999999999999996, -0.620713400327982], [-0.06666666666666665, -0.19075442967602418], [0.06666666666666665, 0.2061830554177011], [0.19999999999999996, 0.6031205405114253], [0.33333333333333326, 0.8848424550138623], [0.46666666666666656, 0.9870755430800635], [0.6000000000000001, 0.8758035607500558], [0.7333333333333334, 0.6402078555639727], [0.8666666666666667, 0.4046121503778892], [1.0, 0.16902392763110208]], "closed": false, "state": "target"}
+{"op": "var", "name": "epoch", "value": 400}
+{"op": "var", "name": "loss x 1000", "value": 3}
+{"op": "plot.add", "id": "loss", "series": "loss", "x": 400, "y": 0.002766636370016833}
+{"op": "array.set", "id": "error signal per layer", "i": 0, "value": 36}
+{"op": "array.set", "id": "error signal per layer", "i": 4, "value": 22}
+{"op": "array.set", "id": "error signal per layer", "i": 9, "value": 1}
+{"op": "plane.path", "id": "fit", "name": "curve", "points": [[-1.0, 0.00470216006748686], [-0.8666666666666667, -0.4130472071689475], [-0.7333333333333334, -0.7291430199630526], [-0.6, -0.9572737275285144], [-0.4666666666666667, -0.9848735203310613], [-0.33333333333333337, -0.8726684245233554], [-0.19999999999999996, -0.6216070271513833], [-0.06666666666666665, -0.19137695159665313], [0.06666666666666665, 0.20588809301512856], [0.19999999999999996, 0.6031531376269115], [0.33333333333333326, 0.8850762510792629], [0.46666666666666656, 0.9871330415010073], [0.6000000000000001, 0.8815221093190009], [0.7333333333333334, 0.6421541845964815], [0.8666666666666667, 0.40278625987396244], [1.0, 0.163424195207303]], "closed": false, "state": "target"}
+{"op": "note", "text": "The curve is fitted. Layers with every unit switched off (the empty bars): 1 of 12. The skip connection carries the signal past them"}

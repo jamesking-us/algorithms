@@ -1,0 +1,153 @@
+{"trace": 1, "topic": "machine-learning/conformal-prediction", "input": "tiny-calibration"}
+{"op": "legend", "state": "active", "name": "In the prediction set"}
+{"op": "legend", "state": "target", "name": "True class left out"}
+{"op": "var", "name": "coverage asked for %", "value": 90}
+{"op": "var", "name": "calibration points", "value": 9}
+{"op": "plot.new", "id": "calibration scores", "series": ["sorted scores", "threshold"], "x_label": "rank", "y_label": "calibration score"}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 1, "y": 0.036581344328720955}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 2, "y": 0.03814213368854624}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 3, "y": 0.10747884949089537}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 4, "y": 0.13351996948466205}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 5, "y": 0.19678427084533667}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 6, "y": 0.3099084647746163}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 7, "y": 0.3613686928947536}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 8, "y": 0.5316945675457596}
+{"op": "plot.add", "id": "calibration scores", "series": "sorted scores", "x": 9, "y": 0.6968605989129888}
+{"op": "var", "name": "rank needed", "value": 9}
+{"op": "plot.add", "id": "calibration scores", "series": "threshold", "x": 1, "y": 0.6968605989129888}
+{"op": "plot.add", "id": "calibration scores", "series": "threshold", "x": 9, "y": 0.6968605989129888}
+{"op": "var", "name": "threshold", "value": 0.6968605989129888}
+{"op": "note", "text": "The calibration scores in order: the threshold is score number 9 of 9, so 9 of the 9 fall at or below it"}
+{"op": "grid.new", "id": "test points", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["cat", "dog", "fox", "owl", "set size"]}
+{"op": "plot.new", "id": "coverage", "series": ["covered so far", "asked for"], "x_label": "test points", "y_label": "coverage %"}
+{"op": "plot.new", "id": "set size", "series": ["average set size"], "x_label": "test points", "y_label": "classes per set"}
+{"op": "plot.add", "id": "coverage", "series": "asked for", "x": 0, "y": 90}
+{"op": "plot.add", "id": "coverage", "series": "asked for", "x": 200, "y": 90}
+{"op": "grid.add_row", "id": "test points", "label": "1 cat"}
+{"op": "grid.set", "id": "test points", "r": 0, "c": 0, "value": 95}
+{"op": "grid.mark", "id": "test points", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 0, "c": 1, "value": 2}
+{"op": "grid.set", "id": "test points", "r": 0, "c": 2, "value": 2}
+{"op": "grid.set", "id": "test points", "r": 0, "c": 3, "value": 0}
+{"op": "grid.set", "id": "test points", "r": 0, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "test points", "label": "2 owl"}
+{"op": "grid.set", "id": "test points", "r": 1, "c": 0, "value": 13}
+{"op": "grid.set", "id": "test points", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "test points", "r": 1, "c": 2, "value": 4}
+{"op": "grid.set", "id": "test points", "r": 1, "c": 3, "value": 81}
+{"op": "grid.mark", "id": "test points", "r": 1, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 1, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "test points", "label": "3 dog"}
+{"op": "grid.set", "id": "test points", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "test points", "r": 2, "c": 1, "value": 86}
+{"op": "grid.mark", "id": "test points", "r": 2, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 2, "c": 2, "value": 8}
+{"op": "grid.set", "id": "test points", "r": 2, "c": 3, "value": 5}
+{"op": "grid.set", "id": "test points", "r": 2, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "test points", "label": "4 fox"}
+{"op": "grid.set", "id": "test points", "r": 3, "c": 0, "value": 3}
+{"op": "grid.set", "id": "test points", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "test points", "r": 3, "c": 2, "value": 93}
+{"op": "grid.mark", "id": "test points", "r": 3, "c": 2, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 3, "c": 3, "value": 3}
+{"op": "grid.set", "id": "test points", "r": 3, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "test points", "label": "5 owl"}
+{"op": "grid.set", "id": "test points", "r": 4, "c": 0, "value": 3}
+{"op": "grid.set", "id": "test points", "r": 4, "c": 1, "value": 20}
+{"op": "grid.set", "id": "test points", "r": 4, "c": 2, "value": 5}
+{"op": "grid.set", "id": "test points", "r": 4, "c": 3, "value": 73}
+{"op": "grid.mark", "id": "test points", "r": 4, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 4, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "test points", "label": "6 dog"}
+{"op": "grid.set", "id": "test points", "r": 5, "c": 0, "value": 3}
+{"op": "grid.set", "id": "test points", "r": 5, "c": 1, "value": 90}
+{"op": "grid.mark", "id": "test points", "r": 5, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 5, "c": 2, "value": 1}
+{"op": "grid.set", "id": "test points", "r": 5, "c": 3, "value": 6}
+{"op": "grid.set", "id": "test points", "r": 5, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "test points", "label": "7 owl"}
+{"op": "grid.set", "id": "test points", "r": 6, "c": 0, "value": 7}
+{"op": "grid.set", "id": "test points", "r": 6, "c": 1, "value": 15}
+{"op": "grid.set", "id": "test points", "r": 6, "c": 2, "value": 8}
+{"op": "grid.set", "id": "test points", "r": 6, "c": 3, "value": 70}
+{"op": "grid.mark", "id": "test points", "r": 6, "c": 3, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 6, "c": 4, "value": 1}
+{"op": "grid.add_row", "id": "test points", "label": "8 dog"}
+{"op": "grid.set", "id": "test points", "r": 7, "c": 0, "value": 3}
+{"op": "grid.set", "id": "test points", "r": 7, "c": 1, "value": 83}
+{"op": "grid.mark", "id": "test points", "r": 7, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "test points", "r": 7, "c": 2, "value": 10}
+{"op": "grid.set", "id": "test points", "r": 7, "c": 3, "value": 4}
+{"op": "grid.set", "id": "test points", "r": 7, "c": 4, "value": 1}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 10, "y": 100.0}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 10, "y": 1.0}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 20, "y": 100.0}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 20, "y": 1.05}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 30, "y": 100.0}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 30, "y": 1.1}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 40, "y": 100.0}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 40, "y": 1.1}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 50, "y": 98.0}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 50, "y": 1.1}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 60, "y": 98.33333333333333}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 60, "y": 1.1}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 70, "y": 98.57142857142857}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 70, "y": 1.0857142857142856}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 80, "y": 98.75}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 80, "y": 1.075}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 90, "y": 97.77777777777777}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 90, "y": 1.0666666666666667}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 100, "y": 98.0}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 100, "y": 1.08}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 110, "y": 98.18181818181819}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 110, "y": 1.0727272727272728}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 120, "y": 98.33333333333333}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 120, "y": 1.0916666666666666}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 130, "y": 98.46153846153847}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 130, "y": 1.0846153846153845}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 140, "y": 98.57142857142857}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 140, "y": 1.0928571428571427}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 150, "y": 98.66666666666667}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 150, "y": 1.1}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 160, "y": 98.75}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 160, "y": 1.09375}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 170, "y": 98.82352941176471}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 170, "y": 1.0941176470588236}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 180, "y": 98.88888888888889}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 180, "y": 1.0944444444444446}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 190, "y": 98.94736842105263}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 190, "y": 1.0947368421052632}
+{"op": "plot.add", "id": "coverage", "series": "covered so far", "x": 200, "y": 99.0}
+{"op": "plot.add", "id": "set size", "series": "average set size", "x": 200, "y": 1.095}
+{"op": "var", "name": "coverage %", "value": 99.0}
+{"op": "var", "name": "average set size", "value": 1.095}
+{"op": "grid.new", "id": "runs", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["threshold", "coverage %", "average set size"]}
+{"op": "note", "text": "That was one calibration set. 5 more runs follow, each with fresh calibration and test points"}
+{"op": "grid.add_row", "id": "runs", "label": "run 1"}
+{"op": "grid.set", "id": "runs", "r": 0, "c": 0, "value": 0.6968605989129888}
+{"op": "grid.set", "id": "runs", "r": 0, "c": 1, "value": 99.0}
+{"op": "grid.set", "id": "runs", "r": 0, "c": 2, "value": 1.095}
+{"op": "grid.add_row", "id": "runs", "label": "run 2"}
+{"op": "grid.set", "id": "runs", "r": 1, "c": 0, "value": 0.8268099513942475}
+{"op": "grid.set", "id": "runs", "r": 1, "c": 1, "value": 99.5}
+{"op": "grid.set", "id": "runs", "r": 1, "c": 2, "value": 1.275}
+{"op": "grid.add_row", "id": "runs", "label": "run 3"}
+{"op": "grid.set", "id": "runs", "r": 2, "c": 0, "value": 0.6667534074193402}
+{"op": "grid.set", "id": "runs", "r": 2, "c": 1, "value": 97.5}
+{"op": "grid.set", "id": "runs", "r": 2, "c": 2, "value": 1.05}
+{"op": "grid.add_row", "id": "runs", "label": "run 4"}
+{"op": "grid.set", "id": "runs", "r": 3, "c": 0, "value": 0.7623020552958181}
+{"op": "grid.set", "id": "runs", "r": 3, "c": 1, "value": 98.5}
+{"op": "grid.set", "id": "runs", "r": 3, "c": 2, "value": 1.215}
+{"op": "grid.add_row", "id": "runs", "label": "run 5"}
+{"op": "grid.set", "id": "runs", "r": 4, "c": 0, "value": 0.4069171466831154}
+{"op": "grid.set", "id": "runs", "r": 4, "c": 1, "value": 78.0}
+{"op": "grid.set", "id": "runs", "r": 4, "c": 2, "value": 0.785}
+{"op": "grid.mark", "id": "runs", "r": 4, "c": 1, "state": "target"}
+{"op": "grid.add_row", "id": "runs", "label": "run 6"}
+{"op": "grid.set", "id": "runs", "r": 5, "c": 0, "value": 0.4501950461304345}
+{"op": "grid.set", "id": "runs", "r": 5, "c": 1, "value": 90.0}
+{"op": "grid.set", "id": "runs", "r": 5, "c": 2, "value": 0.905}
+{"op": "var", "name": "coverage over all runs %", "value": 93.75}
+{"op": "note", "text": "Between 156 and 199 of each run's 200 test sets hold the true class: with 9 calibration points the threshold is partly luck"}
+{"op": "note", "text": "Over all the runs 1125 of the 1200 test sets hold the true class; 90% was asked for. The promise is about this average, not about any one run"}

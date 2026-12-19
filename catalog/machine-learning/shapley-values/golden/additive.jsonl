@@ -1,0 +1,116 @@
+{"trace": 1, "topic": "machine-learning/shapley-values", "input": "additive"}
+{"op": "legend", "state": "active", "name": "Coalitions this ordering passes through"}
+{"op": "legend", "state": "done", "name": "Interchangeable features"}
+{"op": "legend", "state": "target", "name": "Furthest from the exact value"}
+{"op": "grid.new", "id": "features", "rows": 3, "cols": 3, "walls": [], "values": null, "row_labels": ["rooms", "age", "garden"], "col_labels": ["value here", "baseline", "Shapley value"]}
+{"op": "grid.set", "id": "features", "r": 0, "c": 0, "value": 4.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 1, "value": 2.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 0, "value": 6.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 1, "value": 10.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.new", "id": "coalitions", "rows": 8, "cols": 1, "walls": [], "values": null, "row_labels": ["none", "rooms", "age", "rooms+age", "garden", "rooms+garden", "age+garden", "rooms+age+garden"], "col_labels": ["model output"]}
+{"op": "grid.set", "id": "coalitions", "r": 0, "c": 0, "value": 11.0}
+{"op": "grid.set", "id": "coalitions", "r": 1, "c": 0, "value": 17.0}
+{"op": "grid.set", "id": "coalitions", "r": 2, "c": 0, "value": 13.0}
+{"op": "grid.set", "id": "coalitions", "r": 3, "c": 0, "value": 19.0}
+{"op": "grid.set", "id": "coalitions", "r": 4, "c": 0, "value": 15.0}
+{"op": "grid.set", "id": "coalitions", "r": 5, "c": 0, "value": 21.0}
+{"op": "grid.set", "id": "coalitions", "r": 6, "c": 0, "value": 17.0}
+{"op": "grid.set", "id": "coalitions", "r": 7, "c": 0, "value": 23.0}
+{"op": "var", "name": "baseline output", "value": 11.0}
+{"op": "var", "name": "prediction", "value": 23.0}
+{"op": "var", "name": "prediction - baseline output", "value": 12.0}
+{"op": "note", "text": "Each ordering adds the features to the baseline one at a time; a feature is credited with the change in output when it joins"}
+{"op": "grid.new", "id": "orderings", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["rooms", "age", "garden"]}
+{"op": "plot.new", "id": "running average", "series": ["rooms", "age", "garden"], "x_label": "orderings so far", "y_label": "average contribution"}
+{"op": "grid.add_row", "id": "orderings", "label": "rooms, age, garden"}
+{"op": "grid.mark", "id": "coalitions", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 0, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 0, "c": 1, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 0, "c": 2, "value": 4.0}
+{"op": "grid.mark", "id": "coalitions", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "rooms", "x": 1, "y": 6.0}
+{"op": "plot.add", "id": "running average", "series": "age", "x": 1, "y": 2.0}
+{"op": "plot.add", "id": "running average", "series": "garden", "x": 1, "y": 4.0}
+{"op": "var", "name": "orderings", "value": 1}
+{"op": "grid.add_row", "id": "orderings", "label": "rooms, garden, age"}
+{"op": "grid.mark", "id": "coalitions", "r": 1, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 1, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 1, "c": 2, "value": 4.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 1, "c": 1, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 1, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "rooms", "x": 2, "y": 6.0}
+{"op": "plot.add", "id": "running average", "series": "age", "x": 2, "y": 2.0}
+{"op": "plot.add", "id": "running average", "series": "garden", "x": 2, "y": 4.0}
+{"op": "var", "name": "orderings", "value": 2}
+{"op": "grid.add_row", "id": "orderings", "label": "age, rooms, garden"}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 2, "c": 1, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 3, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 2, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 2, "c": 2, "value": 4.0}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 3, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "rooms", "x": 3, "y": 6.0}
+{"op": "plot.add", "id": "running average", "series": "age", "x": 3, "y": 2.0}
+{"op": "plot.add", "id": "running average", "series": "garden", "x": 3, "y": 4.0}
+{"op": "var", "name": "orderings", "value": 3}
+{"op": "grid.add_row", "id": "orderings", "label": "age, garden, rooms"}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 3, "c": 1, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 3, "c": 2, "value": 4.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 3, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "rooms", "x": 4, "y": 6.0}
+{"op": "plot.add", "id": "running average", "series": "age", "x": 4, "y": 2.0}
+{"op": "plot.add", "id": "running average", "series": "garden", "x": 4, "y": 4.0}
+{"op": "var", "name": "orderings", "value": 4}
+{"op": "grid.add_row", "id": "orderings", "label": "garden, rooms, age"}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 4, "c": 2, "value": 4.0}
+{"op": "grid.mark", "id": "coalitions", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 4, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 4, "c": 1, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "rooms", "x": 5, "y": 6.0}
+{"op": "plot.add", "id": "running average", "series": "age", "x": 5, "y": 2.0}
+{"op": "plot.add", "id": "running average", "series": "garden", "x": 5, "y": 4.0}
+{"op": "var", "name": "orderings", "value": 5}
+{"op": "grid.add_row", "id": "orderings", "label": "garden, age, rooms"}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 5, "c": 2, "value": 4.0}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 5, "c": 1, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 5, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "rooms", "x": 6, "y": 6.0}
+{"op": "plot.add", "id": "running average", "series": "age", "x": 6, "y": 2.0}
+{"op": "plot.add", "id": "running average", "series": "garden", "x": 6, "y": 4.0}
+{"op": "var", "name": "orderings", "value": 6}
+{"op": "grid.set", "id": "features", "r": 0, "c": 2, "value": 6.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 2, "value": 2.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 2, "value": 4.0}
+{"op": "var", "name": "sum of values", "value": 12.0}
+{"op": "note", "text": "Every ordering gives each feature the same contribution: with no interactions in the model, order does not matter"}
+{"op": "note", "text": "The values add up to the prediction minus the baseline output: nothing is left over and nothing is counted twice"}

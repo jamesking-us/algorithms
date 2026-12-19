@@ -1,0 +1,192 @@
+{"trace": 1, "topic": "machine-learning/shapley-values", "input": "sampled"}
+{"op": "legend", "state": "active", "name": "Coalitions this ordering passes through"}
+{"op": "legend", "state": "done", "name": "Interchangeable features"}
+{"op": "legend", "state": "target", "name": "Furthest from the exact value"}
+{"op": "grid.new", "id": "features", "rows": 4, "cols": 4, "walls": [], "values": null, "row_labels": ["a", "b", "c", "d"], "col_labels": ["value here", "baseline", "estimate", "exact"]}
+{"op": "grid.set", "id": "features", "r": 0, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 1, "value": 0.0}
+{"op": "grid.set", "id": "features", "r": 3, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "features", "r": 3, "c": 1, "value": 0.0}
+{"op": "grid.new", "id": "coalitions", "rows": 16, "cols": 1, "walls": [], "values": null, "row_labels": ["none", "a", "b", "a+b", "c", "a+c", "b+c", "a+b+c", "d", "a+d", "b+d", "a+b+d", "c+d", "a+c+d", "b+c+d", "a+b+c+d"], "col_labels": ["model output"]}
+{"op": "grid.set", "id": "coalitions", "r": 0, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "coalitions", "r": 1, "c": 0, "value": 2.0}
+{"op": "grid.set", "id": "coalitions", "r": 2, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "coalitions", "r": 3, "c": 0, "value": 6.0}
+{"op": "grid.set", "id": "coalitions", "r": 4, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "coalitions", "r": 5, "c": 0, "value": 2.0}
+{"op": "grid.set", "id": "coalitions", "r": 6, "c": 0, "value": 0.0}
+{"op": "grid.set", "id": "coalitions", "r": 7, "c": 0, "value": 6.0}
+{"op": "grid.set", "id": "coalitions", "r": 8, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "coalitions", "r": 9, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "coalitions", "r": 10, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "coalitions", "r": 11, "c": 0, "value": 7.0}
+{"op": "grid.set", "id": "coalitions", "r": 12, "c": 0, "value": 1.0}
+{"op": "grid.set", "id": "coalitions", "r": 13, "c": 0, "value": 3.0}
+{"op": "grid.set", "id": "coalitions", "r": 14, "c": 0, "value": 7.0}
+{"op": "grid.set", "id": "coalitions", "r": 15, "c": 0, "value": 13.0}
+{"op": "var", "name": "baseline output", "value": 0.0}
+{"op": "var", "name": "prediction", "value": 13.0}
+{"op": "var", "name": "prediction - baseline output", "value": 13.0}
+{"op": "note", "text": "Each ordering adds the features to the baseline one at a time; a feature is credited with the change in output when it joins"}
+{"op": "grid.new", "id": "orderings", "rows": 0, "cols": 4, "walls": [], "values": null, "row_labels": [], "col_labels": ["a", "b", "c", "d"]}
+{"op": "plot.new", "id": "running average", "series": ["a", "b", "c", "d"], "x_label": "orderings so far", "y_label": "average contribution"}
+{"op": "grid.add_row", "id": "orderings", "label": "c, a, d, b"}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 0, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 5, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 0, "c": 0, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 13, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 0, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 0, "c": 1, "value": 10.0}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 5, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 13, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 1, "y": 2.0}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 1, "y": 10.0}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 1, "y": 0.0}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 1, "y": 1.0}
+{"op": "var", "name": "orderings", "value": 1}
+{"op": "grid.add_row", "id": "orderings", "label": "b, c, a, d"}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 1, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 1, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 1, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 1, "c": 3, "value": 7.0}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 2, "y": 4.0}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 2, "y": 5.0}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 2, "y": 0.0}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 2, "y": 4.0}
+{"op": "var", "name": "orderings", "value": 2}
+{"op": "grid.add_row", "id": "orderings", "label": "d, c, a, b"}
+{"op": "grid.mark", "id": "coalitions", "r": 8, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 2, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "coalitions", "r": 12, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 2, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 13, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 2, "c": 0, "value": 2.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 2, "c": 1, "value": 10.0}
+{"op": "grid.mark", "id": "coalitions", "r": 8, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 12, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 13, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 3, "y": 3.3333333333333335}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 3, "y": 6.666666666666667}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 3, "y": 0.0}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 3, "y": 3.0}
+{"op": "var", "name": "orderings", "value": 3}
+{"op": "grid.add_row", "id": "orderings", "label": "b, d, a, c"}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 3, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 10, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 3, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "coalitions", "r": 11, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 3, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 3, "c": 2, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 10, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 11, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 4, "y": 4.0}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 4, "y": 5.0}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 4, "y": 1.5}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 4, "y": 2.5}
+{"op": "var", "name": "orderings", "value": 4}
+{"op": "grid.add_row", "id": "orderings", "label": "c, d, b, a"}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 4, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 12, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 4, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "coalitions", "r": 14, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 4, "c": 1, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 4, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 12, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 14, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 5, "y": 4.4}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 5, "y": 5.2}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 5, "y": 1.2}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 5, "y": 2.2}
+{"op": "var", "name": "orderings", "value": 5}
+{"op": "grid.add_row", "id": "orderings", "label": "c, b, a, d"}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 5, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 5, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 5, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 5, "c": 3, "value": 7.0}
+{"op": "grid.mark", "id": "coalitions", "r": 4, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 7, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 6, "y": 4.666666666666667}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 6, "y": 4.333333333333333}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 6, "y": 1.0}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 6, "y": 3.0}
+{"op": "var", "name": "orderings", "value": 6}
+{"op": "grid.add_row", "id": "orderings", "label": "b, d, a, c"}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 6, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 10, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 6, "c": 3, "value": 1.0}
+{"op": "grid.mark", "id": "coalitions", "r": 11, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 6, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 6, "c": 2, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 10, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 11, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 7, "y": 4.857142857142857}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 7, "y": 3.7142857142857144}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 7, "y": 1.7142857142857142}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 7, "y": 2.7142857142857144}
+{"op": "var", "name": "orderings", "value": 7}
+{"op": "grid.add_row", "id": "orderings", "label": "b, c, d, a"}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 7, "c": 1, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 7, "c": 2, "value": 0.0}
+{"op": "grid.mark", "id": "coalitions", "r": 14, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 7, "c": 3, "value": 7.0}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "active"}
+{"op": "grid.set", "id": "orderings", "r": 7, "c": 0, "value": 6.0}
+{"op": "grid.mark", "id": "coalitions", "r": 2, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 6, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 14, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "coalitions", "r": 15, "c": 0, "state": "idle"}
+{"op": "plot.add", "id": "running average", "series": "a", "x": 8, "y": 5.0}
+{"op": "plot.add", "id": "running average", "series": "b", "x": 8, "y": 3.25}
+{"op": "plot.add", "id": "running average", "series": "c", "x": 8, "y": 1.5}
+{"op": "plot.add", "id": "running average", "series": "d", "x": 8, "y": 3.25}
+{"op": "var", "name": "orderings", "value": 8}
+{"op": "grid.set", "id": "features", "r": 0, "c": 2, "value": 5.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 2, "value": 3.25}
+{"op": "grid.set", "id": "features", "r": 2, "c": 2, "value": 1.5}
+{"op": "grid.set", "id": "features", "r": 3, "c": 2, "value": 3.25}
+{"op": "var", "name": "sum of values", "value": 13.0}
+{"op": "grid.set", "id": "features", "r": 0, "c": 3, "value": 4.0}
+{"op": "grid.set", "id": "features", "r": 1, "c": 3, "value": 4.0}
+{"op": "grid.set", "id": "features", "r": 2, "c": 3, "value": 2.0}
+{"op": "grid.set", "id": "features", "r": 3, "c": 3, "value": 3.0}
+{"op": "var", "name": "largest error", "value": 1.0}
+{"op": "grid.mark", "id": "features", "r": 0, "c": 2, "state": "target"}
+{"op": "note", "text": "8 sampled orderings still add up to the gap exactly, because every single ordering does; the split between features is what is off, most for a"}

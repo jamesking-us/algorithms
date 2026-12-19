@@ -1,0 +1,37 @@
+{
+  "id": "optimization/learning-rate-schedule",
+  "title": "Warm-up and learning-rate schedules",
+  "module": "L",
+  "tier": 2,
+  "summary": "Run momentum gradient descent down a steep-walled valley with a constant rate, warm-up, cosine decay and step decay, and compare how each survives the start and settles at the end.",
+  "complexity": {
+    "best": "O(k · s)",
+    "average": "O(k · s)",
+    "worst": "O(k · s)",
+    "space": "O(s)"
+  },
+  "inputs": [
+    {
+      "id": "warm-up",
+      "title": "Constant at the peak rate against warm-up: the first steps"
+    },
+    {
+      "id": "cosine-decay",
+      "title": "Warm-up alone against warm-up with cosine decay: the last steps"
+    },
+    {
+      "id": "step-decay",
+      "title": "Step decay against warm-up with cosine decay"
+    },
+    {
+      "id": "low-rate",
+      "title": "A peak rate thirty times lower: nothing is thrown, and decay only slows the walk"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/optimization/learning_rate_schedule.py",
+    "cpp": "impl/cpp/topics/optimization/learning_rate_schedule.cpp",
+    "csharp": "impl/csharp/Topics/Optimization/LearningRateSchedule.cs",
+    "java": "impl/java/src/main/java/topics/optimization/LearningRateSchedule.java"
+  }
+}

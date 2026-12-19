@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/sparse-autoencoder",
+  "title": "Sparse autoencoder",
+  "module": "N",
+  "tier": 3,
+  "summary": "Train a small autoencoder with a sparsity penalty on points built from five hidden directions and watch its units turn to those directions, or die, or blur, as the penalty and the number of units change.",
+  "complexity": {
+    "best": "O(e · n · m)",
+    "average": "O(e · n · m)",
+    "worst": "O(e · n · m)",
+    "space": "O(n + m)"
+  },
+  "inputs": [
+    {
+      "id": "recovered",
+      "title": "A moderate penalty: all five hidden directions are found"
+    },
+    {
+      "id": "no-penalty",
+      "title": "No penalty: perfect reconstruction, but units do not line up with features"
+    },
+    {
+      "id": "penalty-too-high",
+      "title": "Penalty too high: every unit dies"
+    },
+    {
+      "id": "too-few-units",
+      "title": "Three units for five features: most features get no unit of their own"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/sparse_autoencoder.py",
+    "cpp": "impl/cpp/topics/machine_learning/sparse_autoencoder.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/SparseAutoencoder.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/SparseAutoencoder.java"
+  }
+}
