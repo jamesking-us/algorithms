@@ -166,7 +166,8 @@ Methods, by structure (Python name → C name; untraced ones in italics):
   `av_plane_field_scaled(..., lo, hi)`, `av_plane_add(p, x, y)`, `av_plane_add_labelled(p, x, y, label,
   "diamond")`, `move`, `remove`, `remove_all(p, points, n)`, `mark`, `mark_all`, `av_plane_group(p, point,
   g)` and `av_plane_ungroup` for `None`, `probe`, `pair`, `av_plane_path(p, name, xy, n, closed, state)`
-  with `xy` holding 2n numbers `x0, y0, x1, y1, ...`, `av_plane_filled_path(p, name, xy, n, state)`,
+  with `xy` holding 2n numbers `x0, y0, x1, y1, ...` (`NULL`, 0 removes the path),
+  `av_plane_filled_path(p, name, xy, n, state)` for Python's `fill=True`,
   `extend`; *`x_min`... , `x(p, point)`, `y(p, point)`*.
 - **Plot**: `av_plot_add(c, "series", x, y)`, `av_plot_reference(c, "name", y)`,
   `av_plot_clear_reference(c, "name")`.
@@ -219,15 +220,23 @@ runner releases it all after each run, so a topic never calls `free`. Growable a
 
 ```c
 typedef AV_VEC(Item) Items;      // any element type; AvInts, AvReals and AvStrs are predefined
-Items items = {0};               // empty
+Items items = {0};               // empty: len 0 and items NULL
 av_push(&items, (Item){r, 0});   // the item is the last argument, so a compound literal works
 Item last = av_pop(&items);      // or items.len-- to drop it; av_last(&items) to look
+av_last(&items) = last;          // av_last is an lvalue: C++'s items.back() = x
 av_insert(&items, i, x);  av_remove(&items, i);
 for (int k = 0; k < items.len; k++) use(items.items[k]);
 ```
 
-Plus `av_ints_index`, `av_ints_contains`, `av_ints_copy`, `av_strs_index`, `av_strs_contains`.
-`av_fail("format", ...)` stops the run with a message, where Python raises an exception.
+Plus `av_ints_index`, `av_ints_contains`, `av_ints_copy`, `av_strs_index`, `av_strs_contains` (there is
+no `av_strs_copy`: copy a string list item by item). `av_fail("format", ...)` stops the run with a
+message, where Python raises an exception.
+
+`AV_NEW` takes a type name that a `*` can follow, so `AV_NEW(int[4], n)` does not compile. For an
+array of fixed-size rows, call `av_alloc` directly (`int (*corners)[4] = av_alloc(sizeof(int[4]) * n);`)
+or wrap the row in a struct. The arena never shrinks during a run: a training loop or inner loop that
+allocates on every pass grows it by that much each time, so allocate scratch buffers once (in the
+model's struct) and reuse them, and reset a temporary vector with `len = 0` instead of making a new one.
 
 ## Porting a topic
 
@@ -239,53 +248,213 @@ traced calls in the same order. The ten exemplars (`sorting/quicksort`, `graphs/
 a struct and functions that take a pointer to it; a lambda passed to `set_field` becomes a static
 function and a context struct; `std::map` and `std::set` become arrays searched in order.
 
-Then `python3 tools/algoviz.py check <id> --langs c` and `fuzz <id> --runs 100 --langs python c`.
+Then `python3 tools/algoviz.py check <id> --langs c` and `fuzz <id> --runs 100 --langs python c`. Each
+takes one filter, a substring of the topic id (`quicksort`, `sorting/`); to check several unrelated
+topics, run the command once for each.
 
-### Pitfalls
+## Porting notes from C++
 
+Collected while porting the catalogue from C++. Read the first group before porting anything: those
+mistakes compile cleanly and often pass the golden inputs, then produce a different trace (or undefined
+behaviour) on some fuzzed input.
+
+### Silent mismatches and undefined behaviour
+
+- **Struct copies share storage.** A C++ vector copies its items when the object is copied; an
+  `AV_VEC` (including `AvInts`, `AvStrs`) is a pointer, a length and a capacity, so assigning a struct
+  that holds one copies only the pointer. Both copies then write to the same items, and a push through
+  one can move the storage under the other. Wherever C++ copies a vector by value (`Term out = term;
+  out.kids[k] = x;`, `facts_ = base_;`, looping over a copy of `roots_` while changing it), copy the
+  items: `av_ints_copy` for ints, a loop for anything else, and one copy per inner vector for a vector
+  of vectors.
+
+  ```c
+  Term out = term;
+  out.kids = (Kids){0};                       // not shared with term.kids
+  for (int k = 0; k < term.kids.len; k++) av_push(&out.kids, term.kids.items[k]);
+  out.kids.items[i] = x;
+  ```
+
+- **Pointers into a growable array dangle after a push**: the storage moves when it grows. A C++
+  reference held across a push (`auto &s = states[k]; states.push_back(...); s.done = true;`) becomes
+  an index looked up again after the push, or a copy of the element by value
+  (`const Items items = table->states.items[k];`) when it is only read.
+- **A compound literal ends with its block.** `(int[]){a, b}` lives until the end of the enclosing
+  block, so a pointer to one assigned inside an `if` or a loop body dangles after it. The compiler does
+  not always warn. Declare a named array in the outer block and fill it:
+
+  ```c
+  int pair[2];          // not: const int *pair; if (swap) pair = (int[]){b, a}; else ...
+  if (swap) { pair[0] = b; pair[1] = a; } else { pair[0] = a; pair[1] = b; }
+  av_plane_mark_all(p, pair, 2, "active");
+  ```
+
+- **C++ members are constructed in declaration order**, whatever order the constructor's initializer
+  list names them in. Every traced structure records a creation event, so create the C structures in
+  the order the members are declared in the C++ class, not the order the initializer list suggests. A
+  `std::optional<Traced...>` member that is built only sometimes becomes a pointer that starts `NULL`
+  and is created at its declared position when it is created at all.
+- **Division and remainder.** Python's `//` and `%` round down (`-7 // 2 == -4`, `-7 % 3 == 2`); C's
+  round toward zero. Use `av_floordiv` and `av_mod` (both `long long`) wherever an operand can be
+  negative, including a step backwards around a ring (`av_mod(i - 1, n)`).
+- **Ties keep the first.** Python's `min`, `max` and `sorted`, and C++'s `std::min_element`,
+  `std::max_element` and `std::stable_sort`, keep the first of equal keys. In an argmin or argmax loop,
+  start from item 0 and replace the best only when the new key is strictly better (`<` for a minimum,
+  `>` for a maximum). `std::max(a, b)` returns `a` unless `a < b`, so write it `a < b ? b : a`, and
+  `std::min(a, b)` as `b < a ? b : a`. Never sort with `qsort`, which is not stable: see Sorting below.
+- **The text of an `AvText` changes under you.** `av_text_str` returns the text's own buffer, which
+  every edit (`av_text_splice`, `insert`, `set`, `remove`, `append`, `clear`) rewrites and may move.
+  `av_strdup` it before editing if the old text is still needed.
+- **`NULL` is not an empty list or an empty string.** A `NULL` string writes `null`; a C++
+  `std::string` where empty means "none" stays `""`. A table with row labels that starts with no rows
+  (`t.table("dp", [], cols)`) needs a non-`NULL` row-label pointer with a count of 0: `NULL` makes a
+  table without row labels and writes `row_labels: null`. An empty `AV_VEC` has `items == NULL`, so
+  passing an empty vector's items hits this too:
+
+  ```c
+  static const char *no_rows[1];
+  AvGrid *dp = av_table(t, "dp", labels.len ? labels.items : no_rows, labels.len, cols, ncols);
+  ```
+
+  Event value lists are the other way round: `av_int_list(NULL, 0)` is still `[]`; use `av_null()`
+  where Python writes `None`.
+
+### Sorting and iteration order
+
+- `av_sort` is stable, as Python's sorts are. A sort on a tuple key becomes an array of small structs
+  and a comparison that compares the same fields in the same order as the tuple. Compute keys exactly
+  as the C++ does: an angle sort around a pivot must do the same floating-point steps as the C++
+  `cross()`, or near-ties come out in a different order.
+- `av_sort`'s comparison takes no context. Sort `{key, index}` structs built for the sort, or, for a
+  C++ `stable_sort` whose lambda captures something, point a file-static variable at what the
+  comparison needs before calling `av_sort`.
+- Python's dicts iterate in insertion order. Where a topic iterates one, keep an array in insertion
+  order; never iterate anything hash-ordered. A C++ `std::map` or `std::set` iterates in key order:
+  if the C++ iterates one, keep its C array sorted (insert in place) or sort it before the loop.
+
+### C++ types and their C equivalents
+
+| C++ | C |
+|---|---|
+| `std::vector<int>(n, 0)` | `AV_NEW(int, n)` (zeroed), or an `AvInts` if it grows |
+| `std::vector<std::vector<bool>>` | one flat `bool *` indexed `r * cols + c` |
+| `std::deque` used as a queue | an `AvInts` and a head index (or `av_remove(&v, 0)` for a short one) |
+| `std::set<int>` used for membership | an `AvInts` with `av_ints_contains` and `av_remove` |
+| `std::set<char>`, `std::map<char, int>` | `bool[256]`, `int[256]` indexed by `(unsigned char)c` (index order is key order) |
+| `std::map<K, V>` | parallel arrays of keys and values searched in order; assignment replaces or appends, and a missing key calls `av_fail` where `at` throws |
+| `std::map` keyed on a large state | an array indexed directly (a permutation's rank, a mixed-radix number) |
+| `std::map<std::vector<int>, int>` numbering signatures | an array of `av_ints_copy` copies compared by length and `memcmp` |
+| `std::optional<int>` result | a `bool` result and an `int *out` (callers pass a dummy even when they ignore it) |
+| `std::optional<TracedPlane>` | an `AvPlane *` that may be `NULL` |
+| `std::optional<std::vector<...>>` | the list plus a `bool`; test the input with `av_has` or `av_is_null` first, since converting a null stops the run |
+| `std::exchange`, `std::tie(a, b) = std::make_pair(b, a + b)` | compute the new values into temporaries, then assign |
+| a capturing lambda | a static function taking the captures as arguments, or a context struct |
+| an exception caught by the caller | `setjmp`/`longjmp` (below) |
+
+- A C++ exception that unwinds a recursive parser to a caller that catches it becomes `setjmp` in the
+  caller and `longjmp` in the failing helper. Keep the parser state, the `jmp_buf` included, in a struct
+  from `AV_NEW` reached through a pointer: locals changed between `setjmp` and `longjmp` have
+  indeterminate values afterwards. Declare the failing helper `_Noreturn`, or the compiler reports
+  variables that may be used uninitialised after calls to it.
+- Where Python raises for a bad input, call `av_fail` with the same message. Library calls check
+  indexes and fail with a message rather than read out of bounds. Where the C++ has undefined behaviour
+  on a malformed input, an `av_fail` guard is fine.
+- Python's `xs[-1]` is the last item; in C a negative index reads out of bounds. Mirror what the C++
+  does, and check such indexes against what fuzz can generate.
+
+### Tracer calls
+
+- **Defaults are written out.** Python's keyword defaults become explicit arguments or a second macro:
+
+  | Python or C++ | C |
+  |---|---|
+  | `p.path(name, points, fill=True)` | `av_plane_filled_path(p, name, xy, n, state)` |
+  | `p.path(name, [])` (removes the path) | `av_plane_path(p, name, NULL, 0, false, NULL)` |
+  | `s.remove(i)` | `av_text_remove(s, i, 1)` |
+  | `g.clear_edge_label(u, v)` | `av_graph_label_edge(g, u, v, NULL)` |
+  | `t.array("h", values, "heap")` from the input | `av_heap_array(t, "h", av_as_ints(v), av_len(v))` (`av_array_json` takes no layout) |
+  | a node with no keys | `av_nodes_create_keys(nodes, NULL, 0)` |
+  | a single node or key as a list | `&x, 1` |
+
+- **Evaluation order.** C, like C++, does not fix the order in which function arguments and the
+  operands of `+`, `<` and so on are evaluated. Never put two traced calls in one expression: read into
+  named locals, one statement each (`&&`, `||`, `?:` and `,` are ordered and are fine).
+- **Line numbers.** Each traced macro records the line it is written on. A helper the C port adds that
+  the C++ does not have (say, one that builds the `xy` array and draws a path) records its own line
+  instead of the caller's. Give it an `int line` parameter, call the underscore function
+  (`av_plane_path_(p, name, xy, n, false, "active", false, line)`), and pass `__LINE__` at each call.
+- **Node ids** count up from 0 in creation order, per `av_nodes` pool. Side arrays indexed by
+  `av_node_id` work only if they are pushed in the same order the nodes are created.
+- **Changing a node's keys or children.** `av_node_keys` returns the node's own storage, and children
+  are read one at a time with `av_node_child_at`. Copy them into a buffer of your own, change that, then
+  pass it to `av_node_set_keys` or `av_node_set_children`.
 - **Commas inside a macro argument.** A compound literal written straight into a traced call splits
   into several macro arguments: `av_node_set_children(n, (AvNode *[]){a, b}, 2)` does not compile. Wrap
   it in parentheses: `av_node_set_children(n, ((AvNode *[]){a, b}), 2)`. The same goes for
-  `(AvPlotOptions){...}` and `(int[]){...}`.
-- **Evaluation order.** C, like C++, does not fix the order in which function arguments and the operands
-  of `+`, `<` and so on are evaluated. Never put two traced calls in one expression: read into named
-  locals, one statement each (`&&`, `||`, `?:` and `,` are ordered and are fine).
+  `(AvPlotOptions){...}`, `(int[]){...}` and literal label lists (`((const char *[]){"count", "end"})`).
+  Computed labels go in an `AV_NEW(const char *, n)` array filled with `av_format("%d", k)`.
+- **Building JSON.** `av_json(x)` stores `x` itself, not a copy, so a subtree of the input can be
+  reused in a built spec, and an array pushed with `av_json(av_json_array())` can be filled afterwards
+  through the pointer `av_json_push` returns. A row that holds Python's `None` cannot be an
+  `av_int_list`: build it with `av_json_array()` and push `av_int(v)` or `av_null()` item by item. An
+  object's members can be walked with its `count`, `keys[k]` and `items[k]`, in file order.
+
+### Numbers
+
 - **Integer width.** Python integers never overflow; C's `int` does at 2^31. Sums, products, hashes and
-  counts that can grow need `long long` (and `%lld` in formats); a product of two numbers below 2^31 needs
-  64 bits before a `%`. For unsigned 64-bit arithmetic (hashes, bit tricks) use `uint64_t`, and mask
-  where Python masks. `av_get_int` returns `long long`: cast to `int` where the value is small.
-- **Division and remainder.** Python's `//` and `%` round down (`-7 // 2 == -4`, `-7 % 3 == 2`); C's
-  round toward zero. Use `av_floordiv` and `av_mod` wherever an operand can be negative.
+  counts that can grow need `long long` (and `%lld` in formats); a product of two numbers below 2^31
+  needs 64 bits before a `%`. For unsigned 64-bit arithmetic (hashes, bit tricks) use `uint64_t`, and
+  mask where Python masks. Where even 64 bits can overflow (a hash of products, as in minhash), reduce
+  each factor modulo first, as the result Python computes allows. `av_get_int` returns `long long`:
+  cast to `int` where the value is small.
 - **Rounding.** Python's `round(x)` rounds halves to even; C's `round` rounds them away from zero. Use
   `rint` (or `nearbyint`) for Python's `round(x)`; `round(x, digits)` has no C equivalent, so see what
   the C++ port does. `int(x)` and a C cast both truncate toward zero; `math.floor` is `floor`.
-- **min and max.** Python's `min(items, key=f)` and `max` keep the first of equal keys: in an argmin
-  loop update the best only when the new key is strictly better (`<` for a minimum, `>` for a maximum).
-  Which of two equal plain numbers a `min` returns does not matter, except for `-0.0` and `0.0`: `fmin`
-  and `fmax` may return either, which matters only if the sign reaches a trace.
-- **Sorting.** `qsort` is not stable. Python's sorts are, so ties must keep their order: use `av_sort`
-  with a comparison that compares the same keys in the same order as Python's key tuple.
-- **Iteration order.** Python's dicts iterate in insertion order. Where a topic iterates one, keep an
-  array in insertion order; never iterate anything hash-ordered.
-- **Floats.** Use fmath for `exp`, `log`, `sin`, `cos`, `tanh`, `sigmoid`, never `<math.h>`'s. Write sums
-  and products in the same order as Python (`a + b * c` is fine; `-ffp-contract=off` stops fusion).
-  `x ** 2` is `x * x`. Integers convert to double exactly as in Python (`(double)n`, or an `int` operand in
-  a `double` expression). Topics do not format reals into captions; if one must, `%.2f` matches Python's
-  `f"{x:.2f}"`, but Python's `str(x)` of a real has no printf equivalent.
-- **Strings.** `strlen` counts bytes; Python's `len` counts characters. Inputs and labels are ASCII except
-  for a few symbols such as `∞`, `→` and `·`, which are several bytes in C: never index a string that
-  holds one. Compare strings with `strcmp` (byte order is Python's code-point order for UTF-8). A Python
+- **`-0.0`.** Which of two equal plain numbers a `min` returns does not matter, except for `-0.0` and
+  `0.0`: `fmin` and `fmax` may return either, which matters only if the sign reaches a trace.
+- **Floats.** Use fmath for `exp`, `log`, `sin`, `cos`, `tanh`, `sigmoid`, never `<math.h>`'s. Write
+  sums and products in the same order as Python (`a + b * c` is fine; `-ffp-contract=off` stops fusion).
+  `x ** 2` is `x * x`. Integers convert to double exactly as in Python (`(double)n`, or an `int` operand
+  in a `double` expression). Topics do not format reals into captions; if one must, `%.2f` matches
+  Python's `f"{x:.2f}"`, but Python's `str(x)` of a real has no printf equivalent.
+
+### Strings
+
+- `strlen` counts bytes; Python's `len` counts characters. Inputs and labels are ASCII except for a
+  few symbols such as `∞`, `→` and `·`, which are several bytes in C: never index a string that holds
+  one. Compare strings with `strcmp` (byte order is Python's code-point order for UTF-8). A Python
   `str(True)` is `"True"`.
-- **Pointers into a growable array** are invalidated by the next push to that array (its storage moves).
-  Copy an element by value (`const Items items = table->states.items[k];`) before pushing to the same
-  array, and copy a list before changing it while walking it (`av_ints_copy`).
-- **Names.** Do not name a static function after a C or POSIX library function: `remove` is declared by
-  `<stdio.h>`, and `link`, `unlink`, `index` and `time` collide on some systems. The exemplars use
-  `remove_key`, `link_objects`, `unlink_objects`.
-- **Unused values.** `av_pop(&v);` on its own is an unused value, an error under `-Werror`; write
-  `v.len--`. A traced call whose result Python ignores (`av_array_get(a, i);`) is fine: functions may be
-  called for their effect.
-- **Optional values.** `None` is `NULL` for strings and `av_null()` for event values. An empty list is
-  still a list (`[]`), even from a `NULL` pointer with count 0; use `av_null()` where Python writes `None`.
-- **Errors.** Where Python raises for a bad input, call `av_fail` with the same message. Library calls
-  check indexes and fail with a message rather than read out of bounds.
+- `std::string::find(ch)` becomes a loop bounded by the length, not `strchr`: `strchr(s, '\0')` finds
+  the terminator where `find` returns `npos`.
+- `s.compare(pos, len, t) == 0`, with `len` the length of `t`, is `strncmp(s + pos, t, strlen(t)) == 0`.
+- Splitting: `std::istringstream >> word` splits on any whitespace and skips runs of it; a loop on
+  `find(' ')` splits on single spaces and yields empty words. Copy whichever the C++ uses.
+- Zero padding, `std::string(width - digits.size(), '0') + digits`, is `av_format("%0*lld", width, n)`
+  (`width` an `int`).
+
+### Names
+
+- Static functions share one namespace with the C library headers that `topic.h` includes
+  (`<stdio.h>`, `<stdlib.h>`, `<string.h>`, `<math.h>`): a helper called `remove`, `free`, `floor`,
+  `round`, `exp`, `log`, `abs`, `div` or `rand` does not compile. POSIX and other systems' headers add
+  more (`index`, `link`, `unlink`, `select`, `send`, `bind`, `read`, `time`, `clock`, `error`), so avoid
+  those too.
+- C has no methods or overloading: C++ methods of different classes with the same name (`insert`,
+  `remove`, `find`, `clear`, `move`, `apply`) collide once they are static functions in one file. Name
+  helpers for what they do (`remove_key`, `link_trees`, `select_kth`, `send_flow`, `is_free`).
+
+### Compiler warnings under -Werror
+
+- A static function that is never called is an error (`-Wunused-function`): leave out C++ methods the
+  topic never calls.
+- `av_pop(&v);` on its own is an unused value; write `v.len--`. A traced call whose result Python
+  ignores (`av_array_get(a, i);`) is fine: functions may be called for their effect.
+- `av_push(&v, x)` where `x` reads `v`'s length (`av_push(&v, av_format("m%d", v.len + 1))`,
+  `av_push(&path, parent[av_last(&path)])`) is `-Werror=sequence-point`: the macro increments `len` in
+  the same expression. Read the value into a local first.
+- A `const int` is not a constant expression in C: it cannot size a file-scope array or be a `case`
+  label, and an unused `static const` at file scope is an error. Write integer constants as
+  `enum { BASE = 256 };`.
+- Passing a `double m[N][M]` to a parameter declared `const double m[N][M]` is an error under
+  `-Wpedantic` in C11 (pointers to arrays with different qualifiers). Wrap the 2-D array in a struct
+  or drop the `const`.
