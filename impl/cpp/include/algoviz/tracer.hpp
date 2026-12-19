@@ -6,6 +6,7 @@
 // is done to them. Tracer::none() records nothing.
 #pragma once
 
+#include <algorithm>
 #include <initializer_list>
 #include <map>
 #include <memory>
@@ -40,6 +41,19 @@ class TracedStack;
 class TracedSymbolStack;
 class TracedPriorityQueue;
 class TracedList;
+class TracedSymbolQueue;
+class TracedSymbolList;
+class TracedSymbolPriorityQueue;
+
+// Options for a chart (Tracer::plot): a logarithmic vertical axis, a fixed vertical range in
+// place of one fitted to the data, and series drawn as step functions. With designated
+// initializers: t.plot("cost", {"total"}, "step", "cost", {.log_y = true, .steps = {"total"}}).
+struct PlotOptions {
+  bool log_y = false;
+  std::optional<double> y_min = std::nullopt;
+  std::optional<double> y_max = std::nullopt;
+  std::vector<std::string> steps = {};
+};
 
 class Tracer {
  public:
@@ -79,7 +93,15 @@ class Tracer {
                            Where at = Where::current());
   inline TracedArray array(std::string id, std::vector<int> values, std::string_view layout = "bars",
                            Where at = Where::current());
+  // An array whose elements carry short names, drawn under the bars in place of the index.
+  inline TracedArray labelled_array(std::string id, std::vector<int> values, const std::vector<std::string>& labels,
+                                    Where at = Where::current());
   inline TracedGraph graph(std::string id, const Json& spec, Where at = Where::current());
+  // layout "layers" (left to right) or "layers-down" (top to bottom) draws a directed acyclic graph in layers.
+  inline TracedGraph graph(std::string id, const Json& spec, std::string_view layout, Where at = Where::current());
+  // A graph with no nodes yet, to be grown with add_node and add_edge.
+  inline TracedGraph empty_graph(std::string id, bool directed, Where at = Where::current());
+  inline TracedGraph empty_graph(std::string id, bool directed, std::string_view layout, Where at = Where::current());
   // A grid from the standard input shape: a map ("cells") or a table ("values").
   inline TracedGrid grid(std::string id, const Json& spec, Where at = Where::current());
   // An empty table with one row and one column per label.
@@ -102,6 +124,8 @@ class Tracer {
   inline TracedPlot plot(std::string id, const std::vector<std::string>& series,
                          std::optional<std::string> x_label = std::nullopt,
                          std::optional<std::string> y_label = std::nullopt, Where at = Where::current());
+  inline TracedPlot plot(std::string id, const std::vector<std::string>& series, std::optional<std::string> x_label,
+                         std::optional<std::string> y_label, const PlotOptions& options, Where at = Where::current());
   // A picture of a layered neural network. `layers` gives the number of neurons in each layer.
   inline TracedNet net(std::string id, const std::vector<int>& layers, const std::vector<std::string>& inputs = {},
                        const std::vector<std::string>& outputs = {}, Where at = Where::current());
@@ -112,6 +136,11 @@ class Tracer {
   inline TracedPriorityQueue priority_queue(std::string id, std::optional<std::string> of = std::nullopt,
                                             Where at = Where::current());
   inline TracedList list(std::string id, std::optional<std::string> of = std::nullopt, Where at = Where::current());
+  // Sequences of short strings, such as process names or words.
+  inline TracedSymbolQueue symbol_queue(std::string id, Where at = Where::current());
+  inline TracedSymbolList symbol_list(std::string id, Where at = Where::current());
+  // Ties go to the string that comes first by character code.
+  inline TracedSymbolPriorityQueue symbol_priority_queue(std::string id, Where at = Where::current());
 
   void header(std::string_view topic, std::string_view input) {
     if (!out_) return;
@@ -124,6 +153,16 @@ class Tracer {
     Json::Object event;
     event.emplace_back("op", op);
     for (const auto& [key, value] : fields) event.emplace_back(std::string(key), value);
+    event.emplace_back("line", static_cast<int>(at.line()));
+    *out_ << Json(std::move(event)).dump() << '\n';
+  }
+
+  // As emit, for events whose optional fields are decided at run time.
+  void emit_fields(std::string_view op, Json::Object fields, const Where& at) {
+    if (!out_ || paused_) return;
+    Json::Object event;
+    event.emplace_back("op", op);
+    for (auto& field : fields) event.push_back(std::move(field));
     event.emplace_back("line", static_cast<int>(at.line()));
     *out_ << Json(std::move(event)).dump() << '\n';
   }
@@ -143,6 +182,13 @@ class TracedArray {
     } else {
       t_->emit("array.new", {{"id", id_}, {"values", Json(a_)}, {"layout", std::string(layout)}}, at);
     }
+  }
+
+  // An array whose elements carry labels (see Tracer::labelled_array).
+  TracedArray(Tracer& t, std::string id, std::vector<int> values, const std::vector<std::string>& labels, const Where& at)
+      : t_(&t), id_(std::move(id)), a_(std::move(values)) {
+    if (labels.size() != a_.size()) throw std::invalid_argument("an array needs exactly one label per element");
+    t_->emit("array.new", {{"id", id_}, {"values", Json(a_)}, {"labels", Json(labels)}}, at);
   }
 
   int size() const { return static_cast<int>(a_.size()); }
@@ -209,7 +255,8 @@ struct Edge {
 // A graph with nodes numbered from 0, built from the standard graph input shape.
 class TracedGraph {
  public:
-  TracedGraph(Tracer& t, std::string id, const Json& spec, const Where& at) : t_(&t), id_(std::move(id)) {
+  TracedGraph(Tracer& t, std::string id, const Json& spec, const std::optional<std::string>& layout, const Where& at)
+      : t_(&t), id_(std::move(id)) {
     directed_ = spec.contains("directed") && spec["directed"].as_bool();
     Json::Array nodes;
     for (const Json& node : spec["nodes"].as_array()) {
@@ -232,8 +279,9 @@ class TracedGraph {
       }
       edges.push_back(Json(Json::Array{u, v, w}));
     }
-    t_->emit("graph.new", {{"id", id_}, {"directed", directed_}, {"nodes", Json(std::move(nodes))},
-                           {"edges", Json(std::move(edges))}}, at);
+    Json::Object fields{{"id", id_}, {"directed", directed_}, {"nodes", Json(std::move(nodes))}, {"edges", Json(std::move(edges))}};
+    if (layout) fields.emplace_back("layout", *layout);
+    t_->emit_fields("graph.new", std::move(fields), at);
   }
 
   int size() const { return static_cast<int>(labels_.size()); }
@@ -329,6 +377,42 @@ class TracedGraph {
     t_->emit("graph.label", {{"id", id_}, {"u", u}, {"v", v}, {"text", nullptr}}, at);
   }
 
+  // Add a node and return its number.
+  int add_node(std::string_view label, Where at = Where::current()) { return grow(label, Json(), Json(), at); }
+  // Add a node with layout hints x and y in 0..1.
+  int add_node(std::string_view label, double x, double y, Where at = Where::current()) {
+    return grow(label, Json(x), Json(y), at);
+  }
+
+  // Add edge u-v. It comes after every existing edge in edges() and in the neighbour lists.
+  void add_edge(int u, int v, double weight = 1, Where at = Where::current()) {
+    edges_.push_back({u, v, weight});
+    adj_[static_cast<std::size_t>(u)].push_back(v);
+    weight_[{u, v}] = weight;
+    if (!directed_) {
+      adj_[static_cast<std::size_t>(v)].push_back(u);
+      weight_[{v, u}] = weight;
+    }
+    t_->emit("graph.add_edge", {{"id", id_}, {"u", u}, {"v", v}, {"weight", weight}}, at);
+  }
+
+  // Remove edge u-v (the first one, if there are several).
+  void remove_edge(int u, int v, Where at = Where::current()) {
+    auto same = [&](const Edge& e) { return (e.u == u && e.v == v) || (!directed_ && e.u == v && e.v == u); };
+    auto found = std::find_if(edges_.begin(), edges_.end(), same);
+    if (found == edges_.end()) throw std::invalid_argument("there is no such edge");
+    const int a = found->u;
+    const int b = found->v;
+    edges_.erase(found);
+    unlink(a, b);
+    if (!directed_) unlink(b, a);
+    if (std::none_of(edges_.begin(), edges_.end(), same)) {
+      weight_.erase({u, v});
+      if (!directed_) weight_.erase({v, u});
+    }
+    t_->emit("graph.remove_edge", {{"id", id_}, {"u", u}, {"v", v}}, at);
+  }
+
  private:
   Tracer* t_;
   std::string id_;
@@ -337,6 +421,19 @@ class TracedGraph {
   std::vector<std::vector<int>> adj_;
   std::map<std::pair<int, int>, double> weight_;
   std::vector<Edge> edges_;
+
+  int grow(std::string_view label, Json x, Json y, const Where& at) {
+    labels_.emplace_back(label);
+    adj_.emplace_back();
+    const int node = static_cast<int>(labels_.size()) - 1;
+    t_->emit("graph.add_node", {{"id", id_}, {"node", node}, {"label", label}, {"x", std::move(x)}, {"y", std::move(y)}}, at);
+    return node;
+  }
+
+  void unlink(int from, int to) {
+    std::vector<int>& list = adj_[static_cast<std::size_t>(from)];
+    list.erase(std::find(list.begin(), list.end(), to));
+  }
 };
 
 // A rectangle of integer cells, used as a map with walls or as a table.
@@ -566,6 +663,26 @@ class TracedPlane {
              {{"id", id_}, {"cols", cols}, {"rows", rows}, {"values", Json(std::move(values))}, {"relief", relief}}, at);
   }
 
+  // As set_field, with colours (and heights) on the fixed scale lo..hi, so they mean the same in
+  // every field drawn, instead of being fitted to each field's own smallest and largest values.
+  template <class F>
+  void set_field(int cols, int rows, F&& f, bool relief, double lo, double hi, Where at = Where::current()) {
+    Json::Array values;
+    values.reserve(static_cast<std::size_t>(cols) * static_cast<std::size_t>(rows));
+    for (int r = 0; r < rows; r++) {
+      const double y = y_min_ + (y_max_ - y_min_) * r / (rows - 1);
+      for (int c = 0; c < cols; c++) {
+        const double x = x_min_ + (x_max_ - x_min_) * c / (cols - 1);
+        const double value = f(x, y);
+        values.emplace_back(value);
+      }
+    }
+    t_->emit("plane.field",
+             {{"id", id_}, {"cols", cols}, {"rows", rows}, {"values", Json(std::move(values))}, {"relief", relief},
+              {"lo", lo}, {"hi", hi}},
+             at);
+  }
+
   // Add a point and return its number.
   int add(double x, double y, Where at = Where::current()) { return add(x, y, std::nullopt, "dot", at); }
   // Add a point with a label (or std::nullopt) and a shape: "dot" or "diamond".
@@ -620,6 +737,21 @@ class TracedPlane {
     t_->emit("plane.path",
              {{"id", id_}, {"name", name}, {"points", Json(std::move(positions))}, {"closed", closed},
               {"state", detail::optional_id(state)}},
+             at);
+  }
+
+  // As path; with fill true the region the path encloses is shaded in its colour, and the path is closed.
+  void path(std::string_view name, const std::vector<std::pair<double, double>>& points, bool closed,
+            const std::optional<std::string>& state, bool fill, Where at = Where::current()) {
+    if (!fill) {
+      path(name, points, closed, state, at);
+      return;
+    }
+    Json::Array positions;
+    for (const auto& [x, y] : points) positions.emplace_back(Json::Array{Json(x), Json(y)});
+    t_->emit("plane.path",
+             {{"id", id_}, {"name", name}, {"points", Json(std::move(positions))}, {"closed", true},
+              {"state", detail::optional_id(state)}, {"fill", true}},
              at);
   }
 
@@ -759,8 +891,48 @@ class TracedPlot {
              at);
   }
 
+  TracedPlot(Tracer& t, std::string id, const std::vector<std::string>& series, const std::optional<std::string>& x_label,
+             const std::optional<std::string>& y_label, const PlotOptions& options, const Where& at)
+      : t_(&t), id_(std::move(id)) {
+    Json::Object fields{{"id", id_}, {"series", Json(series)}, {"x_label", detail::optional_id(x_label)},
+                        {"y_label", detail::optional_id(y_label)}};
+    if (options.log_y) fields.emplace_back("y_scale", "log");
+    if (options.y_min.has_value() != options.y_max.has_value()) {
+      throw std::invalid_argument("a fixed vertical range needs both y_min and y_max");
+    }
+    if (options.y_min) {
+      fields.emplace_back("y_min", *options.y_min);
+      fields.emplace_back("y_max", *options.y_max);
+    }
+    if (!options.steps.empty()) {
+      Json::Array styles;
+      for (const std::string& step : options.steps) {
+        if (std::find(series.begin(), series.end(), step) == series.end()) {
+          throw std::invalid_argument("no series named " + step);
+        }
+      }
+      for (const std::string& name : series) {
+        const bool step = std::find(options.steps.begin(), options.steps.end(), name) != options.steps.end();
+        styles.emplace_back(step ? "step" : "line");
+      }
+      fields.emplace_back("styles", Json(std::move(styles)));
+    }
+    t_->emit_fields("plot.new", std::move(fields), at);
+  }
+
   void add(std::string_view series, double x, double y, Where at = Where::current()) {
     t_->emit("plot.add", {{"id", id_}, {"series", series}, {"x", x}, {"y", y}}, at);
+  }
+
+  // Draw a named horizontal line at height y, such as a threshold or a target, replacing any
+  // earlier one of that name.
+  void reference(std::string_view name, double y, Where at = Where::current()) {
+    t_->emit("plot.reference", {{"id", id_}, {"name", name}, {"y", y}}, at);
+  }
+
+  // Remove the named horizontal line.
+  void clear_reference(std::string_view name, Where at = Where::current()) {
+    t_->emit("plot.reference", {{"id", id_}, {"name", name}, {"y", nullptr}}, at);
   }
 
  private:
@@ -953,6 +1125,91 @@ class TracedPriorityQueue {
   Tracer* t_;
   std::string id_;
   std::vector<std::pair<double, int>> items_;  // sorted by (priority, value), stable
+};
+
+// A first-in, first-out queue of short strings, such as process names.
+class TracedSymbolQueue {
+ public:
+  TracedSymbolQueue(Tracer& t, std::string id, const Where& at) : t_(&t), id_(std::move(id)) {
+    t_->emit("seq.new", {{"id", id_}, {"kind", "queue"}, {"of", nullptr}}, at);
+  }
+
+  int size() const { return static_cast<int>(items_.size() - head_); }
+  bool empty() const { return size() == 0; }
+  const std::string& front() const { return items_[head_]; }
+
+  void push(std::string_view value, Where at = Where::current()) {
+    items_.emplace_back(value);
+    t_->emit("seq.push_back", {{"id", id_}, {"value", value}}, at);
+  }
+
+  std::string pop(Where at = Where::current()) {
+    std::string value = items_[head_++];
+    t_->emit("seq.pop_front", {{"id", id_}}, at);
+    return value;
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::vector<std::string> items_;
+  std::size_t head_ = 0;
+};
+
+// A growing list of short strings.
+class TracedSymbolList {
+ public:
+  TracedSymbolList(Tracer& t, std::string id, const Where& at) : t_(&t), id_(std::move(id)) {
+    t_->emit("seq.new", {{"id", id_}, {"kind", "list"}, {"of", nullptr}}, at);
+  }
+
+  int size() const { return static_cast<int>(items_.size()); }
+  bool empty() const { return items_.empty(); }
+  const std::string& get(int i) const { return items_[static_cast<std::size_t>(i)]; }
+  const std::vector<std::string>& to_vector() const { return items_; }
+
+  void append(std::string_view value, Where at = Where::current()) {
+    items_.emplace_back(value);
+    t_->emit("seq.push_back", {{"id", id_}, {"value", value}}, at);
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::vector<std::string> items_;
+};
+
+// A priority queue of short strings. Ties go to the string that comes first by character code,
+// then to the earlier push, in every language.
+class TracedSymbolPriorityQueue {
+ public:
+  TracedSymbolPriorityQueue(Tracer& t, std::string id, const Where& at) : t_(&t), id_(std::move(id)) {
+    t_->emit("seq.new", {{"id", id_}, {"kind", "priority"}, {"of", nullptr}}, at);
+  }
+
+  int size() const { return static_cast<int>(items_.size()); }
+  bool empty() const { return items_.empty(); }
+  double min_priority() const { return items_.front().first; }
+
+  void push(std::string_view value, double priority, Where at = Where::current()) {
+    const std::pair<double, std::string> item{priority, std::string(value)};
+    std::size_t i = 0;
+    while (i < items_.size() && items_[i] <= item) ++i;
+    items_.insert(items_.begin() + static_cast<std::ptrdiff_t>(i), item);
+    t_->emit("seq.insert", {{"id", id_}, {"i", i}, {"value", value}, {"priority", priority}}, at);
+  }
+
+  std::string pop(Where at = Where::current()) {
+    std::string value = items_.front().second;
+    items_.erase(items_.begin());
+    t_->emit("seq.pop_front", {{"id", id_}}, at);
+    return value;
+  }
+
+ private:
+  Tracer* t_;
+  std::string id_;
+  std::vector<std::pair<double, std::string>> items_;  // sorted by (priority, value), stable
 };
 
 // The storage of a hash table: numbered buckets, each a list of (key, value) entries.
@@ -1204,8 +1461,23 @@ inline TracedArray Tracer::array(std::string id, const Json& values, std::string
 inline TracedArray Tracer::array(std::string id, std::vector<int> values, std::string_view layout, Where at) {
   return TracedArray(*this, std::move(id), std::move(values), layout, at);
 }
+inline TracedArray Tracer::labelled_array(std::string id, std::vector<int> values, const std::vector<std::string>& labels,
+                                           Where at) {
+  return TracedArray(*this, std::move(id), std::move(values), labels, at);
+}
 inline TracedGraph Tracer::graph(std::string id, const Json& spec, Where at) {
-  return TracedGraph(*this, std::move(id), spec, at);
+  return TracedGraph(*this, std::move(id), spec, std::nullopt, at);
+}
+inline TracedGraph Tracer::graph(std::string id, const Json& spec, std::string_view layout, Where at) {
+  return TracedGraph(*this, std::move(id), spec, std::string(layout), at);
+}
+inline TracedGraph Tracer::empty_graph(std::string id, bool directed, Where at) {
+  Json spec(Json::Object{{"directed", directed}, {"nodes", Json(Json::Array{})}, {"edges", Json(Json::Array{})}});
+  return TracedGraph(*this, std::move(id), spec, std::nullopt, at);
+}
+inline TracedGraph Tracer::empty_graph(std::string id, bool directed, std::string_view layout, Where at) {
+  Json spec(Json::Object{{"directed", directed}, {"nodes", Json(Json::Array{})}, {"edges", Json(Json::Array{})}});
+  return TracedGraph(*this, std::move(id), spec, std::string(layout), at);
 }
 inline TracedGrid Tracer::grid(std::string id, const Json& spec, Where at) {
   return TracedGrid(*this, std::move(id), spec, at);
@@ -1238,6 +1510,10 @@ inline TracedPlot Tracer::plot(std::string id, const std::vector<std::string>& s
                                std::optional<std::string> y_label, Where at) {
   return TracedPlot(*this, std::move(id), series, x_label, y_label, at);
 }
+inline TracedPlot Tracer::plot(std::string id, const std::vector<std::string>& series, std::optional<std::string> x_label,
+                               std::optional<std::string> y_label, const PlotOptions& options, Where at) {
+  return TracedPlot(*this, std::move(id), series, x_label, y_label, options, at);
+}
 inline TracedNet Tracer::net(std::string id, const std::vector<int>& layers, const std::vector<std::string>& inputs,
                              const std::vector<std::string>& outputs, Where at) {
   return TracedNet(*this, std::move(id), layers, inputs, outputs, at);
@@ -1256,6 +1532,11 @@ inline TracedPriorityQueue Tracer::priority_queue(std::string id, std::optional<
 }
 inline TracedList Tracer::list(std::string id, std::optional<std::string> of, Where at) {
   return TracedList(*this, std::move(id), of, at);
+}
+inline TracedSymbolQueue Tracer::symbol_queue(std::string id, Where at) { return TracedSymbolQueue(*this, std::move(id), at); }
+inline TracedSymbolList Tracer::symbol_list(std::string id, Where at) { return TracedSymbolList(*this, std::move(id), at); }
+inline TracedSymbolPriorityQueue Tracer::symbol_priority_queue(std::string id, Where at) {
+  return TracedSymbolPriorityQueue(*this, std::move(id), at);
 }
 
 }  // namespace algoviz

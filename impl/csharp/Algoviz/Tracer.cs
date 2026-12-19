@@ -50,7 +50,22 @@ public sealed class Tracer(TextWriter? output)
     public TracedArray Array(string id, IEnumerable<int> values, string layout = "bars", [CallerLineNumber] int line = 0) =>
         new(this, id, values.ToArray(), layout, line);
 
-    public TracedGraph Graph(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
+    /// <summary>An array whose elements carry short names, drawn under the bars in place of the index.</summary>
+    public TracedArray LabelledArray(string id, IEnumerable<int> values, IReadOnlyList<string> labels,
+        [CallerLineNumber] int line = 0) => new(this, id, values.ToArray(), labels, line);
+
+    public TracedGraph Graph(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, null, line);
+
+    /// <summary>A graph drawn in layers: <paramref name="layout"/> "layers" (left to right) or "layers-down" (top to bottom).</summary>
+    public TracedGraph Graph(string id, JsonElement spec, string layout, [CallerLineNumber] int line = 0) =>
+        new(this, id, spec, layout, line);
+
+    /// <summary>A graph with no nodes yet, to be grown with AddNode and AddEdge.</summary>
+    public TracedGraph EmptyGraph(string id, bool directed, string? layout = null, [CallerLineNumber] int line = 0)
+    {
+        using var spec = JsonDocument.Parse(directed ? """{"directed":true,"nodes":[],"edges":[]}""" : """{"directed":false,"nodes":[],"edges":[]}""");
+        return new(this, id, spec.RootElement, layout, line);
+    }
 
     /// <summary>A grid from the standard input shape: a map ("cells") or a table ("values").</summary>
     public TracedGrid Grid(string id, JsonElement spec, [CallerLineNumber] int line = 0) => new(this, id, spec, line);
@@ -79,9 +94,14 @@ public sealed class Tracer(TextWriter? output)
     /// <summary>A string, drawn as a row of character tiles.</summary>
     public TracedText Text(string id, string text, [CallerLineNumber] int line = 0) => new(this, id, text, line);
 
-    /// <summary>A line chart with the named series.</summary>
+    /// <summary>
+    /// A line chart with the named series. <paramref name="logY"/> draws the vertical axis on a logarithmic
+    /// scale, <paramref name="yMin"/> and <paramref name="yMax"/> fix it instead of fitting it to the data,
+    /// and the series named in <paramref name="steps"/> are drawn as step functions.
+    /// </summary>
     public TracedPlot Plot(string id, IEnumerable<string> series, string? xLabel = null, string? yLabel = null,
-        [CallerLineNumber] int line = 0) => new(this, id, series, xLabel, yLabel, line);
+        bool logY = false, double? yMin = null, double? yMax = null, IEnumerable<string>? steps = null,
+        [CallerLineNumber] int line = 0) => new(this, id, series, xLabel, yLabel, logY, yMin, yMax, steps, line);
 
     /// <summary>A picture of a layered neural network. <paramref name="layers"/> gives the number of neurons in each layer.</summary>
     public TracedNet Net(string id, IEnumerable<int> layers, IEnumerable<string>? inputs = null,
@@ -98,6 +118,15 @@ public sealed class Tracer(TextWriter? output)
         new(this, id, of, line);
 
     public TracedList List(string id, string? of = null, [CallerLineNumber] int line = 0) => new(this, id, of, line);
+
+    /// <summary>A queue of short strings, such as process names or words.</summary>
+    public TracedSymbolQueue SymbolQueue(string id, [CallerLineNumber] int line = 0) => new(this, id, line);
+
+    /// <summary>A growing list of short strings.</summary>
+    public TracedSymbolList SymbolList(string id, [CallerLineNumber] int line = 0) => new(this, id, line);
+
+    /// <summary>A priority queue of short strings. Ties go to the string that comes first by character code.</summary>
+    public TracedSymbolPriorityQueue SymbolPriorityQueue(string id, [CallerLineNumber] int line = 0) => new(this, id, line);
 
     public void Header(string topic, string input)
     {
@@ -168,6 +197,13 @@ public sealed class TracedArray
         else _t.Emit("array.new", line, ("id", id), ("values", (int[])values.Clone()), ("layout", layout));
     }
 
+    internal TracedArray(Tracer t, string id, int[] values, IReadOnlyList<string> labels, int line)
+    {
+        (_t, _id, _a) = (t, id, values);
+        if (labels.Count != values.Length) throw new ArgumentException("an array needs exactly one label per element");
+        _t.Emit("array.new", line, ("id", id), ("values", (int[])values.Clone()), ("labels", labels.ToArray()));
+    }
+
     public int Length => _a.Length;
 
     public int Get(int i, [CallerLineNumber] int line = 0)
@@ -227,7 +263,7 @@ public sealed class TracedGraph
     private readonly Dictionary<(int, int), double> _weight = [];
     private readonly List<(int U, int V, double Weight)> _edges = [];
 
-    internal TracedGraph(Tracer t, string id, JsonElement spec, int line)
+    internal TracedGraph(Tracer t, string id, JsonElement spec, string? layout, int line)
     {
         (_t, _id) = (t, id);
         Directed = spec.TryGetProperty("directed", out var directed) && directed.GetBoolean();
@@ -253,7 +289,8 @@ public sealed class TracedGraph
             }
             edges.Add(new object?[] { u, v, w });
         }
-        _t.Emit("graph.new", line, ("id", id), ("directed", Directed), ("nodes", nodes), ("edges", edges));
+        if (layout is null) _t.Emit("graph.new", line, ("id", id), ("directed", Directed), ("nodes", nodes), ("edges", edges));
+        else _t.Emit("graph.new", line, ("id", id), ("directed", Directed), ("nodes", nodes), ("edges", edges), ("layout", layout));
     }
 
     private static object? Optional(JsonElement node, string key) =>
@@ -314,6 +351,48 @@ public sealed class TracedGraph
     /// <summary>Show text such as "3/5" on edge u-v in place of its weight. Null clears it.</summary>
     public void LabelEdge(int u, int v, string? text, [CallerLineNumber] int line = 0) =>
         _t.Emit("graph.label", line, ("id", _id), ("u", u), ("v", v), ("text", text));
+
+    /// <summary>Add a node and return its number. <paramref name="x"/> and <paramref name="y"/> (0..1) are optional layout hints.</summary>
+    public int AddNode(string label, double? x = null, double? y = null, [CallerLineNumber] int line = 0)
+    {
+        _labels.Add(label);
+        _adj.Add([]);
+        int node = _labels.Count - 1;
+        _t.Emit("graph.add_node", line, ("id", _id), ("node", node), ("label", label), ("x", x), ("y", y));
+        return node;
+    }
+
+    /// <summary>Add edge u-v. It comes after every existing edge in Edges and in the neighbour lists.</summary>
+    public void AddEdge(int u, int v, double weight = 1, [CallerLineNumber] int line = 0)
+    {
+        _edges.Add((u, v, weight));
+        _adj[u].Add(v);
+        _weight[(u, v)] = weight;
+        if (!Directed)
+        {
+            _adj[v].Add(u);
+            _weight[(v, u)] = weight;
+        }
+        _t.Emit("graph.add_edge", line, ("id", _id), ("u", u), ("v", v), ("weight", weight));
+    }
+
+    /// <summary>Remove edge u-v (the first one, if there are several).</summary>
+    public void RemoveEdge(int u, int v, [CallerLineNumber] int line = 0)
+    {
+        bool Same((int U, int V, double Weight) e) => (e.U == u && e.V == v) || (!Directed && e.U == v && e.V == u);
+        int k = _edges.FindIndex(Same);
+        if (k < 0) throw new ArgumentException($"there is no edge {u}-{v}");
+        var (a, b, _) = _edges[k];
+        _edges.RemoveAt(k);
+        _adj[a].Remove(b);
+        if (!Directed) _adj[b].Remove(a);
+        if (!_edges.Exists(Same))
+        {
+            _weight.Remove((u, v));
+            if (!Directed) _weight.Remove((v, u));
+        }
+        _t.Emit("graph.remove_edge", line, ("id", _id), ("u", u), ("v", v));
+    }
 }
 
 /// <summary>A rectangle of integer cells, used as a map with walls or as a table.</summary>
@@ -567,10 +646,15 @@ public sealed class TracedPlane
 
     public double YMax { get; }
 
-    /// <summary>Show the function f(x, y) over the plane, sampled on a cols-by-rows lattice.</summary>
+    /// <summary>
+    /// Show the function f(x, y) over the plane, sampled on a cols-by-rows lattice. Given <paramref name="lo"/>
+    /// and <paramref name="hi"/>, colours (and heights) run over that fixed scale, so they mean the same in every
+    /// field drawn, instead of being fitted to each field's own smallest and largest values.
+    /// </summary>
     public void SetField(int cols, int rows, Func<double, double, double> f, bool relief = false,
-        [CallerLineNumber] int line = 0)
+        double? lo = null, double? hi = null, [CallerLineNumber] int line = 0)
     {
+        if (lo.HasValue != hi.HasValue) throw new ArgumentException("a fixed scale needs both lo and hi");
         var values = new double[cols * rows];
         for (int r = 0; r < rows; r++)
         {
@@ -581,7 +665,9 @@ public sealed class TracedPlane
                 values[r * cols + c] = f(x, y);
             }
         }
-        _t.Emit("plane.field", line, ("id", _id), ("cols", cols), ("rows", rows), ("values", values), ("relief", relief));
+        if (lo is null) _t.Emit("plane.field", line, ("id", _id), ("cols", cols), ("rows", rows), ("values", values), ("relief", relief));
+        else _t.Emit("plane.field", line, ("id", _id), ("cols", cols), ("rows", rows), ("values", values), ("relief", relief),
+            ("lo", lo.Value), ("hi", hi!.Value));
     }
 
     /// <summary>Add a point and return its number. The shape is "dot" or "diamond".</summary>
@@ -631,11 +717,17 @@ public sealed class TracedPlane
     public void Pair(int a, int b, [CallerLineNumber] int line = 0) =>
         _t.Emit("plane.pair", line, ("id", _id), ("a", a), ("b", b));
 
-    /// <summary>Draw a named line through the positions, replacing any earlier one of that name.</summary>
+    /// <summary>
+    /// Draw a named line through the positions, replacing any earlier one of that name. With <paramref name="fill"/>
+    /// the region it encloses is shaded in its colour; a filled path is always closed.
+    /// </summary>
     public void Path(string name, IEnumerable<(double X, double Y)> points, bool closed = false, string? state = null,
-        [CallerLineNumber] int line = 0) =>
-        _t.Emit("plane.path", line, ("id", _id), ("name", name),
-            ("points", points.Select(p => new[] { p.X, p.Y }).ToArray()), ("closed", closed), ("state", state));
+        bool fill = false, [CallerLineNumber] int line = 0)
+    {
+        var positions = points.Select(p => new[] { p.X, p.Y }).ToArray();
+        if (fill) _t.Emit("plane.path", line, ("id", _id), ("name", name), ("points", positions), ("closed", true), ("state", state), ("fill", true));
+        else _t.Emit("plane.path", line, ("id", _id), ("name", name), ("points", positions), ("closed", closed), ("state", state));
+    }
 
     /// <summary>Add one more position to the end of a named line.</summary>
     public void Extend(string name, double x, double y, [CallerLineNumber] int line = 0) =>
@@ -800,14 +892,38 @@ public sealed class TracedPlot
     private readonly Tracer _t;
     private readonly string _id;
 
-    internal TracedPlot(Tracer t, string id, IEnumerable<string> series, string? xLabel, string? yLabel, int line)
+    internal TracedPlot(Tracer t, string id, IEnumerable<string> series, string? xLabel, string? yLabel, bool logY,
+        double? yMin, double? yMax, IEnumerable<string>? steps, int line)
     {
         (_t, _id) = (t, id);
-        _t.Emit("plot.new", line, ("id", id), ("series", series.ToArray()), ("x_label", xLabel), ("y_label", yLabel));
+        string[] names = series.ToArray();
+        var fields = new List<(string, object?)> { ("id", id), ("series", names), ("x_label", xLabel), ("y_label", yLabel) };
+        if (logY) fields.Add(("y_scale", "log"));
+        if (yMin.HasValue != yMax.HasValue) throw new ArgumentException("a fixed vertical range needs both yMin and yMax");
+        if (yMin.HasValue)
+        {
+            fields.Add(("y_min", yMin.Value));
+            fields.Add(("y_max", yMax!.Value));
+        }
+        string[] stepped = steps?.ToArray() ?? [];
+        if (stepped.Length > 0)
+        {
+            foreach (string name in stepped)
+                if (!names.Contains(name)) throw new ArgumentException($"no series named {name}");
+            fields.Add(("styles", names.Select(name => stepped.Contains(name) ? "step" : "line").ToArray()));
+        }
+        _t.Emit("plot.new", line, [.. fields]);
     }
 
     public void Add(string series, double x, double y, [CallerLineNumber] int line = 0) =>
         _t.Emit("plot.add", line, ("id", _id), ("series", series), ("x", x), ("y", y));
+
+    /// <summary>
+    /// Draw a named horizontal line at height <paramref name="y"/>, such as a threshold or a target,
+    /// replacing any earlier one of that name. Null removes it.
+    /// </summary>
+    public void Reference(string name, double? y, [CallerLineNumber] int line = 0) =>
+        _t.Emit("plot.reference", line, ("id", _id), ("name", name), ("y", y));
 }
 
 /// <summary>The storage of a hash table: numbered buckets, each a list of (key, value) entries.</summary>
@@ -1160,6 +1276,107 @@ public sealed class TracedStack
     {
         int value = _items.Pop();
         _t.Emit("seq.pop_back", line, ("id", _id));
+        return value;
+    }
+}
+
+/// <summary>A first-in, first-out queue of short strings, such as process names.</summary>
+public sealed class TracedSymbolQueue
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly Queue<string> _items = new();
+
+    internal TracedSymbolQueue(Tracer t, string id, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "queue"), ("of", null));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public string Front => _items.Peek();
+
+    public void Push(string value, [CallerLineNumber] int line = 0)
+    {
+        _items.Enqueue(value);
+        _t.Emit("seq.push_back", line, ("id", _id), ("value", value));
+    }
+
+    public string Pop([CallerLineNumber] int line = 0)
+    {
+        string value = _items.Dequeue();
+        _t.Emit("seq.pop_front", line, ("id", _id));
+        return value;
+    }
+}
+
+/// <summary>A growing list of short strings.</summary>
+public sealed class TracedSymbolList
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly List<string> _items = [];
+
+    internal TracedSymbolList(Tracer t, string id, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "list"), ("of", null));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public string Get(int i) => _items[i];
+
+    public string[] ToArray() => _items.ToArray();
+
+    public void Append(string value, [CallerLineNumber] int line = 0)
+    {
+        _items.Add(value);
+        _t.Emit("seq.push_back", line, ("id", _id), ("value", value));
+    }
+}
+
+/// <summary>
+/// A priority queue of short strings. Ties go to the string that comes first by character code
+/// (ordinal order), then to the earlier push, in every language.
+/// </summary>
+public sealed class TracedSymbolPriorityQueue
+{
+    private readonly Tracer _t;
+    private readonly string _id;
+    private readonly List<(double Priority, string Value)> _items = [];
+
+    internal TracedSymbolPriorityQueue(Tracer t, string id, int line)
+    {
+        (_t, _id) = (t, id);
+        _t.Emit("seq.new", line, ("id", id), ("kind", "priority"), ("of", null));
+    }
+
+    public int Count => _items.Count;
+
+    public bool IsEmpty => _items.Count == 0;
+
+    public double MinPriority => _items[0].Priority;
+
+    public void Push(string value, double priority, [CallerLineNumber] int line = 0)
+    {
+        int i = 0;
+        while (i < _items.Count && (_items[i].Priority < priority
+            || (_items[i].Priority == priority && string.CompareOrdinal(_items[i].Value, value) <= 0))) i++;
+        _items.Insert(i, (priority, value));
+        _t.Emit("seq.insert", line, ("id", _id), ("i", i), ("value", value), ("priority", priority));
+    }
+
+    public string Pop([CallerLineNumber] int line = 0)
+    {
+        string value = _items[0].Value;
+        _items.RemoveAt(0);
+        _t.Emit("seq.pop_front", line, ("id", _id));
         return value;
     }
 }

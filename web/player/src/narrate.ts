@@ -3,14 +3,31 @@
 import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State, type Structure } from './model';
 import { findNode, nodeText, type NodesState } from './nodes';
 import { layerName, type NetState } from './net';
-import { findPoint, formatNumber, type PlaneState } from './plane';
+import { findPoint, formatNumber, type PlaneState, type PlotState } from './plane';
 import type { PegsState } from './pegs';
 import { quote, type TextState } from './text';
 import { STATE_NAMES } from './theme';
 import type { TraceEvent } from './trace';
 
+/** An element by its index, and by its name too where the array's elements have names. */
+function slot(a: ArrayState, i: number): string {
+  const label = a.items[i]?.label;
+  return label === undefined || label === '' ? `${a.id}[${i}]` : `${a.id}[${i}] (${label})`;
+}
+
 function cell(a: ArrayState, i: number): string {
-  return `${a.id}[${i}] = ${a.items[i]?.value}`;
+  return `${slot(a, i)} = ${a.items[i]?.value}`;
+}
+
+/** A few names in a sentence: "a, b and c", or "a to z" for a long run. */
+function namesList(names: string[]): string {
+  if (names.length > 8) return `${names[0]} to ${names[names.length - 1]}`;
+  if (names.length < 2) return names.join('');
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+function arrow(g: GraphState): string {
+  return g.directed ? '→' : '–';
 }
 
 /** What a value in a queue or stack refers to: a node label, a grid cell, or the value itself. */
@@ -161,11 +178,14 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     }
 
     case 'array.new':
+      if (Array.isArray(e.labels) && e.labels.length > 0) {
+        return `Start with ${e.values.length} value${e.values.length === 1 ? '' : 's'}, for ${namesList(e.labels.map(String))}`;
+      }
       return `Start with ${e.values.length} value${e.values.length === 1 ? '' : 's'}`;
     case 'array.get':
       return `Read ${cell(s as ArrayState, e.i)}`;
     case 'array.set':
-      return `Write ${e.value} into ${e.id}[${e.i}]`;
+      return `Write ${e.value} into ${slot(s as ArrayState, e.i)}`;
     case 'array.compare': {
       const a = s as ArrayState;
       const [x, y] = [a.items[e.i].value, a.items[e.j].value];
@@ -247,8 +267,22 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'text.pointer':
       return e.i < 0 ? `Drop pointer ${e.name}` : `Move ${e.name} to position ${e.i}`;
 
-    case 'graph.new':
-      return `Start with a graph of ${e.nodes.length} nodes and ${e.edges.length} edges`;
+    case 'graph.new': {
+      const layered = typeof e.layout === 'string' && e.layout.startsWith('layers') ? ', drawn in layers' : '';
+      if (e.nodes.length === 0) return `Start with an empty graph${layered}`;
+      return `Start with a graph of ${e.nodes.length} nodes and ${e.edges.length} edges${layered}`;
+    }
+    case 'graph.add_node':
+      return `Add node ${e.label}`;
+    case 'graph.add_edge': {
+      const g = s as GraphState;
+      const weight = e.weight !== undefined && e.weight !== 1 ? ` with weight ${formatNumber(e.weight)}` : '';
+      return `Add edge ${g.nodes[e.u]?.label} ${arrow(g)} ${g.nodes[e.v]?.label}${weight}`;
+    }
+    case 'graph.remove_edge': {
+      const g = s as GraphState;
+      return `Remove edge ${g.nodes[e.u]?.label} ${arrow(g)} ${g.nodes[e.v]?.label}`;
+    }
     case 'graph.inspect': {
       const g = s as GraphState;
       const arrow = g.directed ? '→' : '–';
@@ -392,8 +426,12 @@ export function describe(e: TraceEvent, before: State, after: State): string {
 
     case 'plane.new':
       return 'Start with an empty plane';
-    case 'plane.field':
-      return e.relief ? 'Draw the landscape: the height of the ground is the value at each position' : 'Colour the plane by the value at each position';
+    case 'plane.field': {
+      const scale = typeof e.lo === 'number' && typeof e.hi === 'number' ? `, on a fixed scale from ${formatNumber(e.lo)} to ${formatNumber(e.hi)}` : '';
+      return e.relief
+        ? `Draw the landscape: the height of the ground is the value at each position${scale}`
+        : `Colour the plane by the value at each position${scale}`;
+    }
     case 'plane.add':
       return `Add ${pointName(s as PlaneState, e.point)} at ${position(e.x, e.y)}`;
     case 'plane.move':
@@ -416,7 +454,8 @@ export function describe(e: TraceEvent, before: State, after: State): string {
     case 'plane.pair':
       return `Look at ${pointName(s as PlaneState, e.a)} and ${pointName(s as PlaneState, e.b)} together`;
     case 'plane.path':
-      return e.points.length === 0 ? `Remove ${pathName(e.name)}` : `Draw ${pathName(e.name)}`;
+      if (e.points.length === 0) return `Remove ${pathName(e.name)}`;
+      return e.fill ? `Shade ${pathName(e.name)}` : `Draw ${pathName(e.name)}`;
     case 'plane.extend':
       return `Extend ${pathName(e.name)} to ${position(e.x, e.y)}`;
 
@@ -445,7 +484,12 @@ export function describe(e: TraceEvent, before: State, after: State): string {
       return 'Clear the network for the next example';
 
     case 'plot.new':
-      return `Start a chart of ${(e.series as string[]).join(' and ')}`;
+      return `Start a chart of ${(e.series as string[]).join(' and ')}${e.y_scale === 'log' ? ', on a logarithmic scale' : ''}`;
+    case 'plot.reference': {
+      const had = (sBefore as PlotState | undefined)?.references?.[e.name] !== undefined;
+      if (typeof e.y !== 'number') return `Remove the ${e.name} line`;
+      return `${had ? 'Move' : 'Draw'} the ${e.name} line ${had ? 'to' : 'at'} ${formatNumber(e.y)}`;
+    }
     case 'plot.add':
       return `Chart: ${e.series} is ${formatNumber(e.y)}`;
 

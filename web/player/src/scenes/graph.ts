@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
+import { GRAPH_HEIGHT, GRAPH_WIDTH, layeredLayout } from '../layers';
 import { findEdge, type GraphState, type Structure } from '../model';
 import { formatNumber } from '../plane';
 import { damp, dampColor, type SceneView } from '../stage';
@@ -10,8 +11,6 @@ import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
 import { label, removeLabel, setText } from './labels';
 
-const WIDTH = 19;
-const HEIGHT = 10;
 const RADIUS = 0.62;
 /** The radius of the ring drawn for an edge from a node to itself. */
 const LOOP = 0.4;
@@ -27,6 +26,8 @@ interface NodeVisual {
   pop: number;
   scale: number;
   targetScale: number;
+  /** Whether the node exists at the step shown: a graph that grows has nodes still to come. */
+  present: boolean;
 }
 
 interface EdgeVisual {
@@ -40,12 +41,19 @@ interface EdgeVisual {
   color: THREE.Color;
   thickness: number;
   targetThickness: number;
+  /** How much of the edge is drawn: it grows from its start when added and shrinks back when removed. */
+  presence: number;
+  targetPresence: number;
 }
 
-/** Positions for graphs whose input gives none: a few rounds of spring layout from a circle. */
-function layout(g: GraphState): THREE.Vector2[] {
+/**
+ * Positions for graphs whose input gives none: a few rounds of spring layout from a circle.
+ * `pinned` nodes keep the positions given for them and only push the others away.
+ */
+function layout(g: GraphState, pinned: (THREE.Vector2 | null)[] = []): THREE.Vector2[] {
   const n = g.nodes.length;
   const points = g.nodes.map((_, k) => {
+    if (pinned[k]) return pinned[k]!.clone();
     const angle = (2 * Math.PI * k) / Math.max(1, n) - Math.PI / 2;
     return new THREE.Vector2(0.5 + 0.38 * Math.cos(angle), 0.5 + 0.38 * Math.sin(angle));
   });
@@ -71,6 +79,7 @@ function layout(g: GraphState): THREE.Vector2[] {
       moves[e.v].add(push);
     }
     points.forEach((p, k) => {
+      if (pinned[k]) return;
       const m = moves[k];
       const length = Math.max(0.0001, m.length());
       p.addScaledVector(m, Math.min(length, heat) / length);
@@ -99,11 +108,27 @@ export class GraphView implements SceneView {
 
   /** Room above the graph for its name, when the stage shows other graphs. */
   private readonly top: number;
+  /** The world units positions 0..1 are drawn across. */
+  private readonly width: number = GRAPH_WIDTH;
+  private readonly height: number = GRAPH_HEIGHT;
 
   /** `final` is the graph at the end of the trace; its shape fixes the layout. `titled` names it above. */
   constructor(final: GraphState, options: { titled?: boolean } = {}) {
     const given = final.nodes.every((node) => node.x !== null && node.y !== null);
-    const points = given ? final.nodes.map((node) => new THREE.Vector2(node.x!, node.y!)) : layout(final);
+    // A graph that grows is laid out once, as it ends up, so nothing moves while nodes arrive;
+    // nodes the trace places keep their places.
+    const hints = final.nodes.map((node) => (node.x !== null && node.y !== null ? new THREE.Vector2(node.x, node.y) : null));
+    let points: THREE.Vector2[];
+    if (given) points = hints.map((point) => point!);
+    else if (final.layout) {
+      // A graph with many layers, or wide ones, is given a larger box, so its nodes never crowd.
+      const layered = layeredLayout(final.nodes.length, final.edges.map((edge) => [edge.u, edge.v]), final.layout, hints);
+      points = layered.points.map((point) => new THREE.Vector2(point.x, point.y));
+      this.width = layered.width;
+      this.height = layered.height;
+    } else points = layout(final, final.grown ? hints : []);
+    const WIDTH = this.width;
+    const HEIGHT = this.height;
     this.top = options.titled ? 0.9 : 0;
     if (options.titled) {
       const title = label('ap-title', final.id);
@@ -124,7 +149,7 @@ export class GraphView implements SceneView {
       this.group.add(disc, ring, name, badge);
       this.nodes.push({
         position, disc, ring, name, badge,
-        fill: new THREE.Color(), stroke: new THREE.Color(), pop: 0, scale: 1, targetScale: 1,
+        fill: new THREE.Color(), stroke: new THREE.Color(), pop: 0, scale: 1, targetScale: 1, present: true,
       });
     });
 
@@ -165,7 +190,7 @@ export class GraphView implements SceneView {
       this.group.add(line);
       this.edges.push({
         line, loop: false, arrow, weight, from, to,
-        color: new THREE.Color(), thickness: 0.07, targetThickness: 0.07,
+        color: new THREE.Color(), thickness: 0.07, targetThickness: 0.07, presence: 1, targetPresence: 1,
       });
     });
 
@@ -175,7 +200,7 @@ export class GraphView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: WIDTH + 2.6, height: HEIGHT + 2.6 + this.top };
+    return { width: this.width + 2.6, height: this.height + 2.6 + this.top };
   }
 
   /** A ring that leaves node `at` on the side away from `middle` and comes back to it. */
@@ -210,7 +235,7 @@ export class GraphView implements SceneView {
     this.group.add(text);
     return {
       line, loop: true, arrow, weight: text, from: enter.clone(), to: enter,
-      color: new THREE.Color(), thickness: 0.07, targetThickness: 0.07,
+      color: new THREE.Color(), thickness: 0.07, targetThickness: 0.07, presence: 1, targetPresence: 1,
     };
   }
 
@@ -228,6 +253,15 @@ export class GraphView implements SceneView {
     const theme = this.theme;
     const boost = theme.bloom > 0 ? 1.35 : 1;
 
+    // Nodes the graph does not have yet are hidden until they are added.
+    this.nodes.forEach((visual, k) => {
+      const present = k < g.nodes.length;
+      if (present && !visual.present && fresh && Number.isFinite(this.rate)) visual.pop = 1;
+      visual.present = present;
+      if (!present) visual.targetScale = 0;
+      visual.name.element.classList.toggle('ap-absent', !present);
+      if (!present) visual.badge.element.classList.add('ap-hidden');
+    });
     g.nodes.forEach((node, k) => {
       const visual = this.nodes[k];
       if (!visual) return;
@@ -248,9 +282,14 @@ export class GraphView implements SceneView {
 
     const inspected = mine?.op === 'graph.inspect' ? findEdge(g, mine.u, mine.v) : -1;
     const changed = mine?.op === 'graph.weight' || mine?.op === 'graph.label' ? findEdge(g, mine.u, mine.v) : -1;
+    this.edges.forEach((visual, k) => {
+      const edge = g.edges[k];
+      visual.targetPresence = edge && !edge.removed ? 1 : 0;
+      if (!edge || edge.removed) visual.weight.element.classList.add('ap-hidden');
+    });
     g.edges.forEach((edge, k) => {
       const visual = this.edges[k];
-      if (!visual) return;
+      if (!visual || edge.removed) return;
       const text = edge.text ?? (g.weighted ? formatNumber(edge.weight) : '');
       setText(visual.weight, text);
       visual.weight.element.classList.toggle('ap-hidden', text === '');
@@ -276,7 +315,13 @@ export class GraphView implements SceneView {
     }
   }
 
+  /** The animation rate of the last frame: Infinity while the player jumps rather than plays. */
+  private rate = Infinity;
+  private readonly tip = new THREE.Vector3();
+  private readonly heading = new THREE.Vector3();
+
   update(dt: number, rate: number): void {
+    this.rate = rate;
     const lambda = 9 * rate;
     for (const node of this.nodes) {
       dampColor(node.disc.material.color, node.fill, lambda, dt);
@@ -290,12 +335,27 @@ export class GraphView implements SceneView {
     for (const edge of this.edges) {
       dampColor(edge.line.material.color, edge.color, lambda, dt);
       edge.thickness = damp(edge.thickness, edge.targetThickness, lambda, dt);
+      edge.presence = damp(edge.presence, edge.targetPresence, 7 * rate, dt);
+      if (Math.abs(edge.presence - edge.targetPresence) < 0.002) edge.presence = edge.targetPresence;
+      const shown = edge.presence > 0.002;
+      edge.line.visible = shown;
+      if (edge.arrow) edge.arrow.visible = shown;
       // A loop's ring keeps its shape; a thicker edge shows as a slightly larger ring.
-      if (edge.loop) edge.line.scale.setScalar(1 + (edge.thickness - 0.07) * 0.6);
-      else edge.line.scale.set(edge.from.distanceTo(edge.to), edge.thickness, 1);
+      if (edge.loop) edge.line.scale.setScalar((1 + (edge.thickness - 0.07) * 0.6) * Math.max(0.001, edge.presence));
+      else {
+        // An edge being added grows from its start towards its end.
+        const length = edge.from.distanceTo(edge.to) * edge.presence;
+        this.tip.lerpVectors(edge.from, edge.to, edge.presence);
+        edge.line.scale.set(Math.max(0.001, length), edge.thickness, 1);
+        edge.line.position.lerpVectors(edge.from, this.tip, 0.5).setZ(-0.05);
+        if (edge.arrow) {
+          const direction = this.heading.subVectors(edge.to, edge.from).normalize();
+          edge.arrow.position.copy(this.tip).addScaledVector(direction, 0.12 * edge.presence).setZ(-0.04);
+        }
+      }
       if (edge.arrow) {
         edge.arrow.material.color.copy(edge.line.material.color);
-        edge.arrow.scale.setScalar(0.8 + edge.thickness * 2.2);
+        edge.arrow.scale.setScalar((0.8 + edge.thickness * 2.2) * (edge.loop ? 1 : Math.min(1, edge.presence * 1.5)));
       }
     }
 

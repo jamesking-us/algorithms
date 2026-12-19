@@ -40,7 +40,7 @@ function panel(title: string, className: string): { root: HTMLElement; body: HTM
   return { root, body };
 }
 
-function valueText(state: State, seq: SeqState, value: number): string {
+function valueText(state: State, seq: SeqState, value: number | string): string {
   return nodeName(state, seq.of, value);
 }
 

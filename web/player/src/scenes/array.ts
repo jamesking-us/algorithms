@@ -40,6 +40,8 @@ interface Bar {
   mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
   mirror: THREE.Mesh<THREE.BoxGeometry, THREE.ShaderMaterial>;
   value: CSS2DObject;
+  /** The element's name, under the floor in place of its index, for an array whose elements have names. */
+  name: CSS2DObject | null;
   x: number;
   height: number;
   /** How far above the floor the bar starts: above zero for a bar hanging below a zero line. */
@@ -82,6 +84,8 @@ export class ArrayView implements SceneView {
   private readonly tallest: number;
   private last: { a: ArrayState; focus: TraceEvent | null } | null = null;
   private pointerRows = 0;
+  /** Whether the elements carry names, which replace the indices under the bars. */
+  private readonly labelled: boolean;
 
   /** `final` is the array at the end of the trace; its length fixes the layout. */
   /** How far the slots stand right of centre, to leave room on the left for the array's name. */
@@ -90,6 +94,7 @@ export class ArrayView implements SceneView {
   /** `titled` says the array shares the stage with others, so its name is shown beside it. */
   constructor(final: ArrayState, options: { tallest?: number; titled?: boolean } = {}) {
     this.shift = options.titled ? Math.min(3.2, 0.27 * final.id.length + 0.2) / 2 : 0;
+    this.labelled = !!final.labelled;
     this.n = Math.max(1, final.items.length);
     this.tallest = options.tallest ?? Math.max(4, this.n * PITCH * 0.4);
     this.floor = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5 }));
@@ -185,6 +190,10 @@ export class ArrayView implements SceneView {
         bar = this.createBar(this.slotX(i), height, base);
         this.bars.set(item.key, bar);
       }
+      if (bar.name) {
+        setText(bar.name, item.label ?? '');
+        bar.name.element.title = item.label ?? '';
+      }
       bar.seen = true;
       const target = bar.target;
       target.x = this.slotX(i);
@@ -238,6 +247,7 @@ export class ArrayView implements SceneView {
       if (!bar.seen) {
         this.group.remove(bar.mesh, bar.mirror);
         removeLabel(bar.value);
+        if (bar.name) removeLabel(bar.name);
         bar.mesh.material.dispose();
         bar.mirror.material.dispose();
         this.bars.delete(key);
@@ -247,8 +257,12 @@ export class ArrayView implements SceneView {
     this.syncRanges(a);
     this.syncPointers(a);
     const dense = this.n > 40;
-    this.indices.forEach((index, i) => index.element.classList.toggle('ap-hidden', dense || i >= a.capacity));
-    for (const bar of this.bars.values()) bar.value.element.classList.toggle('ap-hidden', dense || !bar.labelled);
+    // Names stand in for the indices, which the captions still give.
+    this.indices.forEach((index, i) => index.element.classList.toggle('ap-hidden', dense || i >= a.capacity || this.labelled));
+    for (const bar of this.bars.values()) {
+      bar.value.element.classList.toggle('ap-hidden', dense || !bar.labelled);
+      bar.name?.element.classList.toggle('ap-hidden', dense);
+    }
   }
 
   private createBar(x: number, height: number, base: number): Bar {
@@ -268,8 +282,10 @@ export class ArrayView implements SceneView {
     );
     const value = label('ap-value');
     this.group.add(mesh, mirror, value);
+    const name = this.labelled ? label('ap-index ap-item-name') : null;
+    if (name) this.group.add(name);
     return {
-      mesh, mirror, value, x, height, base, lift: 0, glow: 0, opacity: 1, seen: true, labelled: true,
+      mesh, mirror, value, name, x, height, base, lift: 0, glow: 0, opacity: 1, seen: true, labelled: true,
       target: { x, height, base, lift: 0, glow: 0, opacity: 1, color: new THREE.Color() },
     };
   }
@@ -377,6 +393,10 @@ export class ArrayView implements SceneView {
 
       bar.value.position.set(bar.x, y + bar.height + 0.42, swing);
       bar.value.element.style.opacity = String(Math.max(0.35, bar.opacity));
+      if (bar.name) {
+        bar.name.position.set(bar.x, floorY - 0.5, BAR / 2);
+        bar.name.element.style.opacity = String(Math.max(0.5, bar.opacity));
+      }
     }
 
     for (const range of this.ranges.values()) {
@@ -399,6 +419,7 @@ export class ArrayView implements SceneView {
   dispose(): void {
     for (const bar of this.bars.values()) {
       removeLabel(bar.value);
+      if (bar.name) removeLabel(bar.name);
       bar.mesh.material.dispose();
       bar.mirror.material.dispose();
     }

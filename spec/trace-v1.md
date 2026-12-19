@@ -103,7 +103,7 @@ An array of integers.
 
 | op | Fields | Meaning |
 |---|---|---|
-| `array.new` | `id`, `values`, `layout`? | The array exists with these values. `layout` is absent (a row of bars) or `"heap"`. |
+| `array.new` | `id`, `values`, `layout`?, `labels`? | The array exists with these values. `layout` is absent (a row of bars) or `"heap"`. `labels`, if present, is one short string per element, such as a histogram's bin names or a list of words: each element's name, drawn under its bar in place of the index. |
 | `array.get` | `id`, `i` | Element `i` was read. Transient highlight. |
 | `array.set` | `id`, `i`, `value` | Element `i` was overwritten. |
 | `array.compare` | `id`, `i`, `j` | Elements `i` and `j` were compared. Transient highlight. |
@@ -112,6 +112,10 @@ An array of integers.
 | `array.range` | `id`, `name`, `lo`, `hi` | The named inclusive range is now `lo..hi`. `lo > hi` removes it. |
 | `array.pointer` | `id`, `name`, `i` | The named index pointer is at `i`. `-1` removes it. |
 | `array.extent` | `id`, `size`, `capacity` | Elements from `size` on hold nothing and are drawn as empty slots. Elements from `capacity` on do not exist and are not drawn. Until this event, both are the array's length. An `array.set` to slot `size` fills it: `size` grows by one. |
+
+An element's label belongs to the element: `array.swap` carries it along with the value, and
+`array.set` keeps it, so the label names whatever the slot means (a bin) or the value it travels
+with (a word being sorted). Labels go with the row of bars, not with `layout: "heap"`.
 
 An array with `layout: "heap"` is also drawn as a complete binary tree, in which element
 `i` sits over elements `2i+1` and `2i+2`. A range named `heap` says which elements are in
@@ -152,13 +156,37 @@ Nodes are numbered from 0. An undirected edge `(u, v)` is the same edge as `(v, 
 
 | op | Fields | Meaning |
 |---|---|---|
-| `graph.new` | `id`, `directed`, `nodes`, `edges` | `nodes` is a list of `{label, x, y}` (`x`, `y` in 0..1, optional layout hints). `edges` is a list of `[u, v, weight]`. |
+| `graph.new` | `id`, `directed`, `nodes`, `edges`, `layout`? | `nodes` is a list of `{label, x, y}` (`x`, `y` in 0..1, optional layout hints). `edges` is a list of `[u, v, weight]`; both lists may be empty. `layout`, if present, draws the graph in layers (see below). |
+| `graph.add_node` | `id`, `node`, `label`, `x`, `y` | A node was added. `node` is its number, the next one: nodes are numbered in the order they were made. `x` and `y` are layout hints as in `graph.new`, or `null`. |
+| `graph.add_edge` | `id`, `u`, `v`, `weight` | An edge was added. It comes after every existing edge: in the neighbour lists, in `edges()`, and in which edge `u`, `v` names. |
+| `graph.remove_edge` | `id`, `u`, `v` | The edge `u`, `v` was removed (the first one, if there are several; either way round if the graph is undirected). Its marks and label go with it. |
 | `graph.inspect` | `id`, `u`, `v` | Edge `u → v` is being examined. Transient highlight. |
 | `graph.node` | `id`, `node`, `state` | Node has this state until marked again. |
 | `graph.edge` | `id`, `u`, `v`, `state` | Edge has this state until marked again. |
 | `graph.value` | `id`, `node`, `value` | The number shown beside the node (a distance, a cost). `null` clears it. |
 | `graph.weight` | `id`, `u`, `v`, `weight` | The edge's weight changes (both ways if the graph is undirected). |
 | `graph.label` | `id`, `u`, `v`, `text` | Text shown on the edge in place of its weight, such as a flow `"3/5"`. `null` clears it. |
+
+A graph may start empty and grow. The player lays it out once, as it is at the end of the trace,
+so that nodes already on screen never move when another arrives; a node or edge appears when it is
+added and an edge disappears when it is removed.
+
+**Layout.** Where every node has `x` and `y`, they are its position. Otherwise the player places the
+nodes. `layout` asks for a layered drawing, for a directed graph that is (mostly) acyclic, such as a
+commit history, a build graph or a data-flow graph: every edge points the same way, the nodes stand in
+layers across that direction, a node after all the nodes that point to it, and each layer is ordered to
+cross as few edges as possible. The value says which way the edges point:
+
+| `layout` | Edges point |
+|---|---|
+| `"layers"` | left to right |
+| `"layers-down"` | top to bottom |
+| `"layers-left"` | right to left (as from a commit to its parent, with time running left to right) |
+| `"layers-up"` | bottom to top |
+
+An edge that closes a cycle is drawn against the flow. Nodes that do have `x` and `y` keep them. Without
+`layout`, the player uses a spring layout, in which, for a graph that grows, the nodes that have
+`x` and `y` keep them.
 
 ### Grid (`grid.*`)
 
@@ -235,7 +263,7 @@ Points are numbered from 0 in the order they are added, and a number is never re
 | op | Fields | Meaning |
 |---|---|---|
 | `plane.new` | `id`, `x_min`, `x_max`, `y_min`, `y_max`, `x_label`, `y_label` | An empty plane covering this rectangle. The labels name the axes, or are `null`. |
-| `plane.field` | `id`, `cols`, `rows`, `values`, `relief` | A scalar field over the plane, sampled on a lattice of `cols` by `rows` points that includes the edges. `values` is row-major, starting at (`x_min`, `y_min`) with x varying fastest. With `relief` true the field is drawn as a landscape whose height is the value, and points sit on its surface; otherwise it is drawn as colour. A later `plane.field` replaces the earlier one. |
+| `plane.field` | `id`, `cols`, `rows`, `values`, `relief`, `lo`?, `hi`? | A scalar field over the plane, sampled on a lattice of `cols` by `rows` points that includes the edges. `values` is row-major, starting at (`x_min`, `y_min`) with x varying fastest. With `relief` true the field is drawn as a landscape whose height is the value, and points sit on its surface; otherwise it is drawn as colour. A later `plane.field` replaces the earlier one. Colours (and heights) run from the field's smallest value to its largest, unless `lo` and `hi` are given (both, `lo < hi`): then they run over that fixed scale, so a colour means the same value in every field drawn; values beyond it take the colour of its ends. |
 | `plane.add` | `id`, `point`, `x`, `y`, `label`, `shape` | A point was added. `label` is a string or `null`. `shape` is `dot`, or `diamond` for a point that stands for something computed, such as a cluster centre. |
 | `plane.move` | `id`, `point`, `x`, `y` | The point moved. |
 | `plane.remove` | `id`, `points` | The listed points were removed, in one step. |
@@ -243,7 +271,7 @@ Points are numbered from 0 in the order they are added, and a number is never re
 | `plane.group` | `id`, `point`, `group` | The point belongs to this group (a small integer drawn as a colour), or to none if `null`. |
 | `plane.probe` | `id`, `point` | The function being optimised was evaluated at the point. Transient highlight. |
 | `plane.pair` | `id`, `a`, `b` | Points `a` and `b` are being considered together: compared, measured or combined. Transient highlight. |
-| `plane.path` | `id`, `name`, `points`, `closed`, `state` | A named line through the listed `[x, y]` positions: a fitted line, a tour, a trail. It replaces any earlier path of that name; an empty list removes it. `state` colours it, or is `null`. |
+| `plane.path` | `id`, `name`, `points`, `closed`, `state`, `fill`? | A named line through the listed `[x, y]` positions: a fitted line, a tour, a trail. It replaces any earlier path of that name; an empty list removes it. `state` colours it, or is `null`. With `fill` true (then `closed` is true too) the region it encloses, such as a circle, a bounding box or a feasible region, is shaded in the same colour, faintly, under the points. |
 | `plane.extend` | `id`, `name`, `x`, `y` | One more position was added to the end of the named path, creating it if need be. |
 
 ### Plot (`plot.*`)
@@ -253,8 +281,16 @@ generation or the error after each epoch.
 
 | op | Fields | Meaning |
 |---|---|---|
-| `plot.new` | `id`, `series`, `x_label`, `y_label` | An empty chart with the named series. The labels are strings or `null`. |
+| `plot.new` | `id`, `series`, `x_label`, `y_label`, `y_scale`?, `y_min`?, `y_max`?, `styles`? | An empty chart with the named series. The labels are strings or `null`. The optional fields are described below. |
 | `plot.add` | `id`, `series`, `x`, `y` | A point was added to the end of the series. |
+| `plot.reference` | `id`, `name`, `y` | A named horizontal line at height `y` across the chart, such as a threshold or a target. It replaces any earlier line of that name; `null` removes it. |
+
+The vertical axis fits the points and reference lines unless `plot.new` says otherwise:
+
+- `y_scale: "log"` draws it on a logarithmic scale (values that are not positive sit at its foot).
+- `y_min` and `y_max` (both, `y_min < y_max`) fix its ends instead of fitting them to the data.
+- `styles` is a list with one entry per series, `"line"` (straight from point to point) or `"step"` (a
+  step function: level until the next point's `x`, then straight up or down to its `y`).
 
 ### Network (`net.*`)
 
@@ -271,8 +307,9 @@ events show numbers the algorithm computed; nothing is derived by the player.
 
 ### Sequence (`seq.*`)
 
-A queue, stack, priority queue or list, drawn as a side panel. Values are integers, except that a stack
-with no `of` may hold short strings instead, such as operators or brackets; they are shown as they are.
+A queue, stack, priority queue or list, drawn as a side panel. Values are integers, or, in a sequence with
+no `of`, short strings, such as operators, process names or words; they are shown as they are. One
+sequence holds either numbers or strings, not both.
 
 | op | Fields | Meaning |
 |---|---|---|
@@ -285,8 +322,10 @@ with no `of` may hold short strings instead, such as operators or brackets; they
 | `seq.remove` | `id`, `i` | The item at position `i` was removed. |
 
 A **priority queue** is kept in order of increasing priority, so the next item to leave is
-always at the front. Ties are broken by smaller value, then by earlier insertion. Every
-tracer library implements exactly this order, so all four languages pop in the same sequence.
+always at the front. Ties are broken by smaller value, then by earlier insertion. Strings are
+compared by character code, one character at a time (ordinal order, not alphabetical by locale), so
+keep them to printable ASCII. Every tracer library implements exactly this order, so all four
+languages pop in the same sequence.
 
 ## Skipping ahead
 
@@ -308,6 +347,14 @@ structures are always given in these shapes so every tracer library can build th
 - **Grid, as a table:** `{"values": [[0, 1], [2, null]], "row_labels": ["a", "b"], "col_labels": ["x", "y"]}` (labels optional).
 
 Grid neighbours are the open cells above, to the right, below and to the left, in that order.
+
+## Tracer vectors
+
+`spec/tracer-vectors.json` holds the events (without `line`) that a fixed sequence of calls must
+produce: the events and fields added within version 1 for growing graphs, chart and plane options,
+sequences of strings and labelled arrays. Each tracer library's own tests make the same calls and
+compare. Events that existing calls produce do not change: an optional field is written only when it
+is given.
 
 ## Versioning
 

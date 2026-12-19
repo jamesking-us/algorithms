@@ -32,17 +32,20 @@ function value(v: unknown): string {
 }
 
 function array(s: ArrayState): string {
-  const items = s.items.slice(0, s.size).map((item, k) => marked(formatNumber(item.value), s.marks[k]));
+  const items = s.items.slice(0, s.size).map((item, k) => marked(item.label ? `${item.label} ${formatNumber(item.value)}` : formatNumber(item.value), s.marks[k]));
   const pointers = Object.entries(s.pointers).map(([name, at]) => `${name} at position ${at}`);
   return `Array ${s.id}: ${listed(items, 'values')}.${pointers.length ? ` ${pointers.join(', ')}.` : ''}`;
 }
 
 function graph(s: GraphState): string {
   const nodes = s.nodes.map((node) => marked(node.value === null ? node.label : `${node.label} = ${formatNumber(node.value)}`, node.state));
-  const edges = s.edges
-    .filter((edge) => edge.state || edge.text)
+  const live = s.edges.filter((edge) => !edge.removed);
+  // A graph that was built up as it ran says which edges it has; otherwise only the marked ones matter.
+  const edges = live
+    .filter((edge) => edge.state || edge.text || s.grown)
     .map((edge) => marked(`${s.nodes[edge.u].label} to ${s.nodes[edge.v].label}${edge.text ? ` (${edge.text})` : ''}`, edge.state));
-  return `Graph ${s.id} with ${s.nodes.length} nodes and ${s.edges.length} edges. Nodes: ${listed(nodes, 'nodes')}.${
+  if (s.nodes.length === 0) return `Graph ${s.id} is empty.`;
+  return `Graph ${s.id} with ${s.nodes.length} ${s.nodes.length === 1 ? 'node' : 'nodes'} and ${live.length} ${live.length === 1 ? 'edge' : 'edges'}. Nodes: ${listed(nodes, 'nodes')}.${
     edges.length ? ` Edges: ${listed(edges, 'edges')}.` : ''
   }`;
 }
@@ -143,7 +146,9 @@ function structure(s: Structure, state: State): string {
       return `Pegs: ${s.names.map((name, k) => `${name} holds ${s.pegs[k].length ? `discs ${s.pegs[k].join(', ')} from the bottom` : 'nothing'}`).join('; ')}.`;
     case 'plot': {
       const series = s.series.filter((one) => one.points.length).map((one) => `${one.name} is ${formatNumber(one.points[one.points.length - 1][1])} after ${one.points.length} points`);
-      return `Chart ${s.id}${series.length ? `: ${series.join('; ')}` : ''}.`;
+      const lines = Object.entries(s.references ?? {}).map(([name, y]) => `the ${name} line is at ${formatNumber(y)}`);
+      const scale = s.logY ? ', on a logarithmic scale' : '';
+      return `Chart ${s.id}${scale}${series.length ? `: ${series.join('; ')}` : ''}${lines.length ? `${series.length ? '; ' : ': '}${lines.join('; ')}` : ''}.`;
     }
     case 'net': {
       const out = s.activations[s.layers.length - 1];
