@@ -281,7 +281,8 @@
      "gist": "The tree structure of source code, used for precise search and editing.",
      "topics": [
       "strings/recursive-descent-parsing",
-      "strings/shunting-yard"
+      "strings/shunting-yard",
+      "strings/lr-parsing"
      ]
     },
     {
@@ -537,7 +538,8 @@
      "term": "Reflection",
      "gist": "The model reviewing its own output and revising it.",
      "topics": [
-      "agents/evaluator-optimizer"
+      "agents/evaluator-optimizer",
+      "agents/reflexion"
      ]
     },
     {
@@ -623,7 +625,8 @@
      "term": "Checkpoint",
      "gist": "A saved state that a run can go back to.",
      "topics": [
-      "agents/durable-execution"
+      "agents/durable-execution",
+      "agents/workspace-snapshots"
      ]
     },
     {
@@ -631,7 +634,15 @@
      "gist": "Undoing steps back to an earlier checkpoint.",
      "topics": [
       "agents/durable-execution",
-      "agents/saga-compensation"
+      "agents/saga-compensation",
+      "agents/workspace-snapshots"
+     ]
+    },
+    {
+     "term": "Session Fork",
+     "gist": "A second line of work started from a saved point, leaving the first untouched.",
+     "topics": [
+      "agents/workspace-snapshots"
      ]
     },
     {
@@ -646,7 +657,8 @@
      "term": "Agent Memory",
      "gist": "What an agent keeps beyond the current context, and how it chooses what to bring back.",
      "topics": [
-      "agents/agent-memory"
+      "agents/agent-memory",
+      "agents/reflexion"
      ]
     },
     {
@@ -698,7 +710,9 @@
      "gist": "A repeatable test of an AI system: tasks, a way to run them, and graders.",
      "topics": [
       "agents/pass-at-k",
-      "agents/paired-bootstrap"
+      "agents/paired-bootstrap",
+      "agents/sequential-testing",
+      "agents/false-discovery-control"
      ]
     },
     {
@@ -741,7 +755,15 @@
      "term": "Benchmark",
      "gist": "A public, standard eval for comparing systems.",
      "topics": [
-      "agents/elo-rating"
+      "agents/elo-rating",
+      "agents/item-response-theory"
+     ]
+    },
+    {
+     "term": "Benchmark Contamination",
+     "gist": "Test tasks or their answers turning up in the training text, so a high score may only be recall.",
+     "topics": [
+      "agents/contamination-check"
      ]
     },
     {
@@ -792,7 +814,8 @@
      "gist": "The total spend to finish one unit of work.",
      "topics": [
       "language-models/prompt-caching",
-      "agents/model-cascade"
+      "agents/model-cascade",
+      "language-models/semantic-cache"
      ]
     },
     {
@@ -869,7 +892,8 @@
      "term": "Indirect Prompt Injection",
      "gist": "An injection that arrives inside content the agent fetches, not from the person it works for.",
      "topics": [
-      "agents/lethal-trifecta"
+      "agents/lethal-trifecta",
+      "developer-tools/taint-tracking"
      ]
     },
     {
@@ -932,7 +956,8 @@
      "term": "Destructive Action",
      "gist": "An action that cannot be undone, such as deleting data or overwriting history.",
      "topics": [
-      "agents/saga-compensation"
+      "agents/saga-compensation",
+      "agents/workspace-snapshots"
      ]
     },
     {
@@ -961,7 +986,8 @@
      "gist": "Producing tests or test inputs automatically.",
      "topics": [
       "developer-tools/coverage-guided-fuzzing",
-      "agents/property-based-shrinking"
+      "agents/property-based-shrinking",
+      "developer-tools/symbolic-execution"
      ]
     },
     {
@@ -969,7 +995,9 @@
      "gist": "Finding defects by examining code without running it.",
      "topics": [
       "developer-tools/dataflow-analysis",
-      "developer-tools/type-inference"
+      "developer-tools/type-inference",
+      "developer-tools/abstract-interpretation",
+      "developer-tools/taint-tracking"
      ]
     },
     {
