@@ -1,0 +1,63 @@
+{"trace": 1, "topic": "machine-learning/roc-curves", "input": "coarse-scores"}
+{"op": "legend", "state": "done", "name": "True positive (let in)"}
+{"op": "legend", "state": "rejected", "name": "False positive (let in)"}
+{"op": "array.new", "id": "scores", "values": [70, 70, 60, 60, 60, 60, 60, 60, 60, 60, 50, 50, 50, 50, 50, 50, 40, 40, 20, 20], "labels": ["+", "+", "+", "+", "+", "+", "+", "+", "-", "-", "+", "+", "-", "-", "-", "-", "-", "-", "-", "-"]}
+{"op": "plane.new", "id": "ROC curve", "x_min": 0.0, "x_max": 1.0, "y_min": 0.0, "y_max": 1.0, "x_label": "false positive rate", "y_label": "true positive rate"}
+{"op": "plane.path", "id": "ROC curve", "name": "chance", "points": [[0.0, 0.0], [1.0, 1.0]], "closed": false, "state": "visited"}
+{"op": "plane.path", "id": "ROC curve", "name": "ROC", "points": [[0.0, 0.0]], "closed": false, "state": "path"}
+{"op": "plot.new", "id": "precision-recall", "series": ["precision"], "x_label": "recall", "y_label": "precision", "y_min": 0, "y_max": 1}
+{"op": "plot.reference", "id": "precision-recall", "name": "share of positives", "y": 0.5}
+{"op": "var", "name": "threshold", "value": 70}
+{"op": "array.mark", "id": "scores", "i": 0, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 1, "state": "done"}
+{"op": "array.pointer", "id": "scores", "name": "threshold", "i": 1}
+{"op": "var", "name": "true positives", "value": 2}
+{"op": "var", "name": "false positives", "value": 0}
+{"op": "plane.extend", "id": "ROC curve", "name": "ROC", "x": 0.0, "y": 0.2}
+{"op": "plot.add", "id": "precision-recall", "series": "precision", "x": 0.2, "y": 1.0}
+{"op": "var", "name": "threshold", "value": 60}
+{"op": "array.mark", "id": "scores", "i": 2, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 3, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 4, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 5, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 6, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 7, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 8, "state": "rejected"}
+{"op": "array.mark", "id": "scores", "i": 9, "state": "rejected"}
+{"op": "array.pointer", "id": "scores", "name": "threshold", "i": 9}
+{"op": "var", "name": "true positives", "value": 8}
+{"op": "var", "name": "false positives", "value": 2}
+{"op": "plane.extend", "id": "ROC curve", "name": "ROC", "x": 0.2, "y": 0.8}
+{"op": "plot.add", "id": "precision-recall", "series": "precision", "x": 0.8, "y": 0.8}
+{"op": "var", "name": "threshold", "value": 50}
+{"op": "array.mark", "id": "scores", "i": 10, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 11, "state": "done"}
+{"op": "array.mark", "id": "scores", "i": 12, "state": "rejected"}
+{"op": "array.mark", "id": "scores", "i": 13, "state": "rejected"}
+{"op": "array.mark", "id": "scores", "i": 14, "state": "rejected"}
+{"op": "array.mark", "id": "scores", "i": 15, "state": "rejected"}
+{"op": "array.pointer", "id": "scores", "name": "threshold", "i": 15}
+{"op": "var", "name": "true positives", "value": 10}
+{"op": "var", "name": "false positives", "value": 6}
+{"op": "plane.extend", "id": "ROC curve", "name": "ROC", "x": 0.6, "y": 1.0}
+{"op": "plot.add", "id": "precision-recall", "series": "precision", "x": 1.0, "y": 0.625}
+{"op": "var", "name": "threshold", "value": 40}
+{"op": "array.mark", "id": "scores", "i": 16, "state": "rejected"}
+{"op": "array.mark", "id": "scores", "i": 17, "state": "rejected"}
+{"op": "array.pointer", "id": "scores", "name": "threshold", "i": 17}
+{"op": "var", "name": "true positives", "value": 10}
+{"op": "var", "name": "false positives", "value": 8}
+{"op": "plane.extend", "id": "ROC curve", "name": "ROC", "x": 0.8, "y": 1.0}
+{"op": "plot.add", "id": "precision-recall", "series": "precision", "x": 1.0, "y": 0.5555555555555556}
+{"op": "var", "name": "threshold", "value": 20}
+{"op": "array.mark", "id": "scores", "i": 18, "state": "rejected"}
+{"op": "array.mark", "id": "scores", "i": 19, "state": "rejected"}
+{"op": "array.pointer", "id": "scores", "name": "threshold", "i": 19}
+{"op": "var", "name": "true positives", "value": 10}
+{"op": "var", "name": "false positives", "value": 10}
+{"op": "plane.extend", "id": "ROC curve", "name": "ROC", "x": 1.0, "y": 1.0}
+{"op": "plot.add", "id": "precision-recall", "series": "precision", "x": 1.0, "y": 0.5}
+{"op": "plane.path", "id": "ROC curve", "name": "area", "points": [[0.0, 0.0], [0.0, 0.2], [0.2, 0.8], [0.6, 1.0], [0.8, 1.0], [1.0, 1.0], [1.0, 0.0]], "closed": true, "state": "path", "fill": true}
+{"op": "var", "name": "AUC by trapezoids", "value": 0.86}
+{"op": "var", "name": "AUC by pairs", "value": 0.86}
+{"op": "note", "text": "The area under the curve is the share of positive-negative pairs the scores put in order, a tie counting half: 100 pairs, the same number both ways"}

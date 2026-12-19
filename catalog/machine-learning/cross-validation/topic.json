@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/cross-validation",
+  "title": "k-fold cross-validation",
+  "module": "N",
+  "tier": 2,
+  "summary": "Hold out each of k folds in turn to estimate a model's error on unseen points, use it to choose a polynomial's degree, compare 2 folds with leave-one-out, and see how choosing features before the split leaks.",
+  "complexity": {
+    "best": "O(k · d · f)",
+    "average": "O(k · d · f)",
+    "worst": "O(k · d · f)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "four-folds",
+      "title": "Four folds choose degree 3, as the held-back points would"
+    },
+    {
+      "id": "two-folds",
+      "title": "Two folds, three shuffles: models on half the data, and curves that disagree"
+    },
+    {
+      "id": "leave-one-out",
+      "title": "Leave-one-out: sixteen folds of one point each"
+    },
+    {
+      "id": "leakage",
+      "title": "Features chosen before splitting: pure noise looks predictive"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/cross_validation.py",
+    "cpp": "impl/cpp/topics/machine_learning/cross_validation.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/CrossValidation.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/CrossValidation.java"
+  }
+}

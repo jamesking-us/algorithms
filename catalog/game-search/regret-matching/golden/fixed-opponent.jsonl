@@ -1,0 +1,265 @@
+{"trace": 1, "topic": "game-search/regret-matching", "input": "fixed-opponent"}
+{"op": "array.new", "id": "player 1 regrets", "values": [0, 0, 0], "labels": ["rock", "paper", "scissors"]}
+{"op": "grid.new", "id": "strategies", "rows": 4, "cols": 3, "walls": [], "values": null, "row_labels": ["P1 now", "P1 average", "P2 now", "P2 average"], "col_labels": ["rock", "paper", "scissors"]}
+{"op": "plot.new", "id": "player 1 strategy", "series": ["rock average", "paper average", "scissors average", "rock now"], "x_label": "round", "y_label": "probability", "y_min": 0, "y_max": 1}
+{"op": "legend", "state": "done", "name": "Best reply"}
+{"op": "legend", "state": "target", "name": "Played this round"}
+{"op": "note", "text": "Player 2 does not learn: it always plays rock 50%, paper 30%, scissors 20%"}
+{"op": "note", "text": "Round 1: player 1 plays scissors, player 2 plays scissors; player 1 wins 0"}
+{"op": "grid.mark", "id": "strategies", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.mark", "id": "strategies", "r": 2, "c": 2, "state": "target"}
+{"op": "var", "name": "round", "value": 1}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": 1}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": -1}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 100}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 33}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 33}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 33}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 1, "y": 0.3333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 1, "y": 0.3333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 1, "y": 0.3333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 1, "y": 1.0}
+{"op": "grid.mark", "id": "strategies", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "strategies", "r": 2, "c": 2, "state": "idle"}
+{"op": "note", "text": "Round 2: player 1 plays rock, player 2 plays paper; player 1 wins -1"}
+{"op": "grid.mark", "id": "strategies", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.mark", "id": "strategies", "r": 2, "c": 1, "state": "target"}
+{"op": "var", "name": "round", "value": 2}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": 1}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": 0}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": 2}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 33}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 67}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 17}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 67}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 17}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 2, "y": 0.6666666666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 2, "y": 0.16666666666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 2, "y": 0.16666666666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 2, "y": 0.3333333333333333}
+{"op": "grid.mark", "id": "strategies", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "strategies", "r": 2, "c": 1, "state": "idle"}
+{"op": "note", "text": "Round 3: player 1 plays rock, player 2 plays scissors; player 1 wins 1"}
+{"op": "grid.mark", "id": "strategies", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.mark", "id": "strategies", "r": 2, "c": 2, "state": "target"}
+{"op": "var", "name": "round", "value": 3}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": 1}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": -2}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": 1}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 56}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 11}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 33}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 3, "y": 0.5555555555555555}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 3, "y": 0.1111111111111111}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 3, "y": 0.3333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 3, "y": 0.5}
+{"op": "grid.mark", "id": "strategies", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.mark", "id": "strategies", "r": 2, "c": 2, "state": "idle"}
+{"op": "note", "text": "From here on the chart gets a point every 20 rounds, and the regrets and table are shown every 100"}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 20, "y": 0.31166666666666665}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 20, "y": 0.5966666666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 20, "y": 0.09166666666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 20, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 40, "y": 0.29333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 40, "y": 0.6608333333333334}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 40, "y": 0.04583333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 40, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 60, "y": 0.19555555555555554}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 60, "y": 0.773888888888889}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 60, "y": 0.030555555555555555}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 60, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 80, "y": 0.14666666666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 80, "y": 0.8304166666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 80, "y": 0.022916666666666665}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 80, "y": 0.0}
+{"op": "var", "name": "round", "value": 100}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": -41}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": 2}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": -72}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 12}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 100}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 86}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 2}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 100, "y": 0.11733333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 100, "y": 0.8643333333333334}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 100, "y": 0.018333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 100, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 120, "y": 0.09777777777777777}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 120, "y": 0.8869444444444444}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 120, "y": 0.015277777777777777}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 120, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 140, "y": 0.0838095238095238}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 140, "y": 0.9030952380952382}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 140, "y": 0.013095238095238096}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 140, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 160, "y": 0.07333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 160, "y": 0.9152083333333334}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 160, "y": 0.011458333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 160, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 180, "y": 0.06518518518518518}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 180, "y": 0.9246296296296297}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 180, "y": 0.010185185185185184}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 180, "y": 0.0}
+{"op": "var", "name": "round", "value": 200}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": -69}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": 2}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": -95}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 6}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 100}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 93}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 200, "y": 0.058666666666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 200, "y": 0.9321666666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 200, "y": 0.009166666666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 200, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 220, "y": 0.05333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 220, "y": 0.9383333333333334}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 220, "y": 0.008333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 220, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 240, "y": 0.048888888888888885}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 240, "y": 0.9434722222222223}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 240, "y": 0.007638888888888889}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 240, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 260, "y": 0.045128205128205125}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 260, "y": 0.9478205128205128}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 260, "y": 0.007051282051282051}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 260, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 280, "y": 0.0419047619047619}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 280, "y": 0.9515476190476191}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 280, "y": 0.006547619047619048}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 280, "y": 0.0}
+{"op": "var", "name": "round", "value": 300}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": -115}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": 2}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": -127}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 4}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 100}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 95}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 300, "y": 0.03911111111111111}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 300, "y": 0.9547777777777778}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 300, "y": 0.0061111111111111106}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 300, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 320, "y": 0.03666666666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 320, "y": 0.9576041666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 320, "y": 0.005729166666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 320, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 340, "y": 0.034509803921568626}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 340, "y": 0.9600980392156863}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 340, "y": 0.005392156862745098}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 340, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 360, "y": 0.03259259259259259}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 360, "y": 0.9623148148148148}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 360, "y": 0.005092592592592592}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 360, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 380, "y": 0.03087719298245614}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 380, "y": 0.9642982456140351}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 380, "y": 0.004824561403508771}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 380, "y": 0.0}
+{"op": "var", "name": "round", "value": 400}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": -155}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": 2}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": -174}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 3}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 100}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 97}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 400, "y": 0.029333333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 400, "y": 0.9660833333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 400, "y": 0.004583333333333333}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 400, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 420, "y": 0.027936507936507933}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 420, "y": 0.9676984126984127}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 420, "y": 0.004365079365079365}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 420, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 440, "y": 0.026666666666666665}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 440, "y": 0.9691666666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 440, "y": 0.004166666666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 440, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 460, "y": 0.025507246376811593}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 460, "y": 0.9705072463768116}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 460, "y": 0.003985507246376811}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 460, "y": 0.0}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 480, "y": 0.024444444444444442}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 480, "y": 0.9717361111111111}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 480, "y": 0.0038194444444444443}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 480, "y": 0.0}
+{"op": "var", "name": "round", "value": 500}
+{"op": "array.set", "id": "player 1 regrets", "i": 0, "value": -201}
+{"op": "array.set", "id": "player 1 regrets", "i": 1, "value": 2}
+{"op": "array.set", "id": "player 1 regrets", "i": 2, "value": -212}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 0, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 0, "value": 2}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 1, "value": 100}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 1, "value": 97}
+{"op": "grid.set", "id": "strategies", "r": 0, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 1, "c": 2, "value": 0}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 0, "value": 50}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 1, "value": 30}
+{"op": "grid.set", "id": "strategies", "r": 2, "c": 2, "value": 20}
+{"op": "grid.set", "id": "strategies", "r": 3, "c": 2, "value": 20}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock average", "x": 500, "y": 0.023466666666666663}
+{"op": "plot.add", "id": "player 1 strategy", "series": "paper average", "x": 500, "y": 0.9728666666666667}
+{"op": "plot.add", "id": "player 1 strategy", "series": "scissors average", "x": 500, "y": 0.0036666666666666666}
+{"op": "plot.add", "id": "player 1 strategy", "series": "rock now", "x": 500, "y": 0.0}
+{"op": "grid.mark", "id": "strategies", "r": 1, "c": 1, "state": "done"}
+{"op": "note", "text": "Against this fixed mix the best reply is paper; regret matching plays it 97% of the time on average, and the regrets of the other actions keep falling"}

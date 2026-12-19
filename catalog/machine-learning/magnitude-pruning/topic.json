@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/magnitude-pruning",
+  "title": "Magnitude pruning and the lottery ticket",
+  "module": "N",
+  "tier": 2,
+  "summary": "Train a small network, remove its smallest weights in rounds and retrain, then test the lottery ticket idea: train the surviving connections again from their original starting values and from fresh ones.",
+  "complexity": {
+    "best": "O(r · e · n · w)",
+    "average": "O(r · e · n · w)",
+    "worst": "O(r · e · n · w)",
+    "space": "O(n + w)"
+  },
+  "inputs": [
+    {
+      "id": "ticket",
+      "title": "A band: at 90% removed the rewound ticket trains, a fresh start does not"
+    },
+    {
+      "id": "mask-is-enough",
+      "title": "A corner: fresh starting values do as well, the mask is enough"
+    },
+    {
+      "id": "too-sparse",
+      "title": "A circle: the ticket helps at 60%, and at 90% nothing is left to learn with"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/magnitude_pruning.py",
+    "cpp": "impl/cpp/topics/machine_learning/magnitude_pruning.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/MagnitudePruning.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/MagnitudePruning.java"
+  }
+}

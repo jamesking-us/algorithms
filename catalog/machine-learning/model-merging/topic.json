@@ -1,0 +1,33 @@
+{
+  "id": "machine-learning/model-merging",
+  "title": "Model merging and task vectors",
+  "module": "N",
+  "tier": 2,
+  "summary": "Fine-tune two copies of one small network on two tasks, then merge them by adding their task vectors (fine-tuned minus base weights) to the base, and see the same arithmetic fail for networks with no shared base.",
+  "complexity": {
+    "best": "O(e · n · w + s · m · w)",
+    "average": "O(e · n · w + s · m · w)",
+    "worst": "O(e · n · w + s · m · w)",
+    "space": "O(w + n)"
+  },
+  "inputs": [
+    {
+      "id": "shared-base",
+      "title": "A shared base: the merged weights keep both tasks"
+    },
+    {
+      "id": "interference",
+      "title": "Two tasks that pull on the same neurons: the merge costs accuracy"
+    },
+    {
+      "id": "no-shared-base",
+      "title": "No shared base: the average of two separately trained networks fails"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/model_merging.py",
+    "cpp": "impl/cpp/topics/machine_learning/model_merging.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/ModelMerging.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/ModelMerging.java"
+  }
+}

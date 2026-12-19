@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/integrated-gradients",
+  "title": "Integrated gradients",
+  "module": "N",
+  "tier": 2,
+  "summary": "Credit each feature with its share of a prediction by averaging the model's gradient along a straight path from a baseline, and compare with gradient times input and with Shapley values.",
+  "complexity": {
+    "best": "O(m · g)",
+    "average": "O(m · g)",
+    "worst": "O(m · g)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "saturation",
+      "title": "A saturated model: the gradient at the input is flat, the features still matter"
+    },
+    {
+      "id": "few-steps",
+      "title": "Three steps: the sum misses the total, completeness shows it"
+    },
+    {
+      "id": "baseline-choice",
+      "title": "Two baselines, two different answers"
+    },
+    {
+      "id": "product-term",
+      "title": "A product of two features: gradient times input counts it twice"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/integrated_gradients.py",
+    "cpp": "impl/cpp/topics/machine_learning/integrated_gradients.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/IntegratedGradients.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/IntegratedGradients.java"
+  }
+}
