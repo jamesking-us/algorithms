@@ -1,0 +1,41 @@
+{
+  "id": "language-models/semantic-cache",
+  "title": "Semantic cache",
+  "module": "Q",
+  "tier": 2,
+  "summary": "Store answers under the embedding of their question and serve a new question from the cache when its cosine similarity to a stored one reaches a threshold: paraphrases skip the model, and a question that differs in one decisive word can get the wrong answer.",
+  "complexity": {
+    "best": "O(n · d)",
+    "average": "O(n · d)",
+    "worst": "O(n · d)",
+    "space": "O(n · d)"
+  },
+  "inputs": [
+    {
+      "id": "paraphrase-hit",
+      "title": "Three rewordings of earlier questions are answered from the cache: half the calls saved"
+    },
+    {
+      "id": "threshold-too-low",
+      "title": "A threshold of 70%: \"delete\" is served the answer to \"list\", and 2024 the figure for 2023"
+    },
+    {
+      "id": "threshold-too-high",
+      "title": "The same requests at 95%: nothing is served wrongly because nothing is served at all"
+    },
+    {
+      "id": "stale-answers",
+      "title": "The price changes at minute 30 and the cache goes on serving the old one"
+    },
+    {
+      "id": "expiry-time",
+      "title": "The same requests with a 30-minute time to live: the stale entry expires, at the cost of two more calls"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/language_models/semantic_cache.py",
+    "cpp": "impl/cpp/topics/language_models/semantic_cache.cpp",
+    "csharp": "impl/csharp/Topics/LanguageModels/SemanticCache.cs",
+    "java": "impl/java/src/main/java/topics/languagemodels/SemanticCache.java"
+  }
+}

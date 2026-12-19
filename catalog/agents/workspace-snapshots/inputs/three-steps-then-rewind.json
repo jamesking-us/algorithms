@@ -1,0 +1,79 @@
+{
+ "workspace": {
+  "name": "/",
+  "children": [
+   {
+    "name": "src",
+    "children": [
+     {
+      "name": "app"
+     },
+     {
+      "name": "util"
+     },
+     {
+      "name": "core",
+      "children": [
+       {
+        "name": "db"
+       },
+       {
+        "name": "api"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "tests",
+    "children": [
+     {
+      "name": "t_app"
+     },
+     {
+      "name": "t_db"
+     }
+    ]
+   },
+   {
+    "name": "notes"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "write",
+   "what": "fix the query",
+   "paths": [
+    "src/core/db"
+   ]
+  },
+  {
+   "do": "write",
+   "what": "add a test",
+   "paths": [
+    "tests/t_db"
+   ]
+  },
+  {
+   "do": "write",
+   "what": "rewrite the app",
+   "paths": [
+    "src/app",
+    "src/util"
+   ]
+  },
+  {
+   "do": "rewind",
+   "to": 2,
+   "keep": false
+  },
+  {
+   "do": "write",
+   "what": "a smaller change",
+   "paths": [
+    "src/app"
+   ]
+  }
+ ]
+}

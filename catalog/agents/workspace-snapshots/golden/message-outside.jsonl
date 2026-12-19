@@ -1,0 +1,69 @@
+{"trace": 1, "topic": "agents/workspace-snapshots", "input": "message-outside"}
+{"op": "legend", "state": "frontier", "name": "New in this step"}
+{"op": "legend", "state": "target", "name": "Outside the workspace: a rewind cannot undo it"}
+{"op": "nodes.new", "id": "workspace", "layout": "tree"}
+{"op": "nodes.add", "id": "workspace", "node": 0, "value": 1, "label": "app"}
+{"op": "nodes.add", "id": "workspace", "node": 1, "value": 1, "label": "util"}
+{"op": "nodes.add", "id": "workspace", "node": 2, "value": 1, "label": "db"}
+{"op": "nodes.add", "id": "workspace", "node": 3, "value": 1, "label": "api"}
+{"op": "nodes.add", "id": "workspace", "node": 4, "value": 0, "label": "core"}
+{"op": "nodes.children", "id": "workspace", "node": 4, "children": [2, 3]}
+{"op": "nodes.add", "id": "workspace", "node": 5, "value": 0, "label": "src"}
+{"op": "nodes.children", "id": "workspace", "node": 5, "children": [0, 1, 4]}
+{"op": "nodes.add", "id": "workspace", "node": 6, "value": 1, "label": "t_app"}
+{"op": "nodes.add", "id": "workspace", "node": 7, "value": 1, "label": "t_db"}
+{"op": "nodes.add", "id": "workspace", "node": 8, "value": 0, "label": "tests"}
+{"op": "nodes.children", "id": "workspace", "node": 8, "children": [6, 7]}
+{"op": "nodes.add", "id": "workspace", "node": 9, "value": 1, "label": "notes"}
+{"op": "nodes.add", "id": "workspace", "node": 10, "value": 0, "label": "/"}
+{"op": "nodes.children", "id": "workspace", "node": 10, "children": [5, 8, 9]}
+{"op": "nodes.pointer", "id": "workspace", "name": "head", "node": 10}
+{"op": "grid.new", "id": "cost", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["files written", "entries copied", "full copy"]}
+{"op": "grid.new", "id": "sent messages", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["step"]}
+{"op": "nodes.note", "id": "workspace", "node": 10, "text": "s0"}
+{"op": "var", "name": "snapshots", "value": 1}
+{"op": "nodes.add", "id": "workspace", "node": 11, "value": 2, "label": "db"}
+{"op": "nodes.note", "id": "workspace", "node": 11, "text": "v2"}
+{"op": "nodes.mark", "id": "workspace", "node": 11, "state": "frontier"}
+{"op": "nodes.add", "id": "workspace", "node": 12, "value": 0, "label": "core"}
+{"op": "nodes.children", "id": "workspace", "node": 12, "children": [11, 3]}
+{"op": "nodes.mark", "id": "workspace", "node": 12, "state": "frontier"}
+{"op": "nodes.add", "id": "workspace", "node": 13, "value": 0, "label": "src"}
+{"op": "nodes.children", "id": "workspace", "node": 13, "children": [0, 1, 12]}
+{"op": "nodes.mark", "id": "workspace", "node": 13, "state": "frontier"}
+{"op": "nodes.add", "id": "workspace", "node": 14, "value": 0, "label": "/"}
+{"op": "nodes.children", "id": "workspace", "node": 14, "children": [13, 8, 9]}
+{"op": "nodes.mark", "id": "workspace", "node": 14, "state": "frontier"}
+{"op": "nodes.pointer", "id": "workspace", "name": "head", "node": 14}
+{"op": "grid.add_row", "id": "cost", "label": "step 1: fix the query"}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 0, "value": 1}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 1, "value": 4}
+{"op": "grid.set", "id": "cost", "r": 0, "c": 2, "value": 11}
+{"op": "nodes.note", "id": "workspace", "node": 14, "text": "s1"}
+{"op": "var", "name": "snapshots", "value": 2}
+{"op": "nodes.mark", "id": "workspace", "node": 11, "state": "idle"}
+{"op": "nodes.mark", "id": "workspace", "node": 12, "state": "idle"}
+{"op": "nodes.mark", "id": "workspace", "node": 13, "state": "idle"}
+{"op": "nodes.mark", "id": "workspace", "node": 14, "state": "idle"}
+{"op": "grid.add_row", "id": "sent messages", "label": "to the team: the fix is deployed"}
+{"op": "grid.set", "id": "sent messages", "r": 0, "c": 0, "value": 2}
+{"op": "nodes.add", "id": "workspace", "node": 15, "value": 2, "label": "notes"}
+{"op": "nodes.note", "id": "workspace", "node": 15, "text": "v2"}
+{"op": "nodes.mark", "id": "workspace", "node": 15, "state": "frontier"}
+{"op": "nodes.add", "id": "workspace", "node": 16, "value": 0, "label": "/"}
+{"op": "nodes.children", "id": "workspace", "node": 16, "children": [13, 8, 15]}
+{"op": "nodes.mark", "id": "workspace", "node": 16, "state": "frontier"}
+{"op": "nodes.pointer", "id": "workspace", "name": "head", "node": 16}
+{"op": "grid.add_row", "id": "cost", "label": "step 3: tidy the notes"}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 1, "value": 2}
+{"op": "grid.set", "id": "cost", "r": 1, "c": 2, "value": 11}
+{"op": "nodes.pointer", "id": "workspace", "name": "head", "node": 10}
+{"op": "nodes.free", "id": "workspace", "node": 15}
+{"op": "nodes.free", "id": "workspace", "node": 16}
+{"op": "note", "text": "Rewind to s0: the pointer moves back, and the 2 entries only the abandoned step made are released"}
+{"op": "grid.mark", "id": "sent messages", "r": 0, "c": 0, "state": "target"}
+{"op": "note", "text": "What was sent after that snapshot is not in the tree: the rewind restores every file and leaves the message sent"}
+{"op": "var", "name": "entries copied in all", "value": 6}
+{"op": "var", "name": "full copies would be", "value": 22}
+{"op": "note", "text": "The workspace ends with every file as it began. The 2 versions still kept (the snapshots and the workspace as it is now) are held in 15 entries; as separate copies they would take 22"}

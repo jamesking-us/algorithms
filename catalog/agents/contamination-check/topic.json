@@ -1,0 +1,41 @@
+{
+  "id": "agents/contamination-check",
+  "title": "Contamination check",
+  "module": "R",
+  "tier": 2,
+  "summary": "Hash every run of n consecutive words of a training corpus into a set, score each benchmark item by the share of its own n-grams found there, flag the items above a threshold, and compare the pass rate on flagged items with the rest.",
+  "complexity": {
+    "best": "O(C + B)",
+    "average": "O(C + B)",
+    "worst": "O(C + B)",
+    "space": "O(C)"
+  },
+  "inputs": [
+    {
+      "id": "verbatim-copies",
+      "title": "Two items copied word for word into the corpus are flagged, and the stand-in passes both"
+    },
+    {
+      "id": "reworded-copy-missed",
+      "title": "One inserted word breaks every 8-word run of a leaked item: the check misses it"
+    },
+    {
+      "id": "shorter-n-grams",
+      "title": "The same data with 4-word runs: the reworded copy is caught, and a new item built from a stock phrase is flagged too"
+    },
+    {
+      "id": "canary-string",
+      "title": "Rewritten items share no 8-word run with the corpus, but the benchmark's canary string is in it"
+    },
+    {
+      "id": "clean-corpus",
+      "title": "A corpus with none of the benchmark: nothing is flagged"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/contamination_check.py",
+    "cpp": "impl/cpp/topics/agents/contamination_check.cpp",
+    "csharp": "impl/csharp/Topics/Agents/ContaminationCheck.cs",
+    "java": "impl/java/src/main/java/topics/agents/ContaminationCheck.java"
+  }
+}

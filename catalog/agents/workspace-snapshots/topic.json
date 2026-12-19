@@ -1,0 +1,37 @@
+{
+  "id": "agents/workspace-snapshots",
+  "title": "Snapshots and rewind",
+  "module": "R",
+  "tier": 2,
+  "summary": "Keep the workspace as a tree whose nodes are never changed: a write copies only the path from the file to the root, a snapshot is a pointer to a root, and rewinding or branching moves a pointer. Actions outside the workspace are not in the tree and cannot be rewound.",
+  "complexity": {
+    "best": "O(depth) per write",
+    "average": "O(depth) per write",
+    "worst": "O(n) per write",
+    "space": "O(n + writes · depth)"
+  },
+  "inputs": [
+    {
+      "id": "three-steps-then-rewind",
+      "title": "Three steps, the third a bad one: rewind to the snapshot before it and try a smaller change"
+    },
+    {
+      "id": "touch-every-file",
+      "title": "A step that rewrites every file copies the whole tree: nothing is left to share"
+    },
+    {
+      "id": "two-branches",
+      "title": "Two attempts branch from one snapshot and share everything neither changed"
+    },
+    {
+      "id": "message-outside",
+      "title": "A message sent between two steps: the rewind restores every file and the message stays sent"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/workspace_snapshots.py",
+    "cpp": "impl/cpp/topics/agents/workspace_snapshots.cpp",
+    "csharp": "impl/csharp/Topics/Agents/WorkspaceSnapshots.cs",
+    "java": "impl/java/src/main/java/topics/agents/WorkspaceSnapshots.java"
+  }
+}

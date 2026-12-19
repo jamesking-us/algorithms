@@ -1,0 +1,37 @@
+{
+  "id": "agents/reflexion",
+  "title": "Reflexion: retrying with a lesson",
+  "module": "R",
+  "tier": 2,
+  "summary": "After a failed attempt an evaluator names what went wrong, a one-line lesson goes into a memory, and the next attempt is made with the lessons in front of it, so each kind of mistake is made once instead of again and again.",
+  "complexity": {
+    "best": "1 attempt",
+    "average": "p + 1 attempts for p pitfalls",
+    "worst": "the attempt limit",
+    "space": "O(p) lessons"
+  },
+  "inputs": [
+    {
+      "id": "lessons-three-pitfalls",
+      "title": "Three pitfalls, one lesson after each failure: the fourth attempt passes"
+    },
+    {
+      "id": "blind-retries",
+      "title": "The same task and seed with no memory: six attempts, the same mistakes"
+    },
+    {
+      "id": "wrong-lesson",
+      "title": "The evaluator blames a step that was done right: the wrong lesson costs two more attempts"
+    },
+    {
+      "id": "memory-limit",
+      "title": "Room for two lessons and three pitfalls: each new lesson pushes out an old one and its mistake returns"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/reflexion.py",
+    "cpp": "impl/cpp/topics/agents/reflexion.cpp",
+    "csharp": "impl/csharp/Topics/Agents/Reflexion.cs",
+    "java": "impl/java/src/main/java/topics/agents/Reflexion.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "agents/sequential-testing",
+  "title": "Sequential testing",
+  "module": "R",
+  "tier": 2,
+  "summary": "Compare two systems one task at a time: each task on which they disagree moves a log likelihood ratio up or down, and the test stops the moment the ratio crosses a boundary fixed by the error rates you chose, usually long before a fixed-size test would.",
+  "complexity": {
+    "best": "O(1) per task",
+    "average": "O(1) per task",
+    "worst": "O(1) per task",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "large-difference",
+      "title": "A large true difference: B is called better after 36 tasks and 10 disagreements, where a fixed-size test needs 23"
+    },
+    {
+      "id": "no-difference",
+      "title": "Two equal systems: the evidence drifts down and the test stops for \"no better\" after 65 tasks"
+    },
+    {
+      "id": "small-difference",
+      "title": "A small true difference: the evidence stays between the lines until the limit of 120 tasks"
+    },
+    {
+      "id": "peeking",
+      "title": "The mistake this replaces: checking a fixed-size test after every task calls 64 of 400 equal pairs different"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/sequential_testing.py",
+    "cpp": "impl/cpp/topics/agents/sequential_testing.cpp",
+    "csharp": "impl/csharp/Topics/Agents/SequentialTesting.cs",
+    "java": "impl/java/src/main/java/topics/agents/SequentialTesting.java"
+  }
+}
