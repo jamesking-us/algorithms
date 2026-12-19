@@ -1,8 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { base, topics } from '../lib/catalog';
+import { base, languageCounts, listed, topics } from '../lib/catalog';
 
 const total = topics().length;
+const counts = languageCounts();
+const complete = counts.every(({ topics: n }) => n === total);
+const coverage = listed(
+  counts.map(({ name, topics: n }, k) => `${name}${k === 0 ? ' has' : ''} ${n === total ? `all ${n}` : n}`),
+);
 ---
 
 <Base title="How it works · Visual Algorithms">
@@ -22,7 +27,9 @@ const total = topics().length;
       lets you switch language tabs in the middle of a run and land on the corresponding line.
     </p>
     <p>
-      All {total} topics are in all eight languages. The tabs above the code switch between them.
+      {complete
+        ? `All ${total} topics are in all eight languages. The tabs above the code switch between them.`
+        : `Not every topic is in every language yet: of the ${total} topics, ${coverage}. The tabs above the code show the languages a topic has.`}
     </p>
 
     <h2>What you can do with it</h2>
