@@ -343,6 +343,9 @@ def test_probe_loss_and_step_match_numpy(data, rate):
     probe.weights = list(weights)
     probe.bias = bias
     scores = xs @ np.array(weights) + bias
+    # The sign of a score within rounding of zero depends on the order of the additions, so the
+    # accuracy is only compared where every score is clearly positive or negative.
+    assume(np.abs(scores).min() > 1e-9)
     labels = [e[1] for e in examples]
     assert close(probe.loss(xs.tolist(), labels), float(np.logaddexp(0.0, -scores * (2 * ys - 1)).mean()))
     assert close(probe.accuracy(xs.tolist(), labels), float(((scores > 0) == (ys == 1)).mean()))
