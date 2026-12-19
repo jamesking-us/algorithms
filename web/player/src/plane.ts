@@ -113,6 +113,36 @@ export function findPoint(s: PlaneState, id: number): PlanePoint | undefined {
   return s.points.find((p) => p.id === id);
 }
 
+/** Whether a path's points are all one point (or there is only one), so that it has no length to draw. */
+export function collapsed(points: readonly [number, number][]): boolean {
+  if (points.length === 0) return false;
+  const [x, y] = points[0];
+  const tiny = 1e-9 * Math.max(1, Math.abs(x), Math.abs(y));
+  return points.every(([px, py]) => Math.abs(px - x) <= tiny && Math.abs(py - y) <= tiny);
+}
+
+/**
+ * How a field is coloured. `picture`: a field on a fixed scale in a plane without axes, such as
+ * an image, in shades of grey. `diverging`: a field on a fixed scale that spans zero about evenly,
+ * such as a signed error, from one hue through dark (or light) at zero to another. Otherwise
+ * `sequential`, the theme's usual ramp.
+ */
+export type RampKind = 'sequential' | 'picture' | 'diverging';
+
+export function rampKind(s: { xLabel: string | null; yLabel: string | null; field: PlaneField | null }): RampKind {
+  const f = s.field;
+  if (!f || !f.fixed || f.relief) return 'sequential';
+  if (f.min < 0 && f.max > 0 && Math.min(-f.min, f.max) >= 0.6 * Math.max(-f.min, f.max)) return 'diverging';
+  if (!s.xLabel && !s.yLabel) return 'picture';
+  return 'sequential';
+}
+
+/** Where a value falls on its field's ramp, from 0 to 1 (not clamped). A diverging ramp has zero in the middle. */
+export function rampPosition(kind: RampKind, f: { min: number; max: number }, value: number): number {
+  if (kind === 'diverging') return 0.5 + value / (2 * (Math.max(-f.min, f.max) || 1));
+  return (value - f.min) / (f.max - f.min || 1);
+}
+
 /** The field's value at a position, interpolated between the four lattice points around it. */
 export function fieldAt(s: PlaneState, x: number, y: number): number {
   const f = s.field;
@@ -221,6 +251,7 @@ export function applyPlot(s: PlotState, e: TraceEvent): void {
  * is zero at that precision, such as the rounding error 1.7e-17, reads 0.
  */
 export function formatNumber(value: unknown): string {
+  if (typeof value === 'number' && Number.isInteger(value) && Math.abs(value) >= 1e21) return value.toLocaleString('en-US', { useGrouping: false });
   if (typeof value !== 'number' || !Number.isFinite(value) || Number.isInteger(value)) return String(value);
   const decimals = Math.max(0, Math.min(8, 3 - Math.floor(Math.log10(Math.abs(value)))));
   const text = value.toFixed(decimals).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');

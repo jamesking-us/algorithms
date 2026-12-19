@@ -23,6 +23,10 @@ export interface Theme {
   groups: string[];
   /** A scalar field, from its lowest value to its highest. */
   ramp: string[];
+  /** A field that is a picture (see `rampKind`): shades of grey, dark to light. */
+  picture: string[];
+  /** A field that spans zero: negative, zero, positive. */
+  diverging: string[];
   /** Transient highlights for the event being shown. */
   focus: Record<string, string>;
   bloom: number;
@@ -65,7 +69,10 @@ export const THEMES: Record<Theme['name'], Theme> = {
     point: '#f3f5fb',
     groups: GROUPS,
     ramp: ['#141d3a', '#22346a', '#2a5d96', '#2f8fa8', '#63c7b8'],
-    states: { ...STATES, visited: '#2f8fd6' },
+    picture: ['#0d1224', '#2c3349', '#5a6279', '#959db2', '#d2d7e2'],
+    diverging: ['#f0a742', '#8c5a26', '#18203a', '#2a5d96', '#63b8ea'],
+    // On the dark stage, visited is lifted to a lighter blue; tree is then an aqua, so the two are told apart at a glance.
+    states: { ...STATES, visited: '#2f8fd6', tree: '#5fdfe6' },
     focus: FOCUS,
     bloom: 0.55,
   },
@@ -83,7 +90,9 @@ export const THEMES: Record<Theme['name'], Theme> = {
     point: '#2b3350',
     groups: GROUPS,
     ramp: ['#f4f7fc', '#d6e2f3', '#a9c5e6', '#79a5d6', '#4d82bf'],
-    states: { ...STATES, frontier: '#d9c400', rejected: '#c3c8d2', target: '#7a5cd6' },
+    picture: ['#1c2232', '#4a5163', '#7c8395', '#b5bbc7', '#eff1f5'],
+    diverging: ['#d55e00', '#eeb27c', '#f4f6fa', '#8fbbe3', '#1f6fb5'],
+    states: { ...STATES, frontier: '#d9c400', rejected: '#c3c8d2', target: '#7a5cd6', tree: '#17a2ab' },
     focus: { ...FOCUS, inspect: '#111111' },
     bloom: 0,
   },

@@ -8,8 +8,8 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { PlaneState, State, Structure } from '../model';
-import { fieldAt, formatNumber, type PlanePoint } from '../plane';
-import { damp, dampColor, type SceneView } from '../stage';
+import { collapsed, fieldAt, formatNumber, rampKind, rampPosition, type PlanePoint, type RampKind } from '../plane';
+import { damp, dampColor, ELEVATION, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
 import { label, removeLabel, setText } from './labels';
@@ -42,7 +42,10 @@ interface Trail {
   color: THREE.Color;
   /** The shaded inside of a filled path. */
   area: THREE.Mesh<THREE.ShapeGeometry, THREE.MeshBasicMaterial> | null;
+  /** A path whose points all coincide is drawn as a dot, as a line of no length would not show. */
+  dot: THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial>;
 }
+
 
 /** How strongly the inside of a filled path is shaded. */
 const FILL_OPACITY = 0.16;
@@ -80,6 +83,8 @@ export class PlaneView implements SceneView {
   private readonly depth: number;
   private readonly sphere = new THREE.SphereGeometry(RADIUS, 24, 16);
   private readonly diamond = new THREE.OctahedronGeometry(RADIUS * 1.7);
+  /** The dot drawn for a path of no length: a little wider than a line, so it reads as a mark. */
+  private readonly disc = new THREE.CircleGeometry(LINE * 1.6, 20);
   private readonly dots = new Map<number, Dot>();
   private readonly trails = new Map<string, Trail>();
   private readonly ticks: CSS2DObject[] = [];
@@ -110,6 +115,10 @@ export class PlaneView implements SceneView {
     if (this.relief) {
       this.board.rotation.x = -TILT;
       this.board.position.y = -(RELIEF_HEIGHT * Math.sin(TILT)) / 2;
+    } else if (final.field) {
+      // A flat field is a picture: it leans back by the camera's elevation, so that it faces the
+      // camera square and its rows and columns are not drawn as a trapezoid.
+      this.board.rotation.x = -ELEVATION;
     }
     // The name sits in the margin over the frame, which the axes leave free.
     this.title = label('ap-title ap-hidden', final.id);
@@ -198,8 +207,8 @@ export class PlaneView implements SceneView {
 
   // -- the field ----------------------------------------------------------------------
 
-  private rampColor(t: number, out: THREE.Color): THREE.Color {
-    const ramp = this.theme.ramp;
+  private rampColor(t: number, out: THREE.Color, kind: RampKind = 'sequential'): THREE.Color {
+    const ramp = kind === 'picture' ? this.theme.picture : kind === 'diverging' ? this.theme.diverging : this.theme.ramp;
     const scaled = Math.max(0, Math.min(1, t)) * (ramp.length - 1);
     const k = Math.min(ramp.length - 2, Math.floor(scaled));
     return out.set(ramp[k]).lerp(new THREE.Color(ramp[k + 1]), scaled - k);
@@ -227,6 +236,7 @@ export class PlaneView implements SceneView {
     const colors = new Float32Array(count * 3);
     const color = new THREE.Color();
     const span = f.max - f.min || 1;
+    const kind = rampKind(s);
     for (let r = 0; r < f.rows; r++) {
       for (let c = 0; c < f.cols; c++) {
         const k = r * f.cols + c;
@@ -234,7 +244,7 @@ export class PlaneView implements SceneView {
         positions[k * 3] = (c / (f.cols - 1) - 0.5) * this.width;
         positions[k * 3 + 1] = (r / (f.rows - 1) - 0.5) * this.depth;
         positions[k * 3 + 2] = this.relief ? Math.max(0, Math.min(1, t)) * RELIEF_HEIGHT : 0;
-        this.rampColor(t, color);
+        this.rampColor(kind === 'sequential' ? t : rampPosition(kind, f, f.values[k]), color, kind);
         colors[k * 3] = color.r;
         colors[k * 3 + 1] = color.g;
         colors[k * 3 + 2] = color.b;
@@ -386,20 +396,28 @@ export class PlaneView implements SceneView {
         const line = new Line2(new LineGeometry(), new LineMaterial({ worldUnits: true, linewidth: LINE }));
         line.renderOrder = 2;
         this.board.add(line);
-        trail = { line, revision: -1, color: new THREE.Color(), area: null };
+        const dot = new THREE.Mesh(this.disc, new THREE.MeshBasicMaterial());
+        dot.renderOrder = 2;
+        dot.visible = false;
+        this.board.add(dot);
+        trail = { line, revision: -1, color: new THREE.Color(), area: null, dot };
         this.trails.set(name, trail);
       }
-      trail.color.set(path.state ? theme.states[path.state] ?? theme.states.tree : theme.states.tree);
+      // A path without a state wears the first group colour, the blue paths have always had.
+      trail.color.set((path.state && theme.states[path.state]) || theme.groups[0]);
       if (trail.revision !== path.revision) {
         trail.revision = path.revision;
         this.shade(s, trail, path.fill ? path.points : null);
         const positions = this.pathPositions(s, path.points, path.closed);
-        trail.line.visible = positions.length >= 6;
+        const point = collapsed(path.points) && clipSegment(path.points[0], path.points[0], s) !== null;
+        trail.line.visible = positions.length >= 6 && !point;
         if (trail.line.visible) {
           trail.line.geometry.dispose();
           trail.line.geometry = new LineGeometry();
           trail.line.geometry.setPositions(positions);
         }
+        trail.dot.visible = point;
+        if (point) this.place(s, path.points[0][0], path.points[0][1], 0.06, trail.dot.position);
       }
     }
     for (const [name, trail] of this.trails) {
@@ -407,6 +425,8 @@ export class PlaneView implements SceneView {
         trail.line.geometry.dispose();
         trail.line.material.dispose();
         trail.line.removeFromParent();
+        trail.dot.material.dispose();
+        trail.dot.removeFromParent();
         this.shade(s, trail, null);
         this.trails.delete(name);
       }
@@ -489,6 +509,7 @@ export class PlaneView implements SceneView {
 
     for (const trail of this.trails.values()) {
       dampColor(trail.line.material.color, trail.color, lambda, dt);
+      trail.dot.material.color.copy(trail.line.material.color);
       if (trail.area) dampColor(trail.area.material.color, trail.color, lambda, dt);
     }
   }
@@ -501,6 +522,7 @@ export class PlaneView implements SceneView {
     for (const trail of this.trails.values()) {
       trail.line.geometry.dispose();
       trail.line.material.dispose();
+      trail.dot.material.dispose();
       trail.area?.geometry.dispose();
       trail.area?.material.dispose();
     }
@@ -518,5 +540,6 @@ export class PlaneView implements SceneView {
     this.frame.material.dispose();
     this.sphere.dispose();
     this.diamond.dispose();
+    this.disc.dispose();
   }
 }

@@ -581,6 +581,7 @@ algo-player:fullscreen .ap-source pre { font-size: 1rem; }
 
 algo-player .ap-cell { font-size: calc(var(--u) * 0.4px * var(--fit, 1)); }
 algo-player .ap-cell[data-state='frontier'] { color: #1a1a1a; }
+algo-player .ap-cell[data-state='tree'] { color: #0b1a22; }
 
 algo-player .ap-header {
   font-size: calc(var(--u) * 0.42px * var(--fit, 1));
@@ -712,8 +713,19 @@ algo-player .ap-item-name {
   max-width: calc(var(--u) * 1.2px);
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: clamp(8px, calc(var(--u) * 0.34px), 18px);
+  font-size: clamp(8px, calc(var(--u) * 0.34px * var(--fit, 1)), 18px);
   font-weight: 600;
   color: var(--stage-text);
+}
+/* A long name takes two lines, broken at a space or hyphen where it has one. */
+algo-player .ap-item-name.ap-wrap {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.05;
 }
 algo-player .ap-reference { color: var(--stage-muted); font-style: italic; }

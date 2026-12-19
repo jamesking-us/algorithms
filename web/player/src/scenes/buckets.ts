@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { BucketEntry, BucketsState, Structure } from '../model';
+import { formatNumber } from '../plane';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
@@ -108,7 +109,7 @@ export class BucketsView implements SceneView {
 
   private static text(entry: BucketEntry): string {
     const key = entry.label ?? String(entry.key);
-    return entry.value === null ? key : `${key}: ${entry.value}`;
+    return entry.value === null ? key : `${key}: ${formatNumber(entry.value)}`;
   }
 
   sync(structure: Structure, focus: TraceEvent | null): void {
@@ -183,8 +184,9 @@ export class BucketsView implements SceneView {
           tile.strokeColor.set(theme.states.done).multiplyScalar(boost);
           tile.fillColor.set(theme.nodeFill).lerp(new THREE.Color(theme.states.done), 0.35);
         } else {
-          tile.strokeColor.set(theme.states.tree);
-          tile.fillColor.set(theme.nodeFill).lerp(new THREE.Color(theme.states.tree), 0.16);
+          // An entry at rest wears the first group colour, a quiet blue that no state uses.
+          tile.strokeColor.set(theme.groups[0]);
+          tile.fillColor.set(theme.nodeFill).lerp(new THREE.Color(theme.groups[0]), 0.16);
         }
       });
     });

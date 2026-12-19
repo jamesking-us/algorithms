@@ -365,7 +365,7 @@ export class AlgoPlayer extends HTMLElement {
       else if (structure.kind === 'grid') {
         // Queues and stacks live in the tray; anything else on the stage makes a table worth naming.
         const titled = final.order.filter((other) => other !== id && final.structures[other].kind !== 'seq').length > 0;
-        this.views.push({ id, view: new GridView(structure, { titled, sample: sampleValues(structure, bundle.events) }) });
+        this.views.push({ id, view: new GridView(structure, { titled, sample: sampleValues(structure, bundle.events), events: bundle.events }) });
       }
       else if (structure.kind === 'buckets') {
         const titled = final.order.filter((other) => final.structures[other].kind === 'buckets').length > 1;

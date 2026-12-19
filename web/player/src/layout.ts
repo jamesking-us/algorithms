@@ -7,7 +7,9 @@
 // would be too small are drawn larger, up to their readable density, and the big views give
 // up the room for it. When even that does not fit, every view shrinks below its readable
 // density, the pictures (graphs, trees, planes) faster than the tables and strings of text,
-// whose small print is lost first.
+// whose small print is lost first. One view that would take more than a fair share of the
+// stage at its readable density (a tall network beside a small table) is asked for less first,
+// so that it alone cannot shrink every other view below what can be read.
 
 export interface Box {
   width: number;
@@ -168,13 +170,58 @@ export function balance(sizes: Box[], readable: number[], room: Box, yields: num
   if (n === 0) return { columns: [], scales: [], density: 1 };
   const need = readable.map((r) => (Number.isFinite(r) && r > 0 ? r : 1));
   const give = sizes.map((_, k) => (Number.isFinite(yields[k]) && yields[k] > 0 ? yields[k] : 1));
-  const all = groupings(n);
+  let best = choose(sizes, need, give, room);
+  let asked = need;
+  // When not every view can be read, a view that asks for more than a fair share of the stage is
+  // what holds the others down: ask less of it, and use that if it lets the others be read better.
+  if (best.t < 1 && n > 1) {
+    const fair = fairShares(sizes, need, room, give);
+    if (fair.some((r, k) => r < need[k])) {
+      const second = choose(sizes, fair, give, room);
+      if (second.t > best.t) {
+        best = second;
+        asked = fair;
+      }
+    }
+  }
+  const u = densities(asked, best.t, give);
+  const least = Math.min(...u);
+  return { columns: best.columns, scales: u.map((x) => x / least), density: least };
+}
+
+/** The best columns for these readable densities, and the largest t at which the views fit in them. */
+function choose(sizes: Box[], need: number[], give: number[], room: Box): { columns: number[][]; t: number } {
+  const all = groupings(sizes.length);
   let best = { columns: all[0], t: largest(sizes, need, give, all[0], room) };
   for (const columns of all.slice(1)) {
     const t = largest(sizes, need, give, columns, room);
     if (better(t, best.t, best.columns.length === 1, !inOrder(columns) && inOrder(best.columns))) best = { columns, t };
   }
-  const u = densities(need, best.t, give);
-  const least = Math.min(...u);
-  return { columns: best.columns, scales: u.map((x) => x / least), density: least };
+  return best;
+}
+
+/** The share of the stage's area one view may ask for when there are `n`: an equal share, but never less than this. */
+const FAIR_SHARE = 0.3;
+/** However much room a view would take, it is never asked to read at less than this part of its readable density. */
+const FAIR_FLOOR = 0.4;
+/** Views that yield at least this much are pictures (graphs, networks, planes, charts) rather than print. */
+const PICTURE = 0.75;
+
+/**
+ * Readable densities with every view's demand held to a fair share of the stage: for a picture
+ * (a view that yields at least PICTURE), no more than an equal share of the stage's area (at
+ * least FAIR_SHARE of it); for any view, no more than fits the stage on its own.
+ * A tall network or a big graph beside a small table is then drawn smaller, as a picture can be,
+ * rather than shrinking the table's numbers until they cannot be read.
+ */
+export function fairShares(sizes: Box[], readable: number[], room: Box, yields: number[] = []): number[] {
+  const share = Math.max(FAIR_SHARE, 1 / Math.max(1, sizes.length)) * room.width * room.height;
+  return readable.map((r, k) => {
+    const { width, height } = sizes[k];
+    // Tables and strings, whose print is the point, keep their claim to room; pictures give it up.
+    const picture = (yields[k] ?? 1) >= PICTURE;
+    const byArea = picture ? Math.sqrt(share / Math.max(1e-6, width * height)) : Infinity;
+    const alone = Math.min(room.width / Math.max(1e-6, width), room.height / Math.max(1e-6, height)) / MARGIN;
+    return Math.max(r * FAIR_FLOOR, Math.min(r, byArea, alone));
+  });
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { arrange, balance, columnsOf, densities, groupings, MARGIN, splits, VIEW_GAP } from '../src/layout';
+import { arrange, balance, columnsOf, densities, fairShares, groupings, MARGIN, splits, VIEW_GAP } from '../src/layout';
 
 const STAGE = { width: 826, height: 464 };
 
@@ -81,6 +81,32 @@ describe('balance', () => {
     const table = plan.density * plan.scales[2];
     expect(tree).toBeLessThan(28);
     expect(table / 32).toBeGreaterThan(tree / 28);
+  });
+
+  it('does not let one tall picture shrink every other view below what can be read', () => {
+    // A network 32 units high beside a table, a plane and a chart, as in magnitude pruning.
+    const sizes = [{ width: 15.6, height: 32 }, { width: 10.5, height: 10.3 }, { width: 11, height: 8.5 }, { width: 11, height: 6.1 }];
+    const readable = [30, 32, 32, 24];
+    const yields = [1, 0.8, 0.6, 0.8];
+    const plan = balance(sizes, readable, STAGE, yields);
+    const table = plan.density * plan.scales[2];
+    // Without a fair share the network alone pulls the table down to about half its readable density.
+    expect(table).toBeGreaterThan(0.85 * 32);
+    const scaled = sizes.map((s, k) => ({ width: s.width * plan.scales[k] * plan.density, height: s.height * plan.scales[k] * plan.density }));
+    const a = arrange(scaled, plan.columns, VIEW_GAP * plan.density);
+    expect(a.width * MARGIN).toBeLessThanOrEqual(STAGE.width + 1e-6);
+    expect(a.height * MARGIN).toBeLessThanOrEqual(STAGE.height + 1e-6);
+  });
+
+  it('holds a picture to a fair share of the stage, but leaves tables their claim and never asks too little', () => {
+    const sizes = [{ width: 15.6, height: 32 }, { width: 8, height: 6 }];
+    const fair = fairShares(sizes, [30, 32], STAGE, [1, 0.6]);
+    expect(fair[0]).toBeLessThan(30);
+    expect(fair[0]).toBeGreaterThanOrEqual(0.4 * 30);
+    expect(fair[1]).toBe(32);
+    // A table too big for the stage on its own is asked for no more than fits.
+    const big = fairShares([{ width: 40, height: 30 }, { width: 4, height: 4 }], [32, 32], STAGE, [0.6, 0.6]);
+    expect(big[0]).toBeLessThan(32);
   });
 
   it('decides from sizes alone, so the same views always get the same layout', () => {
