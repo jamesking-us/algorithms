@@ -10,7 +10,7 @@ Every animation is a recording of real code. Each implementation emits a languag
 **trace** of what it did; one web player renders traces. All four languages must produce the
 same trace for the same input, which is checked in CI.
 
-- [ROADMAP.md](ROADMAP.md): the plan, the catalog of 614 topics and what is done so far
+- [ROADMAP.md](ROADMAP.md): the plan, the catalog of 664 topics and what is done so far
 - [docs/adding-a-topic.md](docs/adding-a-topic.md): how to add a topic
 - [spec/trace-v1.md](spec/trace-v1.md): the trace format
 
