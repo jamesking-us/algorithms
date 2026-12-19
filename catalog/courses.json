@@ -632,7 +632,16 @@
             ["agents/property-based-shrinking", "The same idea for generated inputs."],
             ["developer-tools/coverage-guided-fuzzing", "Inputs kept because they reached new code."],
             ["agents/mutation-testing", "Would the tests notice if the code were wrong?"],
-            ["developer-tools/automated-program-repair", "Candidate patches, and the tests that accept one. Ask what the tests cannot see."]
+            ["developer-tools/automated-program-repair", "Candidate patches, and the tests that accept one. Ask what the tests cannot see."],
+            ["developer-tools/blame", "Which commit last changed each line, found by diffing back through history."]
+          ]
+        },
+        {
+          "title": "Storing history",
+          "topics": [
+            ["developer-tools/git-object-store", "Start here: a commit is a hash of a tree of hashes."],
+            ["developer-tools/rebase", "The same changes replayed on a new base, as new commits."],
+            ["developer-tools/content-defined-chunking", "Cut points chosen by the content, so one insertion does not shift every block."]
           ]
         },
         {
@@ -642,7 +651,9 @@
             ["developer-tools/three-way-merge", "Two sets of changes and their common ancestor."],
             ["agents/search-replace-edit", "How an agent writes a change down."],
             ["agents/merge-queue", "Keeping main green when many branches land."],
-            ["developer-tools/text-crdt", "Edits that commute, so no lock is needed."]
+            ["developer-tools/text-crdt", "Edits that commute, so no lock is needed."],
+            ["developer-tools/operational-transformation", "The older answer to the same problem: rewrite each edit against the ones it missed."],
+            ["developer-tools/syntax-tree-diff", "Comparing trees, where a line diff compares text."]
           ]
         },
         {
@@ -678,6 +689,8 @@
           "title": "Building and shipping",
           "topics": [
             ["developer-tools/incremental-build", "Rebuild only what a change can reach."],
+            ["developer-tools/test-impact-selection", "The same idea for tests: run only those a change can reach, and see what a missing edge costs."],
+            ["developer-tools/dependency-resolution", "Choosing versions that satisfy every constraint, and backing out when they cannot."],
             ["developer-tools/typosquat-check", "A dependency name that is almost right."],
             ["agents/secret-scanning", "Keys caught before they are committed."],
             ["agents/hash-chain-audit-log", "A record of what was done that shows tampering."]
