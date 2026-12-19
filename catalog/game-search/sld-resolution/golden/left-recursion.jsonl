@@ -1,0 +1,59 @@
+{"trace": 1, "topic": "game-search/sld-resolution", "input": "left-recursion"}
+{"op": "grid.new", "id": "program", "rows": 5, "cols": 1, "walls": [], "values": null, "row_labels": ["1: parent(tom, bob).", "2: parent(bob, pat).", "3: parent(pat, jim).", "4: anc(X, Y) :- anc(X, Z), parent(Z, Y).", "5: anc(X, Y) :- parent(X, Y)."], "col_labels": ["used"]}
+{"op": "seq.new", "id": "goals", "kind": "stack", "of": null}
+{"op": "seq.new", "id": "bindings", "kind": "stack", "of": null}
+{"op": "grid.new", "id": "answers", "rows": 0, "cols": 1, "walls": [], "values": null, "row_labels": [], "col_labels": ["W"]}
+{"op": "note", "text": "Query: anc(tom, W)?"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, W)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, W)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X1 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y1 = W"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 1}
+{"op": "seq.push_back", "id": "goals", "value": "parent(Z1, W)"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, Z1)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, Z1)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X2 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y2 = Z1"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 2}
+{"op": "seq.push_back", "id": "goals", "value": "parent(Z2, Z1)"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, Z2)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, Z2)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X3 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y3 = Z2"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 3}
+{"op": "seq.push_back", "id": "goals", "value": "parent(Z3, Z2)"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, Z3)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, Z3)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X4 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y4 = Z3"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 4}
+{"op": "seq.push_back", "id": "goals", "value": "parent(Z4, Z3)"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, Z4)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, Z4)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X5 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y5 = Z4"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 5}
+{"op": "seq.push_back", "id": "goals", "value": "parent(Z5, Z4)"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, Z5)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, Z5)"}
+{"op": "grid.get", "id": "program", "r": 3, "c": 0}
+{"op": "seq.push_back", "id": "bindings", "value": "X6 = tom"}
+{"op": "seq.push_back", "id": "bindings", "value": "Y6 = Z5"}
+{"op": "grid.set", "id": "program", "r": 3, "c": 0, "value": 6}
+{"op": "seq.push_back", "id": "goals", "value": "parent(Z6, Z5)"}
+{"op": "seq.push_back", "id": "goals", "value": "anc(tom, Z6)"}
+{"op": "seq.pop_back", "id": "goals"}
+{"op": "var", "name": "goal", "value": "anc(tom, Z6)"}
+{"op": "var", "name": "steps", "value": 6}
+{"op": "note", "text": "Stopped 7 goals deep: anc keeps calling itself with nothing new known. Prolog would go on until it ran out of memory"}

@@ -1,0 +1,68 @@
+{"trace": 1, "topic": "developer-tools/automated-program-repair", "input": "off-by-one"}
+{"op": "legend", "state": "target", "name": "Failing"}
+{"op": "legend", "state": "done", "name": "Passing"}
+{"op": "legend", "state": "pivot", "name": "Being changed"}
+{"op": "legend", "state": "visited", "name": "No fix here"}
+{"op": "legend", "state": "path", "name": "Patch"}
+{"op": "grid.new", "id": "program", "rows": 3, "cols": 5, "walls": [], "values": null, "row_labels": ["line 1", "line 2", "line 3"], "col_labels": ["when", "result", "left", "op", "right"]}
+{"op": "grid.text", "id": "program", "r": 0, "c": 1, "text": "bulk"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 2, "text": "qty"}
+{"op": "grid.text", "id": "program", "r": 0, "c": 3, "text": ">="}
+{"op": "grid.text", "id": "program", "r": 0, "c": 4, "text": "10"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 1, "text": "cost"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 2, "text": "qty"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 3, "text": "*"}
+{"op": "grid.text", "id": "program", "r": 1, "c": 4, "text": "3"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 0, "text": "bulk"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 1, "text": "cost"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 2, "text": "cost"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 3, "text": "-"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 4, "text": "4"}
+{"op": "grid.new", "id": "spectrum", "rows": 4, "cols": 5, "walls": [], "values": null, "row_labels": ["verdict", "line 1", "line 2", "line 3"], "col_labels": ["f(2) = 6", "f(5) = 15", "f(10) = 25", "f(12) = 31", "suspicion"]}
+{"op": "grid.text", "id": "spectrum", "r": 0, "c": 0, "text": "pass"}
+{"op": "grid.mark", "id": "spectrum", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.text", "id": "spectrum", "r": 1, "c": 0, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 2, "c": 0, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 0, "c": 1, "text": "pass"}
+{"op": "grid.mark", "id": "spectrum", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.text", "id": "spectrum", "r": 1, "c": 1, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 2, "c": 1, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 0, "c": 2, "text": "fail"}
+{"op": "grid.mark", "id": "spectrum", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.text", "id": "spectrum", "r": 1, "c": 2, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 2, "c": 2, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 3, "c": 2, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 0, "c": 3, "text": "fail"}
+{"op": "grid.mark", "id": "spectrum", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.text", "id": "spectrum", "r": 1, "c": 3, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 2, "c": 3, "text": "ran"}
+{"op": "grid.text", "id": "spectrum", "r": 3, "c": 3, "text": "ran"}
+{"op": "grid.set", "id": "spectrum", "r": 1, "c": 4, "value": 50}
+{"op": "grid.set", "id": "spectrum", "r": 2, "c": 4, "value": 50}
+{"op": "grid.set", "id": "spectrum", "r": 3, "c": 4, "value": 100}
+{"op": "note", "text": "Lines that failing tests run and passing tests do not are the most suspicious. Try small changes there first"}
+{"op": "grid.new", "id": "patches", "rows": 0, "cols": 5, "walls": [], "values": null, "row_labels": [], "col_labels": ["f(2) = 6", "f(5) = 15", "f(10) = 25", "f(12) = 31", "verdict"]}
+{"op": "grid.mark", "id": "spectrum", "r": 3, "c": 4, "state": "pivot"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 3, "text": "+"}
+{"op": "grid.mark", "id": "program", "r": 2, "c": 3, "state": "pivot"}
+{"op": "grid.add_row", "id": "patches", "label": "1: line 3, - to +"}
+{"op": "grid.text", "id": "patches", "r": 0, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "patches", "r": 0, "c": 1, "text": "pass"}
+{"op": "grid.text", "id": "patches", "r": 0, "c": 2, "text": "fail"}
+{"op": "var", "name": "candidates", "value": 1}
+{"op": "grid.text", "id": "patches", "r": 0, "c": 4, "text": "drop"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 3, "text": "-"}
+{"op": "grid.mark", "id": "program", "r": 2, "c": 3, "state": "idle"}
+{"op": "grid.text", "id": "program", "r": 2, "c": 4, "text": "5"}
+{"op": "grid.mark", "id": "program", "r": 2, "c": 4, "state": "pivot"}
+{"op": "grid.add_row", "id": "patches", "label": "2: line 3, 4 to 5"}
+{"op": "grid.text", "id": "patches", "r": 1, "c": 0, "text": "pass"}
+{"op": "grid.text", "id": "patches", "r": 1, "c": 1, "text": "pass"}
+{"op": "grid.text", "id": "patches", "r": 1, "c": 2, "text": "pass"}
+{"op": "grid.text", "id": "patches", "r": 1, "c": 3, "text": "pass"}
+{"op": "var", "name": "candidates", "value": 2}
+{"op": "grid.text", "id": "patches", "r": 1, "c": 4, "text": "keep"}
+{"op": "grid.mark", "id": "patches", "r": 1, "c": 4, "state": "path"}
+{"op": "grid.mark", "id": "program", "r": 2, "c": 4, "state": "path"}
+{"op": "note", "text": "Line 3 with 4 changed to 5 passes all 4 tests"}
+{"op": "note", "text": "It also passes the 1 test that was held back"}

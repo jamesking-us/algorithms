@@ -1,0 +1,37 @@
+{
+  "id": "game-search/cdcl-sat-solver",
+  "title": "Clause-learning SAT solver (CDCL)",
+  "module": "M",
+  "tier": 3,
+  "summary": "Decide whether a formula can be made true as DPLL does, but turn every conflict into a new clause that names its cause, and jump back as far as that clause allows.",
+  "complexity": {
+    "best": "O(n · m)",
+    "average": "O(2^n · n · m)",
+    "worst": "O(2^n · n · m)",
+    "space": "O(n + m + learned clauses)"
+  },
+  "inputs": [
+    {
+      "id": "learned-clause",
+      "title": "Two conflicts, two learned clauses, and the second guess is never retried"
+    },
+    {
+      "id": "no-learning",
+      "title": "The same formula with plain backtracking: five conflicts instead of two"
+    },
+    {
+      "id": "unsatisfiable",
+      "title": "Three pigeons, two holes: resolving reaches the empty clause"
+    },
+    {
+      "id": "easy",
+      "title": "No conflict at all: one guess and propagation"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/cdcl_sat_solver.py",
+    "cpp": "impl/cpp/topics/game_search/cdcl_sat_solver.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/CdclSatSolver.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/CdclSatSolver.java"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "game-search/actor-critic",
+  "title": "Actor-critic",
+  "module": "M",
+  "tier": 3,
+  "summary": "Learn a policy and a value estimate together: after every step the critic says whether the move turned out better or worse than expected, and the actor shifts towards or away from it.",
+  "complexity": {
+    "best": "O(e)",
+    "average": "O(e · L)",
+    "worst": "O(e · L)",
+    "space": "O(states · actions)"
+  },
+  "inputs": [
+    {
+      "id": "short-path",
+      "title": "The critic's surprise steers the actor to the three-step path"
+    },
+    {
+      "id": "slow-critic",
+      "title": "A critic that barely learns holds the actor back"
+    },
+    {
+      "id": "reinforce",
+      "title": "REINFORCE on the same seed waits for episodes to end, and learns less"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/actor_critic.py",
+    "cpp": "impl/cpp/topics/game_search/actor_critic.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/ActorCritic.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/ActorCritic.java"
+  }
+}

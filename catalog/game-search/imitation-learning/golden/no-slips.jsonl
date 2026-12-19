@@ -1,0 +1,100 @@
+{"trace": 1, "topic": "game-search/imitation-learning", "input": "no-slips"}
+{"op": "legend", "state": "done", "name": "Labelled by the expert"}
+{"op": "legend", "state": "active", "name": "Learner"}
+{"op": "legend", "state": "target", "name": "Goal"}
+{"op": "grid.new", "id": "expert", "rows": 2, "cols": 9, "walls": [[1, 1], [1, 3], [1, 5], [1, 7], [1, 8]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.new", "id": "learner", "rows": 2, "cols": 9, "walls": [[1, 1], [1, 3], [1, 5], [1, 7], [1, 8]], "values": null, "row_labels": null, "col_labels": null}
+{"op": "grid.mark", "id": "expert", "r": 0, "c": 8, "state": "target"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 8, "state": "target"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 0, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 1, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 2, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 3, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 4, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 5, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 6, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 0, "c": 7, "text": "→"}
+{"op": "grid.text", "id": "expert", "r": 1, "c": 0, "text": "↑"}
+{"op": "grid.text", "id": "expert", "r": 1, "c": 2, "text": "↑"}
+{"op": "grid.text", "id": "expert", "r": 1, "c": 4, "text": "↑"}
+{"op": "grid.text", "id": "expert", "r": 1, "c": 6, "text": "↑"}
+{"op": "plot.new", "id": "success rate", "series": ["success"], "x_label": "round", "y_label": "walks that reach the goal, %"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 7, "state": "done"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 0, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 1, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 2, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 3, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 4, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 5, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 6, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 0, "c": 7, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 1, "c": 0, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 1, "c": 2, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 1, "c": 4, "text": "→"}
+{"op": "grid.text", "id": "learner", "r": 1, "c": 6, "text": "→"}
+{"op": "var", "name": "round", "value": 0}
+{"op": "var", "name": "expert queries", "value": 16}
+{"op": "var", "name": "labelled cells", "value": 8}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 7, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 8, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 8, "state": "target"}
+{"op": "note", "text": "The learner's first test walk reaches the goal"}
+{"op": "plot.add", "id": "success rate", "series": "success", "x": 0, "y": 100}
+{"op": "var", "name": "success %", "value": 100}
+{"op": "var", "name": "round", "value": 1}
+{"op": "var", "name": "expert queries", "value": 32}
+{"op": "var", "name": "labelled cells", "value": 8}
+{"op": "plot.add", "id": "success rate", "series": "success", "x": 1, "y": 100}
+{"op": "var", "name": "success %", "value": 100}
+{"op": "var", "name": "round", "value": 2}
+{"op": "var", "name": "expert queries", "value": 48}
+{"op": "var", "name": "labelled cells", "value": 8}
+{"op": "plot.add", "id": "success rate", "series": "success", "x": 2, "y": 100}
+{"op": "var", "name": "success %", "value": 100}
+{"op": "var", "name": "round", "value": 3}
+{"op": "var", "name": "expert queries", "value": 64}
+{"op": "var", "name": "labelled cells", "value": 8}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 0, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 3, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 4, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 4, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 5, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 5, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 6, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 6, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 7, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 7, "state": "done"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 8, "state": "active"}
+{"op": "grid.mark", "id": "learner", "r": 0, "c": 8, "state": "target"}
+{"op": "note", "text": "The learner's first test walk reaches the goal"}
+{"op": "plot.add", "id": "success rate", "series": "success", "x": 3, "y": 100}
+{"op": "var", "name": "success %", "value": 100}
+{"op": "note", "text": "After 3 rounds every test walk reaches the goal"}

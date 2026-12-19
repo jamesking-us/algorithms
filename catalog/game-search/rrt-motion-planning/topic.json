@@ -1,0 +1,37 @@
+{
+  "id": "game-search/rrt-motion-planning",
+  "title": "RRT motion planning",
+  "module": "M",
+  "tier": 2,
+  "summary": "Find a path among obstacles by growing a tree from the start: pick a random point, step from the nearest tree node towards it, and keep the step if it hits nothing.",
+  "complexity": {
+    "best": "O(d / step)",
+    "average": "O(k²)",
+    "worst": "O(k²)",
+    "space": "O(k)"
+  },
+  "inputs": [
+    {
+      "id": "wall-with-gap",
+      "title": "A wall with one gap: the tree finds its way through"
+    },
+    {
+      "id": "open-space",
+      "title": "No obstacles: the tree reaches the goal in a few dozen samples"
+    },
+    {
+      "id": "narrow-passage",
+      "title": "A gap half a step wide takes three times the samples"
+    },
+    {
+      "id": "no-goal-bias",
+      "title": "The wall again, never aiming at the goal"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/game_search/rrt_motion_planning.py",
+    "cpp": "impl/cpp/topics/game_search/rrt_motion_planning.cpp",
+    "csharp": "impl/csharp/Topics/GameSearch/RrtMotionPlanning.cs",
+    "java": "impl/java/src/main/java/topics/gamesearch/RrtMotionPlanning.java"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "machine-learning/belief-propagation",
+  "title": "Belief propagation",
+  "module": "N",
+  "tier": 3,
+  "summary": "Compute every variable's marginal in a graphical model by passing messages along edges: exact in two sweeps on a tree, an approximation when the graph has a loop.",
+  "complexity": {
+    "best": "O(e)",
+    "average": "O(e)",
+    "worst": "O(r · e)",
+    "space": "O(e)"
+  },
+  "inputs": [
+    {
+      "id": "chain",
+      "title": "A chain with evidence at both ends: two sweeps, exact"
+    },
+    {
+      "id": "tree",
+      "title": "Evidence on one leaf reaches every other node"
+    },
+    {
+      "id": "weak-loop",
+      "title": "A loop with weak couplings: close to the exact answer"
+    },
+    {
+      "id": "strong-loop",
+      "title": "A loop with strong couplings: the evidence is counted twice"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/machine_learning/belief_propagation.py",
+    "cpp": "impl/cpp/topics/machine_learning/belief_propagation.cpp",
+    "csharp": "impl/csharp/Topics/MachineLearning/BeliefPropagation.cs",
+    "java": "impl/java/src/main/java/topics/machinelearning/BeliefPropagation.java"
+  }
+}

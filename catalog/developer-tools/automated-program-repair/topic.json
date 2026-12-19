@@ -1,0 +1,37 @@
+{
+  "id": "developer-tools/automated-program-repair",
+  "title": "Automated program repair",
+  "module": "S",
+  "tier": 2,
+  "summary": "Fix a failing program automatically: rank lines by how much more the failing tests run them, try small changes to the most suspicious lines, and keep the first that passes every test.",
+  "complexity": {
+    "best": "O(t · n)",
+    "average": "O(p · t · n)",
+    "worst": "O(n · k · t · n)",
+    "space": "O(t · n)"
+  },
+  "inputs": [
+    {
+      "id": "off-by-one",
+      "title": "A constant off by one, on the only line the failing tests alone run"
+    },
+    {
+      "id": "wrong-operator",
+      "title": "A plus that should be a minus: the third candidate passes"
+    },
+    {
+      "id": "overfitting",
+      "title": "A patch that passes every test and is still wrong"
+    },
+    {
+      "id": "no-fix",
+      "title": "One more test, and no single change passes them all"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/developer_tools/automated_program_repair.py",
+    "cpp": "impl/cpp/topics/developer_tools/automated_program_repair.cpp",
+    "csharp": "impl/csharp/Topics/DeveloperTools/AutomatedProgramRepair.cs",
+    "java": "impl/java/src/main/java/topics/developertools/AutomatedProgramRepair.java"
+  }
+}

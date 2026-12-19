@@ -1,0 +1,123 @@
+{"trace": 1, "topic": "developer-tools/program-synthesis", "input": "found"}
+{"op": "legend", "state": "target", "name": "Wanted"}
+{"op": "legend", "state": "done", "name": "Matches"}
+{"op": "legend", "state": "path", "name": "Found"}
+{"op": "legend", "state": "frontier", "name": "Wrong"}
+{"op": "grid.new", "id": "bank", "rows": 0, "cols": 3, "walls": [], "values": null, "row_labels": [], "col_labels": ["x=0", "x=1", "x=2"]}
+{"op": "grid.new", "id": "sizes", "rows": 0, "cols": 2, "walls": [], "values": null, "row_labels": [], "col_labels": ["tried", "kept"]}
+{"op": "grid.add_row", "id": "bank", "label": "wanted"}
+{"op": "grid.set", "id": "bank", "r": 0, "c": 0, "value": -1}
+{"op": "grid.mark", "id": "bank", "r": 0, "c": 0, "state": "target"}
+{"op": "grid.set", "id": "bank", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "bank", "r": 0, "c": 1, "state": "target"}
+{"op": "grid.set", "id": "bank", "r": 0, "c": 2, "value": 7}
+{"op": "grid.mark", "id": "bank", "r": 0, "c": 2, "state": "target"}
+{"op": "grid.new", "id": "examples", "rows": 5, "cols": 2, "walls": [], "values": null, "row_labels": ["x=0", "x=1", "x=2", "held out: x=3", "held out: x=4"], "col_labels": ["want", "got"]}
+{"op": "grid.set", "id": "examples", "r": 0, "c": 0, "value": -1}
+{"op": "grid.set", "id": "examples", "r": 1, "c": 0, "value": 1}
+{"op": "grid.set", "id": "examples", "r": 2, "c": 0, "value": 7}
+{"op": "grid.set", "id": "examples", "r": 3, "c": 0, "value": 17}
+{"op": "grid.set", "id": "examples", "r": 4, "c": 0, "value": 31}
+{"op": "grid.add_row", "id": "sizes", "label": "size 1"}
+{"op": "var", "name": "candidate", "value": "x: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "x"}
+{"op": "grid.set", "id": "bank", "r": 1, "c": 0, "value": 0}
+{"op": "grid.set", "id": "bank", "r": 1, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "bank", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "bank", "r": 1, "c": 2, "value": 2}
+{"op": "var", "name": "candidate", "value": "1: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "1"}
+{"op": "grid.set", "id": "bank", "r": 2, "c": 0, "value": 1}
+{"op": "grid.set", "id": "bank", "r": 2, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "bank", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "bank", "r": 2, "c": 2, "value": 1}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 0, "value": 2}
+{"op": "grid.set", "id": "sizes", "r": 0, "c": 1, "value": 2}
+{"op": "var", "name": "tried", "value": 2}
+{"op": "var", "name": "kept", "value": 2}
+{"op": "grid.add_row", "id": "sizes", "label": "size 3"}
+{"op": "var", "name": "candidate", "value": "x + x: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "x + x"}
+{"op": "grid.set", "id": "bank", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "bank", "r": 3, "c": 1, "value": 2}
+{"op": "grid.set", "id": "bank", "r": 3, "c": 2, "value": 4}
+{"op": "var", "name": "candidate", "value": "x - x: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "x - x"}
+{"op": "grid.set", "id": "bank", "r": 4, "c": 0, "value": 0}
+{"op": "grid.set", "id": "bank", "r": 4, "c": 1, "value": 0}
+{"op": "grid.set", "id": "bank", "r": 4, "c": 2, "value": 0}
+{"op": "var", "name": "candidate", "value": "x * x: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "x * x"}
+{"op": "grid.set", "id": "bank", "r": 5, "c": 0, "value": 0}
+{"op": "grid.set", "id": "bank", "r": 5, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "bank", "r": 5, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "bank", "r": 5, "c": 2, "value": 4}
+{"op": "var", "name": "candidate", "value": "x + 1: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "x + 1"}
+{"op": "grid.set", "id": "bank", "r": 6, "c": 0, "value": 1}
+{"op": "grid.set", "id": "bank", "r": 6, "c": 1, "value": 2}
+{"op": "grid.set", "id": "bank", "r": 6, "c": 2, "value": 3}
+{"op": "var", "name": "candidate", "value": "x - 1: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "x - 1"}
+{"op": "grid.set", "id": "bank", "r": 7, "c": 0, "value": -1}
+{"op": "grid.mark", "id": "bank", "r": 7, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "bank", "r": 7, "c": 1, "value": 0}
+{"op": "grid.set", "id": "bank", "r": 7, "c": 2, "value": 1}
+{"op": "var", "name": "candidate", "value": "x * 1 behaves like x: dropped"}
+{"op": "grid.get", "id": "bank", "r": 1, "c": 0}
+{"op": "var", "name": "candidate", "value": "1 + x behaves like x + 1: dropped"}
+{"op": "grid.get", "id": "bank", "r": 6, "c": 0}
+{"op": "var", "name": "candidate", "value": "1 - x: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "1 - x"}
+{"op": "grid.set", "id": "bank", "r": 8, "c": 0, "value": 1}
+{"op": "grid.set", "id": "bank", "r": 8, "c": 1, "value": 0}
+{"op": "grid.set", "id": "bank", "r": 8, "c": 2, "value": -1}
+{"op": "var", "name": "candidate", "value": "1 * x behaves like x: dropped"}
+{"op": "grid.get", "id": "bank", "r": 1, "c": 0}
+{"op": "var", "name": "candidate", "value": "1 + 1: kept"}
+{"op": "grid.add_row", "id": "bank", "label": "1 + 1"}
+{"op": "grid.set", "id": "bank", "r": 9, "c": 0, "value": 2}
+{"op": "grid.set", "id": "bank", "r": 9, "c": 1, "value": 2}
+{"op": "grid.set", "id": "bank", "r": 9, "c": 2, "value": 2}
+{"op": "var", "name": "candidate", "value": "1 - 1 behaves like x - x: dropped"}
+{"op": "grid.get", "id": "bank", "r": 4, "c": 0}
+{"op": "var", "name": "candidate", "value": "1 * 1 behaves like 1: dropped"}
+{"op": "grid.get", "id": "bank", "r": 2, "c": 0}
+{"op": "grid.set", "id": "sizes", "r": 1, "c": 0, "value": 12}
+{"op": "grid.set", "id": "sizes", "r": 1, "c": 1, "value": 7}
+{"op": "var", "name": "tried", "value": 14}
+{"op": "var", "name": "kept", "value": 9}
+{"op": "note", "text": "Larger sizes are built the same way: from here on only their counts are shown"}
+{"op": "grid.add_row", "id": "sizes", "label": "size 5"}
+{"op": "grid.set", "id": "sizes", "r": 2, "c": 0, "value": 84}
+{"op": "grid.set", "id": "sizes", "r": 2, "c": 1, "value": 18}
+{"op": "var", "name": "tried", "value": 98}
+{"op": "var", "name": "kept", "value": 27}
+{"op": "grid.add_row", "id": "sizes", "label": "size 7"}
+{"op": "grid.set", "id": "sizes", "r": 3, "c": 0, "value": 272}
+{"op": "grid.set", "id": "sizes", "r": 3, "c": 1, "value": 50}
+{"op": "var", "name": "tried", "value": 370}
+{"op": "var", "name": "kept", "value": 77}
+{"op": "var", "name": "candidate", "value": null}
+{"op": "grid.add_row", "id": "bank", "label": "(x * (x + x)) - 1"}
+{"op": "grid.set", "id": "bank", "r": 10, "c": 0, "value": -1}
+{"op": "grid.mark", "id": "bank", "r": 10, "c": 0, "state": "done"}
+{"op": "grid.set", "id": "bank", "r": 10, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "bank", "r": 10, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "bank", "r": 10, "c": 2, "value": 7}
+{"op": "grid.mark", "id": "bank", "r": 10, "c": 2, "state": "done"}
+{"op": "grid.mark", "id": "bank", "r": 10, "c": 0, "state": "path"}
+{"op": "grid.mark", "id": "bank", "r": 10, "c": 1, "state": "path"}
+{"op": "grid.mark", "id": "bank", "r": 10, "c": 2, "state": "path"}
+{"op": "note", "text": "(x * (x + x)) - 1 gives the wanted output on every example, and nothing smaller does"}
+{"op": "grid.set", "id": "examples", "r": 0, "c": 1, "value": -1}
+{"op": "grid.mark", "id": "examples", "r": 0, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "examples", "r": 1, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "examples", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "examples", "r": 2, "c": 1, "value": 7}
+{"op": "grid.mark", "id": "examples", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "examples", "r": 3, "c": 1, "value": 17}
+{"op": "grid.mark", "id": "examples", "r": 3, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "examples", "r": 4, "c": 1, "value": 31}
+{"op": "grid.mark", "id": "examples", "r": 4, "c": 1, "state": "done"}
+{"op": "note", "text": "It is right on the 2 held-out examples as well"}
