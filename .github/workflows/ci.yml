@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A full build takes under an hour; a stalled runner should fail, not hold the queue for six.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -61,6 +63,8 @@ jobs:
         with:
           workspaces: impl/rust -> ../../build/rust
       - name: Rust tests
+        # About two minutes normally; a runner once stalled here for over an hour.
+        timeout-minutes: 20
         run: cargo test --release --target-dir ../../build/rust
         working-directory: impl/rust
       - name: C tests
