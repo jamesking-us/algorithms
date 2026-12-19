@@ -81,7 +81,31 @@ describe('formatNumber', () => {
     expect(formatNumber(0.70736512)).toBe('0.7074');
     expect(formatNumber(0.5)).toBe('0.5');
     expect(formatNumber(1234.5678)).toBe('1235');
+    expect(formatNumber(12345.678)).toBe('12346');
+    expect(formatNumber(62.8125)).toBe('62.81');
     expect(formatNumber('abc')).toBe('abc');
+  });
+
+  it('keeps integers exact, however large', () => {
+    expect(formatNumber(9007199254740991)).toBe('9007199254740991');
+    expect(formatNumber(-40)).toBe('-40');
+  });
+
+  it('never writes an exponent, and writes a value that is zero at its precision as 0', () => {
+    expect(formatNumber(1.733e-17)).toBe('0');
+    expect(formatNumber(-4.4e-16)).toBe('0');
+    expect(formatNumber(2.0950605046365922e-6)).toBe('0.0000021');
+    expect(formatNumber(-3.109420242797256e-5)).toBe('-0.00003109');
+    expect(formatNumber(0.1 + 0.2)).toBe('0.3');
+    expect(formatNumber(2.9999999999)).toBe('3');
+    for (const value of [1e-30, 3.3e-9, 7.1e-7, 0.000123456, 1.5e-4, 123.456, 98765.4321]) {
+      expect(formatNumber(value)).not.toMatch(/e/);
+    }
+  });
+
+  it('drops trailing zeros rather than padding', () => {
+    expect(formatNumber(0.25)).toBe('0.25');
+    expect(formatNumber(1.5)).toBe('1.5');
   });
 });
 

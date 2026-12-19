@@ -1,4 +1,4 @@
-// The tray under the stage: call stack, queues and stacks, variables and counters.
+// The tray beside the code: call stack, queues and stacks, variables and counters.
 // These are plain HTML, updated from the model's state at each step.
 
 import { COUNTER_LABELS, type SeqState, type State } from './model';

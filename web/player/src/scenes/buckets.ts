@@ -57,6 +57,15 @@ export class BucketsView implements SceneView {
     }
   }
 
+  /** Small print is lost first, so this view keeps more of its size than the pictures when room is short. */
+  yields(): number {
+    return 0.6;
+  }
+
+  readable(): number {
+    return 32;
+  }
+
   size(): { width: number; height: number } {
     return {
       width: Math.max(6, this.extent.count) * PITCH + 0.8,

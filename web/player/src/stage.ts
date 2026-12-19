@@ -5,8 +5,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 
+import { arrange, balance, MARGIN, VIEW_GAP } from './layout';
 import type { State, Structure } from './model';
 import type { Theme } from './theme';
 import type { TraceEvent } from './trace';
@@ -16,6 +17,16 @@ export interface SceneView {
   readonly group: THREE.Group;
   /** World-space width and height the view needs. */
   size(): { width: number; height: number };
+  /**
+   * Pixels per world unit at which the view's text is comfortable to read. On a stage shared
+   * with other views it is drawn at least this large when there is room.
+   */
+  readable?(): number;
+  /**
+   * How readily the view gives up its readable density when the stage is too small for every
+   * view to have it: 1 for a picture, less for a table or a string, whose small print goes first.
+   */
+  yields?(): number;
   /** Set animation targets from the structure's state. `focus` is the event being shown. */
   sync(structure: Structure, focus: TraceEvent | null, state: State): void;
   /** Move towards the targets. `rate` scales animation speed; Infinity snaps. */
@@ -37,7 +48,8 @@ export function dampColor(current: THREE.Color, target: THREE.Color, lambda: num
 
 const FOV = 20;
 const ELEVATION = THREE.MathUtils.degToRad(9);
-const VIEW_GAP = 1.2;
+/** Readable density for a view that does not give its own: about what bars and graphs need. */
+const DEFAULT_READABLE = 28;
 
 const BACKDROP_VERTEX = /* glsl */ `
   varying vec2 vUv;
@@ -65,50 +77,6 @@ const BACKDROP_FRAGMENT = /* glsl */ `
   }
 `;
 
-interface Arrangement {
-  width: number;
-  height: number;
-  columns: number;
-  positions: { x: number; y: number }[];
-}
-
-/** Every way of writing n as an ordered sum: [3], [1, 2], [2, 1], [1, 1, 1] for n = 3. */
-export function splits(n: number): number[][] {
-  if (n <= 0) return [];
-  const out: number[][] = [[n]];
-  for (let first = 1; first < n; first++) for (const rest of splits(n - first)) out.push([first, ...rest]);
-  return out;
-}
-
-/** Stack the views in columns holding `split[k]` views each, with every column centred vertically. */
-export function arrange(sizes: { width: number; height: number }[], split: number[]): Arrangement {
-  const columns: { width: number; height: number; from: number; count: number }[] = [];
-  let from = 0;
-  for (const count of split) {
-    const mine = sizes.slice(from, from + count);
-    columns.push({
-      width: Math.max(...mine.map((s) => s.width)),
-      height: mine.reduce((sum, s) => sum + s.height, 0) + VIEW_GAP * (count - 1),
-      from,
-      count,
-    });
-    from += count;
-  }
-  const width = Math.max(1, columns.reduce((sum, c) => sum + c.width, 0) + VIEW_GAP * Math.max(0, columns.length - 1));
-  const height = Math.max(1, ...columns.map((c) => c.height));
-  const positions: { x: number; y: number }[] = [];
-  let left = -width / 2;
-  for (const column of columns) {
-    let top = column.height / 2;
-    for (let k = column.from; k < column.from + column.count; k++) {
-      positions.push({ x: left + column.width / 2, y: top - sizes[k].height / 2 });
-      top -= sizes[k].height + VIEW_GAP;
-    }
-    left += column.width + VIEW_GAP;
-  }
-  return { width, height, columns: columns.length, positions };
-}
-
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
@@ -119,6 +87,12 @@ export class Stage {
   private readonly backdrop: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
   private readonly observer: ResizeObserver;
   private views: SceneView[] = [];
+  /** Each view's scale and readable density, as the last layout chose them. */
+  private scales: number[] = [];
+  private needs: number[] = [];
+  private yields: number[] = [];
+  /** The --u last written on each label, so that a label is restyled only when its size changes. */
+  private readonly written = new WeakMap<HTMLElement, string>();
   private distance = 30;
   private parallax = new THREE.Vector2();
   private parallaxTarget = new THREE.Vector2();
@@ -200,13 +174,18 @@ export class Stage {
     for (const view of this.views) view.setTheme(theme);
   }
 
-  /** Replace the views on stage. They are laid out in the order given. */
-  setViews(views: SceneView[]): void {
+  /**
+   * Replace the views on stage. They are laid out in the order given. `readable` and `yields` give
+   * each view's readable density and how readily it gives it up, for views that do not say themselves.
+   */
+  setViews(views: SceneView[], readable: (number | undefined)[] = [], yields: (number | undefined)[] = []): void {
     for (const view of this.views) {
       this.scene.remove(view.group);
       view.dispose();
     }
     this.views = views;
+    this.needs = views.map((view, k) => view.readable?.() ?? readable[k] ?? DEFAULT_READABLE);
+    this.yields = views.map((view, k) => view.yields?.() ?? yields[k] ?? 1);
     for (const view of views) {
       view.setTheme(this.theme);
       this.scene.add(view.group);
@@ -215,8 +194,10 @@ export class Stage {
   }
 
   /**
-   * Put the views in one column or in several side by side, whichever lets them be drawn
-   * larger in the space there is, and move the camera back until everything fits.
+   * Put the views in one column or in several side by side, give each a scale so that the text
+   * in every one of them can be read where the stage allows it (see ./layout.ts), and move the
+   * camera back until everything fits. Sizes come from each structure's whole extent, so the
+   * layout is decided once for a trace and changes only when the stage is resized.
    */
   layout(): void {
     const sizes = this.views.map((view) => view.size());
@@ -224,24 +205,18 @@ export class Stage {
     const aspect = this.camera.aspect;
     // The strip under the key is left clear: the views fit in what is below it and are centred there.
     const covered = Math.min(0.3, Math.max(0, this.headroom()) / Math.max(1, this.host.clientHeight));
-    const distanceFor = (box: { width: number; height: number }) =>
-      Math.max(box.height / 2 / half / (1 - covered), box.width / 2 / (half * aspect));
-
-    // Try every way of cutting the views, in order, into side-by-side columns.
-    let best = arrange(sizes, sizes.length ? [sizes.length] : []);
-    let bestDistance = distanceFor(best);
-    for (const split of splits(sizes.length)) {
-      if (split.length === 1) continue;
-      const candidate = arrange(sizes, split);
-      // More columns have to be clearly better: one column reads top to bottom, in the order things were made.
-      if (distanceFor(candidate) < bestDistance * (best.columns === 1 ? 0.85 : 1)) {
-        best = candidate;
-        bestDistance = distanceFor(candidate);
-      }
-    }
-    this.distance = Math.max(1, bestDistance) * 1.06;
+    const room = { width: Math.max(1, this.host.clientWidth), height: Math.max(1, this.host.clientHeight) * (1 - covered) };
+    const plan = balance(sizes, this.needs, room, this.yields);
+    this.scales = plan.scales;
+    const scaled = sizes.map((size, k) => ({ width: size.width * plan.scales[k], height: size.height * plan.scales[k] }));
+    const best = arrange(scaled, plan.columns, VIEW_GAP);
+    const distance = Math.max(best.height / 2 / half / (1 - covered), best.width / 2 / (half * aspect));
+    this.distance = Math.max(1, distance) * MARGIN;
     const drop = this.distance * half * covered;
-    this.views.forEach((view, k) => view.group.position.set(best.positions[k].x, best.positions[k].y - drop, 0));
+    this.views.forEach((view, k) => {
+      view.group.position.set(best.positions[k].x, best.positions[k].y - drop, 0);
+      view.group.scale.setScalar(plan.scales[k]);
+    });
 
     // The backdrop sits far behind everything and always fills the view.
     const far = this.distance * 3 + 50;
@@ -282,7 +257,19 @@ export class Stage {
     );
     this.camera.lookAt(0, 0, 0);
 
-    this.labels.domElement.style.setProperty('--u', String(this.pixelsPerUnit));
+    const unit = this.pixelsPerUnit;
+    this.labels.domElement.style.setProperty('--u', String(unit));
+    // Text is sized from --u, so a view drawn at a scale of its own gives its labels their own --u.
+    this.views.forEach((view, k) => {
+      const own = String(unit * (this.scales[k] ?? 1));
+      view.group.traverse((object) => {
+        if (!(object instanceof CSS2DObject)) return;
+        const element = object.element;
+        if (this.written.get(element) === own) return;
+        element.style.setProperty('--u', own);
+        this.written.set(element, own);
+      });
+    });
     this.composer.render(dt);
     this.labels.render(this.scene, this.camera);
   }

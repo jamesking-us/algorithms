@@ -109,6 +109,13 @@ algo-player .ap-pointer.ap-above::after {
   margin-top: 0.15em;
 }
 
+/* A tag over a tree's node sits across the link from the parent: a backing keeps it readable. */
+algo-player .ap-pointer.ap-tag {
+  padding: 0.1em 0.35em 0;
+  border-radius: 0.4em;
+  background: color-mix(in srgb, var(--stage-bg) 82%, transparent);
+}
+
 algo-player .ap-pointer.ap-side::after {
   content: '▶';
   font-size: 0.7em;
@@ -332,11 +339,22 @@ algo-player select {
 
 /* -- tray -------------------------------------------------------------------------- */
 
+/* Variables, the call stack and the counters sit under the code, beside the stage, so they are in
+   view with it; on a narrow screen they come straight after the controls. */
+algo-player .ap-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
 algo-player .ap-tray {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
+
+algo-player .ap-tray:empty { display: none; }
 
 algo-player .ap-panel {
   flex: 1 1 180px;
@@ -435,6 +453,7 @@ algo-player.ap-resizing .ap-source { scroll-behavior: auto; }
 
 algo-player .ap-code {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   min-width: 0;
   min-height: 320px;
@@ -539,14 +558,18 @@ algo-player:fullscreen {
   font-size: 1.15rem;
 }
 
-algo-player:fullscreen .ap-stage { aspect-ratio: auto; flex: 1; min-height: 0; }
+/* The panels sit beside the stage, so in lecture mode the stage takes all the height there is. */
+algo-player:fullscreen .ap-stage { aspect-ratio: auto; flex: 1; min-height: 0; max-height: none; }
+algo-player:fullscreen .ap-side,
+algo-player:fullscreen .ap-code { min-height: 0; }
 algo-player:fullscreen .ap-caption { font-size: 1.5rem; }
 algo-player:fullscreen .ap-source pre { font-size: 1rem; }
 
 @media (max-width: 960px) {
   algo-player { grid-template-columns: minmax(0, 1fr); gap: var(--ap-gap); }
   algo-player .ap-divider { display: none; }
-  algo-player .ap-code { height: 420px; }
+  algo-player .ap-side { display: contents; }
+  algo-player .ap-code { height: 420px; flex: none; order: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -651,7 +674,14 @@ algo-player .ap-char {
   color: #f3f5fb;
 }
 
-algo-player .ap-char[data-state='rejected'] { opacity: 0.55; }
+/* Ruled out: the letter is muted and struck through, on a dark, thin tile, so it reads as gone in either theme. */
+algo-player .ap-char[data-state='rejected'] {
+  color: var(--stage-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 0.14em;
+  text-decoration-color: #d55e00;
+}
+algo-player .ap-char[data-light='true'] { color: #1a1a1a; }
 
 algo-player .ap-disc {
   font-size: clamp(9px, calc(var(--u) * 0.36px), 22px);

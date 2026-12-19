@@ -77,3 +77,29 @@ export function quote(char: string | undefined): string {
   if (char === undefined) return '?';
   return char === ' ' ? 'a space' : `'${char}'`;
 }
+
+/** How a long text is cut into bands: `bands` rows of tiles, each `width` characters wide. */
+export interface Wrap {
+  width: number;
+  bands: number;
+}
+
+/** Texts longer than this wrap onto several bands of equal width. */
+export const WRAP_AFTER = 32;
+
+/** Bands for a picture `columns` characters wide: one if it fits, else as few equal ones as do. */
+export function wrapWidth(columns: number, most = WRAP_AFTER): Wrap {
+  const bands = Math.max(1, Math.ceil(columns / most));
+  return { bands, width: Math.max(1, Math.ceil(columns / bands)) };
+}
+
+/**
+ * The band and the column in it of position `slot` of the top text (fractional while a text
+ * slides). A text aligned under another is placed by the other's positions, so each of its
+ * characters stays under the character it lines up with, in whichever band that is.
+ */
+export function bandOf(slot: number, wrap: Wrap): { band: number; column: number } {
+  if (wrap.bands <= 1) return { band: 0, column: slot };
+  const band = Math.min(wrap.bands - 1, Math.max(0, Math.floor((slot + 0.5) / wrap.width)));
+  return { band, column: slot - band * wrap.width };
+}

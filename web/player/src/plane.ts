@@ -215,8 +215,14 @@ export function applyPlot(s: PlotState, e: TraceEvent): void {
     : { xMin: e.x, xMax: e.x, yMin: e.y, yMax: e.y };
 }
 
-/** A number for a caption: integers as they are, others to four significant figures. */
+/**
+ * A number for a caption: integers exactly as they are, others to four significant figures and
+ * never in exponent notation (at most eight decimals, so 2.1e-6 reads 0.0000021). A value that
+ * is zero at that precision, such as the rounding error 1.7e-17, reads 0.
+ */
 export function formatNumber(value: unknown): string {
-  if (typeof value !== 'number' || Number.isInteger(value)) return String(value);
-  return String(parseFloat(value.toPrecision(4)));
+  if (typeof value !== 'number' || !Number.isFinite(value) || Number.isInteger(value)) return String(value);
+  const decimals = Math.max(0, Math.min(8, 3 - Math.floor(Math.log10(Math.abs(value)))));
+  const text = value.toFixed(decimals).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  return /^-?0$/.test(text) ? '0' : text;
 }
