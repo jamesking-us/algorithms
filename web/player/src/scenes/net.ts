@@ -15,6 +15,16 @@ const ROW = 2.5;
 const RADIUS = 0.68;
 const POSITIVE = '#56B4E9';
 const NEGATIVE = '#E69F00';
+/** Pixels between neurons in a column below which the biases are left out. */
+const CROWDED = 30;
+/** The colour key under the network, one clause per line when it is wider than the network. */
+const KEY = ['blue: positive weight', 'orange: negative weight', 'thicker: stronger'];
+/** World units from the layer titles down to the colour key when there is room. */
+const KEY_GAP = 0.6;
+/** The `.ap-tick` font size in pixels, as player.css sets it, and a rough width of its letters. */
+const tickPixels = (unit: number): number => Math.min(15, Math.max(8, unit * 0.3));
+const TICK_CHAR = 0.52;
+const TICK_LINE = 1.25;
 
 interface Neuron {
   layer: number;
@@ -68,6 +78,10 @@ export class NetView implements SceneView {
   private readonly captions: CSS2DObject[] = [];
   private theme!: Theme;
   private last: { s: NetState; focus: TraceEvent | null } | null = null;
+  private crowded = false;
+  private unit = 0;
+  private key!: CSS2DObject;
+  private bottom = 0;
 
   /** `final` is the network at the end of the trace; its largest weights fix the line widths. */
   constructor(final: NetState) {
@@ -135,10 +149,38 @@ export class NetView implements SceneView {
       }
     }
 
-    const key = label('ap-tick', 'blue: positive weight · orange: negative weight · thicker: stronger');
-    key.position.set(0, bottom - 0.6, 0);
+    const key = label('ap-tick', KEY.join(' · '));
+    key.position.set(0, bottom - KEY_GAP, 0);
     this.group.add(key);
     this.captions.push(key);
+    this.key = key;
+    this.bottom = bottom;
+  }
+
+  /**
+   * On a stage shared with other views a tall network can be drawn small. Labels keep a smallest
+   * font size, so then the biases under the neurons would run into the next neuron and are left
+   * out, and the colour key, wider than the network, takes one line per clause and moves down
+   * clear of the layer titles.
+   */
+  setDensity(unit: number): void {
+    if (Math.abs(unit - this.unit) <= this.unit * 0.01) return;
+    this.unit = unit;
+    const crowded = unit * ROW < CROWDED;
+    if (crowded !== this.crowded) {
+      this.crowded = crowded;
+      for (const column of this.neurons) for (const neuron of column) neuron.bias?.element.classList.toggle('ap-hidden', crowded);
+    }
+    const font = tickPixels(unit);
+    const whole = KEY.join(' · ');
+    const stacked = whole.length * TICK_CHAR * font > this.size().width * unit;
+    const lines = stacked ? KEY.length : 1;
+    this.key.element.textContent = stacked ? KEY.join('\n') : whole;
+    this.key.element.style.whiteSpace = stacked ? 'pre' : '';
+    this.key.element.style.textAlign = stacked ? 'center' : '';
+    // From the layer titles' middle to the key's middle: half a title, a little air, half the key.
+    const drop = Math.max(KEY_GAP, (font * TICK_LINE * (1 + lines)) / 2 / unit);
+    this.key.position.setY(this.bottom - drop);
   }
 
   size(): { width: number; height: number } {

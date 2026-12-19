@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { apply, emptyState } from '../src/model';
-import { fieldAt, formatNumber, type PlaneState, type PlotState } from '../src/plane';
+import { fieldAt, formatNumber, rampKind, rampPosition, type PlaneField, type PlaneState, type PlotState } from '../src/plane';
 import type { TraceEvent } from '../src/trace';
 
 function run(events: TraceEvent[]) {
@@ -188,5 +188,36 @@ describe('captions for table reads', () => {
     const model = new Model(events);
     const before = structuredClone(model.stateAt(2));
     expect(caption(events[2], before, model.stateAt(3))).toBe('Read ratings[rating] = 1564');
+  });
+});
+
+describe('rampKind', () => {
+  const field = (min: number, max: number, fixed = true): PlaneField => ({ cols: 2, rows: 2, values: [min, max, min, max], relief: false, min, max, fixed, revision: 1 });
+
+  it('draws a fixed-scale field in a plane without axes as a picture, in greys', () => {
+    expect(rampKind({ xLabel: null, yLabel: null, field: field(0, 9) })).toBe('picture');
+    // An image with a darker gutter between its parts is still a picture.
+    expect(rampKind({ xLabel: null, yLabel: null, field: field(-0.5, 1) })).toBe('picture');
+  });
+
+  it('draws a fixed-scale field that spans zero about evenly with a diverging ramp, zero in the middle', () => {
+    const residual = field(-2.25, 2.25);
+    expect(rampKind({ xLabel: null, yLabel: null, field: residual })).toBe('diverging');
+    expect(rampPosition('diverging', residual, 0)).toBe(0.5);
+    expect(rampPosition('diverging', residual, -2.25)).toBe(0);
+    expect(rampPosition('diverging', residual, 2.25)).toBe(1);
+  });
+
+  it('keeps the usual ramp for maps with axes, fitted scales and landscapes', () => {
+    expect(rampKind({ xLabel: 'x', yLabel: 'y', field: field(0, 1) })).toBe('sequential');
+    expect(rampKind({ xLabel: null, yLabel: null, field: field(0, 9, false) })).toBe('sequential');
+    expect(rampKind({ xLabel: null, yLabel: null, field: { ...field(-1, 1), relief: true } })).toBe('sequential');
+    expect(rampKind({ xLabel: null, yLabel: null, field: null })).toBe('sequential');
+  });
+});
+
+describe('formatNumber and exponents', () => {
+  it('never writes a number in exponent notation', () => {
+    for (const value of [5e-4, 5e-7, 1.5e-12, 1e21, -3e25, 123456.789, 0.000123]) expect(formatNumber(value)).not.toMatch(/e/);
   });
 });

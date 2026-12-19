@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { decimalsFor, sampleValues, tableDecimals, tileNumber } from '../src/table';
+import { cellFit, columnWidth, decimalsFor, sampleValues, tableDecimals, tileNumber, WIDEST_COLUMN, widestTexts } from '../src/table';
 
 describe('tileNumber', () => {
   it('shows reals briefly, without a leading zero, and never in exponent notation', () => {
@@ -13,6 +13,11 @@ describe('tileNumber', () => {
     expect([0.375, 0.05, 0.001, -0.004, 1, 0.3].map((v) => tileNumber(v, 2))).toEqual(['.38', '.05', '0', '0', '1', '.30']);
     expect(tileNumber(2.5, 0)).toBe('3');
     expect(tileNumber(62.8125, 1)).toBe('62.8');
+  });
+
+  it('never writes an integer in exponent notation, however large', () => {
+    expect(tileNumber(1e21)).toBe('1000000000000000000000');
+    expect(tileNumber(-2.5e22)).toBe('-25000000000000000000000');
   });
 
   it('keeps integers exact', () => {
@@ -65,5 +70,32 @@ describe('sampleValues', () => {
       { op: 'grid.set', id: 't', r: 1, c: 1, value: 30.5 },
     ];
     expect(sampleValues(final, events)).toEqual([0.75, null, 0.5, 30.5]);
+  });
+});
+
+describe('column widths', () => {
+  it('keeps a tile for up to three characters and widens a column for longer text, within limits', () => {
+    expect([0, 1, 3].map(columnWidth)).toEqual([1, 1, 1]);
+    expect(columnWidth(7)).toBeGreaterThan(1.9);
+    expect(columnWidth(7)).toBeLessThan(2.2);
+    expect(columnWidth(50)).toBe(WIDEST_COLUMN);
+  });
+
+  it('sets text at full size where its column was made for it, and smaller only past the widest column', () => {
+    for (const chars of [1, 3, 5, 8, 10]) expect(cellFit(chars, columnWidth(chars))).toBe(1);
+    expect(cellFit(4)).toBeCloseTo(0.77, 2);
+    expect(cellFit(20, columnWidth(20))).toBeLessThan(0.6);
+  });
+
+  it('finds the longest text each column holds at any time, numbers as the tiles write them', () => {
+    const final = { id: 't', cols: 3, values: ['holding', 0.5, null] as (number | string | null)[] };
+    const events = [
+      { op: 'grid.new', id: 't', values: [[null, null, null]] },
+      { op: 'grid.text', id: 't', r: 0, c: 0, text: 'waiting' },
+      { op: 'grid.set', id: 't', r: 0, c: 1, value: 0.123456 },
+      { op: 'grid.set', id: 't', r: 0, c: 2, value: 1234567 },
+      { op: 'grid.set', id: 'other', r: 0, c: 2, value: 'a much longer text' },
+    ];
+    expect(widestTexts(final, events, [null, 2, null])).toEqual([7, 3, 7]);
   });
 });

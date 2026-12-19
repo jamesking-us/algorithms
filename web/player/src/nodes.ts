@@ -4,6 +4,7 @@
 // so where each node is drawn is part of the state and is recomputed after every change.
 // Positions are in abstract units: `x` counts columns from the left, `y` counts rows.
 
+import { formatNumber } from './plane';
 import type { TraceEvent } from './trace';
 
 export interface LinkedNode {
@@ -62,7 +63,7 @@ export function findNode(s: NodesState, id: number | null | undefined): LinkedNo
 export function nodeText(node: LinkedNode | undefined): string {
   if (!node) return '?';
   if (node.keys) return `[${node.keys.join(', ')}]`;
-  return node.label ?? String(node.value);
+  return node.label ?? formatNumber(node.value);
 }
 
 /** Columns that each key of a node with several keys takes up in a tree. */

@@ -27,6 +27,11 @@ export interface SceneView {
    * view to have it: 1 for a picture, less for a table or a string, whose small print goes first.
    */
   yields?(): number;
+  /**
+   * Told, each frame, the pixels per world unit the view is drawn at, for a view that keeps its
+   * text apart by a distance in pixels. It should do nothing when the number has not changed.
+   */
+  setDensity?(unit: number): void;
   /** Set animation targets from the structure's state. `focus` is the event being shown. */
   sync(structure: Structure, focus: TraceEvent | null, state: State): void;
   /** Move towards the targets. `rate` scales animation speed; Infinity snaps. */
@@ -47,7 +52,8 @@ export function dampColor(current: THREE.Color, target: THREE.Color, lambda: num
 }
 
 const FOV = 20;
-const ELEVATION = THREE.MathUtils.degToRad(9);
+/** How far above the stage the camera looks down from. A view that must not look skewed can lean back by as much. */
+export const ELEVATION = THREE.MathUtils.degToRad(9);
 /** Readable density for a view that does not give its own: about what bars and graphs need. */
 const DEFAULT_READABLE = 28;
 
@@ -261,6 +267,7 @@ export class Stage {
     this.labels.domElement.style.setProperty('--u', String(unit));
     // Text is sized from --u, so a view drawn at a scale of its own gives its labels their own --u.
     this.views.forEach((view, k) => {
+      view.setDensity?.(unit * (this.scales[k] ?? 1));
       const own = String(unit * (this.scales[k] ?? 1));
       view.group.traverse((object) => {
         if (!(object instanceof CSS2DObject)) return;

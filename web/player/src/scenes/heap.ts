@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { ArrayState, State, Structure } from '../model';
+import { formatNumber } from '../plane';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
@@ -138,7 +139,7 @@ export class HeapView implements SceneView {
         target.color.copy(look.color);
         target.glow = look.glow;
       }
-      setText(ball.value, String(item.value));
+      setText(ball.value, formatNumber(item.value));
     });
     for (const [key, ball] of this.balls) {
       if (!ball.seen) {

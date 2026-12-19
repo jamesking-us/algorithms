@@ -17,7 +17,12 @@ const WIDTH = 7;
 const HEIGHT = 4.2;
 const LINE = 0.07;
 /** World units between the baselines of two names beside the chart. */
-const NAME_GAP = 0.42;
+const NAME_GAP = 0.48;
+/**
+ * Pixels between the baselines of two names, at least: the names are never set smaller than 9
+ * pixels, so on a small chart they need more than NAME_GAP world units to stay apart.
+ */
+const NAME_GAP_PIXELS = 12;
 /** Roughly how wide one character of the chart's small text is, in world units. */
 const TICK_CHAR = 0.17;
 const NAME_CHAR = 0.22;
@@ -137,6 +142,8 @@ export class PlotView implements SceneView {
   private readonly right: number;
   /** How each series is drawn: through its points, or as a step function. */
   private readonly styles: ('line' | 'step')[];
+  /** Pixels per world unit the chart is drawn at, as the stage last said, or 0 before it has. */
+  private unit = 0;
 
   /** `final` is the chart at the end of the trace; its extent fixes the scales. */
   constructor(final: PlotState) {
@@ -274,9 +281,23 @@ export class PlotView implements SceneView {
       }
     });
     this.syncReferences(s);
+    this.placeNames();
+  }
 
-    // Names of series that end close together, and of reference lines, are moved apart, each as
-    // little as it can be, with a thin leader back to its line if it had to move.
+  /** The stage draws the chart at `unit` pixels per world unit: the names may need to move further apart. */
+  setDensity(unit: number): void {
+    if (Math.abs(unit - this.unit) < 0.01 * Math.max(unit, 1)) return;
+    this.unit = unit;
+    if (this.last) this.placeNames();
+  }
+
+  /**
+   * Names of series that end close together, and of reference lines, are moved apart, each as
+   * little as it can be, with a thin leader back to its line if it had to move. They are kept a
+   * line of text apart at the size they are drawn, which on a small chart is more than NAME_GAP.
+   */
+  private placeNames(): void {
+    const gap = this.unit > 0 ? Math.max(NAME_GAP, NAME_GAP_PIXELS / this.unit) : NAME_GAP;
     const placed: Placed[] = [];
     for (const visual of this.series) {
       if (visual.count >= 1 && visual.name.visible) placed.push({ name: visual.name, leader: visual.leader, x: visual.target.x, y: visual.target.y });
@@ -285,7 +306,7 @@ export class PlotView implements SceneView {
     for (const reference of this.references.values()) {
       if (reference.y !== null) placed.push({ name: reference.name, leader: reference.leader, x: WIDTH / 2, y: reference.y });
     }
-    const heights = spreadLabels(placed.map((p) => p.y), NAME_GAP, -HEIGHT / 2 - 0.3, HEIGHT / 2 + 0.3);
+    const heights = spreadLabels(placed.map((p) => p.y), gap, -HEIGHT / 2 - 0.3, HEIGHT / 2 + 0.3);
     placed.forEach((p, k) => {
       const moved = Math.abs(heights[k] - p.y) > 0.06;
       const gapX = moved ? 0.42 : 0.25;

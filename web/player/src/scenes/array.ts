@@ -5,14 +5,18 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { ArrayState, State, Structure } from '../model';
+import { formatNumber } from '../plane';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
+import { nameLayout } from '../labelfit';
 import { label, removeLabel, setText } from './labels';
 
 const PITCH = 1.25;
 const BAR = 1;
 const BELOW = 2.1; // room under the floor for indices, ranges and pointers
+/** More room under the floor when some names under the bars take two lines. */
+const NAME_DROP = 0.34;
 const ABOVE = 1.0; // room over the tallest bar for its value
 
 const MIRROR_VERTEX = /* glsl */ `
@@ -87,6 +91,8 @@ export class ArrayView implements SceneView {
   private pointerRows = 0;
   /** Whether the elements carry names, which replace the indices under the bars. */
   private readonly labelled: boolean;
+  /** Extra room under the floor for names set on two lines, or 0. */
+  private readonly drop: number;
 
   /** `final` is the array at the end of the trace; its length fixes the layout. */
   /** How far the slots stand right of centre, to leave room on the left for the array's name. */
@@ -96,6 +102,7 @@ export class ArrayView implements SceneView {
   constructor(final: ArrayState, options: { tallest?: number; titled?: boolean } = {}) {
     this.shift = options.titled ? Math.min(3.2, 0.27 * final.id.length + 0.2) / 2 : 0;
     this.labelled = !!final.labelled;
+    this.drop = this.labelled && final.items.some((item) => nameLayout(item.label ?? '').wrap) ? NAME_DROP : 0;
     this.n = Math.max(1, final.items.length);
     this.tallest = options.tallest ?? Math.max(4, this.n * PITCH * 0.4);
     this.floor = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5 }));
@@ -119,11 +126,11 @@ export class ArrayView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: this.n * PITCH + 1.5 + 2 * this.shift, height: this.tallest + ABOVE + BELOW };
+    return { width: this.n * PITCH + 1.5 + 2 * this.shift, height: this.tallest + ABOVE + BELOW + this.drop };
   }
 
   private get floorY(): number {
-    return -(this.tallest + ABOVE + BELOW) / 2 + BELOW;
+    return -(this.tallest + ABOVE + BELOW + this.drop) / 2 + BELOW + this.drop;
   }
 
   private slotX(i: number): number {
@@ -192,8 +199,15 @@ export class ArrayView implements SceneView {
         this.bars.set(item.key, bar);
       }
       if (bar.name) {
-        setText(bar.name, item.label ?? '');
-        bar.name.element.title = item.label ?? '';
+        const name = item.label ?? '';
+        if (bar.name.element.textContent !== name) {
+          // A long name is shrunk a little, or set on two lines, rather than cut short.
+          const fit = nameLayout(name);
+          bar.name.element.style.setProperty('--fit', String(fit.fit));
+          bar.name.element.classList.toggle('ap-wrap', fit.wrap);
+        }
+        setText(bar.name, name);
+        bar.name.element.title = name;
       }
       bar.seen = true;
       const target = bar.target;
@@ -242,7 +256,7 @@ export class ArrayView implements SceneView {
         }
         target.lift = 0;
       }
-      setText(bar.value, String(item.value));
+      setText(bar.value, formatNumber(item.value));
     });
     for (const [key, bar] of this.bars) {
       if (!bar.seen) {
@@ -397,7 +411,7 @@ export class ArrayView implements SceneView {
       bar.value.position.set(bar.x, y + bar.height + 0.42, swing);
       bar.value.element.style.opacity = String(Math.max(0.35, bar.opacity));
       if (bar.name) {
-        bar.name.position.set(bar.x, floorY - 0.5, BAR / 2);
+        bar.name.position.set(bar.x, floorY - 0.5 - this.drop / 2, BAR / 2);
         bar.name.element.style.opacity = String(Math.max(0.5, bar.opacity));
       }
     }
@@ -409,13 +423,13 @@ export class ArrayView implements SceneView {
       const right = this.slotX(range.hi) + PITCH / 2 - 0.08;
       range.mesh.scale.set(Math.max(0.05, right - left), 0.08, 0.08);
       range.mesh.position.set((left + right) / 2, floorY - 0.14, BAR / 2);
-      range.name.position.set((left + right) / 2, floorY - 1.0 - (this.pointerRows + range.row) * 0.48, BAR / 2);
+      range.name.position.set((left + right) / 2, floorY - 1.0 - this.drop - (this.pointerRows + range.row) * 0.48, BAR / 2);
     }
 
     for (const pointer of this.pointers.values()) {
       pointer.x = damp(pointer.x, pointer.targetX, lambda, dt);
       pointer.row = damp(pointer.row, pointer.targetRow, lambda, dt);
-      pointer.object.position.set(pointer.x, floorY - 1.0 - pointer.row * 0.48, BAR / 2);
+      pointer.object.position.set(pointer.x, floorY - 1.0 - this.drop - pointer.row * 0.48, BAR / 2);
     }
   }
 
