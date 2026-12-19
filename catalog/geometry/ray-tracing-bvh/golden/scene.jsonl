@@ -1,0 +1,234 @@
+{"trace": 1, "topic": "geometry/ray-tracing-bvh", "input": "scene"}
+{"op": "legend", "state": "frontier", "name": "Bounding box"}
+{"op": "legend", "state": "visited", "name": "Box the ray enters"}
+{"op": "legend", "state": "target", "name": "Box ruled out: subtree skipped"}
+{"op": "legend", "state": "done", "name": "Circle hit"}
+{"op": "legend", "state": "path", "name": "Ray"}
+{"op": "plane.new", "id": "scene", "x_min": 0.0, "x_max": 40.0, "y_min": 0.0, "y_max": 30.0, "x_label": null, "y_label": null}
+{"op": "plane.path", "id": "scene", "name": "circle 0", "points": [[21.0, 12.0], [20.923879532511286, 12.38268343236509], [20.707106781186546, 12.707106781186548], [20.38268343236509, 12.923879532511286], [20.0, 13.0], [19.61731656763491, 12.923879532511286], [19.292893218813454, 12.707106781186548], [19.076120467488714, 12.38268343236509], [19.0, 12.0], [19.076120467488714, 11.61731656763491], [19.292893218813454, 11.292893218813452], [19.61731656763491, 11.076120467488714], [20.0, 11.0], [20.38268343236509, 11.076120467488714], [20.707106781186546, 11.292893218813452], [20.923879532511286, 11.61731656763491]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 1", "points": [[38.0, 15.0], [37.84775906502257, 15.76536686473018], [37.41421356237309, 16.414213562373096], [36.76536686473018, 16.847759065022572], [36.0, 17.0], [35.23463313526982, 16.847759065022572], [34.58578643762691, 16.414213562373096], [34.15224093497743, 15.76536686473018], [34.0, 15.0], [34.15224093497743, 14.23463313526982], [34.58578643762691, 13.585786437626904], [35.23463313526982, 13.152240934977428], [36.0, 13.0], [36.76536686473018, 13.152240934977426], [37.41421356237309, 13.585786437626904], [37.84775906502257, 14.234633135269819]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 2", "points": [[18.0, 5.0], [17.923879532511286, 5.38268343236509], [17.707106781186546, 5.707106781186548], [17.38268343236509, 5.923879532511287], [17.0, 6.0], [16.61731656763491, 5.923879532511287], [16.292893218813454, 5.707106781186548], [16.076120467488714, 5.38268343236509], [16.0, 5.0], [16.076120467488714, 4.61731656763491], [16.292893218813454, 4.292893218813452], [16.61731656763491, 4.076120467488714], [17.0, 4.0], [17.38268343236509, 4.076120467488713], [17.707106781186546, 4.292893218813452], [17.923879532511286, 4.6173165676349095]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 3", "points": [[14.5, 15.0], [14.385819298766929, 15.574025148547635], [14.060660171779821, 16.060660171779823], [13.574025148547635, 16.38581929876693], [13.0, 16.5], [12.425974851452365, 16.38581929876693], [11.939339828220179, 16.060660171779823], [11.614180701233071, 15.574025148547635], [11.5, 15.0], [11.614180701233071, 14.425974851452365], [11.939339828220179, 13.939339828220179], [12.425974851452365, 13.614180701233071], [13.0, 13.5], [13.574025148547635, 13.614180701233071], [14.060660171779821, 13.939339828220179], [14.385819298766929, 14.425974851452365]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 4", "points": [[38.5, 4.0], [38.38581929876693, 4.574025148547634], [38.06066017177982, 5.060660171779821], [37.57402514854763, 5.38581929876693], [37.0, 5.5], [36.42597485145237, 5.38581929876693], [35.93933982822018, 5.060660171779821], [35.61418070123307, 4.574025148547635], [35.5, 4.0], [35.61418070123307, 3.4259748514523656], [35.93933982822018, 2.939339828220179], [36.42597485145237, 2.61418070123307], [37.0, 2.5], [37.57402514854763, 2.61418070123307], [38.06066017177982, 2.9393398282201786], [38.38581929876693, 3.4259748514523647]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 5", "points": [[30.5, 20.0], [30.38581929876693, 20.574025148547634], [30.060660171779823, 21.060660171779823], [29.574025148547634, 21.38581929876693], [29.0, 21.5], [28.425974851452366, 21.38581929876693], [27.939339828220177, 21.060660171779823], [27.61418070123307, 20.574025148547634], [27.5, 20.0], [27.61418070123307, 19.425974851452366], [27.939339828220177, 18.939339828220177], [28.425974851452363, 18.61418070123307], [29.0, 18.5], [29.574025148547634, 18.61418070123307], [30.060660171779823, 18.939339828220177], [30.38581929876693, 19.425974851452363]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 6", "points": [[22.5, 27.0], [22.38581929876693, 27.574025148547634], [22.060660171779823, 28.060660171779823], [21.574025148547634, 28.38581929876693], [21.0, 28.5], [20.425974851452366, 28.38581929876693], [19.939339828220177, 28.060660171779823], [19.61418070123307, 27.574025148547634], [19.5, 27.0], [19.61418070123307, 26.425974851452366], [19.939339828220177, 25.939339828220177], [20.425974851452363, 25.61418070123307], [21.0, 25.5], [21.574025148547634, 25.61418070123307], [22.060660171779823, 25.939339828220177], [22.38581929876693, 26.425974851452363]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 7", "points": [[17.5, 11.0], [17.38581929876693, 11.574025148547635], [17.060660171779823, 12.060660171779821], [16.574025148547634, 12.385819298766929], [16.0, 12.5], [15.425974851452365, 12.385819298766929], [14.939339828220179, 12.060660171779821], [14.614180701233071, 11.574025148547635], [14.5, 11.0], [14.614180701233071, 10.425974851452365], [14.939339828220179, 9.939339828220179], [15.425974851452365, 9.614180701233071], [16.0, 9.5], [16.574025148547634, 9.614180701233071], [17.060660171779823, 9.939339828220179], [17.38581929876693, 10.425974851452365]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 8", "points": [[14.5, 23.0], [14.385819298766929, 23.574025148547634], [14.060660171779821, 24.060660171779823], [13.574025148547635, 24.38581929876693], [13.0, 24.5], [12.425974851452365, 24.38581929876693], [11.939339828220179, 24.060660171779823], [11.614180701233071, 23.574025148547634], [11.5, 23.0], [11.614180701233071, 22.425974851452366], [11.939339828220179, 21.939339828220177], [12.425974851452365, 21.61418070123307], [13.0, 21.5], [13.574025148547635, 21.61418070123307], [14.060660171779821, 21.939339828220177], [14.385819298766929, 22.425974851452363]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 9", "points": [[27.5, 16.0], [27.38581929876693, 16.574025148547634], [27.060660171779823, 17.060660171779823], [26.574025148547634, 17.38581929876693], [26.0, 17.5], [25.425974851452366, 17.38581929876693], [24.939339828220177, 17.060660171779823], [24.61418070123307, 16.574025148547634], [24.5, 16.0], [24.61418070123307, 15.425974851452365], [24.939339828220177, 14.939339828220179], [25.425974851452363, 14.614180701233071], [26.0, 14.5], [26.574025148547634, 14.614180701233071], [27.060660171779823, 14.939339828220179], [27.38581929876693, 15.425974851452365]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 10", "points": [[35.0, 9.0], [34.923879532511286, 9.38268343236509], [34.707106781186546, 9.707106781186548], [34.38268343236509, 9.923879532511286], [34.0, 10.0], [33.61731656763491, 9.923879532511286], [33.292893218813454, 9.707106781186548], [33.076120467488714, 9.38268343236509], [33.0, 9.0], [33.076120467488714, 8.61731656763491], [33.292893218813454, 8.292893218813452], [33.61731656763491, 8.076120467488714], [34.0, 8.0], [34.38268343236509, 8.076120467488714], [34.707106781186546, 8.292893218813452], [34.923879532511286, 8.61731656763491]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 11", "points": [[28.0, 9.0], [27.847759065022572, 9.76536686473018], [27.414213562373096, 10.414213562373096], [26.76536686473018, 10.847759065022574], [26.0, 11.0], [25.23463313526982, 10.847759065022574], [24.585786437626904, 10.414213562373096], [24.152240934977428, 9.76536686473018], [24.0, 9.0], [24.152240934977428, 8.23463313526982], [24.585786437626904, 7.585786437626905], [25.23463313526982, 7.152240934977427], [26.0, 7.0], [26.76536686473018, 7.152240934977427], [27.414213562373096, 7.585786437626905], [27.847759065022572, 8.234633135269819]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 12", "points": [[22.5, 8.0], [22.38581929876693, 8.574025148547635], [22.060660171779823, 9.060660171779821], [21.574025148547634, 9.385819298766929], [21.0, 9.5], [20.425974851452366, 9.385819298766929], [19.939339828220177, 9.060660171779821], [19.61418070123307, 8.574025148547635], [19.5, 8.0], [19.61418070123307, 7.425974851452366], [19.939339828220177, 6.939339828220179], [20.425974851452363, 6.61418070123307], [21.0, 6.5], [21.574025148547634, 6.61418070123307], [22.060660171779823, 6.939339828220179], [22.38581929876693, 7.425974851452365]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 13", "points": [[27.5, 26.0], [27.38581929876693, 26.574025148547634], [27.060660171779823, 27.060660171779823], [26.574025148547634, 27.38581929876693], [26.0, 27.5], [25.425974851452366, 27.38581929876693], [24.939339828220177, 27.060660171779823], [24.61418070123307, 26.574025148547634], [24.5, 26.0], [24.61418070123307, 25.425974851452366], [24.939339828220177, 24.939339828220177], [25.425974851452363, 24.61418070123307], [26.0, 24.5], [26.574025148547634, 24.61418070123307], [27.060660171779823, 24.939339828220177], [27.38581929876693, 25.425974851452363]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 14", "points": [[38.5, 21.0], [38.38581929876693, 21.574025148547634], [38.06066017177982, 22.060660171779823], [37.57402514854763, 22.38581929876693], [37.0, 22.5], [36.42597485145237, 22.38581929876693], [35.93933982822018, 22.060660171779823], [35.61418070123307, 21.574025148547634], [35.5, 21.0], [35.61418070123307, 20.425974851452366], [35.93933982822018, 19.939339828220177], [36.42597485145237, 19.61418070123307], [37.0, 19.5], [37.57402514854763, 19.61418070123307], [38.06066017177982, 19.939339828220177], [38.38581929876693, 20.425974851452363]], "closed": true, "state": null}
+{"op": "plane.path", "id": "scene", "name": "circle 15", "points": [[23.0, 17.0], [22.923879532511286, 17.38268343236509], [22.707106781186546, 17.707106781186546], [22.38268343236509, 17.923879532511286], [22.0, 18.0], [21.61731656763491, 17.923879532511286], [21.292893218813454, 17.707106781186546], [21.076120467488714, 17.38268343236509], [21.0, 17.0], [21.076120467488714, 16.61731656763491], [21.292893218813454, 16.292893218813454], [21.61731656763491, 16.076120467488714], [22.0, 16.0], [22.38268343236509, 16.076120467488714], [22.707106781186546, 16.292893218813454], [22.923879532511286, 16.61731656763491]], "closed": true, "state": null}
+{"op": "plane.add", "id": "scene", "point": 0, "x": 2.0, "y": 15.0, "label": "eye", "shape": "diamond"}
+{"op": "plane.path", "id": "scene", "name": "screen", "points": [[8.0, 7.0], [8.0, 23.0]], "closed": false, "state": null}
+{"op": "nodes.new", "id": "hierarchy", "layout": "tree"}
+{"op": "nodes.add", "id": "hierarchy", "node": 0, "value": 16, "label": "16"}
+{"op": "plane.path", "id": "scene", "name": "box 0", "points": [[11.5, 2.5], [38.5, 2.5], [38.5, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 1, "value": 8, "label": "8"}
+{"op": "plane.path", "id": "scene", "name": "box 1", "points": [[11.5, 4.0], [23.0, 4.0], [23.0, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 2, "value": 4, "label": "4"}
+{"op": "plane.path", "id": "scene", "name": "box 2", "points": [[14.5, 4.0], [22.5, 4.0], [22.5, 13.0], [14.5, 13.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 3, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 3", "points": [[16.0, 4.0], [22.5, 4.0], [22.5, 9.5], [16.0, 9.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 4, "value": 2, "label": "c2"}
+{"op": "plane.path", "id": "scene", "name": "box 4", "points": [[16.0, 4.0], [18.0, 4.0], [18.0, 6.0], [16.0, 6.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 5, "value": 12, "label": "c12"}
+{"op": "plane.path", "id": "scene", "name": "box 5", "points": [[19.5, 6.5], [22.5, 6.5], [22.5, 9.5], [19.5, 9.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 3, "children": [4, 5]}
+{"op": "nodes.add", "id": "hierarchy", "node": 6, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 6", "points": [[14.5, 9.5], [21.0, 9.5], [21.0, 13.0], [14.5, 13.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 7, "value": 7, "label": "c7"}
+{"op": "plane.path", "id": "scene", "name": "box 7", "points": [[14.5, 9.5], [17.5, 9.5], [17.5, 12.5], [14.5, 12.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 8, "value": 0, "label": "c0"}
+{"op": "plane.path", "id": "scene", "name": "box 8", "points": [[19.0, 11.0], [21.0, 11.0], [21.0, 13.0], [19.0, 13.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 6, "children": [7, 8]}
+{"op": "nodes.children", "id": "hierarchy", "node": 2, "children": [3, 6]}
+{"op": "nodes.add", "id": "hierarchy", "node": 9, "value": 4, "label": "4"}
+{"op": "plane.path", "id": "scene", "name": "box 9", "points": [[11.5, 13.5], [23.0, 13.5], [23.0, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 10, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 10", "points": [[11.5, 13.5], [23.0, 13.5], [23.0, 18.0], [11.5, 18.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 11, "value": 3, "label": "c3"}
+{"op": "plane.path", "id": "scene", "name": "box 11", "points": [[11.5, 13.5], [14.5, 13.5], [14.5, 16.5], [11.5, 16.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 12, "value": 15, "label": "c15"}
+{"op": "plane.path", "id": "scene", "name": "box 12", "points": [[21.0, 16.0], [23.0, 16.0], [23.0, 18.0], [21.0, 18.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 10, "children": [11, 12]}
+{"op": "nodes.add", "id": "hierarchy", "node": 13, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 13", "points": [[11.5, 21.5], [22.5, 21.5], [22.5, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 14, "value": 8, "label": "c8"}
+{"op": "plane.path", "id": "scene", "name": "box 14", "points": [[11.5, 21.5], [14.5, 21.5], [14.5, 24.5], [11.5, 24.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 15, "value": 6, "label": "c6"}
+{"op": "plane.path", "id": "scene", "name": "box 15", "points": [[19.5, 25.5], [22.5, 25.5], [22.5, 28.5], [19.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 13, "children": [14, 15]}
+{"op": "nodes.children", "id": "hierarchy", "node": 9, "children": [10, 13]}
+{"op": "nodes.children", "id": "hierarchy", "node": 1, "children": [2, 9]}
+{"op": "nodes.add", "id": "hierarchy", "node": 16, "value": 8, "label": "8"}
+{"op": "plane.path", "id": "scene", "name": "box 16", "points": [[24.0, 2.5], [38.5, 2.5], [38.5, 27.5], [24.0, 27.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 17, "value": 4, "label": "4"}
+{"op": "plane.path", "id": "scene", "name": "box 17", "points": [[24.0, 2.5], [38.5, 2.5], [38.5, 17.0], [24.0, 17.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 18, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 18", "points": [[24.0, 7.0], [35.0, 7.0], [35.0, 11.0], [24.0, 11.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 19, "value": 11, "label": "c11"}
+{"op": "plane.path", "id": "scene", "name": "box 19", "points": [[24.0, 7.0], [28.0, 7.0], [28.0, 11.0], [24.0, 11.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 20, "value": 10, "label": "c10"}
+{"op": "plane.path", "id": "scene", "name": "box 20", "points": [[33.0, 8.0], [35.0, 8.0], [35.0, 10.0], [33.0, 10.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 18, "children": [19, 20]}
+{"op": "nodes.add", "id": "hierarchy", "node": 21, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 21", "points": [[34.0, 2.5], [38.5, 2.5], [38.5, 17.0], [34.0, 17.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 22, "value": 4, "label": "c4"}
+{"op": "plane.path", "id": "scene", "name": "box 22", "points": [[35.5, 2.5], [38.5, 2.5], [38.5, 5.5], [35.5, 5.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 23, "value": 1, "label": "c1"}
+{"op": "plane.path", "id": "scene", "name": "box 23", "points": [[34.0, 13.0], [38.0, 13.0], [38.0, 17.0], [34.0, 17.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 21, "children": [22, 23]}
+{"op": "nodes.children", "id": "hierarchy", "node": 17, "children": [18, 21]}
+{"op": "nodes.add", "id": "hierarchy", "node": 24, "value": 4, "label": "4"}
+{"op": "plane.path", "id": "scene", "name": "box 24", "points": [[24.5, 14.5], [38.5, 14.5], [38.5, 27.5], [24.5, 27.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 25, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 25", "points": [[24.5, 14.5], [27.5, 14.5], [27.5, 27.5], [24.5, 27.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 26, "value": 9, "label": "c9"}
+{"op": "plane.path", "id": "scene", "name": "box 26", "points": [[24.5, 14.5], [27.5, 14.5], [27.5, 17.5], [24.5, 17.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 27, "value": 13, "label": "c13"}
+{"op": "plane.path", "id": "scene", "name": "box 27", "points": [[24.5, 24.5], [27.5, 24.5], [27.5, 27.5], [24.5, 27.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 25, "children": [26, 27]}
+{"op": "nodes.add", "id": "hierarchy", "node": 28, "value": 2, "label": "2"}
+{"op": "plane.path", "id": "scene", "name": "box 28", "points": [[27.5, 18.5], [38.5, 18.5], [38.5, 22.5], [27.5, 22.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 29, "value": 5, "label": "c5"}
+{"op": "plane.path", "id": "scene", "name": "box 29", "points": [[27.5, 18.5], [30.5, 18.5], [30.5, 21.5], [27.5, 21.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.add", "id": "hierarchy", "node": 30, "value": 14, "label": "c14"}
+{"op": "plane.path", "id": "scene", "name": "box 30", "points": [[35.5, 19.5], [38.5, 19.5], [38.5, 22.5], [35.5, 22.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.children", "id": "hierarchy", "node": 28, "children": [29, 30]}
+{"op": "nodes.children", "id": "hierarchy", "node": 24, "children": [25, 28]}
+{"op": "nodes.children", "id": "hierarchy", "node": 16, "children": [17, 24]}
+{"op": "nodes.children", "id": "hierarchy", "node": 0, "children": [1, 16]}
+{"op": "var", "name": "depth of the tree", "value": 5}
+{"op": "plot.new", "id": "tests", "series": ["with the hierarchy", "one by one"], "x_label": "ray", "y_label": "tests"}
+{"op": "note", "text": "Follow ray 5 down the tree: test a box, and go inside only if the ray enters it"}
+{"op": "plane.path", "id": "scene", "name": "ray 5", "points": [[2.0, 15.0], [40.0, 10.393939393939398]], "closed": false, "state": "path"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 0}
+{"op": "nodes.mark", "id": "hierarchy", "node": 0, "state": "visited"}
+{"op": "plane.path", "id": "scene", "name": "box 0", "points": [[11.5, 2.5], [38.5, 2.5], [38.5, 28.5], [11.5, 28.5]], "closed": true, "state": "visited"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 1}
+{"op": "nodes.mark", "id": "hierarchy", "node": 1, "state": "visited"}
+{"op": "plane.path", "id": "scene", "name": "box 1", "points": [[11.5, 4.0], [23.0, 4.0], [23.0, 28.5], [11.5, 28.5]], "closed": true, "state": "visited"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 9}
+{"op": "nodes.mark", "id": "hierarchy", "node": 9, "state": "visited"}
+{"op": "plane.path", "id": "scene", "name": "box 9", "points": [[11.5, 13.5], [23.0, 13.5], [23.0, 28.5], [11.5, 28.5]], "closed": true, "state": "visited"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 13}
+{"op": "nodes.mark", "id": "hierarchy", "node": 13, "state": "target"}
+{"op": "plane.path", "id": "scene", "name": "box 13", "points": [[11.5, 21.5], [22.5, 21.5], [22.5, 28.5], [11.5, 28.5]], "closed": true, "state": "target"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 10}
+{"op": "nodes.mark", "id": "hierarchy", "node": 10, "state": "visited"}
+{"op": "plane.path", "id": "scene", "name": "box 10", "points": [[11.5, 13.5], [23.0, 13.5], [23.0, 18.0], [11.5, 18.0]], "closed": true, "state": "visited"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 11}
+{"op": "nodes.mark", "id": "hierarchy", "node": 11, "state": "visited"}
+{"op": "plane.path", "id": "scene", "name": "box 11", "points": [[11.5, 13.5], [14.5, 13.5], [14.5, 16.5], [11.5, 16.5]], "closed": true, "state": "visited"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 11, "state": "done"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 12}
+{"op": "nodes.mark", "id": "hierarchy", "node": 12, "state": "target"}
+{"op": "plane.path", "id": "scene", "name": "box 12", "points": [[21.0, 16.0], [23.0, 16.0], [23.0, 18.0], [21.0, 18.0]], "closed": true, "state": "target"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 2}
+{"op": "nodes.mark", "id": "hierarchy", "node": 2, "state": "target"}
+{"op": "plane.path", "id": "scene", "name": "box 2", "points": [[14.5, 4.0], [22.5, 4.0], [22.5, 13.0], [14.5, 13.0]], "closed": true, "state": "target"}
+{"op": "note", "text": "The ray enters this box only after its hit on circle 3: nothing inside can be nearer"}
+{"op": "nodes.pointer", "id": "hierarchy", "name": "testing", "node": 16}
+{"op": "nodes.mark", "id": "hierarchy", "node": 16, "state": "target"}
+{"op": "plane.path", "id": "scene", "name": "box 16", "points": [[24.0, 2.5], [38.5, 2.5], [38.5, 27.5], [24.0, 27.5]], "closed": true, "state": "target"}
+{"op": "nodes.drop", "id": "hierarchy", "name": "testing"}
+{"op": "var", "name": "boxes tested for the followed ray", "value": 9}
+{"op": "nodes.mark", "id": "hierarchy", "node": 0, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 0", "points": [[11.5, 2.5], [38.5, 2.5], [38.5, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 1, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 1", "points": [[11.5, 4.0], [23.0, 4.0], [23.0, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 9, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 9", "points": [[11.5, 13.5], [23.0, 13.5], [23.0, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 13, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 13", "points": [[11.5, 21.5], [22.5, 21.5], [22.5, 28.5], [11.5, 28.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 10, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 10", "points": [[11.5, 13.5], [23.0, 13.5], [23.0, 18.0], [11.5, 18.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 11, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 11", "points": [[11.5, 13.5], [14.5, 13.5], [14.5, 16.5], [11.5, 16.5]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 12, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 12", "points": [[21.0, 16.0], [23.0, 16.0], [23.0, 18.0], [21.0, 18.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 2, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 2", "points": [[14.5, 4.0], [22.5, 4.0], [22.5, 13.0], [14.5, 13.0]], "closed": true, "state": "frontier"}
+{"op": "nodes.mark", "id": "hierarchy", "node": 16, "state": "idle"}
+{"op": "plane.path", "id": "scene", "name": "box 16", "points": [[24.0, 2.5], [38.5, 2.5], [38.5, 27.5], [24.0, 27.5]], "closed": true, "state": "frontier"}
+{"op": "plane.path", "id": "scene", "name": "ray 0", "points": [[2.0, 15.0], [13.25, 0.0]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 0, "y": 1}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 0, "y": 16}
+{"op": "var", "name": "box tests", "value": 1}
+{"op": "var", "name": "circle tests", "value": 0}
+{"op": "var", "name": "one by one would test", "value": 16}
+{"op": "plane.path", "id": "scene", "name": "ray 1", "points": [[2.0, 15.0], [15.750000000000002, 0.0]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 1, "y": 5}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 1, "y": 16}
+{"op": "var", "name": "box tests", "value": 6}
+{"op": "var", "name": "circle tests", "value": 0}
+{"op": "var", "name": "one by one would test", "value": 32}
+{"op": "plane.path", "id": "scene", "name": "ray 2", "points": [[2.0, 15.0], [19.67857142857143, 0.0]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 2, "y": 7}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 2, "y": 16}
+{"op": "var", "name": "box tests", "value": 13}
+{"op": "var", "name": "circle tests", "value": 0}
+{"op": "var", "name": "one by one would test", "value": 48}
+{"op": "plane.path", "id": "scene", "name": "ray 3", "points": [[2.0, 15.0], [16.865085538906772, 5.99085724914741]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "scene", "point": 1, "x": 16.865085538906772, "y": 5.99085724914741, "label": null, "shape": "dot"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 3, "y": 10}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 3, "y": 16}
+{"op": "var", "name": "box tests", "value": 22}
+{"op": "var", "name": "circle tests", "value": 1}
+{"op": "var", "name": "one by one would test", "value": 64}
+{"op": "plane.path", "id": "scene", "name": "ray 4", "points": [[2.0, 15.0], [14.62061268760775, 10.410686295415363]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "scene", "point": 2, "x": 14.62061268760775, "y": 10.410686295415363, "label": null, "shape": "dot"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 4, "y": 10}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 4, "y": 16}
+{"op": "var", "name": "box tests", "value": 31}
+{"op": "var", "name": "circle tests", "value": 2}
+{"op": "var", "name": "one by one would test", "value": 80}
+{"op": "plane.path", "id": "scene", "name": "ray 5", "points": [[2.0, 15.0], [12.14018599911418, 13.770886545561918]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "scene", "point": 3, "x": 12.14018599911418, "y": 13.770886545561918, "label": null, "shape": "dot"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 5, "y": 10}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 5, "y": 16}
+{"op": "var", "name": "box tests", "value": 40}
+{"op": "var", "name": "circle tests", "value": 3}
+{"op": "var", "name": "one by one would test", "value": 96}
+{"op": "plane.path", "id": "scene", "name": "ray 6", "points": [[2.0, 15.0], [12.14018599911418, 16.22911345443808]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "scene", "point": 4, "x": 12.14018599911418, "y": 16.22911345443808, "label": null, "shape": "dot"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 6, "y": 10}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 6, "y": 16}
+{"op": "var", "name": "box tests", "value": 49}
+{"op": "var", "name": "circle tests", "value": 4}
+{"op": "var", "name": "one by one would test", "value": 112}
+{"op": "plane.path", "id": "scene", "name": "ray 7", "points": [[2.0, 15.0], [40.0, 28.818181818181806]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 7, "y": 15}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 7, "y": 16}
+{"op": "var", "name": "box tests", "value": 64}
+{"op": "var", "name": "circle tests", "value": 4}
+{"op": "var", "name": "one by one would test", "value": 128}
+{"op": "plane.path", "id": "scene", "name": "ray 8", "points": [[2.0, 15.0], [12.757545327087122, 21.519724440658862]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "scene", "point": 5, "x": 12.757545327087122, "y": 21.519724440658862, "label": null, "shape": "dot"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 8, "y": 10}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 8, "y": 16}
+{"op": "var", "name": "box tests", "value": 73}
+{"op": "var", "name": "circle tests", "value": 5}
+{"op": "var", "name": "one by one would test", "value": 144}
+{"op": "plane.path", "id": "scene", "name": "ray 9", "points": [[2.0, 15.0], [11.501268784526772, 23.061682605053022]], "closed": false, "state": "path"}
+{"op": "plane.add", "id": "scene", "point": 6, "x": 11.501268784526772, "y": 23.061682605053022, "label": null, "shape": "dot"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 9, "y": 10}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 9, "y": 16}
+{"op": "var", "name": "box tests", "value": 82}
+{"op": "var", "name": "circle tests", "value": 6}
+{"op": "var", "name": "one by one would test", "value": 160}
+{"op": "plane.path", "id": "scene", "name": "ray 10", "points": [[2.0, 15.0], [15.749999999999996, 30.0]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 10, "y": 9}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 10, "y": 16}
+{"op": "var", "name": "box tests", "value": 91}
+{"op": "var", "name": "circle tests", "value": 6}
+{"op": "var", "name": "one by one would test", "value": 176}
+{"op": "plane.path", "id": "scene", "name": "ray 11", "points": [[2.0, 15.0], [13.25, 30.0]], "closed": false, "state": "path"}
+{"op": "plot.add", "id": "tests", "series": "with the hierarchy", "x": 11, "y": 9}
+{"op": "plot.add", "id": "tests", "series": "one by one", "x": 11, "y": 16}
+{"op": "var", "name": "box tests", "value": 100}
+{"op": "var", "name": "circle tests", "value": 6}
+{"op": "var", "name": "one by one would test", "value": 192}

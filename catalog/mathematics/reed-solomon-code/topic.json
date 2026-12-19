@@ -1,0 +1,37 @@
+{
+  "id": "mathematics/reed-solomon-code",
+  "title": "Reed-Solomon code",
+  "module": "J",
+  "tier": 3,
+  "summary": "The k data symbols are values of a polynomial of degree below k, sent with its values at more points: any k of the n symbols rebuild the rest by Lagrange interpolation modulo a prime.",
+  "complexity": {
+    "best": "O(k)",
+    "average": "O(k²) per rebuilt symbol",
+    "worst": "O(k²) per rebuilt symbol",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "two-erased",
+      "title": "Two data symbols erased: rebuilt from four that arrived, and the fifth agrees"
+    },
+    {
+      "id": "no-loss",
+      "title": "Nothing lost: the data is read off, and three spare symbols agree"
+    },
+    {
+      "id": "too-many-erased",
+      "title": "Four of seven erased: three points do not fix a cubic"
+    },
+    {
+      "id": "corrupted",
+      "title": "One symbol silently changed: the spare symbols disagree, but which one is wrong?"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/reed_solomon_code.py",
+    "cpp": "impl/cpp/topics/mathematics/reed_solomon_code.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/ReedSolomonCode.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/ReedSolomonCode.java"
+  }
+}

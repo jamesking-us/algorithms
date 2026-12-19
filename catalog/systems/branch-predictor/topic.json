@@ -1,0 +1,41 @@
+{
+  "id": "systems/branch-predictor",
+  "title": "Branch predictor",
+  "module": "O",
+  "tier": 2,
+  "summary": "Four ways to guess a branch before it is decided, run on the same outcomes: always taken, one bit of memory, a two-bit saturating counter, and counters indexed by the last two outcomes.",
+  "complexity": {
+    "best": "O(1) per branch",
+    "average": "O(1) per branch",
+    "worst": "O(1) per branch",
+    "space": "O(table entries)"
+  },
+  "inputs": [
+    {
+      "id": "loop",
+      "title": "A loop of three trips: one bit is wrong twice per loop, two bits once, history learns the exit"
+    },
+    {
+      "id": "alternating",
+      "title": "Taken, not taken, taken: both counters are always wrong, history is right"
+    },
+    {
+      "id": "random",
+      "title": "Random outcomes, taken three times in four: nothing beats always-taken"
+    },
+    {
+      "id": "collision",
+      "title": "Two branches share one table entry and undo each other's training"
+    },
+    {
+      "id": "longer-loop",
+      "title": "A loop of four trips: two outcomes of history cannot tell the second trip from the third"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/branch_predictor.py",
+    "cpp": "impl/cpp/topics/systems/branch_predictor.cpp",
+    "csharp": "impl/csharp/Topics/Systems/BranchPredictor.cs",
+    "java": "impl/java/src/main/java/topics/systems/BranchPredictor.java"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "geometry/ray-tracing-bvh",
+  "title": "Ray tracing with a bounding-volume hierarchy",
+  "module": "K",
+  "tier": 3,
+  "summary": "Wrap the shapes of a scene in nested boxes; a ray that misses a box skips everything inside it, so finding the first shape a ray hits takes a few box tests where testing every shape takes one per shape.",
+  "complexity": {
+    "best": "O(1) per ray",
+    "average": "O(log n) per ray",
+    "worst": "O(n) per ray",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "scene",
+      "title": "Sixteen circles, twelve rays: one ray is followed down the tree, then all are traced and counted"
+    },
+    {
+      "id": "gap",
+      "title": "A ray that threads between the circles: many boxes entered, nothing hit"
+    },
+    {
+      "id": "crowd",
+      "title": "Thirty-two circles: twice the scene, only a few more tests per ray"
+    },
+    {
+      "id": "bunched-median",
+      "title": "Circles bunched at one side, split at the median: a balanced tree"
+    },
+    {
+      "id": "bunched-midpoint",
+      "title": "The same circles split at the midpoint: a deeper tree that costs fewer tests"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/geometry/ray_tracing_bvh.py",
+    "cpp": "impl/cpp/topics/geometry/ray_tracing_bvh.cpp",
+    "csharp": "impl/csharp/Topics/Geometry/RayTracingBvh.cs",
+    "java": "impl/java/src/main/java/topics/geometry/RayTracingBvh.java"
+  }
+}

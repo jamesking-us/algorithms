@@ -1,0 +1,41 @@
+{
+  "id": "systems/lock-free-queue",
+  "title": "Lock-free queue",
+  "module": "O",
+  "tier": 3,
+  "summary": "The Michael-Scott queue: threads change a linked list only by compare-and-swap, retry when another thread got there first, and help a lagging tail forward; a lock-free stack shows the ABA problem and its cure.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(1) plus retries",
+    "worst": "unbounded retries for one thread, but some thread always finishes",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "two-enqueues",
+      "title": "Two enqueues race for the same tail: one compare-and-swap fails and retries"
+    },
+    {
+      "id": "helping",
+      "title": "A thread stops between its two steps: the other moves the lagging tail for it"
+    },
+    {
+      "id": "nearly-empty",
+      "title": "Enqueue races dequeue on an empty queue: the dequeuer helps, then takes the value"
+    },
+    {
+      "id": "aba",
+      "title": "ABA on a lock-free stack: a stale compare-and-swap succeeds and corrupts it"
+    },
+    {
+      "id": "aba-versioned",
+      "title": "The same schedule with a version counter: the stale compare-and-swap fails"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/lock_free_queue.py",
+    "cpp": "impl/cpp/topics/systems/lock_free_queue.cpp",
+    "csharp": "impl/csharp/Topics/Systems/LockFreeQueue.cs",
+    "java": "impl/java/src/main/java/topics/systems/LockFreeQueue.java"
+  }
+}

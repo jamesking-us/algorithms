@@ -1,0 +1,107 @@
+{"trace": 1, "topic": "systems/lock-free-queue", "input": "aba-versioned"}
+{"op": "legend", "state": "active", "name": "Next step"}
+{"op": "legend", "state": "target", "name": "Failed compare-and-swap"}
+{"op": "legend", "state": "done", "name": "Thread finished"}
+{"op": "legend", "state": "frontier", "name": "Free memory"}
+{"op": "grid.new", "id": "threads", "rows": 2, "cols": 5, "walls": [], "values": null, "row_labels": ["T0", "T1"], "col_labels": ["op", "top", "next", "CAS top", "version"]}
+{"op": "nodes.new", "id": "stack", "layout": "list"}
+{"op": "seq.new", "id": "popped", "kind": "list", "of": null}
+{"op": "nodes.add", "id": "stack", "node": 0, "value": 10, "label": "A"}
+{"op": "nodes.note", "id": "stack", "node": 0, "text": "10"}
+{"op": "nodes.add", "id": "stack", "node": 1, "value": 20, "label": "B"}
+{"op": "nodes.note", "id": "stack", "node": 1, "text": "20"}
+{"op": "nodes.link", "id": "stack", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.add", "id": "stack", "node": 2, "value": 30, "label": "C"}
+{"op": "nodes.note", "id": "stack", "node": 2, "text": "30"}
+{"op": "nodes.link", "id": "stack", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.pointer", "id": "stack", "name": "top", "node": 0}
+{"op": "var", "name": "version", "value": 0}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "pop"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 1, "text": "A"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 4, "text": "0"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 2, "text": "B"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 3, "state": "active"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "pop"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 1, "text": "A"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 4, "text": "0"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 2, "text": "B"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "active"}
+{"op": "seq.push_back", "id": "popped", "value": 10}
+{"op": "nodes.mark", "id": "stack", "node": 0, "state": "frontier"}
+{"op": "nodes.pointer", "id": "stack", "name": "top", "node": 1}
+{"op": "var", "name": "version", "value": 1}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 3, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 4, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 3, "value": null}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "pop"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 1, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 1, "text": "B"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 4, "text": "1"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 2, "text": "C"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "active"}
+{"op": "seq.push_back", "id": "popped", "value": 20}
+{"op": "nodes.mark", "id": "stack", "node": 1, "state": "frontier"}
+{"op": "nodes.pointer", "id": "stack", "name": "top", "node": 2}
+{"op": "var", "name": "version", "value": 2}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 3, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 1, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 4, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 3, "value": null}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "push"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 1, "state": "active"}
+{"op": "nodes.mark", "id": "stack", "node": 0, "state": "idle"}
+{"op": "nodes.note", "id": "stack", "node": 0, "text": "40"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 1, "text": "C"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 4, "text": "2"}
+{"op": "nodes.link", "id": "stack", "node": 0, "field": "next", "to": 2}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "active"}
+{"op": "nodes.pointer", "id": "stack", "name": "top", "node": 0}
+{"op": "var", "name": "version", "value": 3}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 3, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "done"}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 3, "text": "fail"}
+{"op": "var", "name": "failed compare-and-swaps", "value": 1}
+{"op": "note", "text": "T0: top is A again, but the version is 3, not 0: the stack changed in between. Read again"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 3, "state": "target"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 1, "state": "active"}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 1, "value": null}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 4, "value": null}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 2, "value": null}
+{"op": "grid.set", "id": "threads", "r": 0, "c": 3, "value": null}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 1, "text": "A"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 4, "text": "3"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 1, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 2, "text": "C"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 3, "state": "active"}
+{"op": "seq.push_back", "id": "popped", "value": 40}
+{"op": "nodes.mark", "id": "stack", "node": 0, "state": "frontier"}
+{"op": "nodes.pointer", "id": "stack", "name": "top", "node": 2}
+{"op": "var", "name": "version", "value": 4}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 3, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "left on the stack", "value": "30"}

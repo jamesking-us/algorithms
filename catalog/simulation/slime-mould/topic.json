@@ -1,0 +1,37 @@
+{
+  "id": "simulation/slime-mould",
+  "title": "Slime mould simulation",
+  "module": "P",
+  "tier": 3,
+  "summary": "Agents sense a chemical trail ahead and to each side, turn towards the strongest, and lay more as they move; the trail spreads and fades, and a network of paths forms and then prunes itself.",
+  "complexity": {
+    "best": "O(agents + cells) per step",
+    "average": "O(agents + cells) per step",
+    "worst": "O(agents + cells) per step",
+    "space": "O(agents + cells)"
+  },
+  "inputs": [
+    {
+      "id": "network",
+      "title": "130 agents scattered in a dish: paths form, join into a network, then thin to a few strands"
+    },
+    {
+      "id": "food",
+      "title": "Three food cells give off trail: strands form through them and agents gather nearby"
+    },
+    {
+      "id": "blind",
+      "title": "The same agents with their sensors off: a haze, and never a path"
+    },
+    {
+      "id": "slow-fade",
+      "title": "Trail that hardly fades: one fat band where the fine network would be"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/simulation/slime_mould.py",
+    "cpp": "impl/cpp/topics/simulation/slime_mould.cpp",
+    "csharp": "impl/csharp/Topics/Simulation/SlimeMould.cs",
+    "java": "impl/java/src/main/java/topics/simulation/SlimeMould.java"
+  }
+}

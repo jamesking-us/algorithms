@@ -1,0 +1,37 @@
+{
+  "id": "searching/learned-index",
+  "title": "Learned index",
+  "module": "E",
+  "tier": 3,
+  "summary": "A fitted line predicts where a key sits in a sorted array, and its recorded worst error says how far around the prediction to search; a second stage of lines shrinks the error when one line fits badly.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log e), e the error bound",
+    "worst": "O(log n)",
+    "space": "O(models)"
+  },
+  "inputs": [
+    {
+      "id": "near-uniform",
+      "title": "Evenly spread keys: the line is never more than one slot out"
+    },
+    {
+      "id": "clustered",
+      "title": "Clustered keys: one line is six slots out, four second-stage lines are exact"
+    },
+    {
+      "id": "outlier",
+      "title": "One far-off key flattens the line: the window is 19 of the 20 slots"
+    },
+    {
+      "id": "insert",
+      "title": "An insert shifts the keys and the old error bound misses a stored key"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/searching/learned_index.py",
+    "cpp": "impl/cpp/topics/searching/learned_index.cpp",
+    "csharp": "impl/csharp/Topics/Searching/LearnedIndex.cs",
+    "java": "impl/java/src/main/java/topics/searching/LearnedIndex.java"
+  }
+}

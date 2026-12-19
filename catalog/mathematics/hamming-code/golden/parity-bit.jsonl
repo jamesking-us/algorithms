@@ -1,0 +1,67 @@
+{"trace": 1, "topic": "mathematics/hamming-code", "input": "parity-bit"}
+{"op": "legend", "state": "target", "name": "Flipped, or a failing check"}
+{"op": "legend", "state": "done", "name": "Corrected"}
+{"op": "grid.new", "id": "codeword", "rows": 4, "cols": 7, "walls": [], "values": null, "row_labels": ["binary", "sent", "received", "decoded"], "col_labels": ["1 p1", "2 p2", "3 d1", "4 p4", "5 d2", "6 d3", "7 d4"]}
+{"op": "grid.new", "id": "checks", "rows": 3, "cols": 1, "walls": [], "values": null, "row_labels": ["check 1", "check 2", "check 4"], "col_labels": ["fails"]}
+{"op": "grid.text", "id": "codeword", "r": 0, "c": 0, "text": "001"}
+{"op": "grid.text", "id": "codeword", "r": 0, "c": 1, "text": "010"}
+{"op": "grid.text", "id": "codeword", "r": 0, "c": 2, "text": "011"}
+{"op": "grid.text", "id": "codeword", "r": 0, "c": 3, "text": "100"}
+{"op": "grid.text", "id": "codeword", "r": 0, "c": 4, "text": "101"}
+{"op": "grid.text", "id": "codeword", "r": 0, "c": 5, "text": "110"}
+{"op": "grid.text", "id": "codeword", "r": 0, "c": 6, "text": "111"}
+{"op": "var", "name": "data", "value": "1011"}
+{"op": "note", "text": "Data bits go to positions 3, 5, 6 and 7. Each parity bit makes the positions it covers hold an even number of 1s"}
+{"op": "grid.set", "id": "codeword", "r": 1, "c": 2, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 1, "c": 4, "value": 0}
+{"op": "grid.set", "id": "codeword", "r": 1, "c": 5, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 1, "c": 6, "value": 1}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 2}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 4}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 6}
+{"op": "grid.set", "id": "codeword", "r": 1, "c": 0, "value": 0}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 2}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 5}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 6}
+{"op": "grid.set", "id": "codeword", "r": 1, "c": 1, "value": 1}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 4}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 5}
+{"op": "grid.get", "id": "codeword", "r": 1, "c": 6}
+{"op": "grid.set", "id": "codeword", "r": 1, "c": 3, "value": 0}
+{"op": "note", "text": "In transit, noise flips bit 2"}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 0, "value": 0}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 1, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 2, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 3, "value": 0}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 4, "value": 0}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 5, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 6, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 2, "c": 1, "value": 0}
+{"op": "grid.mark", "id": "codeword", "r": 2, "c": 1, "state": "target"}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 0}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 2}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 4}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 6}
+{"op": "grid.set", "id": "checks", "r": 0, "c": 0, "value": 0}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 1}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 2}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 5}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 6}
+{"op": "grid.set", "id": "checks", "r": 1, "c": 0, "value": 1}
+{"op": "grid.mark", "id": "checks", "r": 1, "c": 0, "state": "target"}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 3}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 4}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 5}
+{"op": "grid.get", "id": "codeword", "r": 2, "c": 6}
+{"op": "grid.set", "id": "checks", "r": 2, "c": 0, "value": 0}
+{"op": "var", "name": "syndrome", "value": 2}
+{"op": "note", "text": "Only check 2 fails: flip bit 2 back"}
+{"op": "grid.set", "id": "codeword", "r": 3, "c": 0, "value": 0}
+{"op": "grid.set", "id": "codeword", "r": 3, "c": 1, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 3, "c": 2, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 3, "c": 3, "value": 0}
+{"op": "grid.set", "id": "codeword", "r": 3, "c": 4, "value": 0}
+{"op": "grid.set", "id": "codeword", "r": 3, "c": 5, "value": 1}
+{"op": "grid.set", "id": "codeword", "r": 3, "c": 6, "value": 1}
+{"op": "grid.mark", "id": "codeword", "r": 3, "c": 1, "state": "done"}
+{"op": "var", "name": "decoded data", "value": "1011"}

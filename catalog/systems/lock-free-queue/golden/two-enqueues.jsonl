@@ -1,0 +1,74 @@
+{"trace": 1, "topic": "systems/lock-free-queue", "input": "two-enqueues"}
+{"op": "legend", "state": "active", "name": "Next step"}
+{"op": "legend", "state": "target", "name": "Failed compare-and-swap"}
+{"op": "legend", "state": "done", "name": "Thread finished"}
+{"op": "legend", "state": "visited", "name": "Dummy node"}
+{"op": "grid.new", "id": "threads", "rows": 2, "cols": 7, "walls": [], "values": null, "row_labels": ["T0", "T1"], "col_labels": ["op", "head", "tail", "next", "CAS next", "CAS tail", "CAS head"]}
+{"op": "nodes.new", "id": "queue", "layout": "list"}
+{"op": "seq.new", "id": "dequeued", "kind": "list", "of": null}
+{"op": "nodes.add", "id": "queue", "node": 0, "value": 0, "label": "D"}
+{"op": "nodes.mark", "id": "queue", "node": 0, "state": "visited"}
+{"op": "nodes.add", "id": "queue", "node": 1, "value": 10, "label": "10"}
+{"op": "nodes.link", "id": "queue", "node": 0, "field": "next", "to": 1}
+{"op": "nodes.add", "id": "queue", "node": 2, "value": 20, "label": "20"}
+{"op": "nodes.link", "id": "queue", "node": 1, "field": "next", "to": 2}
+{"op": "nodes.pointer", "id": "queue", "name": "head", "node": 0}
+{"op": "nodes.pointer", "id": "queue", "name": "tail", "node": 2}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 0, "text": "enq"}
+{"op": "nodes.add", "id": "queue", "node": 3, "value": 30, "label": "30"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 2, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 2, "text": "20"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 3, "state": "active"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 0, "text": "enq"}
+{"op": "nodes.add", "id": "queue", "node": 4, "value": 40, "label": "40"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 2, "text": "20"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "active"}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 3, "text": "nil"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 4, "state": "active"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 3, "text": "nil"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 4, "state": "active"}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "nodes.link", "id": "queue", "node": 2, "field": "next", "to": 3}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 4, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 5, "state": "active"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 4, "text": "fail"}
+{"op": "var", "name": "failed compare-and-swaps", "value": 1}
+{"op": "note", "text": "T1: 20.next is no longer nil: another thread linked its node first. Read again"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 4, "state": "target"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "active"}
+{"op": "var", "name": "running", "value": "T0"}
+{"op": "nodes.pointer", "id": "queue", "name": "tail", "node": 3}
+{"op": "grid.text", "id": "threads", "r": 0, "c": 5, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "running", "value": "T1"}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 2, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 3, "value": null}
+{"op": "grid.set", "id": "threads", "r": 1, "c": 4, "value": null}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 2, "text": "30"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 2, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "active"}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 3, "text": "nil"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 3, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 4, "state": "active"}
+{"op": "nodes.link", "id": "queue", "node": 3, "field": "next", "to": 4}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 4, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 4, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 5, "state": "active"}
+{"op": "nodes.pointer", "id": "queue", "name": "tail", "node": 4}
+{"op": "grid.text", "id": "threads", "r": 1, "c": 5, "text": "ok"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 5, "state": "idle"}
+{"op": "grid.mark", "id": "threads", "r": 1, "c": 0, "state": "done"}
+{"op": "var", "name": "left in the queue", "value": "10 20 30 40"}

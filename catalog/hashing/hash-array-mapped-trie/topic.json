@@ -1,0 +1,37 @@
+{
+  "id": "hashing/hash-array-mapped-trie",
+  "title": "Hash array mapped trie",
+  "module": "B",
+  "tier": 3,
+  "summary": "A persistent map: a key's hash picks a slot at each level of a tree, a bitmap in each node says which slots are filled so only those are stored, and an insert copies one path and shares the rest.",
+  "complexity": {
+    "best": "O(1)",
+    "average": "O(log n)",
+    "worst": "O(hash bits / bits per level), plus the colliding keys",
+    "space": "O(n), plus O(log n) new nodes per version"
+  },
+  "inputs": [
+    {
+      "id": "split",
+      "title": "Six inserts: a leaf splits when two hashes start with the same slots"
+    },
+    {
+      "id": "versions",
+      "title": "Save a version, then update a key: two roots share every untouched subtree"
+    },
+    {
+      "id": "miss",
+      "title": "Lookups: a hit, two misses decided by a bitmap bit, one decided at a leaf"
+    },
+    {
+      "id": "collision",
+      "title": "Two keys with the same whole hash: a collision node at the bottom"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/hashing/hash_array_mapped_trie.py",
+    "cpp": "impl/cpp/topics/hashing/hash_array_mapped_trie.cpp",
+    "csharp": "impl/csharp/Topics/Hashing/HashArrayMappedTrie.cs",
+    "java": "impl/java/src/main/java/topics/hashing/HashArrayMappedTrie.java"
+  }
+}

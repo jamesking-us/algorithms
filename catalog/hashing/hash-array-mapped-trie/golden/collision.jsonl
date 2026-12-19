@@ -1,0 +1,99 @@
+{"trace": 1, "topic": "hashing/hash-array-mapped-trie", "input": "collision"}
+{"op": "legend", "state": "frontier", "name": "New node"}
+{"op": "legend", "state": "tree", "name": "Shared with the saved version"}
+{"op": "legend", "state": "path", "name": "Found"}
+{"op": "legend", "state": "target", "name": "Miss decided here"}
+{"op": "nodes.new", "id": "trie", "layout": "tree"}
+{"op": "nodes.add", "id": "trie", "node": 0, "value": 0, "label": "0000"}
+{"op": "nodes.children", "id": "trie", "node": 0, "children": []}
+{"op": "nodes.mark", "id": "trie", "node": 0, "state": "frontier"}
+{"op": "nodes.pointer", "id": "trie", "name": "root", "node": 0}
+{"op": "note", "text": "Insert \"ant\" = 1. Its hash chooses slots 2-1-1-3, one per level"}
+{"op": "nodes.mark", "id": "trie", "node": 0, "state": "idle"}
+{"op": "nodes.add", "id": "trie", "node": 1, "value": 1, "label": "ant"}
+{"op": "nodes.note", "id": "trie", "node": 1, "text": "1"}
+{"op": "nodes.mark", "id": "trie", "node": 1, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 2, "value": 4, "label": "0010"}
+{"op": "nodes.children", "id": "trie", "node": 2, "children": [1]}
+{"op": "nodes.mark", "id": "trie", "node": 2, "state": "frontier"}
+{"op": "nodes.pointer", "id": "trie", "name": "root", "node": 2}
+{"op": "nodes.free", "id": "trie", "node": 0}
+{"op": "note", "text": "Insert \"emu\" = 4. Its hash chooses slots 2-1-2-2, one per level"}
+{"op": "nodes.mark", "id": "trie", "node": 1, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 2, "state": "idle"}
+{"op": "nodes.add", "id": "trie", "node": 3, "value": 4, "label": "emu"}
+{"op": "nodes.note", "id": "trie", "node": 3, "text": "4"}
+{"op": "nodes.mark", "id": "trie", "node": 3, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 4, "value": 6, "label": "0110"}
+{"op": "nodes.children", "id": "trie", "node": 4, "children": [1, 3]}
+{"op": "nodes.mark", "id": "trie", "node": 4, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 5, "value": 2, "label": "0100"}
+{"op": "nodes.children", "id": "trie", "node": 5, "children": [4]}
+{"op": "nodes.mark", "id": "trie", "node": 5, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 6, "value": 4, "label": "0010"}
+{"op": "nodes.children", "id": "trie", "node": 6, "children": [5]}
+{"op": "nodes.mark", "id": "trie", "node": 6, "state": "frontier"}
+{"op": "nodes.pointer", "id": "trie", "name": "root", "node": 6}
+{"op": "nodes.free", "id": "trie", "node": 2}
+{"op": "note", "text": "Insert \"wasp\" = 7. Its hash chooses slots 2-1-2-2, one per level"}
+{"op": "nodes.mark", "id": "trie", "node": 3, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 4, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 5, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 6, "state": "idle"}
+{"op": "nodes.add", "id": "trie", "node": 7, "value": 7, "label": "wasp"}
+{"op": "nodes.note", "id": "trie", "node": 7, "text": "7"}
+{"op": "nodes.mark", "id": "trie", "node": 7, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 8, "value": 0, "label": "same"}
+{"op": "nodes.children", "id": "trie", "node": 8, "children": [3, 7]}
+{"op": "nodes.mark", "id": "trie", "node": 8, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 9, "value": 4, "label": "0010"}
+{"op": "nodes.children", "id": "trie", "node": 9, "children": [8]}
+{"op": "nodes.mark", "id": "trie", "node": 9, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 10, "value": 6, "label": "0110"}
+{"op": "nodes.children", "id": "trie", "node": 10, "children": [1, 9]}
+{"op": "nodes.mark", "id": "trie", "node": 10, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 11, "value": 2, "label": "0100"}
+{"op": "nodes.children", "id": "trie", "node": 11, "children": [10]}
+{"op": "nodes.mark", "id": "trie", "node": 11, "state": "frontier"}
+{"op": "nodes.add", "id": "trie", "node": 12, "value": 4, "label": "0010"}
+{"op": "nodes.children", "id": "trie", "node": 12, "children": [11]}
+{"op": "nodes.mark", "id": "trie", "node": 12, "state": "frontier"}
+{"op": "nodes.pointer", "id": "trie", "name": "root", "node": 12}
+{"op": "nodes.free", "id": "trie", "node": 6}
+{"op": "nodes.free", "id": "trie", "node": 5}
+{"op": "nodes.free", "id": "trie", "node": 4}
+{"op": "note", "text": "Look up \"wasp\" in the current version. Its hash chooses slots 2-1-2-2"}
+{"op": "nodes.mark", "id": "trie", "node": 7, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 8, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 9, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 10, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 11, "state": "idle"}
+{"op": "nodes.mark", "id": "trie", "node": 12, "state": "idle"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 12}
+{"op": "note", "text": "Slot 2 of bitmap 0010 is 1, with 0 filled before it: follow child 0"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 11}
+{"op": "note", "text": "Slot 1 of bitmap 0100 is 1, with 0 filled before it: follow child 0"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 10}
+{"op": "note", "text": "Slot 2 of bitmap 0110 is 1, with 1 filled before it: follow child 1"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 9}
+{"op": "note", "text": "Slot 2 of bitmap 0010 is 1, with 0 filled before it: follow child 0"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 8}
+{"op": "nodes.mark", "id": "trie", "node": 7, "state": "path"}
+{"op": "nodes.read", "id": "trie", "node": 7}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "var", "name": "\"wasp\" in the current version", "value": 7}
+{"op": "note", "text": "Look up \"emu\" in the current version. Its hash chooses slots 2-1-2-2"}
+{"op": "nodes.mark", "id": "trie", "node": 7, "state": "idle"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 12}
+{"op": "note", "text": "Slot 2 of bitmap 0010 is 1, with 0 filled before it: follow child 0"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 11}
+{"op": "note", "text": "Slot 1 of bitmap 0100 is 1, with 0 filled before it: follow child 0"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 10}
+{"op": "note", "text": "Slot 2 of bitmap 0110 is 1, with 1 filled before it: follow child 1"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 9}
+{"op": "note", "text": "Slot 2 of bitmap 0010 is 1, with 0 filled before it: follow child 0"}
+{"op": "nodes.pointer", "id": "trie", "name": "cur", "node": 8}
+{"op": "nodes.mark", "id": "trie", "node": 3, "state": "path"}
+{"op": "nodes.read", "id": "trie", "node": 3}
+{"op": "nodes.drop", "id": "trie", "name": "cur"}
+{"op": "var", "name": "\"emu\" in the current version", "value": 4}

@@ -1,0 +1,41 @@
+{
+  "id": "mathematics/hamming-code",
+  "title": "Hamming code",
+  "module": "J",
+  "tier": 2,
+  "summary": "Three parity bits placed at positions 1, 2 and 4 protect four data bits: the checks that fail on arrival add up to the position of a flipped bit, and an eighth bit tells one flip from two.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(log n) extra bits"
+  },
+  "inputs": [
+    {
+      "id": "data-bit",
+      "title": "A data bit flips: checks 1 and 4 fail, and 1 + 4 = 5 is the position"
+    },
+    {
+      "id": "no-error",
+      "title": "Nothing flips: every check passes"
+    },
+    {
+      "id": "parity-bit",
+      "title": "A parity bit flips: only its own check fails"
+    },
+    {
+      "id": "two-flips",
+      "title": "Two bits flip in Hamming(7,4): the decoder flips a third and returns wrong data"
+    },
+    {
+      "id": "two-flips-extended",
+      "title": "The same two flips in the extended (8,4) code: detected, not corrected"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/mathematics/hamming_code.py",
+    "cpp": "impl/cpp/topics/mathematics/hamming_code.cpp",
+    "csharp": "impl/csharp/Topics/Mathematics/HammingCode.cs",
+    "java": "impl/java/src/main/java/topics/mathematics/HammingCode.java"
+  }
+}
