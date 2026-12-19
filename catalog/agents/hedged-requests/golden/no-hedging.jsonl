@@ -1,0 +1,64 @@
+{"trace": 1, "topic": "agents/hedged-requests", "input": "no-hedging"}
+{"op": "legend", "state": "active", "name": "First copy"}
+{"op": "legend", "state": "frontier", "name": "Second copy"}
+{"op": "legend", "state": "done", "name": "The answer that is used"}
+{"op": "legend", "state": "pivot", "name": "Hedge delay"}
+{"op": "plane.new", "id": "timeline", "x_min": 0.0, "x_max": 240.0, "y_min": 0.0, "y_max": 11.0, "x_label": "milliseconds", "y_label": "request"}
+{"op": "plane.path", "id": "timeline", "name": "request 31", "points": [[0.0, 10.0], [10.0, 10.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 0, "x": 10.0, "y": 10.0, "label": "10 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [0], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 32", "points": [[0.0, 9.0], [33.0, 9.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 1, "x": 33.0, "y": 9.0, "label": "33 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [1], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 33", "points": [[0.0, 8.0], [20.0, 8.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 2, "x": 20.0, "y": 8.0, "label": "20 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [2], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 34", "points": [[0.0, 7.0], [15.0, 7.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 3, "x": 15.0, "y": 7.0, "label": "15 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [3], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 35", "points": [[0.0, 6.0], [31.0, 6.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 4, "x": 31.0, "y": 6.0, "label": "31 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [4], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 36", "points": [[0.0, 5.0], [186.0, 5.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 5, "x": 186.0, "y": 5.0, "label": "186 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [5], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 37", "points": [[0.0, 4.0], [13.0, 4.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 6, "x": 13.0, "y": 4.0, "label": "13 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [6], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 38", "points": [[0.0, 3.0], [21.0, 3.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 7, "x": 21.0, "y": 3.0, "label": "21 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [7], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 39", "points": [[0.0, 2.0], [40.0, 2.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 8, "x": 40.0, "y": 2.0, "label": "40 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [8], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 40", "points": [[0.0, 1.0], [16.0, 1.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 9, "x": 16.0, "y": 1.0, "label": "16 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [9], "state": "done"}
+{"op": "var", "name": "requests", "value": 300}
+{"op": "plot.new", "id": "latency by percentile", "series": ["without hedging"], "x_label": "percentile", "y_label": "milliseconds"}
+{"op": "note", "text": "The chart reads percentiles off all 300 requests: the point above 95 is the time within which 95% of them were answered. The slow tail is the climb at the right-hand end"}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 50, "y": 23.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 55, "y": 25.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 60, "y": 26.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 65, "y": 28.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 70, "y": 30.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 75, "y": 32.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 80, "y": 34.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 85, "y": 35.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 90, "y": 36.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 91, "y": 37.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 92, "y": 37.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 93, "y": 38.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 94, "y": 39.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 95, "y": 39.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 96, "y": 40.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 97, "y": 40.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 98, "y": 126.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 99, "y": 179.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 100, "y": 199.0}
+{"op": "grid.new", "id": "summary", "rows": 1, "cols": 4, "walls": [], "values": null, "row_labels": ["without hedging"], "col_labels": ["p50", "p95", "p99", "copies sent"]}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 0, "value": 23}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 1, "value": 39}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 2, "value": 179}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 3, "value": 300}
+{"op": "note", "text": "Half the requests answer within 23 ms, but one in a hundred takes 179 ms or more: the tail, not the median, is what a user of many calls feels"}

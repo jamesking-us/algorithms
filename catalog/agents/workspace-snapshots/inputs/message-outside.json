@@ -1,0 +1,68 @@
+{
+ "workspace": {
+  "name": "/",
+  "children": [
+   {
+    "name": "src",
+    "children": [
+     {
+      "name": "app"
+     },
+     {
+      "name": "util"
+     },
+     {
+      "name": "core",
+      "children": [
+       {
+        "name": "db"
+       },
+       {
+        "name": "api"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "tests",
+    "children": [
+     {
+      "name": "t_app"
+     },
+     {
+      "name": "t_db"
+     }
+    ]
+   },
+   {
+    "name": "notes"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "write",
+   "what": "fix the query",
+   "paths": [
+    "src/core/db"
+   ]
+  },
+  {
+   "do": "send",
+   "text": "to the team: the fix is deployed"
+  },
+  {
+   "do": "write",
+   "what": "tidy the notes",
+   "paths": [
+    "notes"
+   ]
+  },
+  {
+   "do": "rewind",
+   "to": 0,
+   "keep": false
+  }
+ ]
+}

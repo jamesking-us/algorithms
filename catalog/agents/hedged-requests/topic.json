@@ -1,0 +1,37 @@
+{
+  "id": "agents/hedged-requests",
+  "title": "Hedged requests",
+  "module": "R",
+  "tier": 2,
+  "summary": "When a request has not answered after a delay set at a high percentile of the usual latency, send a second copy and take whichever answers first: the slow tail nearly disappears for a few percent more load.",
+  "complexity": {
+    "best": "O(n log n)",
+    "average": "O(n log n)",
+    "worst": "O(n log n)",
+    "space": "O(n)"
+  },
+  "inputs": [
+    {
+      "id": "hedge-after-p95",
+      "title": "Hedge after the 95th percentile, 39 ms: the 99th percentile falls from 179 to 62 ms for 5% more requests"
+    },
+    {
+      "id": "hedge-immediately",
+      "title": "Send two copies of everything at once: 36 ms at the 99th percentile, for double the load"
+    },
+    {
+      "id": "no-hedging",
+      "title": "No hedging: half the requests answer within 23 ms and one in a hundred takes 179 ms or more"
+    },
+    {
+      "id": "slow-period",
+      "title": "A slow period in which every copy is slow: 60 second copies that buy almost nothing"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/hedged_requests.py",
+    "cpp": "impl/cpp/topics/agents/hedged_requests.cpp",
+    "csharp": "impl/csharp/Topics/Agents/HedgedRequests.cs",
+    "java": "impl/java/src/main/java/topics/agents/HedgedRequests.java"
+  }
+}

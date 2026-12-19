@@ -1,0 +1,56 @@
+{"trace": 1, "topic": "language-models/semantic-cache", "input": "expiry-time"}
+{"op": "legend", "state": "active", "name": "Model called, answer stored"}
+{"op": "legend", "state": "done", "name": "Served from the cache"}
+{"op": "legend", "state": "target", "name": "Wrong answer served from the cache"}
+{"op": "legend", "state": "frontier", "name": "Expired entry"}
+{"op": "grid.new", "id": "similarity", "rows": 6, "cols": 7, "walls": [], "values": null, "row_labels": ["1 what is the price of the pro plan", "2 what is the pro plan price", "3 how do i cancel my plan", "4 what is the price of the pro plan", "5 what is the pro plan price", "6 how do i cancel my plan"], "col_labels": ["1", "2", "3", "4", "5", "6", "answer from"]}
+{"op": "note", "text": "Row i is request i. Column j holds its similarity, in percent, to the question stored by request j, if that request reached the model and its answer was stored"}
+{"op": "var", "name": "threshold (%)", "value": 75}
+{"op": "var", "name": "time to live (minutes)", "value": 30}
+{"op": "var", "name": "model calls", "value": 0}
+{"op": "var", "name": "calls saved", "value": 0}
+{"op": "var", "name": "wrong answers served", "value": 0}
+{"op": "var", "name": "minute", "value": 0}
+{"op": "grid.text", "id": "similarity", "r": 0, "c": 6, "text": "call"}
+{"op": "grid.mark", "id": "similarity", "r": 0, "c": 6, "state": "active"}
+{"op": "var", "name": "model calls", "value": 1}
+{"op": "var", "name": "minute", "value": 5}
+{"op": "grid.set", "id": "similarity", "r": 1, "c": 0, "value": 90}
+{"op": "grid.text", "id": "similarity", "r": 1, "c": 6, "text": "#1"}
+{"op": "var", "name": "calls saved", "value": 1}
+{"op": "grid.mark", "id": "similarity", "r": 1, "c": 0, "state": "done"}
+{"op": "grid.mark", "id": "similarity", "r": 1, "c": 6, "state": "done"}
+{"op": "note", "text": "\"what is the pro plan price\" is 90% similar to stored question 1, at or above the threshold of 75%: its answer is served and the model is not called"}
+{"op": "var", "name": "minute", "value": 10}
+{"op": "grid.set", "id": "similarity", "r": 2, "c": 0, "value": 12}
+{"op": "grid.text", "id": "similarity", "r": 2, "c": 6, "text": "call"}
+{"op": "grid.mark", "id": "similarity", "r": 2, "c": 6, "state": "active"}
+{"op": "var", "name": "model calls", "value": 2}
+{"op": "var", "name": "minute", "value": 40}
+{"op": "grid.text", "id": "similarity", "r": 3, "c": 0, "text": "old"}
+{"op": "grid.mark", "id": "similarity", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "similarity", "r": 3, "c": 2, "text": "old"}
+{"op": "grid.mark", "id": "similarity", "r": 3, "c": 2, "state": "frontier"}
+{"op": "grid.text", "id": "similarity", "r": 3, "c": 6, "text": "call"}
+{"op": "grid.mark", "id": "similarity", "r": 3, "c": 6, "state": "active"}
+{"op": "var", "name": "model calls", "value": 3}
+{"op": "var", "name": "minute", "value": 45}
+{"op": "grid.text", "id": "similarity", "r": 4, "c": 0, "text": "old"}
+{"op": "grid.mark", "id": "similarity", "r": 4, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "similarity", "r": 4, "c": 2, "text": "old"}
+{"op": "grid.mark", "id": "similarity", "r": 4, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "similarity", "r": 4, "c": 3, "value": 90}
+{"op": "grid.text", "id": "similarity", "r": 4, "c": 6, "text": "#4"}
+{"op": "var", "name": "calls saved", "value": 2}
+{"op": "grid.mark", "id": "similarity", "r": 4, "c": 3, "state": "done"}
+{"op": "grid.mark", "id": "similarity", "r": 4, "c": 6, "state": "done"}
+{"op": "var", "name": "minute", "value": 50}
+{"op": "grid.text", "id": "similarity", "r": 5, "c": 0, "text": "old"}
+{"op": "grid.mark", "id": "similarity", "r": 5, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "similarity", "r": 5, "c": 2, "text": "old"}
+{"op": "grid.mark", "id": "similarity", "r": 5, "c": 2, "state": "frontier"}
+{"op": "grid.set", "id": "similarity", "r": 5, "c": 3, "value": 12}
+{"op": "grid.text", "id": "similarity", "r": 5, "c": 6, "text": "call"}
+{"op": "grid.mark", "id": "similarity", "r": 5, "c": 6, "state": "active"}
+{"op": "var", "name": "model calls", "value": 4}
+{"op": "note", "text": "4 of 6 requests reached the model and 2 were answered from the cache, 0 of them wrongly"}

@@ -1,0 +1,99 @@
+{"trace": 1, "topic": "agents/hedged-requests", "input": "slow-period"}
+{"op": "legend", "state": "active", "name": "First copy"}
+{"op": "legend", "state": "frontier", "name": "Second copy"}
+{"op": "legend", "state": "done", "name": "The answer that is used"}
+{"op": "legend", "state": "pivot", "name": "Hedge delay"}
+{"op": "var", "name": "hedge delay (ms)", "value": 39}
+{"op": "plane.new", "id": "timeline", "x_min": 0.0, "x_max": 240.0, "y_min": 0.0, "y_max": 11.0, "x_label": "milliseconds", "y_label": "request"}
+{"op": "plane.path", "id": "timeline", "name": "hedge delay", "points": [[39.0, 0.4], [39.0, 10.6]], "closed": false, "state": "pivot"}
+{"op": "plane.path", "id": "timeline", "name": "request 31", "points": [[0.0, 10.0], [10.0, 10.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 0, "x": 10.0, "y": 10.0, "label": "10 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [0], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 32", "points": [[0.0, 9.0], [33.0, 9.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 1, "x": 33.0, "y": 9.0, "label": "33 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [1], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 33", "points": [[0.0, 8.0], [20.0, 8.0]], "closed": false, "state": "active"}
+{"op": "plane.add", "id": "timeline", "point": 2, "x": 20.0, "y": 8.0, "label": "20 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [2], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 34", "points": [[0.0, 7.0], [182.0, 7.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "second copy of request 34", "points": [[39.0, 6.65], [236.0, 6.65]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "timeline", "point": 3, "x": 182.0, "y": 7.0, "label": "182 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [3], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 35", "points": [[0.0, 6.0], [169.0, 6.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "second copy of request 35", "points": [[39.0, 5.65], [160.0, 5.65]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "timeline", "point": 4, "x": 160.0, "y": 5.65, "label": "160 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [4], "state": "done"}
+{"op": "note", "text": "Request 35: no answer after 39 ms, so a second copy goes out. It answers at 160 ms; the first copy would have taken 169 ms"}
+{"op": "plane.path", "id": "timeline", "name": "request 36", "points": [[0.0, 5.0], [186.0, 5.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "second copy of request 36", "points": [[39.0, 4.65], [225.0, 4.65]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "timeline", "point": 5, "x": 186.0, "y": 5.0, "label": "186 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [5], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 37", "points": [[0.0, 4.0], [164.0, 4.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "second copy of request 37", "points": [[39.0, 3.65], [223.0, 3.65]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "timeline", "point": 6, "x": 164.0, "y": 4.0, "label": "164 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [6], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 38", "points": [[0.0, 3.0], [176.0, 3.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "second copy of request 38", "points": [[39.0, 2.65], [147.0, 2.65]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "timeline", "point": 7, "x": 147.0, "y": 2.65, "label": "147 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [7], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 39", "points": [[0.0, 2.0], [153.0, 2.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "second copy of request 39", "points": [[39.0, 1.65], [223.0, 1.65]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "timeline", "point": 8, "x": 153.0, "y": 2.0, "label": "153 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [8], "state": "done"}
+{"op": "plane.path", "id": "timeline", "name": "request 40", "points": [[0.0, 1.0], [111.0, 1.0]], "closed": false, "state": "active"}
+{"op": "plane.path", "id": "timeline", "name": "second copy of request 40", "points": [[39.0, 0.65], [156.0, 0.65]], "closed": false, "state": "frontier"}
+{"op": "plane.add", "id": "timeline", "point": 9, "x": 111.0, "y": 1.0, "label": "111 ms", "shape": "diamond"}
+{"op": "plane.mark", "id": "timeline", "points": [9], "state": "done"}
+{"op": "var", "name": "requests", "value": 300}
+{"op": "plot.new", "id": "latency by percentile", "series": ["without hedging", "with hedging"], "x_label": "percentile", "y_label": "milliseconds"}
+{"op": "note", "text": "The chart reads percentiles off all 300 requests: the point above 95 is the time within which 95% of them were answered. The slow tail is the climb at the right-hand end"}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 50, "y": 26.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 50, "y": 26.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 55, "y": 29.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 55, "y": 29.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 60, "y": 32.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 60, "y": 32.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 65, "y": 34.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 65, "y": 34.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 70, "y": 35.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 70, "y": 35.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 75, "y": 39.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 75, "y": 39.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 80, "y": 108.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 80, "y": 75.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 85, "y": 138.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 85, "y": 135.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 90, "y": 164.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 90, "y": 147.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 91, "y": 166.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 91, "y": 151.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 92, "y": 169.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 92, "y": 153.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 93, "y": 171.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 93, "y": 157.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 94, "y": 176.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 94, "y": 160.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 95, "y": 179.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 95, "y": 162.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 96, "y": 182.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 96, "y": 165.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 97, "y": 185.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 97, "y": 176.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 98, "y": 191.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 98, "y": 180.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 99, "y": 197.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 99, "y": 182.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "without hedging", "x": 100, "y": 199.0}
+{"op": "plot.add", "id": "latency by percentile", "series": "with hedging", "x": 100, "y": 198.0}
+{"op": "grid.new", "id": "summary", "rows": 2, "cols": 4, "walls": [], "values": null, "row_labels": ["without hedging", "with hedging"], "col_labels": ["p50", "p95", "p99", "copies sent"]}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 0, "value": 26}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 1, "value": 179}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 2, "value": 197}
+{"op": "grid.set", "id": "summary", "r": 0, "c": 3, "value": 300}
+{"op": "grid.set", "id": "summary", "r": 1, "c": 0, "value": 26}
+{"op": "grid.set", "id": "summary", "r": 1, "c": 1, "value": 162}
+{"op": "grid.set", "id": "summary", "r": 1, "c": 2, "value": 182}
+{"op": "grid.set", "id": "summary", "r": 1, "c": 3, "value": 372}
+{"op": "var", "name": "extra load", "value": "24%"}
+{"op": "note", "text": "72 second copies for 300 requests. The 99th percentile goes from 197 ms to 182 ms and the median stays at 26 ms"}
+{"op": "note", "text": "60 of the second copies went out during the slow period, when a second copy is as slow as the first: they bought almost nothing and added load to a service already in trouble"}

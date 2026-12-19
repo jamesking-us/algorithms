@@ -1,0 +1,37 @@
+{
+  "id": "agents/item-response-theory",
+  "title": "Item response theory",
+  "module": "R",
+  "tier": 3,
+  "summary": "Give every system an ability and every task a difficulty on one scale, with pass probability sigmoid(ability - difficulty), and fit both to a pass/fail matrix by gradient ascent: systems that ran different tasks become comparable, and a task that fits badly stands out.",
+  "complexity": {
+    "best": "O(E · S · T)",
+    "average": "O(E · S · T)",
+    "worst": "O(E · S · T)",
+    "space": "O(S · T)"
+  },
+  "inputs": [
+    {
+      "id": "clean-matrix",
+      "title": "Six systems on eight tasks: the fitted values sort the matrix into a staircase"
+    },
+    {
+      "id": "different-task-subsets",
+      "title": "Two systems that each passed 3 of 5 tasks, one on the easy half and one on the hard half, are ranked far apart"
+    },
+    {
+      "id": "task-everyone-passes",
+      "title": "A task every system passes: its difficulty runs away and is stopped at the limit"
+    },
+    {
+      "id": "mislabelled-task",
+      "title": "A task the strong systems fail and the weak ones pass: its misfit of 2.6 gives it away"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/item_response_theory.py",
+    "cpp": "impl/cpp/topics/agents/item_response_theory.cpp",
+    "csharp": "impl/csharp/Topics/Agents/ItemResponseTheory.cs",
+    "java": "impl/java/src/main/java/topics/agents/ItemResponseTheory.java"
+  }
+}

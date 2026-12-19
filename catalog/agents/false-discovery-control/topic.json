@@ -1,0 +1,37 @@
+{
+  "id": "agents/false-discovery-control",
+  "title": "False discovery control",
+  "module": "R",
+  "tier": 2,
+  "summary": "Test twenty metrics at once and some will look significant by chance: Bonferroni divides the threshold by the number of tests, and Benjamini-Hochberg sorts the p-values and holds the k-th smallest to k times that threshold, which bounds the share of false discoveries.",
+  "complexity": {
+    "best": "O(m log m)",
+    "average": "O(m log m)",
+    "worst": "O(m log m)",
+    "space": "O(m)"
+  },
+  "inputs": [
+    {
+      "id": "three-real-changes",
+      "title": "Three real changes among twenty metrics: uncorrected testing declares five, both corrections declare the three"
+    },
+    {
+      "id": "no-real-changes",
+      "title": "Nothing changed at all: uncorrected testing still declares one metric, the corrections none"
+    },
+    {
+      "id": "many-real-changes",
+      "title": "Thirteen real changes: Bonferroni finds 7 of them, Benjamini-Hochberg 11"
+    },
+    {
+      "id": "around-the-line",
+      "title": "P-values just around the lines: Bonferroni declares nothing, and the step-up declares seven, two of them above their own line"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/agents/false_discovery_control.py",
+    "cpp": "impl/cpp/topics/agents/false_discovery_control.cpp",
+    "csharp": "impl/csharp/Topics/Agents/FalseDiscoveryControl.cs",
+    "java": "impl/java/src/main/java/topics/agents/FalseDiscoveryControl.java"
+  }
+}

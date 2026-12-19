@@ -1,0 +1,72 @@
+{
+ "workspace": {
+  "name": "/",
+  "children": [
+   {
+    "name": "src",
+    "children": [
+     {
+      "name": "app"
+     },
+     {
+      "name": "util"
+     },
+     {
+      "name": "core",
+      "children": [
+       {
+        "name": "db"
+       },
+       {
+        "name": "api"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "tests",
+    "children": [
+     {
+      "name": "t_app"
+     },
+     {
+      "name": "t_db"
+     }
+    ]
+   },
+   {
+    "name": "notes"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "do": "write",
+   "what": "add a test",
+   "paths": [
+    "tests/t_db"
+   ]
+  },
+  {
+   "do": "write",
+   "what": "attempt A",
+   "paths": [
+    "src/core/db"
+   ]
+  },
+  {
+   "do": "rewind",
+   "to": 1,
+   "keep": true
+  },
+  {
+   "do": "write",
+   "what": "attempt B",
+   "paths": [
+    "src/core/api",
+    "src/app"
+   ]
+  }
+ ]
+}
