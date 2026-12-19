@@ -74,8 +74,28 @@ public final class Tracer {
         return new TracedArray(this, id, values.clone(), layout);
     }
 
+    /** An array whose elements carry short names, drawn under the bars in place of the index. */
+    public TracedArray labelledArray(String id, int[] values, List<String> labels) {
+        return new TracedArray(this, id, values.clone(), labels);
+    }
+
     public TracedGraph graph(String id, Json spec) {
-        return new TracedGraph(this, id, spec);
+        return new TracedGraph(this, id, spec, null);
+    }
+
+    /** A graph drawn in layers: {@code layout} "layers" (left to right) or "layers-down" (top to bottom). */
+    public TracedGraph graph(String id, Json spec, String layout) {
+        return new TracedGraph(this, id, spec, layout);
+    }
+
+    /** A graph with no nodes yet, to be grown with addNode and addEdge. */
+    public TracedGraph emptyGraph(String id, boolean directed) {
+        return emptyGraph(id, directed, null);
+    }
+
+    /** A graph with no nodes yet, drawn with the given layout (or null for the usual one). */
+    public TracedGraph emptyGraph(String id, boolean directed, String layout) {
+        return new TracedGraph(this, id, Json.parse("{\"directed\":" + directed + ",\"nodes\":[],\"edges\":[]}"), layout);
     }
 
     /** A grid from the standard input shape: a map ("cells") or a table ("values"). */
@@ -120,7 +140,12 @@ public final class Tracer {
 
     /** A line chart with the named series. A label may be null. */
     public TracedPlot plot(String id, List<String> series, String xLabel, String yLabel) {
-        return new TracedPlot(this, id, series, xLabel, yLabel);
+        return new TracedPlot(this, id, series, xLabel, yLabel, null);
+    }
+
+    /** A line chart with options: a logarithmic or fixed vertical axis, series drawn as steps. */
+    public TracedPlot plot(String id, List<String> series, String xLabel, String yLabel, PlotOptions options) {
+        return new TracedPlot(this, id, series, xLabel, yLabel, options);
     }
 
     /** A picture of a layered neural network. Input and output names may be null. */
@@ -174,6 +199,21 @@ public final class Tracer {
     }
 
     /** A list whose values are node numbers of the graph with id {@code of}. */
+    /** A queue of short strings, such as process names or words. */
+    public TracedSymbolQueue symbolQueue(String id) {
+        return new TracedSymbolQueue(this, id);
+    }
+
+    /** A growing list of short strings. */
+    public TracedSymbolList symbolList(String id) {
+        return new TracedSymbolList(this, id);
+    }
+
+    /** A priority queue of short strings. Ties go to the string that comes first by character code. */
+    public TracedSymbolPriorityQueue symbolPriorityQueue(String id) {
+        return new TracedSymbolPriorityQueue(this, id);
+    }
+
     public TracedList list(String id, String of) {
         return new TracedList(this, id, of);
     }

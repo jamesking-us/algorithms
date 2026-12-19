@@ -57,8 +57,20 @@ class Tracer:
         """An array. `layout="heap"` also draws it as the binary tree a heap stores in it."""
         return TracedArray(self, id, values, layout)
 
-    def graph(self, id: str, spec: dict) -> "TracedGraph":
-        return TracedGraph(self, id, spec)
+    def labelled_array(self, id: str, values: list[int], labels: list[str]) -> "TracedArray":
+        """An array whose elements carry short names, drawn under the bars in place of the index."""
+        if len(labels) != len(values):
+            raise ValueError("an array needs exactly one label per element")
+        return TracedArray(self, id, values, "bars", labels)
+
+    def graph(self, id: str, spec: dict, layout: str | None = None) -> "TracedGraph":
+        """A graph from the standard input shape. `layout="layers"` (left to right) or
+        `"layers-down"` (top to bottom) draws a directed acyclic graph in layers."""
+        return TracedGraph(self, id, spec, layout)
+
+    def empty_graph(self, id: str, directed: bool, layout: str | None = None) -> "TracedGraph":
+        """A graph with no nodes yet, to be grown with `add_node` and `add_edge`."""
+        return TracedGraph(self, id, {"directed": directed, "nodes": [], "edges": []}, layout)
 
     def grid(self, id: str, spec: dict) -> "TracedGrid":
         """A grid from the standard input shape: a map (`cells`) or a table (`values`)."""
@@ -88,9 +100,21 @@ class Tracer:
         """A string, drawn as a row of character tiles."""
         return TracedText(self, id, text)
 
-    def plot(self, id: str, series: list[str], x_label: str | None = None, y_label: str | None = None) -> "TracedPlot":
-        """A line chart with the named series."""
-        return TracedPlot(self, id, series, x_label, y_label)
+    def plot(
+        self,
+        id: str,
+        series: list[str],
+        x_label: str | None = None,
+        y_label: str | None = None,
+        *,
+        log_y: bool = False,
+        y_range: tuple[float, float] | None = None,
+        steps: list[str] | None = None,
+    ) -> "TracedPlot":
+        """A line chart with the named series. `log_y` draws the vertical axis on a logarithmic
+        scale, `y_range=(lo, hi)` fixes it instead of fitting it to the data, and the series named
+        in `steps` are drawn as step functions."""
+        return TracedPlot(self, id, series, x_label, y_label, log_y, y_range, steps)
 
     def net(self, id: str, layers: list[int], inputs: list[str] | None = None, outputs: list[str] | None = None) -> "TracedNet":
         """A picture of a layered neural network. `layers` gives the number of neurons in each layer."""
@@ -111,6 +135,18 @@ class Tracer:
 
     def list(self, id: str, of: str | None = None) -> "TracedList":
         return TracedList(self, id, of)
+
+    def symbol_queue(self, id: str) -> "TracedQueue":
+        """A queue of short strings, such as process names or words."""
+        return TracedQueue(self, id, None)
+
+    def symbol_list(self, id: str) -> "TracedList":
+        """A growing list of short strings."""
+        return TracedList(self, id, None)
+
+    def symbol_priority_queue(self, id: str) -> "TracedPriorityQueue":
+        """A priority queue of short strings. Ties go to the string that comes first by character code."""
+        return TracedPriorityQueue(self, id, None)
 
     # -- plumbing ------------------------------------------------------------------
 
@@ -152,11 +188,15 @@ def _caller_line() -> int:
 class TracedArray:
     """A fixed-length array of integers."""
 
-    def __init__(self, tracer: Tracer, id: str, values: list[int], layout: str = "bars") -> None:
+    def __init__(
+        self, tracer: Tracer, id: str, values: list[int], layout: str = "bars", labels: list[str] | None = None
+    ) -> None:
         self._t = tracer
         self._id = id
         self._a = list(values)
-        if layout == "bars":
+        if labels is not None:
+            tracer.emit("array.new", id=id, values=list(values), labels=[str(label) for label in labels])
+        elif layout == "bars":
             tracer.emit("array.new", id=id, values=list(values))
         else:
             tracer.emit("array.new", id=id, values=list(values), layout=layout)
@@ -214,7 +254,7 @@ class TracedArray:
 class TracedGraph:
     """A graph with nodes numbered from 0, built from the standard graph input shape."""
 
-    def __init__(self, tracer: Tracer, id: str, spec: dict) -> None:
+    def __init__(self, tracer: Tracer, id: str, spec: dict, layout: str | None = None) -> None:
         self._t = tracer
         self._id = id
         self.directed = bool(spec.get("directed", False))
@@ -232,13 +272,14 @@ class TracedGraph:
             if not self.directed:
                 self._adj[v].append(u)
                 self._weight[(v, u)] = w
-        tracer.emit(
-            "graph.new",
-            id=id,
-            directed=self.directed,
-            nodes=[{"label": n["label"], "x": n.get("x"), "y": n.get("y")} for n in nodes],
-            edges=[[u, v, w] for u, v, w in self._edges],
-        )
+        fields: dict[str, Any] = {
+            "directed": self.directed,
+            "nodes": [{"label": n["label"], "x": n.get("x"), "y": n.get("y")} for n in nodes],
+            "edges": [[u, v, w] for u, v, w in self._edges],
+        }
+        if layout is not None:
+            fields["layout"] = layout
+        tracer.emit("graph.new", id=id, **fields)
 
     def size(self) -> int:
         return len(self._labels)
@@ -287,6 +328,41 @@ class TracedGraph:
     def label_edge(self, u: int, v: int, text: str | None) -> None:
         """Show text such as "3/5" on edge u-v in place of its weight. `None` clears it."""
         self._t.emit("graph.label", id=self._id, u=u, v=v, text=text)
+
+    def add_node(self, label: str, x: float | None = None, y: float | None = None) -> int:
+        """Add a node and return its number. `x` and `y` (0..1) are optional layout hints."""
+        self._labels.append(str(label))
+        self._adj.append([])
+        node = len(self._labels) - 1
+        self._t.emit("graph.add_node", id=self._id, node=node, label=str(label), x=x, y=y)
+        return node
+
+    def add_edge(self, u: int, v: int, weight: float = 1) -> None:
+        """Add edge u-v. It comes after every existing edge in `edges()` and in the neighbour lists."""
+        self._edges.append((u, v, weight))
+        self._adj[u].append(v)
+        self._weight[(u, v)] = weight
+        if not self.directed:
+            self._adj[v].append(u)
+            self._weight[(v, u)] = weight
+        self._t.emit("graph.add_edge", id=self._id, u=u, v=v, weight=weight)
+
+    def remove_edge(self, u: int, v: int) -> None:
+        """Remove edge u-v (the first one, if there are several)."""
+        for k, (a, b, _) in enumerate(self._edges):
+            if (a, b) == (u, v) or (not self.directed and (a, b) == (v, u)):
+                del self._edges[k]
+                self._adj[a].remove(b)
+                if not self.directed:
+                    self._adj[b].remove(a)
+                break
+        else:
+            raise ValueError(f"there is no edge {u}-{v}")
+        if not any((a, b) == (u, v) or (not self.directed and (a, b) == (v, u)) for a, b, _ in self._edges):
+            self._weight.pop((u, v), None)
+            if not self.directed:
+                self._weight.pop((v, u), None)
+        self._t.emit("graph.remove_edge", id=self._id, u=u, v=v)
 
 
 class TracedGrid:
@@ -741,15 +817,30 @@ class TracedPlane:
     def y_max(self) -> float:
         return self._y_max
 
-    def set_field(self, cols: int, rows: int, f: Callable[[float, float], float], relief: bool = False) -> None:
-        """Show the function f(x, y) over the plane, sampled on a cols-by-rows lattice."""
+    def set_field(
+        self,
+        cols: int,
+        rows: int,
+        f: Callable[[float, float], float],
+        relief: bool = False,
+        lo: float | None = None,
+        hi: float | None = None,
+    ) -> None:
+        """Show the function f(x, y) over the plane, sampled on a cols-by-rows lattice. Given `lo`
+        and `hi`, colours (and heights) run over that fixed scale, so they mean the same in every
+        field drawn, instead of being fitted to each field's own smallest and largest values."""
+        if (lo is None) != (hi is None):
+            raise ValueError("a fixed scale needs both lo and hi")
         values = []
         for r in range(rows):
             y = self._y_min + (self._y_max - self._y_min) * r / (rows - 1)
             for c in range(cols):
                 x = self._x_min + (self._x_max - self._x_min) * c / (cols - 1)
                 values.append(f(x, y))
-        self._t.emit("plane.field", id=self._id, cols=cols, rows=rows, values=values, relief=relief)
+        if lo is None:
+            self._t.emit("plane.field", id=self._id, cols=cols, rows=rows, values=values, relief=relief)
+        else:
+            self._t.emit("plane.field", id=self._id, cols=cols, rows=rows, values=values, relief=relief, lo=lo, hi=hi)
 
     def add(self, x: float, y: float, label: str | None = None, shape: str = "dot") -> int:
         """Add a point and return its number."""
@@ -795,11 +886,21 @@ class TracedPlane:
         """Record that two points are being compared, measured or combined."""
         self._t.emit("plane.pair", id=self._id, a=a, b=b)
 
-    def path(self, name: str, points: list[tuple[float, float]], closed: bool = False, state: str | None = None) -> None:
-        """Draw a named line through the positions, replacing any earlier one of that name."""
-        self._t.emit(
-            "plane.path", id=self._id, name=name, points=[[x, y] for x, y in points], closed=closed, state=state
-        )
+    def path(
+        self,
+        name: str,
+        points: list[tuple[float, float]],
+        closed: bool = False,
+        state: str | None = None,
+        fill: bool = False,
+    ) -> None:
+        """Draw a named line through the positions, replacing any earlier one of that name. With
+        `fill` the region it encloses is shaded in its colour; a filled path is always closed."""
+        positions = [[x, y] for x, y in points]
+        if fill:
+            self._t.emit("plane.path", id=self._id, name=name, points=positions, closed=True, state=state, fill=True)
+        else:
+            self._t.emit("plane.path", id=self._id, name=name, points=positions, closed=closed, state=state)
 
     def extend(self, name: str, x: float, y: float) -> None:
         """Add one more position to the end of a named line."""
@@ -809,13 +910,38 @@ class TracedPlane:
 class TracedPlot:
     """A line chart of numbers the algorithm produces as it runs."""
 
-    def __init__(self, tracer: Tracer, id: str, series: list[str], x_label: str | None, y_label: str | None) -> None:
+    def __init__(
+        self,
+        tracer: Tracer,
+        id: str,
+        series: list[str],
+        x_label: str | None,
+        y_label: str | None,
+        log_y: bool = False,
+        y_range: tuple[float, float] | None = None,
+        steps: list[str] | None = None,
+    ) -> None:
         self._t = tracer
         self._id = id
-        tracer.emit("plot.new", id=id, series=list(series), x_label=x_label, y_label=y_label)
+        fields: dict[str, Any] = {"series": list(series), "x_label": x_label, "y_label": y_label}
+        if log_y:
+            fields["y_scale"] = "log"
+        if y_range is not None:
+            fields["y_min"], fields["y_max"] = y_range
+        if steps:
+            unknown = [name for name in steps if name not in series]
+            if unknown:
+                raise ValueError(f"no series named {unknown[0]!r}")
+            fields["styles"] = ["step" if name in steps else "line" for name in series]
+        tracer.emit("plot.new", id=id, **fields)
 
     def add(self, series: str, x: float, y: float) -> None:
         self._t.emit("plot.add", id=self._id, series=series, x=x, y=y)
+
+    def reference(self, name: str, y: float | None) -> None:
+        """Draw a named horizontal line at height `y`, such as a threshold or a target, replacing
+        any earlier one of that name. `None` removes it."""
+        self._t.emit("plot.reference", id=self._id, name=name, y=y)
 
 
 class TracedNet:
@@ -853,7 +979,7 @@ class _TracedSeq:
     def __init__(self, tracer: Tracer, id: str, of: str | None) -> None:
         self._t = tracer
         self._id = id
-        self._items: list[int] = []
+        self._items: list[Any] = []
         tracer.emit("seq.new", id=id, kind=self._kind, of=of)
 
     def size(self) -> int:
@@ -864,20 +990,20 @@ class _TracedSeq:
 
 
 class TracedQueue(_TracedSeq):
-    """A first-in, first-out queue of integers."""
+    """A first-in, first-out queue of integers (or of short strings, made with `symbol_queue`)."""
 
     _kind = "queue"
 
-    def push(self, value: int) -> None:
+    def push(self, value: int | str) -> None:
         self._items.append(value)
         self._t.emit("seq.push_back", id=self._id, value=value)
 
-    def pop(self) -> int:
+    def pop(self) -> int | str:
         value = self._items.pop(0)
         self._t.emit("seq.pop_front", id=self._id)
         return value
 
-    def front(self) -> int:
+    def front(self) -> int | str:
         return self._items[0]
 
 
@@ -886,14 +1012,14 @@ class TracedList(_TracedSeq):
 
     _kind = "list"
 
-    def append(self, value: int) -> None:
+    def append(self, value: int | str) -> None:
         self._items.append(value)
         self._t.emit("seq.push_back", id=self._id, value=value)
 
-    def get(self, i: int) -> int:
+    def get(self, i: int) -> int | str:
         return self._items[i]
 
-    def to_list(self) -> list[int]:
+    def to_list(self) -> list[int | str]:
         return list(self._items)
 
 
@@ -909,7 +1035,7 @@ class TracedPriorityQueue(_TracedSeq):
         super().__init__(tracer, id, of)
         self._priorities: list[float] = []
 
-    def push(self, value: int, priority: float) -> None:
+    def push(self, value: int | str, priority: float) -> None:
         i = 0
         while i < len(self._items) and (self._priorities[i], self._items[i]) <= (priority, value):
             i += 1
@@ -917,7 +1043,7 @@ class TracedPriorityQueue(_TracedSeq):
         self._priorities.insert(i, priority)
         self._t.emit("seq.insert", id=self._id, i=i, value=value, priority=priority)
 
-    def pop(self) -> int:
+    def pop(self) -> int | str:
         self._priorities.pop(0)
         value = self._items.pop(0)
         self._t.emit("seq.pop_front", id=self._id)

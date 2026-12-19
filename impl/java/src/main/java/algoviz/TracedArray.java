@@ -14,6 +14,16 @@ public final class TracedArray {
         else t.emit("array.new", "id", id, "values", values.clone(), "layout", layout);
     }
 
+    TracedArray(Tracer t, String id, int[] values, java.util.List<String> labels) {
+        if (labels.size() != values.length) {
+            throw new IllegalArgumentException("an array needs exactly one label per element");
+        }
+        this.t = t;
+        this.id = id;
+        this.a = values;
+        t.emit("array.new", "id", id, "values", values.clone(), "labels", java.util.List.copyOf(labels));
+    }
+
     public int size() {
         return a.length;
     }

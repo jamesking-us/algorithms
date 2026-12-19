@@ -22,6 +22,15 @@ export interface Item {
   value: number;
   /** Set for items in a priority queue. */
   priority?: number | null;
+  /** An array element's name, given with `array.new`. It travels with the element when it is swapped. */
+  label?: string;
+}
+
+/** An item in a queue, stack or list: a number, or a short string such as a name or an operator. */
+export interface SeqItem {
+  key: number;
+  value: number | string;
+  priority?: number | null;
 }
 
 export interface ArrayState {
@@ -41,6 +50,8 @@ export interface ArrayState {
   /** Elements from `size` on are empty slots; elements from `capacity` on do not exist. */
   size: number;
   capacity: number;
+  /** Whether the elements carry labels (see `Item.label`), drawn in place of their indices. */
+  labelled?: boolean;
 }
 
 export interface GraphNode {
@@ -58,7 +69,15 @@ export interface GraphEdge {
   state: string | null;
   /** Text shown on the edge in place of its weight, such as a flow "3/5". */
   text: string | null;
+  /**
+   * Set once `graph.remove_edge` takes the edge away. Edges are never deleted from the list, so an
+   * edge keeps its index (and its picture) for the whole trace; one added again is a new entry.
+   */
+  removed?: boolean;
 }
+
+/** How a graph is laid out when its nodes do not all carry positions: the way its edges point, in layers. */
+export type GraphLayout = 'layers' | 'layers-down' | 'layers-left' | 'layers-up';
 
 export interface GraphState {
   kind: 'graph';
@@ -67,7 +86,13 @@ export interface GraphState {
   weighted: boolean;
   nodes: GraphNode[];
   edges: GraphEdge[];
+  /** Set by `graph.new` for a graph drawn in layers. */
+  layout?: GraphLayout;
+  /** Whether nodes or edges were added after `graph.new`. */
+  grown?: boolean;
 }
+
+export const GRAPH_LAYOUTS: readonly GraphLayout[] = ['layers', 'layers-down', 'layers-left', 'layers-up'];
 
 export interface GridState {
   kind: 'grid';
@@ -89,7 +114,7 @@ export interface SeqState {
   seqKind: 'queue' | 'stack' | 'priority' | 'list';
   /** Id of the graph or grid whose nodes or cells the values refer to, if any. */
   of: string | null;
-  items: Item[];
+  items: SeqItem[];
 }
 
 export interface BucketEntry {
@@ -155,13 +180,19 @@ export function emptyState(): State {
   return { order: [], structures: {}, vars: [], stack: [], counters: {}, nextKey: 1, legend: {} };
 }
 
-/** Index of the edge u-v in a graph, or -1. Undirected edges match either way round. */
+/** Index of the edge u-v in a graph, or -1. Undirected edges match either way round. Removed edges never match. */
 export function findEdge(g: GraphState, u: number, v: number): number {
   for (let k = 0; k < g.edges.length; k++) {
     const e = g.edges[k];
+    if (e.removed) continue;
     if ((e.u === u && e.v === v) || (!g.directed && e.u === v && e.v === u)) return k;
   }
   return -1;
+}
+
+/** The edges a graph has now, without those removed. */
+export function liveEdges(g: GraphState): GraphEdge[] {
+  return g.edges.filter((edge) => !edge.removed);
 }
 
 function count(state: State, name: string): void {
@@ -177,11 +208,12 @@ export function apply(state: State, e: TraceEvent): void {
       break;
     case 'array.new': {
       const values: number[] = e.values;
+      const labels: unknown[] | null = Array.isArray(e.labels) ? e.labels : null;
       state.order.push(e.id);
       state.structures[e.id] = {
         kind: 'array',
         id: e.id,
-        items: values.map((value) => ({ key: state.nextKey++, value })),
+        items: values.map((value, k) => (labels ? { key: state.nextKey++, value, label: String(labels[k] ?? '') } : { key: state.nextKey++, value })),
         marks: values.map(() => null),
         ranges: {},
         pointers: {},
@@ -191,6 +223,7 @@ export function apply(state: State, e: TraceEvent): void {
         heap: values.length,
         size: values.length,
         capacity: values.length,
+        ...(labels ? { labelled: true } : {}),
       };
       break;
     }
@@ -204,7 +237,8 @@ export function apply(state: State, e: TraceEvent): void {
       // Writing into the first empty slot fills it.
       if (s?.kind === 'array' && e.i === s.size && e.i < s.capacity) s.size = e.i + 1;
       if (s?.kind === 'array') {
-        s.items[e.i] = { key: s.items[e.i].key, value: e.value };
+        const old = s.items[e.i];
+        s.items[e.i] = old?.label === undefined ? { key: old.key, value: e.value } : { key: old.key, value: e.value, label: old.label };
         s.min = Math.min(s.min, e.value);
         s.max = Math.max(s.max, e.value);
         count(state, 'writes');
@@ -255,9 +289,33 @@ export function apply(state: State, e: TraceEvent): void {
           value: null,
         })),
         edges: edges.map(([u, v, weight]) => ({ u, v, weight, state: null, text: null })),
+        ...((GRAPH_LAYOUTS as readonly string[]).includes(e.layout) ? { layout: e.layout as GraphLayout } : {}),
       };
       break;
     }
+    case 'graph.add_node':
+      if (s?.kind === 'graph') {
+        s.nodes.push({ label: String(e.label), x: e.x ?? null, y: e.y ?? null, state: null, value: null });
+        s.grown = true;
+        count(state, 'allocations');
+      }
+      break;
+    case 'graph.add_edge':
+      if (s?.kind === 'graph') {
+        const weight = e.weight ?? 1;
+        s.edges.push({ u: e.u, v: e.v, weight, state: null, text: null });
+        if (weight !== 1) s.weighted = true;
+        s.grown = true;
+        count(state, 'links');
+      }
+      break;
+    case 'graph.remove_edge':
+      if (s?.kind === 'graph') {
+        const k = findEdge(s, e.u, e.v);
+        if (k >= 0) s.edges[k] = { ...s.edges[k], state: null, text: null, removed: true };
+        count(state, 'links');
+      }
+      break;
     case 'graph.inspect':
       count(state, 'inspections');
       break;

@@ -93,6 +93,103 @@ class TracerTest {
         assertArrayEquals(new int[] {1, 2}, a.toArray());
     }
 
+    /** The calls behind spec/tracer-vectors.json, as in impl/python/tests/test_tracer_extensions.py. */
+    private static void recordExtensions(Tracer t) {
+        TracedGraph g = t.emptyGraph("history", true, "layers");
+        int a = g.addNode("A");
+        int b = g.addNode("B", 0.5, 0.25);
+        g.addEdge(a, b);
+        int c = g.addNode("C");
+        g.addEdge(b, c, 2.5);
+        g.addEdge(a, c);
+        g.removeEdge(a, b);
+        assertEquals(3, g.size());
+        assertEquals(List.of(new TracedGraph.Edge(1, 2, 2.5), new TracedGraph.Edge(0, 2, 1)), g.edges());
+        List<Integer> next = new ArrayList<>();
+        for (int v : g.neighbors(a)) {
+            next.add(v);
+        }
+        assertEquals(List.of(2), next);
+
+        TracedGraph h = t.graph("h",
+                Json.parse("{\"directed\":false,\"nodes\":[{\"label\":\"X\"},{\"label\":\"Y\"}],\"edges\":[[0,1]]}"),
+                "layers-down");
+        h.removeEdge(1, 0);
+        assertTrue(h.edges().isEmpty());
+
+        TracedPlot chart = t.plot("chart", List.of("cost", "queue"), "step", "size",
+                new PlotOptions().logY().yRange(1, 1000).steps("queue"));
+        chart.add("queue", 1, 4);
+        chart.reference("budget", 250.5);
+        chart.clearReference("budget");
+
+        TracedPlane plane = t.plane("region", Json.parse("{\"x_min\":0,\"x_max\":1,\"y_min\":0,\"y_max\":1}"));
+        plane.setField(2, 2, (x, y) -> x + y, false, 0, 4);
+        plane.path("box", List.of(new double[] {0.25, 0.25}, new double[] {0.75, 0.25}, new double[] {0.75, 0.75}),
+                false, "tree", true);
+
+        TracedSymbolQueue q = t.symbolQueue("ready");
+        q.push("P1");
+        q.push("P2");
+        assertEquals("P1", q.pop());
+        TracedSymbolList words = t.symbolList("words");
+        words.append("cat");
+        TracedSymbolPriorityQueue jobs = t.symbolPriorityQueue("jobs");
+        jobs.push("b", 2);
+        jobs.push("a", 2);
+        jobs.push("c", 1);
+        assertEquals("c", jobs.pop());
+        assertEquals("a", jobs.pop());
+
+        TracedArray counts = t.labelledArray("counts", new int[] {3, 0, 2}, List.of("a", "b", "c"));
+        counts.swap(0, 2);
+    }
+
+    /** Key order kept, numbers compared as numbers, the line left out. */
+    private static String canonical(Object value) {
+        if (value instanceof Json json) {
+            return canonical(json.raw());
+        }
+        if (value instanceof Number number) {
+            return Double.toString(number.doubleValue());
+        }
+        if (value instanceof List<?> list) {
+            StringBuilder out = new StringBuilder("[");
+            for (Object item : list) {
+                out.append(canonical(item)).append(',');
+            }
+            return out.append(']').toString();
+        }
+        if (value instanceof java.util.Map<?, ?> map) {
+            StringBuilder out = new StringBuilder("{");
+            for (var entry : map.entrySet()) {
+                if (!entry.getKey().equals("line")) {
+                    out.append(entry.getKey()).append(':').append(canonical(entry.getValue())).append(',');
+                }
+            }
+            return out.append('}').toString();
+        }
+        return value == null ? "null" : value instanceof String text ? '"' + text + '"' : value.toString();
+    }
+
+    @Test
+    void extensionsMatchSharedVectors() throws Exception {
+        StringBuilder out = new StringBuilder();
+        recordExtensions(new Tracer(out));
+        List<String> actual = new ArrayList<>();
+        for (String line : out.toString().split("\n")) {
+            Json event = Json.parse(line);
+            assertTrue(event.get("line").asInt() > 0);
+            actual.add(canonical(event));
+        }
+        List<String> expected = new ArrayList<>();
+        Json vectors = Json.parse(Files.readString(Path.of(System.getProperty("spec.dir"), "tracer-vectors.json")));
+        for (Json event : vectors.get("events").asList()) {
+            expected.add(canonical(event));
+        }
+        assertEquals(expected, actual);
+    }
+
     @Test
     void runnerFindsTopicsByName() throws Exception {
         assertNotNull(Runner.findTopic("sorting/quicksort"));

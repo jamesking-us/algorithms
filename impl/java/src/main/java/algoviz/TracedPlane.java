@@ -59,6 +59,22 @@ public final class TracedPlane {
         t.emit("plane.field", "id", id, "cols", cols, "rows", rows, "values", values, "relief", relief);
     }
 
+    /**
+     * As setField, with colours (and heights) on the fixed scale lo..hi, so they mean the same in
+     * every field drawn, instead of being fitted to each field's own smallest and largest values.
+     */
+    public void setField(int cols, int rows, DoubleBinaryOperator f, boolean relief, double lo, double hi) {
+        double[] values = new double[cols * rows];
+        for (int r = 0; r < rows; r++) {
+            double y = yMin + (yMax - yMin) * r / (rows - 1);
+            for (int c = 0; c < cols; c++) {
+                double x = xMin + (xMax - xMin) * c / (cols - 1);
+                values[r * cols + c] = f.applyAsDouble(x, y);
+            }
+        }
+        t.emit("plane.field", "id", id, "cols", cols, "rows", rows, "values", values, "relief", relief, "lo", lo, "hi", hi);
+    }
+
     /** Add a point and return its number. */
     public int add(double x, double y) {
         return add(x, y, null, "dot");
@@ -127,6 +143,19 @@ public final class TracedPlane {
             positions.add(new double[] {p[0], p[1]});
         }
         t.emit("plane.path", "id", id, "name", name, "points", positions, "closed", closed, "state", state);
+    }
+
+    /** As path; with fill true the region it encloses is shaded in its colour, and the path is closed. */
+    public void path(String name, List<double[]> points, boolean closed, String state, boolean fill) {
+        if (!fill) {
+            path(name, points, closed, state);
+            return;
+        }
+        List<double[]> positions = new ArrayList<>();
+        for (double[] p : points) {
+            positions.add(new double[] {p[0], p[1]});
+        }
+        t.emit("plane.path", "id", id, "name", name, "points", positions, "closed", true, "state", state, "fill", true);
     }
 
     /** Add one more position to the end of a named line. */

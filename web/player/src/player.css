@@ -675,3 +675,15 @@ algo-player .ap-note {
   padding: 0.12em 0.4em;
 }
 algo-player .ap-note:empty { display: none; }
+
+/* Trace features: graphs that grow, chart reference lines, names under array bars. */
+algo-player .ap-label.ap-absent { opacity: 0; }
+algo-player .ap-item-name {
+  max-width: calc(var(--u) * 1.2px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(8px, calc(var(--u) * 0.34px), 18px);
+  font-weight: 600;
+  color: var(--stage-text);
+}
+algo-player .ap-reference { color: var(--stage-muted); font-style: italic; }

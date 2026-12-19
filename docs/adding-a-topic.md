@@ -69,6 +69,9 @@ The same operations exist in every language, named in that language's style.
 | `t.queue("q", of="g")` | `t.queue("q", "g")` | `t.Queue("q", of: "g")` | `t.queue("q", "g")` |
 | `t.stack("s")` | `t.stack("s")` | `t.Stack("s")` | `t.stack("s")` |
 | `t.symbol_stack("ops")` | `t.symbol_stack("ops")` | `t.SymbolStack("ops")` | `t.symbolStack("ops")` |
+| `t.symbol_queue("ready")` | `t.symbol_queue("ready")` | `t.SymbolQueue("ready")` | `t.symbolQueue("ready")` |
+| `t.symbol_list("words")` | `t.symbol_list("words")` | `t.SymbolList("words")` | `t.symbolList("words")` |
+| `t.symbol_priority_queue("jobs")` | `t.symbol_priority_queue("jobs")` | `t.SymbolPriorityQueue("jobs")` | `t.symbolPriorityQueue("jobs")` |
 | `t.priority_queue("pq")` | `t.priority_queue("pq")` | `t.PriorityQueue("pq")` | `t.priorityQueue("pq")` |
 | `t.list("order", of="g")` | `t.list("order", "g")` | `t.List("order", of: "g")` | `t.list("order", "g")` |
 | `t.enter("sort", lo=lo, hi=hi)` | `t.enter("sort", {{"lo", lo}, {"hi", hi}})` | `t.Enter("sort", [("lo", lo), ("hi", hi)])` | `t.enter("sort", "lo", lo, "hi", hi)` |
@@ -83,9 +86,14 @@ per state, when the standard names (Being examined, Discovered, Processed, Final
 the tree, Pivot, Target, Ruled out) would mislead, as in a simulation or a cache. A state used
 only to colour plane paths appears in the legend once it has been named this way.
 `of` names the graph whose node labels a queue's values refer to, so the panel shows `B`
-rather than `1`. Queues, stacks and lists hold integers; `symbol_stack` holds short strings
-instead, such as the operators of an expression parser or the open brackets of a matcher, with
-`push`, `pop`, `top`, `size` and `empty` (C#: `Push`, `Pop`, `Top`, `Count`, `IsEmpty`). `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
+rather than `1`. Queues, stacks and lists hold integers; the `symbol_` kinds hold short strings
+instead: `symbol_stack` the operators of an expression parser or the open brackets of a matcher,
+`symbol_queue` the names of processes waiting to run, `symbol_list` words in the order they were
+found, `symbol_priority_queue` jobs by deadline. They have the same methods as their integer
+counterparts (below), taking and returning strings. A priority queue of strings breaks ties by
+character code (ordinal order), so keep the strings to printable ASCII. In Python the ordinary
+`queue`, `list` and `priority_queue` also take strings; the `symbol_` names exist so the four
+languages read alike. `Tracer.none()` (`Tracer.None()` in C#) records nothing; use it in tests.
 
 ### Array
 
@@ -104,6 +112,12 @@ for the size.
 | `a.pointer(name, i)` | a named index pointer; `-1` removes it | |
 | `a.extent(size, capacity)` | how much is in use: slots from `size` on are drawn empty, slots from `capacity` on not at all; a `set` into the first empty slot fills it | |
 | `a.peek(i)` | nothing | the value |
+
+`t.labelled_array("counts", values, labels)` (C# `LabelledArray`, Java `labelledArray`, with a
+list of strings; C++ `t.labelled_array("counts", values, {"a", "b"})`) gives each element a short
+name, drawn under its bar in place of the index: a histogram's bins, the letters counted by a
+counting sort, a list of words. Captions give both, as `counts[2] (c) = 5`. A name belongs to its
+element: `swap` carries it along and `set` keeps it.
 
 `t.array("a", values, "heap")` (`layout="heap"` in Python) also draws the array as the
 binary tree a heap stores in it: element `i` over elements `2i+1` and `2i+2`. Keep a range
@@ -136,6 +150,32 @@ is drawn as a small ring on the side of the node away from the middle of the gra
 
 C# uses `g.Size`, `g.Edges`, `MarkNode`, `MarkEdge`, `SetValue`; Java uses `markNode`,
 `markEdge`, `setValue`.
+
+**A graph that grows.** A graph can start with some nodes, or with none, and gain nodes and edges
+as the algorithm runs, as a commit history, an object store or a build graph does. Do not draw the
+future in advance and grey it out: add it when it is made.
+
+| Operation | Python | C++ | C# | Java |
+|---|---|---|---|---|
+| An empty graph | `t.empty_graph("g", True)` | `t.empty_graph("g", true)` | `t.EmptyGraph("g", true)` | `t.emptyGraph("g", true)` |
+| Add a node, get its number | `g.add_node("C")`, `g.add_node("C", x, y)` | `g.add_node("C")`, `g.add_node("C", x, y)` | `g.AddNode("C")`, `g.AddNode("C", x, y)` | `g.addNode("C")`, `g.addNode("C", x, y)` |
+| Add an edge | `g.add_edge(u, v)`, `g.add_edge(u, v, 2.5)` | `g.add_edge(u, v)`, `g.add_edge(u, v, 2.5)` | `g.AddEdge(u, v)`, `g.AddEdge(u, v, 2.5)` | `g.addEdge(u, v)`, `g.addEdge(u, v, 2.5)` |
+| Remove an edge | `g.remove_edge(u, v)` | `g.remove_edge(u, v)` | `g.RemoveEdge(u, v)` | `g.removeEdge(u, v)` |
+
+New nodes are numbered on from the last; a new edge comes after all the others in `neighbors`
+and `edges()`. The player lays the graph out once, as it ends up, so nothing on screen moves when
+a node arrives: each node and edge appears when it is added, and an edge shrinks away when it is
+removed. `x` and `y` are optional hints, as in the input shape.
+
+**Layers.** A directed graph that flows one way, such as a commit history, a build graph or a
+data-flow graph, reads best in layers: pass a layout, `t.graph("g", spec, layout="layers")` in
+Python, `t.graph("g", spec, "layers")` in C++, C# and Java, or as the last argument of
+`empty_graph` (`EmptyGraph("g", true, "layers")`, `emptyGraph("g", true, "layers")`). The value
+says which way the edges point: `"layers"` left to right, `"layers-down"` top to bottom,
+`"layers-left"` right to left, `"layers-up"` bottom to top. A commit points to its parent, so a
+history with time running left to right is `"layers-left"`. Each node goes in a layer after
+every node that points to it, the order within a layer is chosen to avoid crossings, and nodes
+that carry `x` and `y` keep them.
 
 ### Grid
 
@@ -247,15 +287,39 @@ Points in two dimensions, for topics that search or fit over continuous space.
 | `p.probe(point)` | an evaluation of the function at the point | |
 | `p.pair(a, b)` | two points compared, measured or combined | |
 | `p.path(name, points, closed, state)` | a named line through `(x, y)` positions | |
+| `p.path(name, points, closed, state, fill)` | the same, with the region it encloses shaded in its colour (`fill=True` in Python, `fill: true` in C#) | |
 | `p.extend(name, x, y)` | one more position on a named line | |
 
 With `relief` true the field is drawn as a landscape and points sit on its surface;
-otherwise it colours a flat chart. `add` also takes a label and a shape (`"dot"` or
+otherwise it colours a flat chart. Colours are fitted to each field's own range, so a topic that
+redraws its field (a density being estimated, a value function being learnt) should fix the
+scale, so that a colour means the same thing in every frame: `p.set_field(cols, rows, f, relief,
+lo=-1, hi=1)` in Python, `SetField(cols, rows, f, relief, lo: -1, hi: 1)` in C#, and two more
+arguments, `lo` and `hi`, in C++ and Java.
+
+A filled path shades a region: a circle of radius r around a point, a bounding box, a feasible
+region. It is drawn faintly in its state's colour under the points, on a flat plane. When the
+stage holds anything besides the plane (and its queues), the plane's id is shown above it, as a
+table's is: name it for what it shows. `add` also takes a label and a shape (`"dot"` or
 `"diamond"`). Use the batch forms when several points change for one reason, such as a
 generation being replaced: the viewer should see one step, not twelve.
 
 `t.plot("fitness", ["best", "mean"], "generation", "fitness")` makes a line chart, and
-`chart.add("best", x, y)` adds a point to a series.
+`chart.add("best", x, y)` adds a point to a series. The vertical axis fits the data, unless the
+chart is made with options:
+
+| Option | Python | C++ | C# | Java |
+|---|---|---|---|---|
+| Logarithmic | `log_y=True` | `{.log_y = true}` | `logY: true` | `new PlotOptions().logY()` |
+| Fixed range | `y_range=(0, 1)` | `{.y_min = 0, .y_max = 1}` | `yMin: 0, yMax: 1` | `new PlotOptions().yRange(0, 1)` |
+| Step functions | `steps=["queue"]` | `{.steps = {"queue"}}` | `steps: ["queue"]` | `new PlotOptions().steps("queue")` |
+
+In C++ the options are a `PlotOptions` given after the two labels; in Java a `PlotOptions` is the
+fifth argument; in Python and C# they are named arguments. A step series stays level until its
+next point, as a queue length or a count does. `chart.reference("target", 0.9)` draws a named
+horizontal line across the chart, such as a threshold or a target, and moves it if it is called
+again; `chart.reference("target", None)` removes it (C# `Reference(name, null)`, C++ and Java
+`clear_reference(name)`, `clearReference(name)`). Do not fake one with a two-point series.
 
 Anything that feeds a trace must be computed identically in every language. Use `fmath`
 for `exp`, `log`, `sin`, `cos`, `tanh` and `sigmoid`, write sums and products in the same
@@ -329,6 +393,9 @@ After a `resume`, show again anything that changed while nothing was recorded.
 | `empty()` (`IsEmpty`, `isEmpty()`) | yes | yes | yes |
 | `size()` (`Count`) | yes | yes | yes |
 | peek | `front()` | `top()` | `min_priority()` |
+
+A list also has `get(i)` and, untraced, all its contents: `to_list()` in Python, `to_vector()` in C++,
+`ToArray()` in C#, `toArray()` in Java (`toList()` for a list of strings).
 
 The priority queue breaks ties by smaller value, then earlier push. That order is part of
 the trace specification, so do not substitute a language's own heap in traced code.

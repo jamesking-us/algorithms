@@ -18,6 +18,8 @@ export interface PlanePath {
   state: string | null;
   /** Goes up each time the path changes, so a view can tell without comparing positions. */
   revision: number;
+  /** Set for a closed path whose inside is shaded in its colour. */
+  fill?: boolean;
 }
 
 export interface PlaneField {
@@ -26,8 +28,11 @@ export interface PlaneField {
   /** Row-major from (xMin, yMin), x varying fastest. */
   values: number[];
   relief: boolean;
+  /** The ends of the colour scale: the field's own smallest and largest values, or the fixed scale the trace gave. */
   min: number;
   max: number;
+  /** Whether `min` and `max` were given by the trace (`lo`, `hi`), so colours mean the same in every field. */
+  fixed?: boolean;
   revision: number;
 }
 
@@ -50,6 +55,8 @@ export interface PlaneState {
 export interface PlotSeries {
   name: string;
   points: [number, number][];
+  /** `step` draws the series as a step function: level until the next point, then straight up or down. */
+  style?: 'line' | 'step';
 }
 
 export interface PlotState {
@@ -60,6 +67,14 @@ export interface PlotState {
   series: PlotSeries[];
   /** The smallest box holding every point so far, or null while there are none. */
   extent: { xMin: number; xMax: number; yMin: number; yMax: number } | null;
+  /** A logarithmic vertical axis. */
+  logY?: boolean;
+  /** A vertical range fixed by the trace, used instead of one fitted to the points. */
+  yRange?: { min: number; max: number };
+  /** Named horizontal lines, such as a threshold or a target, by name, in the order they were first drawn. */
+  references?: Record<string, number>;
+  /** The lowest and highest any reference line has been so far, so a chart's scale can include them. */
+  referenceRange?: { min: number; max: number };
 }
 
 export function emptyPlane(e: TraceEvent): PlaneState {
@@ -80,14 +95,18 @@ export function emptyPlane(e: TraceEvent): PlaneState {
 }
 
 export function emptyPlot(e: TraceEvent): PlotState {
-  return {
+  const styles: unknown[] | null = Array.isArray(e.styles) ? e.styles : null;
+  const plot: PlotState = {
     kind: 'plot',
     id: e.id,
     xLabel: e.x_label ?? null,
     yLabel: e.y_label ?? null,
-    series: (e.series as string[]).map((name) => ({ name, points: [] })),
+    series: (e.series as string[]).map((name, k) => (styles?.[k] === 'step' ? { name, points: [], style: 'step' } : { name, points: [] })),
     extent: null,
   };
+  if (e.y_scale === 'log') plot.logY = true;
+  if (typeof e.y_min === 'number' && typeof e.y_max === 'number' && e.y_max > e.y_min) plot.yRange = { min: e.y_min, max: e.y_max };
+  return plot;
 }
 
 export function findPoint(s: PlaneState, id: number): PlanePoint | undefined {
@@ -121,7 +140,11 @@ export function applyPlane(s: PlaneState, e: TraceEvent): string | null {
         if (v < min) min = v;
         if (v > max) max = v;
       }
-      s.field = { cols: e.cols, rows: e.rows, values, relief: !!e.relief, min, max, revision: ++s.revisions };
+      if (typeof e.lo === 'number' && typeof e.hi === 'number' && e.hi > e.lo) {
+        s.field = { cols: e.cols, rows: e.rows, values, relief: !!e.relief, min: e.lo, max: e.hi, fixed: true, revision: ++s.revisions };
+      } else {
+        s.field = { cols: e.cols, rows: e.rows, values, relief: !!e.relief, min, max, revision: ++s.revisions };
+      }
       return null;
     }
     case 'plane.add':
@@ -155,6 +178,7 @@ export function applyPlane(s: PlaneState, e: TraceEvent): string | null {
       return 'evaluations';
     case 'plane.path':
       if ((e.points as unknown[]).length === 0) delete s.paths[e.name];
+      else if (e.fill) s.paths[e.name] = { points: e.points, closed: true, state: e.state ?? null, revision: ++s.revisions, fill: true };
       else s.paths[e.name] = { points: e.points, closed: !!e.closed, state: e.state ?? null, revision: ++s.revisions };
       return null;
     case 'plane.extend': {
@@ -168,6 +192,19 @@ export function applyPlane(s: PlaneState, e: TraceEvent): string | null {
 }
 
 export function applyPlot(s: PlotState, e: TraceEvent): void {
+  if (e.op === 'plot.reference') {
+    // A new object each time, so that states cloned earlier keep the lines they had.
+    const references = { ...(s.references ?? {}) };
+    if (typeof e.y === 'number') {
+      references[e.name] = e.y;
+      const range = s.referenceRange;
+      s.referenceRange = range ? { min: Math.min(range.min, e.y), max: Math.max(range.max, e.y) } : { min: e.y, max: e.y };
+    } else {
+      delete references[e.name];
+    }
+    s.references = references;
+    return;
+  }
   if (e.op !== 'plot.add') return;
   const series = s.series.find((candidate) => candidate.name === e.series);
   if (!series) return;

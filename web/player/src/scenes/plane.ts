@@ -7,7 +7,7 @@ import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-import type { PlaneState, Structure } from '../model';
+import type { PlaneState, State, Structure } from '../model';
 import { fieldAt, formatNumber, type PlanePoint } from '../plane';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
@@ -40,7 +40,12 @@ interface Trail {
   line: Line2;
   revision: number;
   color: THREE.Color;
+  /** The shaded inside of a filled path. */
+  area: THREE.Mesh<THREE.ShapeGeometry, THREE.MeshBasicMaterial> | null;
 }
+
+/** How strongly the inside of a filled path is shaded. */
+const FILL_OPACITY = 0.16;
 
 /** Keep the part of a segment that lies inside a box (Liang-Barsky), or null if none does. */
 export function clipSegment(
@@ -88,6 +93,9 @@ export class PlaneView implements SceneView {
   private theme!: Theme;
   private last: { s: PlaneState; focus: TraceEvent | null } | null = null;
 
+  /** The plane's name, shown above it while the stage has other structures, as a table's is. */
+  private readonly title: CSS2DObject;
+
   /** `final` is the plane at the end of the trace: its bounds and kind of field fix the frame. */
   constructor(final: PlaneState) {
     this.relief = !!final.field?.relief;
@@ -103,6 +111,10 @@ export class PlaneView implements SceneView {
       this.board.rotation.x = -TILT;
       this.board.position.y = -(RELIEF_HEIGHT * Math.sin(TILT)) / 2;
     }
+    // The name sits in the margin over the frame, which the axes leave free.
+    this.title = label('ap-title ap-hidden', final.id);
+    this.title.position.set(0, this.size().height / 2 - 0.4, 0);
+    this.group.add(this.title);
 
     this.floor = new THREE.Mesh(
       new THREE.PlaneGeometry(this.width, this.depth),
@@ -176,7 +188,8 @@ export class PlaneView implements SceneView {
   private ground(s: PlaneState, x: number, y: number): number {
     const f = s.field;
     if (!this.relief || !f || f.max === f.min) return 0;
-    return ((fieldAt(s, x, y) - f.min) / (f.max - f.min)) * RELIEF_HEIGHT;
+    // On a fixed scale a value can lie beyond its ends; the ground stays between floor and top.
+    return Math.max(0, Math.min(1, (fieldAt(s, x, y) - f.min) / (f.max - f.min))) * RELIEF_HEIGHT;
   }
 
   private place(s: PlaneState, x: number, y: number, lift: number, out: THREE.Vector3): THREE.Vector3 {
@@ -220,7 +233,7 @@ export class PlaneView implements SceneView {
         const t = (f.values[k] - f.min) / span;
         positions[k * 3] = (c / (f.cols - 1) - 0.5) * this.width;
         positions[k * 3 + 1] = (r / (f.rows - 1) - 0.5) * this.depth;
-        positions[k * 3 + 2] = this.relief ? t * RELIEF_HEIGHT : 0;
+        positions[k * 3 + 2] = this.relief ? Math.max(0, Math.min(1, t)) * RELIEF_HEIGHT : 0;
         this.rampColor(t, color);
         colors[k * 3] = color.r;
         colors[k * 3 + 1] = color.g;
@@ -294,10 +307,15 @@ export class PlaneView implements SceneView {
     return out;
   }
 
-  sync(structure: Structure, focus: TraceEvent | null): void {
+  sync(structure: Structure, focus: TraceEvent | null, state?: State): void {
     const s = structure as PlaneState;
     const fresh = this.last?.focus !== focus;
     this.last = { s, focus };
+    // Named, as a table is, once anything but a queue or stack shares the stage with it.
+    if (state) {
+      const others = state.order.some((id) => id !== s.id && state.structures[id].kind !== 'seq');
+      this.title.element.classList.toggle('ap-hidden', !others);
+    }
     const theme = this.theme;
     const mine = focus && focus.id === s.id ? focus : null;
 
@@ -368,12 +386,13 @@ export class PlaneView implements SceneView {
         const line = new Line2(new LineGeometry(), new LineMaterial({ worldUnits: true, linewidth: LINE }));
         line.renderOrder = 2;
         this.board.add(line);
-        trail = { line, revision: -1, color: new THREE.Color() };
+        trail = { line, revision: -1, color: new THREE.Color(), area: null };
         this.trails.set(name, trail);
       }
       trail.color.set(path.state ? theme.states[path.state] ?? theme.states.tree : theme.states.tree);
       if (trail.revision !== path.revision) {
         trail.revision = path.revision;
+        this.shade(s, trail, path.fill ? path.points : null);
         const positions = this.pathPositions(s, path.points, path.closed);
         trail.line.visible = positions.length >= 6;
         if (trail.line.visible) {
@@ -388,9 +407,38 @@ export class PlaneView implements SceneView {
         trail.line.geometry.dispose();
         trail.line.material.dispose();
         trail.line.removeFromParent();
+        this.shade(s, trail, null);
         this.trails.delete(name);
       }
     }
+  }
+
+  /**
+   * Shade the inside of a closed path in its colour, faintly, under the points; or remove the
+   * shading with `points` null. On a landscape the shading lies flat over the lowest ground.
+   */
+  private shade(s: PlaneState, trail: Trail, points: [number, number][] | null): void {
+    if (trail.area) {
+      trail.area.geometry.dispose();
+      trail.area.material.dispose();
+      trail.area.removeFromParent();
+      trail.area = null;
+    }
+    if (!points || points.length < 3) return;
+    const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
+    const outline = points.map(([x, y]) => new THREE.Vector2(
+      clamp(this.px(s, x), -this.width / 2, this.width / 2),
+      clamp(this.py(s, y), -this.depth / 2, this.depth / 2),
+    ));
+    const area = new THREE.Mesh(
+      new THREE.ShapeGeometry(new THREE.Shape(outline)),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: FILL_OPACITY, depthWrite: false, side: THREE.DoubleSide }),
+    );
+    area.position.z = this.relief ? 0.03 : 0.005;
+    area.renderOrder = 1;
+    area.material.color.copy(trail.color);
+    this.board.add(area);
+    trail.area = area;
   }
 
   private linked: [number, number] | null = null;
@@ -439,7 +487,10 @@ export class PlaneView implements SceneView {
     this.link.visible = this.linkStrength > 0.02;
     this.link.material.opacity = this.linkStrength * 0.9;
 
-    for (const trail of this.trails.values()) dampColor(trail.line.material.color, trail.color, lambda, dt);
+    for (const trail of this.trails.values()) {
+      dampColor(trail.line.material.color, trail.color, lambda, dt);
+      if (trail.area) dampColor(trail.area.material.color, trail.color, lambda, dt);
+    }
   }
 
   dispose(): void {
@@ -450,8 +501,11 @@ export class PlaneView implements SceneView {
     for (const trail of this.trails.values()) {
       trail.line.geometry.dispose();
       trail.line.material.dispose();
+      trail.area?.geometry.dispose();
+      trail.area?.material.dispose();
     }
     for (const tick of this.ticks) removeLabel(tick);
+    removeLabel(this.title);
     this.surface?.geometry.dispose();
     this.surface?.material.dispose();
     this.wire?.geometry.dispose();
