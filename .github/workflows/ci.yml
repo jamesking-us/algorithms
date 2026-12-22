@@ -107,6 +107,28 @@ jobs:
         run: |
           python tools/algoviz.py export web/site/public/traces
           npm --prefix web run build
+
+      # The picture shown when a link to a page is shared, one per topic. They are kept between
+      # builds, and only the ones whose recording, title or player has changed are drawn again.
+      - name: Restore the cards
+        uses: actions/cache/restore@v4
+        with:
+          path: web/.cache/cards
+          key: cards-${{ github.sha }}
+          restore-keys: cards-
+      - name: Cards (link preview images)
+        # About seven minutes when every card is drawn, seconds when none is.
+        timeout-minutes: 30
+        run: |
+          npx playwright install --with-deps chromium
+          npm run cards
+        working-directory: web
+      - name: Keep the cards
+        uses: actions/cache/save@v4
+        with:
+          path: web/.cache/cards
+          key: cards-${{ hashFiles('web/.cache/cards/index.json') }}
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

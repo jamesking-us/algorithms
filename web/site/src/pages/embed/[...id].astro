@@ -15,6 +15,6 @@ interface Props {
 const { topic } = Astro.props;
 ---
 
-<Base title={topic.title} bare>
+<Base title={topic.title} description={topic.summary} image={`og/${topic.id}.png`} canonical={`topics/${topic.id}/`} bare>
   <Player topic={topic} />
 </Base>

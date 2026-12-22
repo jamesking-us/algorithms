@@ -7,7 +7,8 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const SKIPPED = ['pyodide/', 'offline.json', 'sw.js'];
+// The cards are for other sites to show, not for reading offline.
+const SKIPPED = ['pyodide/', 'offline.json', 'sw.js', 'og/'];
 
 function walk(dir) {
   return readdirSync(dir).sort().flatMap((name) => {

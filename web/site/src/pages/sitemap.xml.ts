@@ -1,0 +1,12 @@
+// The list of pages for search engines: every page a reader can land on, and none of the embeds.
+import type { APIRoute } from 'astro';
+import { base, topics } from '../lib/catalog';
+
+const PAGES = ['', 'courses/', 'concepts/', 'compare/', 'lab/', 'about/'];
+
+export const GET: APIRoute = ({ site }) => {
+  const paths = [...PAGES, ...topics().map((topic) => `topics/${topic.id}/`)];
+  const urls = paths.map((path) => `  <url><loc>${new URL(`${base()}${path}`, site).href}</loc></url>`);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+};

@@ -49,6 +49,7 @@ cd web && npm install
 python3 ../tools/algoviz.py export site/public/traces           # traces for the site
 npm run dev                                                     # http://localhost:4321
 npm run typecheck && npm test
+npm run build && npm run cards                                  # the site in dist/, then its link preview images
 ```
 
 ## License

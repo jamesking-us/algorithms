@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
-import { anchor, base, concepts, languages, modules, topics, type Topic } from '../../lib/catalog';
+import { anchor, base, concepts, languages, modules, topics, LANG_NAMES, type Topic } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return topics().map((topic) => ({ params: { id: topic.id }, props: { topic } }));
@@ -19,9 +19,28 @@ const Lesson = lesson ? (await render(lesson)).Content : null;
 const complexity = Object.entries(topic.complexity ?? {});
 const langs = languages(topic);
 const shows = concepts().flatMap((group) => group.terms.filter((concept) => concept.topics.includes(topic.id)));
+const page = new URL(`${base()}topics/${topic.id}/`, Astro.site).href;
+// What the page is, in the vocabulary search engines read (schema.org).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: topic.title,
+  description: topic.summary,
+  url: page,
+  image: new URL(`${base()}og/${topic.id}.png`, Astro.site).href,
+  learningResourceType: 'Interactive visualization',
+  educationalLevel: 'College',
+  about: module?.name,
+  programmingLanguage: langs.map((lang) => LANG_NAMES[lang]),
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+  author: { '@type': 'Person', name: 'James King' },
+  isPartOf: { '@type': 'WebSite', name: 'Visual Algorithms', url: new URL(base(), Astro.site).href },
+};
 ---
 
-<Base title={`${topic.title} · Visual Algorithms`} description={topic.summary}>
+<Base title={`${topic.title} · Visual Algorithms`} description={topic.summary} image={`og/${topic.id}.png`} jsonLd={jsonLd}>
   <div class="topic-head">
     <div>
       <div class="crumb"><a href={base()}>Catalog</a> / {module?.name}</div>

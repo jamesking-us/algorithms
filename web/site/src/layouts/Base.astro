@@ -6,9 +6,28 @@ interface Props {
   title: string;
   description?: string;
   bare?: boolean;
+  /** The picture shown when a link to this page is shared, as a path under the site, e.g. `og/sorting/quicksort.png`. */
+  image?: string;
+  /** The page search engines should list instead of this one, as a path under the site. Default: this page. */
+  canonical?: string;
+  /** Keep this page out of search results. A bare page (an embed) always is. */
+  noindex?: boolean;
+  /** Structured data about the page, for search engines. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description = 'Watch algorithms and data structures run, as real code in eight languages.', bare = false } = Astro.props;
+const {
+  title,
+  description = 'Watch algorithms and data structures run, as real code in eight languages.',
+  bare = false,
+  image = 'og/site.png',
+  canonical,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+// Addresses in these tags must be whole ones: the reader of them is another site.
+const here = new URL(canonical === undefined ? Astro.url.pathname : `${base()}${canonical}`, Astro.site).href;
+const picture = new URL(`${base()}${image}`, Astro.site).href;
 ---
 
 <!doctype html>
@@ -19,6 +38,18 @@ const { title, description = 'Watch algorithms and data structures run, as real 
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
+    <link rel="canonical" href={here} />
+    {(bare || noindex) && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content="Visual Algorithms" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title.replace(/ · Visual Algorithms$/, '')} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={here} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <link rel="icon" type="image/svg+xml" href={`${base()}favicon.svg`} />
     <link rel="manifest" href={`${base()}manifest.webmanifest`} />
     <meta name="theme-color" content="#070b16" />
