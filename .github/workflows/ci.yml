@@ -117,8 +117,8 @@ jobs:
           key: cards-${{ github.sha }}
           restore-keys: cards-
       - name: Cards (link preview images)
-        # About seven minutes when every card is drawn, seconds when none is.
-        timeout-minutes: 30
+        # About 25 minutes here when every card is drawn (after a change to the player), seconds when none is.
+        timeout-minutes: 60
         run: |
           npx playwright install --with-deps chromium
           npm run cards
