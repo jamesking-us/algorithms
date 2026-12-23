@@ -257,3 +257,50 @@ export function formatNumber(value: unknown): string {
   const text = value.toFixed(decimals).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
   return /^-?0$/.test(text) ? '0' : text;
 }
+
+/** A point's name to be placed beside it: where the point is, how big the name and the point are, and the side it has now. */
+export interface Tag {
+  x: number;
+  y: number;
+  /** Half the width and half the height of the name. */
+  half: number;
+  tall: number;
+  /** The point's radius, and how far above or below it the middle of the name goes. */
+  radius: number;
+  lift: number;
+  /** 0 above, 1 below, 2 to the right, 3 to the left. */
+  side: number;
+}
+
+/** Where the middle of a tag's name is when the name is on `side` of its point. */
+export function tagCentre(tag: Tag, side: number): { x: number; y: number } {
+  if (side === 1) return { x: tag.x, y: tag.y - tag.lift };
+  if (side === 2) return { x: tag.x + tag.radius * 1.6 + tag.half, y: tag.y };
+  if (side === 3) return { x: tag.x - tag.radius * 1.6 - tag.half, y: tag.y };
+  return { x: tag.x, y: tag.y + tag.lift };
+}
+
+/**
+ * A side for each name, so that names near one another do not lie on top of one another or on a
+ * point. A name goes above its point unless that place is taken; it keeps the side it has while
+ * that side is free, so names do not jump about as points move. With no free side it stays put.
+ */
+export function placeTags(tags: readonly Tag[]): number[] {
+  const boxes: { x: number; y: number; half: number; tall: number }[] = [];
+  const hits = (x: number, y: number, half: number, tall: number, k: number): boolean =>
+    boxes.some((box) => Math.abs(box.x - x) < box.half + half && Math.abs(box.y - y) < box.tall + tall) ||
+    tags.some((other, j) => j !== k && Math.abs(other.x - x) < other.radius + half && Math.abs(other.y - y) < other.radius + tall);
+  return tags.map((tag, k) => {
+    let chosen = tag.side;
+    for (const side of [tag.side, 0, 1, 2, 3]) {
+      const at = tagCentre(tag, side);
+      if (!hits(at.x, at.y, tag.half, tag.tall, k)) {
+        chosen = side;
+        break;
+      }
+    }
+    const at = tagCentre(tag, chosen);
+    boxes.push({ x: at.x, y: at.y, half: tag.half, tall: tag.tall });
+    return chosen;
+  });
+}

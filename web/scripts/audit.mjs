@@ -12,6 +12,7 @@
 //   node scripts/audit.mjs                 every topic (about 40 minutes)
 //   node scripts/audit.mjs sorting/        only the topics whose id contains "sorting/"
 //   node scripts/audit.mjs --fresh ...     measure again what has been measured
+//   node scripts/audit.mjs --sample=25     every 25th topic: the check that runs with every build
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -37,6 +38,10 @@ const POINTS = [0, 0.25, 0.5, 0.75, 1];
 const args = process.argv.slice(2);
 const fresh = args.includes('--fresh');
 const filter = args.find((arg) => !arg.startsWith('--')) ?? '';
+/** With --topics=a/b,c/d only those topics are looked at. */
+const chosen = args.find((arg) => arg.startsWith('--topics='))?.split('=')[1].split(',') ?? null;
+/** With --sample=N, only every Nth topic is looked at: a check short enough to run with every build. */
+const sample = Number(args.find((arg) => arg.startsWith('--sample='))?.split('=')[1] ?? 1) || 1;
 
 function walk(dir) {
   return readdirSync(dir).sort().flatMap((name) => {
@@ -51,7 +56,7 @@ const TYPES = {
   '.wasm': 'application/wasm', '.webmanifest': 'application/manifest+json',
 };
 
-function serve() {
+export function serve() {
   const server = createServer((request, response) => {
     let path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     if (path.endsWith('/')) path += 'index.html';
@@ -257,8 +262,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const topics = walk(catalog)
     .filter((path) => path.endsWith('topic.json'))
     .map((path) => JSON.parse(readFileSync(path, 'utf-8')))
-    .filter((topic) => topic.id.includes(filter))
-    .sort((a, b) => a.id.localeCompare(b.id));
+    .filter((topic) => topic.id.includes(filter) && (!chosen || chosen.includes(topic.id)))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .filter((_, k) => k % sample === 0);
   const queue = topics.flatMap((topic) => Object.keys(SCREENS).map((screen) => ({ topic, screen }))).filter((job) => !done.has(`${job.topic.id} ${job.screen}`));
   const total = queue.length;
   const server = await serve();

@@ -1,0 +1,508 @@
+{
+  "experiments": {
+    "sorting/quicksort": [
+      {
+        "title": "Feed it values that are already sorted",
+        "find": "quicksort(t.array(\"a\", input[\"values\"]), t)",
+        "replace": "quicksort(t.array(\"a\", sorted(input[\"values\"])), t)",
+        "change": "In `run`, wrap the input in `sorted(...)` so that quicksort starts from values that are already in order.",
+        "watch": "The pivot is the last value, which is now always the largest, so every partition splits off just one value. The sort needs 120 comparisons instead of 46 and the recursion goes 16 calls deep instead of 6. This is quicksort's worst case."
+      },
+      {
+        "title": "Flip the comparison to sort downwards",
+        "find": "if a.less(j, hi):",
+        "replace": "if a.less(hi, j):",
+        "change": "In `partition`, swap the two arguments of `a.less(j, hi)` so that values larger than the pivot move to its left.",
+        "watch": "The array ends sorted from the largest value, 97, down to the smallest, 3. Nothing else in the algorithm has to change: that one comparison decides the order."
+      }
+    ],
+    "sorting/merge-sort": [
+      {
+        "title": "Split off one element instead of half",
+        "find": "mid = (lo + hi) // 2",
+        "replace": "mid = lo",
+        "change": "In `sort`, replace the midpoint with `mid = lo`, so the left part is always a single value.",
+        "watch": "The recursion goes 12 calls deep instead of 5, and each merge copies almost everything that is sorted so far: 77 values are written back into the array instead of 44. The result is still sorted, but the work now grows with the square of the input size. Splitting in half is what makes merge sort fast."
+      },
+      {
+        "title": "Drop the check for an empty left run",
+        "find": "if i > mid or (j <= hi and aux.less(j, i)):",
+        "replace": "if j <= hi and aux.less(j, i):",
+        "change": "In `merge`, delete `i > mid or` from the condition, so the code no longer notices when the left run is used up.",
+        "watch": "The very last step of the last merge goes wrong. The left run is used up, `i` has moved on into the right run, and the code copies the 3 from there a second time. The array ends with 3 where 97 should be: a value has been lost."
+      }
+    ],
+    "sorting/bubble-sort": [
+      {
+        "title": "Scan the whole array on every pass",
+        "find": "for j in range(end):",
+        "replace": "for j in range(a.size() - 1):",
+        "change": "Change the inner loop to `range(a.size() - 1)`, so a pass no longer stops before the values that are already in place.",
+        "watch": "Each pass now also compares the values at the end, which are already in their final positions. The sort makes 121 comparisons instead of 66 and still exactly 32 swaps: the extra comparisons never find anything to do."
+      }
+    ],
+    "sorting/insertion-sort": [
+      {
+        "title": "Move each new value only one step",
+        "find": "while j > 0 and a.less(j, j - 1):",
+        "replace": "if j > 0 and a.less(j, j - 1):",
+        "change": "Change the inner `while` to `if`, so a new value swaps with its left neighbour at most once.",
+        "watch": "Only 11 comparisons are made instead of 41, and the array is not sorted at the end: it starts 7, 41, 23, 64. A value has to keep sinking until the value on its left is smaller, and that takes a loop."
+      },
+      {
+        "title": "Start the outer loop at 2",
+        "find": "for i in range(1, n):",
+        "replace": "for i in range(2, n):",
+        "change": "Start the outer loop at index 2 instead of 1, which assumes that the first two values are already in order.",
+        "watch": "The first two values, 41 and 7, are never compared with each other. The result starts 3, 41, 7, 15: everything else is in order, but 41 stays ahead of 7. Each step relies on the part to its left being sorted already."
+      }
+    ],
+    "sorting/heapsort": [
+      {
+        "title": "Build the heap from the root down",
+        "find": "for i in range(n // 2 - 1, -1, -1):",
+        "replace": "for i in range(n // 2):",
+        "change": "In the first loop, visit the parents from the root to the last one: `range(n // 2)`.",
+        "watch": "Sifting a parent down only works when the subtrees below it are heaps already. Going from the root down breaks that, so the root is not the largest value when the build ends: the first value moved to the end is 88, not 97, and the array is not sorted at the end."
+      },
+      {
+        "title": "Forget to shrink the heap",
+        "find": "sift_down(a, 0, end)",
+        "replace": "sift_down(a, 0, n)",
+        "change": "In the second loop, pass `n` instead of `end` to `sift_down`, so the repair step treats the whole array as heap.",
+        "watch": "Values that were already moved to the end are pulled back up into the heap. The run makes 113 comparisons instead of 85 and leaves the array unsorted, starting 76, 88, 68, 97. The boundary between the heap and the sorted part is what makes the sort work."
+      }
+    ],
+    "sorting/counting-sort": [
+      {
+        "title": "Do not advance the position after placing",
+        "find": "count.set(v, position + 1)",
+        "replace": "count.set(v, position)",
+        "change": "In the placing loop, store `position` back instead of `position + 1`.",
+        "watch": "Equal values now land on the same slot and overwrite each other. The output is 0, 1, 0, 3, 0, 0, 4, 5, 6, 7, 8, 9: the second 1 and two of the three 3s are gone, and their slots still hold the 0 they started with."
+      },
+      {
+        "title": "Make the count array one slot too short",
+        "find": "max(values, default=0))",
+        "replace": "max(values, default=0) - 1)",
+        "change": "In `run`, pass `max(values, default=0) - 1` as `k`, so the count array has no slot for the largest value.",
+        "watch": "Counting works for the first four values, then reaches the 9 and stops with an IndexError: there is no slot 9 in `count`. Counting sort needs one counter for every possible value, which is why it only suits a small, known range.",
+        "raises": true
+      }
+    ],
+    "searching/binary-search": [
+      {
+        "title": "Probe the first element of the range",
+        "find": "mid = lo + (hi - lo) // 2",
+        "replace": "mid = lo",
+        "change": "Replace the midpoint with `mid = lo`.",
+        "watch": "Each probe now rules out only one element, so the search checks indexes 0, 1, 2 and so on. It takes 8 probes to reach the target 35 at index 7, where the halving version finds it on its first probe. This is linear search written as a binary search."
+      },
+      {
+        "title": "Probe a third of the way in",
+        "find": "mid = lo + (hi - lo) // 2",
+        "replace": "mid = lo + (hi - lo) // 3",
+        "change": "Divide by 3 instead of 2, so each probe lands a third of the way into the range.",
+        "watch": "The search is still correct: it finds 35 after 4 probes, at indexes 5, 9, 6 and 7. Any probe inside the range works. The midpoint is the choice that keeps the worst case smallest, because neither side can then be larger than half."
+      }
+    ],
+    "graphs/breadth-first-search": [
+      {
+        "title": "Use a stack instead of a queue",
+        "find": "queue = t.queue(\"queue\", of=\"g\")",
+        "replace": "queue = t.stack(\"queue\", of=\"g\")",
+        "change": "Create the frontier with `t.stack` instead of `t.queue`. Nothing else changes: `pop` now takes the newest node.",
+        "watch": "The newest node is explored first, so the search runs deep before it runs wide. Every node is still reached, but the numbers are no longer shortest distances: E gets 6 instead of 2, G gets 5 instead of 3 and I gets 6 instead of 3. The queue is what makes the search breadth-first."
+      }
+    ],
+    "graphs/depth-first-search": [
+      {
+        "title": "Remove the visited check",
+        "find": "if not visited[v]:",
+        "replace": "if True:",
+        "change": "Replace `if not visited[v]:` with `if True:`, so the search follows every edge, even to a node it has already seen.",
+        "watch": "A visits B, the first neighbour of B is A, and the two keep visiting each other. The search never gets past them, and the run ends with an error (Python reports a RecursionError). Without the check, any cycle in the graph traps the search.",
+        "raises": true
+      }
+    ],
+    "graphs/dijkstra": [
+      {
+        "title": "Expand stale queue entries too",
+        "find": "if done[u]:",
+        "replace": "if False:",
+        "change": "Replace `if done[u]:` with `if False:`, so a node that was settled earlier is expanded again when an old entry for it comes out of the queue.",
+        "watch": "D and I are each in the queue twice, once with an older, higher cost. With the check off both are expanded a second time: 34 edge inspections instead of 28. The final costs are the same, so the check saves work without changing the answer."
+      },
+      {
+        "title": "Count every edge as 1",
+        "find": "candidate = dist[u] + g.weight(u, v)",
+        "replace": "candidate = dist[u] + 1",
+        "change": "Ignore the weights: compute the candidate cost as `dist[u] + 1`.",
+        "watch": "The costs become hop counts: J is 4 instead of 12, and every node gets the number that breadth-first search gives it on this graph. With equal weights, Dijkstra's algorithm is breadth-first search with a more expensive queue."
+      }
+    ],
+    "graphs/a-star": [
+      {
+        "title": "Remove the heuristic",
+        "find": "open_set.push(v, candidate + manhattan(grid, v, goal))",
+        "replace": "open_set.push(v, candidate)",
+        "change": "Push each cell with priority `candidate` alone, leaving out the Manhattan estimate.",
+        "watch": "Without an estimate of the distance still to go, this is Dijkstra's algorithm. It spreads out evenly in every direction and expands 115 cells instead of 56. The path it finds has the same length, 17 steps."
+      },
+      {
+        "title": "Triple the heuristic",
+        "find": "open_set.push(v, candidate + manhattan(grid, v, goal))",
+        "replace": "open_set.push(v, candidate + 3 * manhattan(grid, v, goal))",
+        "change": "Multiply the Manhattan estimate by 3 in the priority.",
+        "watch": "The search now trusts the estimate more than the cost so far and heads straight for the goal: it expands 33 cells instead of 56. On this map the path is still 17 steps long, but an estimate that can be too high no longer guarantees a shortest path."
+      }
+    ],
+    "graphs/bellman-ford": [
+      {
+        "title": "Stop after a single pass",
+        "find": "for number in range(1, n + 1):",
+        "replace": "for number in range(1, 2):",
+        "change": "Change the outer loop to `range(1, 2)`, so the edges are relaxed only once.",
+        "watch": "One pass over the edges in this order reaches only A (cost 4), B (6) and D (11). C and T get no cost at all, and the true costs of A and D are both 3. A cheapest route can have up to n - 1 edges, and one pass is only sure to extend every route by one edge."
+      },
+      {
+        "title": "Relax the edges in sorted order",
+        "find": "for u, v, weight in g.edges():",
+        "replace": "for u, v, weight in sorted(g.edges()):",
+        "change": "Wrap `g.edges()` in `sorted(...)`, so edges are taken in order of the node they start from.",
+        "watch": "Most edges now come up after the edge that leads into their start node, so one pass can carry a cost several edges forward. The algorithm finishes in 3 passes instead of 5 and checks 24 edges instead of 40, with the same final costs. The answer does not depend on the edge order; the number of passes does."
+      }
+    ],
+    "graphs/kruskal": [
+      {
+        "title": "Skip the sorting step",
+        "find": "by_weight = sorted(range(len(edges)), key=lambda k: (edges[k][2], k))",
+        "replace": "by_weight = range(len(edges))",
+        "change": "Replace the sorted list with `range(len(edges))`, so edges are considered in input order.",
+        "watch": "The algorithm still builds a spanning tree of 9 edges with no cycle, but its total weight is 43 instead of 26. Taking the cheapest edge first is the whole reason the tree comes out minimal."
+      },
+      {
+        "title": "Accept edges that close a cycle",
+        "find": "if root_u == root_v:",
+        "replace": "if False:",
+        "change": "Replace `if root_u == root_v:` with `if False:`, so no edge is ever rejected.",
+        "watch": "All 14 edges are marked as chosen and the total weight climbs to 62 instead of 26. The result is the whole graph, cycles included, not a tree. The union-find test is what keeps it a tree."
+      }
+    ],
+    "graphs/prim": [
+      {
+        "title": "Start from a different node",
+        "find": "prim(t.graph(\"g\", input[\"graph\"]), t, input[\"start\"])",
+        "replace": "prim(t.graph(\"g\", input[\"graph\"]), t, 9)",
+        "change": "In `run`, pass `9` (node J) as the start instead of `input[\"start\"]`.",
+        "watch": "The tree now grows from J on the right, so the nodes join in a different order. It ends with the same total weight, 26, and here even the same nine edges. The weight of a minimum spanning tree does not depend on where the growth starts."
+      }
+    ],
+    "graphs/topological-sort": [
+      {
+        "title": "Keep the ready nodes on a stack",
+        "find": "ready = t.queue(\"ready\", of=\"g\")",
+        "replace": "ready = t.stack(\"ready\", of=\"g\")",
+        "change": "Create `ready` with `t.stack` instead of `t.queue`, so the node that became ready last is taken first.",
+        "watch": "The order changes from B E F A C H G D to E F B A H C G D. Both are correct: in each one every edge points forward. A graph usually has many valid topological orders, and the container decides which one you get."
+      }
+    ],
+    "graphs/pagerank": [
+      {
+        "title": "Lower the damping factor to 0.5",
+        "find": "DAMPING = 0.85",
+        "replace": "DAMPING = 0.5",
+        "change": "Set `DAMPING = 0.5`.",
+        "watch": "Half of every page's rank is now spread evenly over all pages instead of following links. The ranks settle in 8 rounds instead of 16 and are flatter: the hub H drops from 0.391 to 0.346, and C, D and E, which nothing links to, rise from 0.025 to 0.083."
+      },
+      {
+        "title": "Set the damping factor to 1",
+        "find": "DAMPING = 0.85",
+        "replace": "DAMPING = 1.0",
+        "change": "Set `DAMPING = 1.0`, so all rank follows links and none is spread evenly.",
+        "watch": "Pages that nothing links to now receive nothing: C, D and E drop to 0 in the first round. All the rank ends up circulating among H, A and B, and it takes 24 rounds to settle instead of 16. The evenly spread share is what keeps every page above zero."
+      }
+    ],
+    "hashing/union-find": [
+      {
+        "title": "Turn off path compression",
+        "find": "if self.compress:",
+        "replace": "if False:",
+        "change": "In `find`, replace `if self.compress:` with `if False:`.",
+        "watch": "A find no longer points the nodes it passed straight at the root. Elements 0 and 4 end two links away from the root instead of one, and every later find on them has to walk the long way again."
+      },
+      {
+        "title": "Turn off union by size",
+        "find": "if self.by_size:",
+        "replace": "if False:",
+        "change": "In `union`, replace `if self.by_size:` with `if False:`, so the first tree always goes under the second.",
+        "watch": "In the last union the tree of four elements is hung under the tree of three. Three elements end two links from the root, where union by size leaves only one element that far away. Hanging the smaller tree under the larger keeps the trees shallow."
+      },
+      {
+        "title": "Link the elements, not their roots",
+        "find": "self.elements[small].parent = self.elements[large]",
+        "replace": "self.elements[a].parent = self.elements[b]",
+        "change": "In `union`, link `self.elements[a]` under `self.elements[b]` instead of linking the two roots.",
+        "watch": "When an element that already has a parent is linked, its old link is overwritten and it is torn out of its set. The unions should leave one set of seven elements and 7 on its own. Instead they leave {0, 4, 6}, {1, 2, 3}, {5} and {7}. A union must always join the two roots."
+      }
+    ],
+    "trees/binary-search-tree": [
+      {
+        "title": "Insert the keys in sorted order",
+        "find": "for name, key in input[\"operations\"]:",
+        "replace": "for name, key in sorted(input[\"operations\"]):",
+        "change": "In `run`, wrap `input[\"operations\"]` in `sorted(...)`, so the ten keys arrive in increasing order.",
+        "watch": "Every new key is larger than all the keys before it, so it always goes to the right. The tree becomes a chain 10 levels deep instead of 4, and building it reads 45 keys instead of 19. A plain binary search tree is only as good as the order its keys arrive in."
+      }
+    ],
+    "hashing/hash-table-chaining": [
+      {
+        "title": "Send every key to bucket 0",
+        "find": "return key % self.table.count()",
+        "replace": "return 0",
+        "change": "Make the hash function `bucket_of` return 0 for every key.",
+        "watch": "All five keys pile up in one chain, and every operation has to walk it: 25 key comparisons instead of 6. (The caption still prints the old formula.) A hash table is only fast when its hash function spreads the keys out."
+      },
+      {
+        "title": "Grow when the table is half full",
+        "find": "MAX_LOAD = 1.0",
+        "replace": "MAX_LOAD = 0.5",
+        "change": "Set `MAX_LOAD = 0.5`.",
+        "watch": "The fifth key now makes the table more than half full, so it doubles to 16 buckets and puts every key in its new bucket. 17 and 25, which shared bucket 1, end up in buckets 1 and 9, and the run needs 4 key comparisons instead of 6. A lower load factor buys shorter chains with more memory."
+      }
+    ],
+    "linear/lru-cache": [
+      {
+        "title": "Evict as soon as the cache is full",
+        "find": "if self.size > self.capacity:",
+        "replace": "if self.size >= self.capacity:",
+        "change": "In `put`, change `>` to `>=` in the test that decides when to evict.",
+        "watch": "The cache now evicts when it reaches 3 keys, not when it passes 3, so it never keeps more than 2. Key 1 is thrown out as soon as key 3 arrives, and the run has 3 evictions instead of 2. An off-by-one in this test silently costs one slot of capacity."
+      },
+      {
+        "title": "Give the cache one more slot",
+        "find": "cache = LruCache(t, input[\"capacity\"], input[\"buckets\"])",
+        "replace": "cache = LruCache(t, input[\"capacity\"] + 1, input[\"buckets\"])",
+        "change": "In `run`, create the cache with `input[\"capacity\"] + 1`.",
+        "watch": "With room for 4 keys, the get of key 1 is now a hit, and it moves key 1 to the head of the list. When key 5 arrives, the key evicted is 2, not 1, even though 1 was added first. What counts is how recently a key was used, not how recently it was added."
+      }
+    ],
+    "hashing/bloom-filter": [
+      {
+        "title": "Shrink the filter to 5 bits",
+        "find": "words = BloomFilter(t, input[\"bits\"])",
+        "replace": "words = BloomFilter(t, 5)",
+        "change": "In `run`, create the filter with 5 bits instead of `input[\"bits\"]`.",
+        "watch": "The three words that are added set all 5 bits, so every query finds its bits set. Fox and hen were never added, but both are now reported as probably added. A Bloom filter that is too small for its contents says yes to almost everything."
+      }
+    ],
+    "recursion/n-queens": [
+      {
+        "title": "Forget the diagonal check",
+        "find": "if c == col or abs(c - col) == row - r:",
+        "replace": "if c == col:",
+        "change": "In `attacked`, keep only the column test: `if c == col:`.",
+        "watch": "Only columns are checked now, so the search never has to back up and finishes in 5 calls instead of 9. Its answer puts the four queens on a1, b2, c3 and d4, all on one diagonal. A backtracking solver is only as good as its test for a broken rule."
+      },
+      {
+        "title": "Try the columns from right to left",
+        "find": "    for col in range(n):\n        if attacked",
+        "replace": "    for col in reversed(range(n)):\n        if attacked",
+        "change": "In `place`, loop over `reversed(range(n))` in the loop that tries a queen in each column.",
+        "watch": "The search does the same amount of work but finds the mirror image of the default answer: queens on c1, a2, d3 and b4 instead of b1, d2, a3 and c4. Backtracking returns the first solution in its search order, so the order decides which one you see."
+      }
+    ],
+    "dynamic-programming/knapsack-01": [
+      {
+        "title": "Let an item be taken more than once",
+        "find": "rest = dp.get(i - 1, c - weight)",
+        "replace": "rest = dp.get(i, c - weight)",
+        "change": "Read `rest` from the current row: `dp.get(i, c - weight)` instead of `dp.get(i - 1, c - weight)`.",
+        "watch": "Reading from the current row means the item may already be in the knapsack it is being added to. The row for the item of weight 1 becomes 0, 1, 2 and so on up to 7, instead of 1 in every column after the first: seven copies of one item. This is the unbounded knapsack. On this input the best value happens to be 9 either way."
+      },
+      {
+        "title": "Refuse an item that fits exactly",
+        "find": "if weight > c:",
+        "replace": "if weight >= c:",
+        "change": "Change `weight > c` to `weight >= c` in the test for an item that does not fit.",
+        "watch": "An item whose weight equals the capacity that is left is now treated as too heavy. The best value drops from 9 to 8, because the best choice, the items of weight 3 and 4, fills the knapsack of capacity 7 exactly."
+      }
+    ],
+    "dynamic-programming/edit-distance": [
+      {
+        "title": "Take away the replace operation",
+        "find": "dp.set(i, j, 1 + min(diagonal, above, left))",
+        "replace": "dp.set(i, j, 1 + min(above, left))",
+        "change": "Leave `diagonal` out of the `min`, so a mismatch can no longer be fixed by replacing one character.",
+        "watch": "A mismatch now costs a deletion plus an insertion. The distance from KITTEN to SITTING rises from 3 to 5, because the two replacements, K to S and E to I, cost two edits each."
+      }
+    ],
+    "strings/knuth-morris-pratt": [
+      {
+        "title": "Throw away the border after a mismatch",
+        "find": "j = failure.get(0, j - 1)",
+        "replace": "j = 0",
+        "change": "In `find_all`, replace `j = failure.get(0, j - 1)` with `j = 0`, so the pattern always restarts from its first character.",
+        "watch": "The text pointer never moves back, so restarting from 0 skips a match that begins inside the part just read. The search misses the occurrence at position 15 and reports that the pattern does not occur. The failure table is what makes it safe never to move back."
+      },
+      {
+        "title": "Go back in the text like the naive search",
+        "find": "            j = failure.get(0, j - 1)  # what matched ends with a border: keep that much\n",
+        "replace": "            i -= j - 1  # one past where this attempt started\n            j = 0\n            text.pointer(\"i\", i)\n",
+        "change": "In `find_all`, replace the line `j = failure.get(0, j - 1)` with three lines: `i -= j - 1`, `j = 0` and `text.pointer(\"i\", i)`.",
+        "watch": "This is the naive algorithm: after a mismatch it returns to one position past the start of the attempt and compares from scratch. It still finds the match at position 15, but it needs 40 comparisons against the text instead of 26, and the pointer i keeps jumping backwards."
+      }
+    ],
+    "optimization/gradient-descent": [
+      {
+        "title": "Make the learning rate five times larger",
+        "find": "input[\"rate\"]",
+        "replace": "input[\"rate\"] * 5",
+        "change": "In `run`, pass `input[\"rate\"] * 5` as the rate, which makes it 1.0.",
+        "watch": "Each step now jumps clear across the bowl. The x coordinate bounces between 2 and -1.2 without end, the slope never drops below the tolerance, and the run uses all 30 steps and stops with \"Out of steps\". The default rate is done at step 15."
+      },
+      {
+        "title": "Make the learning rate ten times smaller",
+        "find": "input[\"rate\"]",
+        "replace": "input[\"rate\"] / 10",
+        "change": "In `run`, pass `input[\"rate\"] / 10` as the rate, which makes it 0.02.",
+        "watch": "Every step is tiny. After all 30 steps the guess has only reached about (-0.19, 0.30), still far from the bottom of the bowl at (0.4, -0.3), and the run stops with \"Out of steps\". A small rate is safe but slow."
+      },
+      {
+        "title": "Step along the gradient, not against it",
+        "find": "        x = x - rate * gx\n        y = y - rate * gy",
+        "replace": "        x = x + rate * gx\n        y = y + rate * gy",
+        "change": "Change both minus signs to plus in the two lines that update `x` and `y`.",
+        "watch": "The gradient points uphill, so the guess now climbs. One step takes it to the corner (-2, 2), the highest point of the map, and it stays pinned there: the value rises from 6.9 to 10.5 instead of falling to almost 0."
+      }
+    ],
+    "machine-learning/k-means": [
+      {
+        "title": "Start from a different random seed",
+        "find": "Prng(input[\"seed\"])",
+        "replace": "Prng(1)",
+        "change": "In `run`, replace `Prng(input[\"seed\"])` with `Prng(1)`, which picks different starting points for the centroids.",
+        "watch": "Two of the three centroids now start in the same blob. The run stops after 2 rounds with groups of 4, 14 and 3 points and an error of 86.8 instead of 23.4. k-means only ever improves on where it starts, so a bad start can leave it stuck."
+      },
+      {
+        "title": "Ask for two groups",
+        "find": "input[\"k\"]",
+        "replace": "2",
+        "change": "In `run`, pass `2` instead of `input[\"k\"]`.",
+        "watch": "There are three blobs but only two centroids, so two blobs have to share one. The run ends with groups of 7 and 14 points and an error of 146.4 instead of 23.4. k-means always returns exactly k groups, whether or not the data has that many."
+      }
+    ],
+    "machine-learning/perceptron": [
+      {
+        "title": "Freeze the bias at zero",
+        "find": "b += error",
+        "replace": "b += 0",
+        "change": "Replace `b += error` with `b += 0`, so the bias never changes.",
+        "watch": "Without a bias the boundary has to pass through the origin, and no line through the origin separates these two classes. The perceptron keeps correcting itself for all 20 epochs, 44 corrections in total, and stops at the limit. With the bias it is done in 5 epochs."
+      },
+      {
+        "title": "Show the points in reverse order",
+        "find": "        for i in range(len(points)):\n            plane.probe",
+        "replace": "        for i in reversed(range(len(points))):\n            plane.probe",
+        "change": "In the loop over the points inside each epoch, iterate over `reversed(range(len(points)))`.",
+        "watch": "The same points in the opposite order need only 4 corrections over 3 epochs instead of 9 over 5, and the final line is a different one. Any line that separates the classes ends the training, and which one you get depends on the order of the mistakes."
+      }
+    ],
+    "optimization/genetic-algorithm": [
+      {
+        "title": "Pick parents without comparing fitness",
+        "find": "winner = a if fitness[a] >= fitness[b] else b",
+        "replace": "winner = a",
+        "change": "In `tournament`, replace the comparison with `winner = a`, so the first of the two picked always wins.",
+        "watch": "Parents are now chosen purely at random, so nothing pushes the population uphill. The mean fitness wanders and ends at 0.28 instead of 0.80. Elitism still keeps the best individual, but the best only reaches 0.971 instead of 0.997."
+      },
+      {
+        "title": "Switch mutation off",
+        "find": "if prng.next_double() < rate:",
+        "replace": "if False:",
+        "change": "In `mutate`, replace the test with `if False:`, so no gene is ever nudged.",
+        "watch": "Crossover only reshuffles coordinates that are already in the population, so no new value can ever appear. The best fitness stays at 0.707, where it was in the very first generation, and from generation 5 on the mean equals it. The default run reaches 0.997."
+      }
+    ],
+    "optimization/simulated-annealing": [
+      {
+        "title": "Never accept a drop",
+        "find": "fmath.exp(-(here - there) / temperature)",
+        "replace": "0.0",
+        "change": "Replace the acceptance probability `fmath.exp(-(here - there) / temperature)` with `0.0`.",
+        "watch": "This turns the walk into plain hill climbing. The walker starts on top of the lower hill, so almost every proposal is a drop and is rejected: 89 of the 90. It finishes at height 0.615, while the default run crosses the valley and reaches 0.998."
+      },
+      {
+        "title": "Accept every proposal",
+        "find": "accepted = there >= here",
+        "replace": "accepted = True",
+        "change": "Replace `accepted = there >= here` with `accepted = True`.",
+        "watch": "Nothing is rejected any more, so the walk is purely random. It drifts off the hills, never gets higher than 0.81 (the default reaches 0.998), and is at 0.59 when the steps run out. Accepting drops only helps when it becomes rarer as the walk goes on."
+      }
+    ],
+    "game-search/minimax": [
+      {
+        "title": "Let both players maximise",
+        "find": "reply = self.value(move, not maximizing)",
+        "replace": "reply = self.value(move, maximizing)",
+        "change": "In `value`, pass `maximizing` on unchanged instead of `not maximizing`, so the turn never switches.",
+        "watch": "The search now assumes that the opponent helps, and simply finds the largest leaf: it recommends move 1 for a score of 9. Real minimax recommends move 3 for 7, because after move 1 Min would steer the game to 5. Ignoring the opponent's choices gives a wish, not a plan."
+      }
+    ],
+    "game-search/alpha-beta-pruning": [
+      {
+        "title": "Switch the pruning off",
+        "find": "if alpha >= beta:",
+        "replace": "if False:",
+        "change": "Replace `if alpha >= beta:` with `if False:`, so no move is ever cut off.",
+        "watch": "All 12 leaves are evaluated instead of 8, and the answer is the same: move 3 for a score of 7. Pruning never changes the result. It only skips work that could not have changed it."
+      },
+      {
+        "title": "Start with a narrow window",
+        "find": "search.value(root, True, -INFINITY, INFINITY)",
+        "replace": "search.value(root, True, 6, 8)",
+        "change": "In `solve`, start the search with alpha 6 and beta 8 instead of the two infinities.",
+        "watch": "Telling the search that the answer lies between 6 and 8 lets it cut more: 7 leaves are evaluated instead of 8, and the answer is still move 3 for 7. This works because the guess is right. Had the true value been outside the window, the search would only have returned a bound."
+      }
+    ],
+    "simulation/game-of-life": [
+      {
+        "title": "Stop cells from dying",
+        "find": "after[r][c] = n == 3 or (alive[r][c] and n == 2)",
+        "replace": "after[r][c] = n == 3 or alive[r][c]",
+        "change": "In `step`, let every live cell survive: `after[r][c] = n == 3 or alive[r][c]`.",
+        "watch": "Births still happen but nothing ever dies, so the two oscillators stop blinking and grow instead. The population goes 9, 15, 21, 27, 35, 42, 49, where the real rules hold it at 9 in every generation."
+      },
+      {
+        "title": "Count only the four side neighbours",
+        "find": "OFFSETS = ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1))",
+        "replace": "OFFSETS = ((-1, 0), (0, -1), (0, 1), (1, 0))",
+        "change": "Remove the four diagonal entries from `OFFSETS`, leaving up, left, right and down.",
+        "watch": "A cell now has at most four neighbours, so three live ones are rare. The blinker and the toad fall apart: the population drops from 9 to 5 to 4, and by generation 3 nothing changes any more. The familiar patterns of Life depend on the exact neighbourhood."
+      }
+    ],
+    "language-models/temperature-sampling": [
+      {
+        "title": "Sample at temperature 0",
+        "find": "temperature = input[\"temperature\"]",
+        "replace": "temperature = 0.0",
+        "change": "In `run`, set `temperature = 0.0` instead of reading it from the input.",
+        "watch": "At temperature 0 the top score takes all the probability, so all 10 draws give \"blue\". At the default temperature of 1 the same 10 draws give 3 different tokens. This is greedy decoding: repeatable, and never surprising."
+      },
+      {
+        "title": "Sample at temperature 5",
+        "find": "temperature = input[\"temperature\"]",
+        "replace": "temperature = 5.0",
+        "change": "In `run`, set `temperature = 5.0` instead of reading it from the input.",
+        "watch": "A high temperature flattens the distribution until the scores hardly matter. The 10 draws now give 6 different tokens, including \"falling\" and \"green\", the two least likely. At temperature 1 the same draws give only 3."
+      },
+      {
+        "title": "Keep only the two most likely tokens",
+        "find": "k = input[\"top_k\"]",
+        "replace": "k = 2",
+        "change": "In `run`, set `k = 2` instead of reading top-k from the input.",
+        "watch": "Everything except \"blue\" and \"clear\" is cut off before sampling, and what is left is scaled up to add to 1 again. The 10 draws now give only those two tokens, where the default run also drew \"grey\"."
+      }
+    ]
+  }
+}

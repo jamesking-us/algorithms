@@ -175,17 +175,20 @@ export class PlotView implements SceneView {
       if (anchor === 'left') object.center.set(0, 0.5);
       this.inner.add(object);
       this.labels.push(object);
+      return object;
     };
     const ticks = scale.ticks.map((value) => formatNumber(value));
     scale.ticks.forEach((value, k) => text(ticks[k], left - 0.2, this.yAt(value), 'ap-tick', 'right'));
-    text(formatNumber(this.box.xMin), left, bottom - 0.35, 'ap-tick');
-    text(formatNumber(this.box.xMax), left + WIDTH, bottom - 0.35, 'ap-tick');
+    // The numbers under the ends of the horizontal axis keep within the chart's width, so the first
+    // cannot meet the lowest number beside the vertical axis, nor the last a name at a line's end.
+    text(formatNumber(this.box.xMin), left, bottom - 0.35, 'ap-tick', 'left');
+    text(formatNumber(this.box.xMax), left + WIDTH, bottom - 0.35, 'ap-tick', 'right');
     if (final.xLabel) text(final.xLabel, 0, bottom - 0.4, 'ap-axis');
     // The axis's name starts over the numbers beside it and runs right, over the chart, so a long
     // name cannot spill out to the left.
     const widest = Math.max(...ticks.map((tick) => tick.length));
     this.left = Math.max(1.3, 0.45 + TICK_CHAR * widest);
-    if (final.yLabel) text(final.yLabel, left - Math.min(this.left - 0.15, 0.2 + TICK_CHAR * widest), bottom + HEIGHT + 0.6, 'ap-axis', 'left');
+    if (final.yLabel) this.yTitle = text(final.yLabel, left - Math.min(this.left - 0.15, 0.2 + TICK_CHAR * widest), bottom + HEIGHT + 0.6, 'ap-axis', 'left');
 
     // A name starts 0.25 to the right of its line's end; each character of the code font is about 0.22 wide.
     const names = [...final.series.map((s) => s.name), ...Object.keys(final.references ?? {})];
@@ -212,6 +215,9 @@ export class PlotView implements SceneView {
     line.visible = false;
     return line;
   }
+
+  /** The name of the vertical axis, over its top. */
+  private yTitle: CSS2DObject | null = null;
 
   size(): { width: number; height: number } {
     return { width: WIDTH + this.left + this.right, height: HEIGHT + 1.9 };
@@ -288,6 +294,9 @@ export class PlotView implements SceneView {
   setDensity(unit: number): void {
     if (Math.abs(unit - this.unit) < 0.01 * Math.max(unit, 1)) return;
     this.unit = unit;
+    // The axis's name keeps a line of text clear of a series name at the top of the chart, at the
+    // size the text is drawn: on a small chart that is more than its usual 0.6.
+    if (this.yTitle && unit > 0) this.yTitle.position.y = HEIGHT / 2 + Math.max(0.6, 15 / unit);
     if (this.last) this.placeNames();
   }
 

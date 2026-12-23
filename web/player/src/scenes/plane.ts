@@ -8,7 +8,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { PlaneState, State, Structure } from '../model';
-import { collapsed, fieldAt, formatNumber, rampKind, rampPosition, type PlanePoint, type RampKind } from '../plane';
+import { collapsed, fieldAt, formatNumber, placeTags, rampKind, rampPosition, tagCentre, type PlanePoint, type RampKind, type Tag } from '../plane';
 import { damp, dampColor, ELEVATION, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
@@ -22,6 +22,8 @@ const LINE = 0.07;
 interface Dot {
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
   text: CSS2DObject | null;
+  /** The side of the point its name is on: see placeTags. */
+  side: number;
   /** Position in the plane's own coordinates, so a moving point follows the ground. */
   x: number;
   y: number;
@@ -156,10 +158,13 @@ export class PlaneView implements SceneView {
         this.board.add(object);
         this.ticks.push(object);
       };
-      tick(formatNumber(final.xMin), -w, -d - 0.35, 'ap-tick');
-      tick(formatNumber(final.xMax), w, -d - 0.35, 'ap-tick');
-      tick(formatNumber(final.yMin), -w - 0.45, -d, 'ap-tick');
-      tick(formatNumber(final.yMax), -w - 0.45, d, 'ap-tick');
+      // The numbers at a corner keep to their own sides of it: those of the horizontal axis start
+      // or end at the frame's corners, and those of the vertical axis end short of the frame. On a
+      // small plane, where the text is at its smallest size, centred numbers would meet at the corner.
+      tick(formatNumber(final.xMin), -w, -d - 0.35, 'ap-tick ap-start');
+      tick(formatNumber(final.xMax), w, -d - 0.35, 'ap-tick ap-end');
+      tick(formatNumber(final.yMin), -w - 0.15, -d, 'ap-tick ap-end');
+      tick(formatNumber(final.yMax), -w - 0.15, d, 'ap-tick ap-end');
       if (final.xLabel) tick(final.xLabel, 0, -d - 0.4, 'ap-axis');
       if (final.yLabel) {
         // A name of more than a few letters is written up the side: across, it would lie over the frame.
@@ -172,6 +177,38 @@ export class PlaneView implements SceneView {
         }
       }
     }
+  }
+
+  /** Pixels for each unit of the plane, which the size of a name on it follows from. */
+  private unit = 40;
+
+  setDensity(unit: number): void {
+    this.unit = unit;
+  }
+
+  /**
+   * Put each point's name beside it: above, unless that would lie on another name or point, in
+   * which case below it or to one side. A crowd of names is left as it is: there is no room to find.
+   */
+  private placeNames(): void {
+    const named = [...this.dots.values()].filter((dot) => dot.text && !dot.leaving && dot.text.element.textContent);
+    // The size of the text follows the rule for .ap-point in player.css.
+    const font = Math.min(15, Math.max(8, this.unit * 0.3));
+    const tags: Tag[] = named.map((dot) => ({
+      x: dot.mesh.position.x,
+      y: dot.mesh.position.y,
+      half: (([...dot.text!.element.textContent!].length * font * 0.58) / 2 + 2) / this.unit,
+      tall: (font * 0.62) / this.unit,
+      radius: RADIUS,
+      lift: Math.max(dot.mesh.geometry === this.diamond ? RADIUS * 3.4 : RADIUS * 2.7, RADIUS + (font * 0.62 + 3) / this.unit),
+      side: dot.side,
+    }));
+    const sides = named.length <= 60 ? placeTags(tags) : tags.map(() => 0);
+    named.forEach((dot, k) => {
+      dot.side = sides[k];
+      const at = tagCentre(tags[k], sides[k]);
+      dot.text!.position.set(at.x, at.y, dot.mesh.position.z);
+    });
   }
 
   size(): { width: number; height: number } {
@@ -352,7 +389,7 @@ export class PlaneView implements SceneView {
         mesh.scale.setScalar(0.001);
         this.board.add(mesh);
         dot = {
-          mesh, text: null, x: p.x, y: p.y, targetX: p.x, targetY: p.y, scale: 0, targetScale: 1,
+          mesh, text: null, side: 0, x: p.x, y: p.y, targetX: p.x, targetY: p.y, scale: 0, targetScale: 1,
           pop: 0, glow: 0.1, targetGlow: 0.1, color: this.colorOf(p, new THREE.Color()), leaving: false,
         };
         mesh.material.color.copy(dot.color);
@@ -496,14 +533,10 @@ export class PlaneView implements SceneView {
       dot.mesh.scale.setScalar(size);
       dot.mesh.material.emissive.copy(dot.mesh.material.color);
       dot.mesh.material.emissiveIntensity = dot.glow;
-      if (dot.text) {
-        const at = dot.mesh.position;
-        // On a landscape "above" is up out of the ground; on a flat chart, seen from the front,
-        // that would put the text on top of the point, so there it goes further up the chart.
-        if (this.relief) dot.text.position.set(at.x, at.y, at.z + RADIUS * 2.2);
-        else dot.text.position.set(at.x, at.y + (dot.mesh.geometry === this.diamond ? RADIUS * 3.4 : RADIUS * 2.7), at.z);
-      }
+      // On a landscape "above" is up out of the ground. On a flat chart the names are placed together, below.
+      if (dot.text && this.relief) dot.text.position.set(dot.mesh.position.x, dot.mesh.position.y, dot.mesh.position.z + RADIUS * 2.2);
     }
+    if (!this.relief) this.placeNames();
 
     const a = this.linked ? this.dots.get(this.linked[0]) : undefined;
     const b = this.linked ? this.dots.get(this.linked[1]) : undefined;

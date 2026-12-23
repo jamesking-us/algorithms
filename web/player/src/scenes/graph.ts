@@ -145,7 +145,11 @@ export class GraphView implements SceneView {
       const name = label('ap-node', node.label);
       name.position.copy(position);
       const badge = label('ap-badge');
-      badge.position.set(position.x + RADIUS * 0.95, position.y + RADIUS * 0.95, 0);
+      // The badge grows up and to the right from a place on the node's rim. Centred on the rim, as
+      // it would be on a large drawing, it would cover the node's name on a small one, where the
+      // text is at its smallest size and the node is hardly bigger than its name.
+      badge.center.set(0, 1);
+      badge.position.set(position.x + RADIUS * 0.5, position.y + RADIUS * 0.5, 0);
       this.group.add(disc, ring, name, badge);
       this.nodes.push({
         position, disc, ring, name, badge,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { apply, emptyState } from '../src/model';
-import { fieldAt, formatNumber, rampKind, rampPosition, type PlaneField, type PlaneState, type PlotState } from '../src/plane';
+import { fieldAt, formatNumber, placeTags, rampKind, rampPosition, tagCentre, type PlaneField, type PlaneState, type PlotState, type Tag } from '../src/plane';
 import type { TraceEvent } from '../src/trace';
 
 function run(events: TraceEvent[]) {
@@ -219,5 +219,39 @@ describe('rampKind', () => {
 describe('formatNumber and exponents', () => {
   it('never writes a number in exponent notation', () => {
     for (const value of [5e-4, 5e-7, 1.5e-12, 1e21, -3e25, 123456.789, 0.000123]) expect(formatNumber(value)).not.toMatch(/e/);
+  });
+});
+
+describe('names beside points', () => {
+  const tag = (x: number, y: number, side = 0): Tag => ({ x, y, half: 0.3, tall: 0.15, radius: 0.17, lift: 0.46, side });
+  const apart = (tags: Tag[], sides: number[]): boolean =>
+    tags.every((a, i) => tags.every((b, j) => {
+      if (j <= i) return true;
+      const [p, q] = [tagCentre(a, sides[i]), tagCentre(b, sides[j])];
+      return Math.abs(p.x - q.x) >= a.half + b.half || Math.abs(p.y - q.y) >= a.tall + b.tall;
+    }));
+
+  it('go above their points when there is room', () => {
+    expect(placeTags([tag(0, 0), tag(3, 0), tag(0, 3)])).toEqual([0, 0, 0]);
+  });
+
+  it('take another side rather than lie on a neighbour', () => {
+    // Side by side and closer than a name is wide: both names above would overlap.
+    const tags = [tag(0, 0), tag(0.4, 0)];
+    const sides = placeTags(tags);
+    expect(sides[0]).toBe(0);
+    expect(sides[1]).not.toBe(0);
+    expect(apart(tags, sides)).toBe(true);
+    const three = [tag(0, 0), tag(0.45, 0.05), tag(0.9, 0)];
+    expect(apart(three, placeTags(three))).toBe(true);
+  });
+
+  it('do not lie on another point', () => {
+    // The second point is where the first one's name would go.
+    expect(placeTags([tag(0, 0), tag(0, 0.5)])[0]).not.toBe(0);
+  });
+
+  it('keep the side they have while it is free', () => {
+    expect(placeTags([tag(0, 0, 2), tag(5, 5, 1)])).toEqual([2, 1]);
   });
 });

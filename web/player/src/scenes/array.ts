@@ -351,13 +351,19 @@ export class ArrayView implements SceneView {
         this.pointers.delete(name);
       }
     }
-    // Pointers at the same index stack downwards instead of overlapping.
-    const rows = new Map<number, number>();
+    // Pointers whose names would run into one another, at the same index or at neighbouring ones,
+    // stack downwards: each takes the first line on which it is clear of the names already placed.
+    const taken: { left: number; right: number }[][] = [];
+    const letter = Math.max(0.108, (Math.max(9, this.unit * 0.36) * 0.3) / Math.max(1, this.unit));
     this.pointerRows = 0;
-    for (const name of Object.keys(a.pointers).sort()) {
+    for (const name of Object.keys(a.pointers).sort((x, y) => a.pointers[x] - a.pointers[y] || (x < y ? -1 : 1))) {
       const i = a.pointers[name];
-      const row = rows.get(i) ?? 0;
-      rows.set(i, row + 1);
+      const centre = this.slotX(Math.min(i, this.n));
+      const half = [...name].length * letter + 0.06;
+      const [left, right] = [centre - half, centre + half];
+      let row = 0;
+      while (taken[row]?.some((other) => left < other.right && right > other.left)) row++;
+      (taken[row] ??= []).push({ left, right });
       this.pointerRows = Math.max(this.pointerRows, row + 1);
       let pointer = this.pointers.get(name);
       if (!pointer) {
@@ -371,9 +377,33 @@ export class ArrayView implements SceneView {
     }
   }
 
+  /** Pixels for each unit of the drawing, which the smallest sizes of the text are weighed against. */
+  private unit = 40;
+
+  setDensity(unit: number): void {
+    this.unit = unit;
+  }
+
+  /**
+   * How far under the floor the names go. The text is never set smaller than 8 or 9 pixels
+   * (player.css), so on a small drawing the lines of names need more than their usual share of it.
+   */
+  private lines(): { pointer: number; pitch: number; range: number } {
+    const unit = Math.max(1, this.unit);
+    const index = Math.min(16, Math.max(8, unit * 0.3));
+    const pointer = Math.min(20, Math.max(9, unit * 0.36));
+    const range = Math.min(15, Math.max(8, unit * 0.3));
+    return {
+      pointer: 0.5 + Math.max(0.5, (index * 0.5 + pointer * 0.95) / unit),
+      pitch: Math.max(0.48, (pointer * 1.35) / unit),
+      range: 0.5 + Math.max(0.5, (index * 0.5 + range * 0.6 + 1) / unit),
+    };
+  }
+
   update(dt: number, rate: number): void {
     const lambda = 9 * rate;
     const floorY = this.floorY;
+    const lines = this.lines();
     const worldY = this.group.getWorldPosition(WORLD).y;
     // The stage may draw this view larger or smaller; the floor's height in the world scales with it.
     const worldScale = this.group.getWorldScale(WORLD_SCALE).y;
@@ -423,13 +453,14 @@ export class ArrayView implements SceneView {
       const right = this.slotX(range.hi) + PITCH / 2 - 0.08;
       range.mesh.scale.set(Math.max(0.05, right - left), 0.08, 0.08);
       range.mesh.position.set((left + right) / 2, floorY - 0.14, BAR / 2);
-      range.name.position.set((left + right) / 2, floorY - 1.0 - this.drop - (this.pointerRows + range.row) * 0.48, BAR / 2);
+      const under = this.pointerRows > 0 ? lines.pointer + (this.pointerRows + range.row) * lines.pitch : lines.range + range.row * lines.pitch;
+      range.name.position.set((left + right) / 2, floorY - under - this.drop, BAR / 2);
     }
 
     for (const pointer of this.pointers.values()) {
       pointer.x = damp(pointer.x, pointer.targetX, lambda, dt);
       pointer.row = damp(pointer.row, pointer.targetRow, lambda, dt);
-      pointer.object.position.set(pointer.x, floorY - 1.0 - this.drop - pointer.row * 0.48, BAR / 2);
+      pointer.object.position.set(pointer.x, floorY - lines.pointer - this.drop - pointer.row * lines.pitch, BAR / 2);
     }
   }
 
