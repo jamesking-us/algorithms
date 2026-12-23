@@ -7,7 +7,7 @@ import type { GridState, Structure } from '../model';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
-import { cellFit, columnWidth, tableDecimals, tileNumber, WIDEST_COLUMN, widestTexts } from '../table';
+import { cellFit, columnWidth, mostSize, tableDecimals, tileNumber, WIDEST_COLUMN, widestTexts } from '../table';
 import { label, removeLabel, setText } from './labels';
 
 const TILE = 0.92;
@@ -65,6 +65,8 @@ export class GridView implements SceneView {
   private readonly middles: number[];
   /** The width of all the cells together. */
   private readonly span: number;
+  /** The largest size the text of each column can be set at: the same for all of a column's tiles. */
+  private readonly most: string[];
   private readonly top: number;
   /** Decimals for the reals in each tile, one number for a whole column or row. */
   private decimals: (number | null)[];
@@ -104,6 +106,10 @@ export class GridView implements SceneView {
       slants.push(slant);
       return slant ? text : upright;
     });
+    // Columns of short text may be set a little larger than the tightest one, but not so much that it shows.
+    const sizes = this.widths.map((width, c) => mostSize(texts[c] ?? 1, width));
+    const tightest = Math.min(...sizes.filter((_, c) => (texts[c] ?? 0) > 0));
+    this.most = sizes.map((size) => Math.min(size, tightest * 1.2).toFixed(3));
     this.middles = [];
     let edge = 0;
     for (const width of this.widths) {
@@ -132,12 +138,17 @@ export class GridView implements SceneView {
         this.cells.push({ mesh, value: null, wall, depth, glow: 0, pop: 0, target: { depth, glow: 0, color: new THREE.Color() } });
       }
     }
-    final.rowLabels?.forEach((text, r) => this.rowHeaders.push(this.header(text, -1, r)));
+    final.rowLabels?.forEach((text, r) => {
+      const header = this.header(text, -1, r);
+      header.element.style.setProperty('--most', mostSize(longest, this.left).toFixed(3));
+      this.rowHeaders.push(header);
+    });
     // An upright heading is shrunk a little if it must be to stay over its own column.
     headings.forEach((text, c) => {
       const element = this.header(text, c, -1).element;
       if (!slants[c]) {
         element.style.setProperty('--fit', String(Math.min(1, headingFit(text, this.widths[c]))));
+        element.style.setProperty('--most', mostSize(text.length, this.widths[c]).toFixed(3));
         return;
       }
       const span = document.createElement('span');
@@ -241,6 +252,7 @@ export class GridView implements SceneView {
       const value = g.values[k];
       if (value !== null && !cell.value) {
         cell.value = label('ap-cell');
+        cell.value.element.style.setProperty('--most', this.most[k % this.cols]);
         this.group.add(cell.value);
       }
       if (cell.value) {

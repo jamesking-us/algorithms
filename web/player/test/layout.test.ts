@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { arrange, balance, columnsOf, densities, fairShares, groupings, MARGIN, splits, VIEW_GAP } from '../src/layout';
+import { arrange, balance, columnsOf, densities, fairShares, groupings, MARGIN, splits, VIEW_GAP, fill } from '../src/layout';
 
 const STAGE = { width: 826, height: 464 };
 
@@ -112,6 +112,30 @@ describe('balance', () => {
   it('decides from sizes alone, so the same views always get the same layout', () => {
     const sizes = [{ width: 21.6, height: 12.6 }, { width: 7, height: 8 }, { width: 3, height: 5 }];
     expect(balance(sizes, [26, 32, 32], STAGE)).toEqual(balance(sizes, [26, 32, 32], STAGE));
+  });
+});
+
+describe('fill', () => {
+  const room = { width: 700, height: 420 };
+
+  it('lets a view that reads badly grow into room beside it, and never past what reads well', () => {
+    // A wide table sets the width of the column; the tree over it has room to either side.
+    const sizes = [{ width: 12, height: 8 }, { width: 30, height: 6 }];
+    const u = fill(sizes, [10, 20], [28, 28], [1, 0.6], [[0, 1]], room);
+    expect(u[0]).toBeGreaterThan(20);
+    expect(u[0]).toBeLessThanOrEqual(28);
+    expect(u[1]).toBeGreaterThanOrEqual(20);
+  });
+
+  it('keeps one scale for views that were asked for the same', () => {
+    const sizes = [{ width: 10, height: 8 }, { width: 20, height: 8 }];
+    const u = fill(sizes, [10, 10], [28, 28], [1, 1], [[0, 1]], room);
+    expect(u[0]).toBeGreaterThan(10);
+    expect(u[1]).toBe(u[0]);
+  });
+
+  it('changes nothing when every view already reads well', () => {
+    expect(fill([{ width: 5, height: 5 }], [40], [28], [1], [[0]], room)).toEqual([40]);
   });
 });
 

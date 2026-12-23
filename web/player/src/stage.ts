@@ -7,6 +7,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 
+import { declutter, wayOf, type Piece, type Shift } from './declutter';
 import { arrange, balance, MARGIN, VIEW_GAP } from './layout';
 import type { State, Structure } from './model';
 import type { Theme } from './theme';
@@ -57,6 +58,13 @@ export const ELEVATION = THREE.MathUtils.degToRad(9);
 /** Readable density for a view that does not give its own: about what bars and graphs need. */
 const DEFAULT_READABLE = 28;
 
+/** How much taller than wide a stage may get on a narrow screen. The rule is in player.css. */
+const TALL = 1.3;
+/** Seconds between two looks at which labels lie on one another, while things are moving. */
+const REARRANGE = 0.1;
+/** The renderer's own words for where a label is: its centring in per cent, then its place in pixels. */
+const PLACED = /^translate\((-?[\d.e-]+)%, (-?[\d.e-]+)%\) translate\((-?[\d.e-]+)px, (-?[\d.e-]+)px\)/;
+
 const BACKDROP_VERTEX = /* glsl */ `
   varying vec2 vUv;
   void main() {
@@ -103,6 +111,12 @@ export class Stage {
   private parallax = new THREE.Vector2();
   private parallaxTarget = new THREE.Vector2();
   private theme: Theme;
+  /** The labels' sizes, kept until their text or their type size changes: asking the page for one is slow. */
+  private readonly measured = new WeakMap<HTMLElement, { key: string; w: number; h: number }>();
+  /** How far each label was moved off its neighbours, and where every label was when that was worked out. */
+  private readonly shifts = new WeakMap<HTMLElement, Shift>();
+  private arranged = '';
+  private sinceArranged = Infinity;
   /** Pixels at the top of the stage that something else is drawn over, such as the key to the colours. */
   headroom: () => number = () => 0;
 
@@ -206,6 +220,8 @@ export class Stage {
    * layout is decided once for a trace and changes only when the stage is resized.
    */
   layout(): void {
+    // This depends on the width alone, so the change of height it makes does not change it back.
+    this.host.classList.toggle('ap-tall', this.wantsHeight());
     const sizes = this.views.map((view) => view.size());
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const aspect = this.camera.aspect;
@@ -231,6 +247,19 @@ export class Stage {
     this.backdrop.material.uniforms.uAspect.value = aspect;
     this.camera.far = far * 2;
     this.camera.updateProjectionMatrix();
+  }
+
+  /**
+   * Whether a stage as wide as this one would show everything clearly larger if it were taller than
+   * it is wide: a phone held upright has height to give, and a wide drawing would not use it.
+   */
+  private wantsHeight(): boolean {
+    // Only a narrow screen's stage has the rule that acts on the answer.
+    if (this.views.length === 0 || this.host.clientWidth > 620) return false;
+    const sizes = this.views.map((view) => view.size());
+    const width = Math.max(1, this.host.clientWidth);
+    const density = (height: number) => balance(sizes, this.needs, { width, height }, this.yields).density;
+    return density(width * TALL) > density(width) * 1.08;
   }
 
   /** Pixels per world unit at the plane the structures sit on. */
@@ -290,6 +319,60 @@ export class Stage {
     });
     this.composer.render(dt);
     this.labels.render(this.scene, this.camera);
+    this.sinceArranged += dt;
+    if (!Number.isFinite(rate) || this.sinceArranged >= REARRANGE) this.clearLabels();
+  }
+
+  /**
+   * Move labels that lie on other labels aside (see ./declutter.ts). The renderer places a label
+   * with `transform`; the move is added in `translate`, through --dx and --dy, so neither undoes
+   * the other. Nothing is worked out again until a label has moved, changed or appeared.
+   */
+  private clearLabels(): void {
+    const elements: HTMLElement[] = [];
+    const pieces: Piece[] = [];
+    let state = '';
+    let movable = false;
+    for (const element of this.labels.domElement.children as unknown as Iterable<HTMLElement>) {
+      const style = element.style;
+      if (style.display === 'none' || style.opacity === '0' || element.classList.contains('ap-absent')) continue;
+      const at = PLACED.exec(style.transform);
+      if (!at) continue;
+      const key = `${element.className.replace(' ap-crowded', '')}|${this.written.get(element) ?? ''}|${element.textContent}`;
+      let size = this.measured.get(element);
+      if (!size || size.key !== key) {
+        size = { key, w: element.offsetWidth, h: element.offsetHeight };
+        this.measured.set(element, size);
+      }
+      const { w, h } = size;
+      if (w < 1 || h < 1) continue;
+      const list = element.classList;
+      // Where its class puts it: beside its place, or centred on it. The rules are in player.css.
+      const beside = list.contains('ap-start') || list.contains('ap-series') ? 0.5 : list.contains('ap-end') ? -0.5 : 0;
+      const x = Number(at[3]) + (Number(at[1]) / 100 + beside) * w;
+      const y = Number(at[4]) + (Number(at[2]) / 100) * h;
+      let way = wayOf(list, element.textContent ?? '');
+      // The label the step is about goes first and is always shown.
+      if (way && element.dataset.focus === 'true') way = { ...way, order: 0, drops: false };
+      movable ||= way !== null;
+      state += `${Math.round(x)},${Math.round(y)},${w},${h};`;
+      elements.push(element);
+      pieces.push({ x, y, w, h, way, held: this.shifts.get(element), halo: list.contains('ap-node') ? 1.16 * Number(this.written.get(element) ?? 0) : 0 });
+    }
+    if (state === this.arranged) return;
+    this.arranged = state;
+    this.sinceArranged = 0;
+    if (!movable) return;
+    declutter(pieces, { width: this.host.clientWidth, height: this.host.clientHeight }).forEach((shift, k) => {
+      if (!pieces[k].way) return;
+      const before = pieces[k].held;
+      if (before && before.dx === shift.dx && before.dy === shift.dy && before.hidden === shift.hidden) return;
+      const element = elements[k];
+      this.shifts.set(element, shift);
+      element.style.setProperty('--dx', `${shift.dx.toFixed(1)}px`);
+      element.style.setProperty('--dy', `${shift.dy.toFixed(1)}px`);
+      element.classList.toggle('ap-crowded', shift.hidden);
+    });
   }
 
   dispose(): void {

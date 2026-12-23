@@ -58,6 +58,8 @@ a:hover { text-decoration: underline; }
 
 main { max-width: 2560px; margin: 0 auto; padding: 0 24px 64px; }
 body.bare main { max-width: none; padding: 12px; }
+/* With nothing above the player, its stage can use the room a page's heading would have taken. */
+body.bare algo-player { --around-stage: 280px; }
 
 .site-header {
   display: flex;
@@ -323,6 +325,13 @@ h2.section { margin: 0 0 14px; font-size: 0.78rem; font-weight: 650; letter-spac
 .topic-head .crumb { font-size: 0.8rem; color: var(--muted); }
 .topic-head h1 { margin: 2px 0 6px; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.1; }
 .topic-head p { margin: 0; max-width: 720px; color: var(--muted); }
+/* On a short window, such as a small laptop's, the heading gives some of its height to the stage. */
+@media (min-width: 961px) and (max-height: 860px) {
+  .topic-head { padding: 0 0 8px; gap: 4px 32px; }
+  .topic-head h1 { margin: 0; font-size: 1.5rem; }
+  .topic-head p { font-size: 0.92rem; line-height: 1.4; }
+  .topic-head ~ algo-player { --around-stage: 316px; }
+}
 
 .complexity { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 

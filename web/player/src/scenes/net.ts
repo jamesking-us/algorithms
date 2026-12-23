@@ -181,6 +181,9 @@ export class NetView implements SceneView {
     // From the layer titles' middle to the key's middle: half a title, a little air, half the key.
     const drop = Math.max(KEY_GAP, (font * TICK_LINE * (1 + lines)) / 2 / unit);
     this.key.position.setY(this.bottom - drop);
+    // A network this small has lines too thin to tell apart by colour, and its key would lie on the view below.
+    const under = drop + (font * TICK_LINE * lines) / 2 / unit;
+    this.key.element.classList.toggle('ap-hidden', stacked && this.bottom - under < -this.size().height / 2 - 0.8);
   }
 
   size(): { width: number; height: number } {

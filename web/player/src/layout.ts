@@ -184,9 +184,63 @@ export function balance(sizes: Box[], readable: number[], room: Box, yields: num
       }
     }
   }
-  const u = densities(asked, best.t, give);
+  let columns = best.columns;
+  let u = fill(sizes, densities(asked, best.t, give), need, give, columns, room);
+  // Two arrangements can be held to the same size by one view and differ in the room they leave the
+  // others. Among those that are about as good, take the one in which the views are read best once
+  // each has grown into the room it has; it has to be clearly better to change the first choice.
+  if (best.t < 1 && n > 1) {
+    let mark = legibility(u, need) * 1.06;
+    for (const other of n > 5 ? splits(n).map(columnsOf) : groupings(n)) {
+      const t = largest(sizes, asked, give, other, room);
+      if (t < best.t * NEARLY) continue;
+      const filled = fill(sizes, densities(asked, t, give), need, give, other, room);
+      const score = legibility(filled, need) * (other.length === 1 ? 1 : COLUMNS_PENALTY / 0.9) * (inOrder(other) ? 1 : REORDER_PENALTY);
+      if (score > mark) {
+        mark = score;
+        u = filled;
+        columns = other;
+      }
+    }
+  }
   const least = Math.min(...u);
-  return { columns: best.columns, scales: u.map((x) => x / least), density: least };
+  return { columns, scales: u.map((x) => x / least), density: least };
+}
+
+/** An arrangement is still considered when it draws the views at this part of the best one's size or more. */
+const NEARLY = 0.85;
+
+/** How well the views can be read, from 0 to 1: the typical share of its readable density a view is drawn at. */
+function legibility(u: number[], need: number[]): number {
+  return Math.exp(u.reduce((sum, x, k) => sum + Math.log(Math.min(1, x / need[k])), 0) / Math.max(1, u.length));
+}
+
+/** How much larger a view is made at each try when it is filling room left over. */
+const GROW = 1.03;
+
+/**
+ * The knob the layout turns stops at the first view that has no more room: the widest of a column,
+ * the tallest of the columns. The others may have room around them still. While they are drawn
+ * smaller than reads well, let each grow into it, the hardest to read first. Views that were asked
+ * for the same density keep one scale between them: two graphs side by side should look alike.
+ */
+export function fill(sizes: Box[], start: number[], need: number[], give: number[], columns: number[][], room: Box): number[] {
+  let u = start;
+  const groups = new Map<string, number[]>();
+  start.forEach((x, k) => {
+    const key = `${need[k]} ${give[k]} ${x.toFixed(4)}`;
+    groups.set(key, [...(groups.get(key) ?? []), k]);
+  });
+  let open = [...groups.values()].filter(([k]) => u[k] < need[k]);
+  while (open.length > 0) {
+    open.sort((a, b) => u[a[0]] / need[a[0]] - u[b[0]] / need[b[0]]);
+    const group = open[0];
+    const next = [...u];
+    for (const k of group) next[k] = Math.min(need[k], u[k] * GROW);
+    if (fits(sizes, next, columns, room)) u = next;
+    if (u !== next || u[group[0]] >= need[group[0]]) open = open.slice(1);
+  }
+  return u;
 }
 
 /** The best columns for these readable densities, and the largest t at which the views fit in them. */

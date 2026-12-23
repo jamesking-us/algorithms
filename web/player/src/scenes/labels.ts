@@ -24,3 +24,13 @@ export function removeLabel(object: CSS2DObject): void {
  * (`--least` in player.css). The views that keep such text clear of other text allow for it.
  */
 export const LEAST = 10;
+
+/**
+ * Of the numbers 0, 1, 2… under a row of `count` places, `pitch` pixels apart, the step between
+ * those there is room to write: every one, or every second, fifth, tenth and so on.
+ */
+export function indexStep(count: number, pitch: number, font: number): number {
+  const needed = String(Math.max(0, count - 1)).length * font * 0.6 + 3;
+  for (const step of [1, 2, 5, 10, 20, 50]) if (pitch * step >= needed) return step;
+  return 100;
+}

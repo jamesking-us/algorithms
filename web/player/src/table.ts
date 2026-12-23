@@ -113,6 +113,19 @@ export function cellFit(chars: number, width = 1): number {
   return chars > 0 ? Math.min(1, (width - CELL_PAD) / (CELL_CHAR * chars)) : 1;
 }
 
+/** The tallest text a tile has room for, as a share of its height. */
+const TALLEST = 0.66;
+/** About how wide one character is, as a share of the size of its text. */
+const CHAR_SHAPE = 0.61;
+
+/**
+ * The largest size, in world units, at which `chars` characters still fit in `width`. Text is
+ * normally smaller than this, with room around it; a table drawn small gives that room up first.
+ */
+export function mostSize(chars: number, width = 1): number {
+  return Math.min(TALLEST, (width - 0.12) / (CHAR_SHAPE * Math.max(1, chars)));
+}
+
 /**
  * The length of the longest text each column of a table shows at any time in the trace: names as
  * written, numbers as a tile writes them with the table's `decimals` (see `tableDecimals`).

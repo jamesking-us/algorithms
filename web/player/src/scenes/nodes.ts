@@ -157,7 +157,7 @@ export class NodesView implements SceneView {
         // Just above the chain, starting over its first node, so it reads as that chain's name.
         const first = this.place(new THREE.Vector3(), 0, 0, false, this.extent.width);
         title.position.set(first.x - LIST.width / 2, first.y + LIST.height / 2 + 0.45, 0);
-        title.element.style.translate = '50% 0';
+        title.element.classList.add('ap-start');
       } else {
         title.position.set(0, this.size().height / 2 - 0.55, 0);
       }

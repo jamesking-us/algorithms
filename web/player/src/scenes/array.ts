@@ -10,7 +10,7 @@ import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
 import { nameLayout } from '../labelfit';
-import { label, LEAST, removeLabel, setText } from './labels';
+import { indexStep, label, LEAST, removeLabel, setText } from './labels';
 
 const PITCH = 1.25;
 const BAR = 1;
@@ -273,7 +273,8 @@ export class ArrayView implements SceneView {
     this.syncPointers(a);
     const dense = this.n > 40;
     // Names stand in for the indices, which the captions still give.
-    this.indices.forEach((index, i) => index.element.classList.toggle('ap-hidden', dense || i >= a.capacity || this.labelled));
+    this.numbered = dense || this.labelled ? 0 : a.capacity;
+    this.showIndices();
     for (const bar of this.bars.values()) {
       bar.value.element.classList.toggle('ap-hidden', dense || !bar.labelled);
       bar.name?.element.classList.toggle('ap-hidden', dense);
@@ -391,6 +392,16 @@ export class ArrayView implements SceneView {
     if (unit === this.unit) return;
     this.unit = unit;
     this.placeRanges();
+    this.showIndices();
+  }
+
+  /** How many of the places under the bars have a number. */
+  private numbered = 0;
+
+  /** Write every index, or on a small drawing every second, fifth and so on, so that none run together. */
+  private showIndices(): void {
+    const step = indexStep(this.n, PITCH * this.unit, Math.min(16, Math.max(8, this.unit * 0.3)));
+    this.indices.forEach((index, i) => index.element.classList.toggle('ap-hidden', i >= this.numbered || i % step !== 0));
   }
 
   /**

@@ -11,7 +11,7 @@ import { damp, dampColor, type SceneView } from '../stage';
 import { bandOf, wrapWidth, type TextState, type Wrap } from '../text';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
-import { label, removeLabel, setText } from './labels';
+import { indexStep, label, removeLabel, setText } from './labels';
 
 const PITCH = 1.12;
 const TILE = { width: 1, height: 1.25, depth: 0.3 };
@@ -69,6 +69,10 @@ export class TextView implements SceneView {
   /** Height of one band: every row once. */
   private readonly band: number;
   private readonly height: number;
+  private unit = 40;
+  /** How far under the middle of a tile its number is, and which numbers are written: every one, or every so many. */
+  private indexDrop = TILE.height / 2 + 0.32;
+  private indexStep = 1;
   private theme!: Theme;
   private last: { state: State; focus: TraceEvent | null } | null = null;
 
@@ -108,6 +112,19 @@ export class TextView implements SceneView {
   /** The indices under the tiles are the smallest text, and they need about this much to be read. */
   readable(): number {
     return 28;
+  }
+
+  /** On a small drawing the numbers keep their least size: they move down off the letters, and only some are written. */
+  setDensity(unit: number): void {
+    if (Math.abs(unit - this.unit) <= this.unit * 0.01) return;
+    this.unit = unit;
+    const font = Math.min(16, Math.max(8, unit * 0.3));
+    const letter = Math.min(40, Math.max(11, unit * 0.62));
+    this.indexDrop = Math.max(TILE.height / 2 + 0.32, (letter * 0.42 + font * 0.5 + 1) / unit);
+    const step = indexStep(Math.max(...this.rows.map((row) => row.tiles.length), this.wrap.width), PITCH * unit, font);
+    if (step === this.indexStep) return;
+    this.indexStep = step;
+    for (const row of this.rows) row.tiles.forEach((tile, i) => tile.index.element.classList.toggle('ap-hidden', i % step !== 0));
   }
 
   size(): { width: number; height: number } {
@@ -212,6 +229,7 @@ export class TextView implements SceneView {
     mesh.scale.set(TILE.width, TILE.height, TILE.depth);
     const char = label('ap-char');
     const index = label('ap-index', String(i));
+    index.element.classList.toggle('ap-hidden', i % this.indexStep !== 0);
     this.group.add(mesh, char, index);
     return {
       mesh, char, index, lift: 0, glow: 0, depth: TILE.depth,
@@ -294,7 +312,7 @@ export class TextView implements SceneView {
         tile.mesh.material.emissive.copy(tile.mesh.material.color);
         tile.mesh.material.emissiveIntensity = tile.glow;
         tile.char.position.set(place.x, place.y + tile.lift, tile.lift + tile.depth - TILE.depth / 2 + 0.02);
-        tile.index.position.set(place.x, place.y - TILE.height / 2 - 0.32, 0);
+        tile.index.position.set(place.x, place.y - this.indexDrop, 0);
       });
       let k = 0;
       for (const range of row.ranges.values()) {

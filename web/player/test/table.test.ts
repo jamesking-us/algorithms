@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { cellFit, columnWidth, decimalsFor, sampleValues, tableDecimals, tileNumber, WIDEST_COLUMN, widestTexts } from '../src/table';
+import { cellFit, columnWidth, decimalsFor, mostSize, sampleValues, tableDecimals, tileNumber, WIDEST_COLUMN, widestTexts } from '../src/table';
 
 describe('tileNumber', () => {
   it('shows reals briefly, without a leading zero, and never in exponent notation', () => {
@@ -97,5 +97,13 @@ describe('column widths', () => {
       { op: 'grid.set', id: 'other', r: 0, c: 2, value: 'a much longer text' },
     ];
     expect(widestTexts(final, events, [null, 2, null])).toEqual([7, 3, 7]);
+  });
+});
+
+describe('mostSize', () => {
+  it('keeps text inside its cell and one character no taller than the cell allows', () => {
+    expect(mostSize(1)).toBeLessThan(0.7);
+    for (const chars of [2, 4, 9]) for (const width of [1, 1.6]) expect(mostSize(chars, width) * 0.61 * chars).toBeLessThan(width);
+    expect(mostSize(4, 1.6)).toBeGreaterThan(mostSize(4));
   });
 });
