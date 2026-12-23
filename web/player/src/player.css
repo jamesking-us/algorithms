@@ -25,15 +25,20 @@ algo-player .ap-main {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
+  /* The stage's height is worked out from this column's width (cqw below). */
+  container-type: inline-size;
 }
 
 /* -- stage ------------------------------------------------------------------------- */
 
 algo-player .ap-stage {
   position: relative;
-  aspect-ratio: 16 / 9;
+  /* 16 to 9 at least. A stage that is narrow for its screen (beside a wide source panel on a tall
+     monitor) grows taller, up to 5 to 4 or 62% of the window's height, so that what is drawn on it,
+     often several views one above another, is not small on a screen with room to spare. */
+  height: max(56.25cqw, min(80cqw, 62vh));
   min-height: 260px;
-  /* On a wide window the stage stops growing before the controls under it leave the screen. */
+  /* On any window the stage stops growing before the controls under it leave the screen. */
   max-height: max(260px, calc(100vh - 370px));
   border-radius: 14px;
   overflow: hidden;
@@ -166,6 +171,10 @@ algo-player .ap-legend {
   gap: 6px 12px;
   pointer-events: none;
 }
+
+/* Above a narrow stage instead of on it (see placeLegend in player.ts). */
+algo-player .ap-legend.ap-legend-out { position: static; padding: 0 2px; }
+algo-player .ap-legend.ap-legend-out:empty { display: none; }
 
 algo-player .ap-legend-item {
   display: inline-flex;
@@ -321,12 +330,17 @@ algo-player .ap-field {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  /* A long input name is cut short in its box rather than pushing the page wider than the screen. */
+  min-width: 0;
+  max-width: 100%;
   font-size: 0.8rem;
   color: var(--muted);
 }
 
 algo-player select {
-  max-width: 22rem;
+  min-width: 0;
+  max-width: min(22rem, 100%);
+  text-overflow: ellipsis;
   text-overflow: ellipsis;
   height: 36px;
   padding: 0 8px;
@@ -559,11 +573,16 @@ algo-player:fullscreen {
 }
 
 /* The panels sit beside the stage, so in lecture mode the stage takes all the height there is. */
-algo-player:fullscreen .ap-stage { aspect-ratio: auto; flex: 1; min-height: 0; max-height: none; }
+algo-player:fullscreen .ap-stage { height: auto; flex: 1; min-height: 0; max-height: none; }
 algo-player:fullscreen .ap-side,
 algo-player:fullscreen .ap-code { min-height: 0; }
 algo-player:fullscreen .ap-caption { font-size: 1.5rem; }
 algo-player:fullscreen .ap-source pre { font-size: 1rem; }
+
+/* A phone held upright: a square stage gives views stacked one above another room to be read. */
+@media (max-width: 600px) {
+  algo-player .ap-stage { height: 100cqw; max-height: 70vh; }
+}
 
 @media (max-width: 960px) {
   algo-player { grid-template-columns: minmax(0, 1fr); gap: var(--ap-gap); }
@@ -634,6 +653,16 @@ algo-player .ap-axis {
   font-family: var(--font-code);
   font-weight: 500;
   color: var(--stage-muted);
+}
+
+/* The name of a vertical axis, read from the bottom up, centred on the point it is placed at. */
+algo-player .ap-axis.ap-upright { width: 0; height: 0; overflow: visible; }
+algo-player .ap-axis.ap-upright > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 algo-player .ap-series {

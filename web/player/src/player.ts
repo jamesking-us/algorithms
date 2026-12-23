@@ -93,6 +93,9 @@ function currentTheme(): Theme {
   return THEMES[document.documentElement.dataset.theme === 'projector' ? 'projector' : 'stage'];
 }
 
+/** A stage narrower than this, in pixels, has the key to its colours above it instead of on it. */
+const LEGEND_ROOM = 520;
+
 export class AlgoPlayer extends HTMLElement {
   private stage!: Stage;
   private tray: Tray | null = null;
@@ -216,7 +219,9 @@ export class AlgoPlayer extends HTMLElement {
     this.setUpDivider(q('.ap-divider'));
 
     this.stage = new Stage(this.el.stage, currentTheme());
-    this.stage.headroom = () => (this.el.legend.offsetHeight > 0 ? this.el.legend.offsetHeight + 12 : 0);
+    // The key covers the top of the stage only while it is on it (see placeLegend).
+    this.stage.headroom = () =>
+      !this.el.legend.classList.contains('ap-legend-out') && this.el.legend.offsetHeight > 0 ? this.el.legend.offsetHeight + 12 : 0;
     this.themeObserver = new MutationObserver(() => this.stage.setTheme(currentTheme()));
     this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -290,6 +295,19 @@ export class AlgoPlayer extends HTMLElement {
     this.applySplit(share === base ? null : share, false);
   }
 
+  /**
+   * On a narrow stage (a phone) the key to the colours goes above the stage: on it, a key of two or
+   * three lines would cover a third of a drawing that is already small.
+   */
+  private placeLegend(): void {
+    const out = this.el.stage.clientWidth < LEGEND_ROOM && document.fullscreenElement !== this;
+    if (out === this.el.legend.classList.contains('ap-legend-out')) return;
+    this.el.legend.classList.toggle('ap-legend-out', out);
+    if (out) this.el.stage.before(this.el.legend);
+    else this.el.stage.prepend(this.el.legend);
+    this.stage.layout();
+  }
+
   /** Let the reader drag the divider, or move it with the arrow keys, and remember where they left it. */
   private setUpDivider(divider: HTMLElement): void {
     const apply = (share: number | null, keep: boolean) => {
@@ -321,6 +339,7 @@ export class AlgoPlayer extends HTMLElement {
       const width = Math.round(this.getBoundingClientRect().width);
       if (width === lastWidth) return;
       lastWidth = width;
+      this.placeLegend();
       this.fitCode();
     });
     this.resizeObserver.observe(this);

@@ -21,14 +21,17 @@ export function splitAt(left: number, width: number, x: number): number | null {
 
 /** Fitting the source to its longest line never gives it more than this share: the stage keeps room. */
 export const FIT_MAX = 60;
+/** Nor does it leave the stage narrower than this, in pixels: below it the labels of a drawing get hard to read. */
+export const FIT_STAGE = 760;
 
 /**
  * The share that shows a source `need` pixels wide, its longest line included, in a player `width`
- * pixels wide: never less than `base` (the panel's usual share), never more than FIT_MAX, or null if
- * the player has no width yet.
+ * pixels wide: never less than `base` (the panel's usual share), never more than FIT_MAX or than
+ * leaves the stage FIT_STAGE pixels, or null if the player has no width yet.
  */
 export function fitSplit(need: number, width: number, base: number): number | null {
   if (!(width > 0) || !Number.isFinite(need)) return null;
   const share = Math.ceil((need / width) * 1000) / 10;
-  return clampSplit(Math.min(FIT_MAX, Math.max(base, share)));
+  const most = Math.min(FIT_MAX, Math.floor((1 - FIT_STAGE / width) * 1000) / 10);
+  return clampSplit(Math.max(base, Math.min(most, share)));
 }

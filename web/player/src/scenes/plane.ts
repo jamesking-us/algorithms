@@ -161,7 +161,16 @@ export class PlaneView implements SceneView {
       tick(formatNumber(final.yMin), -w - 0.45, -d, 'ap-tick');
       tick(formatNumber(final.yMax), -w - 0.45, d, 'ap-tick');
       if (final.xLabel) tick(final.xLabel, 0, -d - 0.4, 'ap-axis');
-      if (final.yLabel) tick(final.yLabel, -w - 0.5, 0, 'ap-axis');
+      if (final.yLabel) {
+        // A name of more than a few letters is written up the side: across, it would lie over the frame.
+        if ([...final.yLabel].length <= 3) tick(final.yLabel, -w - 0.5, 0, 'ap-axis');
+        else {
+          tick('', -w - 0.62, 0, 'ap-axis ap-upright');
+          const words = document.createElement('span');
+          words.textContent = final.yLabel;
+          this.ticks[this.ticks.length - 1].element.append(words);
+        }
+      }
     }
   }
 

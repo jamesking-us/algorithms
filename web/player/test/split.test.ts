@@ -30,6 +30,10 @@ describe('the divider between the stage and the source', () => {
     expect(fitSplit(300, 2000, 42)).toBe(42);
     expect(fitSplit(1900, 2000, 42)).toBe(FIT_MAX);
     expect(FIT_MAX).toBeLessThanOrEqual(SPLIT_MAX);
+    // On a laptop the stage keeps 760 pixels, so the source gets less than its longest line asks for, or only its usual share.
+    expect(fitSplit(1100, 1600, 42)).toBe(52.5);
+    expect(fitSplit(1100, 1318, 42)).toBe(42.3);
+    expect(fitSplit(1100, 1200, 42)).toBe(42);
     expect(fitSplit(900, 0, 42)).toBeNull();
     expect(fitSplit(NaN, 2000, 42)).toBeNull();
   });
