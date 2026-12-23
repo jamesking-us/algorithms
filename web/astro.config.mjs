@@ -10,4 +10,9 @@ export default defineConfig({
   base: process.env.SITE_BASE ?? '/',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  vite: {
+    // The worker that runs a reader's TypeScript is a module, and takes in the tracer library of impl/typescript.
+    worker: { format: 'es' },
+    server: { fs: { allow: ['..'] } },
+  },
 });

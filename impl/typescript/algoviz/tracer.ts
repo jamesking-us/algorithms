@@ -6,11 +6,14 @@
 //
 // `Tracer.none()` records nothing, so the same algorithm code runs untraced in tests.
 
-import { fileURLToPath } from 'node:url';
-
 /** Where a tracer writes: one call per line of JSON, newline included. */
 export interface Sink {
   write(text: string): void;
+  /**
+   * The line of the topic's source the event being written came from. A sink gives it where the
+   * library cannot find it by itself, as in a browser; without it the library looks.
+   */
+  line?(): number;
 }
 
 /** A graph in the standard input shape. */
@@ -251,7 +254,7 @@ export class Tracer {
     if (this.paused) {
       return;
     }
-    this.out.write(toJson({ op, ...fields, line: callerLine() }) + '\n');
+    this.out.write(toJson({ op, ...fields, line: this.out.line ? this.out.line() : callerLine() }) + '\n');
   }
 }
 
@@ -289,8 +292,7 @@ export function toJson(value: unknown): string {
   }
 }
 
-const LIBRARY_URL = new URL('.', import.meta.url).href;
-const LIBRARY_PATH = fileURLToPath(LIBRARY_URL);
+const LIBRARY_URL = import.meta.url.replace(/[^/]*$/, '');
 
 /** Line number of the nearest caller outside this library. */
 function callerLine(): number {
@@ -302,7 +304,7 @@ function callerLine(): number {
   Error.prepareStackTrace = saved;
   for (const site of sites) {
     const file = site.getFileName();
-    if (file && !file.startsWith(LIBRARY_URL) && !file.startsWith(LIBRARY_PATH)) {
+    if (file && !file.startsWith(LIBRARY_URL)) {
       return site.getLineNumber() ?? 0;
     }
   }
@@ -338,23 +340,36 @@ export class TracedArray {
     return this.a.length;
   }
 
+  /** Stop at an index the array does not have, which JavaScript itself would let pass. */
+  private check(...indices: number[]): void {
+    for (const i of indices) {
+      if (!(i in this.a)) {
+        throw new RangeError(`index ${i} is outside the array '${this.id}', which has ${this.a.length} elements`);
+      }
+    }
+  }
+
   get(i: number): number {
+    this.check(i);
     this.t.emit('array.get', { id: this.id, i });
     return this.a[i];
   }
 
   set(i: number, value: number): void {
+    this.check(i);
     this.a[i] = value;
     this.t.emit('array.set', { id: this.id, i, value });
   }
 
   /** Is a[i] < a[j]? */
   less(i: number, j: number): boolean {
+    this.check(i, j);
     this.t.emit('array.compare', { id: this.id, i, j });
     return this.a[i] < this.a[j];
   }
 
   swap(i: number, j: number): void {
+    this.check(i, j);
     const held = this.a[i];
     this.a[i] = this.a[j];
     this.a[j] = held;
@@ -994,8 +1009,16 @@ export class TracedText {
     return this.s.length;
   }
 
+  /** Stop at a position the text does not have, which JavaScript itself would let pass. */
+  private check(i: number): void {
+    if (!(i in Object(this.s))) {
+      throw new RangeError(`position ${i} is outside the text '${this.id}', which has ${this.s.length} characters`);
+    }
+  }
+
   /** Character `i`, recorded as a read. */
   get(i: number): string {
+    this.check(i);
     this.t.emit('text.get', { id: this.id, i });
     return this.s[i];
   }
@@ -1012,6 +1035,8 @@ export class TracedText {
 
   /** Is character `i` the same as character `j` of `other`? `other` may be this text. */
   equal(i: number, other: TracedText, j: number): boolean {
+    this.check(i);
+    other.check(j);
     this.t.emit('text.compare', { id: this.id, i, other: other.id, j });
     return this.s[i] === other.s[j];
   }

@@ -22,7 +22,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(web, 'dist');
+/** The built site; AUDIT_DIST names another copy of it, so that a long audit is not disturbed by a new build. */
+const dist = process.env.AUDIT_DIST ?? join(web, 'dist');
 const catalog = resolve(web, '..', 'catalog');
 const out = join(web, '.cache', 'audit');
 const measures = join(out, 'measures.jsonl');
@@ -85,6 +86,14 @@ function measureInPage(step) {
   stage.render(0, Infinity);
   stage.render(0, Infinity);
 
+  // What a label is on its way to is what counts, not where it is in the middle of its move.
+  if (!document.getElementById('audit-still')) {
+    const still = document.createElement('style');
+    still.id = 'audit-still';
+    still.textContent = 'algo-player .ap-label { transition: none !important; }';
+    document.head.append(still);
+  }
+
   const box = host.getBoundingClientRect();
   const W = Math.max(1, Math.round(box.width / 2));
   const H = Math.max(1, Math.round(box.height / 2));
@@ -98,9 +107,11 @@ function measureInPage(step) {
     context.drawImage(stage.renderer.domElement, 0, 0, W, H);
     return context.getImageData(0, 0, W, H).data;
   };
+  // A structure the run has not made yet is hidden, and has to stay so.
+  const present = stage.views.map((view) => view.group.visible);
   for (const view of stage.views) view.group.visible = false;
   const blank = grab();
-  for (const view of stage.views) view.group.visible = true;
+  stage.views.forEach((view, k) => { view.group.visible = present[k]; });
   const drawn = grab();
   stage.bloom.enabled = bloom;
   stage.render(0, Infinity);
@@ -205,6 +216,8 @@ function measureInPage(step) {
     underLegend,
     legendHeight: legendBox ? legendBox.bottom - legendBox.top : 0,
     captionLines: caption && text ? Math.round(text.getBoundingClientRect().height / (parseFloat(captionStyle.lineHeight) || parseFloat(captionStyle.fontSize) * 1.4)) : 0,
+    // The stage is empty and says when the picture starts.
+    waiting: !(document.querySelector('.ap-waiting')?.hidden ?? true),
     pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
   };
 }

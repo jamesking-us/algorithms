@@ -34,6 +34,11 @@ runs every job in one process.
 Both take one optional filter, a substring of the topic id: `check sorting/` checks a whole
 module, `check quick` every id containing `quick`.
 
+The site also runs this code in the reader's browser, when they edit it (`web/player/src/ts-record.ts`),
+so the library uses nothing that only Node has: `runner.ts` and `topics.ts` do the reading and writing.
+A browser finds the line of a step in its own way, which it gives the library through the `line` of a
+`Sink`. An index outside an array or a text throws a `RangeError`, which JavaScript itself would not do.
+
 ## A topic: one file, no registry
 
 The topic `sorting/quicksort` is the file `impl/typescript/topics/sorting/quicksort.ts`: the path is

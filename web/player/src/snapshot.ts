@@ -47,7 +47,7 @@ async function overlay(stage: HTMLElement, theme: string, css = rules()): Promis
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const copy = stage.cloneNode(true) as HTMLElement;
-  copy.querySelectorAll('canvas, .ap-message, .ap-quiz, .ap-unseen').forEach((node) => node.remove());
+  copy.querySelectorAll('canvas, .ap-message, .ap-waiting, .ap-quiz, .ap-unseen').forEach((node) => node.remove());
   copy.setAttribute(
     'style',
     // No limit on the height: the page's own limit is a share of the window's height, and in this

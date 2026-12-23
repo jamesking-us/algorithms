@@ -29,6 +29,6 @@ export interface Bundle {
   data?: unknown;
   events: TraceEvent[];
   lines: Partial<Record<Lang, number[]>>;
-  /** For a run of Python the reader edited: that text, which the Python line numbers refer to. */
+  /** For a run of code the reader edited: that text, which the line numbers of its language refer to. */
   source?: string;
 }

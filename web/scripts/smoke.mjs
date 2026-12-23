@@ -1,5 +1,5 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
-// editing the Python and running it, a lecture made from a course, a handout, and a video of a run.
+// editing the Python or the TypeScript and running it, a lecture made from a course, a handout, and a video of a run.
 // Each check prints a line; the script exits with 1 if any fails.
 //
 //   npm run build && node scripts/smoke.mjs            every check
@@ -95,6 +95,35 @@ await check('editor: an error names its line and shows the steps before it', asy
   expect(await page.evaluate(() => !document.querySelector('.ap-source[data-lang=python]').hidden), 'the original source did not come back');
 });
 
+await check('editor: TypeScript runs, and an error names its line', async (page) => {
+  await page.goto(`${origin}/topics/sorting/bubble-sort/`);
+  await loaded(page);
+  await page.click('.ap-tabs [data-lang=typescript]');
+  await page.click('.ap-edit');
+  await page.waitForSelector('.ap-editor .cm-content');
+  await page.click('.ap-edit-run');
+  await ran(page);
+  expect((await status(page)).startsWith('Recorded'), `the run said: ${await status(page)}`);
+  await page.click('[data-do=forward]');
+  await page.click('[data-do=forward]');
+  await page.waitForSelector('.cm-line.ap-current');
+  const source = await page.evaluate(() => Array.from(document.querySelectorAll('.ap-source[data-lang=typescript] .line'), (line) => line.textContent).join('\n'));
+  const broken = source.replace('    end -= 1;\n', '    end -= 1;\n    if (end === 8) a.swap(0, 99);\n');
+  expect(broken !== source, 'the TypeScript of bubble sort is not as this check expects');
+  await page.click('.cm-content');
+  await page.keyboard.press('Control+a');
+  await page.keyboard.insertText(broken);
+  await page.keyboard.press('Control+Enter');
+  await page.waitForFunction(() => /^Line \d/.test(document.querySelector('.ap-edit-status')?.textContent ?? ''), null, { timeout: 60000 });
+  const said = await status(page);
+  expect(/^Line \d+: RangeError/.test(said) && said.includes('steps before it'), `the run said: ${said}`);
+  expect((await page.textContent('.cm-line.ap-failed')).includes('a.swap(0, 99)'), 'the failing line is not marked');
+  // The Python beside it is untouched: its own source, and no editor.
+  await page.click('.ap-tabs [data-lang=python]');
+  expect(await page.evaluate(() => !document.querySelector('.ap-source[data-lang=python]').hidden && document.querySelector('.ap-editor').hidden), 'the Python tab does not show its source');
+  expect((await page.textContent('.ap-edit')) === 'Edit and run', 'the Python tab does not offer to edit');
+});
+
 await check('lecture: a course is presented stop by stop', async (page) => {
   await page.goto(`${origin}/lecture/#course=data-structures&unit=1`);
   await page.waitForSelector('.lecture-stops li');
@@ -137,32 +166,53 @@ await check('handout: six frames and the code', async (page) => {
   expect((await page.locator('.handout-costs li').count()) === 4, 'the costs are missing');
 });
 
-for (const [format, type, least] of [['mp4', 'video', 20000], ['gif', 'gif', 20000]]) {
-  await check(`film: a short ${format}`, async (page) => {
-    await page.goto(`${origin}/topics/sorting/bubble-sort/`);
-    await loaded(page);
-    await page.click('[data-do=film]');
-    await page.waitForSelector('.ap-film[open]');
-    await page.fill('.ap-film [name=to]', '12');
-    await page.selectOption('.ap-film [name=format]', format);
-    const [download] = await Promise.all([page.waitForEvent('download', { timeout: 240000 }), page.click('.ap-film-make')]);
-    const path = await download.path();
-    const size = statSync(path).size;
+/** Make a film of the first steps of a topic with the dialog's settings, and return the file. */
+async function film(page, topic, settings) {
+  await page.goto(`${origin}/topics/${topic}/`);
+  await loaded(page);
+  await page.click('[data-do=film]');
+  await page.waitForSelector('.ap-film[open]');
+  await page.fill('.ap-film [name=to]', '12');
+  for (const [name, value] of Object.entries(settings)) await page.selectOption(`.ap-film [name=${name}]`, value);
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 240000 }), page.click('.ap-film-make')]);
+  const path = await download.path();
+  const name = download.suggestedFilename();
+  // The player is as it was: the stage back in its place and at its step.
+  expect(await page.evaluate(() => document.querySelector('.ap-stage').getAttribute('style') === null), 'the stage was not put back');
+  if (process.env.SMOKE_KEEP) await download.saveAs(resolve(process.env.SMOKE_KEEP, `${Object.values(settings).join('-')}-${name}`));
+  return { name, size: statSync(path).size, head: readFileSync(path).subarray(0, 12).toString('latin1') };
+}
+
+const BEGINS = {
+  gif: (head) => head.startsWith('GIF89a'),
+  mp4: (head) => head.slice(4, 8) === 'ftyp',
+  webm: (head) => head.startsWith('\x1a\x45\xdf\xa3'),
+};
+
+for (const [name, settings] of [
+  ['mp4', { format: 'mp4' }],
+  ['gif', { format: 'gif' }],
+  ['mp4, large and light', { format: 'mp4', height: '1080', theme: 'projector' }],
+]) {
+  await check(`film: a short ${name}`, async (page) => {
+    const file = await film(page, 'sorting/bubble-sort', settings);
     // A browser with no H.264 encoder records the run as it plays instead, into whatever container
     // it has: that is the player doing what it should, so it passes here too.
-    const name = download.suggestedFilename();
-    const recorded = format === 'mp4' && name.endsWith('.webm');
-    if (recorded) console.log('      (no H.264 encoder here: the run was recorded as WebM)');
-    expect(name.endsWith(`.${format}`) || recorded, `the file is ${name}`);
-    expect(size > least, `the ${type} is only ${size} bytes`);
-    const head = readFileSync(path).subarray(0, 12).toString('latin1');
-    const begins = format === 'gif' ? head.startsWith('GIF89a') : recorded ? head.startsWith('\x1a\x45\xdf\xa3') : head.slice(4, 8) === 'ftyp';
-    expect(begins, `the file does not begin as a ${recorded ? 'webm' : format} does`);
-    // The player is as it was: the stage back in its place and at its step.
-    expect(await page.evaluate(() => document.querySelector('.ap-stage').getAttribute('style') === null), 'the stage was not put back');
-    if (process.env.SMOKE_KEEP) await download.saveAs(resolve(process.env.SMOKE_KEEP, download.suggestedFilename()));
+    const kind = file.name.split('.').pop();
+    if (kind !== settings.format) console.log(`      (no H.264 encoder here: the run was recorded as ${kind})`);
+    expect(kind === settings.format || (settings.format === 'mp4' && kind === 'webm'), `the file is ${file.name}`);
+    expect(file.size > 20000, `the file is only ${file.size} bytes`);
+    expect(BEGINS[kind](file.head), `the file does not begin as a ${kind} does`);
   });
 }
+
+await check('film: recorded as it plays where no video can be encoded', async (page) => {
+  await page.addInitScript(() => delete window.VideoEncoder);
+  const file = await film(page, 'sorting/bubble-sort', { format: 'mp4' });
+  const kind = file.name.split('.').pop();
+  expect(['webm', 'mp4'].includes(kind) && BEGINS[kind](file.head), `the file is ${file.name}`);
+  expect(file.size > 20000, `the file is only ${file.size} bytes`);
+});
 
 await browser.close();
 server.close();

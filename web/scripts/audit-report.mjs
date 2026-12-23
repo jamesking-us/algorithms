@@ -44,7 +44,7 @@ export function findings(row) {
   if (running.length === 0) return found;
 
   // A run may fairly end with nothing left (everything freed, everything popped); it may not be empty on the way.
-  if (running.some((sample) => sample.step < row.length && sample.ink < 0.002 && sample.labels === 0)) add('empty', 1, '');
+  if (running.some((sample) => sample.step < row.length && sample.ink < 0.002 && sample.labels === 0 && !sample.waiting)) add('empty', 1, '');
   const edge = worst((s) => Math.max(s.edge.left, s.edge.right, s.edge.top, s.edge.bottom));
   if (edge > 0.04) add('offstage', edge * 3, `${Math.round(edge * 100)}% of an edge`);
   const clipped = worst((s) => s.clippedCount);

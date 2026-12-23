@@ -1,16 +1,58 @@
-// The editor for a topic's Python source. It is loaded only when a reader asks to edit: the reader
-// changes the code, the changed code is run in the browser and recorded, and the player shows the
-// recording, with the line that produced each step marked in the editor.
+// The editor for a topic's source in one of the languages that can be run in the browser. It is loaded
+// only when a reader asks to edit: the reader changes the code, the changed code is run in the browser
+// and recorded, and the player shows the recording, with the line that produced each step marked in
+// the editor.
 
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
+import { javascript } from '@codemirror/lang-javascript';
 import { python } from '@codemirror/lang-python';
 import { HighlightStyle, bracketMatching, indentUnit, syntaxHighlighting } from '@codemirror/language';
-import { EditorState, StateEffect, StateField } from '@codemirror/state';
+import { EditorState, StateEffect, StateField, type Extension } from '@codemirror/state';
 import { Decoration, type DecorationSet, EditorView, drawSelection, keymap, lineNumbers } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 
-import { editKey, pythonLoaded, runPython } from './python';
+import { pythonLoaded, runPython } from './python';
+import type { CodeResult } from './sandbox';
 import type { Bundle } from './trace';
+import { runTypeScript } from './typescript';
+
+/** The languages a reader can edit and run. */
+export type EditLang = 'python' | 'typescript';
+
+interface Language {
+  name: string;
+  support: () => Extension;
+  /** One level of indentation, as the site's own code in this language has it. */
+  indent: string;
+  /** What to say while a run is on its way. */
+  waiting: () => string;
+  run: (base: string, run: { topic: string; data: unknown; source: string }) => Promise<CodeResult>;
+  hint: string;
+}
+
+const LANGUAGES: Record<EditLang, Language> = {
+  python: {
+    name: 'Python',
+    support: () => python(),
+    indent: '    ',
+    waiting: () => (pythonLoaded() ? 'Running…' : 'Loading Python (a few seconds the first time), then running…'),
+    run: runPython,
+    hint: 'Change the code, then press Run (Ctrl+Enter) to watch your version.',
+  },
+  typescript: {
+    name: 'TypeScript',
+    support: () => javascript({ typescript: true }),
+    indent: '  ',
+    waiting: () => 'Running…',
+    run: runTypeScript,
+    hint: 'Change the code, then press Run (Ctrl+Enter) to watch your version. Types are not checked.',
+  },
+};
+
+/** Where a reader's edited version of a topic's source is kept, in this browser only. */
+function editKey(topic: string, language: EditLang): string {
+  return language === 'python' ? `algoviz.code.${topic}` : `algoviz.code.${language}.${topic}`;
+}
 
 /** A change worth making to a topic's code, and what it shows. */
 export interface Experiment {
@@ -26,9 +68,10 @@ export interface Experiment {
 
 export interface EditorHost {
   topic: string;
+  language: EditLang;
   /** The address of the site's root. */
   base: string;
-  /** The topic's Python source as the site ships it. */
+  /** The topic's source as the site ships it. */
   original: string;
   experiments: Experiment[];
   /** The input on the stage, which a run is given. */
@@ -120,7 +163,8 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, 
 }
 
 export function openEditor(host: EditorHost): Editor {
-  const key = editKey(host.topic);
+  const language = LANGUAGES[host.language];
+  const key = editKey(host.topic, host.language);
   let saved: string | null = null;
   try {
     saved = localStorage.getItem(key);
@@ -189,8 +233,8 @@ export function openEditor(host: EditorHost): Editor {
     const source = text;
     running = true;
     run.disabled = true;
-    say(pythonLoaded() ? 'Running…' : 'Loading Python (a few seconds the first time), then running…');
-    const result = await runPython(host.base, { topic: host.topic, data, source });
+    say(language.waiting());
+    const result = await language.run(host.base, { topic: host.topic, data, source });
     running = false;
     run.disabled = false;
     printed.hidden = !result.output;
@@ -234,10 +278,10 @@ export function openEditor(host: EditorHost): Editor {
         history(),
         drawSelection(),
         bracketMatching(),
-        python(),
+        language.support(),
         syntaxHighlighting(colours),
-        indentUnit.of('    '),
-        EditorState.tabSize.of(4),
+        indentUnit.of(language.indent),
+        EditorState.tabSize.of(language.indent.length),
         keymap.of([
           { key: 'Mod-Enter', run: () => (void start(), true) },
           indentWithTab,
@@ -247,7 +291,7 @@ export function openEditor(host: EditorHost): Editor {
         marks,
         look,
         EditorView.contentAttributes.of({
-          'aria-label': 'Python source, editable. Press Escape and then Tab to leave the editor.',
+          'aria-label': `${language.name} source, editable. Press Escape and then Tab to leave the editor.`,
           spellcheck: 'false',
           autocapitalize: 'off',
         }),
@@ -270,7 +314,7 @@ export function openEditor(host: EditorHost): Editor {
   element.append(frame, printed);
   say(saved !== null && saved !== host.original
     ? 'Your changes from last time are back. Press Run to watch them.'
-    : 'Change the code, then press Run (Ctrl+Enter) to watch your version.');
+    : language.hint);
 
   /** The list of changes worth making, each with a button that makes it. */
   function tries(experiments: Experiment[]): HTMLElement {
@@ -312,7 +356,7 @@ export function openEditor(host: EditorHost): Editor {
     element,
     follow(bundle, step) {
       const from = bundle ? bundle.source ?? host.original : null;
-      const line = bundle && from === text && step >= 1 ? bundle.lines.python?.[step - 1] ?? null : null;
+      const line = bundle && from === text && step >= 1 ? bundle.lines[host.language]?.[step - 1] ?? null : null;
       if (line === current) return;
       current = line || null;
       mark(current);

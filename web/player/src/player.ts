@@ -29,7 +29,7 @@ import { Stage, type SceneView } from './stage';
 import { sampleValues } from './table';
 import { clampSplit, fitSplit, splitAt, SPLIT_KEY, SPLIT_MAX, SPLIT_MIN, SPLIT_STEP } from './split';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
-import type { Editor } from './editor';
+import type { EditLang, Editor } from './editor';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
 
 /** Milliseconds each kind of event stays on screen at 1x speed. */
@@ -49,6 +49,9 @@ const DEFAULT_DURATION = 420;
 const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
 /** The id the input list gives to a run of the reader's own input. */
 const CUSTOM = 'custom';
+
+/** The languages the browser can run, which the reader can edit. */
+const EDITED = new Set<Lang>(['python', 'typescript']);
 
 /** Events that only annotate the picture. Lines that emit nothing else are instrumentation. */
 const ANNOTATIONS = new Set([
@@ -100,6 +103,8 @@ function currentTheme(): Theme {
 const LEGEND_ROOM = 520;
 
 export class AlgoPlayer extends HTMLElement {
+  /** Why nothing can be drawn in this browser, if that is so. */
+  private broken = '';
   private stage!: Stage;
   private tray: Tray | null = null;
   private model: Model | null = null;
@@ -119,9 +124,9 @@ export class AlgoPlayer extends HTMLElement {
   private frameHandle = 0;
   /** The last recording made in the browser from the reader's own input, if any. */
   private custom: Bundle | null = null;
-  /** The editor for the Python source, once the reader has asked for it, and whether it is open. */
-  private editor: Editor | null = null;
-  private editing = false;
+  /** The editor for each language the reader has asked to edit, and the languages whose editor is open. */
+  private readonly editors = new Map<Lang, Editor>();
+  private readonly editing = new Set<Lang>();
   /** A film is being made: its frames are drawn at its own pace, and the clock's frames are not drawn. */
   private filming = false;
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -129,7 +134,7 @@ export class AlgoPlayer extends HTMLElement {
   private resizeObserver: ResizeObserver | null = null;
 
   private el!: {
-    stage: HTMLElement; legend: HTMLElement; message: HTMLElement; stepNo: HTMLElement; caption: HTMLElement;
+    stage: HTMLElement; legend: HTMLElement; message: HTMLElement; empty: HTMLElement; stepNo: HTMLElement; caption: HTMLElement;
     tray: HTMLElement; scrub: HTMLInputElement; play: HTMLButtonElement; input: HTMLSelectElement;
     speed: HTMLSelectElement; tabs: HTMLElement; code: HTMLElement; dim: HTMLInputElement; edit: HTMLButtonElement;
     quiz: HTMLElement; quizChoices: HTMLElement; quizScore: HTMLElement; quizToggle: HTMLButtonElement;
@@ -153,6 +158,7 @@ export class AlgoPlayer extends HTMLElement {
         <div class="ap-stage">
           <div class="ap-legend"></div>
           <div class="ap-message" role="status">Loading…</div>
+          <div class="ap-waiting" aria-hidden="true" hidden></div>
           <div class="ap-quiz" hidden>
             <div class="ap-quiz-card" role="group" aria-label="Predict the next step">
               <div class="ap-quiz-head"><strong>What happens next?</strong><span class="ap-quiz-score"></span></div>
@@ -204,7 +210,7 @@ export class AlgoPlayer extends HTMLElement {
 
     const q = <T extends HTMLElement>(selector: string) => this.querySelector<T>(selector)!;
     this.el = {
-      stage: q('.ap-stage'), legend: q('.ap-legend'), message: q('.ap-message'), stepNo: q('.ap-stepno'),
+      stage: q('.ap-stage'), legend: q('.ap-legend'), message: q('.ap-message'), empty: q('.ap-waiting'), stepNo: q('.ap-stepno'),
       caption: q('.ap-text'), tray: q('.ap-tray'), scrub: q<HTMLInputElement>('.ap-scrub'),
       play: q<HTMLButtonElement>('.ap-play'), input: q<HTMLSelectElement>('.ap-input'),
       speed: q<HTMLSelectElement>('.ap-speed'), tabs: q('.ap-tabs'), code: q('.ap-sources'),
@@ -230,7 +236,16 @@ export class AlgoPlayer extends HTMLElement {
 
     this.setUpDivider(q('.ap-divider'));
 
-    this.stage = new Stage(this.el.stage, currentTheme());
+    try {
+      this.stage = new Stage(this.el.stage, currentTheme());
+    } catch {
+      // The code can still be read.
+      this.broken = 'The animation needs WebGL, which this browser does not have or has turned off. Another browser, or turning on graphics acceleration in this one\'s settings, should bring it back.';
+      this.el.message.textContent = this.broken;
+      this.setLang(this.sources.keys().next().value ?? 'python');
+      this.el.edit.hidden = true;
+      return;
+    }
     // The key covers the top of the stage only while it is on it (see placeLegend).
     this.stage.headroom = () =>
       !this.el.legend.classList.contains('ap-legend-out') && this.el.legend.offsetHeight > 0 ? this.el.legend.offsetHeight + 12 : 0;
@@ -404,6 +419,7 @@ export class AlgoPlayer extends HTMLElement {
       return;
     }
     this.el.message.textContent = 'Loading…';
+    this.el.empty.hidden = true;
     this.el.message.hidden = false;
     try {
       const url = `${this.getAttribute('traces') ?? 'traces'}/${this.getAttribute('topic')}/${input}.json`;
@@ -507,7 +523,7 @@ export class AlgoPlayer extends HTMLElement {
   private markInstrumentation(bundle: Bundle): void {
     for (const [lang, source] of this.sources) {
       const lines = Array.from(source.querySelectorAll<HTMLElement>('.line'));
-      const edited = lang === 'python' && bundle.source !== undefined && bundle.source !== this.original();
+      const edited = bundle.source !== undefined && bundle.source !== this.original(lang);
       const numbers = edited ? [] : bundle.lines[lang] ?? [];
       const real = new Set<number>();
       const seen = new Set<number>();
@@ -556,38 +572,46 @@ export class AlgoPlayer extends HTMLElement {
     this.writeHash();
   }
 
-  // -- editing the Python source ------------------------------------------------------
+  // -- editing the source -------------------------------------------------------------
 
-  /** Whether this player offers to edit the Python source and run the reader's version. */
-  private get editable(): boolean {
-    return this.hasAttribute('editable') && this.sources.has('python') && !this.compact;
+  /** Whether this player offers to edit the source in a language and run the reader's version. */
+  private editable(lang: Lang): lang is EditLang {
+    return this.hasAttribute('editable') && EDITED.has(lang) && this.sources.has(lang) && !this.compact;
   }
 
-  private originalText: string | null = null;
+  private readonly originals = new Map<Lang, string>();
 
-  /** The Python source as the page shows it: the text a reader starts editing from. */
-  private original(): string {
-    this.originalText ??= `${Array.from(this.sources.get('python')?.querySelectorAll('.line') ?? [], (line) => line.textContent ?? '').join('\n')}\n`;
-    return this.originalText;
+  /** The source in a language as the page shows it: the text a reader starts editing from. */
+  private original(lang: Lang): string {
+    let text = this.originals.get(lang);
+    if (text === undefined) {
+      text = `${Array.from(this.sources.get(lang)?.querySelectorAll('.line') ?? [], (line) => line.textContent ?? '').join('\n')}\n`;
+      this.originals.set(lang, text);
+    }
+    return text;
   }
 
-  /** Open or close the editor. The editor's code is loaded the first time it is asked for. */
+  /** Open or close the editor of the language on show. The editor's code is loaded the first time it is asked for. */
   private async toggleEditor(): Promise<void> {
-    if (!this.editable) return;
-    if (!this.editor) {
+    const lang = this.language;
+    if (!this.editable(lang)) return;
+    if (!this.editors.has(lang)) {
       this.el.edit.disabled = true;
       try {
         const { openEditor } = await import('./editor');
         const traces = new URL(`${this.getAttribute('traces') ?? 'traces'}/`, location.href);
-        this.editor = openEditor({
+        const editor = openEditor({
           topic: this.getAttribute('topic') ?? '',
+          language: lang,
           base: new URL('../', traces).href,
-          original: this.original(),
-          experiments: JSON.parse(this.getAttribute('experiments') ?? '[]'),
+          original: this.original(lang),
+          // The suggested changes are written for the Python.
+          experiments: lang === 'python' ? JSON.parse(this.getAttribute('experiments') ?? '[]') : [],
           data: () => this.bundle?.data,
           show: (bundle, atEnd) => this.showCustom(bundle, 'Your edited code', atEnd),
         });
-        this.el.code.append(this.editor.element);
+        this.editors.set(lang, editor);
+        this.el.code.append(editor.element);
       } catch {
         this.el.edit.textContent = 'The editor could not be loaded';
         return;
@@ -595,16 +619,15 @@ export class AlgoPlayer extends HTMLElement {
         this.el.edit.disabled = false;
       }
     }
-    this.editing = !this.editing;
-    this.classList.toggle('ap-editing', this.editing);
-    this.el.edit.setAttribute('aria-pressed', String(this.editing));
-    this.el.edit.textContent = this.editing ? 'Done editing' : 'Edit and run';
-    this.setLang('python');
-    if (this.editing) this.editor.focus();
+    if (!this.editing.delete(lang)) this.editing.add(lang);
+    // The reader may have turned to another language while the editor loaded.
+    this.setLang(this.language);
+    if (this.editing.has(lang) && this.language === lang) this.editors.get(lang)?.focus();
   }
 
   /** Show one of the topic's inputs at a step, and wait until it is on the stage. */
   async open(input: string, step = 0): Promise<void> {
+    if (this.broken) throw new Error(this.broken);
     await this.load(input, step);
   }
 
@@ -741,7 +764,7 @@ export class AlgoPlayer extends HTMLElement {
         for (let k = from; k < to; k++) total += DURATIONS[model.events[k]?.op] ?? DEFAULT_DURATION;
         return total / 1000;
       },
-      record: (options, made, progress, signal) => this.record(options, made, progress, signal),
+      record: (options, made, progress, signal, recording) => this.record(options, made, progress, signal, recording),
     });
   }
 
@@ -755,6 +778,7 @@ export class AlgoPlayer extends HTMLElement {
     made: { sink: Sink; width: number; height: number; fps: number },
     progress: (done: number, total: number, frame: HTMLCanvasElement) => void,
     signal: AbortSignal,
+    recording: (done: number, total: number) => void,
   ): Promise<Blob | null> {
     const model = this.model;
     if (!model || !this.bundle) return null;
@@ -827,7 +851,8 @@ export class AlgoPlayer extends HTMLElement {
         sink.cancel();
         return null;
       }
-      return await sink.finish();
+      const film = await sink.finish(recording, signal);
+      return signal.aborted ? null : film;
     } catch (error) {
       sink.cancel();
       throw error;
@@ -948,6 +973,7 @@ export class AlgoPlayer extends HTMLElement {
         view.group.visible = !!structure;
         if (structure) view.sync(structure, event, state);
       }
+      this.sayEmpty(!this.views.some(({ id }) => state.structures[id]));
       this.tray?.update(state);
       if (this.input === CUSTOM) this.el.message.hidden = true;
     } catch (error) {
@@ -969,6 +995,18 @@ export class AlgoPlayer extends HTMLElement {
     if (!this.playing) this.describe();
     if (!this.playing) this.writeHash();
     this.announce();
+  }
+
+  /** Before anything is on the stage, say when something will be. */
+  private sayEmpty(empty: boolean): void {
+    this.el.empty.hidden = !empty;
+    const model = this.model;
+    if (!empty || !model) return;
+    const ids = new Set(this.views.map(({ id }) => id));
+    const first = model.events.findIndex((event) => event.op.endsWith('.new') && ids.has(String(event.id))) + 1;
+    if (first <= this.step) this.el.empty.textContent = '';
+    else if (this.step === 0) this.el.empty.textContent = first > 4 ? `Press play. The picture starts at step ${first}.` : 'Press play to start.';
+    else this.el.empty.textContent = `The picture starts at step ${first}.`;
   }
 
   private readonly frame = (now: number): void => {
@@ -1003,9 +1041,14 @@ export class AlgoPlayer extends HTMLElement {
     if (!this.sources.has(lang)) return;
     this.language = lang;
     localStorage.setItem('algoviz.lang', lang);
-    for (const [name, source] of this.sources) source.hidden = name !== lang || (name === 'python' && this.editing);
-    if (this.editor) this.editor.element.hidden = !(this.editing && lang === 'python');
-    this.el.edit.hidden = !(lang === 'python' && this.editable);
+    for (const [name, source] of this.sources) source.hidden = name !== lang || this.editing.has(name);
+    for (const [name, editor] of this.editors) editor.element.hidden = name !== lang || !this.editing.has(name);
+    const editing = this.editing.has(lang);
+    this.classList.toggle('ap-editing', editing);
+    this.el.edit.hidden = !this.editable(lang);
+    this.el.edit.setAttribute('aria-pressed', String(editing));
+    this.el.edit.textContent = editing ? 'Done editing' : 'Edit and run';
+    this.el.edit.title = `Change the ${LANG_NAMES[lang]} code and watch your version run, here in the browser`;
     for (const tab of Array.from(this.el.tabs.children) as HTMLElement[]) {
       tab.setAttribute('aria-selected', String(tab.dataset.lang === lang));
     }
@@ -1018,11 +1061,11 @@ export class AlgoPlayer extends HTMLElement {
     this.currentLine?.classList.remove('ap-current');
     this.currentLine = null;
     // While the reader is editing, the editor marks the line, in the text it holds.
-    const inEditor = this.editing && this.language === 'python';
-    this.editor?.follow(inEditor ? this.bundle : null, this.step);
+    const inEditor = this.editing.has(this.language);
+    for (const [name, editor] of this.editors) editor.follow(inEditor && name === this.language ? this.bundle : null, this.step);
     if (inEditor) return;
     // The lines of a run of edited code are lines of that code, not of the source shown here.
-    if (this.language === 'python' && this.bundle?.source !== undefined && this.bundle.source !== this.original()) return;
+    if (this.bundle?.source !== undefined && this.bundle.source !== this.original(this.language)) return;
     const source = this.sources.get(this.language);
     const number = this.step >= 1 ? this.bundle?.lines[this.language]?.[this.step - 1] : undefined;
     if (!source || !number) return;

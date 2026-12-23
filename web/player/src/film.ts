@@ -3,7 +3,7 @@
 //
 // The frames are drawn one at a time at the film's own pace, not the clock's, so a film is smooth
 // and the same on any computer. The browser's own H.264 encoder makes the video. A browser without
-// one records the frames as they are drawn instead, which takes as long as the film lasts.
+// one records them being played once they are all drawn, which takes as long again as the film lasts.
 
 import { GIFEncoder, applyPalette, quantize } from 'gifenc';
 import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
@@ -34,14 +34,19 @@ export const LONGEST = 600;
 export interface Sink {
   readonly type: string;
   readonly extension: string;
-  /** The sink takes frames as fast as they are drawn; false if they must arrive at the film's own pace. */
-  readonly offline: boolean;
+  /** The file is recorded by the clock once the frames are in, which takes as long as the film lasts. */
+  readonly recorded?: boolean;
   add(frame: HTMLCanvasElement, index: number): Promise<void>;
-  finish(): Promise<Blob>;
+  finish(progress?: (done: number, total: number) => void, signal?: AbortSignal): Promise<Blob>;
   cancel(): void;
 }
 
-const H264 = ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'avc1.42001f'];
+/**
+ * The baseline profile first: every player has it, and its frames are stored in the order they are
+ * shown. With the others an encoder may store them out of order (Firefox's does), which the file's
+ * index as written here has no room for.
+ */
+const H264 = ['avc1.42e028', 'avc1.42001f', 'avc1.4d0028', 'avc1.640028'];
 
 /** An MP4 made with the browser's H.264 encoder, or null if this browser has none for this size. */
 export async function mp4Sink(width: number, height: number, fps: number): Promise<Sink | null> {
@@ -63,7 +68,14 @@ export async function mp4Sink(width: number, height: number, fps: number): Promi
   const muxer = new Muxer({ target, video: { codec: 'avc', width, height, frameRate: fps }, fastStart: 'in-memory' });
   let failed: Error | null = null;
   const encoder = new VideoEncoder({
-    output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+    output: (chunk, meta) => {
+      // Without this a frame the file cannot take would be left out of it without a word.
+      try {
+        muxer.addVideoChunk(chunk, meta);
+      } catch (error) {
+        failed ??= error as Error;
+      }
+    },
     error: (error) => { failed = error; },
   });
   encoder.configure(config);
@@ -71,7 +83,6 @@ export async function mp4Sink(width: number, height: number, fps: number): Promi
   return {
     type: 'video/mp4',
     extension: 'mp4',
-    offline: true,
     async add(canvas, index) {
       if (failed) throw failed;
       const frame = new VideoFrame(canvas, { timestamp: Math.round((index * 1e6) / fps), duration: Math.round(1e6 / fps) });
@@ -104,7 +115,6 @@ export function gifSink(width: number, height: number, fps: number): Sink {
   return {
     type: 'image/gif',
     extension: 'gif',
-    offline: true,
     async add(canvas) {
       context.drawImage(canvas, 0, 0, width, height);
       const { data } = context.getImageData(0, 0, width, height);
@@ -121,47 +131,81 @@ export function gifSink(width: number, height: number, fps: number): Sink {
   };
 }
 
+/** The kinds of file a browser may be able to record, the most widely played first. */
+const RECORDED = ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1.42E01E', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+
 /**
- * A recording of a canvas the frames are copied to, for a browser that cannot encode frame by
- * frame. It records at the clock's pace, so the frames must be given at the film's own. Null if
- * the browser cannot record either.
+ * A recording of a canvas on which the finished frames are played, for a browser that cannot encode
+ * frame by frame. A recording runs by the clock, and drawing a frame can take longer than the frame
+ * lasts, so the frames are all drawn first and kept as pictures. Null if the browser cannot record.
  */
 export function recorderSink(width: number, height: number, fps: number): Sink | null {
   if (typeof MediaRecorder === 'undefined') return null;
-  const type = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((candidate) => MediaRecorder.isTypeSupported(candidate));
+  const type = RECORDED.find((candidate) => MediaRecorder.isTypeSupported(candidate));
   if (!type) return null;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext('2d')!;
   if (!('captureStream' in canvas)) return null;
-  const recorder = new MediaRecorder(canvas.captureStream(fps), { mimeType: type, videoBitsPerSecond: height > 720 ? 8_000_000 : 4_500_000 });
-  const parts: Blob[] = [];
-  recorder.ondataavailable = (event) => parts.push(event.data);
-  let started = 0;
+  const context = canvas.getContext('2d')!;
+  const frames: Blob[] = [];
   return {
     type,
     extension: type.startsWith('video/mp4') ? 'mp4' : 'webm',
-    offline: false,
-    async add(frame, index) {
+    recorded: true,
+    async add(frame) {
       context.drawImage(frame, 0, 0, width, height);
-      if (index === 0) {
-        recorder.start();
-        started = performance.now();
-      }
-      // The next frame is due one frame's time after this one, by the clock the recorder keeps.
-      const due = started + ((index + 1) * 1000) / fps;
-      const wait = due - performance.now();
-      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+      frames.push(await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('a frame could not be kept'))), 'image/jpeg', 0.95);
+      }));
     },
-    finish() {
-      return new Promise((resolve) => {
-        recorder.onstop = () => resolve(new Blob(parts, { type: type.split(';')[0] }));
-        recorder.stop();
+    async finish(progress, signal) {
+      // A second of frames is unpacked ahead of the one on show.
+      const ahead: Promise<ImageBitmap>[] = [];
+      let unpacked = 0;
+      const unpack = () => {
+        while (unpacked < frames.length && ahead.length < fps) ahead.push(createImageBitmap(frames[unpacked++]));
+      };
+      unpack();
+      await Promise.all(ahead);
+      const recorder = new MediaRecorder(canvas.captureStream(fps), { mimeType: type, videoBitsPerSecond: height > 720 ? 8_000_000 : 4_500_000 });
+      const parts: Blob[] = [];
+      recorder.ondataavailable = (event) => parts.push(event.data);
+      const stopped = new Promise<void>((resolve, reject) => {
+        recorder.onstop = () => resolve();
+        recorder.onerror = () => reject(new Error('the recording failed'));
       });
+      const show = async () => {
+        const bitmap = await ahead.shift()!;
+        context.drawImage(bitmap, 0, 0, width, height);
+        bitmap.close();
+        unpack();
+      };
+      await show();
+      recorder.start();
+      const started = performance.now();
+      let shown = 1;
+      while (shown < frames.length && !signal?.aborted) {
+        const wait = started + (shown * 1000) / fps - performance.now();
+        if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+        // Late frames are passed over, so that the film keeps its length.
+        const due = Math.min(frames.length - 1, Math.floor(((performance.now() - started) * fps) / 1000));
+        while (shown < due) {
+          (await ahead.shift()!).close();
+          unpack();
+          shown++;
+        }
+        await show();
+        shown++;
+        progress?.(shown, frames.length);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1000 / fps));
+      recorder.stop();
+      await stopped;
+      return new Blob(parts, { type: type.split(';')[0] });
     },
     cancel() {
-      if (recorder.state !== 'inactive') recorder.stop();
+      frames.length = 0;
     },
   };
 }
@@ -196,6 +240,7 @@ export interface FilmHost {
     made: { sink: Sink; width: number; height: number; fps: number },
     progress: (done: number, total: number, frame: HTMLCanvasElement) => void,
     signal: AbortSignal,
+    recording: (done: number, total: number) => void,
   ): Promise<Blob | null>;
 }
 
@@ -313,16 +358,19 @@ export function openFilmDialog(host: FilmHost): void {
     const paint = preview.getContext('2d')!;
     const began = performance.now();
     estimate.classList.remove('ap-failed');
-    estimate.textContent = made.sink.offline ? 'Drawing the frames…' : 'Recording as it plays: this browser cannot encode faster than that…';
+    estimate.textContent = 'Drawing the frames…';
     try {
       const blob = await host.record(options, made, (done, total, frame) => {
         progress.value = done / Math.max(1, total);
         if (done % 3 === 0) paint.drawImage(frame, 0, 0, preview.width, preview.height);
-        if (done % 15 === 0 && made.sink.offline) {
+        if (done % 15 === 0) {
           const left = ((performance.now() - began) / Math.max(1, done)) * (total - done);
           estimate.textContent = `Drawing frame ${done} of ${total}. About ${clock(left / 1000)} left.`;
         }
-      }, working.signal);
+      }, working.signal, (done, total) => {
+        progress.value = done / total;
+        if (done % 15 === 0) estimate.textContent = `Recording the film as it plays, about ${clock((total - done) / FPS)} left. Keep this page in view.`;
+      });
       if (blob) {
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);

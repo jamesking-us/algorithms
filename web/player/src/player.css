@@ -40,7 +40,7 @@ algo-player .ap-stage {
   height: max(56.25cqw, min(80cqw, 62vh));
   min-height: 260px;
   /* On any window the stage stops growing before the controls under it leave the screen. */
-  max-height: max(260px, calc(100vh - 370px));
+  max-height: max(260px, calc(100vh - var(--around-stage, 370px)));
   border-radius: 14px;
   overflow: hidden;
   background: var(--stage-bg);
@@ -70,20 +70,24 @@ algo-player .ap-label {
   color: var(--stage-text);
   white-space: nowrap;
   line-height: 1;
-  transition: opacity 0.2s;
+  /* --dx and --dy move a label off its neighbours (see declutter.ts). */
+  translate: var(--dx, 0) var(--dy, 0);
+  transition: opacity 0.2s, translate 0.15s;
 }
+/* No clear place was found for this name near the thing it names. */
+algo-player .ap-label.ap-crowded { opacity: 0; }
 
 algo-player .ap-hidden { display: none; }
 
 /* The smallest that text standing free of any shape may get: names under a strip, numbers along
    an axis, weights beside an edge. A stage with the width for it keeps them larger, since such
-   text is the first to reach its least size when a drawing is fitted to a short stage. Weights,
-   badges and pointers keep the smaller size: on a crowded graph they would run into one another. */
+   text is the first to reach its least size when a drawing is fitted to a short stage. Labels that
+   then meet are moved apart (see declutter.ts). */
 algo-player .ap-stage { --least: 9px; --least-small: 8px; }
 @container (min-width: 620px) {
   algo-player .ap-stage { --least: 10px; --least-small: 10px; }
 }
-algo-player .ap-value { font-size: clamp(9px, calc(var(--u) * 0.44px), 26px); }
+algo-player .ap-value { font-size: clamp(var(--least), calc(var(--u) * 0.44px), 26px); }
 
 algo-player .ap-index {
   font-size: clamp(var(--least-small), calc(var(--u) * 0.3px), 16px);
@@ -97,9 +101,15 @@ algo-player .ap-range {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+/* Beside the end of its line, where the line of the next range may begin: a backing keeps it readable. */
+algo-player .ap-range.ap-start {
+  padding: 0.05em 0.25em;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, var(--stage-bg) 88%, transparent);
+}
 
 algo-player .ap-pointer {
-  font-size: clamp(9px, calc(var(--u) * 0.36px), 20px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.36px), 20px);
   font-family: var(--font-code);
   color: var(--accent);
 }
@@ -136,7 +146,9 @@ algo-player .ap-pointer.ap-side::after {
   margin-left: 0.35em;
 }
 
-algo-player .ap-node { font-size: clamp(9px, calc(var(--u) * 0.5px * var(--fit, 1)), 30px); }
+algo-player .ap-node { font-size: clamp(var(--least), calc(var(--u) * 0.5px * var(--fit, 1)), 30px); }
+/* Long names stand side by side in a tree, so on a small one they may get a little smaller than other text. */
+algo-player .ap-node[data-long='plate'], algo-player .ap-node[data-long='small'] { font-size: clamp(8px, calc(var(--u) * 0.5px * var(--fit, 1)), 30px); }
 algo-player .ap-node[data-long='plate'] {
   padding: 0.14em 0.5em;
   border-radius: 999px;
@@ -145,14 +157,14 @@ algo-player .ap-node[data-long='plate'] {
   white-space: nowrap;
 }
 algo-player .ap-node[data-state='rejected'] { opacity: 0.5; }
-algo-player .ap-keys { display: flex; font-size: clamp(9px, calc(var(--u) * 0.36px), 24px); }
+algo-player .ap-keys { display: flex; font-size: clamp(var(--least), calc(var(--u) * 0.36px), 24px); }
 algo-player .ap-key { box-sizing: border-box; text-align: center; border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
 algo-player .ap-key:first-child { border-left: 0; }
 algo-player .ap-key-hot { background: var(--accent); color: var(--accent-ink); border-radius: 0.3em; border-left-color: transparent; }
 algo-player .ap-node[data-colour='red'], algo-player .ap-node[data-colour='black'] { color: #fff; text-shadow: none; }
 
 algo-player .ap-badge {
-  font-size: clamp(9px, calc(var(--u) * 0.34px), 20px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.34px), 20px);
   padding: 0.22em 0.5em;
   border-radius: 999px;
   background: var(--accent);
@@ -160,10 +172,10 @@ algo-player .ap-badge {
 }
 
 algo-player .ap-weight {
-  font-size: clamp(9px, calc(var(--u) * 0.32px), 18px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.32px), 18px);
   font-weight: 550;
   color: var(--stage-muted);
-  transition: color 0.2s;
+  transition: color 0.2s, opacity 0.2s, translate 0.15s;
 }
 
 algo-player .ap-weight[data-focus='true'] {
@@ -204,7 +216,7 @@ algo-player .ap-legend-item::before {
 /* Read by screen readers, not shown. */
 algo-player .ap-unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-algo-player .ap-message {
+algo-player .ap-message, algo-player .ap-waiting {
   position: absolute;
   inset: 0;
   display: grid;
@@ -215,7 +227,8 @@ algo-player .ap-message {
   text-align: center;
 }
 
-algo-player .ap-message[hidden] { display: none; }
+algo-player .ap-waiting { pointer-events: none; }
+algo-player .ap-message[hidden], algo-player .ap-waiting[hidden] { display: none; }
 
 /* Predict the next step: a card over the lower part of the stage, so the picture stays in view. */
 algo-player .ap-quiz {
@@ -573,7 +586,7 @@ algo-player .ap-source .line.ap-current {
 
 algo-player .ap-dimmed .line.ap-instr:not(.ap-current) { opacity: 0.35; }
 
-/* -- editing the Python source ------------------------------------------------------ */
+/* -- editing the source -------------------------------------------------------------- */
 
 /* The editor's colours: those of the highlighted sources, in the stage theme and the projector's. */
 algo-player {
@@ -675,6 +688,8 @@ algo-player:fullscreen .ap-source pre { font-size: 1rem; }
 /* A phone held upright: a square stage gives views stacked one above another room to be read. */
 @media (max-width: 600px) {
   algo-player .ap-stage { height: 100cqw; max-height: 70vh; }
+  /* Several views one above another are short of height, not width (Stage.wantsHeight). */
+  algo-player .ap-stage.ap-tall { height: 130cqw; }
 }
 
 @media (max-width: 960px) {
@@ -691,12 +706,14 @@ algo-player:fullscreen .ap-source pre { font-size: 1rem; }
 
 /* -- grid labels --------------------------------------------------------------------- */
 
-algo-player .ap-cell { font-size: calc(var(--u) * 0.4px * var(--fit, 1)); }
+/* In a small table the text grows towards the least readable size as far as its tile has room for
+   it: --most is the largest it can be set, as a share of the tile. */
+algo-player .ap-cell { font-size: max(calc(var(--u) * 0.4px * var(--fit, 1)), min(var(--least), calc(var(--u) * var(--most, 0) * 1px))); }
 algo-player .ap-cell[data-state='frontier'] { color: #1a1a1a; }
 algo-player .ap-cell[data-state='tree'] { color: #0b1a22; }
 
 algo-player .ap-header {
-  font-size: calc(var(--u) * 0.42px * var(--fit, 1));
+  font-size: max(calc(var(--u) * 0.42px * var(--fit, 1)), min(var(--least), calc(var(--u) * var(--most, 0) * 1px)));
   font-family: var(--font-code);
   color: var(--accent);
 }
@@ -762,7 +779,7 @@ algo-player .ap-series {
   font-size: clamp(var(--least), calc(var(--u) * 0.36px), 18px);
   font-family: var(--font-code);
   transform-origin: left center;
-  translate: 50% 0;
+  translate: calc(50% + var(--dx, 0px)) var(--dy, 0);
 }
 
 algo-player .ap-point {
@@ -772,7 +789,7 @@ algo-player .ap-point {
 }
 
 algo-player .ap-neuron {
-  font-size: clamp(9px, calc(var(--u) * 0.42px), 22px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.42px), 22px);
 }
 
 algo-player .ap-bias,
@@ -787,8 +804,8 @@ algo-player .ap-delta {
   font-weight: 650;
 }
 
-algo-player .ap-end { translate: -50% 0; }
-algo-player .ap-start { translate: 50% 0; }
+algo-player .ap-end { translate: calc(-50% + var(--dx, 0px)) var(--dy, 0); }
+algo-player .ap-start { translate: calc(50% + var(--dx, 0px)) var(--dy, 0); }
 
 algo-player .ap-char {
   font-family: var(--font-code);
@@ -807,7 +824,7 @@ algo-player .ap-char[data-state='rejected'] {
 algo-player .ap-char[data-light='true'] { color: #1a1a1a; }
 
 algo-player .ap-disc {
-  font-size: clamp(9px, calc(var(--u) * 0.36px), 22px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.36px), 22px);
   color: #0b1020;
 }
 
