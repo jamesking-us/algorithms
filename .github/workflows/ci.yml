@@ -129,6 +129,17 @@ jobs:
           path: web/.cache/cards
           key: cards-${{ hashFiles('web/.cache/cards/index.json') }}
 
+      # What only a browser can show. The first tries what a reader does on the built site: edit the
+      # Python and run it, present a lecture, make a handout, save a video. The second looks at a
+      # sample of the animations on three screen sizes for an empty stage, a page wider than its
+      # screen and errors in the console (the whole catalog is looked at with `npm run audit`).
+      - name: Browser checks
+        timeout-minutes: 20
+        run: |
+          npm run smoke
+          npm run audit:check
+        working-directory: web
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

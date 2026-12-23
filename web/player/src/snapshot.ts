@@ -6,7 +6,8 @@
 // an image on it, the picture is given without its labels rather than not at all.
 
 const XHTML = 'http://www.w3.org/1999/xhtml';
-const BAR = 58;
+/** The height of the bar under the picture that holds the step and the caption, in CSS pixels. */
+export const BAR = 58;
 
 /** Every style rule on the page that this script may read. */
 function rules(): string {
@@ -21,15 +22,37 @@ function rules(): string {
   return out.join('\n');
 }
 
+/**
+ * The style rules that can touch what is on a stage: those written for the player and those that
+ * set the page's colours and fonts. A film asks for the labels of every frame, and leaving the rest
+ * of the page's rules out makes each of those images several times smaller.
+ */
+export function stageRules(): string {
+  const out: string[] = [];
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      for (const rule of Array.from(sheet.cssRules)) {
+        const text = rule.cssText;
+        if (/algo-player|\.ap-|:root|data-theme|@font-face/.test(text)) out.push(text);
+      }
+    } catch {
+      // A sheet from another origin cannot be read; the player's own never is.
+    }
+  }
+  return out.join('\n');
+}
+
 /** The labels and legend of a stage as an image the size of the stage, in CSS pixels. */
-async function overlay(stage: HTMLElement, theme: string): Promise<HTMLImageElement> {
+async function overlay(stage: HTMLElement, theme: string, css = rules()): Promise<HTMLImageElement> {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const copy = stage.cloneNode(true) as HTMLElement;
   copy.querySelectorAll('canvas, .ap-message, .ap-quiz, .ap-unseen').forEach((node) => node.remove());
   copy.setAttribute(
     'style',
-    `position:relative;width:${width}px;height:${height}px;min-height:0;aspect-ratio:auto;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;`,
+    // No limit on the height: the page's own limit is a share of the window's height, and in this
+    // image the window is the picture itself, so the limit would cut off the labels low on the stage.
+    `position:relative;width:${width}px;height:${height}px;min-height:0;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;opacity:1;`,
   );
   // The same ancestors the rules are written against: a themed root and the player element.
   const root = document.createElementNS(XHTML, 'div') as HTMLElement;
@@ -40,7 +63,7 @@ async function overlay(stage: HTMLElement, theme: string): Promise<HTMLImageElem
     root.style.setProperty(name, computed.getPropertyValue(name));
   }
   const style = document.createElementNS(XHTML, 'style');
-  style.textContent = rules();
+  style.textContent = css;
   const player = document.createElementNS(XHTML, 'algo-player');
   player.setAttribute('style', 'display:block;');
   player.appendChild(copy);
@@ -62,6 +85,12 @@ export interface Shot {
   theme: string;
   step: string;
   caption: string;
+  /** Leave out the bar with the step and caption: the picture alone, for a page that sets its own caption. */
+  bare?: boolean;
+  /** Device pixels for each CSS pixel of the stage. Without it: at least 2, for slides. */
+  scale?: number;
+  /** The style rules to draw the labels with, when the caller has gathered them already. */
+  css?: string;
 }
 
 function toBlob(canvas: HTMLCanvasElement): Promise<Blob> {
@@ -76,10 +105,15 @@ function toBlob(canvas: HTMLCanvasElement): Promise<Blob> {
 
 /** The picture of the stage, at least twice its size on screen, with the step and caption in a bar below. */
 export async function snapshot(shot: Shot): Promise<Blob> {
+  return toBlob(await picture(shot));
+}
+
+/** The same picture as a canvas, which a film takes its frames from. */
+export async function picture(shot: Shot): Promise<HTMLCanvasElement> {
   const { stage, canvas } = shot;
   const width = stage.clientWidth;
   const height = stage.clientHeight;
-  const scale = Math.max(2, canvas.width / Math.max(1, canvas.clientWidth));
+  const scale = shot.scale ?? Math.max(2, canvas.width / Math.max(1, canvas.clientWidth));
   const style = getComputedStyle(stage);
   const colour = (name: string): string => style.getPropertyValue(name).trim();
 
@@ -96,10 +130,11 @@ export async function snapshot(shot: Shot): Promise<Blob> {
   const compose = (labels: HTMLImageElement | null): HTMLCanvasElement => {
     const out = document.createElement('canvas');
     out.width = scene.width;
-    out.height = Math.round((height + BAR) * scale);
+    out.height = Math.round((height + (shot.bare ? 0 : BAR)) * scale);
     const ctx = out.getContext('2d')!;
     ctx.drawImage(scene, 0, 0);
     if (labels) ctx.drawImage(labels, 0, 0, scene.width, scene.height);
+    if (shot.bare) return out;
     ctx.scale(scale, scale);
     ctx.fillStyle = colour('--panel');
     ctx.fillRect(0, height, width, BAR);
@@ -121,9 +156,18 @@ export async function snapshot(shot: Shot): Promise<Blob> {
     return out;
   };
 
+  let labels: HTMLImageElement | null = null;
   try {
-    return await toBlob(compose(await overlay(stage, shot.theme)));
+    labels = await overlay(stage, shot.theme, shot.css);
   } catch {
-    return toBlob(compose(null));
+    // The picture without its labels, rather than no picture.
+  }
+  const out = compose(labels);
+  try {
+    // A browser that will not let a canvas with such an image on it be read says so here.
+    out.getContext('2d')!.getImageData(0, 0, 1, 1);
+    return out;
+  } catch {
+    return compose(null);
   }
 }

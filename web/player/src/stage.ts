@@ -239,6 +239,17 @@ export class Stage {
     return this.host.clientHeight / (2 * this.distance * half);
   }
 
+  /**
+   * Draw at `ratio` device pixels for each CSS pixel, or at the screen's own with null, and take the
+   * host's size as it is now. A film is drawn at the size of its frames, whatever the screen is.
+   */
+  setPixelRatio(ratio: number | null): void {
+    const next = ratio ?? Math.min(window.devicePixelRatio, 2);
+    this.renderer.setPixelRatio(next);
+    this.composer.setPixelRatio(next);
+    this.resize();
+  }
+
   private resize(): void {
     const width = Math.max(1, this.host.clientWidth);
     const height = Math.max(1, this.host.clientHeight);

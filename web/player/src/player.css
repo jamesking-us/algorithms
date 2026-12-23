@@ -15,6 +15,7 @@ algo-player {
 algo-player[compact] { grid-template-columns: minmax(0, 1fr); }
 algo-player[compact] .ap-divider,
 algo-player[compact] .ap-code,
+algo-player[compact] [data-do='film'],
 algo-player[compact] [data-do='theme'],
 algo-player[compact] [data-do='full'],
 algo-player[compact] .ap-field:has(.ap-speed) { display: none; }
@@ -530,6 +531,8 @@ algo-player .ap-source pre {
   min-width: max-content;
   background: transparent !important;
   font-family: var(--font-code);
+  /* A reader must see the characters that are typed: no arrow for ->, no long bar for ==. */
+  font-variant-ligatures: none;
   font-size: 0.82rem;
   line-height: 1.6;
   counter-reset: line;
@@ -561,6 +564,88 @@ algo-player .ap-source .line.ap-current {
 }
 
 algo-player .ap-dimmed .line.ap-instr:not(.ap-current) { opacity: 0.35; }
+
+/* -- editing the Python source ------------------------------------------------------ */
+
+/* The editor's colours: those of the highlighted sources, in the stage theme and the projector's. */
+algo-player {
+  --code-text: #adbac7;
+  --code-keyword: #f47067;
+  --code-string: #96d0ff;
+  --code-comment: #768390;
+  --code-number: #6cb6ff;
+  --code-call: #dcbdfb;
+  --code-selection: rgba(108, 182, 255, 0.28);
+  --code-failed: rgba(229, 120, 109, 0.2);
+  --code-failed-edge: #e5786d;
+}
+[data-theme='projector'] algo-player {
+  --code-text: #24292e;
+  --code-keyword: #d73a49;
+  --code-string: #032f62;
+  --code-comment: #6a737d;
+  --code-number: #005cc5;
+  --code-call: #6f42c1;
+  --code-selection: rgba(0, 92, 197, 0.2);
+  --code-failed: rgba(203, 36, 49, 0.14);
+  --code-failed-edge: #cb2431;
+}
+
+algo-player .ap-edit,
+algo-player .ap-editor button {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+algo-player .ap-edit { margin-left: auto; }
+algo-player .ap-edit:hover,
+algo-player .ap-editor button:hover:not(:disabled) { background: var(--panel-hover); border-color: var(--accent); }
+algo-player .ap-edit[aria-pressed='true'],
+algo-player .ap-editor .ap-edit-run { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+algo-player .ap-editor .ap-edit-run:hover:not(:disabled) { background: var(--accent); filter: brightness(1.12); }
+algo-player .ap-editor button:disabled { opacity: 0.5; cursor: default; }
+algo-player .ap-editor .ap-edit-run:disabled { cursor: progress; }
+/* Fading is for reading the site's own source; the editor shows the reader's. */
+algo-player.ap-editing .ap-dim { display: none; }
+
+algo-player .ap-editor { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
+algo-player .ap-editor[hidden] { display: none; }
+algo-player .ap-edit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+algo-player .ap-edit-status { flex: 1 1 14rem; min-width: 0; font-size: 0.8rem; color: var(--muted); }
+algo-player .ap-edit-status.ap-failed { color: var(--code-failed-edge); }
+algo-player .ap-edit-code { flex: 1; min-height: 0; }
+algo-player .ap-edit-output {
+  margin: 0;
+  max-height: 28%;
+  overflow: auto;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+algo-player .ap-tries { max-height: 45%; overflow: auto; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+algo-player .ap-tries > summary { padding: 8px 12px; cursor: pointer; font-weight: 650; }
+algo-player .ap-tries ol { margin: 0; padding: 0 12px 10px 32px; display: grid; gap: 12px; }
+algo-player .ap-tries p { margin: 4px 0 6px; color: var(--muted); line-height: 1.45; }
+algo-player .ap-tries code { font-family: var(--font-code); font-size: 0.92em; padding: 0.05em 0.3em; border-radius: 4px; background: var(--chip); color: var(--text); }
+algo-player .ap-try-watch { margin-top: 6px; }
+algo-player .ap-try-watch > summary { cursor: pointer; color: var(--accent); }
 
 /* -- lecture mode (full screen) and small screens ----------------------------------- */
 
@@ -758,3 +843,52 @@ algo-player .ap-item-name.ap-wrap {
   line-height: 1.05;
 }
 algo-player .ap-reference { color: var(--stage-muted); font-style: italic; }
+
+/* -- saving a video of the run ------------------------------------------------------ */
+
+algo-player .ap-film {
+  width: min(560px, calc(100vw - 32px));
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+algo-player .ap-film::backdrop { background: rgba(4, 8, 20, 0.72); }
+algo-player .ap-film h2 { margin: 0 0 6px; font-size: 1.15rem; }
+algo-player .ap-film-about { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+algo-player .ap-film-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+algo-player .ap-film-fields label { display: grid; gap: 4px; font-size: 0.78rem; color: var(--muted); }
+algo-player .ap-film-fields input,
+algo-player .ap-film-fields select {
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+algo-player .ap-film-fields :disabled { opacity: 0.5; }
+algo-player .ap-film-estimate { margin: 14px 0 10px; min-height: 2.6em; font-size: 0.86rem; color: var(--muted); }
+algo-player .ap-film-estimate.ap-failed { color: var(--code-failed-edge); }
+algo-player .ap-film-preview { display: block; width: 100%; height: auto; margin: 0 0 10px; border-radius: 10px; border: 1px solid var(--border); }
+algo-player .ap-film-preview[hidden], algo-player .ap-film-progress[hidden] { display: none; }
+algo-player .ap-film-progress { width: 100%; height: 8px; margin: 0 0 12px; accent-color: var(--accent); }
+algo-player .ap-film-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+algo-player .ap-film-buttons button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+algo-player .ap-film-buttons button:hover:not(:disabled) { border-color: var(--accent); }
+algo-player .ap-film-buttons .ap-film-make { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+algo-player .ap-film-buttons .ap-film-make[hidden] { display: none; }
+algo-player .ap-film-buttons button:disabled { opacity: 0.5; cursor: default; }

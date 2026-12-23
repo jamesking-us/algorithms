@@ -1,0 +1,364 @@
+---
+// A lecture: stops in teaching order, each a topic at a chosen input, step and language, with a
+// note. The lecture is kept in the reader's browser and shared as a link that holds all of it.
+import Base from '../../layouts/Base.astro';
+import { base, courses, topics } from '../../lib/catalog';
+
+const ready = new Map(topics().map((topic) => [topic.id, topic.title]));
+const data = {
+  topics: Object.fromEntries(ready),
+  courses: courses().map((course) => ({
+    id: course.id,
+    title: course.title,
+    units: course.units.map((unit) => ({ title: unit.title, topics: unit.topics.filter(([id]) => ready.has(id)) })),
+  })),
+};
+---
+
+<Base
+  title="Lecture · Visual Algorithms"
+  description="Put topics in the order you teach them, each opened at the input, step and language you want, with your notes. Share the lecture as a link; present it in full screen."
+>
+  <section class="compare-head">
+    <h1>Lecture</h1>
+    <p>
+      A lecture is a list of stops. Each stop opens a topic at the input, step and language you chose, with a note
+      for you. Add stops from any topic page with <strong>Add this step to my lecture</strong>, or by name below.
+      Your lecture is kept in this browser; <strong>Copy the link</strong> gives an address that holds the whole
+      lecture, for your slides, your students or another computer. In full screen, <kbd>PageDown</kbd> and{' '}
+      <kbd>PageUp</kbd> (the buttons on a presenter remote) or <kbd>N</kbd> and <kbd>P</kbd> move between stops.
+    </p>
+  </section>
+
+  <div class="lecture" data-base={base()}>
+    <aside class="lecture-side">
+      <input class="lecture-title" type="text" maxlength="120" placeholder="Name this lecture" aria-label="The lecture's name" />
+      <p class="lecture-shared" hidden>
+        <span></span>
+        <button type="button" class="lecture-keep">Make it my lecture</button>
+      </p>
+      <ol class="lecture-stops"></ol>
+      <form class="lecture-add">
+        <input type="text" list="lecture-topics" placeholder="Add a topic by name" aria-label="Add a topic by name" />
+        <datalist id="lecture-topics">{[...ready.values()].sort().map((title) => <option value={title} />)}</datalist>
+        <button type="submit">Add</button>
+      </form>
+      <div class="lecture-actions">
+        <button type="button" class="lecture-present">Present in full screen</button>
+        <button type="button" class="lecture-copy">Copy the link</button>
+        <button type="button" class="lecture-clear">Start a new lecture</button>
+      </div>
+      <p class="lecture-status" role="status"></p>
+    </aside>
+
+    <section class="lecture-show">
+      <div class="lecture-bar">
+        <button type="button" class="lecture-previous" aria-label="Previous stop" title="Previous stop (PageUp or P)">‹ Previous</button>
+        <span class="lecture-where"></span>
+        <strong class="lecture-name"></strong>
+        <button type="button" class="lecture-next" aria-label="Next stop" title="Next stop (PageDown or N)">Next ›</button>
+      </div>
+      <iframe class="lecture-frame" title="The animation for this stop" allow="fullscreen" hidden></iframe>
+      <p class="lecture-note" hidden></p>
+      <div class="lecture-empty">
+        <p>
+          There are no stops yet. Open a topic from the <a href={base()}>catalog</a>, move to the step you want to
+          show, and press <strong>Add this step to my lecture</strong>. Or start from a course: every course on the
+          <a href={`${base()}courses/`}>courses page</a> has a <strong>Present this course</strong> link.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="lecture-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+
+  <script>
+    import { LECTURE_KEY, MOST_STOPS, cleanLecture, decodeLecture, encodeLecture, moved, stopAddress, type Lecture, type Stop } from '../../lib/lecture';
+
+    interface Course { id: string; title: string; units: { title: string; topics: [string, string][] }[] }
+    const data: { topics: Record<string, string>; courses: Course[] } = JSON.parse(document.getElementById('lecture-data')!.textContent!);
+    const LANGUAGES: Record<string, string> = { python: 'Python', cpp: 'C++', csharp: 'C#', java: 'Java', typescript: 'TypeScript', go: 'Go', rust: 'Rust', c: 'C' };
+
+    const root = document.querySelector<HTMLElement>('.lecture')!;
+    const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const base = new URL(root.dataset.base!, location.href).pathname;
+    const el = {
+      title: q<HTMLInputElement>('.lecture-title'), shared: q('.lecture-shared'), list: q('.lecture-stops'),
+      add: q<HTMLFormElement>('.lecture-add'), status: q('.lecture-status'), show: q('.lecture-show'),
+      frame: q<HTMLIFrameElement>('.lecture-frame'), note: q('.lecture-note'), empty: q('.lecture-empty'),
+      where: q('.lecture-where'), name: q('.lecture-name'), previous: q<HTMLButtonElement>('.lecture-previous'),
+      next: q<HTMLButtonElement>('.lecture-next'), present: q<HTMLButtonElement>('.lecture-present'),
+      copy: q<HTMLButtonElement>('.lecture-copy'), clear: q<HTMLButtonElement>('.lecture-clear'),
+    };
+
+    /** The reader's own lecture, as their browser keeps it. */
+    function stored(): Lecture {
+      try {
+        return cleanLecture(JSON.parse(localStorage.getItem(LECTURE_KEY) ?? 'null')) ?? { title: '', stops: [] };
+      } catch {
+        return { title: '', stops: [] };
+      }
+    }
+
+    function fromCourse(id: string, unit: string | null): Lecture | null {
+      const course = data.courses.find((c) => c.id === id);
+      if (!course) return null;
+      const only = unit !== null && /^\d+$/.test(unit) ? course.units[Number(unit) - 1] : undefined;
+      const units = only ? [only] : course.units;
+      return cleanLecture({
+        title: only ? `${course.title}: ${only.title}` : course.title,
+        stops: units.flatMap((u) => u.topics.map(([topic, note]) => ({ topic, note }))),
+      });
+    }
+
+    // Where the lecture on the page came from decides who may change it and what the address says.
+    let lecture: Lecture = { title: '', stops: [] };
+    let source: 'mine' | 'link' | 'course' = 'mine';
+    let courseHash = '';
+    let at = 0;
+    /** The address the player was last pointed at. */
+    let showing = '';
+
+    function read(): void {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const mine = stored();
+      const linked = params.has('l') ? decodeLecture(params.get('l')!) : null;
+      const course = params.has('course') ? fromCourse(params.get('course')!, params.get('unit')) : null;
+      if (course) {
+        [lecture, source] = [course, 'course'];
+        courseHash = `course=${params.get('course')}${params.has('unit') ? `&unit=${params.get('unit')}` : ''}`;
+      } else if (linked && encodeLecture(linked) !== encodeLecture(mine)) {
+        [lecture, source] = [linked, 'link'];
+      } else {
+        [lecture, source] = [mine, 'mine'];
+      }
+      const wanted = Number(params.get('at') ?? '1');
+      at = Number.isInteger(wanted) ? Math.max(0, Math.min(lecture.stops.length - 1, wanted - 1)) : 0;
+    }
+
+    function address(): string {
+      if (lecture.stops.length === 0) return location.pathname;
+      const body = source === 'course' ? courseHash : `l=${encodeLecture(lecture)}`;
+      return `${location.pathname}#${body}${at > 0 ? `&at=${at + 1}` : ''}`;
+    }
+
+    /** Keep the reader's lecture in their browser, and the address bar a link to what is on the page. */
+    function keep(): void {
+      if (source === 'mine') {
+        try {
+          localStorage.setItem(LECTURE_KEY, JSON.stringify(lecture));
+        } catch { /* nothing is kept; the link still holds the lecture */ }
+      }
+      history.replaceState(null, '', address());
+    }
+
+    const say = (message: string) => { el.status.textContent = message; };
+    const titleOf = (stop: Stop) => data.topics[stop.topic] ?? stop.topic;
+    const detail = (stop: Stop) =>
+      [stop.input && `input ${stop.input}`, `step ${stop.step ?? 0}`, stop.lang && LANGUAGES[stop.lang]].filter(Boolean).join(' · ');
+
+    function button(text: string, label: string, act: () => void, disabled = false): HTMLButtonElement {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      b.title = label;
+      b.setAttribute('aria-label', label);
+      b.disabled = disabled;
+      b.addEventListener('click', act);
+      return b;
+    }
+
+    function renderList(): void {
+      const editable = source === 'mine';
+      el.title.value = lecture.title;
+      el.title.readOnly = !editable;
+      el.add.hidden = !editable;
+      el.clear.hidden = !editable || lecture.stops.length === 0;
+      el.copy.disabled = lecture.stops.length === 0;
+      el.present.disabled = lecture.stops.length === 0;
+      el.shared.hidden = editable;
+      if (!editable) {
+        el.shared.querySelector('span')!.textContent =
+          source === 'course' ? 'This lecture is a course from the site.' : 'This lecture came from a link.';
+      }
+      el.list.replaceChildren(...lecture.stops.map((stop, k) => {
+        const item = document.createElement('li');
+        item.classList.toggle('current', k === at);
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'lecture-open';
+        const name = document.createElement('strong');
+        name.textContent = titleOf(stop);
+        const small = document.createElement('small');
+        small.textContent = data.topics[stop.topic] ? detail(stop) : 'This topic is not on the site.';
+        open.append(name, small);
+        open.addEventListener('click', () => go(k));
+        item.append(open);
+        if (editable) {
+          const tools = document.createElement('span');
+          tools.className = 'lecture-tools';
+          tools.append(
+            button('↑', 'Move this stop earlier', () => change(moved(lecture.stops, k, k - 1), at === k ? k - 1 : at === k - 1 ? k : at), k === 0),
+            button('↓', 'Move this stop later', () => change(moved(lecture.stops, k, k + 1), at === k ? k + 1 : at === k + 1 ? k : at), k === lecture.stops.length - 1),
+            button('✕', 'Remove this stop', () => change(lecture.stops.filter((_, other) => other !== k), at > k ? at - 1 : at)),
+          );
+          const note = document.createElement('textarea');
+          note.rows = 2;
+          note.maxLength = 600;
+          note.placeholder = 'A note for this stop';
+          note.setAttribute('aria-label', `Note for stop ${k + 1}`);
+          note.value = stop.note ?? '';
+          note.addEventListener('input', () => {
+            const text = note.value.trim();
+            if (text) stop.note = text;
+            else delete stop.note;
+            keep();
+            if (k === at) renderStop(false);
+          });
+          item.append(tools, note);
+          if (k === at) {
+            item.append(button('Set this stop to the step on screen', 'Use the input, step and language the player shows now', capture));
+          }
+        } else if (stop.note) {
+          const note = document.createElement('p');
+          note.textContent = stop.note;
+          item.append(note);
+        }
+        return item;
+      }));
+    }
+
+    /** Show the stop the lecture is at. With `load`, point the player at it. */
+    function renderStop(load: boolean): void {
+      const stop = lecture.stops[at];
+      const known = !!stop && !!data.topics[stop.topic];
+      el.empty.hidden = !!stop;
+      el.frame.hidden = !known;
+      el.previous.disabled = at <= 0;
+      el.next.disabled = at >= lecture.stops.length - 1;
+      el.where.textContent = stop ? `Stop ${at + 1} of ${lecture.stops.length}` : '';
+      el.name.textContent = stop ? titleOf(stop) : '';
+      el.note.hidden = !stop?.note;
+      el.note.textContent = stop?.note ?? '';
+      if (load && known) {
+        const next = new URL(stopAddress(base, stop), location.href).href;
+        if (next !== showing) {
+          // Replacing the player's address leaves the browser's Back button to the pages around the lecture.
+          if (showing && el.frame.contentWindow) el.frame.contentWindow.location.replace(next);
+          else el.frame.src = next;
+          showing = next;
+        }
+      }
+    }
+
+    function go(k: number): void {
+      if (k < 0 || k >= lecture.stops.length) return;
+      at = k;
+      keep();
+      renderList();
+      renderStop(true);
+      el.list.querySelector('.current')?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function change(stops: Stop[], next: number): void {
+      lecture.stops = stops;
+      at = Math.max(0, Math.min(stops.length - 1, next));
+      keep();
+      renderList();
+      renderStop(true);
+    }
+
+    /** Take the input, step and language the embedded player shows now as this stop's. */
+    function capture(): void {
+      const stop = lecture.stops[at];
+      const shown = el.frame.contentWindow?.location.hash;
+      if (!stop || !shown) return;
+      const params = new URLSearchParams(shown.slice(1));
+      const next = cleanLecture({
+        title: '',
+        stops: [{ topic: stop.topic, input: params.get('input'), step: Number(params.get('step') ?? '0'), lang: params.get('lang'), note: stop.note }],
+      })?.stops[0];
+      if (!next) return;
+      lecture.stops[at] = next;
+      showing = new URL(stopAddress(base, next), location.href).href;
+      keep();
+      renderList();
+      say(`Stop ${at + 1} now opens at ${detail(next)}.`);
+    }
+
+    el.title.addEventListener('input', () => {
+      if (source !== 'mine') return;
+      lecture.title = el.title.value.slice(0, 120);
+      keep();
+    });
+    el.add.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const field = el.add.querySelector('input')!;
+      const wanted = field.value.trim().toLowerCase();
+      if (!wanted) return;
+      const entries = Object.entries(data.topics);
+      const found = entries.find(([, title]) => title.toLowerCase() === wanted) ?? entries.find(([, title]) => title.toLowerCase().includes(wanted));
+      if (!found) {
+        say('No topic has that name.');
+        return;
+      }
+      if (lecture.stops.length >= MOST_STOPS) {
+        say(`A lecture holds at most ${MOST_STOPS} stops.`);
+        return;
+      }
+      field.value = '';
+      say(`Added ${found[1]}.`);
+      change([...lecture.stops, { topic: found[0] }], lecture.stops.length);
+    });
+    q('.lecture-keep').addEventListener('click', () => {
+      const mine = stored();
+      if (mine.stops.length > 0 && !window.confirm(`This replaces the lecture you have now${mine.title ? ` (${mine.title})` : ''}, with its ${mine.stops.length} stops.`)) return;
+      source = 'mine';
+      keep();
+      renderList();
+      say('This is now your lecture: you can change it, and topic pages add to it.');
+    });
+    el.clear.addEventListener('click', () => {
+      if (!window.confirm('Remove every stop and start again? Copy the link first if you want to keep this lecture.')) return;
+      lecture = { title: '', stops: [] };
+      change([], 0);
+      say('Started a new lecture.');
+    });
+    el.copy.addEventListener('click', () => {
+      const link = new URL(address(), location.href).href;
+      const done = () => say('Copied. The link holds the whole lecture: anyone who opens it gets these stops and notes.');
+      const byHand = () => window.prompt('Copy this link:', link);
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, byHand);
+      else byHand();
+    });
+    el.present.addEventListener('click', () => void el.show.requestFullscreen?.());
+    el.previous.addEventListener('click', () => go(at - 1));
+    el.next.addEventListener('click', () => go(at + 1));
+
+    /** PageDown and PageUp are what a presenter remote sends. */
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if ((event.target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable]')) return;
+      if (event.key === 'PageDown' || event.key === 'n' || event.key === 'N') go(at + 1);
+      else if (event.key === 'PageUp' || event.key === 'p' || event.key === 'P') go(at - 1);
+      else return;
+      event.preventDefault();
+    };
+    document.addEventListener('keydown', onKey);
+    // Keys pressed while the player has the focus are pressed in its document, not this one.
+    el.frame.addEventListener('load', () => {
+      try {
+        el.frame.contentDocument?.addEventListener('keydown', onKey);
+      } catch { /* another origin: only this page's keys work */ }
+    });
+    window.addEventListener('hashchange', () => {
+      read();
+      renderList();
+      renderStop(true);
+    });
+
+    read();
+    renderList();
+    renderStop(true);
+  </script>
+</Base>

@@ -52,13 +52,21 @@ const jsonLd = {
     </ul>
   </div>
 
-  <Player topic={topic} />
+  <Player topic={topic} editable />
+
+  <div class="teach-bar" data-topic={topic.id}>
+    <button type="button" class="teach-add" title="Add this topic, at the input, step and language on screen, to the lecture you are putting together">Add this step to my lecture</button>
+    <a class="teach-open" href={`${base()}lecture/`}>Open my lecture</a>
+    <a class="teach-print" href={`${base()}handout/#topic=${topic.id}`}>Print a handout</a>
+    <span role="status"></span>
+  </div>
 
   <p class="keys">
     <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> ten steps ·
     <kbd>Home</kbd> <kbd>End</kbd> · <kbd>1</kbd>–<kbd>{langs.length}</kbd> language · <kbd>T</kbd> projector theme · <kbd>F</kbd> lecture mode ·
     <kbd>Q</kbd> predict the next step · <kbd>D</kbd> describe the picture to a screen reader ·
-    <kbd>S</kbd> save the step as an image.
+    <kbd>S</kbd> save the step as an image · <kbd>V</kbd> save a video of the run.
+    {topic.sources.python && <Fragment><strong>Edit and run</strong> on the Python tab lets you change the code and watch your version; your changes stay in this browser.</Fragment>}
     The code panel widens to show its longest line when the screen has room. Drag the bar between the animation and the code to choose for yourself; double-click it to go back to fitting.
     The address bar always links to the exact step on screen.
   </p>
@@ -95,16 +103,66 @@ const jsonLd = {
 
   <script>
     import type { AlgoPlayer } from '../../../../player/src/player';
+    import { pythonLoaded, runPython } from '../../../../player/src/python';
+    import { LECTURE_KEY, MOST_STOPS, cleanLecture, type Lecture } from '../../lib/lecture';
 
     const panel = document.querySelector<HTMLDetailsElement>('details.try');
     const player = document.querySelector<AlgoPlayer>('algo-player');
+
+    // "Add this step to my lecture": the lecture is kept in this browser, and the lecture page shares it.
+    const teach = document.querySelector<HTMLElement>('.teach-bar');
+    if (teach && player) {
+      const open = teach.querySelector<HTMLAnchorElement>('.teach-open')!;
+      const told = teach.querySelector<HTMLElement>('[role=status]')!;
+      const mine = (): Lecture => {
+        try {
+          return cleanLecture(JSON.parse(localStorage.getItem(LECTURE_KEY) ?? 'null')) ?? { title: '', stops: [] };
+        } catch {
+          return { title: '', stops: [] };
+        }
+      };
+      const count = () => {
+        const stops = mine().stops.length;
+        open.textContent = stops === 0 ? 'Open my lecture' : `Open my lecture (${stops} ${stops === 1 ? 'stop' : 'stops'})`;
+      };
+      count();
+      // The handout starts from the input and language on screen.
+      const print = teach.querySelector<HTMLAnchorElement>('.teach-print')!;
+      const aim = () => {
+        const { input, lang } = player.progress;
+        const params = new URLSearchParams({ topic: teach.dataset.topic! });
+        if (input && input !== 'custom') params.set('input', input);
+        params.set('lang', lang);
+        print.hash = params.toString();
+      };
+      print.addEventListener('pointerdown', aim);
+      print.addEventListener('focus', aim);
+      teach.querySelector('.teach-add')!.addEventListener('click', () => {
+        const { input, step, lang } = player.progress;
+        if (input === 'custom') {
+          told.textContent = 'A run of your own input or code has no address to return to. Choose one of the listed inputs first.';
+          return;
+        }
+        const lecture = mine();
+        if (lecture.stops.length >= MOST_STOPS) {
+          told.textContent = `A lecture holds at most ${MOST_STOPS} stops.`;
+          return;
+        }
+        lecture.stops.push({ topic: teach.dataset.topic!, input, step, lang });
+        try {
+          localStorage.setItem(LECTURE_KEY, JSON.stringify(cleanLecture(lecture)));
+          told.textContent = `Added as stop ${lecture.stops.length}, at step ${step}. Add a note for it on the lecture page.`;
+        } catch {
+          told.textContent = 'This browser would not keep the lecture.';
+        }
+        count();
+      });
+    }
     if (panel && player) {
       const text = panel.querySelector<HTMLTextAreaElement>('.try-data')!;
       const status = panel.querySelector<HTMLElement>('.try-status')!;
       const run = panel.querySelector<HTMLButtonElement>('.try-run')!;
       const base = new URL(panel.dataset.base!, location.href).href;
-      let worker: Worker | null = null;
-      let timer = 0;
 
       /** One line for each top-level field, which keeps a long list on one line and the whole input easy to edit. */
       const pretty = (value: unknown): string =>
@@ -115,7 +173,6 @@ const jsonLd = {
         if (player.data !== undefined) text.value = pretty(player.data);
       };
       const finish = (message: string, failed = false) => {
-        window.clearTimeout(timer);
         run.disabled = false;
         status.textContent = message;
         status.classList.toggle('failed', failed);
@@ -133,34 +190,25 @@ const jsonLd = {
         }
         run.disabled = true;
         status.classList.remove('failed');
-        status.textContent = worker ? 'Running…' : 'Loading Python, then running…';
-        worker ??= new Worker(`${base}py-worker.js`, { type: 'module' });
-        worker.onmessage = (event: MessageEvent<{ bundle?: any; error?: string }>) => {
-          if (event.data.bundle) {
-            const steps = event.data.bundle.events.length;
-            if (steps === 0) {
-              finish('The run recorded no steps for that input.', true);
-              return;
-            }
-            try {
-              player.showCustom(event.data.bundle);
-              finish(`Recorded ${steps} steps. Press play.`);
-              player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            } catch (error) {
-              finish(`The recording could not be shown: ${(error as Error).message}`, true);
-            }
-          } else {
-            finish(event.data.error ?? 'The run failed.', true);
+        status.textContent = pythonLoaded() ? 'Running…' : 'Loading Python, then running…';
+        void runPython(base, { topic: panel.dataset.topic!, data }).then((result) => {
+          if (!result.bundle) {
+            finish(result.error ?? 'The run failed.', true);
+            return;
           }
-        };
-        worker.onerror = () => finish('Python could not be started in this browser.', true);
-        // A run that never ends is stopped by discarding the worker; the next run starts a new one.
-        timer = window.setTimeout(() => {
-          worker?.terminate();
-          worker = null;
-          finish('Stopped after 30 seconds: that input makes the run too long, or it never ends.', true);
-        }, 30000);
-        worker.postMessage({ base, topic: panel.dataset.topic, data });
+          const steps = result.bundle.events.length;
+          if (steps === 0) {
+            finish('The run recorded no steps for that input.', true);
+            return;
+          }
+          try {
+            player.showCustom(result.bundle);
+            finish(`Recorded ${steps} steps. Press play.`);
+            player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch (error) {
+            finish(`The recording could not be shown: ${(error as Error).message}`, true);
+          }
+        });
       });
     }
   </script>

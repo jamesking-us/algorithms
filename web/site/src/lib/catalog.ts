@@ -109,6 +109,27 @@ export function keywords(): Record<string, string> {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : {};
 }
 
+/** A change to a topic's Python worth making in the editor, and what it shows. */
+export interface Experiment {
+  title: string;
+  find: string;
+  replace: string;
+  change: string;
+  watch: string;
+  raises?: boolean;
+}
+
+let tries: Record<string, Experiment[]> | null = null;
+
+/** The experiments suggested for a topic's Python source, if any. */
+export function experiments(id: string): Experiment[] {
+  if (!tries) {
+    const path = join(CATALOG, 'experiments.json');
+    tries = existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')).experiments : {};
+  }
+  return tries![id] ?? [];
+}
+
 /** The languages a topic is implemented in, in tab order. */
 export function languages(topic: Topic): Lang[] {
   return LANGS.filter((lang) => source(topic, lang) !== null);

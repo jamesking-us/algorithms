@@ -241,8 +241,9 @@ h2.section { margin: 0 0 14px; font-size: 0.78rem; font-weight: 650; letter-spac
 .concepts li .soon { color: var(--muted); font-weight: 500; }
 .concepts li .soon::after { content: ' · in preparation'; font-weight: 400; }
 
-.shows { margin: 14px 0 0; font-size: 0.86rem; color: var(--muted); }
-.shows a { margin-left: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); font-weight: 600; white-space: nowrap; line-height: 2.1; }
+/* The links follow one another with no space between them in the page, so they are laid out as a row that wraps. */
+.shows { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 14px 0 0; font-size: 0.86rem; color: var(--muted); }
+.shows a { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); font-weight: 600; white-space: nowrap; line-height: 1.7; }
 .shows a:hover { border-color: var(--accent); }
 
 /* -- try your own input ------------------------------------------------------------ */
@@ -478,3 +479,134 @@ algo-player .ap-code-head .ap-tabs { flex-wrap: wrap; }
 algo-player .ap-code-head .ap-tabs button { padding: 0 8px; }
 /* Go is indented with tabs. */
 algo-player .ap-source pre { tab-size: 4; }
+
+/* -- lectures ------------------------------------------------------------------------ */
+
+.teach-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 0; font-size: 0.88rem; }
+.teach-bar button, .lecture button {
+  padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  font: inherit; font-size: 0.86rem; cursor: pointer;
+}
+.teach-bar button:hover, .lecture button:hover:not(:disabled) { background: var(--panel-hover); border-color: var(--accent); }
+.lecture button:disabled { opacity: 0.45; cursor: default; }
+.teach-bar [role='status'] { color: var(--muted); }
+
+.lecture { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 18px; align-items: start; margin: 8px 0 48px; }
+.lecture-side { display: grid; gap: 12px; padding: 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+.lecture-title, .lecture-add input, .lecture-stops textarea {
+  width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit;
+}
+.lecture-title { font-size: 1.05rem; font-weight: 650; }
+.lecture-title:read-only { border-color: transparent; background: transparent; padding-left: 0; }
+.lecture-shared { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+.lecture-stops { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 62vh; overflow: auto; counter-reset: stop; }
+.lecture-stops:empty { display: none; }
+.lecture-stops li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--border); border-left: 3px solid transparent; counter-increment: stop;
+}
+.lecture-stops li.current { border-left-color: var(--accent); background: var(--line-highlight); }
+.lecture .lecture-open { display: grid; gap: 2px; padding: 0; border: 0; background: none; text-align: left; min-width: 0; }
+.lecture .lecture-open:hover:not(:disabled) { background: none; }
+.lecture-open strong::before { content: counter(stop) '. '; color: var(--muted); font-weight: 500; }
+.lecture-open small { color: var(--muted); font-size: 0.76rem; }
+.lecture-tools { display: flex; gap: 4px; align-items: start; }
+.lecture .lecture-tools button { padding: 3px 8px; font-size: 0.8rem; }
+.lecture-stops textarea, .lecture-stops li > p, .lecture-stops li > button:not(.lecture-open) { grid-column: 1 / -1; }
+.lecture-stops textarea { font-size: 0.84rem; resize: vertical; }
+.lecture-stops li > p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+.lecture-add { display: flex; gap: 8px; }
+.lecture-add[hidden] { display: none; }
+.lecture-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lecture .lecture-present { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.lecture .lecture-present:hover:not(:disabled) { background: var(--accent); filter: brightness(1.12); }
+.lecture-status { margin: 0; min-height: 1.2em; font-size: 0.84rem; color: var(--muted); }
+
+.lecture-show { display: flex; flex-direction: column; gap: 10px; min-width: 0; background: var(--bg); }
+.lecture-bar { display: flex; align-items: center; gap: 12px; }
+.lecture-where { color: var(--muted); font-size: 0.86rem; white-space: nowrap; }
+.lecture-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05rem; }
+.lecture-frame { width: 100%; height: max(560px, calc(100vh - 150px)); border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
+.lecture-frame[hidden], .lecture-note[hidden], .lecture-empty[hidden] { display: none; }
+.lecture-note { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); white-space: pre-wrap; }
+.lecture-empty { padding: 28px; border-radius: 14px; border: 1px dashed var(--border); color: var(--muted); }
+.lecture-empty p { margin: 0; max-width: 640px; }
+.lecture-show:fullscreen { padding: 12px 16px; }
+.lecture-show:fullscreen .lecture-frame { flex: 1; height: auto; min-height: 0; }
+.lecture-show:fullscreen .lecture-note { font-size: 1.1rem; }
+.course-present { font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
+.course > h2 .course-present { margin-left: 12px; }
+.unit h3 .course-present { float: right; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .lecture { grid-template-columns: 1fr; }
+  .lecture-stops { max-height: 40vh; }
+}
+
+/* -- handouts ------------------------------------------------------------------------ */
+
+.handout-tools { margin: 0 0 22px; }
+.handout-tools h1 { margin: 0 0 6px; }
+.handout-tools p { max-width: 820px; color: var(--muted); }
+.handout-form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin: 14px 0 8px; }
+.handout-form label { display: grid; gap: 4px; font-size: 0.8rem; color: var(--muted); }
+.handout-form .handout-check { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+.handout-form input[type='text'], .handout-form select {
+  padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; min-width: 12rem; max-width: 22rem;
+}
+.handout-print {
+  padding: 9px 16px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  font: inherit; font-weight: 650; cursor: pointer;
+}
+.handout-print:disabled { opacity: 0.5; cursor: progress; }
+.handout-status { min-height: 1.3em; margin: 0; font-size: 0.88rem; color: var(--muted); }
+.handout-status.failed { color: #c0392b; }
+
+/* The sheet: on screen it looks like the paper it will be printed on. */
+.handout { max-width: 210mm; margin: 0 auto 60px; padding: 14mm; border-radius: 6px; background: #fff; color: #1a1d24; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25); }
+.handout[hidden] { display: none; }
+.handout-brand { margin: 0 0 6px; font-size: 0.74rem; letter-spacing: 0.04em; color: #5b6475; }
+.handout h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -0.01em; color: #111; }
+.handout-summary { margin: 0 0 10px; color: #3a4150; }
+.handout .complexity { margin: 0 0 12px; padding: 0; }
+.handout h2 { margin: 16px 0 6px; font-size: 1.02rem; color: #111; }
+.handout .lesson { margin: 0; padding: 0; max-width: none; font-size: 0.9rem; }
+.handout .lesson p, .handout .lesson li { color: #1a1d24; }
+.handout-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 0.76rem; color: #3a4252; }
+.handout-key span { display: inline-flex; align-items: center; gap: 6px; }
+.handout-key span::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--c); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.handout-frames { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.handout-frames li { break-inside: avoid; }
+.handout-frames figure { margin: 0; }
+.handout-frames img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border: 1px solid #d5d9e2; border-radius: 4px; background: #fff; }
+.handout-frames figcaption { padding-top: 4px; font-size: 0.72rem; line-height: 1.35; color: #1a1d24; }
+.handout-frames figcaption span { font-weight: 650; color: #5b6475; }
+.handout-frames figcaption p { margin: 1px 0 0; }
+.handout-step { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.72rem; color: #5b6475; }
+.handout-step input { width: 5.2em; padding: 2px 6px; border: 1px solid #c5cad6; border-radius: 6px; font: inherit; background: #fff; color: #111; }
+.handout-source[hidden] { display: none; }
+.handout-listing pre {
+  margin: 0; padding: 8px 0; border: 1px solid #d5d9e2; border-radius: 4px; background: #fff !important; overflow: visible;
+  font-family: var(--font-code); font-variant-ligatures: none; font-size: 0.7rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; counter-reset: line;
+}
+.handout-listing .line { display: inline-block; width: 100%; padding: 0 8px 0 3.6em; text-indent: -3.6em; }
+.handout-listing .line > * { text-indent: 0; }
+.handout-listing .line::before {
+  counter-increment: line; content: counter(line); display: inline-block; width: 2.6em; margin-right: 1em; text-align: right; text-indent: 0; color: #8a93a5; user-select: none;
+}
+.handout-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid #d5d9e2; font-size: 0.68rem; color: #5b6475; }
+/* The player that draws the frames: out of sight, but laid out at the size the frames are drawn at. */
+/* A small stage, drawn at several pixels for each of its own: on paper a frame is 6 cm wide, and
+   text sized for a large stage would be too small to read there. */
+.handout-stage { position: absolute; left: -200vw; top: 0; width: 460px; height: 345px; overflow: hidden; }
+.handout-stage algo-player .ap-stage { height: 345px; min-height: 0; max-height: none; }
+
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; }
+  .site-header, .site-footer, .site-legal, .handout-tools, .handout-step, .handout-stage { display: none !important; }
+  main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .handout { max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  .handout h2 { break-after: avoid; }
+  .handout-source { break-before: auto; }
+}

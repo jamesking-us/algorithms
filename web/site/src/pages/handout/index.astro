@@ -1,0 +1,251 @@
+---
+// A handout for one topic, made to be printed or saved as a PDF: the idea, the costs, six frames of
+// the animation and the code in one language. The page builds it in the browser from the topic's
+// own page, so a handout always says what the site says.
+import Base from '../../layouts/Base.astro';
+import { base, topics } from '../../lib/catalog';
+
+const titles = Object.fromEntries(topics().map((topic) => [topic.id, topic.title]));
+---
+
+<Base
+  title="Handout · Visual Algorithms"
+  description="A printable handout for any topic: the idea, the complexity, six frames of the animation and the code in the language you choose."
+>
+  <div class="handout-tools" data-base={base()}>
+    <h1>Handout</h1>
+    <p>
+      A page to print or save as a PDF: the idea, the costs, six frames of the animation and the code. Choose the
+      input and the language; change a frame's step with the number under it. Open this page from a topic with
+      <strong>Print a handout</strong>, or choose a topic here.
+    </p>
+    <form class="handout-form">
+      <label>Topic
+        <input class="handout-topic" type="text" list="handout-topics" placeholder="Choose a topic by name" />
+        <datalist id="handout-topics">{Object.values(titles).sort().map((title) => <option value={title} />)}</datalist>
+      </label>
+      <label>Input <select class="handout-input"></select></label>
+      <label>Language <select class="handout-lang"></select></label>
+      <label class="handout-check"><input class="handout-code" type="checkbox" checked /> Include the code</label>
+      <button type="button" class="handout-print" disabled>Print or save as PDF</button>
+    </form>
+    <p class="handout-status" role="status"></p>
+  </div>
+
+  <article class="handout" hidden>
+    <header>
+      <p class="handout-brand">Visual Algorithms · <span class="handout-link"></span></p>
+      <h1 class="handout-title"></h1>
+      <p class="handout-summary"></p>
+      <ul class="complexity handout-costs"></ul>
+    </header>
+    <section class="handout-idea lesson"></section>
+    <section>
+      <h2 class="handout-run"></h2>
+      <p class="handout-key" hidden></p>
+      <ol class="handout-frames"></ol>
+    </section>
+    <section class="handout-source">
+      <h2></h2>
+      <div class="handout-listing"></div>
+    </section>
+    <footer class="handout-foot">© 2027 James King · visualalgorithms.org · Lessons and text under CC BY-NC 4.0, code under the MIT License.</footer>
+  </article>
+
+  <div class="handout-stage" aria-hidden="true"></div>
+
+  <script type="application/json" id="handout-data" set:html={JSON.stringify(titles).replace(/</g, '\\u003c')} />
+
+  <script>
+    import '../../../../player/src/player';
+    import type { AlgoPlayer } from '../../../../player/src/player';
+
+    const FRAMES = 6;
+    const LANGUAGES: Record<string, string> = { python: 'Python', cpp: 'C++', csharp: 'C#', java: 'Java', typescript: 'TypeScript', go: 'Go', rust: 'Rust', c: 'C' };
+    const titles: Record<string, string> = JSON.parse(document.getElementById('handout-data')!.textContent!);
+
+    const tools = document.querySelector<HTMLElement>('.handout-tools')!;
+    const base = new URL(tools.dataset.base!, location.href);
+    const page = document.querySelector<HTMLElement>('.handout')!;
+    const stage = document.querySelector<HTMLElement>('.handout-stage')!;
+    const q = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+    const el = {
+      topic: q<HTMLInputElement>('.handout-topic'), input: q<HTMLSelectElement>('.handout-input'),
+      lang: q<HTMLSelectElement>('.handout-lang'), code: q<HTMLInputElement>('.handout-code'),
+      print: q<HTMLButtonElement>('.handout-print'), status: q('.handout-status'),
+      title: q('.handout-title'), summary: q('.handout-summary'), costs: q('.handout-costs'), idea: q('.handout-idea'),
+      run: q('.handout-run'), key: q('.handout-key'), frames: q('.handout-frames'), source: q('.handout-source'),
+      sourceTitle: q('.handout-source h2'), listing: q('.handout-listing'), link: q('.handout-link'),
+    };
+
+    // A handout is printed on white paper: the frames and the code use the projector theme.
+    document.documentElement.dataset.theme = 'projector';
+
+    let topic = '';
+    let player: AlgoPlayer | null = null;
+    let fetched: Document | null = null;
+    /** Each making of the frames has a number, so that a newer one stops an older one. */
+    let making = 0;
+    const urls: string[] = [];
+
+    const say = (message: string, failed = false) => {
+      el.status.textContent = message;
+      el.status.classList.toggle('failed', failed);
+    };
+
+    function writeHash(): void {
+      const params = new URLSearchParams({ topic });
+      if (el.input.value) params.set('input', el.input.value);
+      if (el.lang.value) params.set('lang', el.lang.value);
+      history.replaceState(null, '', `#${params}`);
+    }
+
+    /** One frame: the picture of a step, its caption, and a number to choose another step. */
+    async function frame(item: HTMLElement, step: number, run: number): Promise<void> {
+      if (!player) return;
+      const shot = await player.capture(step);
+      if (run !== making) return;
+      const url = URL.createObjectURL(shot.image);
+      urls.push(url);
+      const image = item.querySelector('img')!;
+      image.src = url;
+      image.alt = `The animation at step ${shot.step}: ${shot.caption}`;
+      item.querySelector('figcaption span')!.textContent = `Step ${shot.step} of ${shot.length}`;
+      item.querySelector('figcaption p')!.textContent = shot.caption;
+      const field = item.querySelector<HTMLInputElement>('input')!;
+      field.max = String(shot.length);
+      field.value = String(shot.step);
+    }
+
+    async function makeFrames(): Promise<void> {
+      if (!player) return;
+      const run = ++making;
+      el.print.disabled = true;
+      say('Drawing the frames…');
+      urls.splice(0).forEach((url) => URL.revokeObjectURL(url));
+      try {
+        await player.open(el.input.value, 0);
+        const length = player.progress.length;
+        if (run !== making) return;
+        el.run.textContent = `The run on "${el.input.selectedOptions[0]?.text ?? el.input.value}", ${length} steps`;
+        el.frames.replaceChildren();
+        // What the colours mean, once for all six frames: on a stage this small the player keeps its
+        // key outside the picture.
+        const chips = Array.from(player.querySelectorAll<HTMLElement>('.ap-legend-item'), (chip) => {
+          const copy = document.createElement('span');
+          copy.style.setProperty('--c', chip.style.getPropertyValue('--c'));
+          copy.textContent = chip.textContent;
+          return copy;
+        });
+        el.key.replaceChildren(...chips);
+        el.key.hidden = chips.length === 0;
+        // Evenly spaced through the run and ending on its last step: the last frame is the result.
+        const steps = Array.from({ length: FRAMES }, (_, k) => Math.max(1, Math.round((length * (k + 1)) / FRAMES)));
+        for (const step of steps) {
+          const item = document.createElement('li');
+          item.innerHTML = '<figure><img alt=""><figcaption><span></span><p></p></figcaption></figure><label class="handout-step">Step <input type="number" min="0" step="1"></label>';
+          const field = item.querySelector<HTMLInputElement>('input')!;
+          field.addEventListener('change', () => {
+            const wanted = Math.max(0, Math.min(Number(field.max), Math.round(Number(field.value) || 0)));
+            void frame(item, wanted, making);
+          });
+          el.frames.append(item);
+          await frame(item, step, run);
+          if (run !== making) return;
+        }
+        el.print.disabled = false;
+        say('Ready. Print it, or choose "Save as PDF" in the print window.');
+      } catch (error) {
+        if (run === making) say(`The frames could not be drawn (${(error as Error).message}).`, true);
+      }
+    }
+
+    function showCode(): void {
+      el.source.hidden = !el.code.checked;
+      const source = fetched?.querySelector(`.ap-source[data-lang="${el.lang.value}"] pre`);
+      el.listing.replaceChildren();
+      if (!source) return;
+      el.sourceTitle.textContent = `The code, in ${LANGUAGES[el.lang.value] ?? el.lang.value}`;
+      const copy = document.importNode(source, true) as HTMLElement;
+      copy.removeAttribute('tabindex');
+      copy.removeAttribute('style');
+      el.listing.append(copy);
+    }
+
+    async function load(id: string, wanted: { input?: string; lang?: string }): Promise<void> {
+      if (!titles[id]) {
+        say('Choose a topic to make its handout.', false);
+        return;
+      }
+      topic = id;
+      el.topic.value = titles[id];
+      page.hidden = true;
+      say('Loading the topic…');
+      making++;
+      let doc: Document;
+      try {
+        const response = await fetch(new URL(`topics/${id}/`, base));
+        if (!response.ok) throw new Error(String(response.status));
+        doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      } catch (error) {
+        say(`The topic could not be loaded (${(error as Error).message}).`, true);
+        return;
+      }
+      if (topic !== id) return;
+      const original = doc.querySelector('algo-player');
+      if (!original) {
+        say('That page has no animation.', true);
+        return;
+      }
+      fetched = doc;
+
+      el.title.textContent = doc.querySelector('h1')?.textContent ?? titles[id];
+      el.summary.textContent = doc.querySelector('h1 + p')?.textContent ?? '';
+      el.link.textContent = new URL(`topics/${id}/`, base).href.replace(/^https?:\/\//, '');
+      el.costs.replaceChildren(...Array.from(doc.querySelectorAll('.complexity li'), (cost) => document.importNode(cost, true)));
+      // The lesson's first section is the idea: everything up to its second heading.
+      const idea: Node[] = [];
+      for (let node = doc.querySelector('.lesson h2'); node; node = node.nextElementSibling) {
+        if (idea.length > 0 && node.matches('h2')) break;
+        idea.push(document.importNode(node, true));
+      }
+      el.idea.replaceChildren(...idea);
+
+      const inputs: { id: string; title: string }[] = JSON.parse(original.getAttribute('inputs') ?? '[]');
+      el.input.replaceChildren(...inputs.map((input) => new Option(input.title, input.id)));
+      if (wanted.input && inputs.some((input) => input.id === wanted.input)) el.input.value = wanted.input;
+      const langs = Array.from(doc.querySelectorAll<HTMLElement>('.ap-source'), (source) => source.dataset.lang!);
+      el.lang.replaceChildren(...langs.map((lang) => new Option(LANGUAGES[lang] ?? lang, lang)));
+      if (wanted.lang && langs.includes(wanted.lang)) el.lang.value = wanted.lang;
+      else if (langs.includes(localStorage.getItem('algoviz.lang') ?? '')) el.lang.value = localStorage.getItem('algoviz.lang')!;
+
+      // The frames are drawn by a player of this topic, kept out of sight: only its stage is used.
+      const fresh = document.createElement('algo-player') as AlgoPlayer;
+      for (const name of ['topic', 'traces', 'inputs']) fresh.setAttribute(name, original.getAttribute(name) ?? '');
+      fresh.setAttribute('compact', '');
+      fresh.setAttribute('input', el.input.value);
+      stage.replaceChildren(fresh);
+      player = fresh;
+
+      showCode();
+      page.hidden = false;
+      writeHash();
+      await makeFrames();
+    }
+
+    el.input.addEventListener('change', () => { writeHash(); void makeFrames(); });
+    el.lang.addEventListener('change', () => { writeHash(); showCode(); });
+    el.code.addEventListener('change', showCode);
+    el.print.addEventListener('click', () => window.print());
+    el.topic.addEventListener('change', () => {
+      const wanted = el.topic.value.trim().toLowerCase();
+      const found = Object.entries(titles).find(([, title]) => title.toLowerCase() === wanted);
+      if (found) void load(found[0], {});
+      else say('No topic has that name.', true);
+    });
+    q<HTMLFormElement>('.handout-form').addEventListener('submit', (event) => event.preventDefault());
+
+    const params = new URLSearchParams(location.hash.slice(1));
+    void load(params.get('topic') ?? '', { input: params.get('input') ?? undefined, lang: params.get('lang') ?? undefined });
+  </script>
+</Base>

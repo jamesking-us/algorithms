@@ -10,7 +10,8 @@ import { treeFrames } from './forest';
 import { Model, type State, type TextState } from './model';
 import { describe } from './narrate';
 import { GAP, question, type Question } from './quiz';
-import { snapshot } from './snapshot';
+import type { FilmOptions, Sink } from './film';
+import { BAR, picture, snapshot, stageRules } from './snapshot';
 import { spoken } from './spoken';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
@@ -28,6 +29,7 @@ import { Stage, type SceneView } from './stage';
 import { sampleValues } from './table';
 import { clampSplit, fitSplit, splitAt, SPLIT_KEY, SPLIT_MAX, SPLIT_MIN, SPLIT_STEP } from './split';
 import { STATE_NAMES, THEMES, type Theme } from './theme';
+import type { Editor } from './editor';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
 
 /** Milliseconds each kind of event stays on screen at 1x speed. */
@@ -66,6 +68,7 @@ const ICONS = {
   end: '<rect x="16.4" y="5" width="2.6" height="14" rx="0.6"/><path d="M5 5l9 7-9 7z"/>',
   quiz: '<path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>',
   theme: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  film: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/>',
   snap: '<path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 };
@@ -116,6 +119,11 @@ export class AlgoPlayer extends HTMLElement {
   private frameHandle = 0;
   /** The last recording made in the browser from the reader's own input, if any. */
   private custom: Bundle | null = null;
+  /** The editor for the Python source, once the reader has asked for it, and whether it is open. */
+  private editor: Editor | null = null;
+  private editing = false;
+  /** A film is being made: its frames are drawn at its own pace, and the clock's frames are not drawn. */
+  private filming = false;
   private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   private themeObserver: MutationObserver | null = null;
   private resizeObserver: ResizeObserver | null = null;
@@ -123,7 +131,7 @@ export class AlgoPlayer extends HTMLElement {
   private el!: {
     stage: HTMLElement; legend: HTMLElement; message: HTMLElement; stepNo: HTMLElement; caption: HTMLElement;
     tray: HTMLElement; scrub: HTMLInputElement; play: HTMLButtonElement; input: HTMLSelectElement;
-    speed: HTMLSelectElement; tabs: HTMLElement; code: HTMLElement; dim: HTMLInputElement;
+    speed: HTMLSelectElement; tabs: HTMLElement; code: HTMLElement; dim: HTMLInputElement; edit: HTMLButtonElement;
     quiz: HTMLElement; quizChoices: HTMLElement; quizScore: HTMLElement; quizToggle: HTMLButtonElement;
     spoken: HTMLElement; said: HTMLElement;
   };
@@ -172,6 +180,7 @@ export class AlgoPlayer extends HTMLElement {
           </label>
           <button type="button" data-do="quiz" class="ap-quiz-toggle" aria-pressed="false" aria-label="Predict the next step" title="Predict the next step: stop every few steps and ask what happens next (Q)">${icon('quiz')}</button>
           <button type="button" data-do="snap" aria-label="Save this step as an image" title="Save this step as an image for slides (S)">${icon('snap')}</button>
+          <button type="button" data-do="film" aria-label="Save a video of this run" title="Save a video of this run, for slides (V)">${icon('film')}</button>
           <button type="button" data-do="theme" aria-label="Switch between stage and projector themes" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
           <button type="button" data-do="full" aria-label="Lecture mode" title="Lecture mode: full screen (F)">${icon('full')}</button>
         </div>
@@ -183,6 +192,8 @@ export class AlgoPlayer extends HTMLElement {
       <aside class="ap-code">
         <div class="ap-code-head">
           <div class="ap-tabs" role="tablist"></div>
+          <button type="button" class="ap-edit" data-do="edit" aria-pressed="false" hidden
+            title="Change the Python code and watch your version run, here in the browser">Edit and run</button>
           <label class="ap-dim" title="Fade the lines that only annotate the picture"><input type="checkbox"> Fade instrumentation</label>
         </div>
         <div class="ap-sources"></div>
@@ -198,6 +209,7 @@ export class AlgoPlayer extends HTMLElement {
       play: q<HTMLButtonElement>('.ap-play'), input: q<HTMLSelectElement>('.ap-input'),
       speed: q<HTMLSelectElement>('.ap-speed'), tabs: q('.ap-tabs'), code: q('.ap-sources'),
       dim: q<HTMLInputElement>('.ap-dim input'),
+      edit: q<HTMLButtonElement>('.ap-edit'),
       quiz: q('.ap-quiz'), quizChoices: q('.ap-quiz-choices'), quizScore: q('.ap-quiz-score'),
       quizToggle: q<HTMLButtonElement>('.ap-quiz-toggle'),
       spoken: q('.ap-spoken'), said: q('.ap-said'),
@@ -495,7 +507,8 @@ export class AlgoPlayer extends HTMLElement {
   private markInstrumentation(bundle: Bundle): void {
     for (const [lang, source] of this.sources) {
       const lines = Array.from(source.querySelectorAll<HTMLElement>('.line'));
-      const numbers = bundle.lines[lang] ?? [];
+      const edited = lang === 'python' && bundle.source !== undefined && bundle.source !== this.original();
+      const numbers = edited ? [] : bundle.lines[lang] ?? [];
       const real = new Set<number>();
       const seen = new Set<number>();
       numbers.forEach((line, k) => {
@@ -518,22 +531,107 @@ export class AlgoPlayer extends HTMLElement {
     return this.bundle?.data;
   }
 
-  /** Show a recording made in the browser from the reader's own input. It joins the list of inputs. */
-  showCustom(bundle: Bundle): void {
+  /**
+   * Show a recording made in the browser, from the reader's own input or from code the reader
+   * edited. It joins the list of inputs under `name`. If it cannot be drawn, what was on the stage
+   * comes back and the error is thrown with a message fit for the reader.
+   */
+  showCustom(bundle: Bundle, name = 'Your own input', atEnd = false): void {
     this.pause();
-    this.custom = bundle;
-    if (!Array.from(this.el.input.options).some((option) => option.value === CUSTOM)) {
-      this.el.input.add(new Option('Your own input', CUSTOM));
+    const before = { bundle: this.bundle, step: this.step };
+    try {
+      this.show(bundle, atEnd ? bundle.events.length : 0);
+      this.stage.render(0, Infinity);
+    } catch (error) {
+      if (before.bundle) this.show(before.bundle, Math.max(0, before.step));
+      throw new Error(`the player has no picture for it (${(error as Error).message})`);
     }
+    this.custom = bundle;
+    let option = Array.from(this.el.input.options).find((o) => o.value === CUSTOM);
+    if (!option) this.el.input.add((option = new Option(name, CUSTOM)));
+    option.text = name;
     this.input = CUSTOM;
     this.el.input.value = CUSTOM;
     this.el.message.hidden = true;
-    this.show(bundle, 0);
+    this.writeHash();
+  }
+
+  // -- editing the Python source ------------------------------------------------------
+
+  /** Whether this player offers to edit the Python source and run the reader's version. */
+  private get editable(): boolean {
+    return this.hasAttribute('editable') && this.sources.has('python') && !this.compact;
+  }
+
+  private originalText: string | null = null;
+
+  /** The Python source as the page shows it: the text a reader starts editing from. */
+  private original(): string {
+    this.originalText ??= `${Array.from(this.sources.get('python')?.querySelectorAll('.line') ?? [], (line) => line.textContent ?? '').join('\n')}\n`;
+    return this.originalText;
+  }
+
+  /** Open or close the editor. The editor's code is loaded the first time it is asked for. */
+  private async toggleEditor(): Promise<void> {
+    if (!this.editable) return;
+    if (!this.editor) {
+      this.el.edit.disabled = true;
+      try {
+        const { openEditor } = await import('./editor');
+        const traces = new URL(`${this.getAttribute('traces') ?? 'traces'}/`, location.href);
+        this.editor = openEditor({
+          topic: this.getAttribute('topic') ?? '',
+          base: new URL('../', traces).href,
+          original: this.original(),
+          experiments: JSON.parse(this.getAttribute('experiments') ?? '[]'),
+          data: () => this.bundle?.data,
+          show: (bundle, atEnd) => this.showCustom(bundle, 'Your edited code', atEnd),
+        });
+        this.el.code.append(this.editor.element);
+      } catch {
+        this.el.edit.textContent = 'The editor could not be loaded';
+        return;
+      } finally {
+        this.el.edit.disabled = false;
+      }
+    }
+    this.editing = !this.editing;
+    this.classList.toggle('ap-editing', this.editing);
+    this.el.edit.setAttribute('aria-pressed', String(this.editing));
+    this.el.edit.textContent = this.editing ? 'Done editing' : 'Edit and run';
+    this.setLang('python');
+    if (this.editing) this.editor.focus();
+  }
+
+  /** Show one of the topic's inputs at a step, and wait until it is on the stage. */
+  async open(input: string, step = 0): Promise<void> {
+    await this.load(input, step);
+  }
+
+  /** A picture of the stage at a step, without the caption bar, and the caption that goes with it. */
+  async capture(step: number): Promise<{ image: Blob; step: number; length: number; caption: string }> {
+    if (!this.model) throw new Error('nothing is loaded');
+    this.pause();
+    this.goTo(step, true);
+    // Enough pixels for print, whatever the size of the stage on the page.
+    const scale = Math.max(2, 1400 / Math.max(1, this.el.stage.clientWidth));
+    this.stage.setPixelRatio(Math.min(4, scale));
+    const image = await snapshot({
+      stage: this.el.stage,
+      canvas: this.stage.renderer.domElement,
+      render: () => this.stage.render(0, Infinity),
+      theme: currentTheme().name,
+      step: '',
+      caption: '',
+      bare: true,
+      scale,
+    }).finally(() => this.stage.setPixelRatio(null));
+    return { image, step: this.step, length: this.model.length, caption: this.el.caption.textContent ?? '' };
   }
 
   /** Where the player is: for a page that shows several players and drives them together. */
-  get progress(): { input: string; step: number; length: number; playing: boolean } {
-    return { input: this.input, step: Math.max(0, this.step), length: this.model?.length ?? 0, playing: this.playing };
+  get progress(): { input: string; step: number; length: number; playing: boolean; lang: Lang } {
+    return { input: this.input, step: Math.max(0, this.step), length: this.model?.length ?? 0, playing: this.playing, lang: this.language };
   }
 
   setSpeed(speed: number): void {
@@ -549,6 +647,10 @@ export class AlgoPlayer extends HTMLElement {
 
   /** Carry out a transport command by name: start, back, forward, end, play (toggle), resume, pause, theme, full. */
   command(name: string): void {
+    if (name === 'edit') {
+      void this.toggleEditor();
+      return;
+    }
     if (!this.model) return;
     switch (name) {
       case 'resume': if (!this.playing && this.step < this.model.length) this.play(); break;
@@ -566,6 +668,9 @@ export class AlgoPlayer extends HTMLElement {
         if (this.bundle) this.buildLegend(this.bundle.events);
         break;
       }
+      case 'film':
+        void this.openFilm();
+        break;
       case 'snap':
         void this.saveImage();
         break;
@@ -615,6 +720,127 @@ export class AlgoPlayer extends HTMLElement {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  }
+
+  // -- a film of the run ---------------------------------------------------------------
+
+  /** Open the dialog that saves steps of this run as a video. Its code is loaded when it is asked for. */
+  private async openFilm(): Promise<void> {
+    if (!this.model || !this.bundle || this.filming || this.querySelector('.ap-film')) return;
+    this.pause();
+    const model = this.model;
+    const { openFilmDialog } = await import('./film');
+    openFilmDialog({
+      element: this,
+      length: model.length,
+      step: this.step,
+      name: `${this.bundle.topic.replace('/', '-')}-${this.input}`,
+      theme: currentTheme().name === 'projector' ? 'projector' : 'stage',
+      seconds: (from, to) => {
+        let total = 0;
+        for (let k = from; k < to; k++) total += DURATIONS[model.events[k]?.op] ?? DEFAULT_DURATION;
+        return total / 1000;
+      },
+      record: (options, made, progress, signal) => this.record(options, made, progress, signal),
+    });
+  }
+
+  /**
+   * Draw steps `from`..`to` frame by frame and give the frames to `made.sink`. The stage is laid out
+   * 1280 CSS pixels wide for every film, so the text has the same proportions at every size, and it
+   * is drawn out of sight; the player comes back as it was when the film is done or stopped.
+   */
+  private async record(
+    options: FilmOptions,
+    made: { sink: Sink; width: number; height: number; fps: number },
+    progress: (done: number, total: number, frame: HTMLCanvasElement) => void,
+    signal: AbortSignal,
+  ): Promise<Blob | null> {
+    const model = this.model;
+    if (!model || !this.bundle) return null;
+    const { sink, fps } = made;
+    const LAYOUT = 1280;
+    const scale = made.width / LAYOUT;
+    const before = { step: this.step, theme: document.documentElement.dataset.theme, style: this.el.stage.getAttribute('style') };
+    const dress = (theme: string | undefined) => {
+      if (theme === undefined) delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = theme;
+      this.stage.setTheme(currentTheme());
+      this.buildLegend(this.bundle!.events);
+    };
+
+    this.pause();
+    if (this.quizzing) this.command('quiz');
+    this.filming = true;
+    try {
+      dress(options.theme);
+      this.el.stage.style.cssText =
+        `position:fixed;left:0;top:0;width:${LAYOUT}px;height:${(LAYOUT * 9) / 16 - BAR}px;min-height:0;max-height:none;opacity:0;pointer-events:none;z-index:-1;`;
+      this.placeLegend();
+      this.stage.setPixelRatio(scale);
+      const css = stageRules();
+      const dt = 1 / fps;
+      const rate = Math.max(1, Math.min(8, options.speed));
+      // Half a second on the first step, and a little over a second on the last for it to settle and be read.
+      const lead = Math.round(fps * 0.5);
+      const tail = Math.round(fps * 1.2);
+      let span = 0;
+      for (let k = options.from; k < options.to; k++) span += DURATIONS[model.events[k].op] ?? DEFAULT_DURATION;
+      const total = Math.ceil((span / options.speed / 1000) * fps) + lead + tail;
+
+      let index = 0;
+      const emit = async (): Promise<void> => {
+        const frame = await picture({
+          stage: this.el.stage,
+          canvas: this.stage.renderer.domElement,
+          render: () => this.stage.render(index === 0 ? 0 : dt, index === 0 ? Infinity : rate),
+          theme: options.theme,
+          step: `${this.step} / ${model.length}`,
+          caption: this.el.caption.textContent ?? '',
+          scale,
+          css,
+        });
+        await sink.add(frame, index);
+        index += 1;
+        progress(index, Math.max(total, index), frame);
+      };
+
+      this.step = -1;
+      this.goTo(options.from, true);
+      for (let k = 0; k < lead; k++) {
+        if (signal.aborted) break;
+        await emit();
+      }
+      let elapsed = 0;
+      while (this.step < options.to && !signal.aborted) {
+        elapsed += dt * 1000 * options.speed;
+        for (let guard = 0; guard < 64 && this.step < options.to; guard++) {
+          const duration = DURATIONS[model.events[this.step].op] ?? DEFAULT_DURATION;
+          if (elapsed < duration) break;
+          elapsed -= duration;
+          this.goTo(this.step + 1);
+        }
+        await emit();
+      }
+      for (let k = 0; k < tail && !signal.aborted; k++) await emit();
+      if (signal.aborted) {
+        sink.cancel();
+        return null;
+      }
+      return await sink.finish();
+    } catch (error) {
+      sink.cancel();
+      throw error;
+    } finally {
+      if (before.style === null) this.el.stage.removeAttribute('style');
+      else this.el.stage.setAttribute('style', before.style);
+      dress(before.theme);
+      this.stage.setPixelRatio(null);
+      this.filming = false;
+      this.placeLegend();
+      this.step = -1;
+      this.goTo(Math.max(0, before.step), true);
+    }
   }
 
   /** Keep the picture in words beside the stage, for screen readers. With `aloud`, have it read out now. */
@@ -716,12 +942,21 @@ export class AlgoPlayer extends HTMLElement {
     this.state = state;
     if (snap || !adjacent) this.snap = true;
 
-    for (const { id, view } of this.views) {
-      const structure = state.structures[id];
-      view.group.visible = !!structure;
-      if (structure) view.sync(structure, event, state);
+    try {
+      for (const { id, view } of this.views) {
+        const structure = state.structures[id];
+        view.group.visible = !!structure;
+        if (structure) view.sync(structure, event, state);
+      }
+      this.tray?.update(state);
+      if (this.input === CUSTOM) this.el.message.hidden = true;
+    } catch (error) {
+      // Only a recording made in the browser from a reader's code or input can do this: say so, and stop.
+      if (this.input !== CUSTOM || step === 0) throw error;
+      this.pause();
+      this.el.message.textContent = `Step ${step} of this recording could not be drawn (${(error as Error).message}).`;
+      this.el.message.hidden = false;
     }
-    this.tray?.update(state);
 
     this.el.scrub.value = String(step);
     this.el.stepNo.textContent = `${step} / ${model.length}`;
@@ -729,6 +964,7 @@ export class AlgoPlayer extends HTMLElement {
       ? describe(event, before, state)
       : 'Press play, or step forward with the → key.';
     this.el.scrub.setAttribute('aria-valuetext', `Step ${step} of ${model.length}`);
+    if (this.filming) return;
     this.highlightLine();
     if (!this.playing) this.describe();
     if (!this.playing) this.writeHash();
@@ -739,6 +975,7 @@ export class AlgoPlayer extends HTMLElement {
     this.frameHandle = requestAnimationFrame(this.frame);
     const dt = Math.min(0.1, (now - this.lastFrame) / 1000);
     this.lastFrame = now;
+    if (this.filming) return;
 
     if (this.playing && this.model) {
       this.elapsed += dt * 1000 * this.speed;
@@ -766,7 +1003,9 @@ export class AlgoPlayer extends HTMLElement {
     if (!this.sources.has(lang)) return;
     this.language = lang;
     localStorage.setItem('algoviz.lang', lang);
-    for (const [name, source] of this.sources) source.hidden = name !== lang;
+    for (const [name, source] of this.sources) source.hidden = name !== lang || (name === 'python' && this.editing);
+    if (this.editor) this.editor.element.hidden = !(this.editing && lang === 'python');
+    this.el.edit.hidden = !(lang === 'python' && this.editable);
     for (const tab of Array.from(this.el.tabs.children) as HTMLElement[]) {
       tab.setAttribute('aria-selected', String(tab.dataset.lang === lang));
     }
@@ -778,6 +1017,12 @@ export class AlgoPlayer extends HTMLElement {
   private highlightLine(): void {
     this.currentLine?.classList.remove('ap-current');
     this.currentLine = null;
+    // While the reader is editing, the editor marks the line, in the text it holds.
+    const inEditor = this.editing && this.language === 'python';
+    this.editor?.follow(inEditor ? this.bundle : null, this.step);
+    if (inEditor) return;
+    // The lines of a run of edited code are lines of that code, not of the source shown here.
+    if (this.language === 'python' && this.bundle?.source !== undefined && this.bundle.source !== this.original()) return;
     const source = this.sources.get(this.language);
     const number = this.step >= 1 ? this.bundle?.lines[this.language]?.[this.step - 1] : undefined;
     if (!source || !number) return;
@@ -836,6 +1081,7 @@ export class AlgoPlayer extends HTMLElement {
       case 'q': case 'Q': this.command('quiz'); break;
       case 'd': case 'D': this.describe(true); break;
       case 's': case 'S': this.command('snap'); break;
+      case 'v': case 'V': this.command('film'); break;
       case 'ArrowLeft': this.pause(); this.goTo(this.step - jump, jump > 1); break;
       case 'Home': this.command('start'); break;
       case 'End': this.command('end'); break;

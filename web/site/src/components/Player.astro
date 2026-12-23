@@ -1,17 +1,26 @@
 ---
 // The player for one topic, with each language's source highlighted at build time.
 import { Code } from 'astro:components';
-import { LANGS, base, source, type Topic } from '../lib/catalog';
+import { LANGS, base, experiments, source, type Topic } from '../lib/catalog';
 
 interface Props {
   topic: Topic;
+  /** Offer to edit the Python source and run the reader's version in the browser. */
+  editable?: boolean;
 }
 
-const { topic } = Astro.props;
+const { topic, editable = false } = Astro.props;
+const tries = editable ? experiments(topic.id) : [];
 const sources = LANGS.map((lang) => ({ lang, code: source(topic, lang) })).filter((s) => s.code !== null);
 ---
 
-<algo-player topic={topic.id} traces={`${base()}traces`} inputs={JSON.stringify(topic.inputs)}>
+<algo-player
+  topic={topic.id}
+  traces={`${base()}traces`}
+  inputs={JSON.stringify(topic.inputs)}
+  editable={editable ? '' : undefined}
+  experiments={tries.length > 0 ? JSON.stringify(tries) : undefined}
+>
   {
     sources.map(({ lang, code }) => (
       <div class="ap-source" data-lang={lang} hidden>

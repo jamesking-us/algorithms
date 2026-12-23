@@ -15,7 +15,8 @@ const count = (course: (typeof all)[number]) => course.units.reduce((sum, unit) 
     <p>
       The catalog arranged in the order it is usually taught. Each list is a playlist for a term: open a topic,
       press <kbd>F</kbd> for lecture mode, and move on to the next. The line under each topic is a note for whoever
-      is teaching it.
+      is teaching it. <strong>Present</strong> opens a course or a unit as a <a href={`${base()}lecture/`}>lecture</a>:
+      one topic at a time with its note, moved through with a presenter remote, and yours to reorder and cut.
     </p>
   </section>
 
@@ -34,12 +35,12 @@ const count = (course: (typeof all)[number]) => course.units.reduce((sum, unit) 
   {
     all.map((course) => (
       <section class="course" id={course.id}>
-        <h2>{course.title}</h2>
+        <h2>{course.title}<a class="course-present" href={`${base()}lecture/#course=${course.id}`}>Present this course ›</a></h2>
         <p>{course.summary} {course.audience}</p>
         <div class="units">
           {course.units.map((unit, k) => (
             <section class="unit">
-              <h3><small>Unit {k + 1}</small>{unit.title}</h3>
+              <h3><small>Unit {k + 1}</small>{unit.title}<a class="course-present" href={`${base()}lecture/#course=${course.id}&unit=${k + 1}`}>Present ›</a></h3>
               <ol>
                 {unit.topics.map(([id, note]) => (
                   <li>
