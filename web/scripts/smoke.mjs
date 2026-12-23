@@ -148,10 +148,16 @@ for (const [format, type, least] of [['mp4', 'video', 20000], ['gif', 'gif', 200
     const [download] = await Promise.all([page.waitForEvent('download', { timeout: 240000 }), page.click('.ap-film-make')]);
     const path = await download.path();
     const size = statSync(path).size;
-    expect(download.suggestedFilename().endsWith(`.${format}`), `the file is ${download.suggestedFilename()}`);
+    // A browser with no H.264 encoder records the run as it plays instead, into whatever container
+    // it has: that is the player doing what it should, so it passes here too.
+    const name = download.suggestedFilename();
+    const recorded = format === 'mp4' && name.endsWith('.webm');
+    if (recorded) console.log('      (no H.264 encoder here: the run was recorded as WebM)');
+    expect(name.endsWith(`.${format}`) || recorded, `the file is ${name}`);
     expect(size > least, `the ${type} is only ${size} bytes`);
     const head = readFileSync(path).subarray(0, 12).toString('latin1');
-    expect(format === 'gif' ? head.startsWith('GIF89a') : head.slice(4, 8) === 'ftyp', `the file does not begin as a ${format} does`);
+    const begins = format === 'gif' ? head.startsWith('GIF89a') : recorded ? head.startsWith('\x1a\x45\xdf\xa3') : head.slice(4, 8) === 'ftyp';
+    expect(begins, `the file does not begin as a ${recorded ? 'webm' : format} does`);
     // The player is as it was: the stage back in its place and at its step.
     expect(await page.evaluate(() => document.querySelector('.ap-stage').getAttribute('style') === null), 'the stage was not put back');
     if (process.env.SMOKE_KEEP) await download.saveAs(resolve(process.env.SMOKE_KEEP, download.suggestedFilename()));

@@ -75,16 +75,24 @@ algo-player .ap-label {
 
 algo-player .ap-hidden { display: none; }
 
+/* The smallest that text standing free of any shape may get: names under a strip, numbers along
+   an axis, weights beside an edge. A stage with the width for it keeps them larger, since such
+   text is the first to reach its least size when a drawing is fitted to a short stage. Weights,
+   badges and pointers keep the smaller size: on a crowded graph they would run into one another. */
+algo-player .ap-stage { --least: 9px; --least-small: 8px; }
+@container (min-width: 620px) {
+  algo-player .ap-stage { --least: 10px; --least-small: 10px; }
+}
 algo-player .ap-value { font-size: clamp(9px, calc(var(--u) * 0.44px), 26px); }
 
 algo-player .ap-index {
-  font-size: clamp(8px, calc(var(--u) * 0.3px), 16px);
+  font-size: clamp(var(--least-small), calc(var(--u) * 0.3px), 16px);
   font-weight: 500;
   color: var(--stage-muted);
 }
 
 algo-player .ap-range {
-  font-size: clamp(8px, calc(var(--u) * 0.3px), 15px);
+  font-size: clamp(var(--least-small), calc(var(--u) * 0.3px), 15px);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -711,7 +719,7 @@ algo-player .ap-null {
 }
 
 algo-player .ap-title {
-  font-size: clamp(9px, calc(var(--u) * 0.4px), 20px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.4px), 20px);
   font-family: var(--font-code);
   font-weight: 600;
   color: var(--stage-muted);
@@ -728,13 +736,13 @@ algo-player .ap-bucket {
 algo-player .ap-entry { font-size: calc(var(--u) * 0.4px); }
 
 algo-player .ap-tick {
-  font-size: clamp(8px, calc(var(--u) * 0.3px), 15px);
+  font-size: clamp(var(--least-small), calc(var(--u) * 0.3px), 15px);
   font-weight: 500;
   color: var(--stage-muted);
 }
 
 algo-player .ap-axis {
-  font-size: clamp(9px, calc(var(--u) * 0.34px), 17px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.34px), 17px);
   font-family: var(--font-code);
   font-weight: 500;
   color: var(--stage-muted);
@@ -751,14 +759,14 @@ algo-player .ap-axis.ap-upright > span {
 }
 
 algo-player .ap-series {
-  font-size: clamp(9px, calc(var(--u) * 0.36px), 18px);
+  font-size: clamp(var(--least), calc(var(--u) * 0.36px), 18px);
   font-family: var(--font-code);
   transform-origin: left center;
   translate: 50% 0;
 }
 
 algo-player .ap-point {
-  font-size: clamp(8px, calc(var(--u) * 0.3px), 15px);
+  font-size: clamp(var(--least-small), calc(var(--u) * 0.3px), 15px);
   /* A halo in the stage's own colour keeps the text readable over points in either theme. */
   text-shadow: 0 0 3px var(--stage-bg), 0 0 3px var(--stage-bg);
 }
@@ -769,7 +777,7 @@ algo-player .ap-neuron {
 
 algo-player .ap-bias,
 algo-player .ap-delta {
-  font-size: clamp(8px, calc(var(--u) * 0.32px), 16px);
+  font-size: clamp(var(--least-small), calc(var(--u) * 0.32px), 16px);
   font-weight: 500;
   color: var(--stage-muted);
 }
@@ -811,7 +819,7 @@ algo-player .ap-peg {
 
 algo-player .ap-note {
   font-family: var(--font-code);
-  font-size: clamp(8px, calc(var(--u) * 0.3px), 17px);
+  font-size: clamp(var(--least-small), calc(var(--u) * 0.3px), 17px);
   font-weight: 600;
   color: var(--accent);
   /* A backing, so the note stays readable where it crosses a link. */

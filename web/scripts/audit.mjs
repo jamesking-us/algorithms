@@ -149,6 +149,8 @@ function measureInPage(step) {
     });
   }
 
+  /** The class that says what a label is: `ap-index` of `ap-label ap-index ap-end`. */
+  const kindOf = (l) => l.cls.split(' ').find((c) => c.startsWith('ap-') && c !== 'ap-label') ?? 'other';
   const inside = (l) => l.right > 0 && l.left < box.width && l.bottom > 0 && l.top < box.height;
   const shown = labels.filter(inside);
   const clipped = shown.filter((l) => l.left < -2 || l.top < -2 || l.right > box.width + 2 || l.bottom > box.height + 2);
@@ -197,6 +199,9 @@ function measureInPage(step) {
     cut: shown.filter((l) => l.cut).map((l) => l.text).slice(0, 6), cutCount: shown.filter((l) => l.cut).length,
     fontMin: fonts[0] ?? null, fontMedian: fonts[Math.floor(fonts.length / 2)] ?? null,
     small: shown.filter((l) => l.font < 9.5).length,
+    // Which kinds of label the small text is in, most common first: `ap-index 12`.
+    smallBy: Object.entries(shown.filter((l) => l.font < 9.5).reduce((by, l) => ({ ...by, [kindOf(l)]: (by[kindOf(l)] ?? 0) + 1 }), {}))
+      .sort((a, b) => b[1] - a[1]).slice(0, 4).map(([kind, n]) => `${kind} ${n}`),
     underLegend,
     legendHeight: legendBox ? legendBox.bottom - legendBox.top : 0,
     captionLines: caption && text ? Math.round(text.getBoundingClientRect().height / (parseFloat(captionStyle.lineHeight) || parseFloat(captionStyle.fontSize) * 1.4)) : 0,

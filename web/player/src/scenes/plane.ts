@@ -12,7 +12,7 @@ import { collapsed, fieldAt, formatNumber, placeTags, rampKind, rampPosition, ta
 import { damp, dampColor, ELEVATION, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
-import { label, removeLabel, setText } from './labels';
+import { label, LEAST, removeLabel, setText } from './labels';
 
 const TILT = THREE.MathUtils.degToRad(50);
 const RELIEF_HEIGHT = 3;
@@ -193,7 +193,7 @@ export class PlaneView implements SceneView {
   private placeNames(): void {
     const named = [...this.dots.values()].filter((dot) => dot.text && !dot.leaving && dot.text.element.textContent);
     // The size of the text follows the rule for .ap-point in player.css.
-    const font = Math.min(15, Math.max(8, this.unit * 0.3));
+    const font = Math.min(15, Math.max(LEAST, this.unit * 0.3));
     const tags: Tag[] = named.map((dot) => ({
       x: dot.mesh.position.x,
       y: dot.mesh.position.y,

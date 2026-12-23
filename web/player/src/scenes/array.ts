@@ -10,7 +10,7 @@ import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
 import type { TraceEvent } from '../trace';
 import { nameLayout } from '../labelfit';
-import { label, removeLabel, setText } from './labels';
+import { label, LEAST, removeLabel, setText } from './labels';
 
 const PITCH = 1.25;
 const BAR = 1;
@@ -330,12 +330,19 @@ export class ArrayView implements SceneView {
       range.target.hi = hi;
     });
 
-    // Give each name the first line on which it does not run into a name already placed.
+    this.placeRanges();
+  }
+
+  /** Give each range's name the first line on which it does not run into a name already placed. */
+  private placeRanges(): void {
+    const unit = Math.max(1, this.unit);
+    // The width of a name in the drawing's units: its share of a large drawing, or, on a small
+    // one, what its letters take at their least size (.ap-range in player.css: capitals, spaced).
+    const letter = Math.max(0.24, (Math.min(15, Math.max(LEAST, unit * 0.3)) * 0.74) / unit);
     const taken: { left: number; right: number }[][] = [];
-    for (const name of [...names].sort((x, y) => a.ranges[x].lo - a.ranges[y].lo)) {
-      const range = this.ranges.get(name)!;
+    for (const [name, range] of [...this.ranges].sort((x, y) => x[1].target.lo - y[1].target.lo)) {
       const centre = (this.slotX(range.target.lo) + this.slotX(range.target.hi)) / 2;
-      const half = name.length * 0.12 + 0.15;
+      const half = (name.length * letter) / 2 + 0.15;
       const [left, right] = [centre - half, centre + half];
       let row = 0;
       while (taken[row]?.some((other) => left < other.right && right > other.left)) row++;
@@ -381,18 +388,20 @@ export class ArrayView implements SceneView {
   private unit = 40;
 
   setDensity(unit: number): void {
+    if (unit === this.unit) return;
     this.unit = unit;
+    this.placeRanges();
   }
 
   /**
-   * How far under the floor the names go. The text is never set smaller than 8 or 9 pixels
-   * (player.css), so on a small drawing the lines of names need more than their usual share of it.
+   * How far under the floor the names go. The text is never set smaller than a few pixels
+   * (LEAST), so on a small drawing the lines of names need more than their usual share of it.
    */
   private lines(): { pointer: number; pitch: number; range: number } {
     const unit = Math.max(1, this.unit);
-    const index = Math.min(16, Math.max(8, unit * 0.3));
+    const index = Math.min(16, Math.max(LEAST, unit * 0.3));
     const pointer = Math.min(20, Math.max(9, unit * 0.36));
-    const range = Math.min(15, Math.max(8, unit * 0.3));
+    const range = Math.min(15, Math.max(LEAST, unit * 0.3));
     return {
       pointer: 0.5 + Math.max(0.5, (index * 0.5 + pointer * 0.95) / unit),
       pitch: Math.max(0.48, (pointer * 1.35) / unit),

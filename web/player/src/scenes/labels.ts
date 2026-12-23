@@ -18,3 +18,9 @@ export function removeLabel(object: CSS2DObject): void {
   object.removeFromParent();
   object.element.remove();
 }
+
+/**
+ * The smallest, in pixels, that text standing free of any shape is set on a stage with room
+ * (`--least` in player.css). The views that keep such text clear of other text allow for it.
+ */
+export const LEAST = 10;
