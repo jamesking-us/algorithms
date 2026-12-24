@@ -29,7 +29,8 @@ export function bucketBox(longest: number, count: number): { width: number; text
   const room = FRAME * PITCH;
   for (let text = TEXT.most; text > TEXT.least; text -= 0.02) if (count * (wide(text) + PITCH - HEAD.width) <= room) return { width: wide(text), text };
   // Too many columns to widen freely: a word a little too long is worth a little width, not more.
-  return { width: Math.min(wide(TEXT.least), HEAD.width * 1.5), text: TEXT.least };
+  const tight = longest * 0.52 * TEXT.least + 0.1;
+  return { width: Math.min(Math.max(HEAD.width, tight), HEAD.width * 1.5), text: TEXT.least };
 }
 
 function entryText(key: string, value: number | null | undefined): string {

@@ -233,7 +233,7 @@ reduced-motion mode; every scene readable from the back of a lecture hall.
 | Code panel: four language tabs, synchronized line highlight, hide-instrumentation toggle | 1 |
 | Narration captions per step, live operation counters (comparisons, writes, memory) | 1 |
 | Input presets per topic: random, sorted, reversed, adversarial worst case | 1 |
-| Lecture mode: full screen, large type, clicker and keyboard control | 1 |
+| Lecture mode: full screen (the whole window on an iPhone, which gives no page the screen), large type, clicker and keyboard control | 1 |
 | Deep links to topic + input + step | 1 |
 | Custom inputs and live parameters via in-browser execution (done for the Python implementations: "Try your own input") | 2 |
 | Compare mode: two algorithms side by side on the same input (done: `/compare/`) | 3 |
