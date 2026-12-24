@@ -29,7 +29,7 @@ export function pageShift(bar: Span, line: Span, seen: Span): number {
 }
 
 /** Pixels that something as tall as a keyboard covers at least; a browser's own bars coming and going are less. */
-const KEYBOARD = 120;
+const KEYBOARD = 100;
 /** When to look, in milliseconds after the keyboard starts to open or a line is chosen: it slides in, and the browser may scroll too. */
 const LOOKS = [120, 350, 700, 1100];
 
