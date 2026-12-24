@@ -17,10 +17,29 @@ export const LIMIT = 20000;
 const PRINTED = 4000;
 /** The name the browser gives the reader's code in a stack trace. */
 const YOURS = 'your-code.ts';
-/** A place in the reader's code, in the stack trace of any of the browsers. */
-const PLACE = new RegExp(`${YOURS.replace('.', '\\.')}:(\\d+)`);
+/** A place in the reader's code in a stack trace: under that name, or under the address it was loaded from. */
+const PLACE = new RegExp(`(?:${YOURS.replace('.', '\\.')}|blob:[^\\s()]*/[\\w-]+):(\\d+)(?::\\d+)?`);
 
 type Exports = { run?: (data: unknown, t: algoviz.Tracer) => unknown };
+type Body = (require: (name: string) => unknown, exports: Exports, console: object) => void;
+/** Turns the JavaScript of the reader's code into a function that runs it. */
+export type Loader = (code: string) => Body | Promise<Body>;
+
+// Both wrappers open on the code's own first line, so that the lines keep their numbers.
+
+/** By `eval`, which any engine can do. Safari then leaves the code out of its stack traces. */
+export const byEval: Loader = (code) => (0, eval)(`(function (require, exports, console) {${code}\n})\n//# sourceURL=${YOURS}`);
+
+/** As a module with an address of its own, which every browser names in a stack trace. */
+export const byModule: Loader = async (code) => {
+  const source = `export default function (require, exports, console) {${code}\n}\n//# sourceURL=${YOURS}`;
+  const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+  try {
+    return (await import(/* @vite-ignore */ url)).default;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+};
 
 /** An error in how the code is written, found before any of it runs. */
 class Unreadable extends Error {
@@ -30,7 +49,7 @@ class Unreadable extends Error {
 }
 
 /** The line of the reader's code nearest to where a stack trace begins, or 0. */
-function lineIn(stack: string | undefined): number {
+export function lineIn(stack: string | undefined): number {
   return Number(PLACE.exec(stack ?? '')?.[1] ?? 0);
 }
 
@@ -62,7 +81,7 @@ function shown(value: unknown): string {
   }
 }
 
-export function recordTypeScript(topic: string, data: unknown, source: string): CodeResult {
+export async function recordTypeScript(topic: string, data: unknown, source: string, loader: Loader = byEval): Promise<CodeResult> {
   const rows: string[] = [];
   const printed: string[] = [];
   const result: CodeResult = {};
@@ -84,8 +103,7 @@ export function recordTypeScript(topic: string, data: unknown, source: string): 
 
   try {
     const exported: Exports = {};
-    // The wrapper opens on the code's own first line, so that the lines keep their numbers.
-    const body = (0, eval)(`(function (require, exports, console) {${compile(source)}\n})\n//# sourceURL=${YOURS}`);
+    const body = await loader(compile(source));
     body(load, exported, console);
     if (typeof exported.run !== 'function') {
       throw new Error('the code must keep its exported run(input, t) function: that is what the page calls');

@@ -36,6 +36,8 @@ interface Dot {
   targetGlow: number;
   color: THREE.Color;
   leaving: boolean;
+  /** The width of the shaded box the point is the middle of, in world units, or 0. */
+  housed: number;
 }
 
 interface Trail {
@@ -191,9 +193,17 @@ export class PlaneView implements SceneView {
    * which case below it or to one side. A crowd of names is left as it is: there is no room to find.
    */
   private placeNames(): void {
-    const named = [...this.dots.values()].filter((dot) => dot.text && !dot.leaving && dot.text.element.textContent);
     // The size of the text follows the rule for .ap-point in player.css.
     const font = Math.min(15, Math.max(LEAST, this.unit * 0.3));
+    const named = [...this.dots.values()].filter((dot) => {
+      if (!dot.text || dot.leaving || !dot.text.element.textContent) return false;
+      // The name of a box goes in the box, in place of the point, where it fits.
+      const inside = dot.housed * this.unit > [...dot.text.element.textContent].length * font * 0.56;
+      dot.mesh.visible = !inside;
+      dot.text.element.classList.toggle('ap-inside', inside);
+      if (inside) dot.text.position.copy(dot.mesh.position);
+      return !inside;
+    });
     const tags: Tag[] = named.map((dot) => ({
       x: dot.mesh.position.x,
       y: dot.mesh.position.y,
@@ -336,6 +346,21 @@ export class PlaneView implements SceneView {
 
   // -- points and paths ---------------------------------------------------------------
 
+  /** The width, in world units, of the shaded upright rectangle that has its middle at a point: a box that the point's name belongs to. */
+  private houseOf(s: PlaneState, x: number, y: number): number {
+    for (const path of Object.values(s.paths)) {
+      if (!path.fill || !path.closed || path.points.length !== 4) continue;
+      const [xs, ys] = [path.points.map((p) => p[0]), path.points.map((p) => p[1])];
+      const [left, right, low, high] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      const upright = path.points.every((p) => (p[0] === left || p[0] === right) && (p[1] === low || p[1] === high));
+      const near = (a: number, b: number, range: number) => Math.abs(a - b) < 1e-3 * range;
+      if (upright && near((left + right) / 2, x, s.xMax - s.xMin) && near((low + high) / 2, y, s.yMax - s.yMin)) {
+        return this.px(s, right) - this.px(s, left);
+      }
+    }
+    return 0;
+  }
+
   private colorOf(p: PlanePoint, out: THREE.Color): THREE.Color {
     const theme = this.theme;
     if (p.state) return out.set(theme.states[p.state] ?? theme.point);
@@ -390,7 +415,7 @@ export class PlaneView implements SceneView {
         this.board.add(mesh);
         dot = {
           mesh, text: null, side: 0, x: p.x, y: p.y, targetX: p.x, targetY: p.y, scale: 0, targetScale: 1,
-          pop: 0, glow: 0.1, targetGlow: 0.1, color: this.colorOf(p, new THREE.Color()), leaving: false,
+          pop: 0, glow: 0.1, targetGlow: 0.1, color: this.colorOf(p, new THREE.Color()), leaving: false, housed: 0,
         };
         mesh.material.color.copy(dot.color);
         this.dots.set(p.id, dot);
@@ -401,6 +426,7 @@ export class PlaneView implements SceneView {
       dot.targetScale = p.shape === 'diamond' ? 1 : p.state ? 1.15 : 1;
       dot.targetGlow = p.state ? 0.6 : p.group !== null ? 0.4 : 0.1;
       this.colorOf(p, dot.color);
+      dot.housed = p.label && p.shape !== 'diamond' ? this.houseOf(s, p.x, p.y) : 0;
       if (p.label !== null && !dot.text) {
         dot.text = label('ap-point');
         this.board.add(dot.text);

@@ -40,7 +40,13 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
       machinery of language models and AI agents. Each one is real, tested code in eight languages
       (Python, C++, C#, Java, TypeScript, Go, Rust and C), and every animation is a recording of that code running.
     </p>
-    <div class="progress">
+    <label class="search">
+      <span class="visually-hidden">Find a topic</span>
+      <input id="find" type="search" placeholder="Find a topic: heap, shortest path, hashing…" autocomplete="off" spellcheck="false" />
+      <kbd>/</kbd>
+    </label>
+    <p id="found" class="found" aria-live="polite" hidden></p>
+    <div class="progress browse">
       <div><strong>{available.size}</strong><span>topics ready</span></div>
       <div><strong>{planned}</strong><span>planned</span></div>
       <div><strong>{languageCounts().length}</strong><span>languages</span></div>
@@ -50,8 +56,8 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
   {
     newest.some((module) => built(module) > 0) && (
       <>
-        <h2 class="section">New: language models, AI agents and their tools</h2>
-        <div class="course-list newest">
+        <h2 class="section browse">New: language models, AI agents and their tools</h2>
+        <div class="course-list newest browse">
           {newest.filter((module) => built(module) > 0).map((module) => (
             <a class="card" href={`#${module.dir}`}>
               <span class="tag">{built(module)} topics</span>
@@ -77,8 +83,8 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
   {
     featured.length > 0 && (
       <>
-        <h2 class="section">Ready to watch</h2>
-        <div class="featured">
+        <h2 class="section browse">Ready to watch</h2>
+        <div class="featured browse">
           {featured.map((topic) => (
             <a class="card" href={`${base()}topics/${topic.id}/`}>
               <span class="tag">{all.find((m) => m.letter === topic.module)?.name}</span>
@@ -91,16 +97,8 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
     )
   }
 
-  <div class="catalog-head">
-    <h2 class="section">The full catalog</h2>
-    <label class="search">
-      <span class="visually-hidden">Find a topic</span>
-      <input id="find" type="search" placeholder="Find a topic: heap, shortest path, hashing…" autocomplete="off" spellcheck="false" />
-      <kbd>/</kbd>
-    </label>
-  </div>
-  <p id="found" class="found" aria-live="polite" hidden></p>
-  <nav class="jump" aria-label="Modules">
+  <h2 class="section browse">The full catalog</h2>
+  <nav class="jump browse" aria-label="Modules">
     {all.map((module) => <a href={`#${module.dir}`}>{module.name}</a>)}
   </nav>
   <div class="modules">
@@ -148,6 +146,8 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
           section.hidden = !any;
         }
         found.hidden = words.length === 0;
+        // While something is looked for, what matches stands right under the box.
+        document.body.classList.toggle('finding', words.length > 0);
         found.textContent = shown === 0 ? 'No topic matches.' : shown === 1 ? '1 topic. Press Enter to open it.' : `${shown} topics`;
         input.dataset.first = first && shown > 0 ? first.href : '';
       };

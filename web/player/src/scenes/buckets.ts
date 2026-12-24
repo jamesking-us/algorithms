@@ -15,6 +15,37 @@ const PITCH = 1.62;
 const HEAD = { width: 1.34, height: 0.82 };
 const ENTRY = { width: 1.34, height: 0.86, step: 1.04 };
 const BORDER = 0.07;
+/** Size of the text in a box, in world units: at its largest, for a table with room to spare, and as it always may be. */
+const TEXT = { most: 0.56, least: 0.4 };
+/** Width of a character, in ems, a little generous, and the room left at the ends of a box. */
+const CHAR = 0.62;
+const PAD = 0.3;
+/** A table no wider than this many boxes of the usual width has its frame filled out to it. */
+const FRAME = 6;
+
+/** How wide the boxes are for words of up to `longest` characters in `count` columns, and how large the text in them is. */
+export function bucketBox(longest: number, count: number): { width: number; text: number } {
+  const wide = (text: number) => Math.max(HEAD.width, longest * CHAR * text + PAD);
+  const room = FRAME * PITCH;
+  for (let text = TEXT.most; text > TEXT.least; text -= 0.02) if (count * (wide(text) + PITCH - HEAD.width) <= room) return { width: wide(text), text };
+  // Too many columns to widen freely: a word a little too long is worth a little width, not more.
+  return { width: Math.min(wide(TEXT.least), HEAD.width * 1.5), text: TEXT.least };
+}
+
+function entryText(key: string, value: number | null | undefined): string {
+  return value === null || value === undefined ? key : `${key}: ${formatNumber(value)}`;
+}
+
+/** Everything a trace writes in the boxes of a hash table, for the width they need. */
+export function bucketWords(events: readonly TraceEvent[], id: string): string[] {
+  const words = new Set<string>();
+  for (const event of events) {
+    if (event.id !== id) continue;
+    if (event.op === 'buckets.new' && Array.isArray(event.labels)) for (const name of event.labels) words.add(String(name));
+    if (event.op === 'buckets.put') words.add(entryText(event.label ?? String(event.key), event.value));
+  }
+  return [...words];
+}
 
 interface Tile {
   group: THREE.Group;
@@ -33,10 +64,10 @@ interface Tile {
 export class BucketsView implements SceneView {
   readonly group = new THREE.Group();
   private readonly extent: { count: number; depth: number };
-  private readonly headOuter = roundedRect(HEAD.width, HEAD.height, 0.12);
-  private readonly headInner = roundedRect(HEAD.width - 2 * BORDER, HEAD.height - 2 * BORDER, 0.08);
-  private readonly entryOuter = roundedRect(ENTRY.width, ENTRY.height, 0.26);
-  private readonly entryInner = roundedRect(ENTRY.width - 2 * BORDER, ENTRY.height - 2 * BORDER, 0.2);
+  private readonly headOuter: THREE.BufferGeometry;
+  private readonly headInner: THREE.BufferGeometry;
+  private readonly entryOuter: THREE.BufferGeometry;
+  private readonly entryInner: THREE.BufferGeometry;
   private readonly quad = new THREE.PlaneGeometry(1, 1);
   private readonly heads: Tile[] = [];
   private readonly chains: { mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>; length: number; target: number }[] = [];
@@ -46,10 +77,19 @@ export class BucketsView implements SceneView {
 
   /** Room above the headers for the table's name, when it shares the stage with another table. */
   private readonly titleRoom: number;
+  private readonly box: { width: number; text: number };
+  private readonly pitch: number;
 
   /** `final` is the table at the end of the trace; its largest extent fixes the frame. */
-  constructor(final: BucketsState, options: { titled?: boolean } = {}) {
+  constructor(final: BucketsState, options: { titled?: boolean; words?: string[] } = {}) {
     this.extent = { ...final.extent };
+    this.box = bucketBox(Math.max(1, ...(options.words ?? []).map((word) => [...word].length)), this.extent.count);
+    this.pitch = this.box.width + PITCH - HEAD.width;
+    const shape = (height: number, radius: number) => [
+      roundedRect(this.box.width, height, radius), roundedRect(this.box.width - 2 * BORDER, height - 2 * BORDER, radius - 0.05),
+    ];
+    [this.headOuter, this.headInner] = shape(HEAD.height, 0.12);
+    [this.entryOuter, this.entryInner] = shape(ENTRY.height, 0.26);
     this.titleRoom = options.titled ? 0.7 : 0;
     if (options.titled) {
       const title = label('ap-title', final.id);
@@ -69,7 +109,7 @@ export class BucketsView implements SceneView {
 
   size(): { width: number; height: number } {
     return {
-      width: Math.max(6, this.extent.count) * PITCH + 0.8,
+      width: Math.max(FRAME * PITCH, this.extent.count * this.pitch) + 0.8,
       height: HEAD.height + Math.max(2, this.extent.depth) * ENTRY.step + 2.2 + this.titleRoom,
     };
   }
@@ -84,6 +124,7 @@ export class BucketsView implements SceneView {
     const fill = new THREE.Mesh(inner, new THREE.MeshBasicMaterial({ color: this.theme.nodeFill }));
     fill.position.z = 0.01;
     const text = label(className);
+    text.element.style.setProperty('--text', String(this.box.text));
     group.add(stroke, fill, text);
     group.position.copy(at);
     group.scale.setScalar(0.001);
@@ -108,8 +149,7 @@ export class BucketsView implements SceneView {
   }
 
   private static text(entry: BucketEntry): string {
-    const key = entry.label ?? String(entry.key);
-    return entry.value === null ? key : `${key}: ${formatNumber(entry.value)}`;
+    return entryText(entry.label ?? String(entry.key), entry.value);
   }
 
   sync(structure: Structure, focus: TraceEvent | null): void {
@@ -121,7 +161,7 @@ export class BucketsView implements SceneView {
     const boost = theme.bloom > 0 ? 1.35 : 1;
     const count = s.buckets.length;
     const at = new THREE.Vector3();
-    const x = (bucket: number) => (bucket - (count - 1) / 2) * PITCH;
+    const x = (bucket: number) => (bucket - (count - 1) / 2) * this.pitch;
 
     // Bucket headers. Ones beyond the current size shrink away but are kept for scrubbing back.
     // Each is named afresh, since a resize goes back to numbers.

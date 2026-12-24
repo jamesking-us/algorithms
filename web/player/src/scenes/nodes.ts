@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { Structure } from '../model';
-import { labelFit, layoutForest, onPlate, TREE_DX, type Forest } from '../forest';
+import { labelFit, layoutForest, onPlate, spreadOf, TREE_DX, type Forest } from '../forest';
 import { KEY_COLUMNS, nodeText, type LinkedNode, type NodesState } from '../nodes';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
@@ -136,12 +136,15 @@ export class NodesView implements SceneView {
 
   /** Room above the nodes for the structure's name, when the stage shows others of its kind. */
   private readonly top: number;
+  /** How many times wider than its layout a tree is drawn, for long names to stand side by side (see stretch). */
+  private wide = 1;
+  private readonly longest: { node: number; link: number };
 
   /**
    * `final` is the structure at the end of the trace; its largest extent fixes the frame. `titled`
    * names it above the nodes, for when several lists or trees share the stage.
    */
-  constructor(final: NodesState, options: { titled?: boolean; frame?: { width: number; levels: number } } = {}) {
+  constructor(final: NodesState, options: { titled?: boolean; frame?: { width: number; levels: number }; longest?: { node: number; link: number } } = {}) {
     this.isList = final.layout === 'list';
     if (this.isList) this.extent = { ...final.extent };
     else {
@@ -151,6 +154,7 @@ export class NodesView implements SceneView {
       this.extent = { width: frame.width, height: Math.max(1, frame.levels, final.extent.height) };
     }
     this.top = options.titled ? TITLE : 0;
+    this.longest = options.longest ?? { node: 0, link: 0 };
     if (options.titled) {
       const title = label('ap-title', final.id);
       if (this.isList) {
@@ -187,6 +191,20 @@ export class NodesView implements SceneView {
     };
   }
 
+  /**
+   * On a small stage names stop shrinking at their least size, and those of neighbours then meet. A
+   * tree with room at its sides is spread out until they do not, as far as there is room.
+   */
+  stretch(unit: number, most: number): number {
+    if (this.isList) return 1;
+    const wide = spreadOf(this.longest, unit, most);
+    if (wide !== this.wide) {
+      this.wide = wide;
+      if (this.last) this.sync(this.last.s, this.last.focus);
+    }
+    return wide;
+  }
+
   setTheme(theme: Theme): void {
     this.theme = theme;
     if (this.last) this.sync(this.last.s, this.last.focus);
@@ -201,7 +219,7 @@ export class NodesView implements SceneView {
     if (this.isList) {
       return out.set((x - (this.extent.width - 1) / 2) * LIST.dx, LIST.row + (raised ? LIST.raise : 0) - this.top / 2, 0);
     }
-    return out.set(x - width, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1 - this.top / 2, 0);
+    return out.set((x - width) * this.wide, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1 - this.top / 2, 0);
   }
 
   /** The position a node is drawn at, in this view's terms: see `place`. */

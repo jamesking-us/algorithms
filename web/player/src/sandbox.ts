@@ -23,6 +23,8 @@ export interface CodeResult {
 
 /** A run that has not finished by now is taken to be one that never will. */
 const PATIENCE = 30000;
+/** The language itself may take longer to arrive over a slow connection, or to start on a slow phone. */
+const LOADING = 180000;
 
 export class Sandbox {
   private worker: Worker | null = null;
@@ -63,7 +65,19 @@ export class Sandbox {
         mine.terminate();
         if (this.worker === mine) [this.worker, this.started] = [null, false];
       };
-      mine.onmessage = (event: MessageEvent<CodeResult>) => {
+      const wait = (time: number, message: string) => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          discard();
+          finish({ error: message });
+        }, time);
+      };
+      mine.onmessage = (event: MessageEvent<CodeResult & { ready?: boolean }>) => {
+        // The language is there, and the reader's code starts now.
+        if (event.data.ready) {
+          wait(PATIENCE, 'Stopped after 30 seconds: the run is too long, or it never ends.');
+          return;
+        }
         this.started = true;
         finish(event.data);
       };
@@ -71,10 +85,7 @@ export class Sandbox {
         discard();
         finish({ error: failed });
       };
-      timer = window.setTimeout(() => {
-        discard();
-        finish({ error: 'Stopped after 30 seconds: the run is too long, or it never ends.' });
-      }, PATIENCE);
+      wait(LOADING, `${this.language} took too long to load. Check the connection, then try again.`);
       mine.postMessage({ base, ...run });
     });
   }

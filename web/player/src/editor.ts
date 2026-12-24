@@ -126,7 +126,8 @@ const look = EditorView.theme({
   '.cm-line': { padding: '0 16px 0 6px', borderLeft: '3px solid transparent' },
   '.cm-line.ap-current': { backgroundColor: 'var(--line-highlight)', borderLeftColor: 'var(--accent)' },
   '.cm-line.ap-failed': { backgroundColor: 'var(--code-failed)', borderLeftColor: 'var(--code-failed-edge)' },
-  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--muted)' },
+  // Solid, since a long line scrolled sideways passes under it.
+  '.cm-gutters': { backgroundColor: 'var(--code-bg)', border: 'none', color: 'var(--muted)' },
   '.cm-lineNumbers .cm-gutterElement': { minWidth: '2.6em', padding: '0 0.6em 0 0', opacity: '0.6' },
   '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--accent)' },
   '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {

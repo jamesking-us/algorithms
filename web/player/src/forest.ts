@@ -260,3 +260,37 @@ export function treeFrames(events: readonly TraceEvent[]): Map<string, { width: 
   }
   return frames;
 }
+
+/** Letters in the longest name of a node drawn on a plate, and in the longest name of a link, that a trace writes on a tree; 0 for none. */
+export function longestNames(events: readonly TraceEvent[], id: string): { node: number; link: number } {
+  const state = emptyState();
+  const longest = { node: 0, link: 0 };
+  for (const event of events) {
+    apply(state, event);
+    if (event.id !== id || !event.op.startsWith('nodes.')) continue;
+    const s = state.structures[id];
+    if (s?.kind !== 'nodes' || s.layout !== 'tree') continue;
+    const node = s.nodes.find((other) => other.id === event.node) ?? s.nodes[s.nodes.length - 1];
+    if (!node) continue;
+    const length = node.keys ? 0 : [...nodeText(node)].length;
+    if (onPlate(length)) longest.node = Math.max(longest.node, length);
+    for (const field of Object.keys(node.links)) {
+      if (!NOT_A_CHILD.has(field) && field !== 'left' && field !== 'right' && field.length >= WORDY) longest.link = Math.max(longest.link, field.length);
+    }
+  }
+  return longest;
+}
+
+/** A link's name of this many letters is a word; a shorter one is a number or a letter, which has room beside the link. */
+const WORDY = 5;
+/** A tree spread out further than this no longer looks like one. */
+const SPREAD = 3;
+
+/** How many times wider to draw a tree at `unit` pixels per world unit, so that its longest names stand clear, with room for `most` times. */
+export function spreadOf(longest: { node: number; link: number }, unit: number, most: number): number {
+  // Sizes follow .ap-node and .ap-weight in player.css; the names of two links side by side are half a level apart as well.
+  const node = longest.node ? Math.max(8, 0.5 * labelFit(longest.node) * unit) * (longest.node * 0.6 + 1) + 5 : 0;
+  const link = longest.link ? Math.max(10, 0.32 * unit) * longest.link * 0.56 + 5 : 0;
+  const slot = Math.max(TREE_DX, longest.node ? 0.5 * labelFit(longest.node) * (longest.node * CHAR_EM + 1) + LABEL_GAP : 0) * unit;
+  return Math.max(1, Math.min(SPREAD, most, Math.max(node, link) / slot));
+}

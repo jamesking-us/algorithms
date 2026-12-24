@@ -1,6 +1,6 @@
 // Runs the Python implementation of one topic off the main thread: on an input of the reader's own,
 // or from source the reader has edited. The page sends { base, topic, data, source? }; the answer is
-// { bundle?, error?, line?, output? }. The bundle has the shape of a recorded trace. After an error in
+// { ready } once Python has loaded, and then { bundle?, error?, line?, output? }. The bundle has the shape of a recorded trace. After an error in
 // edited code it holds the steps recorded before the error, and `line` is the line of the edited code
 // the error came from. If the code never finishes, the page simply terminates this worker.
 import { loadPyodide } from './pyodide/pyodide.mjs';
@@ -100,6 +100,8 @@ self.onmessage = async (event) => {
   try {
     ready ??= start(base);
     const pyodide = await ready;
+    // The page allows for the loading apart from the run, and times the run from here.
+    self.postMessage({ ready: true });
     const run = pyodide.globals.get('run_topic');
     const edited = typeof source === 'string';
     const result = JSON.parse(edited ? run(topic, JSON.stringify(data), source) : run(topic, JSON.stringify(data)));

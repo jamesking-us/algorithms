@@ -46,8 +46,8 @@ const speeds = [0.25, 0.5, 1, 2, 4, 8];
   <section class="compare-head">
     <h1>Side by side</h1>
     <p>
-      Run two algorithms on the same input and watch how differently they go about it. Both are played at the
-      same pace, one recorded step at a time. A recording includes bookkeeping steps as well as real work, so
+      Run two algorithms on the same input and watch how differently they go about it. They are played
+      in step: each time one takes a recorded step, so does the other. A recording includes bookkeeping steps as well as real work, so
       for the cost that matters read the operation counts under each picture.
     </p>
     <div class="compare-bar">
@@ -126,11 +126,20 @@ const speeds = [0.25, 0.5, 1, 2, 4, 8];
       root.querySelector<HTMLSelectElement>('.pane-topic')!.value = topic;
       root.querySelector<HTMLAnchorElement>('.pane-open')!.href = `${data.topics}${topic}/`;
       players[side] = player;
+      if (players.a && players.b) players.a.goInStepWith(players.b);
       player.setSpeed(Number(speed.value));
     }
 
+    /** Play was pressed before both recordings had arrived: neither starts without the other. */
+    let waiting = false;
+
     function report(): void {
       let playing = false;
+      if (waiting && both().every((p) => p.progress.length > 0)) {
+        waiting = false;
+        drive('play');
+        return;
+      }
       for (const side of ['a', 'b'] as Side[]) {
         const player = players[side];
         if (!player) continue;
@@ -153,6 +162,11 @@ const speeds = [0.25, 0.5, 1, 2, 4, 8];
 
     function drive(name: string): void {
       const list = both();
+      if (name === 'play' && list.some((p) => p.progress.length === 0)) {
+        waiting = !waiting;
+        return;
+      }
+      waiting = false;
       if (name === 'play') {
         if (list.some((p) => p.progress.playing)) list.forEach((p) => p.command('pause'));
         else {

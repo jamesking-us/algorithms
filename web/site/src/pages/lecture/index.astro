@@ -57,13 +57,14 @@ const data = {
         <span class="lecture-where"></span>
         <strong class="lecture-name"></strong>
         <button type="button" class="lecture-next" aria-label="Next stop" title="Next stop (PageDown or N)">Next ›</button>
+        <button type="button" class="lecture-leave" aria-label="Leave full screen" title="Leave full screen (Esc)">✕</button>
       </div>
       <iframe class="lecture-frame" title="The animation for this stop" allow="fullscreen" hidden></iframe>
       <p class="lecture-note" hidden></p>
       <div class="lecture-empty">
         <p>
           There are no stops yet. Open a topic from the <a href={base()}>catalog</a>, move to the step you want to
-          show, and press <strong>Add this step to my lecture</strong>. Or start from a course: every course on the
+          show, and press <strong>Add this step to my lecture</strong>. Or start from a course: every course on the{' '}
           <a href={`${base()}courses/`}>courses page</a> has a <strong>Present this course</strong> link.
         </p>
       </div>
@@ -87,7 +88,7 @@ const data = {
       add: q<HTMLFormElement>('.lecture-add'), status: q('.lecture-status'), show: q('.lecture-show'),
       frame: q<HTMLIFrameElement>('.lecture-frame'), note: q('.lecture-note'), empty: q('.lecture-empty'),
       where: q('.lecture-where'), name: q('.lecture-name'), previous: q<HTMLButtonElement>('.lecture-previous'),
-      next: q<HTMLButtonElement>('.lecture-next'), present: q<HTMLButtonElement>('.lecture-present'),
+      next: q<HTMLButtonElement>('.lecture-next'), present: q<HTMLButtonElement>('.lecture-present'), leave: q<HTMLButtonElement>('.lecture-leave'),
       copy: q<HTMLButtonElement>('.lecture-copy'), clear: q<HTMLButtonElement>('.lecture-clear'),
     };
 
@@ -331,7 +332,18 @@ const data = {
       if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, byHand);
       else byHand();
     });
-    el.present.addEventListener('click', () => void el.show.requestFullscreen?.());
+    /** An iPhone lets only a video have the screen: the lecture then fills the window. */
+    const presenting = (on: boolean): void => {
+      el.show.classList.toggle('presenting', on);
+      document.documentElement.classList.toggle('lecture-behind', on);
+    };
+    el.present.addEventListener('click', () => {
+      if (!el.show.requestFullscreen) presenting(true);
+      else el.show.requestFullscreen().catch(() => presenting(true));
+    });
+    el.leave.addEventListener('click', () => (document.fullscreenElement ? void document.exitFullscreen() : presenting(false)));
+    // The animation inside may have the screen to itself for a while; that is not the end of the lecture's turn.
+    document.addEventListener('fullscreenchange', () => presenting(document.fullscreenElement === el.show));
     el.previous.addEventListener('click', () => go(at - 1));
     el.next.addEventListener('click', () => go(at + 1));
 
@@ -340,6 +352,7 @@ const data = {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if ((event.target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable]')) return;
       if (event.key === 'PageDown' || event.key === 'n' || event.key === 'N') go(at + 1);
+      else if (event.key === 'Escape' && el.show.classList.contains('presenting')) presenting(false);
       else if (event.key === 'PageUp' || event.key === 'p' || event.key === 'P') go(at - 1);
       else return;
       event.preventDefault();

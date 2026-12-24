@@ -31,6 +31,8 @@ export interface Way {
   inward?: boolean;
   /** Whether it is better not shown than written over other text. */
   drops?: boolean;
+  /** The share of its area that may lie on other text before it is dropped, if not LOST. */
+  slack?: number;
 }
 
 export interface Shift {
@@ -142,7 +144,7 @@ export function declutter(pieces: Piece[], stage: { width: number; height: numbe
       for (const dx of across) for (const dy of along) if (dx !== 0 || dy !== 0) offer(dx, dy);
     }
     // Covered, as its reader or the other label's would see it: a long name can hide a short one whole.
-    const covered = left > LOST * piece.w * piece.h
+    const covered = left > (way.slack ?? LOST) * piece.w * piece.h
       || near.some((box) => shared(piece, box, best.dx, best.dy) > LOST * Math.min(piece.w * piece.h, box.w * box.h));
     const hidden = !!way.drops && covered;
     if (hidden) best = { dx: 0, dy: 0 };
@@ -171,8 +173,12 @@ const GIVES_WAY = new Set(['ap-weight', 'ap-note']);
 
 export function wayOf(classes: DOMTokenList | string[], text = ''): Way | null {
   for (const name of classes) {
+    // The name of a box, written in it, is where it belongs.
+    if (name === 'ap-inside') return null;
+  }
+  for (const name of classes) {
     if (!(name in WAYS)) continue;
-    return GIVES_WAY.has(name) && text.length >= WORDY ? { ...WAYS[name], drops: true } : WAYS[name];
+    return GIVES_WAY.has(name) && text.length >= WORDY ? { ...WAYS[name], drops: true, slack: 0.12 } : WAYS[name];
   }
   return null;
 }

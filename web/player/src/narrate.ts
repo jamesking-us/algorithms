@@ -1,6 +1,6 @@
 // Plain-language captions for trace events.
 
-import { findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State, type Structure } from './model';
+import { apply, emptyState, findEdge, type ArrayState, type BucketEntry, type BucketsState, type GraphState, type GridState, type SeqState, type State, type Structure } from './model';
 import { findNode, nodeText, type NodesState } from './nodes';
 import { layerName, type NetState } from './net';
 import { findPoint, formatNumber, type PlaneState, type PlotState } from './plane';
@@ -529,4 +529,27 @@ export function describe(e: TraceEvent, before: State, after: State): string {
 /** A path named like a label ("B3", "R1") takes no article; "the hull" and "the RK4 orbit" do. */
 export function pathName(name: string): string {
   return /^\S+$/.test(name) && /^[A-Z]|\d/.test(name) ? name : `the ${name}`;
+}
+
+/** Past this many steps the captions are not all written out just to find the longest. */
+const READ = 5000;
+
+/** The longest captions of a run, by their letters: among them is the one that takes the most lines. */
+export function longestCaptions(events: readonly TraceEvent[], count = 6): string[] {
+  const before = emptyState();
+  const after = emptyState();
+  const found = new Set<string>();
+  let least = 0;
+  for (const event of events.slice(0, READ)) {
+    apply(after, event);
+    const text = describe(event, before, after);
+    apply(before, event);
+    if (found.size === count && text.length <= least) continue;
+    found.add(text);
+    const kept = [...found].sort((a, b) => b.length - a.length).slice(0, count);
+    found.clear();
+    for (const caption of kept) found.add(caption);
+    least = kept[kept.length - 1].length;
+  }
+  return [...found];
 }

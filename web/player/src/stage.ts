@@ -33,6 +33,11 @@ export interface SceneView {
    * text apart by a distance in pixels. It should do nothing when the number has not changed.
    */
   setDensity?(unit: number): void;
+  /**
+   * Told the pixels per world unit the view will be drawn at and how many times its own width there
+   * is room for, returns how many times wider it draws itself, for a view whose text needs that.
+   */
+  stretch?(unit: number, most: number): number;
   /** Set animation targets from the structure's state. `focus` is the event being shown. */
   sync(structure: Structure, focus: TraceEvent | null, state: State): void;
   /** Move towards the targets. `rate` scales animation speed; Infinity snaps. */
@@ -231,7 +236,19 @@ export class Stage {
     const plan = balance(sizes, this.needs, room, this.yields);
     this.scales = plan.scales;
     const scaled = sizes.map((size, k) => ({ width: size.width * plan.scales[k], height: size.height * plan.scales[k] }));
-    const best = arrange(scaled, plan.columns, VIEW_GAP);
+    let best = arrange(scaled, plan.columns, VIEW_GAP);
+    // Width left over at the sides goes to the views that can spread their text over it.
+    const pixels = Math.min(room.width / best.width, room.height / best.height) / MARGIN;
+    const spare = Math.max(0, room.width / pixels / MARGIN - best.width) / plan.columns.length;
+    let spread = false;
+    for (const column of plan.columns) {
+      const width = Math.max(...column.map((k) => scaled[k].width)) + spare;
+      for (const k of column) {
+        const factor = this.views[k].stretch?.(pixels * plan.scales[k], width / scaled[k].width) ?? 1;
+        if (factor > 1) [scaled[k].width, spread] = [scaled[k].width * factor, true];
+      }
+    }
+    if (spread) best = arrange(scaled, plan.columns, VIEW_GAP);
     const distance = Math.max(best.height / 2 / half / (1 - covered), best.width / 2 / (half * aspect));
     this.distance = Math.max(1, distance) * MARGIN;
     const drop = this.distance * half * covered;

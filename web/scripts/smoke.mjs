@@ -1,5 +1,6 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
-// editing the Python or the TypeScript and running it, a lecture made from a course, a handout, and a video of a run.
+// editing the Python or the TypeScript and running it, a lecture made from a course, a handout, a video of a run,
+// two runs side by side, and the player on a phone.
 // Each check prints a line; the script exits with 1 if any fails.
 //
 //   npm run build && node scripts/smoke.mjs            every check
@@ -25,9 +26,11 @@ function expect(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-async function check(name, body) {
+const PHONE = { viewport: { width: 393, height: 660 }, hasTouch: true, isMobile: true };
+
+async function check(name, body, settings = {}) {
   if (!name.includes(only)) return;
-  const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block', acceptDownloads: true });
+  const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block', acceptDownloads: true, ...settings });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -153,6 +156,90 @@ await check('lecture: a topic page adds a stop', async (page) => {
   const stop = await page.evaluate(() => JSON.parse(localStorage.getItem('algoviz.lecture')).stops[0]);
   expect(stop.topic === 'graphs/dijkstra' && stop.step === 5 && !!stop.input, `the stop kept: ${JSON.stringify(stop)}`);
   expect((await page.textContent('.teach-open')).includes('1 stop'), 'the link does not count the stop');
+  await page.goto(`${origin}/lecture/`);
+  await page.waitForSelector('.lecture-stops li');
+  expect(!(await page.isVisible('.lecture-keep')), 'a lecture that is the reader\'s own offers to be made so');
+});
+
+await check('compare: both runs keep the same step', async (page) => {
+  await page.goto(`${origin}/compare/`);
+  await page.click('[data-both=play]');
+  const steps = () => page.evaluate(() => Array.from(document.querySelectorAll('algo-player'), (player) => player.progress));
+  let most = 0;
+  for (let k = 0; k < 16; k++) {
+    await page.waitForTimeout(500);
+    const [a, b] = await steps();
+    if (a.playing && b.playing) expect(a.step === b.step, `one is at step ${a.step}, the other at ${b.step}`);
+    most = Math.max(most, a.step);
+  }
+  expect(most > 5, `after eight seconds the runs are at step ${most}`);
+});
+
+const box = (page, selector) => page.evaluate((q) => {
+  const { top, bottom, left, width, height } = document.querySelector(q).getBoundingClientRect();
+  return { top, bottom, left, width, height };
+}, selector);
+
+for (const [name, offered] of [['given by the browser', true], ['where the browser has none to give', false]]) {
+  await check(`phone: full screen ${name}`, async (page) => {
+    // An iPhone has no full screen for anything but a video.
+    if (!offered) await page.addInitScript(() => { delete Element.prototype.requestFullscreen; });
+    await page.goto(`${origin}/topics/sorting/quicksort/`);
+    await loaded(page);
+    await page.click('[data-do=full]');
+    await page.waitForSelector('algo-player.ap-full');
+    await page.waitForTimeout(400);
+    const [player, stage, buttons] = [await box(page, 'algo-player'), await box(page, '.ap-stage'), await box(page, '.ap-transport')];
+    const window = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    expect(player.top === 0 && player.width === window.width && player.height === window.height, `the player takes ${player.width} by ${player.height}`);
+    expect(stage.height > 0.4 * window.height, `the animation is ${stage.height} pixels high`);
+    expect(buttons.bottom <= window.height, 'the buttons are off the screen');
+    await page.click('[data-do=full]');
+    await page.waitForSelector('algo-player:not(.ap-full)');
+  }, PHONE);
+}
+
+await check('phone: full screen held sideways', async (page) => {
+  await page.goto(`${origin}/topics/sorting/quicksort/`);
+  await loaded(page);
+  await page.click('[data-do=full]');
+  await page.waitForSelector('algo-player.ap-full');
+  await page.waitForTimeout(400);
+  const [stage, code, buttons] = [await box(page, '.ap-stage'), await box(page, '.ap-code'), await box(page, '.ap-transport')];
+  expect(stage.height > 150 && code.left >= stage.left + stage.width && buttons.bottom <= 370, `stage ${JSON.stringify(stage)}, code ${JSON.stringify(code)}, buttons ${JSON.stringify(buttons)}`);
+}, { ...PHONE, viewport: { width: 740, height: 370 } });
+
+await check('phone: the buttons stay put, and nothing typed into is small enough to zoom', async (page) => {
+  await page.goto(`${origin}/topics/graphs/dijkstra/`);
+  await loaded(page);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+  const at = (await box(page, '.ap-buttons')).top;
+  for (let k = 0; k < 40; k++) {
+    await page.evaluate(() => document.querySelector('algo-player').command('forward'));
+    const now = (await box(page, '.ap-buttons')).top;
+    expect(Math.abs(now - at) < 1, `at step ${k + 1} the buttons moved by ${now - at} pixels`);
+  }
+  await page.click('.ap-edit');
+  await page.waitForSelector('.cm-content');
+  const small = () => page.evaluate(() => Array.from(document.querySelectorAll('input:not([type=range], [type=checkbox]), select, textarea, .cm-content'))
+    .filter((field) => parseFloat(getComputedStyle(field).fontSize) < 16).map((field) => field.className || field.id || field.name));
+  expect((await small()).length === 0, `small: ${await small()}`);
+  for (const path of ['', 'compare/', 'lecture/', 'handout/']) {
+    await page.goto(`${origin}/${path}`);
+    expect((await small()).length === 0, `small on /${path}: ${await small()}`);
+  }
+}, PHONE);
+
+await check('predict: the question leaves the picture in view', async (page) => {
+  await page.goto(`${origin}/topics/sorting/quicksort/`);
+  await loaded(page);
+  await page.click('.ap-quiz-toggle');
+  for (let k = 0; k < 40 && !(await page.isVisible('.ap-quiz-card')); k++) await page.click('[data-do=forward]');
+  const [stage, card] = [await box(page, '.ap-stage'), await box(page, '.ap-quiz-card')];
+  expect(card.top >= stage.bottom, `the card starts ${stage.bottom - card.top} pixels up the stage`);
+  await page.click('.ap-quiz-stop');
+  expect(!(await page.isVisible('.ap-quiz-card')), 'the card did not close');
 });
 
 await check('handout: six frames and the code', async (page) => {

@@ -17,6 +17,8 @@ const BAR = 1;
 const BELOW = 2.1; // room under the floor for indices, ranges and pointers
 /** More room under the floor when some names under the bars take two lines. */
 const NAME_DROP = 0.34;
+/** More again when both the pointers and the ranges under it have names, on a line each. */
+const CROWDED = 0.9;
 const ABOVE = 1.0; // room over the tallest bar for its value
 
 const MIRROR_VERTEX = /* glsl */ `
@@ -93,18 +95,24 @@ export class ArrayView implements SceneView {
   private readonly labelled: boolean;
   /** Extra room under the floor for names set on two lines, or 0. */
   private readonly drop: number;
+  /** Room under the floor for indices, ranges and pointers. */
+  private readonly below: number;
 
   /** `final` is the array at the end of the trace; its length fixes the layout. */
   /** How far the slots stand right of centre, to leave room on the left for the array's name. */
   readonly shift: number;
 
-  /** `titled` says the array shares the stage with others, so its name is shown beside it. */
-  constructor(final: ArrayState, options: { tallest?: number; titled?: boolean } = {}) {
+  /**
+   * `titled` says the array shares the stage with others, so its name is shown beside it; `crowded`
+   * that names of places and of stretches of it are written under the bars at the same time.
+   */
+  constructor(final: ArrayState, options: { tallest?: number; titled?: boolean; crowded?: boolean } = {}) {
     this.shift = options.titled ? Math.min(3.2, 0.27 * final.id.length + 0.2) / 2 : 0;
     this.labelled = !!final.labelled;
     this.drop = this.labelled && final.items.some((item) => nameLayout(item.label ?? '').wrap) ? NAME_DROP : 0;
     this.n = Math.max(1, final.items.length);
     this.tallest = options.tallest ?? Math.max(4, this.n * PITCH * 0.4);
+    this.below = BELOW + (options.crowded ? CROWDED : 0);
     this.floor = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5 }));
     this.floor.scale.set(this.n * PITCH + 0.6, 0.03, 0.03);
     this.floor.position.set(this.shift, this.floorY, BAR / 2);
@@ -126,11 +134,11 @@ export class ArrayView implements SceneView {
   }
 
   size(): { width: number; height: number } {
-    return { width: this.n * PITCH + 1.5 + 2 * this.shift, height: this.tallest + ABOVE + BELOW + this.drop };
+    return { width: this.n * PITCH + 1.5 + 2 * this.shift, height: this.tallest + ABOVE + this.below + this.drop };
   }
 
   private get floorY(): number {
-    return -(this.tallest + ABOVE + BELOW + this.drop) / 2 + BELOW + this.drop;
+    return -(this.tallest + ABOVE + this.below + this.drop) / 2 + this.below + this.drop;
   }
 
   private slotX(i: number): number {
@@ -429,8 +437,9 @@ export class ArrayView implements SceneView {
     const worldScale = this.group.getWorldScale(WORLD_SCALE).y;
     for (const bar of this.bars.values()) {
       const target = bar.target;
-      const travel = target.x - bar.x;
       bar.x = damp(bar.x, target.x, lambda, dt);
+      // What is still to go: nothing, once a jump to a step has put the bar in its place.
+      const travel = target.x - bar.x;
       bar.height = damp(bar.height, target.height, lambda, dt);
       bar.base = damp(bar.base, target.base, lambda, dt);
       bar.lift = damp(bar.lift, target.lift, lambda * 1.4, dt);

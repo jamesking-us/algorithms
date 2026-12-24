@@ -230,28 +230,29 @@ algo-player .ap-message, algo-player .ap-waiting {
 algo-player .ap-waiting { pointer-events: none; }
 algo-player .ap-message[hidden], algo-player .ap-waiting[hidden] { display: none; }
 
-/* Predict the next step: a card over the lower part of the stage, so the picture stays in view. */
+/* Predict the next step: a card laid over the caption and the controls, which have nothing to do
+   until it is answered, so that the whole picture stays in view. */
 algo-player .ap-quiz {
-  position: absolute;
-  inset: auto 0 0 0;
+  position: relative;
   z-index: 5;
-  display: flex;
-  justify-content: center;
-  padding: 14px;
-  background: linear-gradient(to top, color-mix(in srgb, var(--stage-bg) 92%, transparent) 55%, transparent);
+  height: 0;
+  /* It takes no room of its own: neither its height nor the gap before the caption. */
+  margin-bottom: -10px;
 }
 algo-player .ap-quiz[hidden] { display: none; }
 algo-player .ap-quiz-card {
-  width: min(640px, 100%);
+  position: absolute;
+  inset: 0 0 auto 0;
   padding: 12px 14px 14px;
   border-radius: 14px;
   background: var(--panel);
   border: 1px solid var(--accent);
   box-shadow: var(--shadow);
 }
-algo-player .ap-quiz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 0.95rem; }
+algo-player .ap-quiz-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 0.95rem; }
 algo-player .ap-quiz-score { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-algo-player .ap-quiz-choices { display: grid; gap: 6px; }
+algo-player .ap-quiz-head .ap-quiz-stop { margin-left: auto; height: auto; padding: 4px 10px; font-size: 0.8rem; color: var(--muted); }
+algo-player .ap-quiz-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 6px; }
 algo-player .ap-quiz-choices button {
   display: block;
   height: auto;
@@ -290,6 +291,9 @@ algo-player .ap-caption {
   font-weight: 550;
 }
 
+/* A copy that is only measured (see steadyCaption in player.ts). */
+algo-player .ap-caption.ap-probe { position: absolute; left: 0; right: 0; visibility: hidden; pointer-events: none; }
+
 algo-player .ap-stepno {
   flex: none;
   font-size: 0.78rem;
@@ -310,7 +314,12 @@ algo-player .ap-transport {
 algo-player .ap-scrub { order: -1; flex: 1 0 100%; }
 algo-player .ap-field:first-of-type { margin-left: auto; }
 
-algo-player .ap-buttons { display: flex; gap: 4px; }
+algo-player .ap-buttons,
+algo-player .ap-tools { display: flex; gap: 4px; }
+/* The input's box gives way first, so that on most screens all of this is one row. */
+algo-player .ap-field-input { flex: 1 1 150px; max-width: 24rem; }
+algo-player .ap-field-input select { flex: 1; }
+algo-player[compact] .ap-tools { display: none; }
 
 algo-player button {
   display: inline-grid;
@@ -670,26 +679,36 @@ algo-player .ap-try-watch > summary { cursor: pointer; color: var(--accent); }
 
 /* -- lecture mode (full screen) and small screens ----------------------------------- */
 
-algo-player:fullscreen {
+/* The player has the whole screen, or the whole window where the browser does not give the screen away (an iPhone). */
+algo-player.ap-full {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
   padding: 16px;
   background: var(--bg);
   grid-template-columns: minmax(0, 1fr) var(--ap-gap) minmax(320px, var(--ap-code-width, 38%));
   grid-template-rows: minmax(0, 1fr);
   font-size: 1.15rem;
 }
+.ap-behind, .ap-behind body { overflow: hidden; }
 
 /* The panels sit beside the stage, so in lecture mode the stage takes all the height there is. */
-algo-player:fullscreen .ap-stage { height: auto; flex: 1; min-height: 0; max-height: none; }
-algo-player:fullscreen .ap-side,
-algo-player:fullscreen .ap-code { min-height: 0; }
-algo-player:fullscreen .ap-caption { font-size: 1.5rem; }
-algo-player:fullscreen .ap-source pre { font-size: 1rem; }
+algo-player.ap-full .ap-main { min-height: 0; }
+algo-player.ap-full .ap-stage,
+algo-player.ap-full .ap-stage.ap-tall { height: auto; flex: 1; min-height: 0; max-height: none; }
+algo-player.ap-full .ap-side,
+algo-player.ap-full .ap-code { min-height: 0; }
+algo-player.ap-full .ap-caption { font-size: 1.5rem; }
+algo-player.ap-full .ap-source pre { font-size: 1rem; }
+algo-player [data-do='full'][aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 /* A phone held upright: a square stage gives views stacked one above another room to be read. */
 @media (max-width: 600px) {
   algo-player .ap-stage { height: 100cqw; max-height: 70vh; }
   /* Several views one above another are short of height, not width (Stage.wantsHeight). */
   algo-player .ap-stage.ap-tall { height: 130cqw; }
+  /* In a frame (a lecture on a phone) the stage leaves room for the controls. */
+  body.bare algo-player .ap-stage { min-height: 200px; max-height: max(200px, calc(100vh - 335px)); }
 }
 
 @media (max-width: 960px) {
@@ -697,6 +716,53 @@ algo-player:fullscreen .ap-source pre { font-size: 1rem; }
   algo-player .ap-divider { display: none; }
   algo-player .ap-side { display: contents; }
   algo-player .ap-code { height: 420px; flex: none; order: 1; }
+}
+
+/* Lecture mode on a small screen. Held upright, a phone shows the animation and its controls alone,
+   and a tablet the code under them; held sideways, the code stands beside the animation. */
+@media (max-width: 960px), (max-height: 520px) {
+  algo-player.ap-full { padding: 8px; gap: 8px; font-size: 1rem; }
+  algo-player.ap-full .ap-main { gap: 8px; }
+  algo-player.ap-full .ap-caption { font-size: 1.05rem; padding: 7px 12px; }
+  algo-player.ap-full .ap-source pre { font-size: 0.82rem; }
+  algo-player.ap-full .ap-divider,
+  algo-player.ap-full .ap-tray { display: none; }
+}
+@media (max-width: 960px) and (orientation: portrait) {
+  algo-player.ap-full { grid-template-columns: minmax(0, 1fr); }
+  algo-player.ap-full .ap-code { display: none; }
+}
+@media (min-width: 700px) and (max-width: 960px) and (min-height: 800px) and (orientation: portrait) {
+  algo-player.ap-full { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+  algo-player.ap-full .ap-code { display: flex; height: auto; }
+}
+@media (max-width: 960px) and (orientation: landscape), (max-height: 520px) {
+  algo-player.ap-full { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  algo-player.ap-full .ap-side { display: flex; }
+  algo-player.ap-full .ap-code { height: auto; flex: 1; }
+}
+/* Short of height, the controls take one row: what only sets the player up can be done outside. */
+@media (max-height: 520px) {
+  algo-player.ap-full .ap-transport { flex-wrap: nowrap; gap: 8px; }
+  algo-player.ap-full .ap-scrub { order: 0; flex: 1 1 60px; min-width: 40px; }
+  algo-player.ap-full .ap-field,
+  algo-player.ap-full [data-do='snap'],
+  algo-player.ap-full [data-do='film'],
+  algo-player.ap-full [data-do='theme'] { display: none; }
+}
+
+/* Under a finger: buttons big enough to hit, and text of 16 pixels in whatever is typed into or
+   chosen from, below which an iPhone zooms the page in and leaves it so. */
+@media (pointer: coarse) {
+  algo-player .ap-transport button { min-width: 44px; height: 44px; }
+  algo-player select { height: 44px; font-size: 16px; }
+  algo-player .ap-edit,
+  algo-player .ap-editor button,
+  algo-player .ap-tabs button { min-height: 40px; }
+  algo-player .ap-film-fields input,
+  algo-player .ap-film-fields select,
+  algo-player .cm-editor .cm-content { font-size: 16px; }
+  algo-player .cm-editor .cm-gutters { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -744,13 +810,13 @@ algo-player .ap-title {
 }
 
 algo-player .ap-bucket {
-  font-size: calc(var(--u) * 0.36px);
+  font-size: calc(var(--u) * var(--text, 0.4) * 0.9px);
   font-family: var(--font-code);
   font-weight: 500;
   color: var(--stage-muted);
 }
 
-algo-player .ap-entry { font-size: calc(var(--u) * 0.4px); }
+algo-player .ap-entry { font-size: calc(var(--u) * var(--text, 0.4) * 1px); }
 
 algo-player .ap-tick {
   font-size: clamp(var(--least-small), calc(var(--u) * 0.3px), 15px);

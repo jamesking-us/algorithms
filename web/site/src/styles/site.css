@@ -147,9 +147,9 @@ body.bare algo-player { --around-stage: 280px; }
 
 h2.section { margin: 0 0 14px; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
-.catalog-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 14px; }
-.catalog-head h2.section { margin: 0; }
-.search { position: relative; flex: 1 1 280px; max-width: 460px; }
+body.finding .browse { display: none; }
+body.finding .hero { padding-bottom: 16px; }
+.search { display: block; position: relative; max-width: 520px; margin: 22px 0 0; }
 .search input {
   width: 100%;
   box-sizing: border-box;
@@ -177,7 +177,7 @@ h2.section { margin: 0 0 14px; font-size: 0.78rem; font-weight: 650; letter-spac
   pointer-events: none;
 }
 .search input:focus + kbd { display: none; }
-.found { margin: -4px 0 12px; font-size: 0.82rem; color: var(--muted); }
+.hero .found { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
 .newest { margin: 0 0 40px; }
 .jump { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 16px; font-size: 0.84rem; }
 .module { scroll-margin-top: 16px; }
@@ -507,6 +507,7 @@ algo-player .ap-source pre { tab-size: 4; }
 }
 .lecture-title { font-size: 1.05rem; font-weight: 650; }
 .lecture-title:read-only { border-color: transparent; background: transparent; padding-left: 0; }
+.lecture-shared[hidden] { display: none; }
 .lecture-shared { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
 .lecture-stops { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 62vh; overflow: auto; counter-reset: stop; }
 .lecture-stops:empty { display: none; }
@@ -540,9 +541,18 @@ algo-player .ap-source pre { tab-size: 4; }
 .lecture-note { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); white-space: pre-wrap; }
 .lecture-empty { padding: 28px; border-radius: 14px; border: 1px dashed var(--border); color: var(--muted); }
 .lecture-empty p { margin: 0; max-width: 640px; }
-.lecture-show:fullscreen { padding: 12px 16px; }
-.lecture-show:fullscreen .lecture-frame { flex: 1; height: auto; min-height: 0; }
-.lecture-show:fullscreen .lecture-note { font-size: 1.1rem; }
+.lecture .lecture-leave { display: none; }
+/* The whole screen, or the whole window where the browser does not give the screen away (an iPhone). */
+.lecture-show.presenting { position: fixed; inset: 0; z-index: 1000; padding: 12px 16px; }
+.lecture-show.presenting .lecture-leave { display: block; }
+.lecture-show.presenting .lecture-frame { flex: 1; height: auto; min-height: 0; }
+.lecture-show.presenting .lecture-note { font-size: 1.1rem; }
+.lecture-behind, .lecture-behind body { overflow: hidden; }
+@media (max-width: 600px), (max-height: 520px) {
+  .lecture-show.presenting { padding: 6px; gap: 6px; }
+  .lecture-show.presenting .lecture-note { max-height: 22vh; overflow: auto; font-size: 0.95rem; padding: 8px 12px; }
+  .lecture-bar .lecture-name { font-size: 0.9rem; }
+}
 .course-present { font-size: 0.86rem; font-weight: 600; white-space: nowrap; }
 .course > h2 .course-present { margin-left: 12px; }
 .unit h3 .course-present { float: right; font-weight: 500; }
@@ -584,7 +594,7 @@ algo-player .ap-source pre { tab-size: 4; }
 .handout-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 0.76rem; color: #3a4252; }
 .handout-key span { display: inline-flex; align-items: center; gap: 6px; }
 .handout-key span::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--c); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-.handout-frames { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.handout-frames { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 .handout-frames li { break-inside: avoid; }
 .handout-frames figure { margin: 0; }
 .handout-frames img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border: 1px solid #d5d9e2; border-radius: 4px; background: #fff; }
@@ -592,7 +602,8 @@ algo-player .ap-source pre { tab-size: 4; }
 .handout-frames figcaption span { font-weight: 650; color: #5b6475; }
 .handout-frames figcaption p { margin: 1px 0 0; }
 .handout-step { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.72rem; color: #5b6475; }
-.handout-step input { width: 5.2em; padding: 2px 6px; border: 1px solid #c5cad6; border-radius: 6px; font: inherit; background: #fff; color: #111; }
+.handout-step { flex-wrap: wrap; max-width: 100%; }
+.handout-step input { box-sizing: border-box; width: 5.6em; max-width: 100%; padding: 2px 6px; border: 1px solid #c5cad6; border-radius: 6px; font: inherit; background: #fff; color: #111; }
 .handout-source[hidden] { display: none; }
 .handout-listing pre {
   margin: 0; padding: 8px 0; border: 1px solid #d5d9e2; border-radius: 4px; background: #fff !important; overflow: visible;
@@ -605,12 +616,18 @@ algo-player .ap-source pre { tab-size: 4; }
 }
 .handout-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid #d5d9e2; font-size: 0.68rem; color: #5b6475; }
 /* The player that draws the frames: out of sight, but laid out at the size the frames are drawn at. */
-/* A small stage, drawn at several pixels for each of its own: on paper a frame is 6 cm wide, and
+/* A small stage, drawn at several pixels for each of its own: on paper a frame is 9 cm wide, and
    text sized for a large stage would be too small to read there. */
-.handout-stage { position: absolute; left: -200vw; top: 0; width: 460px; height: 345px; overflow: hidden; }
-.handout-stage algo-player .ap-stage { height: 345px; min-height: 0; max-height: none; }
+.handout-stage { position: absolute; left: -200vw; top: 0; width: 440px; height: 330px; overflow: hidden; }
+.handout-stage algo-player .ap-stage { height: 330px; min-height: 0; max-height: none; }
+
+@media (max-width: 620px) {
+  .handout { padding: 16px; }
+  .handout-frames { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media print {
+  .handout-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @page { margin: 12mm; }
   html, body { background: #fff !important; }
   .site-header, .site-footer, .site-legal, .handout-tools, .handout-step, .handout-stage { display: none !important; }
@@ -618,4 +635,9 @@ algo-player .ap-source pre { tab-size: 4; }
   .handout { max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
   .handout h2 { break-after: avoid; }
   .handout-source { break-before: auto; }
+}
+
+/* Below 16 pixels an iPhone zooms the page in on whatever is typed into or chosen from, and leaves it so. */
+@media (pointer: coarse) {
+  input:not([type='range'], [type='checkbox'], [type='radio']), select, textarea { font-size: 16px !important; }
 }

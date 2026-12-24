@@ -6,9 +6,9 @@
 
 import './player.css';
 
-import { treeFrames } from './forest';
+import { longestNames, treeFrames } from './forest';
 import { Model, type State, type TextState } from './model';
-import { describe } from './narrate';
+import { describe, longestCaptions } from './narrate';
 import { GAP, question, type Question } from './quiz';
 import type { FilmOptions, Sink } from './film';
 import { BAR, picture, snapshot, stageRules } from './snapshot';
@@ -16,7 +16,7 @@ import { spoken } from './spoken';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
 import { HeapView } from './scenes/heap';
-import { BucketsView } from './scenes/buckets';
+import { BucketsView, bucketWords } from './scenes/buckets';
 import { GraphView } from './scenes/graph';
 import { GridView } from './scenes/grid';
 import { NetView } from './scenes/net';
@@ -113,6 +113,11 @@ export class AlgoPlayer extends HTMLElement {
   private state!: State;
   private step = 0;
   private playing = false;
+  /** The longest captions of the run on screen, for the height they need. */
+  private longest: string[] = [];
+  /** Another player this one goes in step with, and which of the two keeps the time. */
+  private partner: AlgoPlayer | null = null;
+  private leads = false;
   private speed = 1;
   private elapsed = 0;
   private lastFrame = 0;
@@ -159,11 +164,14 @@ export class AlgoPlayer extends HTMLElement {
           <div class="ap-legend"></div>
           <div class="ap-message" role="status">Loading…</div>
           <div class="ap-waiting" aria-hidden="true" hidden></div>
-          <div class="ap-quiz" hidden>
-            <div class="ap-quiz-card" role="group" aria-label="Predict the next step">
-              <div class="ap-quiz-head"><strong>What happens next?</strong><span class="ap-quiz-score"></span></div>
-              <div class="ap-quiz-choices"></div>
+        </div>
+        <div class="ap-quiz" hidden>
+          <div class="ap-quiz-card" role="group" aria-label="Predict the next step">
+            <div class="ap-quiz-head">
+              <strong>What happens next?</strong><span class="ap-quiz-score"></span>
+              <button type="button" class="ap-quiz-stop" data-do="quiz" title="Stop asking (Q)">Stop asking</button>
             </div>
+            <div class="ap-quiz-choices"></div>
           </div>
         </div>
         <div class="ap-spoken ap-unseen"></div>
@@ -181,14 +189,16 @@ export class AlgoPlayer extends HTMLElement {
           <label class="ap-field">Speed
             <select class="ap-speed">${SPEEDS.map((s) => `<option value="${s}"${s === 1 ? ' selected' : ''}>${s}×</option>`).join('')}</select>
           </label>
-          <label class="ap-field">Input
+          <label class="ap-field ap-field-input">Input
             <select class="ap-input">${inputs.map((i) => `<option value="${i.id}">${i.title}</option>`).join('')}</select>
           </label>
+          <div class="ap-tools">
           <button type="button" data-do="quiz" class="ap-quiz-toggle" aria-pressed="false" aria-label="Predict the next step" title="Predict the next step: stop every few steps and ask what happens next (Q)">${icon('quiz')}</button>
           <button type="button" data-do="snap" aria-label="Save this step as an image" title="Save this step as an image for slides (S)">${icon('snap')}</button>
           <button type="button" data-do="film" aria-label="Save a video of this run" title="Save a video of this run, for slides (V)">${icon('film')}</button>
           <button type="button" data-do="theme" aria-label="Switch between stage and projector themes" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
           <button type="button" data-do="full" aria-label="Lecture mode" title="Lecture mode: full screen (F)">${icon('full')}</button>
+          </div>
         </div>
       </div>
       <div class="ap-divider" role="separator" aria-orientation="vertical" tabindex="0"
@@ -269,6 +279,7 @@ export class AlgoPlayer extends HTMLElement {
     // A compact player is one of several on a page: the page drives it, and the address belongs to the page.
     if (!this.compact) {
       document.addEventListener('keydown', this.onKey);
+      document.addEventListener('fullscreenchange', this.onFullscreen);
       window.addEventListener('hashchange', this.onHash);
     }
 
@@ -289,6 +300,9 @@ export class AlgoPlayer extends HTMLElement {
   disconnectedCallback(): void {
     cancelAnimationFrame(this.frameHandle);
     document.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('fullscreenchange', this.onFullscreen);
+    this.setFilled(false);
+    this.partner = null;
     window.removeEventListener('hashchange', this.onHash);
     this.themeObserver?.disconnect();
     this.resizeObserver?.disconnect();
@@ -317,7 +331,7 @@ export class AlgoPlayer extends HTMLElement {
     const frame = code.offsetWidth - code.clientWidth + (source.offsetWidth - source.clientWidth) + 2;
     const style = getComputedStyle(this);
     const width = this.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    const base = document.fullscreenElement === this ? 38 : 42;
+    const base = this.filled ? 38 : 42;
     const share = fitSplit(lines + frame, width, base);
     this.applySplit(share === base ? null : share, false);
   }
@@ -327,7 +341,7 @@ export class AlgoPlayer extends HTMLElement {
    * three lines would cover a third of a drawing that is already small.
    */
   private placeLegend(): void {
-    const out = this.el.stage.clientWidth < LEGEND_ROOM && document.fullscreenElement !== this;
+    const out = this.el.stage.clientWidth < LEGEND_ROOM;
     if (out === this.el.legend.classList.contains('ap-legend-out')) return;
     this.el.legend.classList.toggle('ap-legend-out', out);
     if (out) this.el.stage.before(this.el.legend);
@@ -368,6 +382,7 @@ export class AlgoPlayer extends HTMLElement {
       lastWidth = width;
       this.placeLegend();
       this.fitCode();
+      this.steadyCaption();
     });
     this.resizeObserver.observe(this);
     void document.fonts?.ready.then(() => this.fitCode());
@@ -445,7 +460,11 @@ export class AlgoPlayer extends HTMLElement {
       const structure = final.structures[id];
       if (structure.kind === 'array') {
         const titled = final.order.filter((other) => final.structures[other].kind === 'array').length > 1;
-        this.views.push({ id, view: structure.layout === 'heap' ? new HeapView(structure, { titled }) : new ArrayView(structure, { titled }) });
+        // Named bars that share a crowded stage are drawn lower, so that they can be wider: a name has its bar's width.
+        const shared = structure.labelled && final.order.filter((other) => final.structures[other].kind !== 'seq').length > 2;
+        const has = (op: string) => bundle.events.some((event) => event.op === op && event.id === id);
+        const lower = shared ? { tallest: Math.max(3, structure.items.length * 0.25), crowded: has('array.pointer') && has('array.range') } : {};
+        this.views.push({ id, view: structure.layout === 'heap' ? new HeapView(structure, { titled }) : new ArrayView(structure, { titled, ...lower }) });
       }
       else if (structure.kind === 'graph') {
         // Two graphs on one stage (a graph and one derived from it) need their names to be told apart.
@@ -459,12 +478,12 @@ export class AlgoPlayer extends HTMLElement {
       }
       else if (structure.kind === 'buckets') {
         const titled = final.order.filter((other) => final.structures[other].kind === 'buckets').length > 1;
-        this.views.push({ id, view: new BucketsView(structure, { titled }) });
+        this.views.push({ id, view: new BucketsView(structure, { titled, words: bucketWords(bundle.events, id) }) });
       }
       else if (structure.kind === 'nodes') {
         const titled = final.order.filter((other) => final.structures[other].kind === 'nodes').length > 1;
         frames ??= treeFrames(bundle.events);
-        this.views.push({ id, view: new NodesView(structure, { titled, frame: frames.get(id) }) });
+        this.views.push({ id, view: new NodesView(structure, { titled, frame: frames.get(id), longest: longestNames(bundle.events, id) }) });
       }
       else if (structure.kind === 'net') this.views.push({ id, view: new NetView(structure) });
       else if (structure.kind === 'plane') this.views.push({ id, view: new PlaneView(structure) });
@@ -487,9 +506,36 @@ export class AlgoPlayer extends HTMLElement {
     this.stage.layout();
     this.markInstrumentation(bundle);
 
+    this.longest = longestCaptions(bundle.events);
+    this.steadyCaption();
+
     this.el.scrub.max = String(this.model.length);
     this.step = -1;
     this.goTo(step, true);
+  }
+
+  /**
+   * On a narrow screen most captions take two lines and some three or more. The caption keeps the
+   * height of the tallest one of the run, so that the buttons under it stay where the finger is.
+   */
+  private steadyCaption(): void {
+    const box = this.el?.caption.parentElement;
+    if (!box) return;
+    box.style.minHeight = '';
+    if (!this.longest.length || !window.matchMedia('(max-width: 960px)').matches) return;
+    const probe = box.cloneNode(true) as HTMLElement;
+    probe.classList.add('ap-probe');
+    const [number, text] = [probe.querySelector('.ap-stepno')!, probe.querySelector('.ap-text')!];
+    text.removeAttribute('aria-live');
+    number.textContent = `${this.model?.length ?? 0} / ${this.model?.length ?? 0}`;
+    box.after(probe);
+    let tallest = 0;
+    for (const caption of this.longest) {
+      text.textContent = caption;
+      tallest = Math.max(tallest, probe.offsetHeight);
+    }
+    probe.remove();
+    box.style.minHeight = `${tallest}px`;
   }
 
   private buildLegend(events: TraceEvent[]): void {
@@ -657,6 +703,18 @@ export class AlgoPlayer extends HTMLElement {
     return { input: this.input, step: Math.max(0, this.step), length: this.model?.length ?? 0, playing: this.playing, lang: this.language };
   }
 
+  /** While both play, take each step together with `other`: this one keeps the time for both. */
+  goInStepWith(other: AlgoPlayer): void {
+    [this.partner, this.leads] = [other, true];
+    [other.partner, other.leads] = [this, false];
+  }
+
+  /** How long the step ahead stays on screen, or 0 at the end. */
+  private get ahead(): number {
+    const next = this.model?.events[this.step];
+    return next ? DURATIONS[next.op] ?? DEFAULT_DURATION : 0;
+  }
+
   setSpeed(speed: number): void {
     if (!SPEEDS.includes(speed)) return;
     this.speed = speed;
@@ -698,11 +756,39 @@ export class AlgoPlayer extends HTMLElement {
         void this.saveImage();
         break;
       case 'full':
-        if (document.fullscreenElement) void document.exitFullscreen();
-        else void this.requestFullscreen();
+        this.toggleFull();
         break;
     }
   }
+
+  // -- lecture mode ---------------------------------------------------------------------
+
+  /** Whether the player has the whole screen, or the whole window where a page may not take the screen. */
+  private get filled(): boolean {
+    return this.classList.contains('ap-full');
+  }
+
+  private setFilled(on: boolean): void {
+    if (on === this.filled) return;
+    this.classList.toggle('ap-full', on);
+    // The page behind must not scroll in the player's place.
+    document.documentElement.classList.toggle('ap-behind', on);
+    const button = this.querySelector<HTMLElement>('[data-do="full"]')!;
+    button.setAttribute('aria-pressed', String(on));
+    button.title = on ? 'Leave lecture mode (F)' : 'Lecture mode: full screen (F)';
+    this.fitCode();
+    this.steadyCaption();
+  }
+
+  /** An iPhone lets only a video have the screen, and a frame needs leave for it: the player then fills the window. */
+  private toggleFull(): void {
+    if (document.fullscreenElement === this) void document.exitFullscreen();
+    else if (this.filled) this.setFilled(false);
+    else if (!this.requestFullscreen) this.setFilled(true);
+    else this.requestFullscreen().catch(() => this.setFilled(true));
+  }
+
+  private readonly onFullscreen = (): void => this.setFilled(document.fullscreenElement === this);
 
   private play(): void {
     if (!this.model) return;
@@ -1015,17 +1101,22 @@ export class AlgoPlayer extends HTMLElement {
     this.lastFrame = now;
     if (this.filming) return;
 
-    if (this.playing && this.model) {
+    const together = this.partner?.playing ? this.partner : null;
+    if (this.playing && this.model && !(together && !this.leads)) {
       this.elapsed += dt * 1000 * this.speed;
       for (let guard = 0; guard < 64; guard++) {
-        const next = this.model.events[this.step];
-        if (!next) {
+        if (this.step >= this.model.length) {
           this.pause();
           break;
         }
-        const duration = DURATIONS[next.op] ?? DEFAULT_DURATION;
+        // Two players in step take the time of the longer of their two steps.
+        const duration = Math.max(this.ahead, together?.playing ? together.ahead : 0);
         if (this.elapsed < duration) break;
         this.elapsed -= duration;
+        if (together?.playing) {
+          if (together.ahead) together.advance();
+          else together.pause();
+        }
         if (!this.advance()) break;
       }
     }
@@ -1129,6 +1220,11 @@ export class AlgoPlayer extends HTMLElement {
       case 'Home': this.command('start'); break;
       case 'End': this.command('end'); break;
       case 'f': case 'F': this.command('full'); break;
+      case 'Escape':
+        // The browser leaves its own full screen by itself.
+        if (!this.filled || document.fullscreenElement) return;
+        this.setFilled(false);
+        break;
       case 't': case 'T': this.command('theme'); break;
       case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8': {
         const lang = Array.from(this.sources.keys())[Number(event.key) - 1];

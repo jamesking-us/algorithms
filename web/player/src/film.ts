@@ -258,7 +258,7 @@ export function openFilmDialog(host: FilmHost): void {
   dialog.innerHTML = `
     <form method="dialog">
       <h2>Save a video of this run</h2>
-      <p class="ap-film-about">The steps you choose are drawn frame by frame and saved as a file on your computer, for slides or a course page. Nothing is uploaded.</p>
+      <p class="ap-film-about">The steps you choose are drawn frame by frame and saved as a file on this device, for slides or a course page. Nothing is uploaded.</p>
       <div class="ap-film-fields">
         <label>From step <input type="number" name="from" min="0" step="1"></label>
         <label>to step <input type="number" name="to" min="1" step="1"></label>
