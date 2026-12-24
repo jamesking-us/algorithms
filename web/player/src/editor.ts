@@ -4,7 +4,7 @@
 // the editor.
 
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { keepAboveKeyboard } from './keyboard';
+import { holdInPlace, keepAboveKeyboard } from './keyboard';
 import { javascript } from '@codemirror/lang-javascript';
 import { python } from '@codemirror/lang-python';
 import { HighlightStyle, bracketMatching, indentUnit, syntaxHighlighting } from '@codemirror/language';
@@ -242,6 +242,8 @@ export function openEditor(host: EditorHost): Editor {
     printed.hidden = !result.output;
     printed.textContent = result.output ? `Printed:\n${result.output}` : '';
 
+    // The panels above can come and go with the new run; Run and what it says stay where they are.
+    const settle = holdInPlace(bar);
     const steps = result.bundle?.events.length ?? 0;
     let drawn = false;
     if (result.bundle && steps > 0) {
@@ -252,11 +254,13 @@ export function openEditor(host: EditorHost): Editor {
         drawn = true;
       } catch (error) {
         if (!result.error) {
+          settle();
           say(`Your code ran, but what it recorded could not be drawn: ${(error as Error).message}`, true);
           return;
         }
       }
     }
+    settle();
     if (result.error) {
       const line = result.line && text === source ? result.line : null;
       failed = line;
@@ -311,10 +315,14 @@ export function openEditor(host: EditorHost): Editor {
   });
   reset.disabled = text === host.original;
   keepAboveKeyboard(element, bar, () => {
-    // Where the line being typed is, or the edge of the code it has been scrolled past.
-    const code = frame.getBoundingClientRect();
-    const line = view.coordsAtPos(view.state.selection.main.head) ?? { top: code.top, bottom: code.top + 24 };
-    return { top: Math.max(code.top, line.top), bottom: Math.min(code.bottom, line.bottom) };
+    // The line being typed can be scrolled out of sight inside the editor, as when a phone is turned.
+    const block = view.lineBlockAt(view.state.selection.main.head);
+    const code = view.scrollDOM.getBoundingClientRect();
+    const top = () => view.documentTop + block.top;
+    if (top() < code.top || top() + block.height > code.bottom) {
+      view.scrollDOM.scrollTop += top() - code.top - (code.height - block.height) / 2;
+    }
+    return { top: top(), bottom: top() + block.height };
   });
 
   element.append(bar);

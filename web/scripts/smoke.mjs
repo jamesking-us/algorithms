@@ -271,13 +271,24 @@ await check('phone: Run stays on screen when the keyboard opens', async (page) =
 }, PHONE);
 
 // An iPhone's keyboard covers the page without changing its height, and slides in over several steps. The page
-// only learns of it from visualViewport, which is played here.
-const TOUCH = { hasTouch: true, isMobile: true };
-for (const [name, size, left] of [['upright', { width: 402, height: 874 }, 566], ['sideways', { width: 874, height: 402 }, 238]]) {
+// only learns of it from visualViewport, which is played here: as it should be, late, and not at all.
+// Safari does not hold the page in place either when something above the reader changes height.
+const UPRIGHT = { width: 402, height: 874, left: 566, free: 466 }; // `free`: what Safari's own buttons leave
+const SIDEWAYS = { width: 874, height: 402, left: 238, free: 181 };
+for (const [name, held, language, told] of [
+  ['upright', UPRIGHT, 'typescript', 'at once'],
+  ['upright, told late', UPRIGHT, 'python', 'late'],
+  ['upright, never told', UPRIGHT, 'typescript', 'never'],
+  ['sideways', SIDEWAYS, 'python', 'at once'],
+  ['sideways, told late', SIDEWAYS, 'typescript', 'late'],
+  ['sideways, never told', SIDEWAYS, 'python', 'never'],
+]) {
   await check(`phone: the code and Run are in sight when the keyboard opens, ${name}`, async (page) => {
     await page.addInitScript(() => {
-      const seen = Object.assign(new EventTarget(), { height: innerHeight, offsetTop: 0, offsetLeft: 0, scale: 1 });
+      let above = null; // what the keyboard leaves; the page has no size of its own yet
+      const seen = Object.assign(new EventTarget(), { offsetTop: 0, offsetLeft: 0, scale: 1 });
       Object.defineProperty(seen, 'width', { get: () => innerWidth });
+      Object.defineProperty(seen, 'height', { get: () => above ?? innerHeight, set: (to) => (above = to) });
       Object.defineProperty(window, 'visualViewport', { value: seen });
       window.slide = async (to) => {
         const from = seen.height;
@@ -288,22 +299,28 @@ for (const [name, size, left] of [['upright', { width: 402, height: 874 }, 566],
         }
       };
     });
-    const inSight = async (when) => {
-      await page.waitForTimeout(1300);
-      const [run, line] = await page.evaluate(() => {
-        const at = document.querySelector('algo-player .cm-cursor-primary').getBoundingClientRect();
-        const run = document.querySelector('.ap-edit-run').getBoundingClientRect();
-        return [{ top: run.top, bottom: run.bottom }, { top: at.top, bottom: at.bottom }];
-      });
-      const free = left - (name === 'upright' ? 100 : 57); // what Safari's own buttons leave above the keyboard
-      expect(line.top >= 0 && line.bottom <= free, `${when}, the line is at ${line.top} to ${line.bottom}, of ${free}`);
-      if (name === 'upright') expect(run.top >= 50 && run.bottom <= free, `${when}, Run is at ${run.top} to ${run.bottom}`);
+    const other = held === UPRIGHT ? SIDEWAYS : UPRIGHT;
+    const keyboard = async (left) => {
+      if (told === 'late') await page.waitForTimeout(1500);
+      if (told !== 'never') await page.evaluate((to) => window.slide(to), left);
     };
-    await page.goto(`${origin}/topics/sorting/bubble-sort/#lang=typescript`);
+    const inSight = async (when, now = held) => {
+      await page.waitForTimeout(1800);
+      const [run, line, code] = await page.evaluate(() => ['.ap-edit-run', 'algo-player .cm-cursor-primary', '.ap-edit-code'].map((name) => {
+        const { top, bottom } = document.querySelector(name).getBoundingClientRect();
+        return { top, bottom };
+      }));
+      const { free } = now;
+      expect(line.top >= 0 && line.bottom <= free, `${when}, the line is at ${line.top} to ${line.bottom}, of ${free}`);
+      expect(line.top >= code.top - 2 && line.bottom <= code.bottom + 2, `${when}, the line is scrolled out of the editor`);
+      if (now === UPRIGHT) expect(run.top >= 50 && run.bottom <= free, `${when}, Run is at ${run.top} to ${run.bottom}`);
+    };
+    await page.goto(`${origin}/topics/sorting/bubble-sort/#lang=${language}`);
+    await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
     await loaded(page);
     await page.click('.ap-edit');
     await page.waitForSelector('.cm-content');
-    await page.evaluate((to) => window.slide(to), left);
+    await keyboard(held.left);
     await inSight('after Edit and run');
 
     // The keyboard is put away, the page scrolled until the code is low on the screen, and a line tapped there.
@@ -311,24 +328,56 @@ for (const [name, size, left] of [['upright', { width: 402, height: 874 }, 566],
       document.activeElement.blur();
       await window.slide(to);
       const code = document.querySelector('.ap-edit-code').getBoundingClientRect();
-      scrollBy({ top: code.top - to + 150, behavior: 'instant' });
-    }, size.height);
+      scrollBy({ top: code.top - to + 260, behavior: 'instant' });
+    }, held.height);
     await page.waitForTimeout(200);
-    const { x, y } = await page.evaluate(() => {
-      const line = document.querySelectorAll('.cm-line')[4].getBoundingClientRect();
-      return { x: line.left + 60, y: line.top + 8 };
+    const tapped = page.locator('.cm-line', { hasText: /swapped = [tT]rue/ }).first();
+    const at = await page.evaluate(() => {
+      const code = document.querySelector('.ap-edit-code').getBoundingClientRect();
+      const lines = [...document.querySelectorAll('.cm-line')].map((line) => line.getBoundingClientRect());
+      const last = lines.filter((line) => line.bottom <= Math.min(code.bottom, innerHeight)).at(-1);
+      return { x: last.left + 60, y: last.top + 8 };
     });
-    await page.touchscreen.tap(x, y);
-    await page.evaluate((to) => window.slide(to), left);
+    await page.touchscreen.tap(at.x, at.y);
+    await keyboard(held.left);
     await inSight('after a tap low on the screen');
 
-    // Safari's bar comes and goes as the reader scrolls: the page is theirs, and stays where they put it.
-    await page.evaluate(() => scrollBy({ top: -200, behavior: 'instant' }));
+    // A reader who scrolls has the page, whatever the browser's bars do then.
+    const finger = await page.context().newCDPSession(page);
+    const y = held.free - 60;
+    await finger.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 8, y }] });
+    for (const by of [15, 40, 70]) await finger.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 8, y: y - by }] });
+    await finger.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.evaluate(() => scrollBy({ top: -250, behavior: 'instant' }));
+    await page.waitForTimeout(300);
     const before = await page.evaluate(() => scrollY);
-    await page.evaluate((to) => window.slide(to), left - 50);
+    if (told !== 'never') await page.evaluate((to) => window.slide(to), held.left - 50);
     await page.waitForTimeout(1300);
-    expect(await page.evaluate(() => scrollY) === before, 'the page moved by itself while the reader scrolled');
-  }, { ...TOUCH, viewport: size });
+    const after = await page.evaluate(() => scrollY);
+    expect(after === before, `the page moved by itself after the reader scrolled, from ${before} to ${after}`);
+
+    // The phone is turned and turned back, with the keyboard open.
+    for (const now of [other, held]) {
+      await page.setViewportSize({ width: now.width, height: now.height });
+      await page.evaluate((to) => { visualViewport.height = to; visualViewport.dispatchEvent(new Event('resize')); }, now.height);
+      await keyboard(now.left);
+      await inSight(`after turning to ${now.width} wide`, now);
+    }
+
+    // A run that fails early takes the panels above the editor away with it: Run and the message stay.
+    await tapped.click();
+    await page.keyboard.press('End');
+    if (language === 'typescript') await page.keyboard.press('ArrowLeft');
+    await page.keyboard.type('x');
+    await page.waitForTimeout(3200);
+    const run = () => page.evaluate(() => document.querySelector('.ap-edit-bar').getBoundingClientRect().top);
+    await page.evaluate(() => scrollBy({ top: document.querySelector('.ap-edit-bar').getBoundingClientRect().top - 64, behavior: 'instant' }));
+    await page.click('.ap-edit-run');
+    await page.waitForFunction(() => /^Line/.test(document.querySelector('.ap-edit-status').textContent), null, { timeout: 60_000 });
+    await page.waitForTimeout(900);
+    const top = await run();
+    expect(top >= 30 && top <= 80, `after Run, its bar is at ${top}`);
+  }, { hasTouch: true, isMobile: true, viewport: { width: held.width, height: held.height } });
 }
 
 await check('predict: the question leaves the picture in view', async (page) => {
