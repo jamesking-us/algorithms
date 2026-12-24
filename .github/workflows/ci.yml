@@ -108,6 +108,19 @@ jobs:
           python tools/algoviz.py export web/site/public/traces
           npm --prefix web run build
 
+      # What only a browser can show. The first tries what a reader does on the built site: edit the
+      # Python and run it, present a lecture, make a handout, save a video. The second looks at a
+      # sample of the animations on three screen sizes for an empty stage, a page wider than its
+      # screen and errors in the console (the whole catalog is looked at with `npm run audit`).
+      # Before the cards, which can take longer than all the rest: a failure here should show early.
+      - name: Browser checks
+        timeout-minutes: 30
+        run: |
+          npx playwright install --with-deps chromium
+          npm run smoke
+          npm run audit:check
+        working-directory: web
+
       # The picture shown when a link to a page is shared, one per topic. They are kept between
       # builds, and only the ones whose recording, title or player has changed are drawn again.
       - name: Restore the cards
@@ -117,28 +130,15 @@ jobs:
           key: cards-${{ github.sha }}
           restore-keys: cards-
       - name: Cards (link preview images)
-        # About 25 minutes here when every card is drawn (after a change to the player), seconds when none is.
+        # 25 to 45 minutes here when every card is drawn (after a change to the player), seconds when none is.
         timeout-minutes: 60
-        run: |
-          npx playwright install --with-deps chromium
-          npm run cards
+        run: npm run cards
         working-directory: web
       - name: Keep the cards
         uses: actions/cache/save@v4
         with:
           path: web/.cache/cards
           key: cards-${{ hashFiles('web/.cache/cards/index.json') }}
-
-      # What only a browser can show. The first tries what a reader does on the built site: edit the
-      # Python and run it, present a lecture, make a handout, save a video. The second looks at a
-      # sample of the animations on three screen sizes for an empty stage, a page wider than its
-      # screen and errors in the console (the whole catalog is looked at with `npm run audit`).
-      - name: Browser checks
-        timeout-minutes: 20
-        run: |
-          npm run smoke
-          npm run audit:check
-        working-directory: web
 
       - uses: actions/upload-pages-artifact@v3
         with:

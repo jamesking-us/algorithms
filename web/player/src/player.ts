@@ -32,6 +32,9 @@ import { STATE_NAMES, THEMES, type Theme } from './theme';
 import type { EditLang, Editor } from './editor';
 import { LANG_NAMES, LANGS, type Bundle, type Lang, type TraceEvent } from './trace';
 
+/** The caption before the first step. */
+const OPENING = 'Press play, or step forward with the → key.';
+
 /** Milliseconds each kind of event stays on screen at 1x speed. */
 const DURATIONS: Record<string, number> = {
   'array.compare': 520, 'array.swap': 640, 'array.set': 520, 'array.get': 400,
@@ -385,7 +388,10 @@ export class AlgoPlayer extends HTMLElement {
       this.steadyCaption();
     });
     this.resizeObserver.observe(this);
-    void document.fonts?.ready.then(() => this.fitCode());
+    void document.fonts?.ready.then(() => {
+      this.fitCode();
+      this.steadyCaption();
+    });
 
     let dragging = false;
     divider.addEventListener('pointerdown', (event) => {
@@ -528,9 +534,11 @@ export class AlgoPlayer extends HTMLElement {
     const [number, text] = [probe.querySelector('.ap-stepno')!, probe.querySelector('.ap-text')!];
     text.removeAttribute('aria-live');
     number.textContent = `${this.model?.length ?? 0} / ${this.model?.length ?? 0}`;
+    // Out of the flow the copy would take the page's width: it has to wrap where the caption does.
+    probe.style.width = `${box.getBoundingClientRect().width}px`;
     box.after(probe);
     let tallest = 0;
-    for (const caption of this.longest) {
+    for (const caption of [OPENING, ...this.longest]) {
       text.textContent = caption;
       tallest = Math.max(tallest, probe.offsetHeight);
     }
@@ -1074,7 +1082,7 @@ export class AlgoPlayer extends HTMLElement {
     this.el.stepNo.textContent = `${step} / ${model.length}`;
     this.el.caption.textContent = event
       ? describe(event, before, state)
-      : 'Press play, or step forward with the → key.';
+      : OPENING;
     this.el.scrub.setAttribute('aria-valuetext', `Step ${step} of ${model.length}`);
     if (this.filming) return;
     this.highlightLine();

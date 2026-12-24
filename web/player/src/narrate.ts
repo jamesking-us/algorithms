@@ -535,7 +535,7 @@ export function pathName(name: string): string {
 const READ = 5000;
 
 /** The longest captions of a run, by their letters: among them is the one that takes the most lines. */
-export function longestCaptions(events: readonly TraceEvent[], count = 6): string[] {
+export function longestCaptions(events: readonly TraceEvent[], count = 12): string[] {
   const before = emptyState();
   const after = emptyState();
   const found = new Set<string>();

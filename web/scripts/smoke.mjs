@@ -209,17 +209,32 @@ await check('phone: full screen held sideways', async (page) => {
   expect(stage.height > 150 && code.left >= stage.left + stage.width && buttons.bottom <= 370, `stage ${JSON.stringify(stage)}, code ${JSON.stringify(code)}, buttons ${JSON.stringify(buttons)}`);
 }, { ...PHONE, viewport: { width: 740, height: 370 } });
 
-await check('phone: the buttons stay put, and nothing typed into is small enough to zoom', async (page) => {
+// The narrowest phones, and a wide font in place of the page's own: captions wrap differently on every device.
+for (const [width, font] of [[320, ''], [393, ''], [360, 'monospace']]) {
+  await check(`phone: the buttons stay put, ${width} pixels wide${font && `, ${font}`}`, async (page) => {
+    for (const topic of ['graphs/dijkstra', 'sorting/bubble-sort']) {
+      await page.goto(`${origin}/topics/${topic}/`);
+      if (font) await page.addStyleTag({ content: `* { font-family: ${font} !important; }` });
+      await loaded(page);
+      await page.evaluate(() => document.fonts.ready);
+      // Turning the phone measures the captions again, now with the font above.
+      await page.setViewportSize({ width: 660, height: width });
+      await page.waitForTimeout(200);
+      await page.setViewportSize({ width, height: 660 });
+      await page.waitForTimeout(300);
+      const at = (await box(page, '.ap-buttons')).top;
+      for (let k = 0; k < 40; k++) {
+        await page.evaluate(() => document.querySelector('algo-player').command('forward'));
+        const now = (await box(page, '.ap-buttons')).top;
+        expect(Math.abs(now - at) < 1, `${topic}, step ${k + 1}: the buttons moved by ${now - at} pixels`);
+      }
+    }
+  }, { ...PHONE, viewport: { width, height: 660 } });
+}
+
+await check('phone: nothing typed into is small enough to zoom', async (page) => {
   await page.goto(`${origin}/topics/graphs/dijkstra/`);
   await loaded(page);
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(300);
-  const at = (await box(page, '.ap-buttons')).top;
-  for (let k = 0; k < 40; k++) {
-    await page.evaluate(() => document.querySelector('algo-player').command('forward'));
-    const now = (await box(page, '.ap-buttons')).top;
-    expect(Math.abs(now - at) < 1, `at step ${k + 1} the buttons moved by ${now - at} pixels`);
-  }
   await page.click('.ap-edit');
   await page.waitForSelector('.cm-content');
   const small = () => page.evaluate(() => Array.from(document.querySelectorAll('input:not([type=range], [type=checkbox]), select, textarea, .cm-content'))
