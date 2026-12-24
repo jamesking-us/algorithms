@@ -270,6 +270,67 @@ await check('phone: Run stays on screen when the keyboard opens', async (page) =
   expect(line.bottom < 420, `the line being typed is at ${line.bottom}`);
 }, PHONE);
 
+// An iPhone's keyboard covers the page without changing its height, and slides in over several steps. The page
+// only learns of it from visualViewport, which is played here.
+const TOUCH = { hasTouch: true, isMobile: true };
+for (const [name, size, left] of [['upright', { width: 402, height: 874 }, 566], ['sideways', { width: 874, height: 402 }, 238]]) {
+  await check(`phone: the code and Run are in sight when the keyboard opens, ${name}`, async (page) => {
+    await page.addInitScript(() => {
+      const seen = Object.assign(new EventTarget(), { height: innerHeight, offsetTop: 0, offsetLeft: 0, scale: 1 });
+      Object.defineProperty(seen, 'width', { get: () => innerWidth });
+      Object.defineProperty(window, 'visualViewport', { value: seen });
+      window.slide = async (to) => {
+        const from = seen.height;
+        for (let k = 1; k <= 8; k++) {
+          seen.height = from + ((to - from) * k) / 8;
+          seen.dispatchEvent(new Event('resize'));
+          await new Promise((done) => setTimeout(done, 30));
+        }
+      };
+    });
+    const inSight = async (when) => {
+      await page.waitForTimeout(1300);
+      const [run, line] = await page.evaluate(() => {
+        const at = document.querySelector('algo-player .cm-cursor-primary').getBoundingClientRect();
+        const run = document.querySelector('.ap-edit-run').getBoundingClientRect();
+        return [{ top: run.top, bottom: run.bottom }, { top: at.top, bottom: at.bottom }];
+      });
+      const free = left - (name === 'upright' ? 100 : 57); // what Safari's own buttons leave above the keyboard
+      expect(line.top >= 0 && line.bottom <= free, `${when}, the line is at ${line.top} to ${line.bottom}, of ${free}`);
+      if (name === 'upright') expect(run.top >= 50 && run.bottom <= free, `${when}, Run is at ${run.top} to ${run.bottom}`);
+    };
+    await page.goto(`${origin}/topics/sorting/bubble-sort/#lang=typescript`);
+    await loaded(page);
+    await page.click('.ap-edit');
+    await page.waitForSelector('.cm-content');
+    await page.evaluate((to) => window.slide(to), left);
+    await inSight('after Edit and run');
+
+    // The keyboard is put away, the page scrolled until the code is low on the screen, and a line tapped there.
+    await page.evaluate(async (to) => {
+      document.activeElement.blur();
+      await window.slide(to);
+      const code = document.querySelector('.ap-edit-code').getBoundingClientRect();
+      scrollBy({ top: code.top - to + 150, behavior: 'instant' });
+    }, size.height);
+    await page.waitForTimeout(200);
+    const { x, y } = await page.evaluate(() => {
+      const line = document.querySelectorAll('.cm-line')[4].getBoundingClientRect();
+      return { x: line.left + 60, y: line.top + 8 };
+    });
+    await page.touchscreen.tap(x, y);
+    await page.evaluate((to) => window.slide(to), left);
+    await inSight('after a tap low on the screen');
+
+    // Safari's bar comes and goes as the reader scrolls: the page is theirs, and stays where they put it.
+    await page.evaluate(() => scrollBy({ top: -200, behavior: 'instant' }));
+    const before = await page.evaluate(() => scrollY);
+    await page.evaluate((to) => window.slide(to), left - 50);
+    await page.waitForTimeout(1300);
+    expect(await page.evaluate(() => scrollY) === before, 'the page moved by itself while the reader scrolled');
+  }, { ...TOUCH, viewport: size });
+}
+
 await check('predict: the question leaves the picture in view', async (page) => {
   await page.goto(`${origin}/topics/sorting/quicksort/`);
   await loaded(page);
