@@ -38,6 +38,8 @@ export interface SceneView {
    * is room for, returns how many times wider it draws itself, for a view whose text needs that.
    */
   stretch?(unit: number, most: number): number;
+  /** How many times wider `stretch` would make it at that density if there were room, asked while the views are arranged. */
+  wants?(unit: number): number;
   /** Set animation targets from the structure's state. `focus` is the event being shown. */
   sync(structure: Structure, focus: TraceEvent | null, state: State): void;
   /** Move towards the targets. `rate` scales animation speed; Infinity snaps. */
@@ -233,7 +235,7 @@ export class Stage {
     // The strip under the key is left clear: the views fit in what is below it and are centred there.
     const covered = Math.min(0.3, Math.max(0, this.headroom()) / Math.max(1, this.host.clientHeight));
     const room = { width: Math.max(1, this.host.clientWidth), height: Math.max(1, this.host.clientHeight) * (1 - covered) };
-    const plan = balance(sizes, this.needs, room, this.yields);
+    const plan = balance(sizes, this.needs, room, this.yields, (k, unit) => this.views[k].wants?.(unit) ?? 1);
     this.scales = plan.scales;
     const scaled = sizes.map((size, k) => ({ width: size.width * plan.scales[k], height: size.height * plan.scales[k] }));
     let best = arrange(scaled, plan.columns, VIEW_GAP);

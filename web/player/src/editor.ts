@@ -190,7 +190,38 @@ export function openEditor(host: EditorHost): Editor {
     status.classList.toggle('ap-failed', failed);
   };
 
-  /** The text in the editor, the text of the run the marks belong to, and the marks. */
+  /** Pixels kept free above the bar: a phone's clock and camera can lie over the top of the page. */
+const ABOVE = 64;
+/** Pixels kept free under the line being typed: a phone floats its own buttons over the page there. */
+const BELOW = 72;
+
+/**
+ * Opening a phone's keyboard scrolls the page to the line being typed, which can take the bar with
+ * Run on it off the top. Once the keyboard is up, bring the bar back as far as that line stays in view.
+ */
+function keepInView(element: HTMLElement, bar: HTMLElement, caret: () => { bottom: number } | null): void {
+  const seen = window.visualViewport;
+  if (!seen || !window.matchMedia('(pointer: coarse)').matches) return;
+  let [height, timers] = [seen.height, [] as number[]];
+  const reveal = () => {
+    const line = caret();
+    if (!line || seen.scale > 1.01 || !element.contains(document.activeElement)) return;
+    const missing = seen.offsetTop + ABOVE - bar.getBoundingClientRect().top;
+    const room = seen.offsetTop + seen.height - BELOW - line.bottom;
+    const by = Math.min(missing, room);
+    if (by > 1) window.scrollBy({ top: -by, behavior: 'instant' });
+  };
+  seen.addEventListener('resize', () => {
+    const opened = seen.height < height - 100;
+    height = seen.height;
+    if (!opened) return;
+    // The browser goes on scrolling while the keyboard slides in, so look once more after it.
+    timers.forEach((timer) => window.clearTimeout(timer));
+    timers = [150, 600].map((wait) => window.setTimeout(reveal, wait));
+  });
+}
+
+/** The text in the editor, the text of the run the marks belong to, and the marks. */
   let text = saved ?? host.original;
   let current: number | null = null;
   let failed: number | null = null;
@@ -309,6 +340,7 @@ export function openEditor(host: EditorHost): Editor {
     view.focus();
   });
   reset.disabled = text === host.original;
+  keepInView(element, bar, () => view.coordsAtPos(view.state.selection.main.head));
 
   element.append(bar);
   if (host.experiments.length > 0) element.append(tries(host.experiments));

@@ -246,6 +246,30 @@ await check('phone: nothing typed into is small enough to zoom', async (page) =>
   }
 }, PHONE);
 
+await check('phone: two quick taps on a control do not zoom', async (page) => {
+  for (const path of ['topics/graphs/dijkstra/', 'compare/', 'lecture/']) {
+    await page.goto(`${origin}/${path}`);
+    if (path.startsWith('topics')) await loaded(page);
+    const zooms = await page.$$eval('button', (all) => all.filter((b) => getComputedStyle(b).touchAction !== 'manipulation').map((b) => b.className || b.textContent));
+    expect(zooms.length === 0, `on /${path}: ${zooms}`);
+  }
+}, PHONE);
+
+await check('phone: Run stays on screen when the keyboard opens', async (page) => {
+  await page.goto(`${origin}/topics/sorting/bubble-sort/`);
+  await loaded(page);
+  await page.click('.ap-edit');
+  await page.waitForSelector('.cm-content');
+  await page.locator('.cm-line').nth(2).click();
+  // What an iPhone does: the page is scrolled until the bar is off the top, and the keyboard takes the lower half.
+  await page.evaluate(() => scrollBy({ top: document.querySelector('.ap-edit-bar').getBoundingClientRect().top + 30, behavior: 'instant' }));
+  await page.setViewportSize({ width: 393, height: 420 });
+  await page.waitForTimeout(900);
+  const [run, line] = [await box(page, '.ap-edit-run'), await box(page, '.cm-activeLine, .cm-line:nth-child(3)')];
+  expect(run.top >= 40, `Run is at ${run.top}`);
+  expect(line.bottom < 420, `the line being typed is at ${line.bottom}`);
+}, PHONE);
+
 await check('predict: the question leaves the picture in view', async (page) => {
   await page.goto(`${origin}/topics/sorting/quicksort/`);
   await loaded(page);

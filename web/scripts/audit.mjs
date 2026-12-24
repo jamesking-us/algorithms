@@ -12,6 +12,7 @@
 //   node scripts/audit.mjs                 every topic (about 40 minutes)
 //   node scripts/audit.mjs sorting/        only the topics whose id contains "sorting/"
 //   node scripts/audit.mjs --fresh ...     measure again what has been measured
+//   node scripts/audit.mjs --screens=phone  only these of the three screens
 //   node scripts/audit.mjs --sample=25     every 25th topic: the check that runs with every build
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -30,7 +31,8 @@ const measures = join(out, 'measures.jsonl');
 
 export const SCREENS = {
   desktop: { width: 1920, height: 1080 },
-  laptop: { width: 1366, height: 768 },
+  // What a browser's own bars leave of a 1366 by 768 screen.
+  laptop: { width: 1366, height: 664 },
   phone: { width: 390, height: 844, isMobile: true, hasTouch: true },
 };
 /** The points of the recording that are looked at, as parts of its length. */
@@ -41,6 +43,7 @@ const fresh = args.includes('--fresh');
 const filter = args.find((arg) => !arg.startsWith('--')) ?? '';
 /** With --topics=a/b,c/d only those topics are looked at. */
 const chosen = args.find((arg) => arg.startsWith('--topics='))?.split('=')[1].split(',') ?? null;
+const screens = args.find((arg) => arg.startsWith('--screens='))?.split('=')[1].split(',') ?? Object.keys(SCREENS);
 /** With --sample=N, only every Nth topic is looked at: a check short enough to run with every build. */
 const sample = Number(args.find((arg) => arg.startsWith('--sample='))?.split('=')[1] ?? 1) || 1;
 
@@ -283,7 +286,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     .filter((topic) => topic.id.includes(filter) && (!chosen || chosen.includes(topic.id)))
     .sort((a, b) => a.id.localeCompare(b.id))
     .filter((_, k) => k % sample === 0);
-  const queue = topics.flatMap((topic) => Object.keys(SCREENS).map((screen) => ({ topic, screen }))).filter((job) => !done.has(`${job.topic.id} ${job.screen}`));
+  const queue = topics.flatMap((topic) => screens.map((screen) => ({ topic, screen }))).filter((job) => !done.has(`${job.topic.id} ${job.screen}`));
   const total = queue.length;
   const server = await serve();
   const origin = `http://127.0.0.1:${server.address().port}`;

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
-import { longestNames, spreadOf } from '../src/forest';
+import { longestNames, NO_NAMES, spreadOf } from '../src/forest';
 import { emptyState, apply } from '../src/model';
 import { describe as caption, longestCaptions } from '../src/narrate';
 import { bucketBox, bucketWords } from '../src/scenes/buckets';
@@ -52,10 +52,10 @@ describe('the boxes of a hash table', () => {
 
 describe('a tree with long names', () => {
   test('is spread out as far as they need and there is room', () => {
-    expect(spreadOf({ node: 0, link: 0 }, 15, 9)).toBe(1);
-    expect(spreadOf({ node: 0, link: 11 }, 15, 9)).toBeGreaterThan(2);
-    expect(spreadOf({ node: 0, link: 11 }, 15, 1.4)).toBe(1.4);
-    expect(spreadOf({ node: 0, link: 11 }, 15, 0.8)).toBe(1);
+    expect(spreadOf({ ...NO_NAMES, link: 0 }, 15, 9)).toBe(1);
+    expect(spreadOf({ ...NO_NAMES, link: 11 }, 15, 9)).toBeGreaterThan(2);
+    expect(spreadOf({ ...NO_NAMES, link: 11 }, 15, 1.4)).toBe(1.4);
+    expect(spreadOf({ ...NO_NAMES, link: 11 }, 15, 0.8)).toBe(1);
   });
   test('is known by the names its trace gives to nodes and links', () => {
     const strips = golden('game-search/strips-planning', 'sussman-anomaly');

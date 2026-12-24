@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 import type { Structure } from '../model';
-import { labelFit, layoutForest, onPlate, spreadOf, TREE_DX, type Forest } from '../forest';
+import { besideBox, labelFit, layoutForest, NO_NAMES, onPlate, spreadOf, TREE_DX, type Forest, type Names } from '../forest';
 import { KEY_COLUMNS, nodeText, type LinkedNode, type NodesState } from '../nodes';
 import { damp, dampColor, type SceneView } from '../stage';
 import type { Theme } from '../theme';
@@ -138,13 +138,17 @@ export class NodesView implements SceneView {
   private readonly top: number;
   /** How many times wider than its layout a tree is drawn, for long names to stand side by side (see stretch). */
   private wide = 1;
-  private readonly longest: { node: number; link: number };
+  private readonly longest: Names;
+  /** From one level of a tree to the next: further when a link's name and a box's note stand one above the other there. */
+  private readonly dy: number;
+  /** Pixels per world unit, as the stage last said. */
+  private unit = 30;
 
   /**
    * `final` is the structure at the end of the trace; its largest extent fixes the frame. `titled`
    * names it above the nodes, for when several lists or trees share the stage.
    */
-  constructor(final: NodesState, options: { titled?: boolean; frame?: { width: number; levels: number }; longest?: { node: number; link: number } } = {}) {
+  constructor(final: NodesState, options: { titled?: boolean; frame?: { width: number; levels: number }; longest?: Names } = {}) {
     this.isList = final.layout === 'list';
     if (this.isList) this.extent = { ...final.extent };
     else {
@@ -154,7 +158,8 @@ export class NodesView implements SceneView {
       this.extent = { width: frame.width, height: Math.max(1, frame.levels, final.extent.height) };
     }
     this.top = options.titled ? TITLE : 0;
-    this.longest = options.longest ?? { node: 0, link: 0 };
+    this.longest = options.longest ?? NO_NAMES;
+    this.dy = TREE.dy * (!this.isList && besideBox(final).size > 0 ? 1.65 : 1);
     if (options.titled) {
       const title = label('ap-title', final.id);
       if (this.isList) {
@@ -187,8 +192,13 @@ export class NodesView implements SceneView {
     if (this.isList) return { width: Math.max(4, this.extent.width) * LIST.dx + 1, height: 7.6 + this.top };
     return {
       width: Math.max(5 * TREE.dx, this.extent.width) + 3,
-      height: Math.max(3, this.extent.height) * TREE.dy + 2.4 + this.top,
+      height: Math.max(3, this.extent.height) * this.dy + 2.4 + this.top,
     };
+  }
+
+  /** How many times wider than its layout the tree would be drawn at this density if there were room. */
+  wants(unit: number): number {
+    return this.isList ? 1 : spreadOf(this.longest, unit, Infinity);
   }
 
   /**
@@ -198,8 +208,9 @@ export class NodesView implements SceneView {
   stretch(unit: number, most: number): number {
     if (this.isList) return 1;
     const wide = spreadOf(this.longest, unit, most);
-    if (wide !== this.wide) {
+    if (wide !== this.wide || unit !== this.unit) {
       this.wide = wide;
+      this.unit = unit;
       if (this.last) this.sync(this.last.s, this.last.focus);
     }
     return wide;
@@ -219,7 +230,7 @@ export class NodesView implements SceneView {
     if (this.isList) {
       return out.set((x - (this.extent.width - 1) / 2) * LIST.dx, LIST.row + (raised ? LIST.raise : 0) - this.top / 2, 0);
     }
-    return out.set((x - width) * this.wide, ((this.extent.height - 1) / 2 - y) * TREE.dy - 0.1 - this.top / 2, 0);
+    return out.set((x - width) * this.wide, ((this.extent.height - 1) / 2 - y) * this.dy - 0.1 - this.top / 2, 0);
   }
 
   /** The position a node is drawn at, in this view's terms: see `place`. */
@@ -343,6 +354,16 @@ export class NodesView implements SceneView {
     const boost = theme.bloom > 0 ? 1.35 : 1;
     this.forest = this.isList ? null : layoutForest(s);
     const width = this.forest ? (this.forest.left + this.forest.right) / 2 : 0;
+    // The link to a box on the left of its parent arrives from the right: its note goes to the left.
+    const leftward = new Set<number>();
+    if (this.forest) {
+      for (const node of s.nodes) {
+        if (!node.keys) continue;
+        for (const to of Object.values(node.links)) {
+          if ((this.forest.at.get(to)?.x ?? Infinity) < this.forest.at.get(node.id)!.x - 0.01) leftward.add(to);
+        }
+      }
+    }
     const walking = new Set(s.pointers.filter((p) => p.node !== null && !ANCHORS.has(p.name)).map((p) => p.node));
 
     // Nodes.
@@ -371,6 +392,12 @@ export class NodesView implements SceneView {
         visual.text.element.style.setProperty('--fit', String(fit));
       }
       setText(visual.note, node.note ?? '');
+      if (visual.cells >= 0) {
+        const left = leftward.has(node.id);
+        visual.note.position.x = (visual.half.w - 0.2) * (left ? -1 : 1);
+        visual.note.element.classList.toggle('ap-end', left);
+        visual.note.element.classList.toggle('ap-start', !left);
+      }
       visual.text.element.dataset.state = node.state ?? '';
       visual.text.element.dataset.colour = node.colour ?? '';
 
@@ -490,7 +517,8 @@ export class NodesView implements SceneView {
       if (!node) visual.target.y -= 0.6 + level * TAG;
       else if (side === 'below') visual.target.y -= LIST.height / 2 + 0.42 + level * TAG;
       else {
-        visual.target.y += half.h + 0.42 + level * TAG;
+        // Print stops shrinking before a box does: on a small stage the tag needs more than its share.
+        visual.target.y += half.h + (node.keys ? Math.max(0.42, 11 / this.unit) : 0.42) + level * TAG;
         if (boxed && !ANCHORS.has(pointer.name) && node.keys && node.keys.length > 1) {
           visual.target.x -= half.w - BOX.pad / 2 - BOX.cell / 2;
         }
@@ -599,7 +627,19 @@ export class NodesView implements SceneView {
       b.set(b.x - d.x * head, b.y - d.y * head);
     }
     this.drawEdge(edge, a, c, b);
-    if (edge.key) edge.key.position.set((a.x + b.x) / 2 - d.y * 0.34, (a.y + b.y) / 2 + d.x * 0.34 + 0.05, 0);
+    if (edge.key) {
+      const [x, y] = [(a.x + b.x) / 2, (a.y + b.y) / 2];
+      if (!this.isList && from.cells >= 0 && to) {
+        // Links between boxes fan out: the name stands on the outer side, under the upper box and above the lower one's note.
+        const left = d.x < -0.01;
+        const under = Math.min(0.5, (from.half.h + 0.22) / Math.max(0.01, p.y - q.y));
+        // The flatter the link, the further out its lower half passes under the name.
+        const clear = 0.1 + 0.2 * Math.min(4, Math.abs(q.x - p.x) / Math.max(0.01, p.y - q.y));
+        edge.key.position.set(p.x + (q.x - p.x) * under + (left ? -clear : clear), p.y + (q.y - p.y) * under, 0);
+        edge.key.element.classList.toggle('ap-end', left);
+        edge.key.element.classList.toggle('ap-start', !left);
+      } else edge.key.position.set(x - d.y * 0.34, y + d.x * 0.34 + 0.05, 0);
+    }
   }
 
   update(dt: number, rate: number): void {

@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { layoutForest, mergeOrders, separate, slotWidth, TREE_DX } from '../src/forest';
+import { besideBox, layoutForest, mergeOrders, separate, slotWidth, TREE_DX } from '../src/forest';
 import { apply, emptyState } from '../src/model';
 import { KEY_COLUMNS, type LinkedNode, type NodesState } from '../src/nodes';
 import type { TraceEvent } from '../src/trace';
@@ -51,7 +51,8 @@ describe('layoutForest', () => {
         const s = state.structures[event.id] as NodesState | undefined;
         if (!s || s.kind !== 'nodes' || s.layout !== 'tree') continue;
         const forest = layoutForest(s, columnsWide);
-        if (forest.shared || overlaps(s)) continue;
+        // Boxes whose links have names stand further apart than the model's columns.
+        if (forest.shared || overlaps(s) || besideBox(s).size > 0) continue;
         for (const n of s.nodes) {
           const at = forest.at.get(n.id)!;
           expect(at.level, `${path} ${event.op}`).toBe(n.y);
@@ -61,6 +62,16 @@ describe('layoutForest', () => {
       }
     }
     expect(checked).toBeGreaterThan(100);
+  });
+
+  it('leaves room between boxes for their notes and the names of their links', () => {
+    const box = (id: number, links: Record<string, number> = {}) => ({ ...node(id, links), keys: [id], note: 'u=4' });
+    const apart = (field: string) => {
+      const { at } = layoutForest(tree([box(0, { a: 1, [field]: 2 }), box(1), box(2)]));
+      return at.get(2)!.x - at.get(1)!.x;
+    };
+    expect(apart('summary')).toBeGreaterThan(apart('b') + 0.2);
+    expect(besideBox(tree([box(0, { 0: 1, 1: 2 }), box(1), box(2)])).size).toBe(0);
   });
 
   it('gives long labels room, so siblings do not overlap', () => {

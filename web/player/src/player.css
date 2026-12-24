@@ -2,6 +2,8 @@
 
 algo-player {
   --ap-gap: 14px;
+  /* Two quick taps are two steps, not a request to zoom in. Two fingers still zoom. */
+  touch-action: manipulation;
   display: grid;
   /* The stage, the divider the reader can drag, and the source at the width they chose. */
   grid-template-columns: minmax(0, 1fr) var(--ap-gap) minmax(280px, var(--ap-code-width, 42%));

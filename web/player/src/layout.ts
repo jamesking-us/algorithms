@@ -158,14 +158,18 @@ export interface Balance {
   density: number;
 }
 
+/** How many times its own width a view's names need when it is drawn at this many pixels per world unit. */
+export type Wants = (view: number, density: number) => number;
+
 /**
  * Choose the columns and each view's scale for a stage of `room` pixels. `readable` gives, for
  * each view, the pixels per world unit at which its text is comfortable to read, and `yields`
  * how readily it gives that up when there is not room for every view (1 unless given; see
  * `densities`). A single view, and views that all read well at one scale, get scale 1: the
- * stage looks as it always did.
+ * stage looks as it always did. `wants` tells of names that need more width than the drawing has:
+ * an arrangement in which they would run into one another is given up for one with room for them.
  */
-export function balance(sizes: Box[], readable: number[], room: Box, yields: number[] = []): Balance {
+export function balance(sizes: Box[], readable: number[], room: Box, yields: number[] = [], wants: Wants = () => 1): Balance {
   const n = sizes.length;
   if (n === 0) return { columns: [], scales: [], density: 1 };
   const need = readable.map((r) => (Number.isFinite(r) && r > 0 ? r : 1));
@@ -203,6 +207,18 @@ export function balance(sizes: Box[], readable: number[], room: Box, yields: num
       }
     }
   }
+  if (n > 1) {
+    const worth = (among: number[][], drawn: number[]) => legibility(drawn, need) * elbowRoom(sizes, drawn, among, room, wants);
+    if (elbowRoom(sizes, u, columns, room, wants) < 0.95) {
+      let mark = worth(columns, u) * 1.06;
+      for (const other of n > 5 ? splits(n).map(columnsOf) : groupings(n)) {
+        const t = largest(sizes, asked, give, other, room);
+        const filled = fill(sizes, densities(asked, t, give), need, give, other, room);
+        const score = worth(other, filled) * (inOrder(other) ? 1 : REORDER_PENALTY);
+        if (score > mark) [mark, u, columns] = [score, filled, other];
+      }
+    }
+  }
   const least = Math.min(...u);
   return { columns, scales: u.map((x) => x / least), density: least };
 }
@@ -213,6 +229,17 @@ const NEARLY = 0.85;
 /** How well the views can be read, from 0 to 1: the typical share of its readable density a view is drawn at. */
 function legibility(u: number[], need: number[]): number {
   return Math.exp(u.reduce((sum, x, k) => sum + Math.log(Math.min(1, x / need[k])), 0) / Math.max(1, u.length));
+}
+
+/**
+ * Whether the names in the views have the width they need, from 1 (all of them) down: the smallest
+ * share any view gets of what it wants, when the room left at the sides is split between the columns.
+ */
+function elbowRoom(sizes: Box[], u: number[], columns: number[][], room: Box, wants: Wants): number {
+  const widths = columns.map((views) => Math.max(...views.map((k) => sizes[k].width * u[k])));
+  const gaps = VIEW_GAP * Math.min(...u) * (columns.length - 1);
+  const spare = Math.max(0, room.width / MARGIN - gaps - widths.reduce((sum, w) => sum + w, 0)) / columns.length;
+  return Math.min(1, ...columns.flatMap((views, c) => views.map((k) => (widths[c] + spare) / (sizes[k].width * u[k]) / wants(k, u[k]))));
 }
 
 /** How much larger a view is made at each try when it is filling room left over. */

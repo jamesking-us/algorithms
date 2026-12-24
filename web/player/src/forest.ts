@@ -41,6 +41,29 @@ export function slotWidth(node: LinkedNode): number {
   return Math.max(TREE_DX, width + LABEL_GAP);
 }
 
+/** Width of a character of a note or of a link's name, in world units, and the share of a link's name that hangs over the box below. */
+const SMALL_CHAR = 0.18;
+const OVERHANG = 0.8;
+
+/**
+ * What boxes of keys need besides their own width, in world units: each has its note beside its top
+ * corner, and between it and its parent is the name of the link, if the links have names.
+ */
+export function besideBox(s: NodesState): Map<number, number> {
+  const beside = new Map<number, number>();
+  const ask = (id: number, room: number) => room > 0 && beside.set(id, Math.max(room, beside.get(id) ?? 0));
+  for (const node of s.nodes) {
+    if (!node.keys) continue;
+    const names = Object.keys(node.links).filter((field) => !NOT_A_CHILD.has(field) && field !== 'left' && field !== 'right' && !/^\d+$/.test(field));
+    // A note alone has room over the gap between two boxes; it is the names of links that crowd it.
+    for (const field of names) {
+      const child = s.nodes.find((other) => other.id === node.links[field]);
+      if (child?.keys) ask(child.id, SMALL_CHAR * Math.max([...(child.note ?? '')].length, field.length * OVERHANG));
+    }
+  }
+  return beside;
+}
+
 /** The child ids of a node in drawing order, as the model orders them. Binary nodes keep a gap for a missing side. */
 export function childIds(s: NodesState, node: LinkedNode, upward: boolean): { ids: (number | null)[]; binary: boolean } {
   if (upward) {
@@ -125,6 +148,8 @@ export function layoutForest(s: NodesState, width: (node: LinkedNode) => number 
   if (s.nodes.length === 0) return { at, left: 0, right: 0, levels: 0, shared: false };
   const upward = s.nodes.every((node) => Object.keys(node.links).every((field) => field === 'parent'));
   const byId = new Map(s.nodes.map((node) => [node.id, node]));
+  const beside = besideBox(s);
+  const wide = (node: LinkedNode): number => width(node) + (beside.get(node.id) ?? 0);
   const kids = new Map<number, { ids: (number | null)[]; binary: boolean }>();
   const parents = new Map<number, Set<number>>();
   for (const node of s.nodes) {
@@ -197,7 +222,7 @@ export function layoutForest(s: NodesState, width: (node: LinkedNode) => number 
   const slotX = new Map<number, number>();
   let edge = 0;
   for (const id of order) {
-    const w = width(byId.get(id)!);
+    const w = wide(byId.get(id)!);
     slotX.set(id, edge + w / 2);
     edge += w;
   }
@@ -221,7 +246,7 @@ export function layoutForest(s: NodesState, width: (node: LinkedNode) => number 
       desired.set(id, placed.length ? (placed[0] + placed[placed.length - 1]) / 2 : slotX.get(id) ?? 0);
     }
     ids.sort((a, b) => desired.get(a)! - desired.get(b)! || (rank.get(a) ?? 0) - (rank.get(b) ?? 0) || a - b);
-    const widths = ids.map((id) => width(byId.get(id)!));
+    const widths = ids.map((id) => wide(byId.get(id)!));
     const gaps = widths.slice(1).map((w, k) => (widths[k] + w) / 2);
     const placed = separate(ids.map((id) => desired.get(id)!), gaps);
     ids.forEach((id, k) => x.set(id, placed[k]));
@@ -231,7 +256,7 @@ export function layoutForest(s: NodesState, width: (node: LinkedNode) => number 
   let right = -Infinity;
   for (const node of s.nodes) {
     const centre = x.get(node.id) ?? 0;
-    const w = width(node);
+    const w = wide(node);
     left = Math.min(left, centre - w / 2);
     right = Math.max(right, centre + w / 2);
     at.set(node.id, { x: centre, level: level.get(node.id) ?? 0 });
@@ -261,10 +286,17 @@ export function treeFrames(events: readonly TraceEvent[]): Map<string, { width: 
   return frames;
 }
 
-/** Letters in the longest name of a node drawn on a plate, and in the longest name of a link, that a trace writes on a tree; 0 for none. */
-export function longestNames(events: readonly TraceEvent[], id: string): { node: number; link: number } {
+/** Letters in the longest name of a node drawn on a plate, and in the longest name of a link between discs, that a trace writes on a tree; 0 for none. */
+export interface Names {
+  node: number;
+  link: number;
+}
+export const NO_NAMES: Names = { node: 0, link: 0 };
+
+/** The longest names that a trace writes on a tree. */
+export function longestNames(events: readonly TraceEvent[], id: string): Names {
   const state = emptyState();
-  const longest = { node: 0, link: 0 };
+  const longest = { ...NO_NAMES };
   for (const event of events) {
     apply(state, event);
     if (event.id !== id || !event.op.startsWith('nodes.')) continue;
@@ -274,6 +306,8 @@ export function longestNames(events: readonly TraceEvent[], id: string): { node:
     if (!node) continue;
     const length = node.keys ? 0 : [...nodeText(node)].length;
     if (onPlate(length)) longest.node = Math.max(longest.node, length);
+    // Between boxes the layout itself leaves room for the names (see besideBox).
+    if (node.keys) continue;
     for (const field of Object.keys(node.links)) {
       if (!NOT_A_CHILD.has(field) && field !== 'left' && field !== 'right' && field.length >= WORDY) longest.link = Math.max(longest.link, field.length);
     }
@@ -287,7 +321,7 @@ const WORDY = 5;
 const SPREAD = 3;
 
 /** How many times wider to draw a tree at `unit` pixels per world unit, so that its longest names stand clear, with room for `most` times. */
-export function spreadOf(longest: { node: number; link: number }, unit: number, most: number): number {
+export function spreadOf(longest: Names, unit: number, most: number): number {
   // Sizes follow .ap-node and .ap-weight in player.css; the names of two links side by side are half a level apart as well.
   const node = longest.node ? Math.max(8, 0.5 * labelFit(longest.node) * unit) * (longest.node * 0.6 + 1) + 5 : 0;
   const link = longest.link ? Math.max(10, 0.32 * unit) * longest.link * 0.56 + 5 : 0;
