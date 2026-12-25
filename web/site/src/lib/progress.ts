@@ -219,6 +219,31 @@ export function review(sessions: Session[]): Review | null {
   return { box: box + 1, due: dayAfter(last.at, BOXES[box]), last };
 }
 
+/**
+ * The moments a topic reached a box it had not been in before, by the rules of `review`: what a reader
+ * earns for coming back to a topic days later and still knowing it.
+ */
+export function climbs(sessions: Session[]): number[] {
+  const out: number[] = [];
+  let box = 0;
+  let highest = 0;
+  let placed = 0;
+  for (const [k, { at, right, asked }] of sessions.entries()) {
+    const share = right / asked;
+    if (k === 0) placed = dayAfter(at);
+    else if (share < DOWN) box = 0;
+    else if (share >= UP && dayAfter(at) > placed) {
+      box = Math.min(box + 1, BOXES.length - 1);
+      placed = dayAfter(at);
+      if (box > highest) {
+        highest = box;
+        out.push(at);
+      }
+    }
+  }
+  return out;
+}
+
 /** Every topic with a review ahead of it, the one due first at the front. */
 export function reviews(progress: Progress): (Review & { id: string })[] {
   return Object.entries(progress.quizzes)
