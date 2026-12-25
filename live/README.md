@@ -1,6 +1,11 @@
+# The service: live lectures, accounts and leaderboards
+
+The one part of Visual Algorithms that is not a static file. It does two things, and the site works
+without either: [live lectures](#live-lectures), and [accounts and leaderboards](#accounts-and-leaderboards).
+
 # Live lectures
 
-The one part of Visual Algorithms that is not a static file. When a lecturer presses
+When a lecturer presses
 **Share live with the class** on the lecture page, the step on their screen is passed to a *room*,
 and every phone that joined the room with its six-letter code follows it. When the lecturer's
 player asks "what happens next?", the phones can answer, and the answers are counted.
@@ -21,7 +26,7 @@ switches the feature on: the site does not need to be built again.
   the room. It is deleted when the lecturer stops sharing, or eight hours after they last connected.
 - **With the open connections, and gone when they close:** the topic, input, step and language on
   screen; the question being asked; each follower's answer to it.
-- **Never:** names, accounts, addresses, cookies. Followers are counted, not known.
+- **Never:** names, addresses, cookies. A lecture asks for no account. Followers are counted, not known.
 
 ## Put it on your Cloudflare account
 
@@ -34,7 +39,7 @@ npx wrangler login      # opens a browser to sign in to Cloudflare
 npx wrangler deploy
 ```
 
-`wrangler deploy` creates the worker, its Durable Object, and the address
+`wrangler deploy` creates the worker, its Durable Objects, and the address
 `live.visualalgorithms.org` (a custom domain on the worker; Cloudflare adds the DNS record and the
 certificate, which can take a minute or two). Then check it:
 
@@ -45,18 +50,27 @@ curl https://live.visualalgorithms.org/health     # prints: ok
 Open <https://visualalgorithms.org/lecture/>: **Share live with the class** is now under the list
 of stops.
 
-To take it down again: `npx wrangler delete`. The site goes back to not offering it.
+To take it down again: `npx wrangler delete`. The site goes back to not offering it. This also deletes
+every account, with its progress and classes.
 
 To use another address, change `pattern` in [`wrangler.toml`](wrangler.toml) and `LIVE_SERVICE`
 in [`web/site/src/lib/live.ts`](../web/site/src/lib/live.ts), and build the site.
-`ALLOWED_ORIGINS` in `wrangler.toml` lists the pages that may open or join a room.
+`ALLOWED_ORIGINS` in `wrangler.toml` lists the pages that may use the service.
 
 ## Work on it
 
 ```sh
 npm run dev      # the service on http://127.0.0.1:8787, open to any page
-npm test         # the protocol tests, against that (they start it if it is not running)
+npm test         # the tests, against that (they start it if it is not running)
 ```
+
+This copy lets anyone sign in under a made-up name (`POST /auth/dev`), and its Google and GitHub are
+stand-ins that only answer while the tests run. What it keeps is in `live/.wrangler`: delete that folder
+to begin again.
+
+After a topic is added to the catalog or removed from it, run `node live/scripts/topics.mjs` and commit
+`live/src/topics.json`. Only the topics in that file earn points. The service has to be deployed again to
+learn of them.
 
 To try the site against a local service, run the site (`npm run dev` in `web/`), and in the
 browser's console on that page:
@@ -85,3 +99,88 @@ JSON text over a WebSocket at `/room/<CODE>`; the lecturer adds `?role=host&key=
 
 Everything a lecturer sends is checked for its shape before it is passed on, and the pages check
 it again on arrival. A room takes 400 followers. A connection that floods the room is closed.
+
+# Accounts and leaderboards
+
+A reader can sign in with Google or GitHub. Their progress is then the same on every device, and they
+have a place on the leaderboards. A lecturer can start a class, which is a leaderboard for its members
+only. [`ACCOUNTS.md`](ACCOUNTS.md) lists every request and its answer.
+
+Accounts are off until you do the steps below. Live lectures do not need them.
+
+## What is stored
+
+- **For each account:** a scrambled form of the Google or GitHub account number, which cannot be turned
+  back without a secret that only the service has; a made-up name such as `Patient Heap 4821`; the day it
+  was made; what was watched and how the questions went; and the points for that.
+- **For each device signed in:** a scrambled form of its session cookie, for 60 days.
+- **For each class:** its name, its code, who started it and who is in it.
+- **How many accounts have each number of points,** so that a place on the board can be found without
+  counting everyone.
+- **Not stored:** email addresses, real names, pictures, IP addresses. Google and GitHub are not asked for
+  an email address or a real name. GitHub sends the public profile along with the account number; only the
+  number is read.
+
+A reader can delete their account on the site. Everything above goes with it, and so do the classes they
+started.
+
+## Switch it on
+
+You need two apps, one at Google and one at GitHub. One alone works too: the site offers the ones that are
+set up. An app here is only an entry with a name, an id and a secret.
+
+**1. Google.** Open <https://console.cloud.google.com/> and make a project, or choose one.
+
+1. Go to **APIs & Services**, then **OAuth consent screen**. Fill in the app name (Visual Algorithms) and
+   your email address. Choose **External** as the audience.
+2. Add no scopes. The service asks for `openid` alone, which needs no review by Google.
+3. Under **Audience**, press **Publish app**. Until then only the test users you list can sign in.
+4. Go to **Clients** (or **Credentials**), then **Create client** (**OAuth client ID**). The type is
+   **Web application**.
+5. Under **Authorized redirect URIs** add exactly
+   `https://live.visualalgorithms.org/auth/google/callback`.
+6. Press **Create**. Keep the client ID and the client secret for step 3 below.
+
+**2. GitHub.** Open <https://github.com/settings/developers>.
+
+1. Choose **OAuth Apps**, then **New OAuth App**. (Not a "GitHub App".)
+2. The homepage is `https://visualalgorithms.org`.
+3. The **Authorization callback URL** is exactly `https://live.visualalgorithms.org/auth/github/callback`.
+4. Press **Register application**, then **Generate a new client secret**. Keep the client ID and the secret.
+   There are no scopes to choose.
+
+**3. Give the service its secrets.** Each command asks for the value; paste it there.
+
+```sh
+cd live
+npx wrangler secret put ACCOUNT_PEPPER         # any long random text, such as the output of: openssl rand -hex 32
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler secret put GITHUB_CLIENT_ID
+npx wrangler secret put GITHUB_CLIENT_SECRET
+```
+
+Keep a copy of `ACCOUNT_PEPPER` somewhere safe, and never change it. With another value the service does not
+recognise anyone, and everyone who signs in gets a new, empty account.
+
+Never set `DEV_SIGNIN` here. It is for tests on your own machine.
+
+**4. Put it up, and check.**
+
+```sh
+npx wrangler deploy
+curl https://live.visualalgorithms.org/accounts     # prints: {"providers":["google","github"],"dev":false}
+```
+
+A provider that is missing from the list lacks one of its two values, or `ACCOUNT_PEPPER` is not set. Then
+sign in on the site once with each. If you come back to the site and are not signed in, look at the
+callback address first: it must match to the letter. `npx wrangler tail` shows why a sign-in failed.
+
+## When it grows
+
+All accounts are in one Durable Object with a small database. That should do for tens of thousands of
+accounts on the free plan. The plan limits the requests, the rows read and the rows written in a day (see
+[Cloudflare's limits](https://developers.cloudflare.com/durable-objects/platform/pricing/)); past them the
+service answers with errors until the next day. The first thing to do then is to move to the paid Workers
+plan, which needs no change here. If one object is ever too slow, give each class board an object of its
+own, or move the tables to [D1](https://developers.cloudflare.com/d1/), which speaks the same SQL.

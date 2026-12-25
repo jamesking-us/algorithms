@@ -1,31 +1,18 @@
 // The service, held to its promises against a copy running on this machine.
 //
-//   npm test          starts `wrangler dev` if nothing answers on port 8787, and stops it again
+//   npm test                       this and the tests of accounts, against one server
+//   node test/room.test.mjs        this alone; starts the server if nothing answers on port 8787, and stops it again
 //
 // Node 22 or later, for its WebSocket.
 
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
+import { HTTP, serve } from './server.mjs';
 
-const HTTP = process.env.LIVE_SERVER ?? 'http://127.0.0.1:8787';
 const WS = HTTP.replace(/^http/, 'ws');
 const ORIGIN = 'http://127.0.0.1:4321';
 
-async function up() {
-  try {
-    return (await fetch(`${HTTP}/health`, { signal: AbortSignal.timeout(1500) })).ok;
-  } catch {
-    return false;
-  }
-}
-
-let started = null;
-if (!(await up())) {
-  started = spawn('npx', ['wrangler', 'dev', '--port', '8787', '--var', 'ALLOWED_ORIGINS:*'], { stdio: 'ignore', detached: true });
-  for (let tries = 0; tries < 60 && !(await up()); tries++) await new Promise((done) => setTimeout(done, 500));
-  assert.ok(await up(), 'the service did not start');
-}
+const stop = await serve();
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const code = () => Array.from(randomBytes(6), (byte) => ALPHABET[byte % ALPHABET.length]).join('');
@@ -225,6 +212,6 @@ for (const { name, body } of tests) {
     console.log(`FAIL  ${name}: ${error.message}`);
   }
 }
-if (started) process.kill(-started.pid);
+stop();
 console.log(failed ? `${failed} failed` : `all ${tests.length} passed`);
 process.exit(failed ? 1 : 0);

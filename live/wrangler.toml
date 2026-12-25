@@ -9,11 +9,20 @@ compatibility_date = "2025-06-01"
 name = "ROOMS"
 class_name = "Room"
 
+# Accounts, their points and their classes: one Durable Object with a small database. See ACCOUNTS.md.
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "Ledger"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room"]
 
-# Pages allowed to open a room or join one: the site itself.
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Ledger"]
+
+# Pages allowed to use the service: the site itself.
 [vars]
 ALLOWED_ORIGINS = "https://visualalgorithms.org"
 

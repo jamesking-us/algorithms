@@ -16,7 +16,13 @@
 // To a follower:     state, poll and reveal (with counts) as above, {t:'wait'} while the lecturer is
 //                    away, and {t:'end'}.
 
+//
+// Accounts and leaderboards are the other half of the service: accounts.js and ledger.js, and ACCOUNTS.md.
+
 import { DurableObject } from 'cloudflare:workers';
+import { accounts, forAccounts } from './accounts.js';
+
+export { Ledger } from './ledger.js';
 
 const CODE = /^[A-HJ-NP-Z2-9]{6}$/;
 const KEY = /^[0-9a-f]{32,64}$/;
@@ -46,6 +52,7 @@ export default {
     if (url.pathname === '/health') {
       return new Response('ok', { headers: { 'Access-Control-Allow-Origin': origin ?? 'null', 'Cache-Control': 'no-store', Vary: 'Origin' } });
     }
+    if (forAccounts(url.pathname)) return accounts(request, url, env);
     const room = /^\/room\/([A-Z0-9]{6})$/.exec(url.pathname);
     if (!room || !CODE.test(room[1])) return new Response('Not found', { status: 404 });
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('A WebSocket is expected here', { status: 426 });
