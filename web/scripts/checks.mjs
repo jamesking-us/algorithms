@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** The groups of scripts/smoke.mjs, and `audit` for the look at a sample of the animations. */
 export const GROUPS = [
   'editor', 'lecture', 'compare', 'race', 'growth', 'phone', 'predict', 'handout', 'invariant',
-  'sound', 'voice', 'film', 'progress', 'map', 'review', 'live', 'audit',
+  'sound', 'voice', 'film', 'progress', 'map', 'review', 'today', 'live', 'audit',
 ];
 
 /** Raise this to have every group run once more, whatever has been written down. */
@@ -82,7 +82,9 @@ export const RULES = [
   [/^web\/site\/src\/pages\/review\//, ['review', 'phone']],
   [/^web\/site\/src\/lib\/progress\.ts$/, KEPT],
   [/^web\/site\/src\/components\/(Place|Ticks|Due)\.astro$/, KEPT],
-  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'phone']],
+  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'today', 'phone']],
+  // The algorithm of the day is on the home page, which the checks of progress and of reviews open too.
+  [/^web\/site\/src\/(components\/Today\.astro|lib\/today\.ts|pages\/today\/)/, ['today', 'progress', 'review', 'phone']],
   [/^web\/site\/src\/pages\/lecture\//, ['lecture', 'live']],
   [/^web\/site\/src\/lib\/(lecture|live)\.ts$/, ['lecture', 'live']],
   [/^web\/site\/src\/pages\/join\//, ['live']],

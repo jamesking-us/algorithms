@@ -1,0 +1,88 @@
+---
+// The algorithm of the day, on the home page: one topic, running by itself, a different one each day.
+// The page is built now and then and not every day, so the reader's browser works out which topic it is
+// (see lib/today.ts) and the player is fetched once the rest of the page is at rest.
+import { base, topics } from '../lib/catalog';
+
+/** How many days there are before the first topic comes round again. */
+const length = topics().filter((topic) => topic.inputs.length > 0).length;
+---
+
+<section class="today browse" aria-labelledby="today-name" data-days={`${base()}today/`} data-length={length} data-base={base()} data-traces={`${base()}traces`}>
+  <p class="today-when"><span id="today-name">Algorithm of the day</span><time></time></p>
+  <h2><a class="today-title"></a></h2>
+  <p class="today-summary"></p>
+  <div class="today-stage"></div>
+  <p class="today-more">
+    <a class="today-open">Open it with the code and the lesson ›</a>
+    <span class="today-before" hidden>Yesterday: <a></a></span>
+  </p>
+</section>
+<noscript><style>.today { display: none; }</style></noscript>
+
+<script>
+  import type { AlgoPlayer } from '../../../player/src/player';
+  import { dayNumber, turn, type Day } from '../lib/today';
+
+  const root = document.querySelector<HTMLElement>('.today');
+  if (root) void show(root).catch(() => root.remove());
+
+  async function show(root: HTMLElement): Promise<void> {
+    const length = Number(root.dataset.length);
+    if (!(length > 0)) throw new Error('no topics');
+    const now = new Date();
+    const response = await fetch(`${root.dataset.days}${turn(length, dayNumber(now))}.json`);
+    if (!response.ok) throw new Error(String(response.status));
+    const { id, title, summary, module, input, before }: Day = await response.json();
+    const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const page = (topic: string) => `${root.dataset.base}topics/${topic}/`;
+
+    const when = q<HTMLTimeElement>('time');
+    when.dateTime = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+    when.textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    Object.assign(q<HTMLAnchorElement>('.today-title'), { href: page(id), textContent: title });
+    q('.today-summary').textContent = `${module}. ${summary}`.replace(/^\. /, '');
+    q<HTMLAnchorElement>('.today-open').href = page(id);
+    if (before.id !== id) {
+      Object.assign(q<HTMLAnchorElement>('.today-before a'), { href: page(before.id), textContent: before.title });
+      q('.today-before').hidden = false;
+    }
+    root.classList.add('today-known');
+    root.dataset.topic = id;
+
+    // The player is the heaviest thing on the page, and the page does not wait for it.
+    await new Promise<void>((done) => ('requestIdleCallback' in window ? requestIdleCallback(() => done(), { timeout: 2500 }) : setTimeout(done, 200)));
+    await import('../../../player/src/player');
+    const player = document.createElement('algo-player') as AlgoPlayer;
+    player.setAttribute('compact', '');
+    player.setAttribute('topic', id);
+    player.setAttribute('traces', root.dataset.traces!);
+    player.setAttribute('inputs', JSON.stringify([{ id: input, title: 'Example' }]));
+    player.setAttribute('input', input);
+    q('.today-stage').append(player);
+    // It plays without being asked, so a screen reader is not read every step of it: the title and the summary say what it is.
+    player.querySelector('.ap-text')?.setAttribute('aria-live', 'off');
+
+    // It runs by itself while it is in sight, and starts again a while after its end, until the reader takes
+    // the controls. A reader who has asked for less motion starts it themselves.
+    let seen = false;
+    let theirs = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ended = 0;
+    new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+      player.rest(!seen);
+    }, { threshold: 0.25 }).observe(player);
+    for (const type of ['pointerdown', 'keydown'] as const) player.addEventListener(type, () => (theirs = true), { capture: true });
+    const drive = window.setInterval(() => {
+      if (theirs) return window.clearInterval(drive);
+      const { step, length, playing } = player.progress;
+      if (!seen || document.hidden || length === 0 || playing) return;
+      if (step < length) player.command('play');
+      else if (ended === 0) ended = performance.now();
+      else if (performance.now() - ended > 5000) {
+        ended = 0;
+        player.command('play');
+      }
+    }, 400);
+  }
+</script>

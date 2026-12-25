@@ -115,6 +115,30 @@ body.bare algo-player { --around-stage: 280px; }
 
 .hero { padding: 48px 0 36px; max-width: 820px; }
 
+/* The top of the home page: what the site is, and beside it (below it on a narrow screen) the algorithm of the day. */
+.top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 44px; align-items: start; }
+@media (min-width: 1180px) {
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, min(46%, 640px)); }
+  .top .today { margin-top: 48px; }
+}
+.today { margin: 0 0 36px; padding: 18px 20px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); min-width: 0; }
+.today-when { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; }
+.today-when span { color: var(--accent); font-weight: 700; }
+.today-when time { color: var(--muted); }
+.today h2 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; min-height: 1.2em; }
+.today h2 a { color: var(--text); }
+/* Two lines are kept for the summary, so that the page below does not move when it arrives. */
+.today-summary { margin: 0 0 12px; font-size: 0.92rem; color: var(--muted); min-height: 2.9em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+/* The room the player will take is kept for it too: its stage, its caption and its buttons. */
+.today-stage { container-type: inline-size; min-height: calc(clamp(210px, 56.25cqw, 340px) + 139px); }
+.today-stage algo-player .ap-stage { height: clamp(210px, 56.25cqw, 340px); min-height: 0; max-height: none; }
+.today-stage .ap-caption { height: 3.9em; min-height: 0 !important; overflow: hidden; font-size: 0.86rem; }
+/* One example is shown, so there is nothing to choose between; and the picture and what it is doing, without the
+   panels beside it, whose height changes as the run goes. */
+.today-stage .ap-field, .today-stage .ap-side { display: none; }
+.today-more { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; margin: 10px 0 0; font-size: 0.88rem; }
+.today-before { color: var(--muted); }
+
 .hero h1 {
   margin: 0 0 14px;
   font-size: clamp(2.2rem, 5vw, 3.6rem);

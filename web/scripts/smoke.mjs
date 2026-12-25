@@ -1,6 +1,7 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
 // editing the Python or the TypeScript and running it, a lecture made from a course, a handout, a video of a run,
 // two runs side by side, a race, how a topic's work grows, the map and the reviews, sound, a live lecture,
+// the algorithm of the day,
 // and the player on a phone.
 // Each check prints a line; the script exits with 1 if any fails.
 //
@@ -993,6 +994,64 @@ await check('phone: the map, the reviews and a topic page fit 320 pixels', async
   const title = await box(page, '.map-side h2');
   expect(title.bottom < 660, `the title of the topic is at ${title.top}`);
 }, { ...PHONE, viewport: { width: 320, height: 660 } });
+
+await check('today: the home page plays the algorithm of the day, and the next day has another', async (page) => {
+  const noon = (day) => new Date(2027, 2, day, 12, 0, 0);
+  const shown = async (day) => {
+    await page.clock.setFixedTime(noon(day));
+    await page.goto(`${origin}/`);
+    await page.waitForSelector('.today.today-known');
+    return page.evaluate(() => {
+      const q = (selector) => document.querySelector(`.today ${selector}`);
+      return { title: q('.today-title').textContent, href: q('.today-title').getAttribute('href'), open: q('.today-open').getAttribute('href'), summary: q('.today-summary').textContent, date: q('time').textContent, before: q('.today-before a').textContent };
+    });
+  };
+  // The page's choice, against the list worked through here: the day's number, counted round the list.
+  const length = Number(await (await fetch(`${origin}/`)).text().then((html) => /data-length="(\d+)"/.exec(html)?.[1]));
+  expect(length > 600, `the page counts ${length} days`);
+  const at = async (day) => (await fetch(`${origin}/today/${Math.round(Date.UTC(2027, 2, day) / 86400000) % length}.json`)).json();
+  const [first, listed, before] = [await shown(14), await at(14), await at(13)];
+  expect(first.title === listed.title, `the 14th shows "${first.title}", and the list says "${listed.title}"`);
+  expect(first.href.endsWith(`/topics/${listed.id}/`) && first.open === first.href, 'the links do not lead to the topic');
+  expect(first.summary.includes(listed.summary), 'the summary is not the topic\'s');
+  expect(first.date === 'Sunday 14 March', `the date reads "${first.date}"`);
+  expect(first.before === before.title && listed.before.id === before.id, `yesterday's is given as "${first.before}"`);
+
+  // It is fetched after the page, and runs by itself.
+  const player = '.today algo-player';
+  await page.waitForFunction((selector) => document.querySelector(selector)?.progress?.length > 0, player, { timeout: 60000 });
+  await page.waitForFunction((selector) => document.querySelector(selector).progress.step >= 3, player, { timeout: 30000 });
+  expect(await page.isHidden(`${player} .ap-code`), 'the code is shown beside it');
+  const wide = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect((await wide()) <= 0, `the page is ${await wide()} pixels wider than a desktop screen`);
+  // Once the reader takes the controls it is theirs: paused, it stays paused.
+  await page.click(`${player} [data-do=play]`);
+  const paused = await page.evaluate((selector) => document.querySelector(selector).progress.step, player);
+  await page.waitForTimeout(1500);
+  expect((await page.evaluate((selector) => document.querySelector(selector).progress, player)).step === paused, 'it started again by itself after the reader paused it');
+  // A search is for the catalog: the day's algorithm steps aside.
+  await page.fill('#find', 'heap');
+  expect(await page.isHidden('.today'), 'it stays while the reader searches');
+
+  const next = await shown(15);
+  expect(next.title === (await at(15)).title && next.title !== first.title, `the 15th shows "${next.title}"`);
+  expect(next.before === first.title, 'the day after does not name the day before');
+
+  // On a phone it sits under the introduction, no wider than the screen; and it waits for a reader who asked for less motion.
+  const phone = await browser.newContext({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  try {
+    const small = await phone.newPage();
+    await small.goto(`${origin}/`);
+    await small.waitForFunction((selector) => document.querySelector(selector)?.progress?.length > 0, player, { timeout: 60000 });
+    await small.locator('.today').scrollIntoViewIfNeeded();
+    await small.waitForTimeout(1500);
+    expect((await small.evaluate((selector) => document.querySelector(selector).progress.step, player)) === 0, 'it plays for a reader who asked for less motion');
+    const over = await small.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over <= 0, `the page is ${over} pixels wider than a 320 pixel screen`);
+  } finally {
+    await phone.close();
+  }
+});
 
 // The room is a service of its own (see /live). This check runs when a copy answers on this machine
 // (`npm run dev` in /live), and says so when none does.

@@ -1,6 +1,7 @@
 ---
 import Due from '../components/Due.astro';
 import Ticks from '../components/Ticks.astro';
+import Today from '../components/Today.astro';
 import Base from '../layouts/Base.astro';
 import { base, concepts, keywords, languageCounts, modules, topics } from '../lib/catalog';
 
@@ -34,6 +35,7 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
   description={`Watch ${topics().length} algorithms and data structures run, step by step, as real code in Python, C++, C#, Java, TypeScript, Go, Rust and C. A free teaching aid for courses and engineers.`}
   jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Visual Algorithms', url: new URL(base(), Astro.site).href }}
 >
+  <div class="top">
   <section class="hero">
     <h1>Watch the code run.</h1>
     <p>
@@ -53,6 +55,8 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
     </div>
     <Due />
   </section>
+  <Today />
+  </div>
 
   <h2 class="section browse">For the classroom</h2>
   <div class="course-list browse">
