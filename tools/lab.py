@@ -4,6 +4,12 @@
 of a given size and shape, the topics to run on it, and the measures: weighted sums of trace
 operations. `extra` adds fixed fields to one topic's inputs, for topics that take a parameter. The Python implementations are run in-process with a tracer that only counts, so a
 few hundred runs take seconds. The result is one JSON file the site's lab page draws.
+
+The site runs the same experiments in the browser, on the TypeScript: `web/site/src/lib/arena.ts`
+has the same generators, and a test there holds its counts to the ones made here. Change both together.
+`with_n` and `repeated` in `catalog/lab.json` are for the site alone, which sets a topic's stated
+complexity beside its counts: the letters that grow in step with n, and what the stated cost is for
+one of when a run does n of them.
 """
 
 from __future__ import annotations
@@ -49,6 +55,20 @@ def values(n: int, shape: str, prng: Prng) -> dict:
         data.sort()
     elif shape == "reversed":
         data.sort(reverse=True)
+    elif shape == "nearly-sorted":
+        data.sort()
+        for _ in range(max(1, n // 8)):
+            i = prng.next_int(n - 1)
+            data[i], data[i + 1] = data[i + 1], data[i]
+    elif shape == "smallest-last":
+        data.sort()
+        data = data[1:] + data[:1]
+    elif shape == "four-runs":
+        run = -(-n // 4)
+        data = [value for start in range(0, n, run) for value in sorted(data[start:start + run])]
+    elif shape == "organ-pipe":
+        data.sort()
+        data = data[0::2] + data[1::2][::-1]
     return {"values": data}
 
 
@@ -72,7 +92,23 @@ def inserts(n: int, shape: str, prng: Prng) -> dict:
     return {"seed": 1 + prng.next_int(1000), "operations": [["insert", key] for key in keys]}
 
 
-GENERATORS = {"values": values, "search": search, "inserts": inserts}
+def match(n: int, shape: str, prng: Prng) -> dict:
+    """A text of n letters and a pattern a quarter as long."""
+    m = max(2, n // 4)
+    if shape == "last-differs":
+        return {"text": "A" * n, "pattern": "A" * (m - 1) + "B"}
+    if shape == "first-differs":
+        return {"text": "A" * n, "pattern": "B" + "A" * (m - 1)}
+    if shape == "all-same":
+        return {"text": "A" * n, "pattern": "A" * m}
+    text = "".join("ACGT"[prng.next_int(4)] for _ in range(n))
+    if shape == "strangers":
+        return {"text": text, "pattern": "".join("WXYZ"[prng.next_int(4)] for _ in range(m))}
+    start = prng.next_int(n - m + 1)
+    return {"text": text, "pattern": text[start:start + m]}
+
+
+GENERATORS = {"values": values, "search": search, "inserts": inserts, "match": match}
 
 
 def count(topic_id: str, data: dict) -> Counter:

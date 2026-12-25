@@ -1,0 +1,265 @@
+---
+// "How it grows": measures the topic in the reader's browser on inputs of growing size, for a topic
+// that belongs to an experiment of the complexity lab, and sets its stated complexity beside the counts.
+import { base, labs, topics, type Topic } from '../lib/catalog';
+
+interface Props {
+  topic: Topic;
+}
+
+const { topic } = Astro.props;
+const group = labs().find((lab) => lab.topics.includes(topic.id));
+const titles = new Map(topics().map((other) => [other.id, other.title]));
+const others = group?.topics.filter((id) => id !== topic.id && titles.has(id)) ?? [];
+---
+
+{
+  group && topic.sources.typescript && (
+    <details class="growth lab" data-topic={topic.id} data-group={group.id} data-base={base()}>
+      <summary>How it grows</summary>
+      <p>
+        The TypeScript of this topic is run here in your browser on inputs of growing size, and its operations are
+        counted. The dots are the counts, and the line through them is the growth law that fits them best. The dashed
+        lines are the shapes of the stated complexities, each drawn to meet the last dot so that the shapes can be
+        compared. They are not predictions.
+      </p>
+      <div class="compare-bar">
+        <label class="compare-field">Input
+          <select class="growth-shape">{group.shapes.map((shape) => <option value={shape.id}>{shape.title}</option>)}</select>
+        </label>
+        <label class="compare-field">Count
+          <select class="growth-measure">{group.measures.map((measure) => <option value={measure.id}>{measure.title}</option>)}</select>
+        </label>
+        <label class="compare-field">Compare with
+          <select class="growth-other">
+            <option value="">Nothing</option>
+            {others.map((id) => <option value={id}>{titles.get(id)}</option>)}
+          </select>
+        </label>
+        <label class="lab-check"><input type="checkbox" class="growth-log" /> Logarithmic axes</label>
+      </div>
+      <div class="try-bar">
+        <button type="button" class="growth-run">Stop</button>
+        <span class="try-status" role="status" />
+      </div>
+      <div class="growth-result" hidden>
+        <ul class="growth-key" />
+        <div class="lab-chart">
+          <svg class="lab-plot" role="img" tabindex="0" />
+          <div class="lab-tip" hidden />
+        </div>
+        <p class="growth-note" />
+        <div class="lab-table-wrap" tabindex="0" role="region" aria-label="The counts as a table">
+          <table class="lab-table">
+            <caption class="unseen">Operations counted at each size</caption>
+            <thead />
+            <tbody />
+          </table>
+        </div>
+      </div>
+    </details>
+  )
+}
+
+<script>
+  import { Counter, goesOn, loadGroups, trialsFor, weigh, type Contestant, type Group } from '../lib/arena';
+  import { textbookCurves, type Textbook } from '../lib/complexity';
+  import { describeFit, fit } from '../lib/growth';
+  import { GrowthChart, colourKey, number } from '../lib/growth-chart';
+
+  const panel = document.querySelector<HTMLDetailsElement>('details.growth');
+  if (panel) setUp(panel);
+
+  /** What was counted at one size: the operations of all its trials together. */
+  interface Row { n: number; ops: Record<string, number> }
+
+  function setUp(panel: HTMLDetailsElement): void {
+    const q = <T extends HTMLElement>(selector: string) => panel.querySelector<T>(selector)!;
+    const base = new URL(panel.dataset.base!, location.href).href;
+    const shape = q<HTMLSelectElement>('.growth-shape');
+    const measure = q<HTMLSelectElement>('.growth-measure');
+    const other = q<HTMLSelectElement>('.growth-other');
+    const log = q<HTMLInputElement>('.growth-log');
+    const button = q<HTMLButtonElement>('.growth-run');
+    const status = q('.try-status');
+    const result = q('.growth-result');
+    const chart = new GrowthChart(q('.lab-chart'));
+    const counter = new Counter();
+    /** The counts so far, by topic and shape. A count that was stopped is taken up where it stopped. */
+    const counted = new Map<string, Row[]>();
+    const complete = new Set<string>();
+    let group: Group | null = null;
+    /** Goes up with every new request, so that an older one knows it has been overtaken. */
+    let turn = 0;
+    let running = false;
+    /** The reader stopped the last run, and may carry on with it. */
+    let halted = false;
+
+    const key = (topic: Contestant) => `${topic.id} ${shape.value}`;
+    const chosen = (): Contestant[] =>
+      [panel.dataset.topic!, other.value].flatMap((id) => group!.topics.find((topic) => topic.id === id) ?? []);
+
+    function say(text: string, failed = false): void {
+      status.textContent = text;
+      status.classList.toggle('failed', failed);
+    }
+
+    async function measureAll(): Promise<void> {
+      const mine = ++turn;
+      counter.stop();
+      running = true;
+      halted = false;
+      button.textContent = 'Stop';
+      say('Running…');
+      try {
+        group ??= (await loadGroups(base)).find((g) => g.id === panel.dataset.group) ?? null;
+        if (mine !== turn) return;
+        if (!group) throw new Error('Its experiment is missing.');
+        const { sizes } = group;
+        draw();
+        for (const topic of chosen()) {
+          const rows = counted.get(key(topic)) ?? [];
+          counted.set(key(topic), rows);
+          const at = shape.value;
+          let events = rows.length ? Object.values(rows[rows.length - 1].ops).reduce((a, b) => a + b, 0) : 0;
+          while (!complete.has(key(topic))) {
+            const n = sizes[rows.length] ?? 2 * rows[rows.length - 1].n;
+            // The second topic goes no further than the first.
+            const main = counted.get(key(chosen()[0]))!;
+            if (!goesOn(group, n, events) || (rows !== main && n > main[main.length - 1].n)) {
+              complete.add(key(topic));
+              break;
+            }
+            const count = await counter.count(topic, trialsFor(group, topic.id, n, at));
+            if (mine !== turn) return;
+            rows.push({ n, ops: count.ops });
+            events = count.events;
+            draw();
+          }
+        }
+        const rows = counted.get(key(chosen()[0]))!;
+        say(`Measured at ${rows.length} sizes, up to n = ${number(rows[rows.length - 1].n)}, on ${group.trials} inputs at each.`);
+      } catch (error) {
+        if (mine !== turn) return;
+        say(`The counts could not be made. ${(error as Error).message}`, true);
+      }
+      running = false;
+      button.textContent = 'Run it again';
+    }
+
+    /** "best and average case", with a capital. */
+    const cases = ({ cases: list }: Textbook): string => {
+      const text = list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : list[0];
+      return `${text[0].toUpperCase()}${text.slice(1)} case`;
+    };
+
+    function draw(): void {
+      if (!group || !panel.open) return;
+      const weights = group.measures.find((m) => m.id === measure.value)!;
+      const topics = chosen();
+      const rows = topics.map((topic, index) => {
+        const measured = (counted.get(key(topic)) ?? []).map(({ n, ops }) => ({ n, count: weigh(ops, weights) / group!.trials }));
+        return { topic, index, measured, found: fit(measured.map((r) => r.n), measured.map((r) => r.count)) };
+      });
+      const sizes = [...new Set(rows.flatMap((row) => row.measured.map((r) => r.n)))].sort((a, b) => a - b);
+      result.hidden = sizes.length < 2;
+      if (result.hidden) return;
+
+      const last = rows[0].measured[rows[0].measured.length - 1];
+      const letters = Object.keys(group.with_n ?? {});
+      const books = last ? textbookCurves(topics[0].complexity, last, { letters, repeated: group.repeated !== undefined }) : [];
+      const counts = rows.map((row) => sizes.map((n) => row.measured.find((r) => r.n === n)?.count ?? null));
+      chart.draw({
+        sizes,
+        rows: rows.map((row, k) => ({ title: row.topic.title, index: row.index, counts: counts[k], at: row.found?.at ?? null })),
+        curves: books.flatMap((book, k) => (book.at ? [{ index: k + 2, style: k, upTo: last.n, at: book.at }] : [])),
+        measure: weights.title,
+        log: log.checked,
+        narrowest: 220,
+      });
+
+      const item = (mark: HTMLElement, ...words: (string | HTMLElement)[]) => {
+        const li = document.createElement('li');
+        const text = document.createElement('span');
+        text.append(...words);
+        li.append(mark, text);
+        return li;
+      };
+      const strong = (text: string) => Object.assign(document.createElement('strong'), { textContent: text });
+      q('.growth-key').replaceChildren(
+        ...rows.map((row) => item(colourKey(row.index), `${row.topic.title}, measured: `, strong(describeFit(row.found)))),
+        ...books.map((book, k) => {
+          const mark = colourKey(k + 2);
+          mark.dataset.book = String(k);
+          if (!book.at) mark.style.visibility = 'hidden';
+          const each = group!.repeated ? ` for one ${group!.repeated}` : '';
+          const drawn = group!.repeated ? `the shape of n times ${book.text}` : `the shape of ${book.text}`;
+          const none = last.count > 0 ? 'no curve, as its shape cannot be read from n alone' : 'no curve, as there is no count to draw it through';
+          return item(mark, `${cases(book)}, stated as ${book.text}${each}: ${book.at ? drawn : none}`);
+        }),
+      );
+      const notes = Object.entries(group.with_n ?? {})
+        .filter(([letter]) => books.some((book) => book.at && new RegExp(`(^|[^a-z])${letter}([^a-z]|$)`).test(book.text)))
+        .map(([letter, meaning]) => `Here ${letter} is ${meaning}.`);
+      if (group.repeated) notes.push(`The counts are for all n ${group.repeated}s together, so each curve is n times the stated cost.`);
+      q('.growth-note').textContent = notes.join(' ');
+
+      const cell = (name: 'th' | 'td', text: string, numeric: boolean) => {
+        const made = document.createElement(name);
+        made.textContent = text;
+        if (numeric) made.className = 'num';
+        return made;
+      };
+      const head = document.createElement('tr');
+      head.append(cell('th', 'n', true), ...rows.map((row) => cell('th', row.topic.title, true)));
+      head.querySelectorAll('th').forEach((th) => { th.scope = 'col'; });
+      q('.lab-table thead').replaceChildren(head);
+      q('.lab-table tbody').replaceChildren(
+        ...sizes.map((n, k) => {
+          const tr = document.createElement('tr');
+          const size = cell('th', number(n), true) as HTMLTableCellElement;
+          size.scope = 'row';
+          tr.append(size, ...counts.map((list) => cell('td', list[k] === null ? 'not measured' : number(list[k]!), true)));
+          return tr;
+        }),
+      );
+    }
+
+    /** Stop the run in hand, keeping what it has counted. */
+    function halt(): void {
+      if (!running) return;
+      turn += 1;
+      counter.stop();
+      running = false;
+      halted = true;
+      button.textContent = 'Carry on';
+      say('Stopped.');
+    }
+
+    panel.addEventListener('toggle', () => (panel.open ? void measureAll() : halt()));
+    button.addEventListener('click', () => {
+      if (running) {
+        halt();
+        return;
+      }
+      if (!halted) {
+        for (const topic of group ? chosen() : []) {
+          counted.delete(key(topic));
+          complete.delete(key(topic));
+        }
+      }
+      void measureAll();
+    });
+    shape.addEventListener('change', () => void measureAll());
+    other.addEventListener('change', () => void measureAll());
+    measure.addEventListener('change', draw);
+    log.addEventListener('change', draw);
+    // Elsewhere on the page the space bar plays the animation; on a control here it is that control's.
+    panel.addEventListener('keydown', (event) => event.key === ' ' && event.stopPropagation());
+    let pending = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(draw);
+    });
+  }
+</script>

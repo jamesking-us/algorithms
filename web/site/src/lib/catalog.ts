@@ -3,6 +3,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+import type { GroupSpec } from './arena';
+
 /** Every language a topic can be implemented in, in the order of the source tabs. */
 export type Lang = 'python' | 'cpp' | 'csharp' | 'java' | 'typescript' | 'go' | 'rust' | 'c';
 export const LANGS: Lang[] = ['python', 'cpp', 'csharp', 'java', 'typescript', 'go', 'rust', 'c'];
@@ -96,6 +98,11 @@ export interface ConceptGroup {
 /** The vocabulary of language models and agents, each term with the topics that show it. */
 export function concepts(): ConceptGroup[] {
   return JSON.parse(readFileSync(join(CATALOG, 'concepts.json'), 'utf-8')).groups;
+}
+
+/** The experiments of the complexity lab: groups of topics that take the same input. */
+export function labs(): GroupSpec[] {
+  return JSON.parse(readFileSync(join(CATALOG, 'lab.json'), 'utf-8'));
 }
 
 /** The address fragment of a term or group on the concepts page. */

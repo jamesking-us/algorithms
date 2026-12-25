@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import Growth from '../../components/Growth.astro';
 import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
 import { anchor, base, concepts, invariants, languages, modules, practice, topics, LANG_NAMES, type Topic } from '../../lib/catalog';
@@ -94,6 +95,8 @@ const jsonLd = {
       </details>
     )
   }
+
+  <Growth topic={topic} />
 
   {
     shows.length > 0 && (

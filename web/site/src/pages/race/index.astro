@@ -1,0 +1,491 @@
+---
+// Races: several algorithms of one group on the same input, on a clock that counts work.
+// The runs are made in the reader's browser from each topic's TypeScript (see lib/arena.ts).
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/catalog';
+import { PRESETS } from '../../lib/race-presets';
+
+const speeds = [1, 2, 5, 10, 20, 50, 100];
+---
+
+<Base title="Races · Visual Algorithms" description="Several algorithms race on the same input, and the clock counts the work each one does.">
+  <section class="compare-head">
+    <h1>Races</h1>
+    <p>
+      Several algorithms run on the same input, and the clock counts work instead of time: at each tick every
+      algorithm does one more operation. Marks, notes and variables cost nothing. Whoever needs the fewest operations
+      finishes first.
+    </p>
+    <div class="compare-bar">
+      <label class="compare-field wide">Races worth watching
+        <select id="race-preset">
+          {PRESETS.map((preset, k) => <option value={k}>{preset.title}</option>)}
+          <option value="custom">Your own race</option>
+        </select>
+      </label>
+    </div>
+    <p class="race-look" id="race-look"></p>
+    <div class="compare-bar race-setup">
+      <label class="compare-field">Kind of problem <select id="race-group"></select></label>
+      <label class="compare-field">Input <select id="race-shape"></select></label>
+      <label class="compare-field">Size <input id="race-size" type="number" min="8" max="48" step="1" inputmode="numeric" /></label>
+      <label class="compare-field">Seed <input id="race-seed" type="number" min="1" max="999999" step="1" inputmode="numeric" /></label>
+    </div>
+    <div class="lab lab-legend race-who" role="group" aria-label="Contestants"></div>
+    <p class="race-note" id="race-note" role="status"></p>
+    <details class="race-input"><summary>The input they all get</summary><p></p></details>
+  </section>
+
+  <div class="race lab" data-base={base()}>
+    <div class="race-controls">
+      <div class="compare-buttons" role="group" aria-label="All lanes">
+        <button type="button" data-race="start" aria-label="Back to the start" title="Back to the start (Home)">⏮</button>
+        <button type="button" data-race="back" aria-label="One operation back" title="One operation back (←)">◀</button>
+        <button type="button" data-race="play" class="primary" title="Start, pause or carry on (Space)">Start</button>
+        <button type="button" data-race="forward" aria-label="One operation forward" title="One operation forward (→)">▶</button>
+        <button type="button" data-race="end" aria-label="To the end" title="To the end (End)">⏭</button>
+      </div>
+      <label class="compare-field">Speed
+        <select id="race-speed">{speeds.map((s) => <option value={s}>{s} {s === 1 ? 'operation' : 'operations'} a second</option>)}</select>
+      </label>
+      <label class="race-scrub"><span>Clock: <output id="race-clock">0</output></span>
+        <input type="range" id="race-scrub" min="0" max="0" value="0" step="1" aria-label="Operations done by each lane" />
+      </label>
+    </div>
+    <div class="race-track">
+      <div class="race-board">
+        <table>
+          <caption>Leaderboard <span id="race-measure"></span></caption>
+          <thead><tr><th scope="col">Place</th><th scope="col">Algorithm</th><th scope="col" class="num">Operations</th><th scope="col">Of its own run</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="race-lanes"></div>
+    </div>
+    <p class="unseen" id="race-said" role="status"></p>
+    <p class="lab-note">
+      Every lane does the same amount of work in the same time, so the order on the board is the order in which the
+      lanes will finish. An operation here is one look at, comparison of or change to the data, and a real machine does not take
+      the same time for each. To see how the counts grow with the size of the input, open the <a href={`${base()}lab/`}>complexity lab</a>.
+    </p>
+  </div>
+
+  <script type="application/json" id="race-data" set:html={JSON.stringify(PRESETS)} />
+</Base>
+
+<script>
+  import '../../../../player/src/player';
+  import type { AlgoPlayer } from '../../../../player/src/player';
+  import { inputFor, loadGroups, ordinal, record, standings, stepAt, workDone, type Contestant, type Group } from '../../lib/arena';
+  import { colourKey, number } from '../../lib/growth-chart';
+  import type { RacePreset } from '../../lib/race-presets';
+
+  interface Lane {
+    topic: Contestant;
+    /** The work done after each step of its run; empty when the run failed. */
+    work: number[];
+    total: number;
+    /** Why the lane is not in the race, if it is not. */
+    failed: string;
+  }
+
+  /** What draws a lane. WebGL allows a page only so many stages, so they are kept and used again. */
+  interface Slot { root: HTMLElement; player: AlgoPlayer; name: HTMLElement; status: HTMLElement; link: HTMLAnchorElement; trouble: HTMLElement; seen: boolean }
+
+  const FEWEST = 2;
+  const SIZES = { least: 8, most: 48 };
+  /** Lanes are stacked on a narrow screen, and four is as many as a phone draws smoothly. */
+  const narrow = window.matchMedia('(max-width: 700px)');
+  const most = () => (narrow.matches ? 4 : 6);
+  /** The speeds of the player, which set how fast a change is drawn, by operations a second. */
+  const drawnAt = (speed: number) => (speed >= 20 ? 8 : speed >= 10 ? 4 : speed >= 5 ? 2 : 1);
+
+  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const presets: RacePreset[] = JSON.parse($('#race-data').textContent!);
+  const root = $('.race');
+  const base = root.dataset.base!;
+  const presetPick = $<HTMLSelectElement>('#race-preset');
+  const groupPick = $<HTMLSelectElement>('#race-group');
+  const shapePick = $<HTMLSelectElement>('#race-shape');
+  const sizeBox = $<HTMLInputElement>('#race-size');
+  const seedBox = $<HTMLInputElement>('#race-seed');
+  const speedPick = $<HTMLSelectElement>('#race-speed');
+  const scrub = $<HTMLInputElement>('#race-scrub');
+  const note = $('#race-note');
+  const who = $('.race-who');
+  const playButton = $<HTMLButtonElement>('[data-race=play]');
+  const board = $('.race-board tbody');
+  const track = $('.race-lanes');
+
+  let groups: Group[] = [];
+  let group: Group;
+  let chosen: string[] = [];
+  let [shape, size, seed] = ['', 16, 1];
+
+  let lanes: Lane[] = [];
+  const slots: Slot[] = [];
+  let rows: { tr: HTMLTableRowElement; place: HTMLElement; done: HTMLElement; bar: HTMLElement; part: HTMLElement }[] = [];
+  /** Operations done by every lane still running. The fraction is kept between frames. */
+  let clock = 0;
+  let shown = -1;
+  let playing = false;
+  /** Start was pressed while the runs were still being recorded. */
+  let waiting = false;
+  let ready = false;
+  /** The reader has chosen a speed, which then stays. */
+  let ownSpeed = false;
+  let turn = 0;
+
+  const running = () => lanes.filter((lane) => !lane.failed);
+  const end = () => Math.max(0, ...running().map((lane) => lane.total));
+
+  // -- choosing a race --------------------------------------------------------------------
+
+  function options(select: HTMLSelectElement, items: { id: string; title: string }[], value: string): void {
+    select.replaceChildren(...items.map((item) => new Option(item.title, item.id, false, item.id === value)));
+  }
+
+  const whole = (text: string | null, least: number, greatest: number, otherwise: number): number => {
+    const value = Math.round(Number(text));
+    return text && Number.isFinite(value) ? Math.min(greatest, Math.max(least, value)) : otherwise;
+  };
+
+  /** Take a race from the address, a preset or the controls, putting right whatever does not exist. */
+  function set(wanted: { group?: string | null; who?: string[]; shape?: string | null; size?: number; seed?: number }): void {
+    group = groups.find((g) => g.id === wanted.group) ?? groups[0];
+    const known = (wanted.who ?? []).filter((id) => group.topics.some((topic) => topic.id === id));
+    const usual = [...group.shown, ...group.topics.map((topic) => topic.id)];
+    const picked = new Set(new Set(known).size >= FEWEST ? known.slice(0, 6) : [...new Set(usual)].slice(0, 4));
+    // In the order of the group, whoever wins.
+    chosen = group.topics.map((topic) => topic.id).filter((id) => picked.has(id));
+    shape = group.shapes.find((s) => s.id === wanted.shape)?.id ?? group.shapes[0].id;
+    size = wanted.size ?? size;
+    seed = wanted.seed ?? seed;
+    refresh();
+    void prepare();
+  }
+
+  /** Put the race chosen into the controls and the address. */
+  function refresh(): void {
+    options(groupPick, groups, group.id);
+    options(shapePick, group.shapes, shape);
+    sizeBox.value = String(size);
+    seedBox.value = String(seed);
+    who.replaceChildren(
+      ...group.topics.map((topic, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.topic = topic.id;
+        button.append(colourKey(index), document.createTextNode(topic.title));
+        button.setAttribute('aria-pressed', String(chosen.includes(topic.id)));
+        return button;
+      }),
+    );
+    const same = (p: RacePreset) =>
+      p.group === group.id && p.shape === shape && p.size === size && p.seed === seed && p.who.length === chosen.length && p.who.every((id) => chosen.includes(id));
+    const k = presets.findIndex(same);
+    presetPick.value = k >= 0 ? String(k) : 'custom';
+    $('#race-look').textContent = k >= 0 ? presets[k].look : '';
+    $('#race-measure').textContent = `counts ${group.measures[0].title.toLowerCase()}`;
+    const params = new URLSearchParams({ group: group.id, who: chosen.join(','), shape, size: String(size), seed: String(seed) });
+    history.replaceState(null, '', `?${params.toString().replace(/%2F/g, '/').replace(/%2C/g, ',')}`);
+  }
+
+  who.addEventListener('click', (event) => {
+    const id = (event.target as HTMLElement).closest<HTMLElement>('[data-topic]')?.dataset.topic;
+    if (!id) return;
+    const next = chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id];
+    if (next.length < FEWEST) note.textContent = 'A race needs at least two contestants.';
+    else if (next.length > most()) note.textContent = `At most ${most()} contestants fit on this screen: take one out first.`;
+    else {
+      set({ group: group.id, who: next, shape });
+      who.querySelector<HTMLElement>(`[data-topic="${id}"]`)?.focus();
+    }
+  });
+  presetPick.addEventListener('change', () => {
+    const preset = presets[Number(presetPick.value)];
+    if (preset) set(preset);
+  });
+  groupPick.addEventListener('change', () => set({ group: groupPick.value }));
+  shapePick.addEventListener('change', () => set({ group: group.id, who: chosen, shape: shapePick.value }));
+  sizeBox.addEventListener('change', () => set({ group: group.id, who: chosen, shape, size: whole(sizeBox.value, SIZES.least, SIZES.most, size) }));
+  seedBox.addEventListener('change', () => set({ group: group.id, who: chosen, shape, seed: whole(seedBox.value, 1, 999999, seed) }));
+
+  // -- recording the runs ---------------------------------------------------------------------
+
+  /** The input in words, for the reader who wants to see it whole. */
+  function inWords(data: Record<string, unknown>): string {
+    if (Array.isArray(data.operations)) return `Keys, in the order they arrive: ${data.operations.map(([, key]) => key).join(', ')}.`;
+    if (typeof data.text === 'string') return `Look for ${data.pattern} in ${data.text}.`;
+    const values = (data.values as number[]).join(', ');
+    return data.target === undefined ? `${values}.` : `Look for ${data.target} in ${values}.`;
+  }
+
+  function addSlot(): void {
+    const section = document.createElement('section');
+    section.className = 'race-lane';
+    section.innerHTML = '<header><h2></h2><span class="pane-status"></span><a class="pane-open">Open the lesson</a></header><p class="race-trouble" hidden></p>';
+    const player = document.createElement('algo-player') as AlgoPlayer;
+    player.setAttribute('compact', '');
+    section.append(player);
+    track.append(section);
+    // Several captions changing at once would drown one another out: the board and the finishes are read instead.
+    player.querySelector('.ap-text')?.setAttribute('aria-live', 'off');
+    const q = <T extends HTMLElement>(selector: string) => section.querySelector<T>(selector)!;
+    slots.push({ root: section, player, name: q('h2'), status: q('.pane-status'), link: q<HTMLAnchorElement>('a'), trouble: q('.race-trouble'), seen: true });
+    sight.observe(section);
+  }
+
+  /** A lane out of sight is neither drawn nor moved while the clock runs, which leaves a phone the time to draw those in sight. */
+  const sight = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const k = slots.findIndex((slot) => slot.root === target);
+      slots[k].seen = isIntersecting;
+      slots[k].player.rest(!isIntersecting);
+      if (isIntersecting) place(k);
+    }
+  });
+
+  async function prepare(): Promise<void> {
+    const mine = ++turn;
+    pause();
+    [ready, waiting] = [false, false];
+    lanes = [];
+    note.textContent = 'Recording the runs…';
+    const racing = chosen.slice(0, most());
+    const measure = group.measures[0];
+    const made: Lane[] = [];
+    const bundles = [];
+    for (const id of racing) {
+      const topic = group.topics.find((t) => t.id === id)!;
+      const lane: Lane = { topic, work: [], total: 0, failed: '' };
+      try {
+        const bundle = await record(topic, inputFor(group, id, size, shape, seed));
+        lane.work = workDone(bundle.events, measure);
+        lane.total = lane.work[lane.work.length - 1];
+        bundles.push(bundle);
+      } catch (error) {
+        lane.failed = (error as Error).message;
+        bundles.push(null);
+      }
+      if (mine !== turn) return;
+      made.push(lane);
+    }
+
+    lanes = made;
+    while (slots.length < lanes.length) addSlot();
+    slots.forEach((slot, k) => {
+      const lane = lanes[k];
+      slot.root.hidden = !lane;
+      if (!lane) return;
+      slot.name.textContent = lane.topic.title;
+      slot.link.href = `${base}topics/${lane.topic.id}/`;
+      let trouble = lane.failed && `This one is not in the race: its run failed (${lane.failed}).`;
+      if (bundles[k]) {
+        try {
+          slot.player.showCustom(bundles[k]!, 'This race');
+        } catch (error) {
+          // It races all the same: its work is counted, though it cannot be watched.
+          trouble = `Its run cannot be drawn here: ${(error as Error).message}.`;
+        }
+      }
+      slot.trouble.textContent = trouble;
+      slot.trouble.hidden = !trouble;
+      slot.player.hidden = trouble !== '';
+    });
+    track.dataset.lanes = String(lanes.length);
+    $('.race-input p').textContent = inWords(inputFor(group, '', size, shape, seed));
+    setUpBoard();
+    scrub.max = String(end());
+    if (!ownSpeed) {
+      // Slow enough to follow, and over in well under a minute.
+      const speeds = Array.from(speedPick.options, (option) => Number(option.value));
+      speedPick.value = String(speeds.find((speed) => speed >= end() / 40) ?? speeds[speeds.length - 1]);
+    }
+    applySpeed();
+    ready = true;
+    const left = chosen.slice(racing.length).map((id) => group.topics.find((t) => t.id === id)!.title);
+    note.textContent = left.length ? `This screen has room for ${racing.length} lanes. Left out: ${left.join(' and ')}.` : '';
+    shown = -1;
+    go(0);
+    if (waiting) play();
+  }
+
+  // -- the board ----------------------------------------------------------------------------
+
+  function setUpBoard(): void {
+    rows = lanes.map((lane) => {
+      const tr = document.createElement('tr');
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.append(colourKey(group.topics.indexOf(lane.topic)), lane.topic.title);
+      const [place, done, part] = ['', 'num', ''].map((className) => Object.assign(document.createElement('td'), { className }));
+      const meter = Object.assign(document.createElement('span'), { className: 'race-bar' });
+      const bar = document.createElement('i');
+      const text = document.createElement('span');
+      meter.append(bar);
+      meter.style.setProperty('--c', (name.firstElementChild as HTMLElement).style.getPropertyValue('--c'));
+      part.append(meter, text);
+      tr.append(place, name, done, part);
+      return { tr, place, done, bar, part: text };
+    });
+  }
+
+  function showBoard(now: number): void {
+    const racing = lanes.flatMap((lane, k) => (lane.failed ? [] : [k]));
+    const table = standings(racing.map((k) => lanes[k].total), now);
+    const order: HTMLElement[] = [];
+    for (const standing of table) {
+      const k = racing[standing.lane];
+      const row = rows[k];
+      const share = standing.total ? standing.done / standing.total : 1;
+      row.place.textContent = now > 0 || standing.finished ? ordinal(standing.place) : '–';
+      row.done.textContent = number(standing.done);
+      row.bar.style.width = `${100 * share}%`;
+      row.part.textContent = standing.finished ? 'finished' : `${Math.floor(100 * share)}%`;
+      row.tr.classList.toggle('race-done', standing.finished);
+      slots[k].root.classList.toggle('finished', standing.finished);
+      slots[k].status.textContent = standing.finished ? result(standing) : operations(standing.done);
+      order.push(row.tr);
+    }
+    lanes.forEach((lane, k) => {
+      if (!lane.failed) return;
+      rows[k].place.textContent = '–';
+      rows[k].part.textContent = 'did not run';
+      slots[k].status.textContent = 'did not run';
+      slots[k].root.classList.remove('finished');
+      order.push(rows[k].tr);
+    });
+    // Moving a row that is already in its place would make a screen reader lose its own.
+    if (order.length !== board.children.length || order.some((tr, k) => board.children[k] !== tr)) board.replaceChildren(...order);
+  }
+
+  const operations = (count: number) => `${number(count)} ${count === 1 ? 'operation' : 'operations'}`;
+  const result = (standing: { place: number; total: number }) => `${ordinal(standing.place)}, ${operations(standing.total)}`;
+
+  /** Say who finished between two ticks of the clock. */
+  function announce(before: number, now: number): void {
+    const racing = running();
+    const done = standings(racing.map((lane) => lane.total), now).filter((s) => s.finished && s.total > before);
+    if (done.length) $('#race-said').textContent = done.map((s) => `${racing[s.lane].topic.title} finished ${result(s)}.`).join(' ');
+  }
+
+  // -- the clock ------------------------------------------------------------------------------
+
+  /** Move one lane to where the clock says it is. */
+  function place(k: number): void {
+    const lane = lanes[k];
+    if (!lane || lane.failed || slots[k].player.hidden || shown < 0) return;
+    const step = stepAt(lane.work, shown);
+    if (step !== slots[k].player.progress.step) slots[k].player.seek(step);
+  }
+
+  /** Put every lane where it is after `to` operations. */
+  function go(to: number): void {
+    clock = Math.max(0, Math.min(end(), to));
+    const now = Math.floor(clock);
+    if (now === shown) return;
+    if (playing) announce(shown === 0 ? -1 : shown, now);
+    shown = now;
+    lanes.forEach((_, k) => (slots[k].seen || !playing) && place(k));
+    showBoard(now);
+    scrub.value = String(now);
+    scrub.setAttribute('aria-valuetext', operations(now));
+    $('#race-clock').textContent = operations(now);
+    label();
+  }
+
+  function label(): void {
+    playButton.textContent = playing || waiting ? 'Pause' : clock >= end() && end() > 0 ? 'Race again' : clock > 0 ? 'Carry on' : 'Start';
+  }
+
+  let lastFrame = 0;
+  function frame(time: number): void {
+    if (!playing) return;
+    // A page that was out of sight carries on from where it was.
+    const passed = Math.min(0.25, (time - lastFrame) / 1000);
+    lastFrame = time;
+    go(clock + passed * Number(speedPick.value));
+    if (clock >= end()) pause();
+    else requestAnimationFrame(frame);
+  }
+
+  function play(): void {
+    if (!ready) {
+      waiting = !waiting;
+      label();
+      return;
+    }
+    waiting = false;
+    if (clock >= end()) go(0);
+    playing = true;
+    lastFrame = performance.now();
+    label();
+    requestAnimationFrame(frame);
+  }
+
+  function pause(): void {
+    playing = false;
+    lanes.forEach((_, k) => place(k));
+    label();
+  }
+
+  function applySpeed(): void {
+    for (const slot of slots) slot.player.setSpeed(drawnAt(Number(speedPick.value)));
+  }
+
+  function drive(name: string): void {
+    if (name === 'play') {
+      if (playing) pause();
+      else play();
+      return;
+    }
+    if (!ready) return;
+    pause();
+    const now = Math.floor(clock);
+    go({ start: 0, back: now - 1, forward: now + 1, end: end() }[name] ?? now);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-race]').forEach((button) => button.addEventListener('click', () => drive(button.dataset.race!)));
+  scrub.addEventListener('input', () => {
+    pause();
+    go(Number(scrub.value));
+  });
+  speedPick.addEventListener('change', () => {
+    ownSpeed = true;
+    applySpeed();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // Space on a button or a summary presses it, and the slider has its own use for the arrows.
+    const target = event.target as HTMLElement;
+    if (target.closest('input, textarea, select') || (event.key === ' ' && target.closest('button, summary, a'))) return;
+    const name = { ' ': 'play', ArrowRight: 'forward', ArrowLeft: 'back', Home: 'start', End: 'end' }[event.key];
+    if (!name) return;
+    event.preventDefault();
+    drive(name);
+  });
+  // Turning a tablet can change how many lanes there is room for.
+  narrow.addEventListener('change', () => group && chosen.length > 4 && void prepare());
+
+  // The address holds the whole race, so that a link to it gives the same one.
+  loadGroups(base)
+    .then((all) => {
+      groups = all;
+      const query = new URLSearchParams(location.search);
+      if (!query.has('group')) {
+        set(presets[0]);
+        return;
+      }
+      set({
+        group: query.get('group'),
+        who: (query.get('who') ?? '').split(','),
+        shape: query.get('shape'),
+        size: whole(query.get('size'), SIZES.least, SIZES.most, 16),
+        seed: whole(query.get('seed'), 1, 999999, 1),
+      });
+    })
+    .catch(() => {
+      note.textContent = 'The algorithms could not be loaded. Check the connection, then load the page again.';
+    });
+</script>

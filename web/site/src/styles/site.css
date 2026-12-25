@@ -297,7 +297,7 @@ body.finding .hero { padding-bottom: 16px; }
 .compare-head > p { margin: 0 0 16px; max-width: 760px; color: var(--muted); }
 .compare-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; }
 .compare-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.compare-field.wide { flex: 1 1 360px; max-width: 640px; }
+.compare-field.wide { flex: 1 1 360px; max-width: min(640px, 100%); }
 .compare-field select,
 .pane-topic {
   padding: 8px 10px;
@@ -496,6 +496,92 @@ body.finding .hero { padding-bottom: 16px; }
 .offline-save:hover { filter: brightness(1.08); }
 .offline-save:disabled { opacity: 0.55; cursor: default; }
 .offline-status { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+/* The stated complexities on a growth chart: dashed, with no dots, and each dashed its own way. */
+.lab-book polyline { fill: none; stroke: var(--c); stroke-width: 1.75; stroke-linejoin: round; stroke-dasharray: 9 5; }
+.lab-book[data-style='1'] polyline { stroke-dasharray: 3 4; }
+.lab-book[data-style='2'] polyline { stroke-dasharray: 11 4 2 4; }
+
+/* -- how it grows -------------------------------------------------------------------- */
+
+.growth { margin: 18px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
+.growth summary { cursor: pointer; font-weight: 650; }
+.growth p { margin: 10px 0; max-width: 860px; font-size: 0.9rem; color: var(--muted); }
+.growth .compare-field { max-width: 100%; }
+.growth select { max-width: 100%; }
+.growth-key { margin: 14px 0 10px; padding: 0; list-style: none; font-size: 0.9rem; }
+.growth-key li { display: flex; align-items: baseline; gap: 10px; }
+.growth-key .lab-key { width: 24px; transform: translateY(-0.3em); }
+.growth-key .lab-key[data-book] { height: 3px; border: 0; background: repeating-linear-gradient(90deg, var(--c) 0 7px, transparent 7px 10px); }
+.growth-key .lab-key[data-book='1'] { background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 6px); }
+.growth-key .lab-key[data-book='2'] { background: repeating-linear-gradient(90deg, var(--c) 0 10px, transparent 10px 13px, var(--c) 13px 15px, transparent 15px 18px); }
+.growth .lab-table { width: auto; }
+.growth .lab-table-wrap { width: fit-content; max-width: 100%; }
+.growth .lab-table thead th { white-space: normal; text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
+
+/* -- races ---------------------------------------------------------------------------- */
+
+.race-look { min-height: 3.1em; margin: 12px 0 16px !important; color: var(--text) !important; }
+.race-look:empty { display: none; }
+.compare-field input[type='number'] {
+  width: 6.5em; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel);
+  color: var(--text); font: inherit; font-size: 0.9rem; font-weight: 500; letter-spacing: 0;
+}
+.compare-field { max-width: 100%; }
+.compare-field select { max-width: 100%; }
+.race-setup { margin-top: 14px; }
+.race-who { margin: 14px 0 0; }
+.race-note { min-height: 1.5em; margin: 6px 0 0 !important; font-size: 0.88rem; }
+.race-input { font-size: 0.88rem; color: var(--muted); }
+.race-input summary { cursor: pointer; }
+.race-input p { margin: 6px 0 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.race-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin-bottom: 16px; }
+.race-scrub { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.race-scrub input { width: 100%; margin: 0; accent-color: var(--accent); }
+.race-track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+.race-board { border-radius: 14px; border: 1px solid var(--border); background: var(--panel); overflow: hidden; }
+.race-board table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.race-board caption { padding: 10px 12px 4px; text-align: left; font-weight: 650; }
+.race-board caption span { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.race-board th, .race-board td { padding: 8px 8px; text-align: left; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.race-board tr > :first-child { padding-left: 12px; }
+.race-board tr > :last-child { padding-right: 12px; }
+.race-board thead th { border: 0; font-size: 0.7rem; font-weight: 650; color: var(--muted); }
+.race-board .num { text-align: right; }
+.race-board tbody th { font-weight: 550; overflow-wrap: anywhere; }
+.race-board tbody .lab-key { margin-right: 8px; vertical-align: middle; }
+.race-board tbody td:last-child { width: 7.5em; font-size: 0.78rem; color: var(--muted); }
+.race-board .race-done td { font-weight: 650; color: var(--text); }
+.race-bar { display: block; height: 6px; margin-bottom: 3px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+.race-bar i { display: block; height: 100%; width: 0; background: var(--c); }
+.race-lanes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.race-lane { min-width: 0; }
+.race-lane header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 6px; }
+.race-lane h2 { margin: 0; font-size: 1rem; }
+.race-lane.finished .pane-status { color: var(--accent); font-weight: 650; }
+.race-trouble { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+/* The page drives the lanes, and a lane shows its picture and what it is doing, nothing else. */
+.race-lane .ap-transport, .race-lane .ap-side { display: none; }
+.race-lane algo-player[hidden] { display: none; }
+.race-lanes .race-lane algo-player .ap-stage { height: clamp(190px, 52cqw, 320px); min-height: 0; max-height: none; }
+.race-lanes .race-lane .ap-caption { height: 3.9em; min-height: 0 !important; overflow: hidden; font-size: 0.86rem; }
+@media (min-width: 760px) { .race-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .race-track { grid-template-columns: 370px minmax(0, 1fr); }
+  .race-board { position: sticky; top: 12px; }
+}
+@media (min-width: 1700px) { .race-lanes:is([data-lanes='3'], [data-lanes='5'], [data-lanes='6']) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .race-lanes .race-lane .ap-caption { display: none; }
+  .race-lanes .race-lane algo-player .ap-stage.ap-tall { height: 80cqw; }
+  .race-board th, .race-board td { padding: 7px 5px; }
+  .race-board tbody th { font-size: 0.82rem; hyphens: auto; }
+  .race-board tbody .lab-key { width: 10px; margin-right: 5px; }
+  .race-board tbody td:last-child { width: 5em; }
+}
+
+/* Read by screen readers, not shown. */
+.unseen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* A topic has eight language tabs. Narrower tabs, and where the panel is still too narrow
    they wrap onto a second row instead of pushing the last tabs and the fade switch out of sight. */
