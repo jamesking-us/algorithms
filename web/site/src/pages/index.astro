@@ -9,7 +9,6 @@ const all = modules();
 const also = keywords();
 /** Lower-case words separated by single spaces, with a space in front, so a search matches the start of a word. */
 const findable = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9*+]+/g, ' ').trim()}`;
-const planned = all.reduce((sum, m) => sum + m.topics.length, 0);
 // The modules added last, shown first: they sit at the end of a long catalog.
 const NEWEST = ['language-models', 'agents', 'developer-tools'];
 const newest = NEWEST.flatMap((dir) => all.find((m) => m.dir === dir) ?? []);
@@ -49,12 +48,30 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
     </label>
     <p id="found" class="found" aria-live="polite" hidden></p>
     <div class="progress browse">
-      <div><strong>{available.size}</strong><span>topics ready</span></div>
-      <div><strong>{planned}</strong><span>planned</span></div>
+      <div><strong>{available.size}</strong><span>topics</span></div>
       <div><strong>{languageCounts().length}</strong><span>languages</span></div>
     </div>
     <Due />
   </section>
+
+  <h2 class="section browse">For the classroom</h2>
+  <div class="course-list browse">
+    <a class="card" href={`${base()}lecture/`}>
+      <span class="tag">Lecturers</span>
+      <h3>Present a lecture</h3>
+      <p>Collect steps from any topic, or open a course, and present them in full screen. Share it live and the class follows on their phones and answers your questions.</p>
+    </a>
+    <a class="card" href={`${base()}join/`}>
+      <span class="tag">Students</span>
+      <h3>Join a lecture</h3>
+      <p>Enter the six-letter code on the lecturer's screen and the animation on your phone keeps step with theirs. No account and no name.</p>
+    </a>
+    <a class="card" href={`${base()}courses/`}>
+      <span class="tag">Courses</span>
+      <h3>Topics in teaching order</h3>
+      <p>Whole courses laid out unit by unit, each topic with a note for whoever teaches it, ready to present.</p>
+    </a>
+  </div>
 
   {
     newest.some((module) => built(module) > 0) && (
