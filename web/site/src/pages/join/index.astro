@@ -1,0 +1,205 @@
+---
+// A phone in a lecture: it follows the step on the lecturer's screen, and answers when the
+// lecturer's player asks what happens next. See lib/live.ts and /live in the repository.
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/catalog';
+---
+
+<Base
+  title="Join a lecture · Visual Algorithms"
+  description="Follow a live lecture on your own screen: enter the code your lecturer shows, and the animation here keeps step with theirs."
+>
+  <section class="compare-head">
+    <h1>Join a lecture</h1>
+    <p class="join-intro">
+      Enter the code on your lecturer's screen. The animation here then keeps step with theirs, and when they ask
+      what happens next you can answer from here. You are not asked for a name, and nothing about you is kept.
+    </p>
+  </section>
+
+  <div class="join" data-base={base()}>
+    <form class="join-form">
+      <label for="join-code">Code</label>
+      <input id="join-code" class="join-code" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="ABC DEF" />
+      <button type="submit">Join</button>
+    </form>
+    <p class="join-status" role="status"></p>
+
+    <div class="join-room" hidden>
+      <div class="join-bar">
+        <strong class="join-name"></strong>
+        <label class="join-following"><input type="checkbox" class="join-follow" checked /> Follow the lecturer</label>
+        <button type="button" class="join-leave">Leave</button>
+      </div>
+      <div class="join-poll" hidden>
+        <strong class="join-asked">What happens next?</strong>
+        <div class="join-choices"></div>
+        <p class="join-told" role="status"></p>
+      </div>
+      <iframe class="join-frame" title="The lecture's animation" allow="fullscreen"></iframe>
+    </div>
+  </div>
+
+  <script>
+    import { Link, available, cleanCounts, cleanPoll, cleanState, readCode, shares, showCode, type LivePoll, type LiveState } from '../../lib/live';
+
+    interface Following { follow(to: { input?: string; step: number; lang?: string }): void; progress: { length: number } }
+
+    const root = document.querySelector<HTMLElement>('.join')!;
+    const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const base = new URL(root.dataset.base!, location.href).pathname;
+    const el = {
+      form: q<HTMLFormElement>('.join-form'), code: q<HTMLInputElement>('.join-code'), status: q('.join-status'),
+      room: q('.join-room'), name: q('.join-name'), follow: q<HTMLInputElement>('.join-follow'), leave: q<HTMLButtonElement>('.join-leave'),
+      poll: q('.join-poll'), choices: q('.join-choices'), told: q('.join-told'), frame: q<HTMLIFrameElement>('.join-frame'),
+    };
+    const say = (message: string) => { el.status.textContent = message; };
+
+    let link: Link | null = null;
+    /** What the lecturer shows now, and the topic this page's frame holds. */
+    let state: LiveState | null = null;
+    let framed = '';
+    let poll: (LivePoll & { mine: number | null; answer: number | null }) | null = null;
+    let retry = 0;
+
+    const player = (): (Element & Partial<Following>) | null => {
+      try {
+        return el.frame.contentDocument?.querySelector('algo-player') ?? null;
+      } catch {
+        return null;
+      }
+    };
+
+    /** Bring this page's player to the lecturer's step. */
+    function apply(): void {
+      window.clearTimeout(retry);
+      if (!state || !el.follow.checked) return;
+      if (framed !== state.topic) {
+        framed = state.topic;
+        const params = new URLSearchParams({ step: String(state.step), lang: state.lang });
+        if (state.input) params.set('input', state.input);
+        const next = `${base}embed/${state.topic}/#${params}`;
+        // Replacing the address keeps the browser's Back button for leaving the page.
+        if (el.frame.contentWindow && el.frame.getAttribute('src')) el.frame.contentWindow.location.replace(next);
+        else el.frame.src = next;
+        return;
+      }
+      const there = player();
+      // The frame may still be loading the topic: its own address already says where to start, and this asks again.
+      if (!there?.follow || !there.progress || there.progress.length === 0) {
+        retry = window.setTimeout(apply, 250);
+        return;
+      }
+      there.follow({ input: state.input || undefined, step: state.step, lang: state.lang });
+    }
+
+    function showPoll(): void {
+      el.poll.hidden = !poll;
+      if (!poll) return;
+      const revealed = poll.answer !== null;
+      el.choices.replaceChildren(...poll.choices.map((choice, k) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = choice;
+        button.disabled = revealed;
+        button.setAttribute('aria-pressed', String(poll!.mine === k));
+        button.classList.toggle('right', revealed && poll!.answer === k);
+        button.classList.toggle('wrong', revealed && poll!.mine === k && poll!.answer !== k);
+        button.addEventListener('click', () => {
+          if (!poll || poll.answer !== null) return;
+          poll.mine = k;
+          link?.send({ t: 'vote', step: poll.step, choice: k });
+          el.told.textContent = 'Answer sent. You can change it until the lecturer gives theirs.';
+          showPoll();
+        });
+        return button;
+      }));
+    }
+
+    function leave(message: string): void {
+      link?.close();
+      link = null;
+      state = null;
+      poll = null;
+      framed = '';
+      window.clearTimeout(retry);
+      el.room.hidden = true;
+      el.form.hidden = false;
+      el.frame.removeAttribute('src');
+      showPoll();
+      say(message);
+      history.replaceState(null, '', location.pathname);
+    }
+
+    function join(code: string): void {
+      link?.close();
+      el.form.hidden = true;
+      el.room.hidden = false;
+      el.name.textContent = `Lecture ${showCode(code)}`;
+      history.replaceState(null, '', `${location.pathname}#${code}`);
+      link = new Link(code, null, {
+        status: (status, why) => {
+          if (status === 'connecting') say('Joining…');
+          else if (status === 'retrying') say('The connection dropped. Trying again…');
+          else if (status === 'open') say('');
+          else leave(why ?? 'The lecture has ended.');
+        },
+        message: (message) => {
+          if (message.t === 'state') {
+            const next = cleanState(message);
+            if (!next) return;
+            state = next;
+            say('');
+            // A question goes when the lecture moves on from it.
+            if (poll && (next.step < poll.step || next.step > poll.step + 1)) {
+              poll = null;
+              showPoll();
+            }
+            apply();
+          } else if (message.t === 'wait') {
+            say(state ? 'The lecturer is away for a moment.' : 'You are in. Waiting for the lecturer to start.');
+          } else if (message.t === 'poll') {
+            const asked = cleanPoll(message);
+            if (!asked) return;
+            poll = { ...asked, mine: poll?.step === asked.step ? poll.mine : null, answer: null };
+            el.told.textContent = '';
+            showPoll();
+          } else if (message.t === 'reveal' && poll && message.step === poll.step && Number.isInteger(message.answer)) {
+            const counted = cleanCounts(message, poll.choices.length);
+            poll.answer = message.answer as number;
+            showPoll();
+            const share = counted ? shares(counted.counts) : null;
+            const agreed = share ? ` ${share[poll.answer]}% of the class chose it.` : '';
+            el.told.textContent = poll.mine === null ? `The answer is marked.${agreed}` : poll.mine === poll.answer ? `Right.${agreed}` : `Not this time.${agreed}`;
+          } else if (message.t === 'end') {
+            leave('The lecture has ended.');
+          }
+        },
+      });
+    }
+
+    el.frame.addEventListener('load', apply);
+    el.follow.addEventListener('change', apply);
+    el.leave.addEventListener('click', () => leave('You have left the lecture.'));
+    el.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const code = readCode(el.code.value);
+      if (!code) {
+        say('A code is six letters and digits, as on the lecturer\u2019s screen.');
+        return;
+      }
+      join(code);
+    });
+
+    void available().then((there) => {
+      if (!there) {
+        el.form.hidden = true;
+        say('Live lectures cannot be reached from here just now. Check your connection and load the page again.');
+        return;
+      }
+      const code = readCode(location.hash.slice(1));
+      if (code) join(code);
+      else el.code.focus();
+    });
+  </script>
+</Base>
