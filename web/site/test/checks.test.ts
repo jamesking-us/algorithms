@@ -41,6 +41,8 @@ describe('which browser checks a change touches', () => {
     expect(touches('catalog/sorting/quicksort/lesson.md')).toEqual(['phone', 'handout', 'audit']);
     expect(touches('web/site/src/pages/about.astro')).toEqual([]);
     expect(touches('web/site/src/pages/join/index.astro')).toEqual(['live']);
+    expect(touches('web/site/src/pages/me/index.astro')).toEqual(['me']);
+    expect(touches('web/site/src/lib/badges.ts')).toContain('me');
     expect(touches('web/scripts/smoke.mjs')).not.toContain('audit');
     expect(touches('web/site/src/styles/site.css')).not.toContain('film');
     expect(touches('web/site/src/styles/site.css')).toContain('phone');

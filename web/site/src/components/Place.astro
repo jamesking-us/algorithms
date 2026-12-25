@@ -1,6 +1,6 @@
 ---
 // Where a topic stands among the others: what comes before it, what it opens up, whether the reader has
-// watched it, and what a session of "predict the next step" has led to. For a topic's page, with its player.
+// watched it and passed it, and what a session of "predict the next step" has led to. For a topic's page, with its player.
 import { base, topicGraph, topics, type Topic } from '../lib/catalog';
 import { linked, reach } from '../lib/map';
 import '../styles/progress.css';
@@ -45,6 +45,7 @@ const map = `${base()}map/#topic=${topic.id}`;
     <a href={map}>See it on the map</a>
     <span class="place-watched"><span class="place-said">Not watched yet.</span> <button type="button" class="place-mark">Mark as watched</button></span>
   </p>
+  <p class="place-pass">Not passed yet.</p>
   <p class="place-quiz" role="status"></p>
 </section>
 
@@ -62,7 +63,10 @@ const map = `${base()}map/#topic=${topic.id}`;
 
 <script>
   import type { AlgoPlayer } from '../../../player/src/player';
-  import { ENOUGH, Sitting, Watching, change, dayName, load, mark, onElsewhere, record, review, unmark, watchedAt, whenDue } from '../lib/progress';
+  import { ENOUGH, Sitting, Watching, change, dayName, load, mark, onElsewhere, record, review, unmark, watchedAt, whenDue, type Progress } from '../lib/progress';
+  import { news, type Outline } from '../lib/badges';
+  import { notice, prepareNotices } from '../lib/notice';
+  import { best, gains, passedAt, passes, points } from '../lib/score';
 
   const place = document.querySelector<HTMLElement>('.place');
   const player = document.querySelector<AlgoPlayer>('algo-player');
@@ -70,12 +74,53 @@ const map = `${base()}map/#topic=${topic.id}`;
     const id = place.dataset.topic!;
     const said = place.querySelector<HTMLElement>('.place-said')!;
     const button = place.querySelector<HTMLButtonElement>('.place-mark')!;
+    const pass = place.querySelector<HTMLElement>('.place-pass')!;
     const quiz = place.querySelector<HTMLElement>('.place-quiz')!;
     const refused = 'This browser would not keep it.';
 
-    // -- watched
+    // -- what a change has earned
+    prepareNotices();
+    // The rest of the catalog is needed only to know which badges there are, so it is fetched when it first counts.
+    let outline: Promise<Outline> | null = null;
+    const catalog = () => (outline ??= fetch(`${place.dataset.base}me/catalog.json`).then((response) => {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json() as Promise<Outline>;
+    }));
+    // A mark taken back and set again earns its points again, and is not news a second time.
+    const told = new Set<string>();
+    const celebrate = async (before: Progress, after: Progress) => {
+      const now = Date.now();
+      // Passing on a later day than the first try earns the points of coming back as well.
+      const [had, has] = [before, after].map((progress) => points(gains(progress, (topic) => topic === id)));
+      if (passedAt(before.quizzes[id]) === null && passedAt(after.quizzes[id]) !== null) notice(`Passed. +${has - had} points`);
+      try {
+        for (const { id, text } of news(before, after, await catalog(), now)) {
+          if (told.has(id)) continue;
+          told.add(id);
+          notice(text);
+        }
+      } catch {
+        // Without a network the badge is on the progress page all the same. The next change tries again.
+        outline = null;
+      }
+    };
+
+    // -- watched, and passed
     const show = () => {
-      const at = watchedAt(load(), id);
+      const progress = load();
+      const at = watchedAt(progress, id);
+      const done = passedAt(progress.quizzes[id]);
+      place.classList.toggle('passed', done !== null);
+      if (done !== null) pass.textContent = `Passed on ${dayName(done, Date.now())}.`;
+      else {
+        const near = best(progress.quizzes[id]);
+        const key = document.createElement('kbd');
+        key.textContent = 'Q';
+        pass.replaceChildren(
+          'Not passed yet. To pass, turn on Predict the next step (', key, `) and get four in five right, over at least ${ENOUGH} questions.`,
+          near ? ` Best so far: ${near.right} of ${near.asked}.` : '',
+        );
+      }
       place.classList.toggle('watched', at !== null);
       said.textContent = at === null ? 'Not watched yet.' : `Watched on ${dayName(at, Date.now())}. Kept in this browser only.`;
       button.textContent = at === null ? 'Mark as watched' : 'Undo';
@@ -84,9 +129,11 @@ const map = `${base()}map/#topic=${topic.id}`;
     show();
     onElsewhere(show);
     button.addEventListener('click', () => {
+      const before = load();
       const kept = change((progress) => (watchedAt(progress, id) === null ? mark(progress, id, Date.now()) : unmark(progress, id, Date.now())));
       show();
-      if (!kept) said.textContent = refused;
+      if (kept) void celebrate(before, kept);
+      else said.textContent = refused;
     });
     const watching = new Watching();
     // The last step stays on screen for a while with the player saying so more than once: it counts once,
@@ -96,16 +143,18 @@ const map = `${base()}map/#topic=${topic.id}`;
       const now = (event as CustomEvent<AlgoPlayer['progress']>).detail;
       const done = watching.see(now);
       if (done && !counted) {
+        const before = load();
         const kept = change((progress) => mark(progress, id, Date.now()));
         show();
-        if (!kept) said.textContent = refused;
+        if (kept) void celebrate(before, kept);
+        else said.textContent = refused;
       }
       counted = done;
       follow(now);
     });
 
     // -- predicting the next step
-    const sitting = new Sitting();
+    const sitting = new Sitting(passes);
     let session = { at: 0, right: 0, asked: 0 };
     player.addEventListener('ap-quiz', (event) => {
       session = sitting.answer((event as CustomEvent<{ right: number; asked: number }>).detail, Date.now());
@@ -114,7 +163,12 @@ const map = `${base()}map/#topic=${topic.id}`;
         quiz.textContent = `${session.asked} answered. ${left} more, on this input or another, and the session counts towards your reviews.`;
         return;
       }
+      const before = load();
       const kept = change((progress) => record(progress, id, session));
+      if (kept) {
+        show();
+        void celebrate(before, kept);
+      }
       const next = kept && review(kept.quizzes[id] ?? []);
       if (!next) {
         quiz.textContent = `${session.right} of ${session.asked} right. ${refused}`;

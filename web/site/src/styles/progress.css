@@ -1,4 +1,5 @@
-/* What the reader has watched, and what is due for review: ticks, the topic page's lines, the review page. */
+/* What the reader has watched and passed, and what is due for review: ticks, the topic page's lines and messages,
+   the review page, and the buttons that move it all to another browser. */
 
 :root { --done: #3bd3a4; --done-ink: #04121d; }
 [data-theme='projector'] { --done: #00785a; --done-ink: #ffffff; }
@@ -6,7 +7,7 @@
 /* -- ticks. Each is laid over its entry, never in the line, so that nothing moves when they appear. -- */
 
 .module li, .unit li { position: relative; }
-.module li.watched::after {
+.module li:is(.watched, .passed)::after {
   content: '✓';
   position: absolute;
   top: -5px;
@@ -14,16 +15,23 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: var(--done);
-  color: var(--done-ink);
-  box-shadow: 0 0 0 2px var(--panel);
+  /* Watched: a tick in a ring. Passed: a tick on a filled disc. */
+  background: var(--panel);
+  color: var(--done);
+  box-shadow: inset 0 0 0 1.5px var(--done), 0 0 0 2px var(--panel);
   font-size: 0.62rem;
   font-weight: 800;
   line-height: 15px;
   text-align: center;
   pointer-events: none;
 }
+.module li.passed::after { background: var(--done); color: var(--done-ink); box-shadow: 0 0 0 2px var(--panel); }
 .unit li.watched::after { content: '✓'; position: absolute; left: -14px; top: 5px; color: var(--done); font-weight: 800; pointer-events: none; }
+
+.unit li.passed::after {
+  content: '✓'; position: absolute; left: -18px; top: 8px; width: 15px; height: 15px; border-radius: 50%; background: var(--done); color: var(--done-ink);
+  font-size: 0.62rem; font-weight: 800; line-height: 15px; text-align: center; pointer-events: none;
+}
 
 /* The line on the home page stands in the space under the figures. */
 .hero { position: relative; }
@@ -39,10 +47,38 @@
 .place-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .place-line > a { font-weight: 600; }
 .place.watched .place-said::before { content: '✓ '; color: var(--done); font-weight: 800; }
+.place.passed .place-pass { color: var(--text); font-weight: 600; }
+.place.passed .place-pass::before {
+  content: '✓'; display: inline-block; width: 15px; height: 15px; margin-right: 6px; border-radius: 50%; background: var(--done); color: var(--done-ink);
+  font-size: 0.62rem; font-weight: 800; line-height: 15px; text-align: center; vertical-align: 1px;
+}
+.place kbd { padding: 0 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--panel); font-family: var(--font-code); font-size: 0.85em; color: var(--text); }
 .place button { padding: 2px 4px; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
 .place button:hover { text-decoration: underline; }
 .place-quiz { color: var(--text); }
 .place-quiz:empty { display: none; }
+
+/* A small message over the top of the picture (lib/notice.ts). It lets every click through. */
+.notice { position: fixed; z-index: 1000; translate: -50% 0; width: max-content; max-width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+.notice span {
+  display: block; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--done); background: var(--panel); color: var(--text);
+  box-shadow: var(--shadow); font-size: 0.95rem; font-weight: 650; line-height: 1.35; text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notice span { animation: notice 4s both; }
+  @keyframes notice {
+    from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+    6%, 92% { opacity: 1; transform: none; }
+    to { opacity: 0; }
+  }
+}
+
+/* -- moving it to another browser, on the map and on the progress page -- */
+
+.map-keep { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.map-keep button { padding: 7px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: 0.88rem; cursor: pointer; }
+.map-keep button:hover { border-color: var(--accent); }
+.map-keep span { font-size: 0.86rem; color: var(--muted); }
 
 /* -- the review page -- */
 
@@ -57,3 +93,50 @@
 .review-start { padding: 8px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 0.9rem; font-weight: 650; }
 .review-start:hover { filter: brightness(1.1); text-decoration: none; }
 .reviews [hidden] { display: none; }
+
+/* -- the progress page -- */
+
+.me { max-width: 1180px; }
+.me [hidden] { display: none; }
+.me h2 { margin: 36px 0 8px; font-size: 1.2rem; }
+.me-note { margin: 0 0 12px; max-width: 760px; font-size: 0.9rem; color: var(--muted); }
+.me-start { margin: 0 0 18px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--accent); background: var(--panel); }
+.me kbd, .compare-head kbd { padding: 0 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--panel); font-family: var(--font-code); font-size: 0.85em; color: var(--text); }
+.me-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 16px 0 0; font-weight: 600; }
+
+.me-bar { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+.me-bar > * { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--done); }
+.me-bar > i { opacity: 0.4; }
+
+.me-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.me-figures section { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--panel); }
+.me-figures h2 { margin: 0; font-size: 0.74rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.me-figures strong { font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.me-figures p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.me-days { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; max-width: 260px; }
+.me-days i { aspect-ratio: 1; border-radius: 3px; background: var(--chip); }
+.me-days i.on { background: var(--done); }
+.me-days i:last-child { outline: 1.5px solid var(--muted); outline-offset: 1px; }
+
+.me-modules, .me-badges, .me-gains { margin: 0; padding: 0; list-style: none; }
+.me-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px 28px; }
+.me-modules li { display: flex; flex-wrap: wrap; align-content: end; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 0.92rem; }
+.me-modules a { font-weight: 600; }
+.me-modules .me-bar { flex: 1 0 100%; margin-top: 3px; }
+.me-count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.me-whole .me-count { color: var(--done); font-weight: 650; }
+
+.me-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.me-badges li { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px dashed var(--border); }
+.me-badges p { margin: 0 0 auto; font-size: 0.84rem; color: var(--muted); }
+.me-badges small { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.me-badges .me-got { border: 1px solid var(--done); background: var(--panel); }
+.me-badges .me-got strong::before {
+  content: '✓'; display: inline-block; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; background: var(--done); color: var(--done-ink);
+  font-size: 0.72rem; font-weight: 800; line-height: 18px; text-align: center; vertical-align: 1px;
+}
+
+.me-gains { max-width: 760px; }
+.me-gains li { display: grid; grid-template-columns: minmax(0, 1fr) auto 3em; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+.me-gains time { font-size: 0.82rem; color: var(--muted); }
+.me-gains b { text-align: right; font-variant-numeric: tabular-nums; }

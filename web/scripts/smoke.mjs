@@ -1,7 +1,7 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
 // editing the Python or the TypeScript and running it, a lecture made from a course, a handout, a video of a run,
 // two runs side by side, a race, how a topic's work grows, the map and the reviews, sound, a live lecture,
-// the algorithm of the day,
+// the algorithm of the day, points and badges,
 // and the player on a phone.
 // Each check prints a line; the script exits with 1 if any fails.
 //
@@ -994,6 +994,145 @@ await check('phone: the map, the reviews and a topic page fit 320 pixels', async
   const title = await box(page, '.map-side h2');
   expect(title.bottom < 660, `the title of the topic is at ${title.top}`);
 }, { ...PHONE, viewport: { width: 320, height: 660 } });
+
+// -- points, passing and badges: the progress page, and what a topic page says -------------------------------
+
+const DAY = 86400000;
+/** Put a record in the browser before the page reads it. A blank page has no storage. */
+const setProgress = (page, record) => page.addInitScript(([key, text]) => location.protocol !== 'about:' && localStorage.getItem(key) === null && localStorage.setItem(key, text), [PROGRESS, JSON.stringify(record)]);
+/** Answer the player's next question, rightly or not. */
+const answerNext = async (page, right) => {
+  for (let k = 0; k < 80 && !(await page.isVisible('.ap-quiz-card')); k++) await page.evaluate(() => document.querySelector('algo-player').command('forward'));
+  await page.evaluate((right) => {
+    const { answer } = document.querySelector('algo-player').asking;
+    document.querySelectorAll('.ap-quiz-choices button')[right ? answer : answer === 0 ? 1 : 0].click();
+  }, right);
+  await page.waitForSelector('.ap-quiz-card', { state: 'hidden' });
+};
+
+await check('me: with nothing done yet, the page says where to begin', async (page) => {
+  await page.goto(`${origin}/me/`);
+  await page.waitForSelector('.me-start:not([hidden])');
+  expect((await page.textContent('.me-level strong')) === '1' && (await page.textContent('.me-points strong')) === '0', 'it does not begin at level 1 with no points');
+  expect((await page.textContent('.me-level p')) === '50 points to level 2', await page.textContent('.me-level p'));
+  expect((await page.locator('.me-got').count()) === 0 && (await page.locator('.me-badges li').count()) > 30, 'the badges are not all there to be earned');
+  expect((await page.isVisible('.me-none')) && (await page.locator('.me-gains li').count()) === 0, 'points are listed');
+  expect((await page.locator('.me-modules li').count()) === 19, 'not every module is listed');
+  expect((await page.locator('#account:empty').count()) === 1 && (await page.locator('#boards:empty').count()) === 1, 'the places for accounts and boards are not there');
+  expect(!/NaN|undefined|null|Infinity/.test(await page.innerText('.me')), 'a number is missing');
+  await page.click('.me-start a');
+  await loaded(page);
+  expect(/^Not passed yet\. To pass, turn on Predict the next step \(Q\)/.test(await page.textContent('.place-pass')) && !(await page.textContent('.place-pass')).includes('Best so far'), await page.textContent('.place-pass'));
+});
+
+await check('me: a record gives its level, points, days, modules and badges, and goes to a file and back', async (page) => {
+  const now = Date.now();
+  // Two topics watched and one of them passed today, two more watched on the days before: 4 x 10 + 30 points.
+  await setProgress(page, {
+    watched: { 'sorting/quicksort': { at: now - 2000 }, 'graphs/dijkstra': { at: now - 1500 }, 'sorting/heapsort': { at: now - DAY }, 'sorting/merge-sort': { at: now - 2 * DAY } },
+    quizzes: { 'sorting/quicksort': [{ at: now - 1000, right: 4, asked: 5 }], 'graphs/dijkstra': [{ at: now - 900, right: 3, asked: 5 }] },
+  });
+  await page.goto(`${origin}/me/`);
+  await page.waitForSelector('.me-got');
+  const text = (selector) => page.textContent(selector);
+  expect((await text('.me-points strong')) === '70' && (await text('.me-level strong')) === '2', `level ${await text('.me-level strong')} with ${await text('.me-points strong')} points`);
+  expect((await text('.me-level p')) === '80 points to level 3', await text('.me-level p'));
+  expect((await text('.me-topics strong')) === '1 passed' && (await text('.me-topics p')).startsWith('4 watched, of '), await text('.me-topics'));
+  expect((await text('.me-streak strong')) === '3' && (await page.locator('.me-days i').count()) === 14 && (await page.locator('.me-days i.on').count()) === 3, `days in a row: ${await text('.me-streak strong')}`);
+  const sorting = '.me-modules [data-module=sorting]';
+  expect(/^1 of \d+ passed, 3 watched$/.test(await text(`${sorting} .me-count`)), await text(`${sorting} .me-count`));
+  const [seen, done, whole] = await page.evaluate((at) => ['.me-bar i', '.me-bar span', '.me-bar'].map((part) => document.querySelector(`${at} ${part}`).getBoundingClientRect().width), sorting);
+  expect(done > 0 && Math.abs(seen - 3 * done) < 1 && seen < whole / 2, `the bar is ${done} and ${seen} of ${whole}`);
+  const got = await page.$$eval('.me-got', (items) => items.map((item) => item.dataset.badge).sort().join());
+  expect(got === 'passed-1,streak-3,watched-1', `earned: ${got}`);
+  expect(await page.$$eval('.me-badges li', (items) => items.slice(0, 3).every((item) => item.classList.contains('me-got'))), 'the earned badges do not come first');
+  expect((await text('[data-badge=passed-10] small')) === '1 of 10', 'a locked badge does not say how far along it is');
+  expect((await page.locator('.me-gains li').count()) === 5 && (await text('.me-gains li:first-child')).startsWith('Passed: Quicksort'), await text('.me-gains'));
+
+  // The same buttons as on the map.
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#map-export')]);
+  const file = await download.path();
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.click('#map-clear');
+  await page.waitForSelector('.me-start:not([hidden])');
+  expect((await text('.me-points strong')) === '0', 'the points stay when everything is cleared');
+  await page.setInputFiles('#map-file', file);
+  await page.waitForFunction(() => document.querySelector('.me-points strong').textContent === '70');
+
+  // A passed topic is told from a watched one, to the eye and in words, on the home page and the map.
+  await page.click(`${sorting} a`);
+  await page.waitForSelector('.module li.passed');
+  expect(new URL(page.url()).hash === '#sorting', `the module leads to ${page.url()}`);
+  const tick = (id) => page.evaluate((topic) => {
+    const link = document.querySelector(`.modules a[href$="/topics/${topic}/"]`);
+    return { words: link.querySelector('.tick-said').textContent, disc: getComputedStyle(link.parentElement, '::after').backgroundColor };
+  }, id);
+  const [passed, watched] = [await tick('sorting/quicksort'), await tick('sorting/heapsort')];
+  expect(passed.words === ' (passed)' && watched.words === ' (watched)' && passed.disc !== watched.disc, JSON.stringify([passed, watched]));
+  await page.goto(`${origin}/map/#view=list`);
+  await page.waitForSelector('.map-list li.passed');
+  expect((await text('.map-list li[data-topic="sorting/quicksort"] .map-title')).endsWith('(passed)') && (await text('.map-list li[data-topic="sorting/heapsort"] .map-title')).endsWith('(watched)'), 'the list on the map does not say which');
+});
+
+// The first try was earlier today, or yesterday: then passing also earns the ten points of coming back.
+for (const [name, reducedMotion, before, earned] of [['', 'no-preference', 500, 30], [', a day later and with less motion', 'reduce', DAY, 40]]) {
+  await check(`me: passing a topic is said at once and stays passed${name}`, async (page) => {
+    // Forty points already, so that passing brings the first badge for it and level 2 as well.
+    const now = Date.now();
+    await setProgress(page, { watched: Object.fromEntries(['heapsort', 'merge-sort', 'bubble-sort', 'shellsort'].map((id) => [`sorting/${id}`, { at: now - 1000 }])), quizzes: { 'sorting/quicksort': [{ at: now - before, right: 3, asked: 5 }] } });
+    await page.goto(`${origin}/topics/sorting/quicksort/`);
+    await loaded(page);
+    expect((await page.textContent('.place-pass')).endsWith('Best so far: 3 of 5.'), await page.textContent('.place-pass'));
+    await page.evaluate(() => {
+      window.said = [];
+      const region = document.querySelector('.notice');
+      new MutationObserver(() => {
+        if (!region.textContent) return;
+        const [a, b] = [region.getBoundingClientRect(), document.querySelector('.ap-transport').getBoundingClientRect()];
+        window.said.push({ text: region.textContent, count: region.childElementCount, clear: a.bottom <= b.top || a.top >= b.bottom, moves: getComputedStyle(region.firstElementChild).animationName });
+      }).observe(region, { childList: true });
+    });
+    expect((await page.getAttribute('.notice', 'role')) === 'status', 'the message is not announced');
+    await page.click('.ap-quiz-toggle');
+    for (const right of [true, false, true, true]) await answerNext(page, right);
+    expect((await page.evaluate(() => window.said.length)) === 0, 'something was said before the topic was passed');
+    await answerNext(page, true);
+    await page.waitForFunction(() => window.said.length === 3, null, { timeout: 20000 });
+    const said = await page.evaluate(() => window.said);
+    expect(said.map((one) => one.text).join(' | ') === `Passed. +${earned} points | Badge earned: First topic passed | Level 2 reached`, `it said ${said.map((one) => one.text).join(' | ')}`);
+    expect(said.every((one) => one.count === 1 && one.clear), `the messages: ${JSON.stringify(said)}`);
+    expect(said.every((one) => (one.moves === 'none') === (reducedMotion === 'reduce')), `the messages move: ${said[0].moves}`);
+    await page.waitForFunction(() => document.querySelector('.notice').textContent === '', null, { timeout: 10000 });
+    // A wrong answer after that belongs to the next sitting.
+    await answerNext(page, false);
+    expect((await page.textContent('.place-pass')).startsWith('Passed on '), await page.textContent('.place-pass'));
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('.place-pass').textContent.startsWith('Passed on '));
+    expect((await page.locator('.place.passed').count()) === 1, 'the page does not say passed after a reload');
+    await page.goto(`${origin}/me/`);
+    await page.waitForSelector('[data-badge=passed-1].me-got');
+    expect((await page.textContent('.me-points strong')) === String(40 + earned), `the points are ${await page.textContent('.me-points strong')}`);
+  }, { reducedMotion });
+}
+
+await check('me: the page fits 320 pixels, and the menu one line at 1100', async (page) => {
+  const over = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(`${origin}/me/`);
+  await page.waitForSelector('.me-badges li');
+  expect((await over()) <= 0, `with nothing done it is ${await over()} pixels too wide`);
+  await page.evaluate((key) => {
+    const ids = JSON.parse(document.getElementById('me-outline').textContent).modules.flatMap((module) => module.topics.map(([id]) => id));
+    const [now, day] = [Date.now(), 86400000];
+    localStorage.setItem(key, JSON.stringify({ watched: Object.fromEntries(ids.map((id, k) => [id, { at: now - (k % 400) * day }])), quizzes: Object.fromEntries(ids.map((id, k) => [id, [{ at: now - (k % 400) * day, right: 5, asked: 5 }]])) }));
+  }, PROGRESS);
+  await page.reload();
+  await page.waitForSelector('[data-badge=passed-all].me-got');
+  expect((await over()) <= 0, `with everything done it is ${await over()} pixels too wide`);
+  await page.setViewportSize({ width: 1100, height: 800 });
+  const tops = await page.$$eval('.site-header nav a', (links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
+  expect(tops.length === 11 && new Set(tops).size === 1, `the ${tops.length} links of the menu are at ${[...new Set(tops)]}`);
+});
 
 await check('today: the home page plays the algorithm of the day, and the next day has another', async (page) => {
   const noon = (day) => new Date(2027, 2, day, 12, 0, 0);

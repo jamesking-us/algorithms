@@ -97,9 +97,18 @@ export function level(total: number): { level: number; from: number; next: numbe
 }
 
 /** The number of the calendar day a moment falls on where the reader is. */
-function localDay(at: number): number {
+export function localDay(at: number): number {
   const date = new Date(at);
   return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
+}
+
+/** The days with something done on them (a topic watched, or a sitting of questions), each with when it began. */
+export function activeDays(progress: Progress): Map<number, number> {
+  const out = new Map<number, number>();
+  const add = (at: number) => out.set(localDay(at), Math.min(at, out.get(localDay(at)) ?? Infinity));
+  for (const mark of Object.values(progress.watched)) if (!mark.gone) add(mark.at);
+  for (const sessions of Object.values(progress.quizzes)) for (const session of sessions) add(session.at);
+  return out;
 }
 
 /**
@@ -108,14 +117,12 @@ function localDay(at: number): number {
  * the longest there has been.
  */
 export function streak(progress: Progress, now: number): { days: number; best: number; today: boolean } {
-  const active = new Set<number>();
-  for (const mark of Object.values(progress.watched)) if (!mark.gone) active.add(localDay(mark.at));
-  for (const sessions of Object.values(progress.quizzes)) for (const session of sessions) active.add(localDay(session.at));
+  const active = activeDays(progress);
   const today = localDay(now);
   let best = 0;
   let run = 0;
   let last = Number.NaN;
-  for (const day of [...active].filter((day) => day <= today).sort((a, b) => a - b)) {
+  for (const day of [...active.keys()].filter((day) => day <= today).sort((a, b) => a - b)) {
     run = day === last + 1 ? run + 1 : 1;
     best = Math.max(best, run);
     last = day;

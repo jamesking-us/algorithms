@@ -84,6 +84,7 @@
 .map-key i { font-style: normal; }
 .map-key-next { width: 11px; height: 11px; border-radius: 50%; border: 1.6px solid var(--text); }
 .map-key-done { color: var(--done); font-weight: 800; }
+.map-key-passed { width: 14px; height: 14px; border-radius: 50%; background: var(--done); color: var(--done-ink); font-size: 0.6rem; line-height: 14px; text-align: center; }
 .map-key-before, .map-key-after { width: 18px; border-top: 2px solid var(--accent); }
 .map-key-after { border-top: 2px dashed var(--muted); }
 .map-buttons { display: flex; gap: 5px; }
@@ -125,6 +126,9 @@
 .map-picks.map-ordered li::before { counter-increment: place; content: counter(place); left: 0; top: 0.42em; width: 24px; height: auto; border: 0; text-align: right; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .map-picks li.watched::before { content: '✓'; left: 2px; top: 0.3em; width: auto; height: auto; border: 0; color: var(--done); font-weight: 800; }
 .map-picks.map-ordered li.watched::before { left: 12px; }
+/* Passed: the tick is on a filled disc. */
+.map-picks li.passed::before { content: '✓'; left: 0; top: 0.5em; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--done); color: var(--done-ink); font-size: 0.6rem; font-weight: 800; line-height: 14px; text-align: center; }
+.map-picks.map-ordered li.passed::before { left: 10px; top: 0.7em; width: 14px; color: var(--done-ink); font-size: 0.6rem; text-align: center; }
 .map-side summary { padding: 4px 0; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 0.84rem; }
 
 .map-help { max-width: 900px; margin: 10px 0 0; font-size: 0.84rem; color: var(--muted); }
@@ -136,7 +140,8 @@
 .map-list li { position: relative; padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); overflow-wrap: anywhere; }
 .map-list li.map-here { border-color: var(--accent); }
 .map-list li.watched::after { content: '✓'; position: absolute; right: 12px; top: 9px; color: var(--done); font-weight: 800; }
-.map-list li.watched .map-title { padding-right: 20px; }
+.map-list li.passed::after { content: '✓'; position: absolute; right: 11px; top: 13px; width: 15px; height: 15px; border-radius: 50%; background: var(--done); color: var(--done-ink); font-size: 0.62rem; font-weight: 800; line-height: 15px; text-align: center; }
+.map-list li:is(.watched, .passed) .map-title { padding-right: 20px; }
 .map-title { font-weight: 650; }
 .map-list p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
@@ -165,10 +170,6 @@
 .map-count { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .map-bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--chip); overflow: hidden; }
 .map-bar span { display: block; height: 100%; width: 0; background: var(--done); }
-.map-keep { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
-.map-keep button { padding: 7px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: 0.88rem; cursor: pointer; }
-.map-keep button:hover { border-color: var(--accent); }
-.map-keep span { font-size: 0.86rem; color: var(--muted); }
 
 @media (max-width: 960px) {
   .map-page { grid-template-columns: minmax(0, 1fr); --map-height: clamp(380px, 66svh, 760px); }

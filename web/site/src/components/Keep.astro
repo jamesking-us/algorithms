@@ -1,0 +1,51 @@
+---
+// Taking progress to another browser in a file, adding a file to what is here, and clearing it all.
+// After a change it says so to the page with a `progress-changed` event on the document.
+import '../styles/progress.css';
+---
+
+<div class="map-keep">
+  <button type="button" id="map-export">Save to a file</button>
+  <button type="button" id="map-import">Add from a file</button>
+  <button type="button" id="map-clear">Clear everything</button>
+  <input type="file" id="map-file" accept="application/json,.json" hidden />
+  <span role="status" id="map-kept"></span>
+</div>
+
+<script>
+  import { change, exported, forget, imported, load, merge, watchedTopics } from '../lib/progress';
+
+  const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const kept = find('#map-kept');
+  const changed = () => document.dispatchEvent(new Event('progress-changed'));
+
+  find('#map-export').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = 'visual-algorithms-progress.json';
+    link.href = URL.createObjectURL(new Blob([exported(load())], { type: 'application/json' }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    kept.textContent = 'Saved.';
+  });
+  const file = find<HTMLInputElement>('#map-file');
+  find('#map-import').addEventListener('click', () => file.click());
+  file.addEventListener('change', async () => {
+    const [one] = file.files ?? [];
+    file.value = '';
+    if (!one) return;
+    const read = one.size < 5_000_000 ? imported(await one.text().catch(() => '')) : null;
+    if (!read) {
+      kept.textContent = 'That is not a file of progress saved from this site.';
+      return;
+    }
+    const done = change((held) => merge(held, read));
+    changed();
+    kept.textContent = done ? `Added to what was here: ${watchedTopics(done).length} topics watched, ${Object.keys(done.quizzes).length} with reviews.` : 'This browser would not keep it.';
+  });
+  find('#map-clear').addEventListener('click', () => {
+    if (!window.confirm('Forget every topic you have watched and passed, and all your reviews? This cannot be undone.')) return;
+    forget();
+    changed();
+    kept.textContent = 'Cleared.';
+  });
+</script>

@@ -5,6 +5,8 @@ import {
   reviews, unmark, watchedAt, watchedTopics, whenDue, type Session,
 } from '../src/lib/progress';
 
+import { passes } from '../src/lib/score';
+
 const HEAP = 'trees/binary-heap';
 const DIJKSTRA = 'graphs/dijkstra';
 const day = (n: number, hour = 12) => new Date(2027, 0, n, hour).getTime();
@@ -108,6 +110,16 @@ describe('a sitting', () => {
     const sitting = new Sitting();
     sitting.answer({ right: 1, asked: 1 }, day(1));
     expect(sitting.answer({ right: 2, asked: 2 }, day(2))).toEqual({ at: day(2), right: 1, asked: 1 });
+  });
+
+  it('is not taken back below what it was for: the answer that would do so begins the next', () => {
+    const sitting = new Sitting(passes);
+    let score = { right: 0, asked: 0 };
+    const answer = (right: boolean, at: number) => sitting.answer((score = { right: score.right + Number(right), asked: score.asked + 1 }), at);
+    for (const [k, right] of [true, true, false, true].entries()) answer(right, day(1) + k);
+    expect(answer(true, day(1) + 4)).toEqual({ at: day(1), right: 4, asked: 5 });
+    expect(answer(false, day(1) + 5)).toEqual({ at: day(1) + 5, right: 0, asked: 1 });
+    expect(answer(true, day(1) + 6)).toEqual({ at: day(1) + 5, right: 1, asked: 2 });
   });
 });
 
