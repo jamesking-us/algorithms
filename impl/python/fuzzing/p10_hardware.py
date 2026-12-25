@@ -1,6 +1,6 @@
-"""Generators for the hardware and runtime topics of phase 10: a CPU cache, MESI coherence,
-Tomasulo's algorithm, spinlocks and read-copy-update, generational collection, a PID controller
-and the power of two choices."""
+"""Generators for the hardware and runtime topics of phase 10: a CPU cache, array and list layouts in
+memory, MESI coherence, Tomasulo's algorithm, spinlocks and read-copy-update, generational collection,
+a PID controller and the power of two choices."""
 
 from algoviz import Prng
 
@@ -26,6 +26,27 @@ def cache_accesses(prng: Prng) -> dict:
             if len(addresses) < count:
                 addresses.append((start + k * stride) % 64)
     return {"block": block, "lines": lines, "ways": ways, "addresses": addresses}
+
+
+@generator("systems/memory-locality")
+def memory_layout(prng: Prng) -> dict:
+    """1 to 12 values, lines of 1, 2, 4 or 8 words, a cache of 1 to 4 lines, and nodes of 2 to 5 words that do
+    not overlap, in order or shuffled over up to 20 spare places, whether or not they start a line."""
+    size = 1 + prng.next_int(12)
+    node_words = 2 + prng.next_int(4)
+    places = list(range(size + prng.next_int(21)))
+    if prng.next_int(3) > 0:
+        for i in range(len(places) - 1, 0, -1):
+            j = prng.next_int(i + 1)
+            places[i], places[j] = places[j], places[i]
+    start = size + prng.next_int(8)
+    return {
+        "values": [prng.next_int(100) for _ in range(size)],
+        "line": [1, 2, 4, 8][prng.next_int(4)],
+        "lines": 1 + prng.next_int(4),
+        "node_words": node_words,
+        "nodes": [start + place * node_words for place in places[:size]],
+    }
 
 
 @generator("systems/mesi-coherence")

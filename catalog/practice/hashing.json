@@ -1,0 +1,436 @@
+{
+  "hashing/hash-table-chaining": {
+    "origin": {
+      "who": "Hans Peter Luhn",
+      "year": 1953,
+      "work": "IBM internal memorandum"
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "HashMap chains the entries of a bucket and turns a long chain into a red-black tree."
+      },
+      {
+        "where": "GNU libstdc++",
+        "what": "std::unordered_map links its entries in lists, one stretch per bucket."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "The in-memory hash tables of the server (dynahash) use chained buckets."
+      }
+    ]
+  },
+  "hashing/hash-table-open-addressing": {
+    "origin": {
+      "who": "W. Wesley Peterson",
+      "year": 1957,
+      "work": "Addressing for Random-Access Storage, IBM Journal of Research and Development",
+      "note": "Gene Amdahl, Elaine McGraw and Arthur Samuel had used linear probing in an IBM 701 assembler in 1954."
+    },
+    "used": [
+      {
+        "where": "CPython",
+        "what": "dict and set probe within one table, in an order that mixes in more bits of the hash."
+      },
+      {
+        "where": "Rust",
+        "what": "The standard HashMap is an open-addressing table that compares a group of control bytes at a time."
+      },
+      {
+        "where": "Java",
+        "what": "IdentityHashMap uses linear probing, with key and value side by side in one array."
+      }
+    ]
+  },
+  "hashing/hash-set": {
+    "used": [
+      {
+        "where": "CPython",
+        "what": "set is an open-addressing hash table of its own, separate from dict."
+      },
+      {
+        "where": "Java",
+        "what": "HashSet is a thin wrapper that keeps its members as the keys of a HashMap."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "A HashAggregate plan can remove duplicates for SELECT DISTINCT with a hash table."
+      }
+    ]
+  },
+  "hashing/hash-map": {
+    "used": [
+      {
+        "where": "CPython",
+        "what": "Modules and classes keep their attributes in a dict, and so do many ordinary objects."
+      },
+      {
+        "where": "Go",
+        "what": "The built-in map is a hash table; since Go 1.24 it follows the Swiss table design."
+      },
+      {
+        "where": "Redis",
+        "what": "The keys of a database are held in hash tables that lead from each key to its value."
+      }
+    ]
+  },
+  "hashing/ordered-set": {
+    "used": [
+      {
+        "where": "Java",
+        "what": "TreeSet offers floor, ceiling and subSet over a red-black tree."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::set keeps its keys sorted and finds neighbours with lower_bound and upper_bound."
+      },
+      {
+        "where": ".NET",
+        "what": "SortedSet<T> is a red-black tree with range views from GetViewBetween."
+      }
+    ]
+  },
+  "hashing/robin-hood-hashing": {
+    "origin": {
+      "who": "Pedro Celis, Per-Åke Larson and J. Ian Munro",
+      "year": 1985,
+      "work": "Robin Hood Hashing, IEEE Symposium on Foundations of Computer Science"
+    },
+    "used": [
+      {
+        "where": "Rust",
+        "what": "The standard HashMap was a Robin Hood table until version 1.36 in 2019."
+      },
+      {
+        "where": "robin-map (C++)",
+        "what": "tsl::robin_map resolves collisions by Robin Hood hashing and shifts entries back on removal."
+      }
+    ]
+  },
+  "hashing/bloom-filter": {
+    "origin": {
+      "who": "Burton Bloom",
+      "year": 1970,
+      "work": "Space/Time Trade-offs in Hash Coding with Allowable Errors, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "RocksDB",
+        "what": "Optional filters in each table file let a lookup skip files that cannot hold the key."
+      },
+      {
+        "where": "Apache Cassandra",
+        "what": "Each SSTable has a Bloom filter, checked before the file is read."
+      },
+      {
+        "where": "Guava",
+        "what": "The BloomFilter class offers put and mightContain."
+      }
+    ]
+  },
+  "hashing/union-find": {
+    "origin": {
+      "who": "Bernard Galler and Michael Fischer",
+      "year": 1964,
+      "work": "An Improved Equivalence Algorithm, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "DisjointSet merges by size and halves paths on lookup."
+      },
+      {
+        "where": "LLVM",
+        "what": "The EquivalenceClasses template groups values with union-find."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "Its Kruskal minimum spanning tree uses the Boost disjoint_sets class."
+      }
+    ]
+  },
+  "hashing/cuckoo-hashing": {
+    "origin": {
+      "who": "Rasmus Pagh and Flemming Friche Rodler",
+      "year": 2001,
+      "work": "Cuckoo Hashing, European Symposium on Algorithms"
+    },
+    "used": [
+      {
+        "where": "DPDK",
+        "what": "The rte_hash library for packet processing is a cuckoo table with several slots per bucket."
+      },
+      {
+        "where": "libcuckoo",
+        "what": "A C++ hash map for many threads, built on bucketed cuckoo hashing."
+      }
+    ]
+  },
+  "hashing/consistent-hashing": {
+    "origin": {
+      "who": "David Karger, Eric Lehman, Tom Leighton and others",
+      "year": 1997,
+      "work": "Consistent Hashing and Random Trees, ACM Symposium on Theory of Computing"
+    },
+    "used": [
+      {
+        "where": "Apache Cassandra",
+        "what": "Nodes own ranges of a token ring, and the hash of a partition key picks the place on it."
+      },
+      {
+        "where": "Envoy",
+        "what": "The ring hash load balancer sends requests with the same hash to the same backend."
+      },
+      {
+        "where": "HAProxy",
+        "what": "The setting \"hash-type consistent\" keeps most clients on their server when the farm changes."
+      }
+    ]
+  },
+  "hashing/count-min-sketch": {
+    "origin": {
+      "who": "Graham Cormode and S. Muthukrishnan",
+      "year": 2003,
+      "work": "Improved Data Stream Summaries: The Count-Min Sketch and its Applications, DIMACS technical report",
+      "note": "The journal version appeared in the Journal of Algorithms in 2005."
+    },
+    "used": [
+      {
+        "where": "Redis",
+        "what": "The CMS commands keep a Count-Min sketch as a data type."
+      },
+      {
+        "where": "Apache Spark",
+        "what": "DataFrame.stat.countMinSketch builds one over a column."
+      },
+      {
+        "where": "Caffeine",
+        "what": "This Java cache estimates how popular a key is with a compact Count-Min sketch."
+      }
+    ]
+  },
+  "hashing/hyperloglog": {
+    "origin": {
+      "who": "Philippe Flajolet, Éric Fusy, Olivier Gandouet and others",
+      "year": 2007,
+      "work": "HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm, Conference on Analysis of Algorithms"
+    },
+    "used": [
+      {
+        "where": "Redis",
+        "what": "PFADD and PFCOUNT count distinct items in at most 12 kilobytes per key."
+      },
+      {
+        "where": "BigQuery",
+        "what": "APPROX_COUNT_DISTINCT and the HLL_COUNT functions use HyperLogLog++."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "The server uses it while sorting to judge whether shortened keys differ enough to be worth using."
+      }
+    ]
+  },
+  "hashing/extendible-hashing": {
+    "origin": {
+      "who": "Ronald Fagin, Jürg Nievergelt, Nicholas Pippenger and others",
+      "year": 1979,
+      "work": "Extendible Hashing: A Fast Access Method for Dynamic Files, ACM Transactions on Database Systems",
+      "note": "The fourth author is H. Raymond Strong."
+    },
+    "used": [
+      {
+        "where": "Linux GFS2",
+        "what": "Large directories of this cluster file system are extendible hash tables."
+      },
+      {
+        "where": "ZFS",
+        "what": "Large directories hash names through a doubling pointer table to leaf blocks that split when full."
+      }
+    ]
+  },
+  "hashing/linear-hashing": {
+    "origin": {
+      "who": "Witold Litwin",
+      "year": 1980,
+      "work": "Linear Hashing: A New Tool for File and Table Addressing, International Conference on Very Large Data Bases"
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "Hash indexes grow by splitting one bucket at a time."
+      },
+      {
+        "where": "Berkeley DB",
+        "what": "The hash access method follows Litwin's scheme."
+      },
+      {
+        "where": "Erlang/OTP",
+        "what": "ETS tables of type set and bag are linear dynamic hash tables."
+      }
+    ]
+  },
+  "hashing/hopscotch-hashing": {
+    "origin": {
+      "who": "Maurice Herlihy, Nir Shavit and Moran Tzafrir",
+      "year": 2008,
+      "work": "Hopscotch Hashing, International Symposium on Distributed Computing (DISC)"
+    },
+    "used": [
+      {
+        "where": "hopscotch-map (C++)",
+        "what": "tsl::hopscotch_map keeps each key in a fixed neighbourhood and marks it in a bitmap."
+      }
+    ]
+  },
+  "hashing/cuckoo-filter": {
+    "origin": {
+      "who": "Bin Fan, David Andersen, Michael Kaminsky and others",
+      "year": 2014,
+      "work": "Cuckoo Filter: Practically Better Than Bloom, ACM CoNEXT",
+      "note": "The fourth author is Michael Mitzenmacher."
+    },
+    "used": [
+      {
+        "where": "Redis",
+        "what": "The CF commands offer a cuckoo filter, with deletion through CF.DEL."
+      }
+    ]
+  },
+  "hashing/minhash": {
+    "origin": {
+      "who": "Andrei Broder",
+      "year": 1997,
+      "work": "On the Resemblance and Containment of Documents, Compression and Complexity of Sequences"
+    },
+    "used": [
+      {
+        "where": "Apache Lucene",
+        "what": "MinHashFilter turns the tokens of a document into a MinHash signature that can be indexed."
+      },
+      {
+        "where": "Apache Spark",
+        "what": "MinHashLSH in MLlib joins sets that are close in Jaccard distance."
+      },
+      {
+        "where": "datasketch (Python)",
+        "what": "The library offers MinHash signatures and a banded index for finding similar sets."
+      }
+    ]
+  },
+  "hashing/perfect-hashing": {
+    "origin": {
+      "who": "Michael Fredman, János Komlós and Endre Szemerédi",
+      "year": 1984,
+      "work": "Storing a Sparse Table with O(1) Worst Case Access Time, Journal of the ACM",
+      "note": "A conference version appeared at the IEEE Symposium on Foundations of Computer Science in 1982."
+    },
+    "used": [
+      {
+        "where": "GNU gperf",
+        "what": "It generates C code for a collision-free hash function over a fixed list of keywords."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "SQL keywords are looked up with a perfect hash function generated at build time."
+      },
+      {
+        "where": "phf (Rust)",
+        "what": "The crate builds constant maps with a perfect hash at compile time."
+      }
+    ]
+  },
+  "hashing/double-hashing": {
+    "used": [
+      {
+        "where": "GNU C library",
+        "what": "hsearch uses open addressing with a second hash as the step, and cites Knuth for it."
+      },
+      {
+        "where": "GCC",
+        "what": "The hash table in its support library libiberty steps by a second hash after a collision."
+      }
+    ]
+  },
+  "hashing/quotient-filter": {
+    "origin": {
+      "who": "Michael Bender, Martín Farach-Colton, Rob Johnson and others",
+      "year": 2011,
+      "work": "Don't Thrash: How to Cache Your Hash on Flash, USENIX HotStorage",
+      "note": "Storing only the remainder of a hash goes back to compact hash tables of the 1980s."
+    },
+    "used": [
+      {
+        "where": "Squeakr",
+        "what": "This tool counts the k-mers of DNA reads in a counting quotient filter."
+      }
+    ]
+  },
+  "hashing/simhash": {
+    "origin": {
+      "who": "Moses Charikar",
+      "year": 2002,
+      "work": "Similarity Estimation Techniques from Rounding Algorithms, ACM Symposium on Theory of Computing"
+    },
+    "used": [
+      {
+        "where": "Google web crawler",
+        "what": "A 2007 paper by its engineers describes finding near-duplicate pages with 64-bit fingerprints."
+      }
+    ]
+  },
+  "hashing/hash-array-mapped-trie": {
+    "origin": {
+      "who": "Phil Bagwell",
+      "year": 2001,
+      "work": "Ideal Hash Trees, EPFL technical report"
+    },
+    "used": [
+      {
+        "where": "Clojure",
+        "what": "Its persistent hash map is a hash array mapped trie with 32-way nodes."
+      },
+      {
+        "where": "Scala",
+        "what": "The immutable HashMap is a compressed variant known as CHAMP."
+      },
+      {
+        "where": "CPython",
+        "what": "The contextvars module keeps each context in one, so copying a context takes constant time."
+      }
+    ]
+  },
+  "hashing/streaming-quantiles": {
+    "origin": {
+      "who": "Zohar Karnin, Kevin Lang and Edo Liberty",
+      "year": 2016,
+      "work": "Optimal Quantile Approximation in Streams, IEEE Symposium on Foundations of Computer Science"
+    },
+    "used": [
+      {
+        "where": "Apache DataSketches",
+        "what": "The library offers KLL sketches in Java, C++ and Python."
+      },
+      {
+        "where": "BigQuery",
+        "what": "The KLL_QUANTILES functions build and merge KLL sketches in SQL."
+      }
+    ]
+  },
+  "hashing/heavy-hitters": {
+    "origin": {
+      "who": "Jayadev Misra and David Gries",
+      "year": 1982,
+      "work": "Finding Repeated Elements, Science of Computer Programming"
+    },
+    "used": [
+      {
+        "where": "ClickHouse",
+        "what": "The topK aggregate function uses Filtered Space-Saving."
+      },
+      {
+        "where": "Apache DataSketches",
+        "what": "Its frequent items sketch is a variant of the Misra-Gries counters."
+      }
+    ]
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "optimization/genetic-algorithm": {
+    "origin": {
+      "who": "John Holland",
+      "year": 1975,
+      "work": "Adaptation in Natural and Artificial Systems, University of Michigan Press"
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "GEQO, the genetic query optimizer, searches for a join order when a query joins many tables (12 by default)."
+      },
+      {
+        "where": "NASA Space Technology 5",
+        "what": "The satellites flew an antenna whose shape was evolved by a program."
+      }
+    ]
+  },
+  "optimization/gradient-descent": {
+    "origin": {
+      "who": "Augustin-Louis Cauchy",
+      "year": 1847,
+      "work": "Méthode générale pour la résolution des systèmes d'équations simultanées, Comptes Rendus"
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "torch.optim.SGD takes this step; given the gradient of the whole data set it is plain gradient descent."
+      }
+    ]
+  },
+  "optimization/hill-climbing": {
+    "used": [
+      {
+        "where": "Google OR-Tools",
+        "what": "GREEDY_DESCENT in the routing solver takes only improving neighbours and stops at a local minimum."
+      },
+      {
+        "where": "bnlearn",
+        "what": "The hc function of this R package learns the structure of a Bayesian network by hill climbing."
+      }
+    ]
+  },
+  "optimization/simulated-annealing": {
+    "origin": {
+      "who": "Scott Kirkpatrick, Daniel Gelatt and Mario Vecchi; Vlado Černý independently (1985)",
+      "year": 1983,
+      "work": "Optimization by Simulated Annealing, Science"
+    },
+    "used": [
+      {
+        "where": "VPR (Verilog to Routing)",
+        "what": "The open-source FPGA tool places logic blocks on the chip by simulated annealing."
+      },
+      {
+        "where": "Google OR-Tools",
+        "what": "SIMULATED_ANNEALING is one of the ways its routing solver can leave a local minimum."
+      },
+      {
+        "where": "SciPy",
+        "what": "scipy.optimize.dual_annealing joins a generalised annealing walk with local searches."
+      }
+    ]
+  },
+  "optimization/particle-swarm": {
+    "origin": {
+      "who": "James Kennedy and Russell Eberhart",
+      "year": 1995,
+      "work": "Particle Swarm Optimization, IEEE International Conference on Neural Networks"
+    },
+    "used": [
+      {
+        "where": "MATLAB",
+        "what": "particleswarm in the Global Optimization Toolbox minimises a function with a swarm."
+      }
+    ]
+  },
+  "optimization/ant-colony": {
+    "origin": {
+      "who": "Marco Dorigo",
+      "year": 1992,
+      "work": "Optimization, Learning and Natural Algorithms, PhD thesis, Politecnico di Milano"
+    }
+  },
+  "optimization/two-opt": {
+    "origin": {
+      "who": "G. A. Croes",
+      "year": 1958,
+      "work": "A Method for Solving Traveling-Salesman Problems, Operations Research"
+    },
+    "used": [
+      {
+        "where": "Google OR-Tools",
+        "what": "The routing solver has a two_opt operator among the moves its local search tries."
+      }
+    ]
+  },
+  "optimization/momentum-and-adam": {
+    "origin": {
+      "who": "Diederik Kingma and Jimmy Ba",
+      "year": 2014,
+      "work": "Adam: A Method for Stochastic Optimization (ICLR 2015)",
+      "note": "Momentum is older: Boris Polyak described it in 1964."
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "torch.optim provides Adam and AdamW, and a momentum setting for SGD."
+      },
+      {
+        "where": "Keras",
+        "what": "keras.optimizers provides Adam, and a momentum setting for SGD."
+      }
+    ]
+  },
+  "optimization/differential-evolution": {
+    "origin": {
+      "who": "Rainer Storn and Kenneth Price",
+      "year": 1995,
+      "work": "Differential Evolution: A Simple and Efficient Adaptive Scheme for Global Optimization over Continuous Spaces, ICSI technical report",
+      "note": "The journal version appeared in 1997."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.optimize.differential_evolution minimises a function within bounds, without needing a gradient."
+      }
+    ]
+  },
+  "optimization/simplex-method": {
+    "origin": {
+      "who": "George Dantzig",
+      "year": 1951,
+      "work": "Maximization of a Linear Function of Variables Subject to Linear Inequalities, in Activity Analysis of Production and Allocation",
+      "note": "Dantzig devised the method in 1947, four years before this account was printed."
+    },
+    "used": [
+      {
+        "where": "HiGHS",
+        "what": "The open-source solver has a dual revised simplex method; SciPy's linprog calls it."
+      },
+      {
+        "where": "GLPK",
+        "what": "The GNU solver offers primal and dual simplex methods for linear programs."
+      },
+      {
+        "where": "Gurobi",
+        "what": "Solves linear programs by primal simplex, dual simplex or an interior-point method."
+      }
+    ]
+  },
+  "optimization/nelder-mead": {
+    "origin": {
+      "who": "John Nelder and Roger Mead",
+      "year": 1965,
+      "work": "A Simplex Method for Function Minimization, The Computer Journal"
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "optim uses Nelder-Mead unless another method is named."
+      },
+      {
+        "where": "MATLAB",
+        "what": "fminsearch minimises a function of several variables with this method."
+      },
+      {
+        "where": "SciPy",
+        "what": "scipy.optimize.fmin is Nelder-Mead; minimize offers it by name."
+      }
+    ]
+  },
+  "optimization/tabu-search": {
+    "origin": {
+      "who": "Fred Glover",
+      "year": 1986,
+      "work": "Future Paths for Integer Programming and Links to Artificial Intelligence, Computers & Operations Research"
+    },
+    "used": [
+      {
+        "where": "Google OR-Tools",
+        "what": "TABU_SEARCH is one of the ways its routing solver can leave a local minimum."
+      },
+      {
+        "where": "OptaPlanner",
+        "what": "The Java planning engine offers tabu search among its local search types."
+      }
+    ]
+  },
+  "optimization/branch-and-bound": {
+    "origin": {
+      "who": "Ailsa Land and Alison Doig",
+      "year": 1960,
+      "work": "An Automatic Method of Solving Discrete Programming Problems, Econometrica"
+    },
+    "used": [
+      {
+        "where": "Gurobi",
+        "what": "Solves mixed-integer programs by branch and bound over linear relaxations, with added cuts."
+      },
+      {
+        "where": "SCIP",
+        "what": "A framework for branch, cut and price: users can plug in their own branching rules and bounds."
+      },
+      {
+        "where": "Concorde",
+        "what": "Proves travelling-salesman tours optimal by branch and cut."
+      }
+    ]
+  },
+  "optimization/golden-section-search": {
+    "origin": {
+      "who": "Jack Kiefer",
+      "year": 1953,
+      "work": "Sequential Minimax Search for a Maximum, Proceedings of the American Mathematical Society"
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "optimize combines golden-section search with parabolic interpolation."
+      },
+      {
+        "where": "SciPy",
+        "what": "minimize_scalar has a method named golden; its default, Brent, falls back on golden-section steps."
+      }
+    ]
+  },
+  "optimization/coordinate-descent": {
+    "used": [
+      {
+        "where": "glmnet",
+        "what": "Fits lasso and elastic-net models one coefficient at a time, along a path of penalties."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "Lasso and ElasticNet are fitted by coordinate descent."
+      },
+      {
+        "where": "LIBLINEAR",
+        "what": "Its dual solvers for linear support vector machines update one variable at a time."
+      }
+    ]
+  },
+  "optimization/stochastic-gradient-descent": {
+    "origin": {
+      "who": "Herbert Robbins and Sutton Monro",
+      "year": 1951,
+      "work": "A Stochastic Approximation Method, The Annals of Mathematical Statistics",
+      "note": "The paper finds the root of a function seen only through noise; gradient descent on samples is the best-known case."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "SGDClassifier and SGDRegressor fit linear models one example at a time."
+      },
+      {
+        "where": "PyTorch",
+        "what": "torch.optim.SGD steps on the gradient of whatever batch was last fed through the model."
+      },
+      {
+        "where": "Vowpal Wabbit",
+        "what": "Learns linear models from a stream of examples by online gradient steps."
+      }
+    ]
+  },
+  "optimization/conjugate-gradient": {
+    "origin": {
+      "who": "Magnus Hestenes and Eduard Stiefel",
+      "year": 1952,
+      "work": "Methods of Conjugate Gradients for Solving Linear Systems, Journal of Research of the National Bureau of Standards"
+    },
+    "used": [
+      {
+        "where": "HPCG benchmark",
+        "what": "Ranks supercomputers by how fast they run a preconditioned conjugate gradient solver."
+      },
+      {
+        "where": "PETSc",
+        "what": "KSPCG is its conjugate gradient solver for large sparse systems on many processors."
+      },
+      {
+        "where": "SciPy",
+        "what": "scipy.sparse.linalg.cg solves a symmetric positive definite system given only products with the matrix."
+      }
+    ]
+  },
+  "optimization/backtracking-line-search": {
+    "origin": {
+      "who": "Larry Armijo",
+      "year": 1966,
+      "work": "Minimization of Functions Having Lipschitz Continuous First Partial Derivatives, Pacific Journal of Mathematics"
+    },
+    "used": [
+      {
+        "where": "Ipopt",
+        "what": "The interior-point solver backtracks along each step until a filter or an Armijo condition accepts it."
+      },
+      {
+        "where": "LineSearches.jl",
+        "what": "The Julia package behind Optim.jl offers BackTracking among its line searches."
+      }
+    ]
+  },
+  "optimization/cross-entropy-method": {
+    "origin": {
+      "who": "Reuven Rubinstein",
+      "year": 1999,
+      "work": "The Cross-Entropy Method for Combinatorial and Continuous Optimization, Methodology and Computing in Applied Probability",
+      "note": "It grew out of his 1997 work on estimating the chance of rare events."
+    },
+    "used": [
+      {
+        "where": "PETS",
+        "what": "This model-based learning agent picks its next actions by the cross-entropy method inside a learned model."
+      },
+      {
+        "where": "PlaNet",
+        "what": "Plans action sequences with the cross-entropy method in the hidden state of a model learned from images."
+      }
+    ]
+  },
+  "optimization/newton-optimization": {
+    "used": [
+      {
+        "where": "R",
+        "what": "glm fits its models by iteratively reweighted least squares, a form of Newton's method."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "LogisticRegression offers newton-cg and newton-cholesky as solvers."
+      },
+      {
+        "where": "Ipopt",
+        "what": "Takes Newton steps on the optimality conditions of a nonlinear program."
+      }
+    ]
+  },
+  "optimization/bfgs": {
+    "origin": {
+      "who": "Charles Broyden, Roger Fletcher, Donald Goldfarb and others",
+      "year": 1970,
+      "work": "Four independent papers published in the same year",
+      "note": "David Shanno wrote the fourth paper and is the S in the name."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "minimize uses BFGS when a problem has no bounds or constraints and no method is named."
+      },
+      {
+        "where": "R",
+        "what": "optim offers BFGS, and L-BFGS-B for problems with bounds."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "LogisticRegression uses the limited-memory version, lbfgs, by default with its usual L2 penalty."
+      }
+    ]
+  },
+  "optimization/evolution-strategy": {
+    "origin": {
+      "who": "Ingo Rechenberg",
+      "year": 1973,
+      "work": "Evolutionsstrategie: Optimierung technischer Systeme nach Prinzipien der biologischen Evolution, Frommann-Holzboog",
+      "note": "The experiments began in Berlin in the 1960s, with Hans-Paul Schwefel."
+    },
+    "used": [
+      {
+        "where": "ITK",
+        "what": "OnePlusOneEvolutionaryOptimizer tunes the alignment of medical images with one parent and one child."
+      },
+      {
+        "where": "Nevergrad",
+        "what": "Its OnePlusOne optimiser adapts the step size with the one-fifth rule."
+      }
+    ]
+  },
+  "optimization/lagrange-multipliers": {
+    "origin": {
+      "who": "Joseph-Louis Lagrange",
+      "year": 1788,
+      "work": "Mécanique analytique",
+      "note": "There the multipliers give the forces that hold a mechanical system to its constraints."
+    },
+    "used": [
+      {
+        "where": "LIBSVM",
+        "what": "Trains support vector machines through the dual problem, whose unknowns are Lagrange multipliers."
+      },
+      {
+        "where": "Ipopt",
+        "what": "Finds the variables and the constraint multipliers together, and returns both."
+      }
+    ]
+  },
+  "optimization/successive-halving": {
+    "origin": {
+      "who": "Zohar Karnin, Tomer Koren and Oren Somekh",
+      "year": 2013,
+      "work": "Almost Optimal Exploration in Multi-Armed Bandits, ICML",
+      "note": "Jamieson and Talwalkar applied it to hyperparameter tuning soon after."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "HalvingGridSearchCV and HalvingRandomSearchCV give more data only to the better candidates."
+      },
+      {
+        "where": "Optuna",
+        "what": "SuccessiveHalvingPruner stops weak trials early, using the asynchronous version of the algorithm."
+      },
+      {
+        "where": "Ray Tune",
+        "what": "ASHAScheduler runs asynchronous successive halving across a cluster."
+      }
+    ]
+  },
+  "optimization/bayesian-optimization": {
+    "origin": {
+      "who": "Harold Kushner",
+      "year": 1964,
+      "work": "A New Method of Locating the Maximum Point of an Arbitrary Multipeak Curve in the Presence of Noise, Journal of Basic Engineering",
+      "note": "Jonas Mockus developed the approach further in the 1970s."
+    },
+    "used": [
+      {
+        "where": "BoTorch",
+        "what": "Meta's library builds Gaussian-process surrogates and acquisition rules on top of PyTorch."
+      },
+      {
+        "where": "Google Vizier",
+        "what": "The open-source tuning service has a Gaussian-process bandit among its algorithms."
+      },
+      {
+        "where": "scikit-optimize",
+        "what": "gp_minimize picks each next point from a Gaussian process fitted to the results so far."
+      }
+    ]
+  },
+  "optimization/learning-rate-schedule": {
+    "origin": {
+      "who": "Ilya Loshchilov and Frank Hutter",
+      "year": 2016,
+      "work": "SGDR: Stochastic Gradient Descent with Warm Restarts (ICLR 2017)",
+      "note": "This is the source of cosine decay; step decay and warm-up have their own histories."
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "torch.optim.lr_scheduler has StepLR, CosineAnnealingLR and LinearLR, which can be chained."
+      },
+      {
+        "where": "Hugging Face Transformers",
+        "what": "get_cosine_schedule_with_warmup rises linearly and then falls along a cosine."
+      }
+    ]
+  },
+  "optimization/bin-packing": {
+    "origin": {
+      "who": "Michael Garey, Ronald Graham and Jeffrey Ullman",
+      "year": 1972,
+      "work": "Worst-Case Analysis of Memory Allocation Algorithms, ACM Symposium on Theory of Computing",
+      "note": "Early analysis of first fit and best fit; David Johnson's 1973 thesis took it much further."
+    },
+    "used": [
+      {
+        "where": "Kubernetes",
+        "what": "The MostAllocated scoring strategy prefers nodes that are already full, so that pods pack onto fewer nodes."
+      }
+    ]
+  },
+  "optimization/online-algorithms": {
+    "origin": {
+      "who": "Daniel Sleator and Robert Tarjan",
+      "year": 1985,
+      "work": "Amortized Efficiency of List Update and Paging Rules, Communications of the ACM",
+      "note": "It compares online rules with the best choice in hindsight; the secretary problem is older."
+    },
+    "used": [
+      {
+        "where": "GNU C Library",
+        "what": "An adaptive mutex spins for a bounded time before it sleeps: rent for a while, then buy."
+      }
+    ]
+  }
+}

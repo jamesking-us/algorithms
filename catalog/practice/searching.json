@@ -1,0 +1,300 @@
+{
+  "searching/linear-search": {
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "A sequential scan reads a table row by row when no index helps, or when the table is small."
+      },
+      {
+        "where": "Redis",
+        "what": "Small hashes are kept as one flat packed list, and a field is found by scanning it."
+      }
+    ]
+  },
+  "searching/binary-search": {
+    "origin": {
+      "who": "John Mauchly",
+      "year": 1946,
+      "work": "Moore School Lectures, University of Pennsylvania",
+      "note": "Knuth names this lecture as the first published mention of the method."
+    },
+    "used": [
+      {
+        "where": "SQLite",
+        "what": "Inside each B-tree page, the cell for a key is found by binary search over the sorted cell pointers."
+      },
+      {
+        "where": "Linux kernel",
+        "what": "When a kernel instruction faults, its address is looked up in the sorted exception table by binary search."
+      }
+    ]
+  },
+  "searching/two-pointers": {
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "A merge join walks two sorted inputs side by side, always advancing the one with the smaller key."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::unique drops neighbouring duplicates in place with one reading and one writing position."
+      }
+    ]
+  },
+  "searching/sliding-window": {
+    "used": [
+      {
+        "where": "rsync",
+        "what": "Its weak checksum slides along a file one byte at a time, taking out the byte that leaves and adding the next."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "A sum of integers over a moving window frame uses an inverse function to subtract the rows that leave the frame."
+      },
+      {
+        "where": "pandas",
+        "what": "rolling(k).sum() adds the values that enter each window and removes those that leave."
+      }
+    ]
+  },
+  "searching/lower-and-upper-bound": {
+    "used": [
+      {
+        "where": "Go",
+        "what": "sort.Search returns the smallest index at which a condition becomes true, which is a lower bound."
+      },
+      {
+        "where": "Rust",
+        "what": "slice::partition_point returns the first position at which a condition stops holding."
+      },
+      {
+        "where": "LevelDB",
+        "what": "Seek moves an iterator to the first key at or after the target, with binary search inside each block."
+      }
+    ]
+  },
+  "searching/quickselect": {
+    "origin": {
+      "who": "Tony Hoare",
+      "year": 1961,
+      "work": "Algorithm 65: Find, Communications of the ACM",
+      "note": "Published next to his Algorithm 64, Quicksort."
+    },
+    "used": [
+      {
+        "where": "GNU C++ library",
+        "what": "std::nth_element partitions towards position n and falls back to a heap if the ranges shrink too slowly."
+      },
+      {
+        "where": "Rust",
+        "what": "select_nth_unstable is an introselect: quickselect with a fallback that keeps it linear."
+      }
+    ]
+  },
+  "searching/interpolation-search": {
+    "origin": {
+      "who": "W. W. Peterson",
+      "year": 1957,
+      "work": "Addressing for Random-Access Storage, IBM Journal of Research and Development"
+    },
+    "used": [
+      {
+        "where": "Git",
+        "what": "Its object-id lookup in sorted tables guesses the first probe from the leading hash bytes, then halves the range."
+      }
+    ]
+  },
+  "searching/exponential-search": {
+    "origin": {
+      "who": "Jon Bentley and Andrew Yao",
+      "year": 1976,
+      "work": "An Almost Optimal Algorithm for Unbounded Searching, Information Processing Letters"
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "The object sort (TimSort) gallops with doubling steps in gallopLeft and gallopRight while merging runs."
+      },
+      {
+        "where": "CRoaring",
+        "what": "Intersecting a short sorted array with a much longer one gallops through the longer one."
+      }
+    ]
+  },
+  "searching/ternary-search": {},
+  "searching/median-of-medians": {
+    "origin": {
+      "who": "Manuel Blum, Robert W. Floyd, Vaughan Pratt and others",
+      "year": 1973,
+      "work": "Time Bounds for Selection, Journal of Computer and System Sciences",
+      "note": "The other two authors are Ronald Rivest and Robert Tarjan."
+    },
+    "used": [
+      {
+        "where": "Rust",
+        "what": "select_nth_unstable falls back to a median-of-medians pivot, so its worst case is linear."
+      },
+      {
+        "where": "NumPy",
+        "what": "partition switches to median-of-medians pivots when its quickselect makes too little progress."
+      }
+    ]
+  },
+  "searching/jump-search": {
+    "origin": {
+      "who": "Ben Shneiderman",
+      "year": 1978,
+      "work": "Jump Searching: A Fast Sequential Search Technique, Communications of the ACM"
+    }
+  },
+  "searching/fibonacci-search": {
+    "origin": {
+      "who": "David E. Ferguson",
+      "year": 1960,
+      "work": "Fibonaccian Searching, Communications of the ACM"
+    }
+  },
+  "searching/binary-search-the-answer": {
+    "used": [
+      {
+        "where": "Git",
+        "what": "git bisect searches a history for the first bad commit, given that later commits stay bad."
+      },
+      {
+        "where": "Linux TCP",
+        "what": "Path MTU probing tries a packet size midway between one known to work and one that may be too large."
+      },
+      {
+        "where": "ImageMagick",
+        "what": "The jpeg:extent option searches for the highest JPEG quality whose file fits a given size."
+      }
+    ]
+  },
+  "searching/floyd-cycle-finding": {
+    "origin": {
+      "who": "Robert W. Floyd",
+      "year": 1969,
+      "work": "Credited to Floyd in Donald Knuth's The Art of Computer Programming, Volume 2",
+      "note": "Knuth gave no reference, and the method has not been found in the papers Floyd published."
+    },
+    "used": [
+      {
+        "where": "Common Lisp",
+        "what": "list-length must return nil for a circular list; the sample code in the standard uses a fast and a slow pointer."
+      }
+    ]
+  },
+  "searching/boyer-moore-majority-vote": {
+    "origin": {
+      "who": "Robert S. Boyer and J Strother Moore",
+      "year": 1981,
+      "work": "MJRTY: A Fast Majority Vote Algorithm, University of Texas at Austin technical report",
+      "note": "Devised in 1980, but not printed in a book until 1991."
+    }
+  },
+  "searching/dutch-national-flag": {
+    "origin": {
+      "who": "Edsger W. Dijkstra",
+      "year": 1976,
+      "work": "A Discipline of Programming, Prentice-Hall"
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "The sort for primitive arrays switches to this three-way partition when its sampled pivots are not distinct."
+      }
+    ]
+  },
+  "searching/prefix-sums": {
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "cv::integral builds the two-dimensional table of running sums from which box sums are read."
+      },
+      {
+        "where": "NVIDIA Thrust",
+        "what": "inclusive_scan and exclusive_scan compute prefix sums in parallel on the GPU."
+      },
+      {
+        "where": "SciPy",
+        "what": "In a CSR sparse matrix, indptr holds running totals of row sizes, so each row is a slice between two of them."
+      }
+    ]
+  },
+  "searching/meet-in-the-middle": {
+    "origin": {
+      "who": "Ellis Horowitz and Sartaj Sahni",
+      "year": 1974,
+      "work": "Computing Partitions with Applications to the Knapsack Problem, Journal of the ACM"
+    },
+    "used": [
+      {
+        "where": "Triple DES",
+        "what": "Because of this attack, NIST rated three-key Triple DES at 112 bits of strength, not the 168 bits of its keys."
+      }
+    ]
+  },
+  "searching/saddleback-search": {},
+  "searching/rotated-array-search": {},
+  "searching/peak-finding": {},
+  "searching/kth-of-two-sorted-arrays": {
+    "used": [
+      {
+        "where": "GNU C++ library",
+        "what": "Its parallel mode splits several sorted sequences at a given rank, so that threads can merge the parts separately."
+      }
+    ]
+  },
+  "searching/fractional-cascading": {
+    "origin": {
+      "who": "Bernard Chazelle and Leonidas Guibas",
+      "year": 1986,
+      "work": "Fractional Cascading: I. A Data Structuring Technique, Algorithmica"
+    },
+    "used": [
+      {
+        "where": "DuckDB",
+        "what": "The merge sort tree behind some window functions keeps cascading pointers from each level to the next."
+      }
+    ]
+  },
+  "searching/learned-index": {
+    "origin": {
+      "who": "Tim Kraska, Alex Beutel, Ed Chi and others",
+      "year": 2018,
+      "work": "The Case for Learned Index Structures, ACM SIGMOD Conference"
+    },
+    "used": [
+      {
+        "where": "PGM-index",
+        "what": "An open-source C++ library that covers sorted keys with line segments of a guaranteed maximum error."
+      },
+      {
+        "where": "BWA-MEME",
+        "what": "A DNA read aligner that uses a learned index to look up seeds in the suffix array of the genome."
+      }
+    ]
+  },
+  "searching/compressed-posting-lists": {
+    "origin": {
+      "who": "Peter Elias",
+      "year": 1975,
+      "work": "Universal Codeword Sets and Representations of the Integers, IEEE Transactions on Information Theory",
+      "note": "This is the source of the gamma code; Roaring bitmaps came decades later, from Chambi, Lemire, Kaser and Godin."
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "GIN indexes store posting lists as differences between row positions in a variable-byte code."
+      },
+      {
+        "where": "Apache Druid",
+        "what": "Its bitmap indexes on string columns can be stored as Roaring bitmaps."
+      },
+      {
+        "where": "ClickHouse",
+        "what": "Its bitmap functions keep small sets as a plain array and larger ones as Roaring bitmaps."
+      }
+    ]
+  }
+}

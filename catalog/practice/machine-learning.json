@@ -1,0 +1,1041 @@
+{
+  "machine-learning/perceptron": {
+    "origin": {
+      "who": "Frank Rosenblatt",
+      "year": 1958,
+      "work": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain, Psychological Review"
+    },
+    "used": [
+      {
+        "where": "AMD Zen 2 processors",
+        "what": "The first level of the branch predictor is a hashed perceptron; a slower TAGE predictor can overrule it."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "The Perceptron class trains a linear classifier with this rule."
+      }
+    ]
+  },
+  "machine-learning/multilayer-perceptron": {
+    "origin": {
+      "who": "David Rumelhart, Geoffrey Hinton, Ronald Williams",
+      "year": 1986,
+      "work": "Learning representations by back-propagating errors, Nature",
+      "note": "The paper that made backpropagation widely known; the reverse sweep itself had been described before."
+    },
+    "used": [
+      {
+        "where": "TD-Gammon",
+        "what": "Gerald Tesauro's backgammon program of the 1990s judged positions with a network with one hidden layer."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "MLPClassifier and MLPRegressor train networks of this kind by backpropagation."
+      }
+    ]
+  },
+  "machine-learning/k-means": {
+    "origin": {
+      "who": "Stuart Lloyd",
+      "year": 1957,
+      "work": "Least squares quantization in PCM, Bell Laboratories paper",
+      "note": "It reached a journal only in 1982; James MacQueen used the name k-means in 1967."
+    },
+    "used": [
+      {
+        "where": "Faiss",
+        "what": "Its inverted-file indexes group the stored vectors with k-means, and a query visits only the nearest groups."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "KMeans runs these two steps by default, from k-means++ starting centres."
+      }
+    ]
+  },
+  "machine-learning/linear-regression": {
+    "origin": {
+      "who": "Adrien-Marie Legendre",
+      "year": 1805,
+      "work": "Nouvelles méthodes pour la détermination des orbites des comètes",
+      "note": "First publication of least squares; Gauss published his own account in 1809 and said he had used it since 1795."
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "The lm function solves least squares with a QR factorisation, not by gradient descent."
+      },
+      {
+        "where": "Microsoft Excel",
+        "what": "LINEST and chart trendlines fit a least-squares line."
+      }
+    ]
+  },
+  "machine-learning/logistic-regression": {
+    "origin": {
+      "who": "David Cox",
+      "year": 1958,
+      "work": "The Regression Analysis of Binary Sequences, Journal of the Royal Statistical Society, Series B",
+      "note": "Joseph Berkson had proposed the logit model for dose and response data in 1944."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "LogisticRegression minimises the penalised log loss, with L-BFGS as the default solver."
+      },
+      {
+        "where": "R",
+        "what": "glm with the binomial family fits it by iteratively reweighted least squares."
+      }
+    ]
+  },
+  "machine-learning/k-nearest-neighbours": {
+    "origin": {
+      "who": "Evelyn Fix, Joseph Hodges",
+      "year": 1951,
+      "work": "Discriminatory Analysis: Nonparametric Discrimination, Consistency Properties, USAF School of Aviation Medicine report",
+      "note": "Cover and Hart gave the well-known error bound for one neighbour in 1967."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "KNeighborsClassifier chooses between a brute-force scan, a k-d tree and a ball tree."
+      },
+      {
+        "where": "pgvector",
+        "what": "Without an index this PostgreSQL extension finds the exact nearest neighbours by scanning every row."
+      }
+    ]
+  },
+  "machine-learning/decision-tree": {
+    "origin": {
+      "who": "Leo Breiman, Jerome Friedman, Richard Olshen and others",
+      "year": 1984,
+      "work": "Classification and Regression Trees",
+      "note": "The CART book; Morgan and Sonquist had grown trees by repeated splitting in 1963."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "DecisionTreeClassifier is an optimised version of CART with Gini impurity as its default measure."
+      },
+      {
+        "where": "R",
+        "what": "The rpart package grows CART trees and prunes them by cross-validation."
+      }
+    ]
+  },
+  "machine-learning/naive-bayes": {
+    "used": [
+      {
+        "where": "RDP Classifier",
+        "what": "Assigns bacterial ribosomal RNA sequences to a genus with naive Bayes over eight-letter words."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "MultinomialNB counts words per class and smooths the counts, with a constant of 1 by default."
+      },
+      {
+        "where": "NLTK",
+        "what": "NaiveBayesClassifier labels text from features such as the words it contains."
+      }
+    ]
+  },
+  "machine-learning/principal-component-analysis": {
+    "origin": {
+      "who": "Karl Pearson",
+      "year": 1901,
+      "work": "On lines and planes of closest fit to systems of points in space, Philosophical Magazine",
+      "note": "Harold Hotelling developed it independently and gave it its name in 1933."
+    },
+    "used": [
+      {
+        "where": "PLINK",
+        "what": "Its --pca option summarises genetic differences between people, to correct association studies for ancestry."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "PCA centres the data, then uses a singular value decomposition or the eigenvectors of the covariance matrix."
+      }
+    ]
+  },
+  "machine-learning/convolution": {
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "filter2D slides a kernel over an image; its manual notes that it computes correlation and does not flip the kernel."
+      },
+      {
+        "where": "PyTorch",
+        "what": "Conv2d applies learned kernels, also without flipping them."
+      },
+      {
+        "where": "GIMP",
+        "what": "The Convolution Matrix filter lets the user type in the kernel."
+      }
+    ]
+  },
+  "machine-learning/support-vector-machine": {
+    "origin": {
+      "who": "Bernhard Boser, Isabelle Guyon, Vladimir Vapnik",
+      "year": 1992,
+      "work": "A Training Algorithm for Optimal Margin Classifiers, COLT",
+      "note": "Cortes and Vapnik added the soft margin in 1995; John Platt published SMO in 1998."
+    },
+    "used": [
+      {
+        "where": "LIBSVM",
+        "what": "Trains support vector machines with an SMO-type method that works on two multipliers at a time."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "SVC is built on LIBSVM, and LinearSVC on LIBLINEAR."
+      },
+      {
+        "where": "OpenCV",
+        "what": "Its pedestrian detector scores gradient histograms with a linear support vector machine; since version 5 it is in the contrib modules."
+      }
+    ]
+  },
+  "machine-learning/dbscan": {
+    "origin": {
+      "who": "Martin Ester, Hans-Peter Kriegel, Jörg Sander and others",
+      "year": 1996,
+      "work": "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise, KDD"
+    },
+    "used": [
+      {
+        "where": "PostGIS",
+        "what": "ST_ClusterDBSCAN gives each geometry a cluster number, or NULL when it is noise."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "The DBSCAN class labels noise points -1 and counts a point among its own neighbours."
+      }
+    ]
+  },
+  "machine-learning/random-forest": {
+    "origin": {
+      "who": "Leo Breiman",
+      "year": 2001,
+      "work": "Random Forests, Machine Learning",
+      "note": "Tin Kam Ho had published random decision forests in 1995."
+    },
+    "used": [
+      {
+        "where": "Microsoft Kinect",
+        "what": "The first Kinect labelled each depth pixel with a body part using a forest of randomised decision trees."
+      },
+      {
+        "where": "R",
+        "what": "The randomForest package is a port of the original Fortran code by Breiman and Adele Cutler."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "RandomForestClassifier averages the class probabilities of its trees instead of counting votes."
+      }
+    ]
+  },
+  "machine-learning/recurrent-network": {
+    "origin": {
+      "who": "Jeffrey Elman",
+      "year": 1990,
+      "work": "Finding Structure in Time, Cognitive Science"
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "The nn.RNN module is a multi-layer Elman network, with tanh as the default activation."
+      }
+    ]
+  },
+  "machine-learning/self-attention": {
+    "origin": {
+      "who": "Ashish Vaswani, Noam Shazeer, Niki Parmar and others",
+      "year": 2017,
+      "work": "Attention Is All You Need, NIPS",
+      "note": "Attention itself came earlier: Bahdanau, Cho and Bengio used it for translation in 2014."
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "scaled_dot_product_attention computes this step and picks a fused kernel when the hardware has one."
+      }
+    ]
+  },
+  "machine-learning/gradient-boosting": {
+    "origin": {
+      "who": "Jerome Friedman",
+      "year": 2001,
+      "work": "Greedy Function Approximation: A Gradient Boosting Machine, Annals of Statistics"
+    },
+    "used": [
+      {
+        "where": "XGBoost",
+        "what": "Adds trees one at a time, each fitted with the first and second derivatives of the loss."
+      },
+      {
+        "where": "LightGBM",
+        "what": "Buckets feature values into histograms and grows each tree leaf by leaf."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "HistGradientBoostingClassifier is a histogram version inspired by LightGBM."
+      }
+    ]
+  },
+  "machine-learning/adaboost": {
+    "origin": {
+      "who": "Yoav Freund, Robert Schapire",
+      "year": 1995,
+      "work": "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting, EuroCOLT"
+    },
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "CascadeClassifier, in the contrib modules since version 5, runs Viola-Jones detectors, whose weak classifiers AdaBoost chose."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "AdaBoostClassifier boosts one-split decision trees by default."
+      }
+    ]
+  },
+  "machine-learning/gaussian-mixture-em": {
+    "origin": {
+      "who": "Arthur Dempster, Nan Laird, Donald Rubin",
+      "year": 1977,
+      "work": "Maximum Likelihood from Incomplete Data via the EM Algorithm, Journal of the Royal Statistical Society, Series B",
+      "note": "The paper that named EM; Karl Pearson had fitted a mixture of two normal curves in 1894 by matching moments."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "GaussianMixture runs EM, by default from a k-means start, and adds a small constant to the variances."
+      },
+      {
+        "where": "R",
+        "what": "The mclust package fits Gaussian mixtures by EM and compares models with BIC."
+      }
+    ]
+  },
+  "machine-learning/hierarchical-clustering": {
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "cluster.hierarchy.linkage builds the merge tree, and uses a minimum spanning tree for single linkage."
+      },
+      {
+        "where": "R",
+        "what": "hclust does the merging, and heatmap draws the resulting dendrograms along its edges."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "AgglomerativeClustering merges with Ward's linkage by default."
+      }
+    ]
+  },
+  "machine-learning/mean-shift": {
+    "origin": {
+      "who": "Keinosuke Fukunaga, Larry Hostetler",
+      "year": 1975,
+      "work": "The Estimation of the Gradient of a Density Function, with Applications in Pattern Recognition, IEEE Transactions on Information Theory",
+      "note": "Comaniciu and Meer made it a standard computer vision tool around 2000."
+    },
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "meanShift and CamShift follow an object by climbing a back-projected colour histogram."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "The MeanShift class clusters with a flat window and can estimate its radius from the data."
+      }
+    ]
+  },
+  "machine-learning/k-medoids": {
+    "origin": {
+      "who": "Leonard Kaufman, Peter Rousseeuw",
+      "year": 1987,
+      "work": "Clustering by means of medoids"
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "The cluster package provides pam, and clara, which runs it on samples of large data."
+      },
+      {
+        "where": "kmedoids for Python",
+        "what": "Implements FasterPAM, which finds improving swaps with far less work than the original."
+      }
+    ]
+  },
+  "machine-learning/softmax-regression": {
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "LogisticRegression fits this multinomial model when there are three or more classes."
+      },
+      {
+        "where": "fastText",
+        "what": "Its text classifier puts a softmax over the labels on top of averaged word vectors."
+      },
+      {
+        "where": "R",
+        "what": "multinom in the nnet package fits the same model."
+      }
+    ]
+  },
+  "machine-learning/ridge-regression": {
+    "origin": {
+      "who": "Arthur Hoerl, Robert Kennard",
+      "year": 1970,
+      "work": "Ridge Regression: Biased Estimation for Nonorthogonal Problems, Technometrics",
+      "note": "Robert Tibshirani named the lasso in 1996."
+    },
+    "used": [
+      {
+        "where": "glmnet",
+        "what": "Fits ridge, lasso and the elastic net between them by coordinate descent, for a whole path of penalties."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "Ridge, Lasso and ElasticNet are separate classes; the last two use coordinate descent."
+      }
+    ]
+  },
+  "machine-learning/autoencoder": {
+    "used": [
+      {
+        "where": "Diffusers",
+        "what": "Its latent diffusion pipelines generate in the code space of an autoencoder, then decode to pixels."
+      },
+      {
+        "where": "PyOD",
+        "what": "This outlier detection library scores a point by how badly an autoencoder reconstructs it."
+      }
+    ]
+  },
+  "machine-learning/hopfield-network": {
+    "origin": {
+      "who": "John Hopfield",
+      "year": 1982,
+      "work": "Neural networks and physical systems with emergent collective computational abilities, Proceedings of the National Academy of Sciences",
+      "note": "Shun-ichi Amari had studied similar networks in 1972; Hopfield shared the 2024 Nobel Prize in Physics."
+    }
+  },
+  "machine-learning/self-organising-map": {
+    "origin": {
+      "who": "Teuvo Kohonen",
+      "year": 1982,
+      "work": "Self-organized formation of topologically correct feature maps, Biological Cybernetics"
+    },
+    "used": [
+      {
+        "where": "FlowSOM",
+        "what": "This Bioconductor package groups cells measured by flow cytometry with a self-organising map."
+      },
+      {
+        "where": "MATLAB",
+        "what": "selforgmap in the Deep Learning Toolbox creates a map of this kind."
+      },
+      {
+        "where": "R",
+        "what": "The kohonen package trains and plots these maps."
+      }
+    ]
+  },
+  "machine-learning/lstm": {
+    "origin": {
+      "who": "Sepp Hochreiter, Jürgen Schmidhuber",
+      "year": 1997,
+      "work": "Long Short-Term Memory, Neural Computation",
+      "note": "The forget gate was added later by Gers, Schmidhuber and Cummins."
+    },
+    "used": [
+      {
+        "where": "Tesseract",
+        "what": "Since version 4 this text recognition engine reads whole lines with an LSTM network."
+      },
+      {
+        "where": "Google Translate",
+        "what": "The neural system of 2016 stacked eight LSTM layers in its encoder and eight in its decoder."
+      },
+      {
+        "where": "Keras",
+        "what": "The LSTM layer starts the forget gate's bias at 1 by default, so that it remembers at first."
+      }
+    ]
+  },
+  "machine-learning/word2vec": {
+    "origin": {
+      "who": "Tomas Mikolov, Kai Chen, Greg Corrado and others",
+      "year": 2013,
+      "work": "Efficient Estimation of Word Representations in Vector Space",
+      "note": "Negative sampling came in a second paper the same year."
+    },
+    "used": [
+      {
+        "where": "Gensim",
+        "what": "Its Word2Vec class trains skip-gram or CBOW vectors, with negative sampling by default."
+      },
+      {
+        "where": "fastText",
+        "what": "Extends skip-gram by giving each word the sum of the vectors of its letter sequences."
+      },
+      {
+        "where": "Airbnb",
+        "what": "Described in 2018 how it learned listing vectors for search ranking by skip-gram over click sessions."
+      }
+    ]
+  },
+  "machine-learning/kalman-filter": {
+    "origin": {
+      "who": "Rudolf Kálmán",
+      "year": 1960,
+      "work": "A New Approach to Linear Filtering and Prediction Problems, Journal of Basic Engineering"
+    },
+    "used": [
+      {
+        "where": "Apollo guidance computer",
+        "what": "Combined star and landmark sightings with the predicted path to estimate the spacecraft's position and velocity."
+      },
+      {
+        "where": "PX4 autopilot",
+        "what": "The EKF2 module fuses inertial, GPS, compass and pressure readings with an extended Kalman filter."
+      },
+      {
+        "where": "ROS",
+        "what": "The robot_localization package offers extended and unscented Kalman filters for combining a robot's sensors."
+      }
+    ]
+  },
+  "machine-learning/particle-filter": {
+    "origin": {
+      "who": "Neil Gordon, David Salmond, Adrian Smith",
+      "year": 1993,
+      "work": "Novel approach to nonlinear/non-Gaussian Bayesian state estimation, IEE Proceedings F"
+    },
+    "used": [
+      {
+        "where": "ROS",
+        "what": "The amcl package locates a robot on a known map with adaptive Monte Carlo localisation."
+      },
+      {
+        "where": "GMapping",
+        "what": "Builds a map from laser scans while tracking the robot, with a Rao-Blackwellised particle filter."
+      }
+    ]
+  },
+  "machine-learning/metropolis-hastings": {
+    "origin": {
+      "who": "Nicholas Metropolis, Arianna Rosenbluth, Marshall Rosenbluth and others",
+      "year": 1953,
+      "work": "Equation of State Calculations by Fast Computing Machines, Journal of Chemical Physics",
+      "note": "W. K. Hastings generalised it to asymmetric proposals in 1970."
+    },
+    "used": [
+      {
+        "where": "MrBayes",
+        "what": "Samples evolutionary trees with several Metropolis chains, some of them heated, that swap states."
+      },
+      {
+        "where": "PyMC",
+        "what": "Offers Metropolis steps, which suit count variables that have no gradient to follow."
+      }
+    ]
+  },
+  "machine-learning/t-sne": {
+    "origin": {
+      "who": "Laurens van der Maaten, Geoffrey Hinton",
+      "year": 2008,
+      "work": "Visualizing Data using t-SNE, Journal of Machine Learning Research",
+      "note": "It improves on stochastic neighbour embedding, by Hinton and Roweis, 2002."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "The TSNE class uses the Barnes-Hut approximation by default."
+      },
+      {
+        "where": "Seurat",
+        "what": "RunTSNE lays out single cells by their gene expression in this R toolkit."
+      },
+      {
+        "where": "TensorBoard",
+        "what": "The Embedding Projector can run t-SNE in the browser and show the points as they move."
+      }
+    ]
+  },
+  "machine-learning/linear-discriminant-analysis": {
+    "origin": {
+      "who": "Ronald Fisher",
+      "year": 1936,
+      "work": "The Use of Multiple Measurements in Taxonomic Problems, Annals of Eugenics",
+      "note": "The iris flowers in the paper were measured by Edgar Anderson."
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "The lda function in the MASS package fits it for two or more classes."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "LinearDiscriminantAnalysis serves both as a classifier and as a projection to fewer dimensions."
+      }
+    ]
+  },
+  "machine-learning/apriori": {
+    "origin": {
+      "who": "Rakesh Agrawal, Ramakrishnan Srikant",
+      "year": 1994,
+      "work": "Fast Algorithms for Mining Association Rules, VLDB"
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "The arules package mines itemsets and rules with a C implementation of Apriori."
+      },
+      {
+        "where": "Oracle Database",
+        "what": "Its in-database machine learning finds association rules with Apriori."
+      },
+      {
+        "where": "Weka",
+        "what": "Apriori is one of the associators in this data mining workbench."
+      }
+    ]
+  },
+  "machine-learning/isolation-forest": {
+    "origin": {
+      "who": "Fei Tony Liu, Kai Ming Ting, Zhi-Hua Zhou",
+      "year": 2008,
+      "work": "Isolation Forest, ICDM"
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "IsolationForest grows 100 trees by default, each on at most 256 sampled points."
+      },
+      {
+        "where": "H2O",
+        "what": "Provides isolation forests and the extended kind that cuts along random slopes."
+      }
+    ]
+  },
+  "machine-learning/spectral-clustering": {
+    "origin": {
+      "who": "Miroslav Fiedler",
+      "year": 1973,
+      "work": "Algebraic Connectivity of Graphs, Czechoslovak Mathematical Journal",
+      "note": "Donath and Hoffman proposed partitioning graphs by eigenvectors in the same year."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "SpectralClustering embeds the points with eigenvectors of the graph Laplacian, then groups them."
+      },
+      {
+        "where": "Chaco",
+        "what": "This graph partitioner from Sandia National Laboratories includes spectral bisection."
+      }
+    ]
+  },
+  "machine-learning/matrix-factorization": {
+    "origin": {
+      "who": "Simon Funk",
+      "year": 2006,
+      "work": "Netflix Update: Try This at Home (blog post)",
+      "note": "A public account of his Netflix Prize entry; factorising rating tables had been studied before."
+    },
+    "used": [
+      {
+        "where": "Apache Spark",
+        "what": "MLlib's ALS solves for user and item factors in turn across a cluster."
+      },
+      {
+        "where": "Surprise",
+        "what": "The SVD class in this Python library follows the approach Funk popularised, trained by SGD."
+      }
+    ]
+  },
+  "machine-learning/baum-welch": {
+    "origin": {
+      "who": "Leonard Baum, Ted Petrie, George Soules and others",
+      "year": 1970,
+      "work": "A Maximization Technique Occurring in the Statistical Analysis of Probabilistic Functions of Markov Chains, Annals of Mathematical Statistics"
+    },
+    "used": [
+      {
+        "where": "HTK",
+        "what": "The HERest tool of this speech recognition toolkit re-estimates its models with Baum-Welch."
+      },
+      {
+        "where": "MATLAB",
+        "what": "hmmtrain in the Statistics and Machine Learning Toolbox uses Baum-Welch by default."
+      }
+    ]
+  },
+  "machine-learning/gru": {
+    "origin": {
+      "who": "Kyunghyun Cho, Bart van Merriënboer, Caglar Gulcehre and others",
+      "year": 2014,
+      "work": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation, EMNLP"
+    },
+    "used": [
+      {
+        "where": "RNNoise",
+        "what": "This noise suppressor for speech keeps its memory of the sound in small GRU layers."
+      },
+      {
+        "where": "PyTorch",
+        "what": "nn.GRU applies the reset gate after the matrix product; its manual points out the difference from the paper."
+      }
+    ]
+  },
+  "machine-learning/reverse-mode-autodiff": {
+    "origin": {
+      "who": "Seppo Linnainmaa",
+      "year": 1970,
+      "work": "Master's thesis, University of Helsinki",
+      "note": "The thesis used it to follow the effect of rounding errors."
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "autograd records operations as they run and walks the record backwards when backward() is called."
+      },
+      {
+        "where": "JAX",
+        "what": "grad traces a Python function and returns a new function that computes its gradient in reverse mode."
+      },
+      {
+        "where": "Stan",
+        "what": "Its math library gets the gradients that the sampler needs by reverse mode."
+      }
+    ]
+  },
+  "machine-learning/diffusion-model": {
+    "origin": {
+      "who": "Jascha Sohl-Dickstein, Eric Weiss, Niru Maheswaranathan and others",
+      "year": 2015,
+      "work": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics, ICML",
+      "note": "Ho, Jain and Abbeel simplified the training loss in 2020."
+    },
+    "used": [
+      {
+        "where": "Diffusers",
+        "what": "DDPMScheduler in this Python library performs the noising and the step-by-step sampling."
+      },
+      {
+        "where": "Stable Diffusion",
+        "what": "Generates images by removing noise step by step in the latent space of an autoencoder."
+      }
+    ]
+  },
+  "machine-learning/contrastive-learning": {
+    "origin": {
+      "who": "Aaron van den Oord, Yazhe Li, Oriol Vinyals",
+      "year": 2018,
+      "work": "Representation Learning with Contrastive Predictive Coding",
+      "note": "This paper named the InfoNCE loss; contrastive losses on pairs are older."
+    },
+    "used": [
+      {
+        "where": "Sentence Transformers",
+        "what": "MultipleNegativesRankingLoss treats the other pairs in the batch as the wrong answers."
+      },
+      {
+        "where": "CLIP",
+        "what": "OpenAI trained its image and text encoders together to pick out the true image and caption pairs in a batch."
+      }
+    ]
+  },
+  "machine-learning/graph-neural-network": {
+    "origin": {
+      "who": "Franco Scarselli, Marco Gori, Ah Chung Tsoi and others",
+      "year": 2009,
+      "work": "The Graph Neural Network Model, IEEE Transactions on Neural Networks"
+    },
+    "used": [
+      {
+        "where": "Google Maps",
+        "what": "Its travel time system described in 2020 and 2021 ran a graph network over connected road segments."
+      },
+      {
+        "where": "PyTorch Geometric",
+        "what": "Its layers derive from a MessagePassing class with message, aggregate and update steps."
+      }
+    ]
+  },
+  "machine-learning/calibration": {
+    "origin": {
+      "who": "Chuan Guo, Geoff Pleiss, Yu Sun and others",
+      "year": 2017,
+      "work": "On Calibration of Modern Neural Networks, ICML",
+      "note": "The source of temperature scaling; John Platt had fitted a sigmoid to classifier scores in 1999."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "calibration_curve computes the points of a reliability diagram; CalibratedClassifierCV repairs the scores."
+      },
+      {
+        "where": "TorchMetrics",
+        "what": "CalibrationError computes the expected calibration error over equal bins."
+      }
+    ]
+  },
+  "machine-learning/superposition": {
+    "origin": {
+      "who": "Nelson Elhage, Tristan Hume, Catherine Olsson and others",
+      "year": 2022,
+      "work": "Toy Models of Superposition, Transformer Circuits Thread"
+    }
+  },
+  "machine-learning/activation-patching": {
+    "used": [
+      {
+        "where": "TransformerLens",
+        "what": "Its patching module sweeps clean activations into a corrupted run, by layer, position or head."
+      }
+    ]
+  },
+  "machine-learning/belief-propagation": {
+    "origin": {
+      "who": "Judea Pearl",
+      "year": 1982,
+      "work": "Reverend Bayes on Inference Engines: A Distributed Hierarchical Approach, AAAI",
+      "note": "Robert Gallager's decoder for low-density parity-check codes, from the early 1960s, passes messages in the same way."
+    },
+    "used": [
+      {
+        "where": "5G NR",
+        "what": "Data channels carry low-density parity-check codes, decoded by belief propagation or simpler forms of it."
+      },
+      {
+        "where": "DVB-S2",
+        "what": "Satellite television receivers correct errors in its low-density parity-check code by message passing."
+      }
+    ]
+  },
+  "machine-learning/sparse-autoencoder": {
+    "origin": {
+      "who": "Bruno Olshausen, David Field",
+      "year": 1996,
+      "work": "Emergence of simple-cell receptive field properties by learning a sparse code for natural images, Nature",
+      "note": "The source of sparse coding; sparse autoencoders were applied to language model activations in 2023."
+    },
+    "used": [
+      {
+        "where": "SAELens",
+        "what": "This open-source library trains and analyses sparse autoencoders on language model activations."
+      },
+      {
+        "where": "Gemma Scope",
+        "what": "Google DeepMind published sparse autoencoders for every layer of its Gemma 2 models with 2 and 9 billion parameters."
+      }
+    ]
+  },
+  "machine-learning/linear-probe": {
+    "origin": {
+      "who": "Guillaume Alain, Yoshua Bengio",
+      "year": 2016,
+      "work": "Understanding intermediate layers using linear classifier probes"
+    }
+  },
+  "machine-learning/double-descent": {
+    "origin": {
+      "who": "Mikhail Belkin, Daniel Hsu, Siyuan Ma and others",
+      "year": 2019,
+      "work": "Reconciling modern machine-learning practice and the classical bias-variance trade-off, Proceedings of the National Academy of Sciences",
+      "note": "The paper that named the curve; peaks of this kind were known earlier in statistical physics."
+    }
+  },
+  "machine-learning/residual-connections": {
+    "origin": {
+      "who": "Kaiming He, Xiangyu Zhang, Shaoqing Ren and others",
+      "year": 2015,
+      "work": "Deep Residual Learning for Image Recognition"
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "TransformerEncoderLayer adds each sublayer's output to its input; norm_first puts normalisation on the branch."
+      },
+      {
+        "where": "torchvision",
+        "what": "Provides ready-made residual networks for images, from 18 to 152 layers deep."
+      }
+    ]
+  },
+  "machine-learning/adversarial-examples": {
+    "origin": {
+      "who": "Christian Szegedy, Wojciech Zaremba, Ilya Sutskever and others",
+      "year": 2013,
+      "work": "Intriguing properties of neural networks",
+      "note": "Goodfellow, Shlens and Szegedy added the fast gradient sign method in 2014."
+    },
+    "used": [
+      {
+        "where": "Adversarial Robustness Toolbox",
+        "what": "Implements the gradient sign step and many stronger attacks for testing classifiers."
+      },
+      {
+        "where": "CleverHans",
+        "what": "This Python library collects standard attacks, the fast gradient method among them."
+      }
+    ]
+  },
+  "machine-learning/shapley-values": {
+    "origin": {
+      "who": "Lloyd Shapley",
+      "year": 1953,
+      "work": "A Value for n-Person Games, in Contributions to the Theory of Games II"
+    },
+    "used": [
+      {
+        "where": "SHAP",
+        "what": "This Python library estimates the values for any model and computes them fast for tree ensembles."
+      },
+      {
+        "where": "XGBoost",
+        "what": "predict with pred_contribs=True returns a Shapley-based contribution for every feature."
+      }
+    ]
+  },
+  "machine-learning/conformal-prediction": {
+    "origin": {
+      "who": "Harris Papadopoulos, Kostas Proedrou, Vladimir Vovk and others",
+      "year": 2002,
+      "work": "Inductive Confidence Machines for Regression, ECML",
+      "note": "The split version shown here; Vovk, Gammerman and Shafer built the general theory."
+    },
+    "used": [
+      {
+        "where": "The Washington Post",
+        "what": "Its live model for the 2020 US election drew prediction intervals with conformal prediction."
+      },
+      {
+        "where": "MAPIE",
+        "what": "This Python library wraps a fitted model to give prediction sets and intervals."
+      }
+    ]
+  },
+  "machine-learning/magnitude-pruning": {
+    "origin": {
+      "who": "Yann LeCun, John Denker, Sara Solla",
+      "year": 1990,
+      "work": "Optimal Brain Damage, NIPS",
+      "note": "They ranked weights by the curvature of the loss; Frankle and Carbin posed the lottery ticket hypothesis in 2019."
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "torch.nn.utils.prune masks the smallest weights, layer by layer or over the whole network."
+      },
+      {
+        "where": "TensorFlow Model Optimization",
+        "what": "prune_low_magnitude zeroes small weights on a schedule during training."
+      }
+    ]
+  },
+  "machine-learning/model-merging": {
+    "origin": {
+      "who": "Gabriel Ilharco, Marco Tulio Ribeiro, Mitchell Wortsman and others",
+      "year": 2023,
+      "work": "Editing Models with Task Arithmetic, ICLR"
+    },
+    "used": [
+      {
+        "where": "mergekit",
+        "what": "This open-source tool merges fine-tuned models by averaging, task arithmetic or TIES."
+      }
+    ]
+  },
+  "machine-learning/integrated-gradients": {
+    "origin": {
+      "who": "Mukund Sundararajan, Ankur Taly, Qiqi Yan",
+      "year": 2017,
+      "work": "Axiomatic Attribution for Deep Networks, ICML"
+    },
+    "used": [
+      {
+        "where": "Captum",
+        "what": "IntegratedGradients in this PyTorch library can also report how far the credits miss the total."
+      },
+      {
+        "where": "Alibi",
+        "what": "Offers integrated gradients for TensorFlow and Keras models."
+      }
+    ]
+  },
+  "machine-learning/roc-curves": {
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "roc_curve sweeps the threshold, and roc_auc_score reports the area."
+      },
+      {
+        "where": "R",
+        "what": "The pROC package draws ROC curves and puts confidence intervals on the area."
+      },
+      {
+        "where": "XGBoost",
+        "what": "Accepts auc and aucpr as measures to watch during training."
+      }
+    ]
+  },
+  "machine-learning/cross-validation": {
+    "origin": {
+      "who": "Mervyn Stone",
+      "year": 1974,
+      "work": "Cross-Validatory Choice and Assessment of Statistical Predictions, Journal of the Royal Statistical Society, Series B",
+      "note": "Seymour Geisser developed the same idea independently and published in 1975."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "GridSearchCV compares settings by cross-validation, with five folds by default."
+      },
+      {
+        "where": "glmnet",
+        "what": "cv.glmnet chooses the penalty by cross-validation, with ten folds by default."
+      }
+    ]
+  },
+  "machine-learning/active-learning": {
+    "origin": {
+      "who": "David Lewis, William Gale",
+      "year": 1994,
+      "work": "A Sequential Algorithm for Training Text Classifiers, SIGIR",
+      "note": "The paper that introduced uncertainty sampling."
+    },
+    "used": [
+      {
+        "where": "dedupe",
+        "what": "This record-matching library asks the user to label pairs on which its matching model and its blocking rules disagree."
+      },
+      {
+        "where": "Prodigy",
+        "what": "Its teach recipes put the examples the model is least certain about first and update the model from the answers."
+      }
+    ]
+  },
+  "machine-learning/hamiltonian-monte-carlo": {
+    "origin": {
+      "who": "Simon Duane, Anthony Kennedy, Brian Pendleton and others",
+      "year": 1987,
+      "work": "Hybrid Monte Carlo, Physics Letters B"
+    },
+    "used": [
+      {
+        "where": "Stan",
+        "what": "Its default sampler is a No-U-Turn variant that sets the trajectory length by itself."
+      },
+      {
+        "where": "PyMC",
+        "what": "Uses the No-U-Turn Sampler by default for models with continuous variables."
+      }
+    ]
+  }
+}

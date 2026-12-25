@@ -18,6 +18,32 @@ export interface FilmOptions {
   height: 720 | 1080;
   theme: 'stage' | 'projector';
   format: FilmFormat;
+  /** Give an MP4 a sound track: the notes of each step. */
+  sound: boolean;
+  /** Hold each step for as long as its caption takes to say, for a lecturer who talks over the film. */
+  paced: boolean;
+}
+
+/** A caption and the seconds of the film it is on screen for. */
+export interface Caption {
+  from: number;
+  to: number;
+  text: string;
+}
+
+function stamp(seconds: number): string {
+  const ms = Math.max(0, Math.round(seconds * 1000));
+  const part = (value: number, width = 2) => String(value).padStart(width, '0');
+  return `${part(Math.floor(ms / 3600000))}:${part(Math.floor(ms / 60000) % 60)}:${part(Math.floor(ms / 1000) % 60)}.${part(ms % 1000, 3)}`;
+}
+
+/** The captions as a WebVTT file: subtitles a video player can show, or a script to read from. */
+export function webvtt(lines: Caption[]): string {
+  const cues = lines
+    .filter((line) => line.to > line.from && line.text.trim() !== '')
+    // A line that begins like a time or holds "-->" would be read as part of the format.
+    .map((line, k) => `${k + 1}\n${stamp(line.from)} --> ${stamp(line.to)}\n${line.text.replace(/-->/g, '→').replace(/\s*\n\s*/g, ' ').trim()}`);
+  return `WEBVTT\n\n${cues.join('\n\n')}\n`;
 }
 
 /** Frames a second of video. */
@@ -37,6 +63,8 @@ export interface Sink {
   /** The file is recorded by the clock once the frames are in, which takes as long as the film lasts. */
   readonly recorded?: boolean;
   add(frame: HTMLCanvasElement, index: number): Promise<void>;
+  /** Give the film its sound, once the frames are in. Only a sink that was asked for sound has this. */
+  sound?(track: AudioBuffer): Promise<void>;
   finish(progress?: (done: number, total: number) => void, signal?: AbortSignal): Promise<Blob>;
   cancel(): void;
 }
@@ -49,7 +77,22 @@ export interface Sink {
 const H264 = ['avc1.42e028', 'avc1.42001f', 'avc1.4d0028', 'avc1.640028'];
 
 /** An MP4 made with the browser's H.264 encoder, or null if this browser has none for this size. */
-export async function mp4Sink(width: number, height: number, fps: number): Promise<Sink | null> {
+/** The sound of an MP4: AAC where the browser can encode it, as every player reads it, and Opus otherwise. */
+const AUDIO: { codec: string; muxed: 'aac' | 'opus' }[] = [{ codec: 'mp4a.40.2', muxed: 'aac' }, { codec: 'opus', muxed: 'opus' }];
+const SAMPLE_RATE = 48000;
+
+async function audioConfig(): Promise<{ config: AudioEncoderConfig; muxed: 'aac' | 'opus' } | null> {
+  if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+  for (const { codec, muxed } of AUDIO) {
+    const config: AudioEncoderConfig = { codec, sampleRate: SAMPLE_RATE, numberOfChannels: 2, bitrate: 128000 };
+    try {
+      if ((await AudioEncoder.isConfigSupported(config)).supported) return { config, muxed };
+    } catch { /* try the next */ }
+  }
+  return null;
+}
+
+export async function mp4Sink(width: number, height: number, fps: number, sound = false): Promise<Sink | null> {
   if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
   const bitrate = height > 720 ? 8_000_000 : 4_500_000;
   let config: VideoEncoderConfig | null = null;
@@ -64,8 +107,14 @@ export async function mp4Sink(width: number, height: number, fps: number): Promi
   }
   if (!config) return null;
 
+  const audio = sound ? await audioConfig() : null;
   const target = new ArrayBufferTarget();
-  const muxer = new Muxer({ target, video: { codec: 'avc', width, height, frameRate: fps }, fastStart: 'in-memory' });
+  const muxer = new Muxer({
+    target,
+    video: { codec: 'avc', width, height, frameRate: fps },
+    ...(audio ? { audio: { codec: audio.muxed, numberOfChannels: 2, sampleRate: SAMPLE_RATE } } : {}),
+    fastStart: 'in-memory',
+  });
   let failed: Error | null = null;
   const encoder = new VideoEncoder({
     output: (chunk, meta) => {
@@ -92,6 +141,39 @@ export async function mp4Sink(width: number, height: number, fps: number): Promi
       // Drawing is faster than encoding on some computers: wait rather than queue the whole film in memory.
       while (encoder.encodeQueueSize > 4) await new Promise((resolve) => setTimeout(resolve, 4));
     },
+    ...(audio ? {
+      async sound(track: AudioBuffer) {
+        const voice = new AudioEncoder({
+          output: (chunk, meta) => {
+            try {
+              muxer.addAudioChunk(chunk, meta);
+            } catch (error) {
+              failed ??= error as Error;
+            }
+          },
+          error: (error) => { failed = error; },
+        });
+        voice.configure(audio.config);
+        const left = track.getChannelData(0);
+        const right = track.numberOfChannels > 1 ? track.getChannelData(1) : left;
+        // A second at a time: one piece holding a whole film would be hundreds of megabytes.
+        for (let start = 0; start < track.length; start += SAMPLE_RATE) {
+          const frames = Math.min(SAMPLE_RATE, track.length - start);
+          const data = new Float32Array(frames * 2);
+          data.set(left.subarray(start, start + frames), 0);
+          data.set(right.subarray(start, start + frames), frames);
+          const piece = new AudioData({
+            format: 'f32-planar', sampleRate: SAMPLE_RATE, numberOfFrames: frames, numberOfChannels: 2,
+            timestamp: Math.round((start * 1e6) / SAMPLE_RATE), data,
+          });
+          voice.encode(piece);
+          piece.close();
+        }
+        await voice.flush();
+        voice.close();
+        if (failed) throw failed;
+      },
+    } : {}),
     async finish() {
       await encoder.flush();
       if (failed) throw failed;
@@ -211,13 +293,13 @@ export function recorderSink(width: number, height: number, fps: number): Sink |
 }
 
 /** The sink for a format at a size, and the size it wants its frames at. */
-export async function sinkFor(format: FilmFormat, height: number): Promise<{ sink: Sink; width: number; height: number; fps: number } | null> {
+export async function sinkFor(format: FilmFormat, height: number, sound = false): Promise<{ sink: Sink; width: number; height: number; fps: number } | null> {
   if (format === 'gif') {
     const size = { width: GIF_WIDTH, height: Math.round((GIF_WIDTH * 9) / 16) };
     return { sink: gifSink(size.width, size.height, GIF_FPS), ...size, fps: GIF_FPS };
   }
   const width = Math.round((height * 16) / 9);
-  const sink = (await mp4Sink(width, height, FPS)) ?? recorderSink(width, height, FPS);
+  const sink = (await mp4Sink(width, height, FPS, sound)) ?? recorderSink(width, height, FPS);
   return sink ? { sink, width, height, fps: FPS } : null;
 }
 
@@ -232,12 +314,12 @@ export interface FilmHost {
   /** A name for the file, without its extension. */
   name: string;
   theme: 'stage' | 'projector';
-  /** How long steps `from`..`to` take at 1x speed, in seconds. */
-  seconds(from: number, to: number): number;
+  /** How long a film of steps `from`..`to` lasts at a speed, in seconds; `paced` leaves room to say each caption. */
+  seconds(from: number, to: number, speed: number, paced: boolean): number;
   /** Draw the film and give it to the sink. Resolves to the file, or null if `signal` stopped it. */
   record(
     options: FilmOptions,
-    made: { sink: Sink; width: number; height: number; fps: number },
+    made: { sink: Sink; width: number; height: number; fps: number; captions?: (lines: Caption[]) => void },
     progress: (done: number, total: number, frame: HTMLCanvasElement) => void,
     signal: AbortSignal,
     recording: (done: number, total: number) => void,
@@ -270,11 +352,16 @@ export function openFilmDialog(host: FilmHost): void {
         <label>Size <select name="height"><option value="720">1280 × 720</option><option value="1080">1920 × 1080</option></select></label>
         <label>Colours <select name="theme"><option value="stage">Stage (dark)</option><option value="projector">Projector (light)</option></select></label>
       </div>
+      <div class="ap-film-extras">
+        <label><input type="checkbox" name="sound"> Sound: each step as a note</label>
+        <label><input type="checkbox" name="paced"> Leave time to say each caption aloud</label>
+      </div>
       <p class="ap-film-estimate" role="status"></p>
       <canvas class="ap-film-preview" width="640" height="360" hidden></canvas>
       <progress class="ap-film-progress" max="1" value="0" hidden></progress>
       <div class="ap-film-buttons">
         <button type="button" class="ap-film-make">Make the video</button>
+        <button type="button" class="ap-film-captions" hidden title="The captions with their times, as a WebVTT file: subtitles for the video, or a script to read from">Save the captions too</button>
         <button type="button" class="ap-film-close">Close</button>
       </div>
     </form>`;
@@ -287,6 +374,11 @@ export function openFilmDialog(host: FilmHost): void {
   const format = field<HTMLSelectElement>('format');
   const height = field<HTMLSelectElement>('height');
   const theme = field<HTMLSelectElement>('theme');
+  const sound = field<HTMLInputElement>('sound');
+  const paced = field<HTMLInputElement>('paced');
+  const captionsButton = dialog.querySelector<HTMLButtonElement>('.ap-film-captions')!;
+  /** The captions of the film last made, and the name of its file. */
+  let script: { lines: Caption[]; name: string } | null = null;
   const estimate = dialog.querySelector<HTMLElement>('.ap-film-estimate')!;
   const preview = dialog.querySelector<HTMLCanvasElement>('.ap-film-preview')!;
   const progress = dialog.querySelector<HTMLProgressElement>('.ap-film-progress')!;
@@ -311,14 +403,17 @@ export function openFilmDialog(host: FilmHost): void {
       height: height.value === '1080' ? 1080 : 720,
       theme: theme.value === 'projector' ? 'projector' : 'stage',
       format: format.value === 'gif' ? 'gif' : 'mp4',
+      sound: sound.checked && format.value !== 'gif',
+      paced: paced.checked,
     };
   };
 
   /** Say how long the film will be, and whether it can be made. */
   const size = (): boolean => {
     const options = chosen();
-    const seconds = host.seconds(options.from, options.to) / options.speed + 1.7;
+    const seconds = host.seconds(options.from, options.to, options.speed, options.paced) + 1.7;
     height.disabled = options.format === 'gif';
+    sound.disabled = options.format === 'gif';
     let problem = '';
     if (options.format === 'gif' && seconds > GIF_LONGEST) {
       problem = ` A GIF can be at most ${GIF_LONGEST} seconds: choose fewer steps or a higher speed, or save an MP4.`;
@@ -330,12 +425,12 @@ export function openFilmDialog(host: FilmHost): void {
     make.disabled = problem !== '';
     return problem === '';
   };
-  for (const control of [from, to, speed, format, height, theme]) control.addEventListener('input', size);
+  for (const control of [from, to, speed, format, height, theme, sound, paced]) control.addEventListener('input', size);
   size();
 
   const busy = (on: boolean) => {
-    for (const control of [from, to, speed, format, height, theme]) control.disabled = on;
-    if (!on) height.disabled = format.value === 'gif';
+    for (const control of [from, to, speed, format, height, theme, sound, paced]) control.disabled = on;
+    if (!on) height.disabled = sound.disabled = format.value === 'gif';
     make.hidden = on;
     close.textContent = on ? 'Stop' : 'Close';
     progress.hidden = !on;
@@ -345,12 +440,16 @@ export function openFilmDialog(host: FilmHost): void {
   make.addEventListener('click', async () => {
     if (!size()) return;
     const options = chosen();
-    const made = await sinkFor(options.format, options.height);
+    const made = await sinkFor(options.format, options.height, options.sound);
     if (!made) {
       estimate.textContent = 'This browser can neither encode nor record video. A GIF may still work.';
       estimate.classList.add('ap-failed');
       return;
     }
+    script = null;
+    captionsButton.hidden = true;
+    let lines: Caption[] = [];
+    const film = { ...made, captions: (found: Caption[]) => { lines = found; } };
     working = new AbortController();
     busy(true);
     preview.hidden = false;
@@ -360,7 +459,7 @@ export function openFilmDialog(host: FilmHost): void {
     estimate.classList.remove('ap-failed');
     estimate.textContent = 'Drawing the frames…';
     try {
-      const blob = await host.record(options, made, (done, total, frame) => {
+      const blob = await host.record(options, film, (done, total, frame) => {
         progress.value = done / Math.max(1, total);
         if (done % 3 === 0) paint.drawImage(frame, 0, 0, preview.width, preview.height);
         if (done % 15 === 0) {
@@ -380,8 +479,15 @@ export function openFilmDialog(host: FilmHost): void {
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(link.href), 60000);
         const megabytes = blob.size / 1e6;
-        estimate.textContent = `Saved ${link.download} (${megabytes < 10 ? megabytes.toFixed(1) : Math.round(megabytes)} MB).`;
+        // A film that was asked for sound and has none should say so, not leave the lecturer to find out in class.
+        const silent = options.sound && !made.sink.sound ? ' This browser cannot put sound in a video, so the film is silent.' : '';
+        estimate.textContent = `Saved ${link.download} (${megabytes < 10 ? megabytes.toFixed(1) : Math.round(megabytes)} MB).${silent}`;
         dialog.dataset.saved = String(blob.size);
+        dialog.dataset.sound = String(options.sound && !!made.sink.sound);
+        if (lines.length) {
+          script = { lines, name: link.download.replace(/\.[a-z0-9]+$/, '.vtt') };
+          captionsButton.hidden = false;
+        }
       } else {
         estimate.textContent = 'Stopped. Nothing was saved.';
       }
@@ -391,6 +497,18 @@ export function openFilmDialog(host: FilmHost): void {
     }
     working = null;
     busy(false);
+  });
+
+  captionsButton.addEventListener('click', () => {
+    if (!script) return;
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([webvtt(script.lines)], { type: 'text/vtt' }));
+    link.download = script.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    dialog.dataset.captions = String(script.lines.length);
   });
 
   close.addEventListener('click', () => {

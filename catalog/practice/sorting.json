@@ -1,0 +1,387 @@
+{
+  "sorting/bubble-sort": {
+    "origin": {
+      "who": "Edward Friend",
+      "year": 1956,
+      "work": "Sorting on Electronic Computer Systems, Journal of the ACM",
+      "note": "He called it sorting by exchange; Kenneth Iverson used the name bubble sort in 1962."
+    }
+  },
+  "sorting/selection-sort": {},
+  "sorting/insertion-sort": {
+    "used": [
+      {
+        "where": "GNU libstdc++",
+        "what": "std::sort leaves short ranges unsorted and finishes the whole array with one insertion sort."
+      },
+      {
+        "where": "Java",
+        "what": "Arrays.sort on primitives switches to insertion sort for short ranges."
+      },
+      {
+        "where": "Go",
+        "what": "sort.Sort and slices.Sort use insertion sort for ranges of up to 12 values."
+      }
+    ]
+  },
+  "sorting/merge-sort": {
+    "origin": {
+      "who": "John von Neumann",
+      "year": 1945,
+      "work": "Manuscript of a sorting program for the EDVAC",
+      "note": "Goldstine and von Neumann published a detailed description in 1948."
+    },
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "list_sort is a stable merge sort for linked lists."
+      },
+      {
+        "where": "GNU C library",
+        "what": "qsort is a merge sort, with heapsort as the fallback when it cannot get memory."
+      },
+      {
+        "where": "GNU libstdc++",
+        "what": "std::stable_sort merges through a buffer, and in place when no buffer can be had."
+      }
+    ]
+  },
+  "sorting/quicksort": {
+    "origin": {
+      "who": "Tony Hoare",
+      "year": 1961,
+      "work": "Algorithm 64: Quicksort, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "C++ standard library",
+        "what": "GNU std::sort begins as quicksort and falls back to heapsort (introsort)."
+      },
+      {
+        "where": "Java",
+        "what": "Arrays.sort on primitives is a dual-pivot quicksort."
+      }
+    ]
+  },
+  "sorting/heapsort": {
+    "origin": {
+      "who": "J. W. J. Williams",
+      "year": 1964,
+      "work": "Algorithm 232: Heapsort, Communications of the ACM",
+      "note": "Robert Floyd published the linear-time way to build the heap in the same year."
+    },
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "The general sort() function is a heapsort: no extra memory and a guaranteed bound."
+      },
+      {
+        "where": "Go",
+        "what": "The standard sort switches to heapsort after too many badly unbalanced partitions."
+      }
+    ]
+  },
+  "sorting/shellsort": {
+    "origin": {
+      "who": "Donald Shell",
+      "year": 1959,
+      "work": "A High-Speed Sorting Procedure, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "uClibc-ng",
+        "what": "The qsort of this C library for embedded Linux is a Shell sort."
+      },
+      {
+        "where": "bzip2",
+        "what": "Its block sorting uses a Shell sort for small groups of suffixes."
+      }
+    ]
+  },
+  "sorting/counting-sort": {
+    "origin": {
+      "who": "Harold Seward",
+      "year": 1954,
+      "work": "Information Sorting in the Application of Electronic Digital Computers to Business Operations, master's thesis, MIT"
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "Arrays.sort counts values for byte arrays of more than 64 elements."
+      }
+    ]
+  },
+  "sorting/radix-sort": {
+    "origin": {
+      "who": "Harold Seward",
+      "year": 1954,
+      "work": "Information Sorting in the Application of Electronic Digital Computers to Business Operations, master's thesis, MIT",
+      "note": "Punched-card sorting machines had worked digit by digit for decades before."
+    },
+    "used": [
+      {
+        "where": "NumPy",
+        "what": "A stable sort of integers of 16 bits or fewer is a radix sort."
+      },
+      {
+        "where": "NVIDIA Thrust",
+        "what": "thrust::sort on the GPU uses radix sort for built-in number types in their usual order."
+      }
+    ]
+  },
+  "sorting/bucket-sort": {
+    "origin": {
+      "who": "E. J. Isaac and R. C. Singleton",
+      "year": 1956,
+      "work": "Sorting by Address Calculation, Journal of the ACM"
+    },
+    "used": [
+      {
+        "where": "Apache Spark",
+        "what": "sortByKey samples the keys, sends each key range to its own partition and sorts the partitions."
+      },
+      {
+        "where": "Hadoop TeraSort",
+        "what": "Sampled keys cut the data into ranges, one for each reduce task."
+      }
+    ]
+  },
+  "sorting/three-way-quicksort": {
+    "origin": {
+      "who": "Edsger Dijkstra",
+      "year": 1976,
+      "work": "A Discipline of Programming",
+      "note": "He posed the partition as the Dutch national flag problem; Bentley and McIlroy built it into qsort in 1993."
+    },
+    "used": [
+      {
+        "where": "FreeBSD",
+        "what": "The qsort of its C library follows Bentley and McIlroy and gathers values equal to the pivot."
+      },
+      {
+        "where": "Java",
+        "what": "Arrays.sort on primitives uses a one-pivot, three-way partition when some sampled values are equal."
+      }
+    ]
+  },
+  "sorting/timsort": {
+    "origin": {
+      "who": "Tim Peters",
+      "year": 2002,
+      "work": "The list.sort implementation of CPython 2.3"
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "Arrays.sort on objects and Collections.sort use a port of the Python sort."
+      },
+      {
+        "where": "V8",
+        "what": "Array.prototype.sort is a port of the CPython list sort."
+      },
+      {
+        "where": "Swift",
+        "what": "The standard library sort is a modified Timsort."
+      }
+    ]
+  },
+  "sorting/introsort": {
+    "origin": {
+      "who": "David Musser",
+      "year": 1997,
+      "work": "Introspective Sorting and Selection Algorithms, Software: Practice and Experience"
+    },
+    "used": [
+      {
+        "where": "GNU libstdc++",
+        "what": "std::sort limits the depth of its quicksort and falls back to heapsort."
+      },
+      {
+        "where": ".NET",
+        "what": "Array.Sort uses quicksort, heapsort and insertion sort in this combination."
+      },
+      {
+        "where": "NumPy",
+        "what": "np.sort with the default kind is an introsort for types without a faster vector version."
+      }
+    ]
+  },
+  "sorting/external-merge-sort": {
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "A sort larger than work memory writes sorted runs to temporary files and merges them."
+      },
+      {
+        "where": "GNU coreutils",
+        "what": "sort writes sorted chunks to temporary files and merges up to 16 at once by default."
+      },
+      {
+        "where": "Hadoop MapReduce",
+        "what": "Map tasks spill sorted runs to disk, and reduce tasks merge the runs they fetch."
+      }
+    ]
+  },
+  "sorting/bitonic-sort": {
+    "origin": {
+      "who": "Ken Batcher",
+      "year": 1968,
+      "work": "Sorting Networks and Their Applications, AFIPS Spring Joint Computer Conference"
+    },
+    "used": [
+      {
+        "where": "NumPy",
+        "what": "On processors with AVX-512 or AVX2 it can use x86-simd-sort, which ends in bitonic networks."
+      },
+      {
+        "where": "NVIDIA CUDA samples",
+        "what": "The sortingNetworks sample sorts on the GPU with a bitonic network."
+      }
+    ]
+  },
+  "sorting/cocktail-shaker-sort": {},
+  "sorting/comb-sort": {
+    "origin": {
+      "who": "Włodzimierz Dobosiewicz",
+      "year": 1980,
+      "work": "An Efficient Variation of Bubble Sort, Information Processing Letters",
+      "note": "Stephen Lacey and Richard Box rediscovered it and named it in Byte magazine in 1991."
+    }
+  },
+  "sorting/gnome-sort": {
+    "origin": {
+      "who": "Hamid Sarbazi-Azad",
+      "year": 2000,
+      "work": "Stupid Sort: A New Sorting Algorithm, newsletter of the Computing Science Department, University of Glasgow",
+      "note": "Dick Grune later described it under the name gnome sort."
+    }
+  },
+  "sorting/odd-even-sort": {
+    "origin": {
+      "who": "A. Nico Habermann",
+      "year": 1972,
+      "work": "Parallel Neighbor-Sort (or the Glory of the Induction Principle), technical report, Carnegie Mellon University"
+    }
+  },
+  "sorting/cycle-sort": {
+    "origin": {
+      "who": "B. K. Haddon",
+      "year": 1990,
+      "work": "Cycle-Sort: A Linear Sorting Method, The Computer Journal"
+    }
+  },
+  "sorting/pancake-sort": {
+    "origin": {
+      "who": "Jacob Goodman",
+      "year": 1975,
+      "work": "A problem in the American Mathematical Monthly",
+      "note": "He posed it under the pen name Harry Dweighter."
+    }
+  },
+  "sorting/tree-sort": {},
+  "sorting/patience-sort": {
+    "origin": {
+      "who": "C. L. Mallows",
+      "year": 1962,
+      "work": "Problem 62-2, Patience Sorting, SIAM Review",
+      "note": "Mallows credited the method to A. S. C. Ross."
+    },
+    "used": [
+      {
+        "where": "Git",
+        "what": "git diff --patience finds the longest increasing run of matching lines with the same piles."
+      }
+    ]
+  },
+  "sorting/smoothsort": {
+    "origin": {
+      "who": "Edsger Dijkstra",
+      "year": 1981,
+      "work": "Smoothsort, an Alternative for Sorting in Situ, manuscript EWD796a"
+    },
+    "used": [
+      {
+        "where": "musl",
+        "what": "The qsort of this C library is a smoothsort, which needs only constant extra memory."
+      }
+    ]
+  },
+  "sorting/strand-sort": {},
+  "sorting/pigeonhole-sort": {},
+  "sorting/msd-radix-sort": {
+    "used": [
+      {
+        "where": "FreeBSD",
+        "what": "The radixsort function of its C library sorts byte strings from the first byte on."
+      }
+    ]
+  },
+  "sorting/dual-pivot-quicksort": {
+    "origin": {
+      "who": "Vladimir Yaroslavskiy",
+      "year": 2009,
+      "work": "Proposal and implementation posted to the OpenJDK core libraries mailing list",
+      "note": "Jon Bentley and Joshua Bloch helped to refine it for Java 7."
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "Arrays.sort has used it for arrays of primitives since Java 7."
+      }
+    ]
+  },
+  "sorting/stooge-sort": {},
+  "sorting/bogosort": {},
+  "sorting/binary-insertion-sort": {
+    "origin": {
+      "who": "John Mauchly",
+      "year": 1946,
+      "work": "Sorting and Collating, Moore School Lectures"
+    },
+    "used": [
+      {
+        "where": "CPython",
+        "what": "list.sort extends short runs to a minimum length by binary insertion."
+      },
+      {
+        "where": "Java",
+        "what": "The sort for objects prepares its short runs by binary insertion."
+      }
+    ]
+  },
+  "sorting/bead-sort": {
+    "origin": {
+      "who": "Joshua Arulanandham, Cristian Calude and Michael Dinneen",
+      "year": 2002,
+      "work": "Bead-Sort: A Natural Sorting Algorithm, Bulletin of the EATCS"
+    }
+  },
+  "sorting/library-sort": {
+    "origin": {
+      "who": "Michael Bender, Martín Farach-Colton and Miguel Mosteiro",
+      "year": 2006,
+      "work": "Insertion Sort is O(n log n), Theory of Computing Systems",
+      "note": "An earlier version was presented at the FUN with Algorithms conference in 2004."
+    }
+  },
+  "sorting/flashsort": {
+    "origin": {
+      "who": "Karl-Dietrich Neubert",
+      "year": 1998,
+      "work": "The Flashsort1 Algorithm, Dr. Dobb's Journal"
+    }
+  },
+  "sorting/batcher-odd-even-mergesort": {
+    "origin": {
+      "who": "Ken Batcher",
+      "year": 1968,
+      "work": "Sorting Networks and Their Applications, AFIPS Spring Joint Computer Conference"
+    },
+    "used": [
+      {
+        "where": "NVIDIA CUDA samples",
+        "what": "The sortingNetworks sample includes an odd-even merge sort for the GPU."
+      }
+    ]
+  }
+}

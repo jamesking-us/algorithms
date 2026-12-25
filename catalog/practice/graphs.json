@@ -1,0 +1,895 @@
+{
+  "graphs/graph-representations": {
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "A graph is a dictionary of dictionaries: node, then neighbour, then edge data."
+      },
+      {
+        "where": "SciPy",
+        "what": "The csgraph routines take a graph as a sparse adjacency matrix in compressed row form."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "Offers both forms as separate classes, adjacency_list and adjacency_matrix."
+      }
+    ]
+  },
+  "graphs/breadth-first-search": {
+    "origin": {
+      "who": "Edward F. Moore",
+      "year": 1959,
+      "work": "The Shortest Path Through a Maze, International Symposium on the Theory of Switching",
+      "note": "C. Y. Lee published it in 1961 as a way to route wires on circuit boards."
+    },
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "The lock checker lockdep searches its graph of lock dependencies breadth-first for a cycle."
+      },
+      {
+        "where": "Graph500",
+        "what": "This supercomputer benchmark times breadth-first searches of a large generated graph."
+      }
+    ]
+  },
+  "graphs/depth-first-search": {
+    "origin": {
+      "who": "Robert Tarjan",
+      "year": 1972,
+      "work": "Depth-First Search and Linear Graph Algorithms, SIAM Journal on Computing",
+      "note": "The walk itself is older: Trémaux described it for mazes in the nineteenth century."
+    },
+    "used": [
+      {
+        "where": "GNU find",
+        "what": "Walks a directory tree depth-first; with -depth it handles the contents of a directory before the directory."
+      },
+      {
+        "where": "LLVM",
+        "what": "Building the dominator tree of a function starts by numbering its blocks in depth-first order."
+      }
+    ]
+  },
+  "graphs/dijkstra": {
+    "origin": {
+      "who": "Edsger W. Dijkstra",
+      "year": 1959,
+      "work": "A Note on Two Problems in Connexion with Graphs, Numerische Mathematik"
+    },
+    "used": [
+      {
+        "where": "IS-IS routing protocol",
+        "what": "Each router runs it over its map of the network to fill its forwarding table."
+      },
+      {
+        "where": "pgRouting",
+        "what": "pgr_dijkstra finds cheapest routes over road tables in a PostgreSQL database."
+      },
+      {
+        "where": "OSRM",
+        "what": "Its MLD mode answers road queries with a multi-level form of the algorithm."
+      }
+    ]
+  },
+  "graphs/a-star": {
+    "origin": {
+      "who": "Peter Hart, Nils Nilsson and Bertram Raphael",
+      "year": 1968,
+      "work": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths, IEEE Transactions on Systems Science and Cybernetics"
+    },
+    "used": [
+      {
+        "where": "Recast and Detour",
+        "what": "Detour finds paths over the polygons of a navigation mesh with A*."
+      },
+      {
+        "where": "Godot",
+        "what": "The engine offers it to game scripts as the classes AStar2D, AStar3D and AStarGrid2D."
+      },
+      {
+        "where": "pgRouting",
+        "what": "pgr_aStar uses the coordinates of road junctions to estimate the remaining distance."
+      }
+    ]
+  },
+  "graphs/topological-sort": {
+    "origin": {
+      "who": "Arthur B. Kahn",
+      "year": 1962,
+      "work": "Topological Sorting of Large Networks, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "GNU coreutils",
+        "what": "The tsort command reads pairs of names and prints an order that respects them all."
+      },
+      {
+        "where": "Python",
+        "what": "graphlib.TopologicalSorter hands out the nodes that are ready, and can do so for parallel workers."
+      }
+    ]
+  },
+  "graphs/connected-components": {
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "connected_components runs a breadth-first search from each node that no earlier search has reached."
+      },
+      {
+        "where": "Apache Spark GraphX",
+        "what": "connectedComponents passes the smallest node id along edges until every piece carries one id."
+      }
+    ]
+  },
+  "graphs/bellman-ford": {
+    "origin": {
+      "who": "Richard Bellman; earlier Lester Ford Jr.",
+      "year": 1958,
+      "work": "On a Routing Problem, Quarterly of Applied Mathematics",
+      "note": "Ford had described the idea in a 1956 RAND report on network flow."
+    },
+    "used": [
+      {
+        "where": "RIP",
+        "what": "Routers exchange distance tables and relax them against each other, a distributed form of the algorithm."
+      },
+      {
+        "where": "Babel routing protocol",
+        "what": "A distance-vector protocol with a distributed Bellman-Ford at its core and extra rules against loops."
+      }
+    ]
+  },
+  "graphs/floyd-warshall": {
+    "origin": {
+      "who": "Robert W. Floyd; Stephen Warshall",
+      "year": 1962,
+      "work": "Algorithm 97: Shortest Path, Communications of the ACM",
+      "note": "Warshall published the reachability version the same year; Bernard Roy had the method in 1959."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.sparse.csgraph.floyd_warshall computes all pairs of distances for a dense graph."
+      },
+      {
+        "where": "pgRouting",
+        "what": "pgr_floydWarshall returns the cost between every pair of nodes in a road table."
+      }
+    ]
+  },
+  "graphs/prim": {
+    "origin": {
+      "who": "Robert C. Prim",
+      "year": 1957,
+      "work": "Shortest Connection Networks and Some Generalizations, Bell System Technical Journal",
+      "note": "Vojtěch Jarník had it in 1930, and Dijkstra found it again in 1959."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "HDBSCAN can build the spanning tree of its reachability graph with this algorithm."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "prim_minimum_spanning_tree is the library version, run with a heap as in Dijkstra."
+      }
+    ]
+  },
+  "graphs/kruskal": {
+    "origin": {
+      "who": "Joseph Kruskal",
+      "year": 1956,
+      "work": "On the Shortest Spanning Subtree of a Graph and the Traveling Salesman Problem, Proceedings of the American Mathematical Society"
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.sparse.csgraph.minimum_spanning_tree is an implementation of this algorithm."
+      },
+      {
+        "where": "NetworkX",
+        "what": "minimum_spanning_tree uses it unless another algorithm is asked for."
+      },
+      {
+        "where": "scikit-image",
+        "what": "felzenszwalb segments a picture by taking pixel edges from lightest to heaviest and merging regions."
+      }
+    ]
+  },
+  "graphs/cycle-detection": {
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "When a lock wait lasts too long, it searches the graph of who waits for whom and aborts one transaction."
+      },
+      {
+        "where": "GNU Make",
+        "what": "Reports a circular dependency and drops the one that closes the loop."
+      },
+      {
+        "where": "Go",
+        "what": "The go command refuses to build packages that import each other in a circle and prints the import cycle."
+      }
+    ]
+  },
+  "graphs/strongly-connected-components": {
+    "origin": {
+      "who": "S. Rao Kosaraju; Micha Sharir",
+      "year": 1981,
+      "work": "A Strong-Connectivity Algorithm and Its Applications in Data Flow Analysis, Computers and Mathematics with Applications",
+      "note": "The paper is Sharir's; Kosaraju had the method in unpublished notes of 1978. Tarjan's one-pass algorithm is from 1972."
+    },
+    "used": [
+      {
+        "where": "LLVM",
+        "what": "Groups functions that call each other into components and optimises the call graph from the bottom up."
+      },
+      {
+        "where": "Haskell containers library",
+        "what": "stronglyConnComp in Data.Graph makes two depth-first passes, one of them over the reversed graph."
+      }
+    ]
+  },
+  "graphs/bipartite-check": {
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "bipartite.color returns a side for every node, or raises an error if the graph has an odd cycle."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "is_bipartite tests a graph, and find_odd_cycle returns the cycle that proves a failure."
+      }
+    ]
+  },
+  "graphs/greedy-best-first-search": {
+    "origin": {
+      "who": "James Doran and Donald Michie",
+      "year": 1966,
+      "work": "Experiments with the Graph Traverser Program, Proceedings of the Royal Society A"
+    },
+    "used": [
+      {
+        "where": "LAMA planner",
+        "what": "Finds a first plan with greedy best-first search, then improves it with weighted A*."
+      }
+    ]
+  },
+  "graphs/bidirectional-search": {
+    "origin": {
+      "who": "T. A. J. Nicholson",
+      "year": 1966,
+      "work": "Finding the Shortest Route Between Two Points in a Network, The Computer Journal",
+      "note": "Ira Pohl studied two-ended search with estimates a few years later."
+    },
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "shortest_path between two given nodes of an unweighted graph searches from both ends."
+      },
+      {
+        "where": "pgRouting",
+        "what": "pgr_bdDijkstra runs one search from the start and one from the destination."
+      },
+      {
+        "where": "OSRM",
+        "what": "In its contraction hierarchies mode, a query is a pair of searches that climb from both ends and meet."
+      }
+    ]
+  },
+  "graphs/maze-generation": {
+    "used": [
+      {
+        "where": "XScreenSaver",
+        "what": "Its maze saver picks among several generators, among them backtracking and versions of Prim's and Kruskal's methods."
+      }
+    ]
+  },
+  "graphs/bridges-and-articulation-points": {
+    "origin": {
+      "who": "John Hopcroft and Robert Tarjan",
+      "year": 1973,
+      "work": "Algorithm 447: Efficient Algorithms for Graph Manipulation, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "articulation_points finds all cut nodes in one depth-first search, written without recursion."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "biconnected_components labels the edges of each block and can report the cut nodes too."
+      }
+    ]
+  },
+  "graphs/edmonds-karp-max-flow": {
+    "origin": {
+      "who": "Jack Edmonds and Richard Karp",
+      "year": 1972,
+      "work": "Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems, Journal of the ACM",
+      "note": "It bounds the augmenting path method that Ford and Fulkerson published in the 1950s."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.sparse.csgraph.maximum_flow runs it when called with method='edmonds_karp'."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "edmonds_karp_max_flow is one of several maximum flow routines in the library."
+      }
+    ]
+  },
+  "graphs/dinic-max-flow": {
+    "origin": {
+      "who": "Yefim Dinitz",
+      "year": 1970,
+      "work": "Algorithm for Solution of a Problem of Maximum Flow in a Network with Power Estimation, Soviet Mathematics Doklady"
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.sparse.csgraph.maximum_flow uses this algorithm by default."
+      },
+      {
+        "where": "NetworkX",
+        "what": "Available as dinitz in the flow module, under the original spelling of the name."
+      }
+    ]
+  },
+  "graphs/hopcroft-karp-matching": {
+    "origin": {
+      "who": "John Hopcroft and Richard Karp",
+      "year": 1973,
+      "work": "An n^5/2 Algorithm for Maximum Matchings in Bipartite Graphs, SIAM Journal on Computing",
+      "note": "Alexander Karzanov found the same bound independently in 1973."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "maximum_bipartite_matching pairs rows with columns, for example to give a sparse matrix a zero-free diagonal."
+      },
+      {
+        "where": "NetworkX",
+        "what": "bipartite.maximum_matching is this algorithm under a general name."
+      }
+    ]
+  },
+  "graphs/eulerian-path": {
+    "origin": {
+      "who": "Leonhard Euler",
+      "year": 1736,
+      "work": "Solutio problematis ad geometriam situs pertinentis, Commentarii of the St Petersburg Academy",
+      "note": "The volume is dated 1736 but was printed in 1741. Hierholzer's way of finding the walk was published in 1873."
+    },
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "eulerian_path and eulerian_circuit return the walk edge by edge."
+      },
+      {
+        "where": "EULER assembler",
+        "what": "An early genome assembler that treated joining DNA reads as an Eulerian path problem."
+      }
+    ]
+  },
+  "graphs/johnson-all-pairs": {
+    "origin": {
+      "who": "Donald B. Johnson",
+      "year": 1977,
+      "work": "Efficient Algorithms for Shortest Paths in Sparse Networks, Journal of the ACM"
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.sparse.csgraph.johnson is the choice there for sparse graphs with negative weights."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "johnson_all_pairs_shortest_paths fills a distance matrix for a sparse graph."
+      }
+    ]
+  },
+  "graphs/jump-point-search": {
+    "origin": {
+      "who": "Daniel Harabor and Alban Grastien",
+      "year": 2011,
+      "work": "Online Graph Pruning for Pathfinding on Grid Maps, AAAI Conference on Artificial Intelligence"
+    },
+    "used": [
+      {
+        "where": "0 A.D.",
+        "what": "The long-range pathfinder of this open-source strategy game uses jump point search on its map grid."
+      },
+      {
+        "where": "PathFinding.js",
+        "what": "This JavaScript library offers it as JumpPointFinder next to its A* finder."
+      }
+    ]
+  },
+  "graphs/pagerank": {
+    "origin": {
+      "who": "Sergey Brin and Lawrence Page",
+      "year": 1998,
+      "work": "The Anatomy of a Large-Scale Hypertextual Web Search Engine, International World Wide Web Conference"
+    },
+    "used": [
+      {
+        "where": "Google Search",
+        "what": "Ranked results with it from the start, and still lists it among its core ranking systems."
+      },
+      {
+        "where": "Apache Spark GraphX",
+        "what": "Ships PageRank as a built-in operation, with a fixed number of rounds or a tolerance."
+      },
+      {
+        "where": "Neo4j Graph Data Science",
+        "what": "Offers it as a procedure, including the personalised form that starts from chosen nodes."
+      }
+    ]
+  },
+  "graphs/graph-colouring": {
+    "origin": {
+      "who": "D. J. A. Welsh and M. B. Powell",
+      "year": 1967,
+      "work": "An Upper Bound for the Chromatic Number of a Graph and Its Application to Timetabling Problems, The Computer Journal",
+      "note": "This is the source of the largest-degree-first order."
+    },
+    "used": [
+      {
+        "where": "HotSpot Java VM",
+        "what": "Its C2 compiler assigns registers by colouring an interference graph."
+      },
+      {
+        "where": "GCC",
+        "what": "Its integrated register allocator colours a graph of values that are live at the same time."
+      },
+      {
+        "where": "NetworkX",
+        "what": "greedy_color takes the node order as a named strategy, such as largest_first or DSATUR."
+      }
+    ]
+  },
+  "graphs/iterative-deepening-dfs": {
+    "origin": {
+      "who": "Richard Korf",
+      "year": 1985,
+      "work": "Depth-First Iterative-Deepening: An Optimal Admissible Tree Search, Artificial Intelligence",
+      "note": "Chess programs were already searching this way in the 1970s."
+    },
+    "used": [
+      {
+        "where": "Stockfish",
+        "what": "The chess engine searches to depth 1, then 2 and so on, until its time runs out or a depth limit is reached."
+      }
+    ]
+  },
+  "graphs/ida-star": {
+    "origin": {
+      "who": "Richard Korf",
+      "year": 1985,
+      "work": "Depth-First Iterative-Deepening: An Optimal Admissible Tree Search, Artificial Intelligence"
+    },
+    "used": [
+      {
+        "where": "Cube Explorer",
+        "what": "Herbert Kociemba's Rubik's Cube program searches with IDA* and precomputed tables of lower bounds."
+      }
+    ]
+  },
+  "graphs/boruvka": {
+    "origin": {
+      "who": "Otakar Borůvka",
+      "year": 1926,
+      "work": "O jistém problému minimálním (On a Certain Minimal Problem), Moravian Society of Natural Sciences"
+    },
+    "used": [
+      {
+        "where": "hdbscan Python library",
+        "what": "Its boruvka_kdtree and boruvka_balltree options build the spanning tree of the data points in rounds."
+      },
+      {
+        "where": "NetworkX",
+        "what": "minimum_spanning_tree runs it when called with algorithm='boruvka'."
+      }
+    ]
+  },
+  "graphs/spfa": {
+    "origin": {
+      "who": "Edward F. Moore",
+      "year": 1959,
+      "work": "The Shortest Path Through a Maze, International Symposium on the Theory of Switching",
+      "note": "Fanding Duan published it again in 1994 under the name Shortest Path Faster Algorithm."
+    },
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "Its Bellman-Ford functions are this queue-based variant, as the source code says."
+      }
+    ]
+  },
+  "graphs/two-sat": {
+    "origin": {
+      "who": "Bengt Aspvall, Michael Plass and Robert Tarjan",
+      "year": 1979,
+      "work": "A Linear-Time Algorithm for Testing the Truth of Certain Quantified Boolean Formulas, Information Processing Letters"
+    },
+    "used": [
+      {
+        "where": "CaDiCaL",
+        "what": "This SAT solver finds components among its two-literal clauses and merges literals that must be equal."
+      }
+    ]
+  },
+  "graphs/stable-matching": {
+    "origin": {
+      "who": "David Gale and Lloyd Shapley",
+      "year": 1962,
+      "work": "College Admissions and the Stability of Marriage, American Mathematical Monthly"
+    },
+    "used": [
+      {
+        "where": "National Resident Matching Program",
+        "what": "Matches medical graduates in the United States to hospital posts, with the applicants proposing."
+      },
+      {
+        "where": "Akamai",
+        "what": "Its content delivery network assigns groups of clients to server clusters with a variant of this algorithm."
+      }
+    ]
+  },
+  "graphs/hungarian-algorithm": {
+    "origin": {
+      "who": "Harold Kuhn",
+      "year": 1955,
+      "work": "The Hungarian Method for the Assignment Problem, Naval Research Logistics Quarterly",
+      "note": "Named for the earlier work of Dénes Kőnig and Jenő Egerváry."
+    },
+    "used": [
+      {
+        "where": "SORT object tracker",
+        "what": "Its paper matches detected boxes to tracked objects by the Hungarian method; the code calls a Jonker-Volgenant solver."
+      },
+      {
+        "where": "DETR object detector",
+        "what": "In training, pairs predicted boxes with true ones at least total cost, using SciPy's linear_sum_assignment."
+      },
+      {
+        "where": "R package clue",
+        "what": "solve_LSAP solves the assignment problem with the Hungarian method."
+      }
+    ]
+  },
+  "graphs/push-relabel-max-flow": {
+    "origin": {
+      "who": "Andrew Goldberg and Robert Tarjan",
+      "year": 1986,
+      "work": "A New Approach to the Maximum Flow Problem, ACM Symposium on Theory of Computing",
+      "note": "The journal version appeared in 1988."
+    },
+    "used": [
+      {
+        "where": "Google OR-Tools",
+        "what": "Its maximum flow solver is a push-relabel implementation."
+      },
+      {
+        "where": "igraph",
+        "what": "Its maximum flow and s-t minimum cut functions run push-relabel."
+      },
+      {
+        "where": "NetworkX",
+        "what": "maximum_flow uses preflow_push unless another method is named."
+      }
+    ]
+  },
+  "graphs/min-cost-max-flow": {
+    "used": [
+      {
+        "where": "Boost Graph Library",
+        "what": "successive_shortest_path_nonnegative_weights augments along cheapest paths and keeps potentials for Dijkstra."
+      },
+      {
+        "where": "LEMON",
+        "what": "CapacityScaling is a capacity-scaling form of successive shortest paths, one of several solvers in the library."
+      }
+    ]
+  },
+  "graphs/stoer-wagner-min-cut": {
+    "origin": {
+      "who": "Mechthild Stoer and Frank Wagner",
+      "year": 1994,
+      "work": "A Simple Min Cut Algorithm, European Symposium on Algorithms",
+      "note": "The journal version appeared in the Journal of the ACM in 1997."
+    },
+    "used": [
+      {
+        "where": "igraph",
+        "what": "Its global minimum cut of an undirected graph is computed with this algorithm."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "stoer_wagner_min_cut returns the weight and, if asked, the side of each node."
+      }
+    ]
+  },
+  "graphs/chu-liu-edmonds": {
+    "origin": {
+      "who": "Yoeng-Jin Chu and Tseng-Hong Liu; Jack Edmonds",
+      "year": 1965,
+      "work": "On the Shortest Arborescence of a Directed Graph, Scientia Sinica",
+      "note": "Edmonds published it independently in 1967."
+    },
+    "used": [
+      {
+        "where": "Stanza",
+        "what": "This language toolkit turns the scores of its dependency parser into a tree with the algorithm."
+      },
+      {
+        "where": "MSTParser",
+        "what": "An early graph-based dependency parser that finds the best tree for a sentence this way."
+      }
+    ]
+  },
+  "graphs/hamiltonian-path": {
+    "origin": {
+      "who": "William Rowan Hamilton",
+      "year": 1857,
+      "work": "The Icosian Game, shown at the British Association meeting in Dublin",
+      "note": "The game asks for round trips on a dodecahedron. Thomas Kirkman studied the question at about the same time."
+    }
+  },
+  "graphs/nearest-neighbour-tsp": {
+    "used": [
+      {
+        "where": "Google OR-Tools",
+        "what": "PATH_CHEAPEST_ARC builds a first route by going to the cheapest next stop; local search then improves it."
+      },
+      {
+        "where": "R package TSP",
+        "what": "solve_TSP offers the methods 'nn' and 'repetitive_nn', the second trying every start city."
+      }
+    ]
+  },
+  "graphs/d-star-lite": {
+    "origin": {
+      "who": "Sven Koenig and Maxim Likhachev",
+      "year": 2002,
+      "work": "D* Lite, AAAI Conference on Artificial Intelligence",
+      "note": "The original D* is Anthony Stentz's, from 1994."
+    }
+  },
+  "graphs/theta-star": {
+    "origin": {
+      "who": "Alex Nash, Kenny Daniel, Sven Koenig and others",
+      "year": 2007,
+      "work": "Theta*: Any-Angle Path Planning on Grids, AAAI Conference on Artificial Intelligence"
+    },
+    "used": [
+      {
+        "where": "ROS 2 Nav2",
+        "what": "Its Theta Star Planner plugin plans any-angle routes for mobile robots with the lazy variant."
+      }
+    ]
+  },
+  "graphs/yen-k-shortest-paths": {
+    "origin": {
+      "who": "Jin Y. Yen",
+      "year": 1971,
+      "work": "Finding the K Shortest Loopless Paths in a Network, Management Science"
+    },
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "shortest_simple_paths yields loopless paths from shortest to longest with this method."
+      },
+      {
+        "where": "pgRouting",
+        "what": "pgr_KSP returns the k cheapest routes between two junctions with Yen's algorithm."
+      },
+      {
+        "where": "Neo4j Graph Data Science",
+        "what": "Offers Yen's algorithm as a procedure for finding several routes between two nodes."
+      }
+    ]
+  },
+  "graphs/betweenness-centrality": {
+    "origin": {
+      "who": "Ulrik Brandes",
+      "year": 2001,
+      "work": "A Faster Algorithm for Betweenness Centrality, Journal of Mathematical Sociology",
+      "note": "Linton Freeman defined the measure itself in 1977."
+    },
+    "used": [
+      {
+        "where": "Gephi",
+        "what": "This network drawing program computes betweenness with Brandes' algorithm in its statistics panel."
+      },
+      {
+        "where": "Neo4j Graph Data Science",
+        "what": "Uses Brandes' algorithm, with sampling of source nodes for large graphs."
+      }
+    ]
+  },
+  "graphs/label-propagation": {
+    "origin": {
+      "who": "Usha Raghavan, Réka Albert and Soundar Kumara",
+      "year": 2007,
+      "work": "Near Linear Time Algorithm to Detect Community Structures in Large-Scale Networks, Physical Review E"
+    },
+    "used": [
+      {
+        "where": "Neo4j Graph Data Science",
+        "what": "Offers it as a community detection procedure, with optional starting labels and edge weights."
+      },
+      {
+        "where": "igraph",
+        "what": "Its label propagation function can use edge weights and keep chosen labels fixed."
+      }
+    ]
+  },
+  "graphs/dag-shortest-paths": {
+    "used": [
+      {
+        "where": "TeX",
+        "what": "Chooses the line breaks of a paragraph as a cheapest path through the feasible break points."
+      },
+      {
+        "where": "jieba",
+        "what": "Splits Chinese text by building a graph of possible words and taking its most probable path."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "dag_shortest_paths relaxes the edges in topological order and accepts negative weights."
+      }
+    ]
+  },
+  "graphs/critical-path-method": {
+    "origin": {
+      "who": "James E. Kelley and Morgan R. Walker",
+      "year": 1959,
+      "work": "Critical-Path Planning and Scheduling, Eastern Joint Computer Conference"
+    },
+    "used": [
+      {
+        "where": "Primavera P6",
+        "what": "Schedules large construction and engineering projects with forward and backward passes over the tasks."
+      },
+      {
+        "where": "Microsoft Project",
+        "what": "Marks a task as critical when its total slack is zero, or below a limit the user sets."
+      },
+      {
+        "where": "Bazel",
+        "what": "Its build profile reports the critical path, the chain of build steps that bounded the total time."
+      }
+    ]
+  },
+  "graphs/tree-diameter": {
+    "used": [
+      {
+        "where": "SageMath",
+        "what": "On general graphs, the '2sweep' option of diameter runs the same two searches to get a lower bound."
+      }
+    ]
+  },
+  "graphs/dials-algorithm": {
+    "origin": {
+      "who": "Robert B. Dial",
+      "year": 1969,
+      "work": "Algorithm 360: Shortest-Path Forest with Topological Ordering, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Valhalla",
+        "what": "This road router keeps its search frontier in cost buckets, with an overflow bucket, instead of a heap."
+      }
+    ]
+  },
+  "graphs/k-core-decomposition": {
+    "origin": {
+      "who": "Stephen B. Seidman",
+      "year": 1983,
+      "work": "Network Structure and Minimum Degree, Social Networks",
+      "note": "The linear-time bucket method is by Batagelj and Zaveršnik, 2003."
+    },
+    "used": [
+      {
+        "where": "igraph",
+        "what": "coreness computes the core number of every node with the bucket method."
+      },
+      {
+        "where": "Neo4j Graph Data Science",
+        "what": "Offers k-core decomposition as a procedure that writes a core value to each node."
+      }
+    ]
+  },
+  "graphs/bron-kerbosch": {
+    "origin": {
+      "who": "Coen Bron and Joep Kerbosch",
+      "year": 1973,
+      "work": "Algorithm 457: Finding All Cliques of an Undirected Graph, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "igraph",
+        "what": "max_cliques uses a modified version that takes the nodes in degeneracy order."
+      },
+      {
+        "where": "JGraphT",
+        "what": "This Java library has it as BronKerboschCliqueFinder, with a pivoting and a degeneracy version."
+      }
+    ]
+  },
+  "graphs/edmonds-blossom": {
+    "origin": {
+      "who": "Jack Edmonds",
+      "year": 1965,
+      "work": "Paths, Trees, and Flowers, Canadian Journal of Mathematics"
+    },
+    "used": [
+      {
+        "where": "PyMatching",
+        "what": "Decodes quantum error-correcting codes by pairing up detected errors with a sparse blossom algorithm."
+      },
+      {
+        "where": "Boost Graph Library",
+        "what": "edmonds_maximum_cardinality_matching finds a largest matching in any undirected graph."
+      }
+    ]
+  },
+  "graphs/girvan-newman": {
+    "origin": {
+      "who": "Michelle Girvan and Mark Newman",
+      "year": 2002,
+      "work": "Community Structure in Social and Biological Networks, Proceedings of the National Academy of Sciences"
+    },
+    "used": [
+      {
+        "where": "igraph",
+        "what": "cluster_edge_betweenness in R removes edges by betweenness and returns the tree of splits."
+      },
+      {
+        "where": "SNAP",
+        "what": "The Stanford network library includes it as CommunityGirvanNewman."
+      }
+    ]
+  },
+  "graphs/approximation-algorithms": {
+    "origin": {
+      "who": "Nicos Christofides",
+      "year": 1976,
+      "work": "Worst-Case Analysis of a New Heuristic for the Travelling Salesman Problem, Carnegie Mellon University report",
+      "note": "This is the source of the tour algorithm only. Anatoly Serdyukov found it independently and published it in 1978."
+    },
+    "used": [
+      {
+        "where": "NetworkX",
+        "what": "Its approximation module includes christofides and a vertex cover of at most twice the least weight."
+      },
+      {
+        "where": "Google OR-Tools",
+        "what": "The routing solver offers a variant of Christofides as a way to build its first solution."
+      }
+    ]
+  },
+  "graphs/karger-min-cut": {
+    "origin": {
+      "who": "David Karger",
+      "year": 1993,
+      "work": "Global Min-cuts in RNC, and Other Ramifications of a Simple Min-Cut Algorithm, ACM-SIAM Symposium on Discrete Algorithms"
+    }
+  },
+  "graphs/flow-field-pathfinding": {
+    "used": [
+      {
+        "where": "Supreme Commander 2",
+        "what": "Moved large groups of units with flow fields computed in tiles."
+      },
+      {
+        "where": "Recast and Detour",
+        "what": "findStraightPath pulls a path of navigation mesh polygons tight with the funnel method."
+      }
+    ]
+  }
+}

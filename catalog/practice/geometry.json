@@ -1,0 +1,444 @@
+{
+  "geometry/graham-scan": {
+    "origin": {
+      "who": "Ronald Graham",
+      "year": 1972,
+      "work": "An Efficient Algorithm for Determining the Convex Hull of a Finite Planar Set, Information Processing Letters"
+    },
+    "used": [
+      {
+        "where": "JTS Topology Suite",
+        "what": "Its ConvexHull class first drops points that are surely inside, then runs a Graham scan on the rest."
+      }
+    ]
+  },
+  "geometry/segment-intersection-test": {
+    "used": [
+      {
+        "where": "JTS Topology Suite",
+        "what": "RobustLineIntersector compares the two bounding boxes, then the orientation signs, before it computes any crossing point."
+      }
+    ]
+  },
+  "geometry/point-in-polygon": {
+    "origin": {
+      "who": "Moshe Shimrat",
+      "year": 1962,
+      "work": "Algorithm 112: Position of Point Relative to Polygon, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "pointPolygonTest counts the contour edges crossed and calls the point outside when the count is even."
+      },
+      {
+        "where": "JTS Topology Suite",
+        "what": "RayCrossingCounter counts the segments that a horizontal ray to the right of the point crosses."
+      },
+      {
+        "where": "SVG",
+        "what": "The evenodd fill rule is defined by the parity of the crossings of a ray drawn from the point."
+      }
+    ]
+  },
+  "geometry/jarvis-march": {
+    "origin": {
+      "who": "R. A. Jarvis",
+      "year": 1973,
+      "work": "On the Identification of the Convex Hull of a Finite Set of Points in the Plane, Information Processing Letters"
+    },
+    "used": [
+      {
+        "where": "CGAL",
+        "what": "ch_jarvis offers this march as one of several planar hull functions with the same interface."
+      }
+    ]
+  },
+  "geometry/sweep-line-intersections": {
+    "origin": {
+      "who": "Jon Bentley and Thomas Ottmann",
+      "year": 1979,
+      "work": "Algorithms for Reporting and Counting Geometric Intersections, IEEE Transactions on Computers",
+      "note": "Shamos and Hoey used a sweep in 1976 to decide whether any two segments cross at all."
+    },
+    "used": [
+      {
+        "where": "CGAL",
+        "what": "Its Surface Sweep package reports the crossings of segments and curves by sweeping a line over them."
+      }
+    ]
+  },
+  "geometry/voronoi-and-delaunay": {
+    "origin": {
+      "who": "Adrian Bowyer; David Watson",
+      "year": 1981,
+      "work": "Two independent papers in the same volume of The Computer Journal",
+      "note": "The diagrams are named after Voronoi (1908) and the triangulation after Delaunay (1934)."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.spatial.Delaunay and scipy.spatial.Voronoi compute both structures by calling Qhull."
+      },
+      {
+        "where": "Triangle",
+        "what": "Jonathan Shewchuk's mesh generator builds Delaunay triangulations and refines them into quality meshes."
+      },
+      {
+        "where": "d3-delaunay",
+        "what": "Computes the Delaunay triangulation of the points and derives the Voronoi cells from it."
+      }
+    ]
+  },
+  "geometry/quickhull": {
+    "origin": {
+      "who": "William Eddy; Alex Bykat independently (1978)",
+      "year": 1977,
+      "work": "A New Convex Hull Algorithm for Planar Sets, ACM Transactions on Mathematical Software",
+      "note": "Barber, Dobkin and Huhdanpaa described the version for higher dimensions, used in Qhull, in 1996."
+    },
+    "used": [
+      {
+        "where": "Qhull",
+        "what": "Computes hulls in two and more dimensions; SciPy's ConvexHull and MATLAB's convhulln call it."
+      },
+      {
+        "where": "CGAL",
+        "what": "ch_eddy is the planar algorithm as Eddy gave it."
+      },
+      {
+        "where": "NVIDIA PhysX",
+        "what": "Its cooking library offers quickhull for turning a cloud of points into a convex collision shape."
+      }
+    ]
+  },
+  "geometry/monotone-chain": {
+    "origin": {
+      "who": "A. M. Andrew",
+      "year": 1979,
+      "work": "Another Efficient Algorithm for Convex Hulls in Two Dimensions, Information Processing Letters"
+    },
+    "used": [
+      {
+        "where": "D3",
+        "what": "d3.polygonHull computes the hull with Andrew's monotone chain."
+      },
+      {
+        "where": "Boost.Geometry",
+        "what": "The convex_hull function is built on a routine named graham_andrew."
+      },
+      {
+        "where": "CGAL",
+        "what": "ch_graham_andrew sorts by coordinates and then scans for the lower and upper hull."
+      }
+    ]
+  },
+  "geometry/rotating-calipers": {
+    "origin": {
+      "who": "Michael Shamos",
+      "year": 1978,
+      "work": "Computational Geometry, PhD thesis, Yale University",
+      "note": "Godfried Toussaint gave the technique its name in 1983."
+    },
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "minAreaRect finds the smallest rotated rectangle around a set of points by turning calipers round its hull."
+      }
+    ]
+  },
+  "geometry/shoelace-area": {
+    "used": [
+      {
+        "where": "D3",
+        "what": "d3.polygonArea returns a signed area, so the sign tells the order of the vertices."
+      },
+      {
+        "where": "OpenCV",
+        "what": "contourArea computes the area of a contour from its vertices, using Green's formula."
+      }
+    ]
+  },
+  "geometry/ear-clipping": {
+    "origin": {
+      "who": "Gary Meisters",
+      "year": 1975,
+      "work": "Polygons Have Ears, The American Mathematical Monthly",
+      "note": "The paper proves that ears always exist; clipping them one by one follows from the proof."
+    },
+    "used": [
+      {
+        "where": "MapLibre GL JS",
+        "what": "Cuts map polygons into triangles for the graphics card with the earcut library."
+      },
+      {
+        "where": "three.js",
+        "what": "ShapeUtils.triangulateShape turns outlines with holes into triangles with a built-in copy of earcut."
+      }
+    ]
+  },
+  "geometry/minimum-enclosing-circle": {
+    "origin": {
+      "who": "Emo Welzl",
+      "year": 1991,
+      "work": "Smallest Enclosing Disks (Balls and Ellipsoids), New Results and New Trends in Computer Science"
+    },
+    "used": [
+      {
+        "where": "CGAL",
+        "what": "Min_circle_2 is Welzl's incremental algorithm with a rule that moves points found outside to the front."
+      },
+      {
+        "where": "OpenCV",
+        "what": "minEnclosingCircle shuffles the points and rebuilds the circle whenever one falls outside."
+      }
+    ]
+  },
+  "geometry/bresenham-line": {
+    "origin": {
+      "who": "Jack Bresenham",
+      "year": 1965,
+      "work": "Algorithm for Computer Control of a Digital Plotter, IBM Systems Journal"
+    },
+    "used": [
+      {
+        "where": "Pillow",
+        "what": "ImageDraw draws plain lines with a Bresenham loop in its C core."
+      },
+      {
+        "where": "ROS navigation",
+        "what": "The costmap_2d package walks each laser ray through the grid with Bresenham's line to clear free cells."
+      },
+      {
+        "where": "OpenCV",
+        "what": "cv::line without anti-aliasing steps along an 8-connected or 4-connected Bresenham line."
+      }
+    ]
+  },
+  "geometry/midpoint-circle": {
+    "origin": {
+      "who": "Jack Bresenham",
+      "year": 1977,
+      "work": "A Linear Algorithm for Incremental Digital Display of Circular Arcs, Communications of the ACM"
+    }
+  },
+  "geometry/cohen-sutherland-clipping": {
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "cv::clipLine gives each endpoint a four-bit code of the borders it lies beyond and clips from those codes."
+      },
+      {
+        "where": "lineclip and Turf.js",
+        "what": "The lineclip library cuts lines to a bounding box this way; Turf's bboxClip uses its code."
+      }
+    ]
+  },
+  "geometry/sutherland-hodgman-clipping": {
+    "origin": {
+      "who": "Ivan Sutherland and Gary Hodgman",
+      "year": 1974,
+      "work": "Reentrant Polygon Clipping, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Box2D",
+        "what": "Version 2 clips one edge against the sides of the other shape in this way to find the contact points."
+      },
+      {
+        "where": "lineclip and Turf.js",
+        "what": "The lineclip library cuts polygons to a bounding box this way; Turf's bboxClip uses its code."
+      }
+    ]
+  },
+  "geometry/scanline-fill": {
+    "used": [
+      {
+        "where": "Pillow",
+        "what": "ImageDraw.polygon keeps a table of edges and fills between the crossings on each row."
+      },
+      {
+        "where": "OpenCV",
+        "what": "fillPoly collects the polygon edges, sorts them and fills the spans between crossings row by row."
+      }
+    ]
+  },
+  "geometry/de-casteljau": {
+    "origin": {
+      "who": "Paul de Casteljau",
+      "year": 1959,
+      "work": "Internal document at Citroën",
+      "note": "Citroën kept the work private; Pierre Bézier at Renault published the curves that now carry his name."
+    },
+    "used": [
+      {
+        "where": "cairo",
+        "what": "Splits each cubic curve in half by de Casteljau's construction until the pieces are flat enough to draw as lines."
+      },
+      {
+        "where": "FreeType",
+        "what": "Its anti-aliasing rasteriser splits the cubic curves of glyph outlines until they are nearly straight."
+      }
+    ]
+  },
+  "geometry/chans-algorithm": {
+    "origin": {
+      "who": "Timothy Chan",
+      "year": 1996,
+      "work": "Optimal Output-Sensitive Convex Hull Algorithms in Two and Three Dimensions, Discrete & Computational Geometry",
+      "note": "Kirkpatrick and Seidel reached the same bound in the plane in 1986 with a more involved method."
+    }
+  },
+  "geometry/half-plane-intersection": {
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "HalfspaceIntersection solves the problem in any dimension through Qhull, by duality with a convex hull and not by a sweep."
+      }
+    ]
+  },
+  "geometry/wu-line": {
+    "origin": {
+      "who": "Xiaolin Wu",
+      "year": 1991,
+      "work": "An Efficient Antialiasing Technique, Computer Graphics (SIGGRAPH proceedings)"
+    },
+    "used": [
+      {
+        "where": "SDL_gfx",
+        "what": "Its aaline functions draw anti-aliased lines with Wu's method, after an article by Michael Abrash."
+      }
+    ]
+  },
+  "geometry/catmull-rom-spline": {
+    "origin": {
+      "who": "Edwin Catmull and Raphael Rom",
+      "year": 1974,
+      "work": "A Class of Local Interpolating Splines, in Computer Aided Geometric Design"
+    },
+    "used": [
+      {
+        "where": "three.js",
+        "what": "CatmullRomCurve3 makes a smooth 3D path through a list of points."
+      },
+      {
+        "where": "D3",
+        "what": "curveCatmullRom draws a line chart as a smooth curve that passes through every data point."
+      },
+      {
+        "where": "DirectXMath",
+        "what": "XMVectorCatmullRom interpolates between four vectors."
+      }
+    ]
+  },
+  "geometry/z-buffer": {
+    "origin": {
+      "who": "Edwin Catmull; Wolfgang Straßer independently",
+      "year": 1974,
+      "work": "A Subdivision Algorithm for Computer Display of Curved Surfaces, PhD thesis, University of Utah"
+    },
+    "used": [
+      {
+        "where": "OpenGL",
+        "what": "Enabling GL_DEPTH_TEST compares the depth of each fragment with the one stored for its pixel."
+      },
+      {
+        "where": "Vulkan",
+        "what": "A pipeline's depth-stencil state sets how fragments are compared with the depth attachment."
+      }
+    ]
+  },
+  "geometry/ray-tracing-bvh": {
+    "origin": {
+      "who": "Steven Rubin and Turner Whitted",
+      "year": 1980,
+      "work": "A 3-Dimensional Representation for Fast Rendering of Complex Scenes, SIGGRAPH",
+      "note": "James Clark had proposed a hierarchy of bounding volumes for visible-surface work in 1976."
+    },
+    "used": [
+      {
+        "where": "Embree",
+        "what": "Intel's ray tracing library builds and walks bounding-volume hierarchies on the processor."
+      },
+      {
+        "where": "Blender",
+        "what": "The Cycles renderer finds what each ray hits through a bounding-volume hierarchy."
+      }
+    ]
+  },
+  "geometry/space-filling-curves": {
+    "origin": {
+      "who": "Giuseppe Peano; David Hilbert",
+      "year": 1890,
+      "work": "Peano: Sur une courbe, qui remplit toute une aire plane, Mathematische Annalen",
+      "note": "Hilbert's curve followed in 1891; G. M. Morton used the Z-order for geographic files in a 1966 IBM report."
+    },
+    "used": [
+      {
+        "where": "S2 Geometry",
+        "what": "Numbers the cells on each face of a cube around the Earth along a Hilbert curve."
+      },
+      {
+        "where": "Delta Lake",
+        "what": "OPTIMIZE ... ZORDER BY rewrites table files so that rows close in several columns are stored together."
+      },
+      {
+        "where": "PostGIS",
+        "what": "Sorts geometries by a Hilbert key, so that neighbours in space tend to be neighbours in order."
+      }
+    ]
+  },
+  "geometry/edge-detection": {
+    "origin": {
+      "who": "John Canny",
+      "year": 1986,
+      "work": "A Computational Approach to Edge Detection, IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "note": "The line transform comes from a patent by Paul Hough (1962), put in its usual form by Duda and Hart in 1972."
+    },
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "Canny finds the edges; HoughLines and HoughLinesP find straight lines in the result."
+      },
+      {
+        "where": "scikit-image",
+        "what": "feature.canny and transform.hough_line are the same two steps in Python."
+      }
+    ]
+  },
+  "geometry/floyd-steinberg-dithering": {
+    "origin": {
+      "who": "Robert Floyd and Louis Steinberg",
+      "year": 1976,
+      "work": "An Adaptive Algorithm for Spatial Greyscale, Proceedings of the Society for Information Display"
+    },
+    "used": [
+      {
+        "where": "Pillow",
+        "what": "Converting an image to black and white uses this dither unless another choice is given."
+      },
+      {
+        "where": "FFmpeg",
+        "what": "The paletteuse filter, used for making GIFs, offers floyd_steinberg among its dithers."
+      }
+    ]
+  },
+  "geometry/collision-detection": {
+    "origin": {
+      "who": "Elmer Gilbert, Daniel Johnson and Sathiya Keerthi",
+      "year": 1988,
+      "work": "A Fast Procedure for Computing the Distance Between Complex Objects in Three-Dimensional Space, IEEE Journal of Robotics and Automation",
+      "note": "This is the source of GJK; the separating axis test rests on an older theorem about convex sets."
+    },
+    "used": [
+      {
+        "where": "Box2D",
+        "what": "Uses GJK for the distance between shapes, and separating axes on edge normals for polygon contacts."
+      },
+      {
+        "where": "Bullet",
+        "what": "btGjkPairDetector finds the closest points of two convex shapes with GJK."
+      }
+    ]
+  }
+}

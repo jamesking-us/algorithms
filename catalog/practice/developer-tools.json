@@ -1,0 +1,531 @@
+{
+  "developer-tools/git-bisect": {
+    "origin": {
+      "who": "Brian Ness and Viet Ngo",
+      "year": 1997,
+      "work": "Regression Containment Through Source Change Isolation, COMPSAC",
+      "note": "An early published account; git bisect came in 2005."
+    },
+    "used": [
+      {
+        "where": "Git",
+        "what": "git bisect run repeats a test script at each midpoint until one commit is left."
+      },
+      {
+        "where": "Mercurial",
+        "what": "hg bisect does the same search over its history."
+      },
+      {
+        "where": "Linux",
+        "what": "The kernel documentation asks people who report regressions to bisect them."
+      }
+    ]
+  },
+  "developer-tools/delta-debugging": {
+    "origin": {
+      "who": "Ralf Hildebrandt and Andreas Zeller",
+      "year": 2000,
+      "work": "Simplifying Failure-Inducing Input, ISSTA",
+      "note": "Zeller applied delta debugging to program changes in 1999; the journal paper on ddmin is from 2002."
+    },
+    "used": [
+      {
+        "where": "C-Reduce",
+        "what": "Shrinks C and C++ programs that trigger compiler bugs, with passes that know the language."
+      },
+      {
+        "where": "LLVM",
+        "what": "llvm-reduce shrinks a program in the intermediate representation while a test script still finds it interesting."
+      }
+    ]
+  },
+  "developer-tools/three-way-merge": {
+    "used": [
+      {
+        "where": "Git",
+        "what": "Merges, cherry-picks and rebases combine two versions against a base; ort is the default strategy."
+      },
+      {
+        "where": "GNU diffutils",
+        "what": "diff3 compares three files, and its -m option writes the merged file with conflicts marked."
+      }
+    ]
+  },
+  "developer-tools/coverage-guided-fuzzing": {
+    "origin": {
+      "who": "Michał Zalewski",
+      "year": 2013,
+      "work": "american fuzzy lop (AFL)",
+      "note": "AFL made the technique popular; research fuzzers had used coverage before it."
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "go test -fuzz, since version 1.18, mutates inputs and keeps those that reach new code."
+      },
+      {
+        "where": "syzkaller",
+        "what": "Fuzzes operating system kernels with sequences of system calls, guided by kernel coverage."
+      },
+      {
+        "where": "OSS-Fuzz",
+        "what": "Google runs coverage-guided fuzzers such as libFuzzer and AFL++ on open-source projects."
+      }
+    ]
+  },
+  "developer-tools/trigram-code-search": {
+    "origin": {
+      "who": "Russ Cox",
+      "year": 2012,
+      "work": "Regular Expression Matching with a Trigram Index (article)",
+      "note": "It explains how Google Code Search, launched in 2006, worked."
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "The pg_trgm extension indexes trigrams to speed up LIKE and regular expression searches."
+      },
+      {
+        "where": "Zoekt",
+        "what": "The open-source code search engine keeps an index of trigrams and their positions."
+      }
+    ]
+  },
+  "developer-tools/merkle-tree-sync": {
+    "origin": {
+      "who": "Ralph Merkle",
+      "year": 1979,
+      "work": "Secrecy, Authentication, and Public Key Systems, Stanford doctoral thesis",
+      "note": "Merkle used the tree to authenticate data; comparing copies came later."
+    },
+    "used": [
+      {
+        "where": "Apache Cassandra",
+        "what": "Repair builds a hash tree of each replica and streams only the ranges whose hashes differ."
+      },
+      {
+        "where": "Git",
+        "what": "git diff skips any directory whose tree hash is the same on both sides."
+      },
+      {
+        "where": "Amazon Dynamo",
+        "what": "The 2007 design kept a hash tree per key range so that replicas could find their differences."
+      }
+    ]
+  },
+  "developer-tools/incremental-build": {
+    "origin": {
+      "who": "Stuart Feldman",
+      "year": 1979,
+      "work": "Make: A Program for Maintaining Computer Programs, Software: Practice and Experience",
+      "note": "Make was written at Bell Labs in 1976."
+    },
+    "used": [
+      {
+        "where": "Bazel",
+        "what": "Keys each action on digests of its inputs and command, and reuses the stored output when they match."
+      },
+      {
+        "where": "Ninja",
+        "what": "Rebuilds by timestamp; the restat option stops the spread when an output did not change."
+      },
+      {
+        "where": "Gradle",
+        "what": "Skips a task as up to date when the hashes of its inputs and outputs are unchanged."
+      }
+    ]
+  },
+  "developer-tools/typosquat-check": {
+    "used": [
+      {
+        "where": "npm",
+        "what": "Since 2017 the registry refuses a new name that differs from an existing one only in punctuation."
+      },
+      {
+        "where": "PyPI",
+        "what": "Refuses a new project whose name is too similar to an existing one, such as l written as 1."
+      }
+    ]
+  },
+  "developer-tools/text-crdt": {
+    "origin": {
+      "who": "Hyun-Gul Roh, Myeongjae Jeon, Jin-Soo Kim and others",
+      "year": 2011,
+      "work": "Replicated Abstract Data Types: Building Blocks for Collaborative Applications, Journal of Parallel and Distributed Computing",
+      "note": "This is the replicated growable array; WOOT, by Gérald Oster and others, came earlier, in 2006."
+    },
+    "used": [
+      {
+        "where": "Automerge",
+        "what": "Each element of a list or text has an id, and an insertion names the id of the element it follows, as in RGA."
+      },
+      {
+        "where": "Yjs",
+        "what": "Uses a related algorithm, YATA, which records the neighbours each insertion had."
+      }
+    ]
+  },
+  "developer-tools/dataflow-analysis": {
+    "origin": {
+      "who": "Gary Kildall",
+      "year": 1973,
+      "work": "A Unified Approach to Global Program Optimization, POPL",
+      "note": "Frances Allen and John Cocke had used interval-based methods before."
+    },
+    "used": [
+      {
+        "where": "GCC",
+        "what": "The df framework solves reaching definitions and live registers for the back end."
+      },
+      {
+        "where": "Java compiler",
+        "what": "Definite assignment analysis rejects a read of a local variable that may not have been set."
+      }
+    ]
+  },
+  "developer-tools/type-inference": {
+    "origin": {
+      "who": "Robin Milner",
+      "year": 1978,
+      "work": "A Theory of Type Polymorphism in Programming, Journal of Computer and System Sciences",
+      "note": "Roger Hindley had a similar result in 1969; unification is due to Alan Robinson, 1965."
+    },
+    "used": [
+      {
+        "where": "OCaml",
+        "what": "The compiler infers the most general type of a definition with no annotations."
+      },
+      {
+        "where": "GHC",
+        "what": "Collects constraints from Haskell code and solves them, with unification for the equalities."
+      },
+      {
+        "where": "Rust",
+        "what": "The compiler infers types inside function bodies by unification; signatures must be written out."
+      }
+    ]
+  },
+  "developer-tools/ssa-construction": {
+    "origin": {
+      "who": "Ron Cytron, Jeanne Ferrante, Barry Rosen and others",
+      "year": 1989,
+      "work": "An Efficient Method of Computing Static Single Assignment Form, POPL",
+      "note": "The fuller journal paper is from 1991."
+    },
+    "used": [
+      {
+        "where": "LLVM",
+        "what": "The mem2reg pass promotes stack slots to SSA registers, placing phi nodes by dominance frontiers."
+      },
+      {
+        "where": "GCC",
+        "what": "The optimisers have worked on an SSA form of the GIMPLE representation since version 4.0."
+      },
+      {
+        "where": "Go",
+        "what": "The compiler has used an SSA back end since version 1.7, at first only on x86-64."
+      }
+    ]
+  },
+  "developer-tools/register-allocation": {
+    "origin": {
+      "who": "Gregory Chaitin and others",
+      "year": 1981,
+      "work": "Register Allocation via Coloring, Computer Languages",
+      "note": "Linear scan was published by Massimiliano Poletto and Vivek Sarkar in 1999."
+    },
+    "used": [
+      {
+        "where": "HotSpot JVM",
+        "what": "The fast C1 compiler uses linear scan; the optimising C2 compiler colours an interference graph."
+      },
+      {
+        "where": "GCC",
+        "what": "The integrated register allocator, IRA, uses graph colouring region by region."
+      },
+      {
+        "where": "LLVM",
+        "what": "The default optimising allocator is a greedy one that splits live ranges before it spills."
+      }
+    ]
+  },
+  "developer-tools/abstract-interpretation": {
+    "origin": {
+      "who": "Patrick Cousot and Radhia Cousot",
+      "year": 1977,
+      "work": "Abstract Interpretation: A Unified Lattice Model for Static Analysis of Programs by Construction or Approximation of Fixpoints, POPL"
+    },
+    "used": [
+      {
+        "where": "Astrée",
+        "what": "This analyser proved the absence of run-time errors in Airbus flight control software."
+      },
+      {
+        "where": "Linux",
+        "what": "The eBPF verifier tracks the range of values of each register to prove memory accesses in bounds."
+      },
+      {
+        "where": "Frama-C",
+        "what": "The Eva plug-in computes sets and intervals of possible values for C programs."
+      }
+    ]
+  },
+  "developer-tools/symbolic-execution": {
+    "origin": {
+      "who": "James C. King",
+      "year": 1976,
+      "work": "Symbolic Execution and Program Testing, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "KLEE",
+        "what": "Runs LLVM bitcode on symbolic inputs and writes a test case for each path it finishes."
+      },
+      {
+        "where": "angr",
+        "what": "The Python framework explores paths of binary programs and solves their conditions."
+      }
+    ]
+  },
+  "developer-tools/taint-tracking": {
+    "origin": {
+      "who": "Dorothy Denning and Peter Denning",
+      "year": 1977,
+      "work": "Certification of Programs for Secure Information Flow, Communications of the ACM",
+      "note": "They checked at compile time that information flows only where a policy allows."
+    },
+    "used": [
+      {
+        "where": "CodeQL",
+        "what": "Security queries name sources, sinks and sanitisers, and a taint library finds the paths between them."
+      },
+      {
+        "where": "Pysa",
+        "what": "Meta's analyser for Python follows taint from sources to sinks through function summaries."
+      },
+      {
+        "where": "Perl",
+        "what": "Taint mode, the -T switch, is a run-time form: outside data stays marked until a pattern match extracts it."
+      }
+    ]
+  },
+  "developer-tools/e-graph": {
+    "origin": {
+      "who": "Greg Nelson and Derek Oppen",
+      "year": 1980,
+      "work": "Fast Decision Procedures Based on Congruence Closure, Journal of the ACM",
+      "note": "Equality saturation was named by Ross Tate and others in 2009."
+    },
+    "used": [
+      {
+        "where": "Z3",
+        "what": "The solver decides equalities with an E-graph and matches quantifier patterns against it."
+      },
+      {
+        "where": "Cranelift",
+        "what": "The code generator's middle stage rewrites expressions in an acyclic form of E-graph."
+      },
+      {
+        "where": "Herbie",
+        "what": "Rewrites floating-point formulas for accuracy using the egg library."
+      }
+    ]
+  },
+  "developer-tools/datalog-evaluation": {
+    "used": [
+      {
+        "where": "Soufflé",
+        "what": "Compiles Datalog programs, mostly for static analysis, to parallel C++ with semi-naive evaluation."
+      },
+      {
+        "where": "CodeQL",
+        "what": "Its query language, QL, is based on Datalog, and recursive predicates are evaluated to a fixed point."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "WITH RECURSIVE applies the recursive part only to the rows added in the last round."
+      }
+    ]
+  },
+  "developer-tools/git-object-store": {
+    "origin": {
+      "who": "Linus Torvalds",
+      "year": 2005,
+      "work": "Git",
+      "note": "Storing data under its hash is older: the Venti archive of Quinlan and Dorward (2002) did so for blocks."
+    },
+    "used": [
+      {
+        "where": "OCI container images",
+        "what": "Manifests refer to layers and configuration by SHA-256 digest, so shared layers are stored once."
+      },
+      {
+        "where": "Bazel",
+        "what": "A remote cache keeps output files in a content-addressable store, keyed by digest."
+      }
+    ]
+  },
+  "developer-tools/rebase": {
+    "used": [
+      {
+        "where": "Git",
+        "what": "git rebase replays commits on a new base; git rerere can reuse a conflict resolution recorded earlier."
+      },
+      {
+        "where": "GitHub",
+        "what": "A pull request can be landed with rebase and merge, which replays its commits without a merge commit."
+      },
+      {
+        "where": "Mercurial",
+        "what": "The rebase extension that ships with it moves changesets onto another parent."
+      }
+    ]
+  },
+  "developer-tools/blame": {
+    "used": [
+      {
+        "where": "Git",
+        "what": "git blame can skip commits listed in an ignore file and follow moved or copied lines with -M and -C."
+      },
+      {
+        "where": "Subversion",
+        "what": "svn blame shows the revision and author of each line."
+      },
+      {
+        "where": "Mercurial",
+        "what": "hg annotate lists the changeset that is responsible for each line."
+      }
+    ]
+  },
+  "developer-tools/content-defined-chunking": {
+    "origin": {
+      "who": "Athicha Muthitacharoen, Benjie Chen and David Mazières",
+      "year": 2001,
+      "work": "A Low-Bandwidth Network File System, Symposium on Operating Systems Principles"
+    },
+    "used": [
+      {
+        "where": "restic",
+        "what": "The backup program cuts files with a Rabin fingerprint and stores each chunk under its SHA-256 hash."
+      },
+      {
+        "where": "BorgBackup",
+        "what": "Cuts files with a rolling buzhash whose table is seeded per repository."
+      }
+    ]
+  },
+  "developer-tools/dependency-resolution": {
+    "origin": {
+      "who": "Natalie Weizenbaum",
+      "year": 2018,
+      "work": "PubGrub, the version solver of Dart's pub package manager",
+      "note": "Version solving is older; PubGrub is the form with learned conflicts and readable explanations."
+    },
+    "used": [
+      {
+        "where": "Poetry",
+        "what": "The Python tool resolves versions with an implementation of PubGrub."
+      },
+      {
+        "where": "Swift Package Manager",
+        "what": "Its resolver is based on PubGrub."
+      },
+      {
+        "where": "libsolv",
+        "what": "The satisfiability-based solver behind the package tools of openSUSE and Fedora."
+      }
+    ]
+  },
+  "developer-tools/test-impact-selection": {
+    "used": [
+      {
+        "where": "Bazel",
+        "what": "An rdeps query lists everything that depends on a changed file, from which the tests can be picked."
+      },
+      {
+        "where": "Jest",
+        "what": "--findRelatedTests runs the tests that import the given files, directly or through other modules."
+      },
+      {
+        "where": "Nx",
+        "what": "The affected command runs tests only for projects that a change can reach in the project graph."
+      }
+    ]
+  },
+  "developer-tools/syntax-tree-diff": {
+    "origin": {
+      "who": "Jean-Rémy Falleri, Floréal Morandat, Xavier Blanc and others",
+      "year": 2014,
+      "work": "Fine-Grained and Accurate Source Code Differencing, ASE"
+    },
+    "used": [
+      {
+        "where": "GumTree",
+        "what": "The authors' open-source tool compares files in several languages and reports moves as well as edits."
+      }
+    ]
+  },
+  "developer-tools/operational-transformation": {
+    "origin": {
+      "who": "Clarence Ellis and Simon Gibbs",
+      "year": 1989,
+      "work": "Concurrency Control in Groupware Systems, SIGMOD"
+    },
+    "used": [
+      {
+        "where": "Google Docs",
+        "what": "Edits are sent as operations and transformed against those the server has already accepted."
+      },
+      {
+        "where": "ShareDB",
+        "what": "The JavaScript server orders operations on each document and transforms those that arrive late."
+      },
+      {
+        "where": "Etherpad",
+        "what": "Clients send changesets, which the server rebases onto newer revisions."
+      }
+    ]
+  },
+  "developer-tools/program-synthesis": {
+    "used": [
+      {
+        "where": "Microsoft Excel",
+        "what": "Flash Fill, since Excel 2013, finds a string program from a few examples and fills in the column."
+      },
+      {
+        "where": "cvc5",
+        "what": "The solver answers syntax-guided synthesis problems, in part by enumerating terms of a grammar."
+      }
+    ]
+  },
+  "developer-tools/automated-program-repair": {
+    "origin": {
+      "who": "Westley Weimer, ThanhVu Nguyen, Claire Le Goues and others",
+      "year": 2009,
+      "work": "Automatically Finding Patches Using Genetic Programming, ICSE"
+    },
+    "used": [
+      {
+        "where": "GenProg",
+        "what": "The open-source tool from that work edits statements the failing tests run and keeps variants that pass."
+      }
+    ]
+  },
+  "developer-tools/log-template-mining": {
+    "origin": {
+      "who": "Pinjia He, Jieming Zhu, Zibin Zheng and others",
+      "year": 2017,
+      "work": "Drain: An Online Log Parsing Approach with Fixed Depth Tree, IEEE International Conference on Web Services"
+    },
+    "used": [
+      {
+        "where": "Drain3",
+        "what": "An open-source Python version that works on a stream of lines and can save its state."
+      },
+      {
+        "where": "Grafana Loki",
+        "what": "The pattern ingester groups log lines into patterns with a Drain implementation in Go."
+      }
+    ]
+  }
+}

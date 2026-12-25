@@ -1,0 +1,301 @@
+{"trace": 1, "topic": "systems/memory-locality", "input": "bigger-nodes"}
+{"op": "legend", "state": "done", "name": "Hit"}
+{"op": "legend", "state": "frontier", "name": "Miss"}
+{"op": "legend", "state": "visited", "name": "Came with the line"}
+{"op": "grid.new", "id": "memory", "rows": 10, "cols": 4, "walls": [], "values": null, "row_labels": ["0-3", "4-7", "8-11", "12-15", "16-19", "20-23", "24-27", "28-31", "32-35", "36-39"], "col_labels": ["+0", "+1", "+2", "+3"]}
+{"op": "grid.text", "id": "memory", "r": 0, "c": 0, "text": "31"}
+{"op": "grid.text", "id": "memory", "r": 0, "c": 1, "text": "8"}
+{"op": "grid.text", "id": "memory", "r": 0, "c": 2, "text": "56"}
+{"op": "grid.text", "id": "memory", "r": 0, "c": 3, "text": "19"}
+{"op": "grid.text", "id": "memory", "r": 1, "c": 0, "text": "42"}
+{"op": "grid.text", "id": "memory", "r": 1, "c": 1, "text": "73"}
+{"op": "grid.text", "id": "memory", "r": 1, "c": 2, "text": "5"}
+{"op": "grid.text", "id": "memory", "r": 1, "c": 3, "text": "64"}
+{"op": "grid.text", "id": "memory", "r": 2, "c": 0, "text": "31"}
+{"op": "grid.text", "id": "memory", "r": 2, "c": 1, "text": "→12"}
+{"op": "grid.text", "id": "memory", "r": 2, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 2, "c": 3, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 3, "c": 0, "text": "8"}
+{"op": "grid.text", "id": "memory", "r": 3, "c": 1, "text": "→16"}
+{"op": "grid.text", "id": "memory", "r": 3, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 3, "c": 3, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 4, "c": 0, "text": "56"}
+{"op": "grid.text", "id": "memory", "r": 4, "c": 1, "text": "→20"}
+{"op": "grid.text", "id": "memory", "r": 4, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 4, "c": 3, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 5, "c": 0, "text": "19"}
+{"op": "grid.text", "id": "memory", "r": 5, "c": 1, "text": "→24"}
+{"op": "grid.text", "id": "memory", "r": 5, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 5, "c": 3, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 6, "c": 0, "text": "42"}
+{"op": "grid.text", "id": "memory", "r": 6, "c": 1, "text": "→28"}
+{"op": "grid.text", "id": "memory", "r": 6, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 6, "c": 3, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 7, "c": 0, "text": "73"}
+{"op": "grid.text", "id": "memory", "r": 7, "c": 1, "text": "→32"}
+{"op": "grid.text", "id": "memory", "r": 7, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 7, "c": 3, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 8, "c": 0, "text": "5"}
+{"op": "grid.text", "id": "memory", "r": 8, "c": 1, "text": "→36"}
+{"op": "grid.text", "id": "memory", "r": 8, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 8, "c": 3, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 9, "c": 0, "text": "64"}
+{"op": "grid.text", "id": "memory", "r": 9, "c": 1, "text": "end"}
+{"op": "grid.text", "id": "memory", "r": 9, "c": 2, "text": "other"}
+{"op": "grid.text", "id": "memory", "r": 9, "c": 3, "text": "other"}
+{"op": "grid.new", "id": "cache", "rows": 4, "cols": 2, "walls": [], "values": null, "row_labels": ["slot 0", "slot 1", "slot 2", "slot 3"], "col_labels": ["words", "last use"]}
+{"op": "plot.new", "id": "misses so far", "series": ["array", "linked list"], "x_label": "elements visited", "y_label": "misses"}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 0, "y": 0}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 0, "y": 0}
+{"op": "var", "name": "reads", "value": 0}
+{"op": "var", "name": "hits", "value": 0}
+{"op": "var", "name": "misses", "value": 0}
+{"op": "note", "text": "Each row of memory is one line: 4 words that are fetched together, named by their addresses. First the array: 8 values side by side from address 0"}
+{"op": "var", "name": "sum", "value": 0}
+{"op": "var", "name": "address", "value": 0}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 0}
+{"op": "var", "name": "reads", "value": 1}
+{"op": "var", "name": "misses", "value": 1}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 0, "state": "frontier"}
+{"op": "note", "text": "Word 0 is not in the cache: a miss. Memory answers with the whole line, words 0-3"}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 0, "text": "0-3"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 31}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 1, "y": 1}
+{"op": "var", "name": "address", "value": 1}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 1}
+{"op": "var", "name": "reads", "value": 2}
+{"op": "var", "name": "hits", "value": 1}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 1, "state": "done"}
+{"op": "note", "text": "Word 1 is already in the cache: a hit, with no trip to memory"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "sum", "value": 39}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 2, "y": 1}
+{"op": "var", "name": "address", "value": 2}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 2}
+{"op": "var", "name": "reads", "value": 3}
+{"op": "var", "name": "hits", "value": 2}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 3}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "sum", "value": 95}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 3, "y": 1}
+{"op": "var", "name": "address", "value": 3}
+{"op": "grid.get", "id": "memory", "r": 0, "c": 3}
+{"op": "var", "name": "reads", "value": 4}
+{"op": "var", "name": "hits", "value": 3}
+{"op": "grid.mark", "id": "memory", "r": 0, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 4}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "done"}
+{"op": "var", "name": "sum", "value": 114}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 4, "y": 1}
+{"op": "var", "name": "address", "value": 4}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 0}
+{"op": "var", "name": "reads", "value": 5}
+{"op": "var", "name": "misses", "value": 2}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 1, "c": 0, "text": "4-7"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 5}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 156}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 5, "y": 2}
+{"op": "var", "name": "address", "value": 5}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 1}
+{"op": "var", "name": "reads", "value": 6}
+{"op": "var", "name": "hits", "value": 4}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 6}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "done"}
+{"op": "var", "name": "sum", "value": 229}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 6, "y": 2}
+{"op": "var", "name": "address", "value": 6}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 2}
+{"op": "var", "name": "reads", "value": 7}
+{"op": "var", "name": "hits", "value": 5}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 2, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 7}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "done"}
+{"op": "var", "name": "sum", "value": 234}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 7, "y": 2}
+{"op": "var", "name": "address", "value": 7}
+{"op": "grid.get", "id": "memory", "r": 1, "c": 3}
+{"op": "var", "name": "reads", "value": 8}
+{"op": "var", "name": "hits", "value": 6}
+{"op": "grid.mark", "id": "memory", "r": 1, "c": 3, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 8}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "done"}
+{"op": "var", "name": "sum", "value": 298}
+{"op": "plot.add", "id": "misses so far", "series": "array", "x": 8, "y": 2}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 0, "value": null}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": null}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "idle"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 0, "value": null}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": null}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "idle"}
+{"op": "var", "name": "reads", "value": 0}
+{"op": "var", "name": "hits", "value": 0}
+{"op": "var", "name": "misses", "value": 0}
+{"op": "note", "text": "Now the linked list, with the cache empty again: the same 8 values in nodes of 4 words. The first word is the value, the second is the address of the next node, and the walk does not need the rest. The first node is at 8"}
+{"op": "var", "name": "sum", "value": 0}
+{"op": "var", "name": "address", "value": 8}
+{"op": "grid.get", "id": "memory", "r": 2, "c": 0}
+{"op": "var", "name": "reads", "value": 1}
+{"op": "var", "name": "misses", "value": 1}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 0, "text": "8-11"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 1}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 31}
+{"op": "grid.get", "id": "memory", "r": 2, "c": 1}
+{"op": "var", "name": "reads", "value": 2}
+{"op": "var", "name": "hits", "value": 1}
+{"op": "grid.mark", "id": "memory", "r": 2, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 2}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 1, "y": 1}
+{"op": "var", "name": "address", "value": 12}
+{"op": "grid.get", "id": "memory", "r": 3, "c": 0}
+{"op": "var", "name": "reads", "value": 3}
+{"op": "var", "name": "misses", "value": 2}
+{"op": "grid.mark", "id": "memory", "r": 3, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 1, "c": 0, "text": "12-15"}
+{"op": "grid.mark", "id": "memory", "r": 3, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 3, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 3, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 3}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 39}
+{"op": "grid.get", "id": "memory", "r": 3, "c": 1}
+{"op": "var", "name": "reads", "value": 4}
+{"op": "var", "name": "hits", "value": 2}
+{"op": "grid.mark", "id": "memory", "r": 3, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 4}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 2, "y": 2}
+{"op": "var", "name": "address", "value": 16}
+{"op": "grid.get", "id": "memory", "r": 4, "c": 0}
+{"op": "var", "name": "reads", "value": 5}
+{"op": "var", "name": "misses", "value": 3}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 2, "c": 0, "text": "16-19"}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 2, "c": 1, "value": 5}
+{"op": "grid.mark", "id": "cache", "r": 2, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 95}
+{"op": "grid.get", "id": "memory", "r": 4, "c": 1}
+{"op": "var", "name": "reads", "value": 6}
+{"op": "var", "name": "hits", "value": 3}
+{"op": "grid.mark", "id": "memory", "r": 4, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 2, "c": 1, "value": 6}
+{"op": "grid.mark", "id": "cache", "r": 2, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 3, "y": 3}
+{"op": "var", "name": "address", "value": 20}
+{"op": "grid.get", "id": "memory", "r": 5, "c": 0}
+{"op": "var", "name": "reads", "value": 7}
+{"op": "var", "name": "misses", "value": 4}
+{"op": "grid.mark", "id": "memory", "r": 5, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 3, "c": 0, "text": "20-23"}
+{"op": "grid.mark", "id": "memory", "r": 5, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 5, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 5, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 3, "c": 1, "value": 7}
+{"op": "grid.mark", "id": "cache", "r": 3, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 114}
+{"op": "grid.get", "id": "memory", "r": 5, "c": 1}
+{"op": "var", "name": "reads", "value": 8}
+{"op": "var", "name": "hits", "value": 4}
+{"op": "grid.mark", "id": "memory", "r": 5, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 3, "c": 1, "value": 8}
+{"op": "grid.mark", "id": "cache", "r": 3, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 4, "y": 4}
+{"op": "var", "name": "address", "value": 24}
+{"op": "grid.get", "id": "memory", "r": 6, "c": 0}
+{"op": "var", "name": "reads", "value": 9}
+{"op": "var", "name": "misses", "value": 5}
+{"op": "grid.mark", "id": "memory", "r": 6, "c": 0, "state": "frontier"}
+{"op": "note", "text": "The cache is full: words 8-11, the least recently used, make room for 24-27"}
+{"op": "grid.text", "id": "cache", "r": 0, "c": 0, "text": "24-27"}
+{"op": "grid.mark", "id": "memory", "r": 6, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 6, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 6, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 9}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 156}
+{"op": "grid.get", "id": "memory", "r": 6, "c": 1}
+{"op": "var", "name": "reads", "value": 10}
+{"op": "var", "name": "hits", "value": 5}
+{"op": "grid.mark", "id": "memory", "r": 6, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 0, "c": 1, "value": 10}
+{"op": "grid.mark", "id": "cache", "r": 0, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 5, "y": 5}
+{"op": "var", "name": "address", "value": 28}
+{"op": "grid.get", "id": "memory", "r": 7, "c": 0}
+{"op": "var", "name": "reads", "value": 11}
+{"op": "var", "name": "misses", "value": 6}
+{"op": "grid.mark", "id": "memory", "r": 7, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 1, "c": 0, "text": "28-31"}
+{"op": "grid.mark", "id": "memory", "r": 7, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 7, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 7, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 11}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 229}
+{"op": "grid.get", "id": "memory", "r": 7, "c": 1}
+{"op": "var", "name": "reads", "value": 12}
+{"op": "var", "name": "hits", "value": 6}
+{"op": "grid.mark", "id": "memory", "r": 7, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 1, "c": 1, "value": 12}
+{"op": "grid.mark", "id": "cache", "r": 1, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 6, "y": 6}
+{"op": "var", "name": "address", "value": 32}
+{"op": "grid.get", "id": "memory", "r": 8, "c": 0}
+{"op": "var", "name": "reads", "value": 13}
+{"op": "var", "name": "misses", "value": 7}
+{"op": "grid.mark", "id": "memory", "r": 8, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 2, "c": 0, "text": "32-35"}
+{"op": "grid.mark", "id": "memory", "r": 8, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 8, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 8, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 2, "c": 1, "value": 13}
+{"op": "grid.mark", "id": "cache", "r": 2, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 234}
+{"op": "grid.get", "id": "memory", "r": 8, "c": 1}
+{"op": "var", "name": "reads", "value": 14}
+{"op": "var", "name": "hits", "value": 7}
+{"op": "grid.mark", "id": "memory", "r": 8, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 2, "c": 1, "value": 14}
+{"op": "grid.mark", "id": "cache", "r": 2, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 7, "y": 7}
+{"op": "var", "name": "address", "value": 36}
+{"op": "grid.get", "id": "memory", "r": 9, "c": 0}
+{"op": "var", "name": "reads", "value": 15}
+{"op": "var", "name": "misses", "value": 8}
+{"op": "grid.mark", "id": "memory", "r": 9, "c": 0, "state": "frontier"}
+{"op": "grid.text", "id": "cache", "r": 3, "c": 0, "text": "36-39"}
+{"op": "grid.mark", "id": "memory", "r": 9, "c": 1, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 9, "c": 2, "state": "visited"}
+{"op": "grid.mark", "id": "memory", "r": 9, "c": 3, "state": "visited"}
+{"op": "grid.set", "id": "cache", "r": 3, "c": 1, "value": 15}
+{"op": "grid.mark", "id": "cache", "r": 3, "c": 0, "state": "frontier"}
+{"op": "var", "name": "sum", "value": 298}
+{"op": "grid.get", "id": "memory", "r": 9, "c": 1}
+{"op": "var", "name": "reads", "value": 16}
+{"op": "var", "name": "hits", "value": 8}
+{"op": "grid.mark", "id": "memory", "r": 9, "c": 1, "state": "done"}
+{"op": "grid.set", "id": "cache", "r": 3, "c": 1, "value": 16}
+{"op": "grid.mark", "id": "cache", "r": 3, "c": 0, "state": "done"}
+{"op": "plot.add", "id": "misses so far", "series": "linked list", "x": 8, "y": 8}
+{"op": "note", "text": "Array: sum 298, reads 8, misses 2. Linked list: sum 298, reads 16, misses 8"}

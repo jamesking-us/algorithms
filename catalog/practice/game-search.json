@@ -1,0 +1,485 @@
+{
+  "game-search/minimax": {
+    "origin": {
+      "who": "John von Neumann",
+      "year": 1928,
+      "work": "Zur Theorie der Gesellschaftsspiele, Mathematische Annalen",
+      "note": "Claude Shannon described the depth-limited search for a chess program in 1950."
+    }
+  },
+  "game-search/alpha-beta-pruning": {
+    "used": [
+      {
+        "where": "Stockfish",
+        "what": "The chess engine searches with alpha-beta, using narrow windows and many further ways to skip moves."
+      },
+      {
+        "where": "Deep Blue",
+        "what": "IBM's chess machine ran alpha-beta searches both in its software and on its chess chips."
+      },
+      {
+        "where": "Chinook",
+        "what": "The checkers program of the University of Alberta combined alpha-beta search with endgame databases."
+      }
+    ]
+  },
+  "game-search/constraint-satisfaction": {
+    "origin": {
+      "who": "Alan Mackworth",
+      "year": 1977,
+      "work": "Consistency in Networks of Relations, Artificial Intelligence",
+      "note": "This is the paper that names AC-3; backtracking search is older."
+    },
+    "used": [
+      {
+        "where": "Gecode",
+        "what": "The C++ constraint library alternates propagation of the constraints with branching."
+      },
+      {
+        "where": "SWI-Prolog",
+        "what": "Its clpfd library shrinks the domains of integer variables, then labels them by search."
+      }
+    ]
+  },
+  "game-search/monte-carlo-tree-search": {
+    "origin": {
+      "who": "Rémi Coulom; Levente Kocsis and Csaba Szepesvári",
+      "year": 2006,
+      "work": "Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search, Computers and Games",
+      "note": "Kocsis and Szepesvári published the UCT selection rule in the same year."
+    },
+    "used": [
+      {
+        "where": "Crazy Stone",
+        "what": "Coulom's own Go program, the test bed of his paper, chose its moves this way."
+      },
+      {
+        "where": "AlphaGo",
+        "what": "Combined the tree search with networks for moves and positions, and with fast random games."
+      },
+      {
+        "where": "Pachi",
+        "what": "An open-source Go program built on Monte Carlo tree search."
+      }
+    ]
+  },
+  "game-search/value-iteration": {
+    "origin": {
+      "who": "Richard Bellman",
+      "year": 1957,
+      "work": "Dynamic Programming, Princeton University Press"
+    },
+    "used": [
+      {
+        "where": "PRISM",
+        "what": "The probabilistic model checker solves Markov decision processes by value iteration unless told otherwise."
+      }
+    ]
+  },
+  "game-search/q-learning": {
+    "origin": {
+      "who": "Christopher Watkins",
+      "year": 1989,
+      "work": "Learning from Delayed Rewards, PhD thesis, University of Cambridge",
+      "note": "Watkins and Dayan published the convergence proof in 1992."
+    },
+    "used": [
+      {
+        "where": "DQN",
+        "what": "DeepMind's Atari player learned with Q-learning, a neural network standing in for the table."
+      },
+      {
+        "where": "Stable-Baselines3",
+        "what": "The Python library includes DQN, the neural version of Q-learning."
+      }
+    ]
+  },
+  "game-search/expectimax": {
+    "origin": {
+      "who": "Donald Michie",
+      "year": 1966,
+      "work": "Game-Playing and Game-Learning Automata, in Advances in Programming and Non-Numerical Computation"
+    },
+    "used": [
+      {
+        "where": "GNU Backgammon",
+        "what": "Looks ahead by averaging its evaluation over the 21 different rolls of two dice."
+      }
+    ]
+  },
+  "game-search/negamax": {
+    "used": [
+      {
+        "where": "Stockfish",
+        "what": "Searches to depth 1, 2, 3 and so on, and negates the score whenever the side to move changes."
+      },
+      {
+        "where": "Chess 4.5",
+        "what": "Slate and Atkin's program of the 1970s searched by iterative deepening."
+      }
+    ]
+  },
+  "game-search/beam-search": {
+    "origin": {
+      "who": "Bruce Lowerre",
+      "year": 1976,
+      "work": "The HARPY Speech Recognition System, PhD thesis, Carnegie Mellon University"
+    },
+    "used": [
+      {
+        "where": "Hugging Face Transformers",
+        "what": "generate runs beam search when num_beams is above 1."
+      },
+      {
+        "where": "Google Translate",
+        "what": "The neural system described by Google in 2016 decoded each sentence by beam search."
+      },
+      {
+        "where": "Kaldi",
+        "what": "The speech recognition toolkit drops partial hypotheses that fall outside a beam at every frame."
+      }
+    ]
+  },
+  "game-search/policy-iteration": {
+    "origin": {
+      "who": "Ronald Howard",
+      "year": 1960,
+      "work": "Dynamic Programming and Markov Processes, MIT Press"
+    },
+    "used": [
+      {
+        "where": "PRISM",
+        "what": "The probabilistic model checker offers policy iteration for Markov decision processes."
+      }
+    ]
+  },
+  "game-search/sarsa": {
+    "origin": {
+      "who": "Gavin Rummery and Mahesan Niranjan",
+      "year": 1994,
+      "work": "On-Line Q-Learning Using Connectionist Systems, Cambridge University Engineering Department technical report",
+      "note": "The name SARSA came later."
+    }
+  },
+  "game-search/multi-armed-bandit": {
+    "origin": {
+      "who": "Peter Auer, Nicolò Cesa-Bianchi and Paul Fischer",
+      "year": 2002,
+      "work": "Finite-Time Analysis of the Multiarmed Bandit Problem, Machine Learning",
+      "note": "This is the paper of UCB1; Herbert Robbins had posed the general problem in 1952."
+    },
+    "used": [
+      {
+        "where": "Vowpal Wabbit",
+        "what": "Its contextual bandit mode chooses an action per request, with epsilon-greedy among its exploration rules."
+      }
+    ]
+  },
+  "game-search/dpll-sat-solver": {
+    "origin": {
+      "who": "Martin Davis, George Logemann and Donald Loveland",
+      "year": 1962,
+      "work": "A Machine Program for Theorem-Proving, Communications of the ACM",
+      "note": "It refines the procedure Davis and Hilary Putnam published in 1960, hence the P."
+    }
+  },
+  "game-search/forward-chaining": {
+    "used": [
+      {
+        "where": "CLIPS",
+        "what": "The rule language first built at NASA fires rules forwards, matching facts with the Rete algorithm."
+      },
+      {
+        "where": "Prolog",
+        "what": "Answers a query by chaining backwards from the goal to the facts."
+      },
+      {
+        "where": "Soufflé",
+        "what": "The Datalog engine derives every fact that follows from its input, bottom-up."
+      }
+    ]
+  },
+  "game-search/eight-puzzle": {
+    "origin": {
+      "who": "Peter Hart, Nils Nilsson and Bertram Raphael",
+      "year": 1968,
+      "work": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths, IEEE Transactions on Systems Science and Cybernetics",
+      "note": "This is the source of A*, not of the puzzle."
+    }
+  },
+  "game-search/sprague-grundy": {
+    "origin": {
+      "who": "Roland Sprague; Patrick Grundy independently (1939)",
+      "year": 1935,
+      "work": "Über mathematische Kampfspiele, Tohoku Mathematical Journal",
+      "note": "Charles Bouton had solved Nim itself in 1901."
+    }
+  },
+  "game-search/retrograde-analysis": {
+    "origin": {
+      "who": "Richard Bellman",
+      "year": 1965,
+      "work": "On the Application of Dynamic Programming to the Determination of Optimal Play in Chess and Checkers, Proceedings of the National Academy of Sciences",
+      "note": "Thomas Ströhlein computed chess endgame tables in his 1970 thesis."
+    },
+    "used": [
+      {
+        "where": "Syzygy tablebases",
+        "what": "Give the result of chess positions with up to seven pieces, castling aside; Stockfish can probe them."
+      },
+      {
+        "where": "Chinook",
+        "what": "Endgame databases built backwards were part of the 2007 proof that checkers is a draw."
+      }
+    ]
+  },
+  "game-search/td-learning": {
+    "origin": {
+      "who": "Richard Sutton",
+      "year": 1988,
+      "work": "Learning to Predict by the Methods of Temporal Differences, Machine Learning",
+      "note": "Arthur Samuel's checkers program had used a similar idea in the 1950s."
+    },
+    "used": [
+      {
+        "where": "TD-Gammon",
+        "what": "Gerald Tesauro's backgammon program trained its network on the TD errors of games against itself."
+      }
+    ]
+  },
+  "game-search/strips-planning": {
+    "origin": {
+      "who": "Richard Fikes and Nils Nilsson",
+      "year": 1971,
+      "work": "STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving, Artificial Intelligence"
+    },
+    "used": [
+      {
+        "where": "Shakey",
+        "what": "The mobile robot at SRI used STRIPS to plan its movements between rooms."
+      },
+      {
+        "where": "PDDL",
+        "what": "The planning competition language keeps preconditions, add effects and delete effects as its core."
+      },
+      {
+        "where": "F.E.A.R.",
+        "what": "The game's enemies chose their actions with a planner modelled on STRIPS."
+      }
+    ]
+  },
+  "game-search/policy-gradient": {
+    "origin": {
+      "who": "Ronald Williams",
+      "year": 1992,
+      "work": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning, Machine Learning"
+    },
+    "used": [
+      {
+        "where": "AlphaGo",
+        "what": "Its policy network was improved with REINFORCE on games against earlier versions of itself."
+      }
+    ]
+  },
+  "game-search/reward-hacking": {
+    "used": [
+      {
+        "where": "CoastRunners",
+        "what": "In an OpenAI experiment of 2016 a boat-racing agent circled to collect targets and never finished the race."
+      }
+    ]
+  },
+  "game-search/thompson-sampling": {
+    "origin": {
+      "who": "William Thompson",
+      "year": 1933,
+      "work": "On the Likelihood That One Unknown Probability Exceeds Another in View of the Evidence of Two Samples, Biometrika"
+    },
+    "used": [
+      {
+        "where": "Chartbeat",
+        "what": "Its headline tests for news sites share out readers between the headlines by Thompson sampling."
+      }
+    ]
+  },
+  "game-search/puct-tree-search": {
+    "origin": {
+      "who": "Christopher Rosin",
+      "year": 2011,
+      "work": "Multi-Armed Bandits with Episode Context, Annals of Mathematics and Artificial Intelligence",
+      "note": "AlphaGo adapted its bandit rule, which uses a prior for every arm, to tree search."
+    },
+    "used": [
+      {
+        "where": "AlphaZero",
+        "what": "Chose moves in chess, shogi and Go with this search, taking priors and values from one network."
+      },
+      {
+        "where": "Leela Chess Zero",
+        "what": "The open-source chess engine follows the AlphaZero design, with a PUCT search."
+      },
+      {
+        "where": "KataGo",
+        "what": "The open-source Go engine searches with PUCT and adds several refinements."
+      }
+    ]
+  },
+  "game-search/cdcl-sat-solver": {
+    "origin": {
+      "who": "João Marques-Silva and Karem Sakallah",
+      "year": 1996,
+      "work": "GRASP: A New Search Algorithm for Satisfiability, ICCAD"
+    },
+    "used": [
+      {
+        "where": "MiniSat",
+        "what": "A small, widely studied solver with clause learning, watched literals and restarts."
+      },
+      {
+        "where": "Z3",
+        "what": "The SMT solver runs a clause-learning core and hands arithmetic and other theories to separate solvers."
+      },
+      {
+        "where": "conda",
+        "what": "Its classic dependency solver turns package constraints into clauses for the PicoSAT solver."
+      }
+    ]
+  },
+  "game-search/sld-resolution": {
+    "origin": {
+      "who": "Robert Kowalski",
+      "year": 1974,
+      "work": "Predicate Logic as Programming Language, IFIP Congress",
+      "note": "Alain Colmerauer's group in Marseille had built the first Prolog by then."
+    },
+    "used": [
+      {
+        "where": "SWI-Prolog",
+        "what": "Tries the clauses of a predicate from top to bottom and backtracks when a goal fails."
+      },
+      {
+        "where": "GNU Prolog",
+        "what": "Compiles Prolog to native code that keeps the same order of goals and clauses."
+      }
+    ]
+  },
+  "game-search/rrt-motion-planning": {
+    "origin": {
+      "who": "Steven LaValle",
+      "year": 1998,
+      "work": "Rapidly-Exploring Random Trees: A New Tool for Path Planning, Iowa State University technical report"
+    },
+    "used": [
+      {
+        "where": "OMPL",
+        "what": "The Open Motion Planning Library includes RRT, RRT-Connect and RRT*."
+      },
+      {
+        "where": "MoveIt",
+        "what": "The ROS framework for robot arms plans with OMPL, RRT-Connect among its planners."
+      }
+    ]
+  },
+  "game-search/imitation-learning": {
+    "origin": {
+      "who": "Stéphane Ross, Geoffrey Gordon and Drew Bagnell",
+      "year": 2011,
+      "work": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning, AISTATS",
+      "note": "This is the paper of DAgger; cloning a driver goes back to Dean Pomerleau's ALVINN in the late 1980s."
+    },
+    "used": [
+      {
+        "where": "ALVINN",
+        "what": "The van at Carnegie Mellon learned to steer by copying a human driver's response to camera images."
+      },
+      {
+        "where": "AlphaGo",
+        "what": "Its first policy network was trained to predict the moves of strong human players."
+      }
+    ]
+  },
+  "game-search/actor-critic": {
+    "origin": {
+      "who": "Andrew Barto, Richard Sutton and Charles Anderson",
+      "year": 1983,
+      "work": "Neuronlike Adaptive Elements That Can Solve Difficult Learning Control Problems, IEEE Transactions on Systems, Man, and Cybernetics"
+    },
+    "used": [
+      {
+        "where": "Stable-Baselines3",
+        "what": "A2C, PPO and SAC in this Python library all train a policy beside a value estimate."
+      },
+      {
+        "where": "AlphaStar",
+        "what": "DeepMind's StarCraft II agent was trained by an actor-critic method after learning from human games."
+      }
+    ]
+  },
+  "game-search/ppo-clipping": {
+    "origin": {
+      "who": "John Schulman, Filip Wolski, Prafulla Dhariwal and others",
+      "year": 2017,
+      "work": "Proximal Policy Optimization Algorithms (arXiv)"
+    },
+    "used": [
+      {
+        "where": "OpenAI Five",
+        "what": "The team of Dota 2 agents was trained by PPO on games against itself."
+      },
+      {
+        "where": "Stable-Baselines3",
+        "what": "PPO is one of its core algorithms; clip_range sets the width of the band."
+      }
+    ]
+  },
+  "game-search/htn-planning": {
+    "origin": {
+      "who": "Earl Sacerdoti",
+      "year": 1975,
+      "work": "The Nonlinear Nature of Plans, International Joint Conference on Artificial Intelligence",
+      "note": "The paper describes NOAH, a planner that refines a coarse plan step by step."
+    },
+    "used": [
+      {
+        "where": "SHOP2",
+        "what": "The University of Maryland planner decomposes tasks in the order in which they will be carried out."
+      },
+      {
+        "where": "Killzone 2",
+        "what": "The computer-controlled players in its multiplayer mode were driven by an HTN planner."
+      },
+      {
+        "where": "Transformers: Fall of Cybertron",
+        "what": "Its enemies planned with a total-order HTN planner."
+      }
+    ]
+  },
+  "game-search/dyna-q": {
+    "origin": {
+      "who": "Richard Sutton",
+      "year": 1990,
+      "work": "Integrated Architectures for Learning, Planning, and Reacting Based on Approximating Dynamic Programming, ICML"
+    }
+  },
+  "game-search/regret-matching": {
+    "origin": {
+      "who": "Sergiu Hart and Andreu Mas-Colell",
+      "year": 2000,
+      "work": "A Simple Adaptive Procedure Leading to Correlated Equilibrium, Econometrica"
+    },
+    "used": [
+      {
+        "where": "Cepheus",
+        "what": "The University of Alberta's poker program essentially solved heads-up limit hold'em with a variant, regret matching+."
+      },
+      {
+        "where": "Libratus",
+        "what": "Computed its base strategy for no-limit poker by counterfactual regret minimisation."
+      },
+      {
+        "where": "Pluribus",
+        "what": "Learned six-player poker against itself with a Monte Carlo form of the same method."
+      }
+    ]
+  }
+}

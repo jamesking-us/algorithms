@@ -1,0 +1,924 @@
+{
+  "systems/cpu-scheduling": {
+    "used": [
+      {
+        "where": "Slurm",
+        "what": "The backfill scheduler uses the time limit given with each job to start short jobs in gaps without delaying jobs ahead of them."
+      },
+      {
+        "where": "Linux",
+        "what": "Under SCHED_FIFO, real-time threads of one priority run in arrival order, each until it blocks or yields."
+      }
+    ]
+  },
+  "systems/round-robin-scheduling": {
+    "used": [
+      {
+        "where": "Linux",
+        "what": "Under SCHED_RR, real-time threads of the same priority take turns, 100 ms each by default."
+      },
+      {
+        "where": "FreeRTOS",
+        "what": "By default, ready tasks of equal priority share the processor one tick at a time."
+      },
+      {
+        "where": "nginx",
+        "what": "An upstream group hands requests to its servers by weighted round robin unless another method is set."
+      }
+    ]
+  },
+  "systems/multilevel-feedback-queue": {
+    "origin": {
+      "who": "Fernando Corbató, Marjorie Merwin-Daggett and Robert Daley",
+      "year": 1962,
+      "work": "An Experimental Time-Sharing System, Spring Joint Computer Conference",
+      "note": "The paper describes the scheduler of the Compatible Time-Sharing System at MIT."
+    },
+    "used": [
+      {
+        "where": "Windows",
+        "what": "The kernel keeps 32 priority levels and raises a thread for a while when its wait for input or output ends."
+      },
+      {
+        "where": "Solaris",
+        "what": "The time-sharing class lowers a thread that uses its whole quantum and raises one that returns from sleep."
+      },
+      {
+        "where": "FreeBSD",
+        "what": "The ULE scheduler scores threads by how much they sleep and run, and serves the interactive ones first."
+      }
+    ]
+  },
+  "systems/page-replacement": {
+    "origin": {
+      "who": "László Bélády",
+      "year": 1966,
+      "work": "A Study of Replacement Algorithms for a Virtual-Storage Computer, IBM Systems Journal",
+      "note": "The study compared practical rules with an optimal one that knows the future."
+    },
+    "used": [
+      {
+        "where": "Linux",
+        "what": "The multi-generational LRU, added in version 6.1, groups pages by age and evicts from the oldest group."
+      },
+      {
+        "where": "MySQL InnoDB",
+        "what": "The buffer pool is an LRU list whose new pages enter part of the way down, so one large scan does not flush it."
+      },
+      {
+        "where": "Redis",
+        "what": "Its LRU policies sample a few keys and evict the one that has been idle longest."
+      }
+    ]
+  },
+  "systems/clock-page-replacement": {
+    "origin": {
+      "who": "Fernando Corbató",
+      "year": 1968,
+      "work": "A Paging Experiment with the Multics System, MIT Project MAC report"
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "The shared buffer cache finds pages to evict with a clock sweep that lowers a usage count on each pass."
+      },
+      {
+        "where": "RocksDB",
+        "what": "HyperClockCache, one of its block caches, evicts by a clock algorithm and avoids most locking."
+      },
+      {
+        "where": "4.3BSD",
+        "what": "The page daemon used two hands: the first cleared reference bits and the second freed pages still unreferenced."
+      }
+    ]
+  },
+  "systems/arc-cache": {
+    "origin": {
+      "who": "Nimrod Megiddo and Dharmendra Modha",
+      "year": 2003,
+      "work": "ARC: A Self-Tuning, Low Overhead Replacement Cache, USENIX FAST"
+    },
+    "used": [
+      {
+        "where": "OpenZFS",
+        "what": "File data and metadata are cached in memory by a modified ARC, with ghost lists that steer the split."
+      },
+      {
+        "where": "IBM DS8000",
+        "what": "The storage controller uses SARC, a version of ARC that also manages data read ahead for sequential access."
+      },
+      {
+        "where": "PostgreSQL 8.0",
+        "what": "The first 8.0 release cached pages with ARC; 8.0.2 replaced it with 2Q because of the patent."
+      }
+    ]
+  },
+  "systems/bankers-algorithm": {
+    "origin": {
+      "who": "Edsger Dijkstra",
+      "year": 1965,
+      "work": "Cooperating Sequential Processes (EWD 123), Eindhoven lecture notes"
+    }
+  },
+  "systems/deadlock-detection": {
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "A backend that has waited deadlock_timeout, one second by default, searches the wait-for graph for a cycle."
+      },
+      {
+        "where": "SQL Server",
+        "what": "A lock monitor looks for cycles, every five seconds by default, and rolls back the cheapest transaction."
+      },
+      {
+        "where": "MySQL InnoDB",
+        "what": "Finds cycles among waiting transactions and rolls back one that has changed few rows."
+      }
+    ]
+  },
+  "systems/bakery-algorithm": {
+    "origin": {
+      "who": "Leslie Lamport",
+      "year": 1974,
+      "work": "A New Solution of Dijkstra's Concurrent Programming Problem, Communications of the ACM"
+    }
+  },
+  "systems/buddy-allocator": {
+    "origin": {
+      "who": "Kenneth Knowlton",
+      "year": 1965,
+      "work": "A Fast Storage Allocator, Communications of the ACM",
+      "note": "Knuth also credits Harry Markowitz, who used the method in 1963."
+    },
+    "used": [
+      {
+        "where": "Linux",
+        "what": "Physical pages are handed out in power-of-two blocks; /proc/buddyinfo lists the free blocks of each size."
+      },
+      {
+        "where": "FreeBSD",
+        "what": "The physical memory allocator, vm_phys, keeps free pages in buddy queues."
+      },
+      {
+        "where": "ext4",
+        "what": "The multiblock allocator tracks the free disk blocks of each block group in a buddy bitmap."
+      }
+    ]
+  },
+  "systems/free-list-allocation": {
+    "used": [
+      {
+        "where": "glibc malloc",
+        "what": "Keeps free chunks in bins by size, takes the best fit from the large bins and merges free neighbours."
+      },
+      {
+        "where": "FreeRTOS",
+        "what": "The heap_4 allocator takes the first free block that fits and joins free blocks that are adjacent."
+      }
+    ]
+  },
+  "systems/mark-and-sweep": {
+    "origin": {
+      "who": "John McCarthy",
+      "year": 1960,
+      "work": "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "The runtime collects garbage with a concurrent mark and sweep that never moves objects."
+      },
+      {
+        "where": "Ruby",
+        "what": "The standard interpreter, CRuby, marks from the roots and sweeps lazily, a few pages at a time."
+      },
+      {
+        "where": "Lua",
+        "what": "Its standard collector marks and sweeps in small steps between pieces of the program."
+      }
+    ]
+  },
+  "systems/copying-collector": {
+    "origin": {
+      "who": "C. J. Cheney",
+      "year": 1970,
+      "work": "A Nonrecursive List Compacting Algorithm, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "GHC",
+        "what": "The Haskell runtime copies live data between generations by default, scanning the copies as it goes."
+      },
+      {
+        "where": "V8",
+        "what": "The scavenger copies the young objects that survive from one half of the nursery to the other or promotes them."
+      },
+      {
+        "where": "CHICKEN Scheme",
+        "what": "Allocates on the C stack and, when it is full, copies the live data to the heap in Cheney's manner."
+      }
+    ]
+  },
+  "systems/reference-counting": {
+    "origin": {
+      "who": "George Collins",
+      "year": 1960,
+      "work": "A Method for Overlapping and Erasure of Lists, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "CPython",
+        "what": "Every object carries a count, and a separate collector finds the cycles that counting misses."
+      },
+      {
+        "where": "Swift",
+        "what": "The compiler inserts the retains and releases; weak references break cycles."
+      },
+      {
+        "where": "Linux",
+        "what": "A kref counts the users of a kernel object, and the last one to let go runs its release function."
+      }
+    ]
+  },
+  "systems/tri-colour-marking": {
+    "origin": {
+      "who": "Edsger Dijkstra, Leslie Lamport, A. J. Martin and others",
+      "year": 1978,
+      "work": "On-the-Fly Garbage Collection: An Exercise in Cooperation, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "Since version 1.8 a hybrid write barrier shades both the pointer overwritten and the pointer written."
+      },
+      {
+        "where": "Lua",
+        "what": "Since version 5.1 the collector marks in steps, with barriers to stop black objects pointing at white ones."
+      },
+      {
+        "where": "HotSpot JVM",
+        "what": "G1 marks while the program runs and records overwritten pointers, so it marks what was live at the start."
+      }
+    ]
+  },
+  "systems/elevator-disk-scheduling": {
+    "origin": {
+      "who": "Peter Denning",
+      "year": 1967,
+      "work": "Effects of Scheduling on File Memory Operations, Spring Joint Computer Conference",
+      "note": "The SCAN policy is usually credited to this paper."
+    },
+    "used": [
+      {
+        "where": "Linux",
+        "what": "The mq-deadline scheduler serves requests in order of disk position, with expiry times so that none waits too long."
+      },
+      {
+        "where": "FreeBSD",
+        "what": "The bioq_disksort routine keeps a disk queue in one-way elevator order."
+      },
+      {
+        "where": "SATA",
+        "what": "Native command queuing lets a drive hold up to 32 requests and choose the order in which it serves them."
+      }
+    ]
+  },
+  "systems/token-bucket": {
+    "used": [
+      {
+        "where": "Linux",
+        "what": "The tbf queueing discipline of tc shapes traffic with a token bucket."
+      },
+      {
+        "where": "Go",
+        "what": "The rate package of the x/time module limits events with a token bucket of a given rate and burst."
+      },
+      {
+        "where": "Envoy",
+        "what": "The local rate limit filter spends one token per request and rejects requests when the bucket is empty."
+      }
+    ]
+  },
+  "systems/lamport-clocks": {
+    "origin": {
+      "who": "Leslie Lamport",
+      "year": 1978,
+      "work": "Time, Clocks, and the Ordering of Events in a Distributed System, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "CockroachDB",
+        "what": "Orders transactions with a hybrid logical clock: physical time plus a logical counter carried on messages."
+      },
+      {
+        "where": "MongoDB",
+        "what": "Cluster time, used for causally consistent sessions, is a hybrid logical clock passed along with messages."
+      }
+    ]
+  },
+  "systems/vector-clocks": {
+    "origin": {
+      "who": "Colin Fidge and Friedemann Mattern, independently",
+      "year": 1988,
+      "work": "Timestamps in Message-Passing Systems That Preserve the Partial Ordering (Fidge); Virtual Time and Global States of Distributed Systems (Mattern)"
+    },
+    "used": [
+      {
+        "where": "Riak",
+        "what": "Tagged each object with a vector clock, and later a dotted version vector, to spot concurrent writes."
+      },
+      {
+        "where": "ThreadSanitizer",
+        "what": "The race detector behind Go's -race flag compares vector clocks to find accesses with no order between them."
+      }
+    ]
+  },
+  "systems/raft-leader-election": {
+    "origin": {
+      "who": "Diego Ongaro and John Ousterhout",
+      "year": 2014,
+      "work": "In Search of an Understandable Consensus Algorithm, USENIX Annual Technical Conference"
+    },
+    "used": [
+      {
+        "where": "etcd",
+        "what": "The store that holds the state of a Kubernetes cluster elects its leader and replicates its log with Raft."
+      },
+      {
+        "where": "HashiCorp Consul",
+        "what": "The servers of a datacentre elect a leader and replicate their catalogue with Raft."
+      },
+      {
+        "where": "Apache Kafka",
+        "what": "KRaft, a Raft variant in which followers fetch the log, replaced ZooKeeper for cluster metadata."
+      }
+    ]
+  },
+  "systems/two-phase-commit": {
+    "origin": {
+      "who": "Jim Gray",
+      "year": 1978,
+      "work": "Notes on Data Base Operating Systems",
+      "note": "Butler Lampson and Howard Sturgis worked on the same protocol in the 1970s."
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "PREPARE TRANSACTION and COMMIT PREPARED let an outside coordinator run the two phases."
+      },
+      {
+        "where": "MySQL",
+        "what": "InnoDB and the binary log commit together through an internal two-phase commit."
+      },
+      {
+        "where": "Google Spanner",
+        "what": "A transaction across several shards runs two-phase commit among groups that are each replicated by Paxos."
+      }
+    ]
+  },
+  "systems/gossip-protocol": {
+    "origin": {
+      "who": "Alan Demers, Dan Greene, Carl Hauser and others",
+      "year": 1987,
+      "work": "Epidemic Algorithms for Replicated Database Maintenance, PODC"
+    },
+    "used": [
+      {
+        "where": "Apache Cassandra",
+        "what": "Every second each node exchanges what it knows about the cluster with up to three others."
+      },
+      {
+        "where": "HashiCorp Serf",
+        "what": "Spreads membership changes and failure reports by gossip, using a protocol based on SWIM."
+      },
+      {
+        "where": "Redis Cluster",
+        "what": "The heartbeat packets between nodes carry news about a few other nodes chosen at random."
+      }
+    ]
+  },
+  "systems/lsm-tree": {
+    "origin": {
+      "who": "Patrick O'Neil, Edward Cheng, Dieter Gawlick and others",
+      "year": 1996,
+      "work": "The Log-Structured Merge-Tree (LSM-Tree), Acta Informatica"
+    },
+    "used": [
+      {
+        "where": "RocksDB",
+        "what": "Writes go to a memtable, are flushed to sorted files and are compacted level by level."
+      },
+      {
+        "where": "Apache Cassandra",
+        "what": "Flushes memtables to immutable SSTables and offers size-tiered and levelled compaction."
+      },
+      {
+        "where": "Apache HBase",
+        "what": "Each store writes to a memstore, flushes it to HFiles and compacts those files later."
+      }
+    ]
+  },
+  "systems/sliding-window-protocol": {
+    "used": [
+      {
+        "where": "TCP",
+        "what": "The receiver advertises a window, and the sender keeps at most that many unacknowledged bytes in flight."
+      },
+      {
+        "where": "HDLC",
+        "what": "A receiver that misses a frame sends REJ, and the sender goes back and resends from that frame."
+      }
+    ]
+  },
+  "systems/tcp-congestion-control": {
+    "origin": {
+      "who": "Van Jacobson",
+      "year": 1988,
+      "work": "Congestion Avoidance and Control, SIGCOMM"
+    },
+    "used": [
+      {
+        "where": "Linux",
+        "what": "CUBIC has been the default since 2006; other algorithms, such as BBR and Reno, can be chosen per socket."
+      },
+      {
+        "where": "QUIC",
+        "what": "RFC 9002 describes a window controller with slow start, recovery and congestion avoidance, similar to NewReno."
+      }
+    ]
+  },
+  "systems/distance-vector-routing": {
+    "used": [
+      {
+        "where": "RIP",
+        "what": "Routers send their distances to neighbours every 30 seconds, and a distance of 16 means unreachable."
+      },
+      {
+        "where": "Babel",
+        "what": "RFC 8966 defines a distance-vector protocol for wired and wireless mesh networks that avoids routing loops."
+      },
+      {
+        "where": "EIGRP",
+        "what": "Cisco's distance-vector protocol accepts a new route only when it is certain that the route has no loop."
+      }
+    ]
+  },
+  "systems/rendezvous-hashing": {
+    "origin": {
+      "who": "David Thaler and Chinya Ravishankar",
+      "year": 1996,
+      "work": "A Name-Based Mapping Scheme for Rendezvous, University of Michigan technical report"
+    },
+    "used": [
+      {
+        "where": "Apache Ignite",
+        "what": "The default affinity function gives each partition to the nodes with the highest hash scores."
+      },
+      {
+        "where": "GitHub load balancer",
+        "what": "The GLB Director ranks servers by rendezvous hashing to fill the table that maps connections to servers."
+      },
+      {
+        "where": "Squid",
+        "what": "Parent caches marked carp are chosen by the Cache Array Routing Protocol, which scores each URL against each one."
+      }
+    ]
+  },
+  "systems/dining-philosophers": {
+    "origin": {
+      "who": "Edsger Dijkstra",
+      "year": 1965,
+      "work": "Examination problem at Eindhoven; published in Hierarchical Ordering of Sequential Processes, Acta Informatica, 1971",
+      "note": "Dijkstra called it the dining quintuple; Tony Hoare gave it its present name."
+    },
+    "used": [
+      {
+        "where": "Linux",
+        "what": "The lockdep checker records the order in which locks are taken and warns when two orders could deadlock."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::lock and std::scoped_lock take several mutexes together by a method that avoids deadlock."
+      }
+    ]
+  },
+  "systems/peterson-algorithm": {
+    "origin": {
+      "who": "Gary Peterson",
+      "year": 1981,
+      "work": "Myths About the Mutual Exclusion Problem, Information Processing Letters"
+    }
+  },
+  "systems/readers-writers": {
+    "origin": {
+      "who": "P. J. Courtois, F. Heymans and David Parnas",
+      "year": 1971,
+      "work": "Concurrent Control with \"Readers\" and \"Writers\", Communications of the ACM",
+      "note": "The paper gives one solution that favours readers and one that favours writers."
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "A writer waiting on a sync.RWMutex blocks new readers, so that readers cannot starve it."
+      },
+      {
+        "where": "Java",
+        "what": "ReentrantReadWriteLock has an optional fair mode, in which threads get the lock roughly in arrival order."
+      },
+      {
+        "where": "POSIX",
+        "what": "The pthread_rwlock functions give C programs a lock with shared and exclusive modes."
+      }
+    ]
+  },
+  "systems/page-table-translation": {
+    "origin": {
+      "who": "Tom Kilburn and others",
+      "year": 1962,
+      "work": "One-Level Storage System, IRE Transactions on Electronic Computers",
+      "note": "The Atlas computer introduced paging; multi-level tables came later."
+    },
+    "used": [
+      {
+        "where": "x86-64",
+        "what": "The processor walks four levels of 512-entry tables, or five on some newer chips, when the TLB misses."
+      },
+      {
+        "where": "RISC-V",
+        "what": "The Sv39 scheme translates 39-bit addresses through three levels of 512-entry tables."
+      },
+      {
+        "where": "Linux",
+        "what": "Huge pages map 2 MB on x86-64 with one entry a level higher, so one TLB entry covers more memory."
+      }
+    ]
+  },
+  "systems/slab-allocator": {
+    "origin": {
+      "who": "Jeff Bonwick",
+      "year": 1994,
+      "work": "The Slab Allocator: An Object-Caching Kernel Memory Allocator, USENIX Summer Conference",
+      "note": "Written for SunOS 5.4."
+    },
+    "used": [
+      {
+        "where": "Linux",
+        "what": "The SLUB allocator serves kmalloc and the kernel object caches listed in /proc/slabinfo."
+      },
+      {
+        "where": "FreeBSD",
+        "what": "The zone allocator, UMA, cuts slabs into items of one size and keeps caches per processor."
+      },
+      {
+        "where": "memcached",
+        "what": "Memory is divided into slab classes, and each item goes in the class with the smallest chunk that fits it."
+      }
+    ]
+  },
+  "systems/write-ahead-log": {
+    "origin": {
+      "who": "C. Mohan, Don Haderle, Bruce Lindsay and others",
+      "year": 1992,
+      "work": "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging, ACM Transactions on Database Systems",
+      "note": "Write-ahead logging is older; ARIES is the best-known full recovery method built on it."
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "Changes reach the WAL before the data pages, and recovery and streaming replication both replay it."
+      },
+      {
+        "where": "SQLite",
+        "what": "In WAL mode, commits append to a separate log file, which is copied into the database at checkpoints."
+      },
+      {
+        "where": "ext4",
+        "what": "The jbd2 journal records metadata changes before they are written in place, and is replayed after a crash."
+      }
+    ]
+  },
+  "systems/mvcc": {
+    "origin": {
+      "who": "David Reed",
+      "year": 1978,
+      "work": "Naming and Synchronization in a Decentralized Computer System, MIT doctoral thesis"
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "Row versions carry the ids of the transactions that made and deleted them, xmin and xmax."
+      },
+      {
+        "where": "MySQL InnoDB",
+        "what": "A consistent read rebuilds older versions of a row from the undo log."
+      },
+      {
+        "where": "Oracle Database",
+        "what": "Queries read blocks as of their start, rebuilt from undo data where the blocks have since changed."
+      }
+    ]
+  },
+  "systems/bully-election": {
+    "origin": {
+      "who": "Hector Garcia-Molina",
+      "year": 1982,
+      "work": "Elections in a Distributed Computing System, IEEE Transactions on Computers"
+    }
+  },
+  "systems/chandy-lamport-snapshot": {
+    "origin": {
+      "who": "K. Mani Chandy and Leslie Lamport",
+      "year": 1985,
+      "work": "Distributed Snapshots: Determining Global States of Distributed Systems, ACM Transactions on Computer Systems"
+    },
+    "used": [
+      {
+        "where": "Apache Flink",
+        "what": "Checkpoint barriers flow with the records, and each operator saves its state as they pass."
+      },
+      {
+        "where": "Hazelcast",
+        "what": "Its stream engine, Jet, takes snapshots with barriers in a variant of the algorithm."
+      }
+    ]
+  },
+  "systems/paxos": {
+    "origin": {
+      "who": "Leslie Lamport",
+      "year": 1989,
+      "work": "The Part-Time Parliament, DEC research report; published in ACM Transactions on Computer Systems, 1998"
+    },
+    "used": [
+      {
+        "where": "Google Chubby",
+        "what": "The replicas of the lock service agree on their log with Paxos."
+      },
+      {
+        "where": "Google Spanner",
+        "what": "Each shard is replicated by its own Paxos group with a long-lived leader."
+      },
+      {
+        "where": "Apache Cassandra",
+        "what": "Lightweight transactions, those with an IF clause, run a round of Paxos among the replicas."
+      }
+    ]
+  },
+  "systems/lock-free-queue": {
+    "origin": {
+      "who": "Maged Michael and Michael Scott",
+      "year": 1996,
+      "work": "Simple, Fast, and Practical Non-Blocking and Blocking Concurrent Queue Algorithms, PODC",
+      "note": "The lock-free stack is due to R. Kent Treiber, 1986."
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "ConcurrentLinkedQueue is based on the Michael-Scott queue."
+      },
+      {
+        "where": "Boost.Lockfree",
+        "what": "boost::lockfree::queue is a Michael-Scott queue with tagged pointers against the ABA problem."
+      },
+      {
+        "where": "Go",
+        "what": "The runtime has a lock-free stack that packs a counter beside the pointer to prevent ABA."
+      }
+    ]
+  },
+  "systems/branch-predictor": {
+    "origin": {
+      "who": "James E. Smith",
+      "year": 1981,
+      "work": "A Study of Branch Prediction Strategies, International Symposium on Computer Architecture"
+    },
+    "used": [
+      {
+        "where": "Alpha 21264",
+        "what": "A tournament predictor chose for each branch between a local-history and a global-history predictor."
+      },
+      {
+        "where": "AMD Zen 2",
+        "what": "Adds a TAGE predictor, with tables indexed by different lengths of history, behind a faster perceptron one."
+      }
+    ]
+  },
+  "systems/power-of-two-choices": {
+    "origin": {
+      "who": "Yossi Azar, Andrei Broder, Anna Karlin and others",
+      "year": 1994,
+      "work": "Balanced Allocations, STOC"
+    },
+    "used": [
+      {
+        "where": "nginx",
+        "what": "The random two least_conn method picks two servers at random and uses the one with fewer active connections."
+      },
+      {
+        "where": "Envoy",
+        "what": "With equal weights, the least request balancer compares two random hosts by default."
+      },
+      {
+        "where": "HAProxy",
+        "what": "The random balancing method draws two servers by default and keeps the less loaded one."
+      }
+    ]
+  },
+  "systems/pid-controller": {
+    "origin": {
+      "who": "Nicolas Minorsky",
+      "year": 1922,
+      "work": "Directional Stability of Automatically Steered Bodies, Journal of the American Society of Naval Engineers",
+      "note": "The paper studied the steering of ships."
+    },
+    "used": [
+      {
+        "where": "Linux",
+        "what": "The power allocator thermal governor turns the temperature error into a power budget with a PID controller."
+      },
+      {
+        "where": "PX4 autopilot",
+        "what": "PID loops hold the rotation rates of a drone, inside slower loops for its attitude."
+      },
+      {
+        "where": "Marlin",
+        "what": "By default, the 3D printer firmware keeps the nozzle at its temperature with a PID loop."
+      }
+    ]
+  },
+  "systems/cache-simulator": {
+    "origin": {
+      "who": "Maurice Wilkes",
+      "year": 1965,
+      "work": "Slave Memories and Dynamic Storage Allocation, IEEE Transactions on Electronic Computers",
+      "note": "An early description of the cache; the three kinds of miss are Mark Hill's, from 1987."
+    },
+    "used": [
+      {
+        "where": "Valgrind",
+        "what": "Cachegrind can run a program against a simulated first-level and last-level cache and count the misses per line."
+      },
+      {
+        "where": "Intel Skylake",
+        "what": "The first-level data cache is 32 KB and 8-way: 64 sets of 64-byte lines."
+      }
+    ]
+  },
+  "systems/mesi-coherence": {
+    "origin": {
+      "who": "Mark Papamarcos and Janak Patel",
+      "year": 1984,
+      "work": "A Low-Overhead Coherence Solution for Multiprocessors with Private Cache Memories, International Symposium on Computer Architecture",
+      "note": "Also called the Illinois protocol."
+    },
+    "used": [
+      {
+        "where": "AMD64",
+        "what": "The architecture describes a MOESI protocol, which adds an Owned state for modified lines that are shared."
+      },
+      {
+        "where": "Intel Xeon",
+        "what": "Uses MESIF, in which the one cache holding a line in the Forward state answers requests for it."
+      },
+      {
+        "where": "gem5",
+        "what": "The architecture simulator ships MESI protocols that can be run and changed."
+      }
+    ]
+  },
+  "systems/tomasulo": {
+    "origin": {
+      "who": "Robert Tomasulo",
+      "year": 1967,
+      "work": "An Efficient Algorithm for Exploiting Multiple Arithmetic Units, IBM Journal of Research and Development"
+    },
+    "used": [
+      {
+        "where": "IBM System/360 Model 91",
+        "what": "Its floating-point unit was the first to run the algorithm."
+      },
+      {
+        "where": "Intel Pentium Pro",
+        "what": "Issued operations from a 20-entry reservation station and retired them in order from a reorder buffer."
+      }
+    ]
+  },
+  "systems/spinlocks-and-rcu": {
+    "origin": {
+      "who": "John Mellor-Crummey and Michael Scott",
+      "year": 1991,
+      "work": "Algorithms for Scalable Synchronization on Shared-Memory Multiprocessors, ACM Transactions on Computer Systems",
+      "note": "This is the MCS lock; Paul McKenney and John Slingwine published read-copy update in 1998."
+    },
+    "used": [
+      {
+        "where": "Linux spinlocks",
+        "what": "On x86, ticket locks gave way in version 4.2 to queued spinlocks, which build on the MCS lock."
+      },
+      {
+        "where": "Linux RCU",
+        "what": "Path lookup walks the directory entry cache under RCU, without taking a lock on each entry."
+      },
+      {
+        "where": "liburcu",
+        "what": "Brings read-copy-update to ordinary programs; the LTTng tracer uses it."
+      }
+    ]
+  },
+  "systems/quorum-replication": {
+    "origin": {
+      "who": "David Gifford",
+      "year": 1979,
+      "work": "Weighted Voting for Replicated Data, Symposium on Operating Systems Principles"
+    },
+    "used": [
+      {
+        "where": "Apache Cassandra",
+        "what": "Each request chooses its consistency level, such as ONE or QUORUM, which sets R or W."
+      },
+      {
+        "where": "Amazon Dynamo",
+        "what": "The 2007 design used configurable N, R and W with sloppy quorums and hinted handoff."
+      },
+      {
+        "where": "Riak",
+        "what": "N, R and W can be set for a bucket, and R and W also for a single request."
+      }
+    ]
+  },
+  "systems/pbft": {
+    "origin": {
+      "who": "Miguel Castro and Barbara Liskov",
+      "year": 1999,
+      "work": "Practical Byzantine Fault Tolerance, OSDI"
+    },
+    "used": [
+      {
+        "where": "Hyperledger Besu",
+        "what": "Its QBFT and IBFT 2.0 consensus use pre-prepare, prepare and commit messages, as in PBFT."
+      },
+      {
+        "where": "CometBFT",
+        "what": "The consensus engine formerly called Tendermint commits a block after two rounds of votes of over two thirds."
+      }
+    ]
+  },
+  "systems/generational-gc": {
+    "origin": {
+      "who": "Henry Lieberman and Carl Hewitt",
+      "year": 1983,
+      "work": "A Real-Time Garbage Collector Based on the Lifetimes of Objects, Communications of the ACM",
+      "note": "David Ungar's Generation Scavenging followed in 1984."
+    },
+    "used": [
+      {
+        "where": "HotSpot JVM",
+        "what": "A write barrier marks cards in a table, so a young collection finds old objects that point to young ones."
+      },
+      {
+        "where": ".NET",
+        "what": "The collector has generations 0, 1 and 2; survivors are promoted, and generation 0 is collected most often."
+      },
+      {
+        "where": "OCaml",
+        "what": "New values go in a minor heap, and survivors of a minor collection are copied to the major heap."
+      }
+    ]
+  },
+  "systems/mapreduce": {
+    "origin": {
+      "who": "Jeffrey Dean and Sanjay Ghemawat",
+      "year": 2004,
+      "work": "MapReduce: Simplified Data Processing on Large Clusters, OSDI"
+    },
+    "used": [
+      {
+        "where": "Apache Hadoop",
+        "what": "An open-source MapReduce over the HDFS file system, with combiners and speculative execution."
+      },
+      {
+        "where": "Apache Spark",
+        "what": "reduceByKey combines values on the map side before the shuffle, as a combiner does."
+      },
+      {
+        "where": "CouchDB",
+        "what": "Views are defined by a map function and an optional reduce function, and are updated as documents change."
+      }
+    ]
+  },
+  "systems/memory-locality": {
+    "used": [
+      {
+        "where": "C++ standard library",
+        "what": "std::vector keeps its elements in one block of memory; std::list allocates a separate node for each."
+      },
+      {
+        "where": "Java",
+        "what": "ArrayList holds one array of references; LinkedList makes a node object for every element."
+      },
+      {
+        "where": "Rust",
+        "what": "The LinkedList documentation says Vec or VecDeque is almost always the better choice, partly for their use of the CPU cache."
+      }
+    ]
+  }
+}

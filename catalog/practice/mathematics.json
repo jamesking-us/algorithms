@@ -1,0 +1,690 @@
+{
+  "mathematics/euclid-gcd": {
+    "origin": {
+      "who": "Euclid",
+      "year": -300,
+      "work": "Elements, Book VII",
+      "note": "The date is approximate."
+    },
+    "used": [
+      {
+        "where": "Python",
+        "what": "math.gcd uses Lehmer's speed-up of Euclid's algorithm when the integers are large."
+      },
+      {
+        "where": "Go",
+        "what": "The GCD method of math/big integers uses Lehmer's variant."
+      }
+    ]
+  },
+  "mathematics/sieve-of-eratosthenes": {
+    "origin": {
+      "who": "Eratosthenes, as reported by Nicomachus",
+      "year": 100,
+      "work": "Nicomachus of Gerasa, Introduction to Arithmetic",
+      "note": "The date is that of Nicomachus's book and is approximate; Eratosthenes lived in the third century BC."
+    },
+    "used": [
+      {
+        "where": "GMP",
+        "what": "A sieve supplies the primes for its factorial, binomial and primorial functions."
+      }
+    ]
+  },
+  "mathematics/fast-exponentiation": {
+    "used": [
+      {
+        "where": "Python",
+        "what": "pow with three arguments scans the bits of the exponent, and takes several at a time when it is long."
+      },
+      {
+        "where": "OpenSSL",
+        "what": "RSA and Diffie-Hellman use modular powers that take several exponent bits at a time."
+      }
+    ]
+  },
+  "mathematics/fisher-yates-shuffle": {
+    "origin": {
+      "who": "Ronald Fisher and Frank Yates",
+      "year": 1938,
+      "work": "Statistical Tables for Biological, Agricultural and Medical Research",
+      "note": "The version that swaps in place is Richard Durstenfeld's, from 1964."
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "Collections.shuffle walks the list from the end and swaps each place with a random earlier one or itself."
+      },
+      {
+        "where": "Python",
+        "what": "random.shuffle works in place from the last position down."
+      },
+      {
+        "where": "Go",
+        "what": "rand.Shuffle runs the same loop and calls a swap function given by the caller."
+      }
+    ]
+  },
+  "mathematics/extended-euclid": {
+    "used": [
+      {
+        "where": "Python",
+        "what": "pow(a, -1, m), available since version 3.8, finds the inverse by the extended algorithm."
+      },
+      {
+        "where": "GMP",
+        "what": "mpz_gcdext returns the greatest common divisor with both coefficients."
+      }
+    ]
+  },
+  "mathematics/newtons-method": {
+    "origin": {
+      "who": "Isaac Newton; Joseph Raphson",
+      "year": 1685,
+      "work": "First printed in John Wallis, A Treatise of Algebra",
+      "note": "Newton had the method by 1669; Raphson published a simpler iterative form in 1690."
+    },
+    "used": [
+      {
+        "where": "GMP",
+        "what": "Division of very large numbers computes an approximate reciprocal by Newton's iteration."
+      },
+      {
+        "where": "SPICE",
+        "what": "The circuit simulator solves the equations of transistors and diodes by Newton-Raphson iteration."
+      },
+      {
+        "where": "Quake III Arena",
+        "what": "Its fast inverse square root refines a guess made from the bits of the number with one Newton step."
+      }
+    ]
+  },
+  "mathematics/monte-carlo-estimation": {
+    "origin": {
+      "who": "Nicholas Metropolis and Stanislaw Ulam",
+      "year": 1949,
+      "work": "The Monte Carlo Method, Journal of the American Statistical Association"
+    },
+    "used": [
+      {
+        "where": "MCNP",
+        "what": "This code from Los Alamos follows random histories of neutrons, photons and other particles."
+      },
+      {
+        "where": "Blender Cycles",
+        "what": "The renderer averages many random light paths for each pixel."
+      }
+    ]
+  },
+  "mathematics/reservoir-sampling": {
+    "origin": {
+      "who": "Jeffrey Vitter",
+      "year": 1985,
+      "work": "Random Sampling with a Reservoir, ACM Transactions on Mathematical Software",
+      "note": "Vitter credits the basic method, his Algorithm R, to Alan Waterman."
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "ANALYZE picks its sample of rows with Vitter's Algorithm Z."
+      },
+      {
+        "where": "Apache Spark",
+        "what": "A range partitioner samples keys from each partition with a reservoir to choose its boundaries."
+      }
+    ]
+  },
+  "mathematics/linear-congruential-generator": {
+    "origin": {
+      "who": "Derrick Henry Lehmer",
+      "year": 1951,
+      "work": "Mathematical Methods in Large-Scale Computing Units, Symposium on Large-Scale Digital Calculating Machinery",
+      "note": "The talk was given in 1949; Lehmer's generator had no added constant."
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "java.util.Random is specified as a 48-bit generator of this kind that returns only high bits."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::minstd_rand is defined with multiplier 48271 and modulus 2147483647."
+      },
+      {
+        "where": "NumPy",
+        "what": "Its default generator, PCG64, scrambles the output of a 128-bit linear congruential generator."
+      }
+    ]
+  },
+  "mathematics/miller-rabin": {
+    "origin": {
+      "who": "Gary Miller; Michael Rabin",
+      "year": 1976,
+      "work": "Miller, Riemann's Hypothesis and Tests for Primality, Journal of Computer and System Sciences",
+      "note": "Rabin turned it into a randomised test; his own paper on it appeared in 1980."
+    },
+    "used": [
+      {
+        "where": "OpenSSL",
+        "what": "Candidate primes for RSA keys are tested with random bases after trial division."
+      },
+      {
+        "where": "Go",
+        "what": "ProbablyPrime in math/big combines Miller-Rabin rounds with a Baillie-PSW test."
+      }
+    ]
+  },
+  "mathematics/fast-fourier-transform": {
+    "origin": {
+      "who": "James Cooley and John Tukey",
+      "year": 1965,
+      "work": "An Algorithm for the Machine Calculation of Complex Fourier Series, Mathematics of Computation",
+      "note": "Gauss had a similar method around 1805, printed only after his death."
+    },
+    "used": [
+      {
+        "where": "FFTW",
+        "what": "This C library measures several ways to split a transform and keeps the fastest on the machine at hand."
+      },
+      {
+        "where": "Wi-Fi",
+        "what": "Since 802.11a, OFDM radios have used a fast transform to split the signal into subcarriers."
+      },
+      {
+        "where": "GMP",
+        "what": "Its largest multiplications use the Schönhage-Strassen method, a transform over modular integers."
+      }
+    ]
+  },
+  "mathematics/rsa": {
+    "origin": {
+      "who": "Ron Rivest, Adi Shamir and Leonard Adleman",
+      "year": 1977,
+      "work": "MIT technical memo; published in Communications of the ACM in 1978",
+      "note": "Clifford Cocks had found essentially the same system at GCHQ in 1973; that stayed secret until 1997."
+    },
+    "used": [
+      {
+        "where": "TLS certificates",
+        "what": "Many certificate authorities sign with RSA; the ISRG Root X1 key of Let's Encrypt has 4096 bits."
+      },
+      {
+        "where": "DKIM email signatures",
+        "what": "Mail servers sign messages with RSA and SHA-256, and publish the public key in DNS."
+      }
+    ]
+  },
+  "mathematics/gaussian-elimination": {
+    "origin": {
+      "who": "Unknown Chinese authors; commentary by Liu Hui",
+      "year": 263,
+      "work": "The Nine Chapters on the Mathematical Art",
+      "note": "The year is that of Liu Hui's commentary; the text is older, and Gauss's name was attached much later."
+    },
+    "used": [
+      {
+        "where": "TOP500 supercomputer list",
+        "what": "Machines are ranked by the LINPACK benchmark, which solves a huge dense system by elimination."
+      },
+      {
+        "where": "CryptoMiniSat",
+        "what": "This SAT solver runs Gauss-Jordan elimination on the XOR constraints it finds."
+      }
+    ]
+  },
+  "mathematics/chinese-remainder-theorem": {
+    "origin": {
+      "who": "Sunzi (the problem); Qin Jiushao (the general method)",
+      "year": 1247,
+      "work": "Qin Jiushao, Mathematical Treatise in Nine Sections",
+      "note": "The puzzle in Sunzi's manual is several centuries older."
+    },
+    "used": [
+      {
+        "where": "PKCS #1 (RFC 8017)",
+        "what": "The standard RSA private key format stores two short exponents and an inverse for this shortcut."
+      },
+      {
+        "where": "OpenSSL",
+        "what": "RSA private operations work modulo each prime separately and then combine the results."
+      }
+    ]
+  },
+  "mathematics/pollard-rho": {
+    "origin": {
+      "who": "John Pollard",
+      "year": 1975,
+      "work": "A Monte Carlo Method for Factorization, BIT"
+    },
+    "used": [
+      {
+        "where": "GNU factor",
+        "what": "The coreutils command uses it for the factors that trial division leaves."
+      },
+      {
+        "where": "PARI/GP",
+        "what": "Its integer factoring includes a Pollard rho stage before heavier methods."
+      }
+    ]
+  },
+  "mathematics/matrix-exponentiation": {
+    "used": [
+      {
+        "where": "NumPy",
+        "what": "numpy.linalg.matrix_power computes powers of a square matrix by repeated squaring."
+      }
+    ]
+  },
+  "mathematics/pascals-triangle": {
+    "origin": {
+      "who": "Blaise Pascal",
+      "year": 1665,
+      "work": "Traité du triangle arithmétique",
+      "note": "Printed after his death; the triangle was known centuries earlier in Persia, India and China."
+    }
+  },
+  "mathematics/euler-totient": {
+    "origin": {
+      "who": "Leonhard Euler",
+      "year": 1763,
+      "work": "Theoremata arithmetica nova methodo demonstrata, Novi Commentarii of the St Petersburg Academy",
+      "note": "The letter phi for it comes from Gauss, in 1801."
+    }
+  },
+  "mathematics/segmented-sieve": {
+    "origin": {
+      "who": "Carter Bays and Richard Hudson",
+      "year": 1977,
+      "work": "The segmented sieve of Eratosthenes and primes in arithmetic progressions to 10^12, BIT",
+      "note": "Richard Brent had already sieved in segments for a 1973 paper on gaps between primes."
+    },
+    "used": [
+      {
+        "where": "primesieve",
+        "what": "This C++ library sieves one block at a time, sized to fit the processor's cache."
+      }
+    ]
+  },
+  "mathematics/bisection-method": {
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.optimize.bisect is the plain method, and brentq falls back on bisection steps."
+      },
+      {
+        "where": "Boost.Math",
+        "what": "Its root-finding tools include a bisect function that needs only a bracket."
+      }
+    ]
+  },
+  "mathematics/secant-method": {
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.optimize.newton uses the secant method when no derivative is given."
+      }
+    ]
+  },
+  "mathematics/numerical-integration": {
+    "origin": {
+      "who": "Thomas Simpson",
+      "year": 1743,
+      "work": "Mathematical Dissertations on a Variety of Physical and Analytical Subjects",
+      "note": "The rule named after him was known earlier; Kepler had a form of it in 1615."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.integrate has trapezoid and simpson functions for data given at sample points."
+      },
+      {
+        "where": "MATLAB",
+        "what": "trapz integrates sampled data by the trapezoid rule."
+      }
+    ]
+  },
+  "mathematics/horners-method": {
+    "origin": {
+      "who": "William George Horner",
+      "year": 1819,
+      "work": "A new method of solving numerical equations of all orders, by continuous approximation, Philosophical Transactions of the Royal Society",
+      "note": "The scheme is older: Qin Jiushao used it in 1247."
+    },
+    "used": [
+      {
+        "where": "NumPy",
+        "what": "numpy.polyval evaluates a polynomial with Horner's scheme."
+      },
+      {
+        "where": "Java",
+        "what": "String.hashCode is a polynomial in 31 over the characters, computed by a Horner loop."
+      }
+    ]
+  },
+  "mathematics/lagrange-interpolation": {
+    "origin": {
+      "who": "Edward Waring; Joseph-Louis Lagrange",
+      "year": 1779,
+      "work": "Waring, Problems concerning Interpolations, Philosophical Transactions of the Royal Society",
+      "note": "Lagrange published the formula in 1795."
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "BarycentricInterpolator evaluates the same polynomial in its stable barycentric form."
+      },
+      {
+        "where": "Chebfun",
+        "what": "Functions are stored as values at Chebyshev points and evaluated by the barycentric formula."
+      }
+    ]
+  },
+  "mathematics/lu-decomposition": {
+    "origin": {
+      "who": "Alan Turing",
+      "year": 1948,
+      "work": "Rounding-off Errors in Matrix Processes, Quarterly Journal of Mechanics and Applied Mathematics",
+      "note": "Tadeusz Banachiewicz is often credited with an earlier form, from 1938."
+    },
+    "used": [
+      {
+        "where": "LAPACK",
+        "what": "dgetrf factors a dense matrix with partial pivoting; many numerical packages call it."
+      },
+      {
+        "where": "SciPy",
+        "what": "scipy.sparse.linalg.splu factors sparse matrices with the SuperLU library."
+      }
+    ]
+  },
+  "mathematics/power-iteration": {
+    "origin": {
+      "who": "Richard von Mises and Hilda Pollaczek-Geiringer",
+      "year": 1929,
+      "work": "Praktische Verfahren der Gleichungsauflösung, Zeitschrift für Angewandte Mathematik und Mechanik",
+      "note": "Alston Householder credited the first treatment to Müntz, in 1913."
+    },
+    "used": [
+      {
+        "where": "Google PageRank",
+        "what": "The original ranking of web pages was computed by power iteration on the link matrix."
+      },
+      {
+        "where": "NetworkX",
+        "what": "Its pagerank function iterates until the ranks stop changing."
+      },
+      {
+        "where": "PyTorch",
+        "what": "Spectral normalisation estimates a weight matrix's largest singular value by power iteration."
+      }
+    ]
+  },
+  "mathematics/runge-kutta": {
+    "origin": {
+      "who": "Carl Runge; Wilhelm Kutta",
+      "year": 1895,
+      "work": "Runge, Über die numerische Auflösung von Differentialgleichungen, Mathematische Annalen",
+      "note": "Kutta gave the classical fourth-order method in 1901."
+    },
+    "used": [
+      {
+        "where": "MATLAB",
+        "what": "ode45 is an adaptive pair of orders four and five by Dormand and Prince."
+      },
+      {
+        "where": "SciPy",
+        "what": "solve_ivp uses the same Dormand-Prince pair by default, under the name RK45."
+      }
+    ]
+  },
+  "mathematics/diffie-hellman": {
+    "origin": {
+      "who": "Whitfield Diffie and Martin Hellman",
+      "year": 1976,
+      "work": "New Directions in Cryptography, IEEE Transactions on Information Theory",
+      "note": "Hellman later asked that Ralph Merkle's name be added to the method."
+    },
+    "used": [
+      {
+        "where": "TLS 1.3",
+        "what": "Full handshakes with certificates agree on fresh keys this way, usually on an elliptic curve."
+      },
+      {
+        "where": "WireGuard",
+        "what": "The handshake combines several exchanges on Curve25519."
+      },
+      {
+        "where": "SSH",
+        "what": "Each connection starts with a key exchange of this kind before anyone logs in."
+      }
+    ]
+  },
+  "mathematics/box-muller-transform": {
+    "origin": {
+      "who": "George Box and Mervin Muller",
+      "year": 1958,
+      "work": "A Note on the Generation of Random Normal Deviates, Annals of Mathematical Statistics"
+    },
+    "used": [
+      {
+        "where": "NVIDIA cuRAND",
+        "what": "It is one of the methods the GPU library offers for normally distributed numbers."
+      },
+      {
+        "where": "NumPy",
+        "what": "The older RandomState class draws normal numbers with the polar variant of the method."
+      }
+    ]
+  },
+  "mathematics/big-integer-arithmetic": {
+    "used": [
+      {
+        "where": "CPython",
+        "what": "Integers are arrays of 30-bit digits on most machines, with Karatsuba multiplication for long ones."
+      },
+      {
+        "where": "GMP",
+        "what": "Numbers are arrays of machine words, with several multiplication methods chosen by size."
+      }
+    ]
+  },
+  "mathematics/linear-sieve": {
+    "origin": {
+      "who": "David Gries and Jayadev Misra",
+      "year": 1978,
+      "work": "A Linear Sieve Algorithm for Finding Prime Numbers, Communications of the ACM"
+    }
+  },
+  "mathematics/baby-step-giant-step": {
+    "origin": {
+      "who": "Daniel Shanks",
+      "year": 1971,
+      "work": "Class Number, a Theory of Factorization, and Genera, Proceedings of Symposia in Pure Mathematics"
+    },
+    "used": [
+      {
+        "where": "SymPy",
+        "what": "Its discrete_log function picks this method for some group orders, and others such as Pollard rho elsewhere."
+      }
+    ]
+  },
+  "mathematics/continued-fractions": {
+    "used": [
+      {
+        "where": "Python",
+        "what": "Fraction.limit_denominator finds the closest fraction with a bounded denominator from the convergents."
+      },
+      {
+        "where": "Shor's algorithm",
+        "what": "The classical last step reads the period from a measured fraction by its continued fraction."
+      }
+    ]
+  },
+  "mathematics/gauss-seidel": {
+    "origin": {
+      "who": "Carl Jacobi; Philipp Ludwig von Seidel",
+      "year": 1845,
+      "work": "Jacobi's paper on the linear equations of least squares, Astronomische Nachrichten",
+      "note": "Seidel's paper is from 1874; Gauss described an iteration of this kind in a letter of 1823."
+    },
+    "used": [
+      {
+        "where": "HPCG benchmark",
+        "what": "This supercomputer benchmark smooths with symmetric Gauss-Seidel sweeps inside a multigrid method."
+      },
+      {
+        "where": "hypre",
+        "what": "Its algebraic multigrid solver offers Jacobi and Gauss-Seidel sweeps as smoothers."
+      }
+    ]
+  },
+  "mathematics/qr-decomposition": {
+    "origin": {
+      "who": "Jørgen Pedersen Gram; Erhard Schmidt",
+      "year": 1883,
+      "work": "Gram's paper on series and least squares, Journal für die reine und angewandte Mathematik",
+      "note": "This is the orthogonalisation behind the method; Schmidt's paper followed in 1907."
+    },
+    "used": [
+      {
+        "where": "LAPACK",
+        "what": "dgeqrf computes the factorisation with blocked Householder reflections."
+      },
+      {
+        "where": "R",
+        "what": "lm fits linear models through a QR decomposition of the design matrix."
+      }
+    ]
+  },
+  "mathematics/cordic": {
+    "origin": {
+      "who": "Jack Volder",
+      "year": 1959,
+      "work": "The CORDIC Trigonometric Computing Technique, IRE Transactions on Electronic Computers"
+    },
+    "used": [
+      {
+        "where": "STM32G4 microcontrollers",
+        "what": "A CORDIC unit on the chip computes sines, cosines and related functions for motor control."
+      },
+      {
+        "where": "AMD (Xilinx) FPGAs",
+        "what": "A ready-made CORDIC core for rotations, square roots and similar functions comes with the design tools."
+      }
+    ]
+  },
+  "mathematics/hamming-code": {
+    "origin": {
+      "who": "Richard Hamming",
+      "year": 1950,
+      "work": "Error Detecting and Error Correcting Codes, Bell System Technical Journal"
+    },
+    "used": [
+      {
+        "where": "ECC memory",
+        "what": "Server memory classically stores 8 check bits with each 64 data bits, to correct one flip and detect two."
+      },
+      {
+        "where": "Linux kernel",
+        "what": "A software Hamming code is available for correcting single-bit errors in NAND flash."
+      }
+    ]
+  },
+  "mathematics/reed-solomon-code": {
+    "origin": {
+      "who": "Irving Reed and Gustave Solomon",
+      "year": 1960,
+      "work": "Polynomial Codes over Certain Finite Fields, Journal of the Society for Industrial and Applied Mathematics"
+    },
+    "used": [
+      {
+        "where": "Compact disc",
+        "what": "Two interleaved Reed-Solomon codes let a player repair the damage from scratches."
+      },
+      {
+        "where": "QR codes",
+        "what": "Four levels of redundancy let a reader recover from about 7 to 30 per cent damage."
+      },
+      {
+        "where": "Hadoop HDFS",
+        "what": "An erasure coding policy stores six data blocks with three parity blocks in place of three copies."
+      }
+    ]
+  },
+  "mathematics/fourier-epicycles": {},
+  "mathematics/alias-method": {
+    "origin": {
+      "who": "Alastair Walker",
+      "year": 1974,
+      "work": "New fast method for generating discrete random numbers with arbitrary frequency distributions, Electronics Letters",
+      "note": "Michael Vose gave the linear-time table construction in 1991."
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "sample() uses Walker's method for weighted draws with replacement with more than 200 reasonably likely values."
+      },
+      {
+        "where": "GNU Scientific Library",
+        "what": "gsl_ran_discrete draws from a table prepared by Walker's method."
+      }
+    ]
+  },
+  "mathematics/svd-compression": {
+    "origin": {
+      "who": "Carl Eckart and Gale Young",
+      "year": 1936,
+      "work": "The Approximation of One Matrix by Another of Lower Rank, Psychometrika",
+      "note": "The decomposition itself goes back to Beltrami in 1873 and Jordan in 1874."
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "TruncatedSVD keeps only the strongest components, for example of a word-by-document matrix."
+      },
+      {
+        "where": "NumPy",
+        "what": "numpy.linalg.svd returns the full decomposition, computed by LAPACK."
+      }
+    ]
+  },
+  "mathematics/kahan-summation": {
+    "origin": {
+      "who": "William Kahan",
+      "year": 1965,
+      "work": "Further remarks on reducing truncation errors, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Python",
+        "what": "Since version 3.12 the built-in sum() uses a compensated method for floating-point numbers."
+      },
+      {
+        "where": "Java",
+        "what": "The OpenJDK implementation of DoubleStream.sum() uses compensated summation."
+      },
+      {
+        "where": "DuckDB",
+        "what": "The fsum aggregate, also called kahan_sum, trades some speed for a more accurate total."
+      }
+    ]
+  },
+  "mathematics/shamir-secret-sharing": {
+    "origin": {
+      "who": "Adi Shamir",
+      "year": 1979,
+      "work": "How to Share a Secret, Communications of the ACM",
+      "note": "George Blakley published a different scheme for the same problem in the same year."
+    },
+    "used": [
+      {
+        "where": "HashiCorp Vault",
+        "what": "By default the key that unseals the server is split into five shares, any three of which are enough."
+      },
+      {
+        "where": "SLIP-39 wallet backups",
+        "what": "This standard splits a cryptocurrency wallet's seed into Shamir shares, each written as a list of words."
+      }
+    ]
+  }
+}

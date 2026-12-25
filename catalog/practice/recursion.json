@@ -1,0 +1,273 @@
+{
+  "recursion/call-stack": {
+    "origin": {
+      "who": "Edsger W. Dijkstra",
+      "year": 1960,
+      "work": "Recursive Programming, Numerische Mathematik",
+      "note": "It explains how one stack can hold the variables and return points of every open call."
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "Each goroutine starts with a small stack, which the runtime copies to a larger one when calls go deep."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "The max_stack_depth setting stops a query with an error before deep recursion overruns the real stack."
+      }
+    ]
+  },
+  "recursion/tower-of-hanoi": {
+    "origin": {
+      "who": "Édouard Lucas",
+      "year": 1883,
+      "work": "La Tour d'Hanoï, a puzzle sold under the name N. Claus",
+      "note": "N. Claus de Siam is an anagram of Lucas d'Amiens."
+    },
+    "used": [
+      {
+        "where": "GNU Emacs",
+        "what": "The command M-x hanoi plays the solution as an animation in a text window."
+      },
+      {
+        "where": "Acronis Backup 11.5",
+        "what": "Offers a Tower of Hanoi backup scheme, in which each level is used half as often as the one before."
+      }
+    ]
+  },
+  "recursion/permutations-and-subsets": {
+    "used": [
+      {
+        "where": "Ruby",
+        "what": "Array#permutation yields every ordering of an array, or of a given number of its elements."
+      },
+      {
+        "where": "Rust itertools crate",
+        "what": "powerset and permutations iterate over all subsets and all orderings."
+      }
+    ]
+  },
+  "recursion/flood-fill": {
+    "origin": {
+      "who": "Alvy Ray Smith",
+      "year": 1979,
+      "work": "Tint Fill, ACM SIGGRAPH Conference"
+    },
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "cv::floodFill paints the region around a seed point, with a tolerance for similar colours."
+      },
+      {
+        "where": "Pillow",
+        "what": "ImageDraw.floodfill fills an area of an image from one starting pixel."
+      }
+    ]
+  },
+  "recursion/n-queens": {
+    "origin": {
+      "who": "Max Bezzel",
+      "year": 1848,
+      "work": "The eight queens puzzle, Schachzeitung (Berlin)",
+      "note": "Bezzel posed the puzzle; Franz Nauck published solutions in 1850."
+    },
+    "used": [
+      {
+        "where": "Barcelona OpenMP Tasks Suite",
+        "what": "Its nqueens benchmark counts solutions by backtracking, with a parallel task for each placement."
+      }
+    ]
+  },
+  "recursion/sudoku-solver": {
+    "origin": {
+      "who": "Howard Garns",
+      "year": 1979,
+      "work": "Number Place, a puzzle in a Dell magazine",
+      "note": "Garns is generally credited with the puzzle. The name Sudoku came later, in Japan."
+    },
+    "used": [
+      {
+        "where": "GNOME Sudoku",
+        "what": "Makes its puzzles with the QQwing library, whose solver applies logic first, then guesses and rolls back."
+      }
+    ]
+  },
+  "recursion/karatsuba-multiplication": {
+    "origin": {
+      "who": "Anatoly Karatsuba and Yuri Ofman",
+      "year": 1962,
+      "work": "Multiplication of Multidigit Numbers on Automata, Doklady Akademii Nauk SSSR",
+      "note": "The multiplication method is Karatsuba's, found in 1960."
+    },
+    "used": [
+      {
+        "where": "CPython",
+        "what": "int multiplication switches to it once both numbers have more than 70 internal 30-bit digits."
+      },
+      {
+        "where": "Go",
+        "what": "math/big uses it above a tuned length and the schoolbook method below."
+      },
+      {
+        "where": "OpenSSL",
+        "what": "Its big-number library has a recursive Karatsuba routine, bn_mul_recursive."
+      }
+    ]
+  },
+  "recursion/closest-pair-of-points": {
+    "origin": {
+      "who": "Michael Shamos and Dan Hoey",
+      "year": 1975,
+      "work": "Closest-Point Problems, IEEE Symposium on Foundations of Computer Science"
+    }
+  },
+  "recursion/strassen-multiplication": {
+    "origin": {
+      "who": "Volker Strassen",
+      "year": 1969,
+      "work": "Gaussian Elimination Is Not Optimal, Numerische Mathematik"
+    },
+    "used": [
+      {
+        "where": "M4RI",
+        "what": "Multiplies large matrices of single bits with the Strassen-Winograd form above a cutoff size."
+      },
+      {
+        "where": "FLINT",
+        "what": "This number theory library uses the method for large matrices of exact integers."
+      }
+    ]
+  },
+  "recursion/knights-tour": {
+    "origin": {
+      "who": "H. C. von Warnsdorff",
+      "year": 1823,
+      "work": "Des Rösselsprungs einfachste und allgemeinste Lösung",
+      "note": "The year is that of the rule; Euler had written about the tours themselves in 1759."
+    }
+  },
+  "recursion/gray-code": {
+    "origin": {
+      "who": "Frank Gray",
+      "year": 1953,
+      "work": "Pulse Code Communication, United States patent",
+      "note": "Gray filed the patent at Bell Labs in 1947."
+    },
+    "used": [
+      {
+        "where": "IEEE 802.11 (Wi-Fi)",
+        "what": "Neighbouring points of its signal constellations differ in one bit, so a near miss costs a single bit error."
+      }
+    ]
+  },
+  "recursion/combinations": {
+    "used": [
+      {
+        "where": "R",
+        "what": "combn lists every way to choose m elements and can apply a function to each choice."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "LeavePOut uses every choice of p samples as a test set once."
+      }
+    ]
+  },
+  "recursion/maximum-subarray-divide-and-conquer": {
+    "origin": {
+      "who": "Michael Shamos, reported by Jon Bentley",
+      "year": 1984,
+      "work": "Programming Pearls: Algorithm Design Techniques, Communications of the ACM",
+      "note": "Ulf Grenander posed the problem in 1977."
+    }
+  },
+  "recursion/counting-inversions": {
+    "origin": {
+      "who": "William R. Knight",
+      "year": 1966,
+      "work": "A Computer Method for Calculating Kendall's Tau with Ungrouped Data, Journal of the American Statistical Association",
+      "note": "Knight counted the exchanges made by a merge sort."
+    },
+    "used": [
+      {
+        "where": "Apache Commons Math",
+        "what": "KendallsCorrelation counts swaps during a merge sort, following Knight's paper."
+      },
+      {
+        "where": "SciPy",
+        "what": "kendalltau counts discordant pairs, which are inversions, with a tree of counts in place of a merge."
+      }
+    ]
+  },
+  "recursion/skyline-problem": {
+    "used": [
+      {
+        "where": "LilyPond",
+        "what": "This music engraver builds outlines of notation by merging partial skylines in pairs, and spaces staves with them."
+      }
+    ]
+  },
+  "recursion/dancing-links": {
+    "origin": {
+      "who": "Donald Knuth",
+      "year": 2000,
+      "work": "Dancing Links, in Millennial Perspectives in Computer Science",
+      "note": "Knuth credits the unlinking trick to Hirosi Hitotumatu and Kohei Noshita, 1979."
+    },
+    "used": [
+      {
+        "where": "SageMath",
+        "what": "Its dancing links solver handles exact cover problems, such as tilings with polyominoes."
+      }
+    ]
+  },
+  "recursion/recursive-fractals": {
+    "origin": {
+      "who": "Helge von Koch",
+      "year": 1904,
+      "work": "Sur une courbe continue sans tangente, obtenue par une construction géométrique élémentaire, Arkiv för Matematik",
+      "note": "This is the Koch curve; Wacław Sierpiński described his triangle in 1915."
+    },
+    "used": [
+      {
+        "where": "Python",
+        "what": "The turtle demo that ships with it draws Koch and Hilbert curves with recursive methods."
+      }
+    ]
+  },
+  "recursion/integer-partitions": {
+    "origin": {
+      "who": "Leonhard Euler",
+      "year": 1748,
+      "work": "Introductio in analysin infinitorum",
+      "note": "The book has a chapter on partitions and their generating function."
+    },
+    "used": [
+      {
+        "where": "SymPy",
+        "what": "sympy.utilities.iterables.partitions generates the partitions of n one by one."
+      },
+      {
+        "where": "SageMath",
+        "what": "Partitions(n) can be listed, counted and sampled at random."
+      }
+    ]
+  },
+  "recursion/josephus-problem": {},
+  "recursion/ackermann-function": {
+    "origin": {
+      "who": "Wilhelm Ackermann",
+      "year": 1928,
+      "work": "Zum Hilbertschen Aufbau der reellen Zahlen, Mathematische Annalen",
+      "note": "His function had three arguments; the usual two-argument form goes back to Rózsa Péter and Raphael Robinson."
+    }
+  },
+  "recursion/balanced-parentheses": {},
+  "recursion/word-search": {
+    "used": [
+      {
+        "where": "NetBSD",
+        "what": "Its boggle game checks a word by tracing it through the board recursively, freeing each cube on the way back."
+      }
+    ]
+  }
+}

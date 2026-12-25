@@ -130,6 +130,34 @@ export function experiments(id: string): Experiment[] {
   return tries![id] ?? [];
 }
 
+/** Where a topic came from and where it runs today (catalog/practice/<module>.json). */
+export interface Practice {
+  origin?: { who: string; year: number; work: string; note?: string };
+  used?: { where: string; what: string }[];
+}
+
+const practices = new Map<string, Record<string, Practice>>();
+
+export function practice(id: string): Practice {
+  const module = id.split('/')[0];
+  if (!practices.has(module)) {
+    const path = join(CATALOG, 'practice', `${module}.json`);
+    practices.set(module, existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : {});
+  }
+  return practices.get(module)![id] ?? {};
+}
+
+let kept: Record<string, { says: string }[]> | null = null;
+
+/** What stays true while a topic runs (catalog/invariants.json), for the player to show and check. */
+export function invariants(id: string): { says: string }[] {
+  if (!kept) {
+    const path = join(CATALOG, 'invariants.json');
+    kept = existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')).topics : {};
+  }
+  return kept![id] ?? [];
+}
+
 /** The languages a topic is implemented in, in tab order. */
 export function languages(topic: Topic): Lang[] {
   return LANGS.filter((lang) => source(topic, lang) !== null);

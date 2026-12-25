@@ -1,0 +1,114 @@
+{
+  "about": "What stays true while each algorithm runs. Every rule is checked against the picture at every step, and a test holds each one against every recording of its topic. `check` is what is tested, over positions `from`..`to` of array `on` (or the positions marked `where`); `checked` names the range or pointer set at the top of a loop, for a rule promised only there. See web/player/src/invariant.ts.",
+  "topics": {
+    "sorting/bubble-sort": [
+      { "says": "Every bar marked Final is where it will end: each sweep carries the largest value left to its place.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/cocktail-shaker-sort": [
+      { "says": "Every bar marked Final is where it will end: sweeps place the largest value left on the right and the smallest on the left.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/selection-sort": [
+      { "says": "The bars marked Final are the smallest values, in order, and never move again.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/insertion-sort": [
+      { "says": "Each time a new value is taken, everything to its left is already in order.", "check": "sorted", "on": "a", "from": "prefix.lo", "to": "prefix.hi - 1", "checked": "prefix", "name": "in order" }
+    ],
+    "sorting/binary-insertion-sort": [
+      { "says": "Each time a new value is taken, everything to its left is already in order.", "check": "sorted", "on": "a", "from": "prefix.lo", "to": "prefix.hi - 1", "checked": "prefix", "name": "in order" },
+      { "says": "The stretch being searched for the new value's place is in order, which is what lets a binary search work.", "check": "sorted", "on": "a", "from": "search.lo", "to": "search.hi", "name": "in order" }
+    ],
+    "sorting/gnome-sort": [
+      { "says": "Each time the gnome reaches new ground, everything behind it is in order.", "check": "sorted", "on": "a", "from": "prefix.lo", "to": "prefix.hi - 1", "checked": "prefix", "name": "in order" }
+    ],
+    "sorting/heapsort": [
+      { "says": "Every bar marked Final is where it will end.", "check": "final", "on": "a", "where": "done", "name": "in final place" },
+      { "says": "Nothing still in the heap is larger than the values already placed.", "check": "compare", "on": "a", "from": "heap.lo", "to": "heap.hi", "rel": "<=", "than": "@heap.hi + 1", "name": "no larger than the placed values" }
+    ],
+    "sorting/quicksort": [
+      { "says": "A pivot, once placed, is in its final position: partitioning never moves it again.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/three-way-quicksort": [
+      { "says": "Every bar marked Final is where it will end: a whole block of values equal to the pivot is placed at once.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/dual-pivot-quicksort": [
+      { "says": "Both pivots, once placed, are in their final positions.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/introsort": [
+      { "says": "Every bar marked Final is where it will end, whichever of the three sorts placed it.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/merge-sort": [
+      { "says": "When two runs are about to be merged, each is already in order.", "check": "sorted", "on": "a", "ranges": "aux", "from": "left run.lo", "to": "left run.hi", "checked": "left run", "name": "left run in order" },
+      { "says": "When two runs are about to be merged, each is already in order.", "check": "sorted", "on": "a", "ranges": "aux", "from": "right run.lo", "to": "right run.hi", "checked": "right run", "name": "right run in order" }
+    ],
+    "sorting/timsort": [
+      { "says": "The two runs being merged are each in order.", "check": "sorted", "on": "buffer", "from": "left run.lo", "to": "left run.hi", "name": "in order" },
+      { "says": "The two runs being merged are each in order.", "check": "sorted", "on": "buffer", "from": "right run.lo", "to": "right run.hi", "name": "in order" }
+    ],
+    "sorting/cycle-sort": [
+      { "says": "A value is written once, straight into its final place.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/pancake-sort": [
+      { "says": "Every pancake marked Final is where it will end: each pair of flips puts the largest one left at the bottom of the rest.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "sorting/counting-sort": [
+      { "says": "A value written to the output is in its final place: the counts say exactly where each belongs.", "check": "final", "on": "output", "where": "done", "name": "in final place" }
+    ],
+    "sorting/tree-sort": [
+      { "says": "The tree is a search tree after every insertion: smaller keys to the left of a node, the others to its right.", "check": "search-tree", "on": "tree" }
+    ],
+    "searching/quickselect": [
+      { "says": "A pivot, once placed, is in its final position, so the answer can only be on one side of it.", "check": "final", "on": "a", "where": "done", "name": "in final place" }
+    ],
+    "searching/binary-search": [
+      { "says": "If the target is in the array at all, it is inside the stretch still being searched.", "check": "contains", "on": "a", "from": "search.lo", "to": "search.hi", "what": "target", "name": "the target can only be here" }
+    ],
+    "searching/exponential-search": [
+      { "says": "If the target is in the array at all, it is inside the stretch still being searched.", "check": "contains", "on": "a", "from": "search.lo", "to": "search.hi", "what": "target", "name": "the target can only be here" }
+    ],
+    "searching/fibonacci-search": [
+      { "says": "If the target is in the array at all, it is inside the stretch still being searched.", "check": "contains", "on": "a", "from": "search.lo", "to": "search.hi", "what": "target", "name": "the target can only be here" }
+    ],
+    "searching/interpolation-search": [
+      { "says": "If the target is in the array at all, it is inside the stretch still being searched.", "check": "contains", "on": "a", "from": "search.lo", "to": "search.hi", "what": "target", "name": "the target can only be here" }
+    ],
+    "searching/rotated-array-search": [
+      { "says": "If the target is in the array at all, it is inside the stretch still being searched.", "check": "contains", "on": "a", "from": "search.lo", "to": "search.hi", "what": "target", "name": "the target can only be here" },
+      { "says": "The half named as sorted really is in order: that is what tells the search which half to keep.", "check": "sorted", "on": "a", "from": "sorted half.lo", "to": "sorted half.hi", "name": "in order" }
+    ],
+    "searching/dutch-national-flag": [
+      { "says": "Everything left of low is a 0.", "check": "compare", "on": "a", "from": "0", "to": "low - 1", "rel": "<=", "than": "0", "name": "all 0" },
+      { "says": "Everything from low up to mid is a 1.", "check": "sorted", "on": "a", "from": "low", "to": "mid - 1", "name": "all 1" },
+      { "says": "Everything right of high is a 2.", "check": "compare", "on": "a", "from": "high + 1", "to": "last", "rel": ">=", "than": "2", "name": "all 2" }
+    ],
+    "trees/binary-search-tree": [
+      { "says": "At every node, smaller keys are in its left subtree and larger keys in its right, before and after every insertion and removal.", "check": "search-tree", "on": "tree" }
+    ],
+    "trees/avl-tree": [
+      { "says": "Rotations change the shape, never the order: at every node, smaller keys stay on its left and larger keys on its right.", "check": "search-tree", "on": "tree" }
+    ],
+    "trees/red-black-tree": [
+      { "says": "Recolouring and rotating never disturb the order: at every node, smaller keys stay on its left and larger keys on its right.", "check": "search-tree", "on": "tree" }
+    ],
+    "trees/treap": [
+      { "says": "Rotations by priority never disturb the order of the keys: smaller on the left of every node, larger on its right.", "check": "search-tree", "on": "tree" }
+    ],
+    "trees/scapegoat-tree": [
+      { "says": "A rebuild changes the shape of a subtree, never the order of its keys: smaller on the left of every node, larger on its right.", "check": "search-tree", "on": "tree" }
+    ],
+    "trees/aa-tree": [
+      { "says": "Skew and split change the shape, never the order: smaller keys on the left of every node, larger on its right.", "check": "search-tree", "on": "tree" }
+    ],
+    "trees/order-statistic-tree": [
+      { "says": "At every node, smaller keys are in its left subtree and larger keys in its right: the sizes kept in the nodes count on it.", "check": "search-tree", "on": "tree" }
+    ],
+    "graphs/dijkstra": [
+      { "says": "Once a node is settled, its distance never changes: it is already the shortest.", "check": "settled", "on": "g", "state": "done" }
+    ],
+    "graphs/dials-algorithm": [
+      { "says": "Once a node is settled, its distance never changes: it is already the shortest.", "check": "settled", "on": "g", "state": "done" }
+    ],
+    "graphs/prim": [
+      { "says": "Once a node has joined the tree, the cost at which it joined never changes.", "check": "settled", "on": "g", "state": "done" }
+    ]
+  }
+}

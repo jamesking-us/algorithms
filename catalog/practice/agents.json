@@ -1,0 +1,693 @@
+{
+  "agents/agent-loop": {
+    "origin": {
+      "who": "Shunyu Yao, Jeffrey Zhao, Dian Yu and others",
+      "year": 2022,
+      "work": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "note": "An early, widely cited form of the loop, in which reasoning, actions and observations alternate."
+    },
+    "used": [
+      {
+        "where": "OpenAI Agents SDK",
+        "what": "The runner calls the model, runs the tools it asks for and sends the results back, until there is a final answer."
+      }
+    ]
+  },
+  "agents/pass-at-k": {
+    "origin": {
+      "who": "Mark Chen and others",
+      "year": 2021,
+      "work": "Evaluating Large Language Models Trained on Code",
+      "note": "They credit Kulal and others (2019) for pass@k and give an unbiased estimate; pass^k came with tau-bench in 2024."
+    },
+    "used": [
+      {
+        "where": "HumanEval",
+        "what": "This set of programming problems, released with the 2021 paper, reports pass@k from unit tests."
+      },
+      {
+        "where": "tau-bench",
+        "what": "This benchmark of customer-service tasks reports pass^k to show how consistent an agent is."
+      }
+    ]
+  },
+  "agents/prompt-chaining": {
+    "origin": {
+      "who": "Tongshuang Wu, Michael Terry and Carrie Cai",
+      "year": 2021,
+      "work": "AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts (CHI 2022)"
+    }
+  },
+  "agents/routing": {
+    "used": [
+      {
+        "where": "vLLM Semantic Router",
+        "what": "Classifies each request, sends it to the model set for its category, and falls back to a default model when unsure."
+      },
+      {
+        "where": "OpenAI Agents SDK",
+        "what": "A triage agent can hand a conversation over to a specialist agent, such as one for billing or refunds."
+      }
+    ]
+  },
+  "agents/self-consistency-voting": {
+    "origin": {
+      "who": "Xuezhi Wang, Jason Wei, Dale Schuurmans and others",
+      "year": 2022,
+      "work": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "note": "This is the voting half of the topic."
+    }
+  },
+  "agents/orchestrator-workers": {
+    "used": [
+      {
+        "where": "Anthropic's Research feature",
+        "what": "A lead agent plans, starts subagents that search in parallel, and combines what they report."
+      },
+      {
+        "where": "Claude Code",
+        "what": "A subagent works in a context window of its own, and only its final report returns to the main conversation."
+      }
+    ]
+  },
+  "agents/evaluator-optimizer": {
+    "origin": {
+      "who": "Aman Madaan, Niket Tandon, Prakhar Gupta and others",
+      "year": 2023,
+      "work": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "note": "An early form in which one model writes, criticises and revises; Anthropic's Building Effective Agents (2024) uses the topic's name."
+    }
+  },
+  "agents/task-graph-scheduling": {
+    "used": [
+      {
+        "where": "Apache Airflow",
+        "what": "A workflow is a graph of tasks; the scheduler queues each one when the tasks before it have succeeded."
+      },
+      {
+        "where": "GNU Make",
+        "what": "With -j, targets whose prerequisites are done are built side by side, up to a given number of jobs."
+      },
+      {
+        "where": "Ninja",
+        "what": "Starts every build step whose inputs are ready, up to a limit based on the number of processors."
+      }
+    ]
+  },
+  "agents/search-replace-edit": {
+    "used": [
+      {
+        "where": "Aider",
+        "what": "In its diff format the model writes search and replace blocks, marked much like the two sides of a Git merge conflict."
+      },
+      {
+        "where": "Claude API",
+        "what": "The str_replace command of the text editor tool names the exact old text to find and the text to put in its place."
+      },
+      {
+        "where": "SWE-agent",
+        "what": "Its str_replace editor refuses an edit whose search text is missing from the file or occurs more than once."
+      }
+    ]
+  },
+  "agents/permission-rules": {
+    "used": [
+      {
+        "where": "AWS IAM",
+        "what": "An explicit deny overrides any allow, and a request that no policy allows is denied."
+      },
+      {
+        "where": "Cedar",
+        "what": "In this policy language a matching forbid overrides every permit, and the default is to deny."
+      },
+      {
+        "where": "Claude Code",
+        "what": "Checks deny rules first, then ask, then allow; the first match decides, however specific the other rules are."
+      }
+    ]
+  },
+  "agents/elo-rating": {
+    "origin": {
+      "who": "Arpad Elo",
+      "year": 1960,
+      "work": "Rating system adopted by the United States Chess Federation",
+      "note": "FIDE adopted it in 1970; the book The Rating of Chessplayers, Past and Present followed in 1978."
+    },
+    "used": [
+      {
+        "where": "FIDE",
+        "what": "The international chess federation rates players with the Elo system."
+      },
+      {
+        "where": "FIFA",
+        "what": "The men's world ranking has used an Elo-style formula since 2018."
+      },
+      {
+        "where": "Chatbot Arena",
+        "what": "Began in 2023 with Elo ratings of language models from human votes, and later moved to the related Bradley-Terry model."
+      }
+    ]
+  },
+  "agents/trace-tree": {
+    "origin": {
+      "who": "Benjamin Sigelman, Luiz André Barroso, Mike Burrows and others",
+      "year": 2010,
+      "work": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure, Google technical report"
+    },
+    "used": [
+      {
+        "where": "OpenTelemetry",
+        "what": "The standard gives every span a trace id, its own id and the id of its parent."
+      },
+      {
+        "where": "Zipkin",
+        "what": "An open-source tracing system modelled on the Dapper paper."
+      },
+      {
+        "where": "Jaeger",
+        "what": "Collects spans, rebuilds each trace as a tree and shows it as a timeline."
+      }
+    ]
+  },
+  "agents/retry-with-backoff": {
+    "origin": {
+      "who": "Robert Metcalfe and David Boggs",
+      "year": 1976,
+      "work": "Ethernet: Distributed Packet Switching for Local Computer Networks, Communications of the ACM",
+      "note": "The random wait after a collision doubled in range with each further collision."
+    },
+    "used": [
+      {
+        "where": "TCP",
+        "what": "Each time the retransmission timer expires, its value is doubled (RFC 6298)."
+      },
+      {
+        "where": "AWS SDKs",
+        "what": "The standard retry mode waits a random part of an exponentially growing, capped delay."
+      },
+      {
+        "where": "gRPC",
+        "what": "A channel that fails to connect retries with exponential backoff and jitter."
+      }
+    ]
+  },
+  "agents/lethal-trifecta": {
+    "origin": {
+      "who": "Simon Willison",
+      "year": 2025,
+      "work": "The lethal trifecta for AI agents (blog post)",
+      "note": "Tracking tainted data is much older: Dorothy Denning gave a model of secure information flow in 1976."
+    },
+    "used": [
+      {
+        "where": "Perl",
+        "what": "Taint mode marks outside data and refuses to use it in commands that affect the system until it is checked."
+      }
+    ]
+  },
+  "agents/property-based-shrinking": {
+    "origin": {
+      "who": "Koen Claessen and John Hughes",
+      "year": 2000,
+      "work": "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs, ICFP",
+      "note": "The paper mentions shrinking only briefly and credits the idea to Andy Gill."
+    },
+    "used": [
+      {
+        "where": "Hypothesis",
+        "what": "The Python library shrinks the sequence of random choices behind an input, then rebuilds the input from it."
+      },
+      {
+        "where": "proptest",
+        "what": "The Rust library keeps, with each generated value, the way to simplify it."
+      },
+      {
+        "where": "fast-check",
+        "what": "Brings generated inputs and automatic shrinking to JavaScript and TypeScript tests."
+      }
+    ]
+  },
+  "agents/durable-execution": {
+    "used": [
+      {
+        "where": "Temporal",
+        "what": "Workers rebuild a workflow by running its code again against the recorded event history."
+      },
+      {
+        "where": "Azure Durable Functions",
+        "what": "An orchestrator function replays from its history after each wait, taking finished results from it."
+      }
+    ]
+  },
+  "agents/tool-search": {
+    "used": [
+      {
+        "where": "Claude API",
+        "what": "Tools marked for deferred loading stay out of the context until a regular expression or BM25 search finds them."
+      },
+      {
+        "where": "OpenAI API",
+        "what": "With tool_search, functions marked defer_loading are loaded only when the model looks for them."
+      }
+    ]
+  },
+  "agents/merge-queue": {
+    "origin": {
+      "who": "Graydon Hoare",
+      "year": 2014,
+      "work": "\"Not Rocket Science\" (the Story of Monotone and Bors), blog post",
+      "note": "The post describes bors, written for Rust, and the rule that the main branch must always pass its tests."
+    },
+    "used": [
+      {
+        "where": "Rust",
+        "what": "The bors bot merges approved compiler changes with the main branch, tests the result, and lands it only if it passes."
+      },
+      {
+        "where": "GitHub",
+        "what": "Its merge queue tests each pull request together with the target branch and the changes ahead of it."
+      },
+      {
+        "where": "Zuul",
+        "what": "OpenStack's gate tests queued changes in parallel, each on the assumption that those ahead will pass."
+      }
+    ]
+  },
+  "agents/judge-agreement": {
+    "origin": {
+      "who": "Jacob Cohen",
+      "year": 1960,
+      "work": "A Coefficient of Agreement for Nominal Scales, Educational and Psychological Measurement"
+    },
+    "used": [
+      {
+        "where": "scikit-learn",
+        "what": "cohen_kappa_score computes it, with optional weights for ordered labels."
+      }
+    ]
+  },
+  "agents/time-horizon": {
+    "origin": {
+      "who": "Thomas Kwa, Ben West, Joel Becker and others",
+      "year": 2025,
+      "work": "Measuring AI Ability to Complete Long Software Tasks"
+    },
+    "used": [
+      {
+        "where": "METR",
+        "what": "The research group published 50% and 80% time horizons for public frontier models, from logistic fits per model."
+      }
+    ]
+  },
+  "agents/model-cascade": {
+    "origin": {
+      "who": "Paul Viola and Michael Jones",
+      "year": 2001,
+      "work": "Rapid Object Detection Using a Boosted Cascade of Simple Features, CVPR",
+      "note": "A cascade for finding faces: cheap tests first, costly ones for what is left. FrugalGPT (2023) applied the idea to language models."
+    },
+    "used": [
+      {
+        "where": "OpenCV",
+        "what": "CascadeClassifier drops most image windows after a few cheap features and spends more on the rest."
+      }
+    ]
+  },
+  "agents/hash-chain-audit-log": {
+    "origin": {
+      "who": "Stuart Haber and W. Scott Stornetta",
+      "year": 1991,
+      "work": "How to Time-Stamp a Digital Document, Journal of Cryptology"
+    },
+    "used": [
+      {
+        "where": "Git",
+        "what": "A commit id covers the ids of its parents, so changing an old commit changes every later id."
+      },
+      {
+        "where": "Bitcoin",
+        "what": "Each block header holds the hash of the previous header."
+      },
+      {
+        "where": "AWS CloudTrail",
+        "what": "With log file validation on, each signed digest file refers to the one before it."
+      }
+    ]
+  },
+  "agents/secret-scanning": {
+    "used": [
+      {
+        "where": "Gitleaks",
+        "what": "Matches patterns for known key formats and can require a minimum entropy for a match."
+      },
+      {
+        "where": "detect-secrets",
+        "what": "Yelp's scanner includes plugins that flag base64 and hexadecimal strings of high entropy."
+      }
+    ]
+  },
+  "agents/mutation-testing": {
+    "origin": {
+      "who": "Richard DeMillo, Richard Lipton and Frederick Sayward",
+      "year": 1978,
+      "work": "Hints on Test Data Selection: Help for the Practicing Programmer, IEEE Computer"
+    },
+    "used": [
+      {
+        "where": "PIT",
+        "what": "Mutates Java bytecode and runs only the tests that cover each mutated line."
+      },
+      {
+        "where": "Stryker",
+        "what": "Mutation testing for JavaScript and TypeScript, C# and Scala."
+      },
+      {
+        "where": "mutmut",
+        "what": "Mutates Python source and lists the mutants that no test caught."
+      }
+    ]
+  },
+  "agents/tree-of-thoughts": {
+    "origin": {
+      "who": "Shunyu Yao, Dian Yu, Jeffrey Zhao and others",
+      "year": 2023,
+      "work": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "note": "Jieyi Long proposed a method of the same name in the same month."
+    }
+  },
+  "agents/agent-memory": {
+    "origin": {
+      "who": "Joon Sung Park, Joseph O'Brien, Carrie Cai and others",
+      "year": 2023,
+      "work": "Generative Agents: Interactive Simulacra of Human Behavior, UIST"
+    }
+  },
+  "agents/streaming-json-parser": {
+    "used": [
+      {
+        "where": "YAJL",
+        "what": "This C library takes JSON in chunks of any size and calls back for each value as it is completed."
+      },
+      {
+        "where": "Jackson",
+        "what": "The Java library has a non-blocking parser that is fed bytes as they arrive."
+      },
+      {
+        "where": "ijson",
+        "what": "The Python library yields the items of a large JSON document while it is still being read."
+      }
+    ]
+  },
+  "agents/circuit-breaker": {
+    "origin": {
+      "who": "Michael Nygard",
+      "year": 2007,
+      "work": "Release It! Design and Deploy Production-Ready Software (book)"
+    },
+    "used": [
+      {
+        "where": "Resilience4j",
+        "what": "A Java library whose breaker opens when the failure rate over a sliding window passes a threshold."
+      },
+      {
+        "where": "Polly",
+        "what": "The .NET library offers a circuit breaker with closed, open and half-open states."
+      },
+      {
+        "where": "Hystrix",
+        "what": "Netflix's library made the pattern widely known in Java services; it is now in maintenance mode."
+      }
+    ]
+  },
+  "agents/idempotency-keys": {
+    "used": [
+      {
+        "where": "Stripe API",
+        "what": "A request with an Idempotency-Key header that is sent again gets the stored result of the first one."
+      },
+      {
+        "where": "Amazon EC2",
+        "what": "A client token sent with a launch request makes sure that a retry does not start more instances."
+      },
+      {
+        "where": "Apache Kafka",
+        "what": "An idempotent producer numbers its batches, so the broker can drop those sent twice."
+      }
+    ]
+  },
+  "agents/work-stealing": {
+    "origin": {
+      "who": "Robert Blumofe and Charles Leiserson",
+      "year": 1994,
+      "work": "Scheduling Multithreaded Computations by Work Stealing, FOCS",
+      "note": "They proved its bounds; the idea goes back at least to Burton and Sleep in 1981."
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "ForkJoinPool gives each worker its own deque, and idle workers steal from the others."
+      },
+      {
+        "where": "Go",
+        "what": "A processor with nothing to run steals half of the goroutines waiting at another."
+      },
+      {
+        "where": "Tokio",
+        "what": "The multi-threaded runtime for Rust steals tasks between the queues of its workers."
+      }
+    ]
+  },
+  "agents/file-leases": {
+    "origin": {
+      "who": "Cary Gray and David Cheriton",
+      "year": 1989,
+      "work": "Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency, Symposium on Operating Systems Principles"
+    },
+    "used": [
+      {
+        "where": "etcd",
+        "what": "Keys attached to a lease are deleted when its owner stops sending keep-alives."
+      },
+      {
+        "where": "Kubernetes",
+        "what": "Each node renews a Lease object as its heartbeat, and controllers elect a leader by holding one."
+      },
+      {
+        "where": "Google Chubby",
+        "what": "A lock holder can pass a sequencer, with a generation number, to servers that check it is still valid."
+      }
+    ]
+  },
+  "agents/paired-bootstrap": {
+    "origin": {
+      "who": "Bradley Efron",
+      "year": 1979,
+      "work": "Bootstrap Methods: Another Look at the Jackknife, Annals of Statistics",
+      "note": "Philipp Koehn applied it to comparing machine translation systems in 2004."
+    },
+    "used": [
+      {
+        "where": "SacreBLEU",
+        "what": "Offers a paired bootstrap test for comparing translation systems on the same test set."
+      },
+      {
+        "where": "SciPy",
+        "what": "stats.bootstrap has a paired option that resamples matching observations together."
+      }
+    ]
+  },
+  "agents/saga-compensation": {
+    "origin": {
+      "who": "Hector Garcia-Molina and Kenneth Salem",
+      "year": 1987,
+      "work": "Sagas, SIGMOD"
+    },
+    "used": [
+      {
+        "where": "Temporal",
+        "what": "The Java SDK has a Saga class that collects compensations and runs them when a workflow fails."
+      },
+      {
+        "where": "Apache Camel",
+        "what": "The saga pattern links each step of a route to a compensating action."
+      },
+      {
+        "where": "MicroProfile LRA",
+        "what": "This Java specification marks the method that undoes a step with @Compensate."
+      }
+    ]
+  },
+  "agents/sequential-testing": {
+    "origin": {
+      "who": "Abraham Wald",
+      "year": 1945,
+      "work": "Sequential Tests of Statistical Hypotheses, Annals of Mathematical Statistics",
+      "note": "Developed for war work in 1943 and published after it was released from secrecy."
+    },
+    "used": [
+      {
+        "where": "Fishtest",
+        "what": "The testing site of the Stockfish chess engine plays games until a sequential test accepts or rejects a patch."
+      }
+    ]
+  },
+  "agents/false-discovery-control": {
+    "origin": {
+      "who": "Yoav Benjamini and Yosef Hochberg",
+      "year": 1995,
+      "work": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing, Journal of the Royal Statistical Society Series B"
+    },
+    "used": [
+      {
+        "where": "R",
+        "what": "p.adjust offers the Benjamini-Hochberg, Holm and Bonferroni corrections, among others."
+      },
+      {
+        "where": "DESeq2",
+        "what": "The gene expression package adjusts its p-values by Benjamini-Hochberg by default."
+      },
+      {
+        "where": "SciPy",
+        "what": "stats.false_discovery_control adjusts p-values by the Benjamini-Hochberg procedure."
+      }
+    ]
+  },
+  "agents/item-response-theory": {
+    "origin": {
+      "who": "Georg Rasch",
+      "year": 1960,
+      "work": "Probabilistic Models for Some Intelligence and Attainment Tests (book)",
+      "note": "Frederic Lord developed related models in the United States from the 1950s."
+    },
+    "used": [
+      {
+        "where": "OECD PISA",
+        "what": "Item response models put students who answered different sets of questions on one scale."
+      },
+      {
+        "where": "NCLEX",
+        "what": "The nursing licence exam of the United States and Canada picks each question to suit the ability estimated so far."
+      }
+    ]
+  },
+  "agents/contamination-check": {
+    "origin": {
+      "who": "Alec Radford, Jeffrey Wu, Rewon Child and others",
+      "year": 2019,
+      "work": "Language Models are Unsupervised Multitask Learners, OpenAI report",
+      "note": "The GPT-2 report: it counted 8-grams shared by test sets and training text. The GPT-3 paper (2020) also scored the clean items apart."
+    },
+    "used": [
+      {
+        "where": "LM Evaluation Harness",
+        "what": "EleutherAI's test suite ships code that finds benchmark items sharing a run of 13 words with training text."
+      }
+    ]
+  },
+  "agents/reflexion": {
+    "origin": {
+      "who": "Noah Shinn and others",
+      "year": 2023,
+      "work": "Reflexion: Language Agents with Verbal Reinforcement Learning, NeurIPS"
+    }
+  },
+  "agents/hedged-requests": {
+    "origin": {
+      "who": "Jeffrey Dean and Luiz André Barroso",
+      "year": 2013,
+      "work": "The Tail at Scale, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "gRPC",
+        "what": "A hedging policy in the service configuration sets the delay and the largest number of copies."
+      },
+      {
+        "where": "Apache Cassandra",
+        "what": "Speculative retry asks another replica when a read takes longer than a set percentile."
+      },
+      {
+        "where": "Apache Hadoop HDFS",
+        "what": "Hedged reads start a second read from another replica when the first is slow."
+      }
+    ]
+  },
+  "agents/workspace-snapshots": {
+    "origin": {
+      "who": "James Driscoll, Neil Sarnak, Daniel Sleator and others",
+      "year": 1986,
+      "work": "Making Data Structures Persistent, STOC",
+      "note": "The journal version is from 1989."
+    },
+    "used": [
+      {
+        "where": "Git",
+        "what": "A commit points to a tree of immutable objects, and unchanged files and directories are shared between commits."
+      },
+      {
+        "where": "OpenZFS",
+        "what": "A snapshot keeps an old root of the block tree, and later writes go to new blocks."
+      },
+      {
+        "where": "Btrfs",
+        "what": "Snapshots of a subvolume share all blocks until one side writes."
+      }
+    ]
+  },
+  "agents/contract-net": {
+    "origin": {
+      "who": "Reid G. Smith",
+      "year": 1980,
+      "work": "The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver, IEEE Transactions on Computers"
+    },
+    "used": [
+      {
+        "where": "FIPA",
+        "what": "The agent standards body published a Contract Net Interaction Protocol."
+      },
+      {
+        "where": "JADE",
+        "what": "The Java agent framework ships ready-made initiator and responder behaviours for the protocol."
+      }
+    ]
+  },
+  "agents/voting-rules": {
+    "origin": {
+      "who": "The Marquis de Condorcet; Jean-Charles de Borda for the Borda count",
+      "year": 1785,
+      "work": "Essai sur l'application de l'analyse à la probabilité des décisions rendues à la pluralité des voix (Condorcet)",
+      "note": "Borda's paper appeared shortly before; Ramon Llull had described pairwise elections in the 13th century."
+    },
+    "used": [
+      {
+        "where": "Debian",
+        "what": "Developers elect their project leader by a Condorcet method."
+      },
+      {
+        "where": "Australia",
+        "what": "Members of the House of Representatives are elected by instant runoff, called preferential voting there."
+      },
+      {
+        "where": "Nauru",
+        "what": "Parliament is elected by a positional count in the manner of Borda, with weights 1, 1/2, 1/3 and so on."
+      }
+    ]
+  },
+  "agents/capability-tokens": {
+    "origin": {
+      "who": "Arnar Birgisson, Joe Gibbs Politz, Úlfar Erlingsson and others",
+      "year": 2014,
+      "work": "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud, NDSS"
+    },
+    "used": [
+      {
+        "where": "PyPI",
+        "what": "Upload tokens for the Python package index are macaroons, and can be limited to one project."
+      },
+      {
+        "where": "lnd",
+        "what": "This Lightning Network node controls access to its interface with macaroons."
+      }
+    ]
+  }
+}

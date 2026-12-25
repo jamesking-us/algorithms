@@ -1,6 +1,6 @@
-"""A CPU cache, MESI coherence, Tomasulo's algorithm, spinlocks and read-copy-update, generational
-collection, a PID controller and the power of two choices, each checked against an independent model
-or against the properties that define it."""
+"""A CPU cache, array and list layouts in memory, MESI coherence, Tomasulo's algorithm, spinlocks and
+read-copy-update, generational collection, a PID controller and the power of two choices, each checked
+against an independent model or against the properties that define it."""
 
 import io
 import json
@@ -19,12 +19,14 @@ from fuzzing.p10_hardware import (
     controller_gains,
     heap_program,
     lock_schedule,
+    memory_layout,
     sequential_values,
     tomasulo_program,
 )
 from topics.systems import (
     cache_simulator,
     generational_gc,
+    memory_locality,
     mesi_coherence,
     pid_controller,
     power_of_two_choices,
@@ -99,6 +101,55 @@ def test_cache_misses_are_classified_as_the_three_cs_define_them(seed):
     # are its misses on blocks seen before.
     assert cells[(rows - 1, cache_simulator.CONFLICT)] == 0
     assert cells[(rows - 1, cache_simulator.CAPACITY)] == full.count(False) - blocks
+
+
+# -- Array against linked list in memory ----------------------------------------------------
+
+
+def walks_of(events: list[dict]) -> list[dict]:
+    """The addresses, misses and sum of each walk, read off the trace. A walk starts when reads is set to 0."""
+    spans = next(e["row_labels"] for e in events if e["op"] == "grid.new" and e["id"] == "memory")
+    walks: list[dict] = []
+    for event in events:
+        if event["op"] == "var" and event["name"] == "reads" and event["value"] == 0:
+            walks.append({"addresses": []})
+        elif event["op"] == "var":
+            walks[-1][event["name"]] = event["value"]
+        elif event["op"] == "grid.get":
+            walks[-1]["addresses"].append(int(spans[event["r"]].split("-")[0]) + event["c"])
+    return walks
+
+
+def check_layout(script: dict) -> list[int]:
+    """Both walks against the reference cache. Returns the misses of the array and of the list."""
+    events = recorded(memory_locality, script)
+    array, linked = walks_of(events)
+    assert array["addresses"] == list(range(len(script["values"])))
+    assert linked["addresses"] == [node + k for node in script["nodes"] for k in range(2)]
+    misses = []
+    for walk in (array, linked):
+        hits = lru_hits(walk["addresses"], script["lines"], script["lines"], script["line"])
+        assert walk["sum"] == sum(script["values"])
+        assert (walk["reads"], walk["hits"], walk["misses"]) == (len(hits), hits.count(True), hits.count(False))
+        misses.append(hits.count(False))
+    ends = {e["series"]: (e["x"], e["y"]) for e in events if e["op"] == "plot.add"}
+    assert ends == {"array": (len(script["values"]), misses[0]), "linked list": (len(script["values"]), misses[1])}
+    return misses
+
+
+@given(seeds)
+@settings(deadline=None)
+def test_both_walks_miss_as_a_reference_cache_does(seed):
+    script = memory_layout(Prng(seed))
+    misses = check_layout(script)
+    assert misses[0] == -(-len(script["values"]) // script["line"])  # one per line of the array
+
+
+def test_layout_inputs_show_what_their_titles_say():
+    expected = {"scattered": [2, 8], "in-order": [2, 4], "longer-line": [1, 8], "bigger-nodes": [2, 8]}
+    for name, misses in expected.items():
+        script = json.loads((CATALOG / "systems/memory-locality/inputs" / f"{name}.json").read_text())
+        assert check_layout(script) == misses
 
 
 # -- MESI ------------------------------------------------------------------------------------

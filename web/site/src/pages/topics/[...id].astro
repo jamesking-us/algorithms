@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
-import { anchor, base, concepts, languages, modules, topics, LANG_NAMES, type Topic } from '../../lib/catalog';
+import { anchor, base, concepts, invariants, languages, modules, practice, topics, LANG_NAMES, type Topic } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return topics().map((topic) => ({ params: { id: topic.id }, props: { topic } }));
@@ -20,6 +20,8 @@ const text = lesson?.rendered?.html.replaceAll('<table>', '<div class="table-scr
 if (lesson && !text) throw new Error(`the lesson of ${topic.id} came out empty`);
 const complexity = Object.entries(topic.complexity ?? {});
 const langs = languages(topic);
+const kept = invariants(topic.id).length > 0;
+const { origin, used = [] } = practice(topic.id);
 const shows = concepts().flatMap((group) => group.terms.filter((concept) => concept.topics.includes(topic.id)));
 const page = new URL(`${base()}topics/${topic.id}/`, Astro.site).href;
 // What the page is, in the vocabulary search engines read (schema.org).
@@ -67,7 +69,8 @@ const jsonLd = {
     <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> ten steps ·{' '}
     <kbd>Home</kbd> <kbd>End</kbd> · <kbd>1</kbd>–<kbd>{langs.length}</kbd> language · <kbd>T</kbd> projector theme · <kbd>F</kbd> lecture mode ·{' '}
     <kbd>Q</kbd> predict the next step · <kbd>D</kbd> describe the picture to a screen reader ·{' '}
-    <kbd>S</kbd> save the step as an image · <kbd>V</kbd> save a video of the run.{' '}
+    <kbd>S</kbd> save the step as an image · <kbd>V</kbd> save a video of the run ·{' '}
+    <kbd>M</kbd> hear each step as a note · <kbd>N</kbd> have the captions read aloud{kept && <Fragment> · <kbd>I</kbd> show what stays true at every step</Fragment>}.{' '}
     {topic.sources.python && <Fragment><strong>Edit and run</strong> on the Python and TypeScript tabs lets you change the code and watch your version; your changes stay in this browser.</Fragment>}{' '}
     The code panel widens to show its longest line when the screen has room. Drag the bar between the animation and the code to choose for yourself; double-click it to go back to fitting.
     The address bar always links to the exact step on screen.
@@ -98,6 +101,30 @@ const jsonLd = {
         Concepts on this page:
         {shows.map((concept) => <a href={`${base()}concepts/#${anchor(concept.term)}`}>{concept.term}</a>)}
       </p>
+    )
+  }
+
+  {
+    (origin || used.length > 0) && (
+      <section class="practice" aria-label="Where it came from and where it runs">
+        {origin && (
+          <div class="practice-origin">
+            <h2>Where it came from</h2>
+            <p>
+              <strong>{origin.who}</strong>, {origin.year}. <cite>{origin.work}</cite>.
+              {origin.note && <span> {origin.note}</span>}
+            </p>
+          </div>
+        )}
+        {used.length > 0 && (
+          <div class="practice-used">
+            <h2>Where it runs</h2>
+            <ul>
+              {used.map((use) => <li><strong>{use.where}</strong> {use.what}</li>)}
+            </ul>
+          </div>
+        )}
+      </section>
     )
   }
 

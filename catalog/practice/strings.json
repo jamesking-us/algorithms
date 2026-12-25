@@ -1,0 +1,491 @@
+{
+  "strings/naive-pattern-matching": {
+    "used": [
+      {
+        "where": "OpenJDK",
+        "what": "The Java source of String.indexOf scans for the first character, then compares the rest in a simple loop."
+      }
+    ]
+  },
+  "strings/knuth-morris-pratt": {
+    "origin": {
+      "who": "Donald Knuth, James Morris and Vaughan Pratt",
+      "year": 1977,
+      "work": "Fast Pattern Matching in Strings, SIAM Journal on Computing"
+    },
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "The text search library has a KMP module, which firewall rules can choose for matching strings in packets."
+      }
+    ]
+  },
+  "strings/rabin-karp": {
+    "origin": {
+      "who": "Richard Karp and Michael Rabin",
+      "year": 1987,
+      "work": "Efficient randomized pattern-matching algorithms, IBM Journal of Research and Development"
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "strings.Index falls back to a Rabin-Karp search when its quick first tries produce too many false starts."
+      },
+      {
+        "where": "restic",
+        "what": "This backup tool cuts files into chunks where a rolling Rabin fingerprint has a chosen pattern."
+      }
+    ]
+  },
+  "strings/boyer-moore-horspool": {
+    "origin": {
+      "who": "Nigel Horspool",
+      "year": 1980,
+      "work": "Practical fast searching in strings, Software: Practice and Experience"
+    },
+    "used": [
+      {
+        "where": "C++ standard library",
+        "what": "std::boyer_moore_horspool_searcher has been available for std::search since C++17."
+      },
+      {
+        "where": "CPython",
+        "what": "For many inputs str.find uses a mix of Boyer-Moore and Horspool with a small bit mask as its table."
+      }
+    ]
+  },
+  "strings/z-algorithm": {},
+  "strings/aho-corasick": {
+    "origin": {
+      "who": "Alfred Aho and Margaret Corasick",
+      "year": 1975,
+      "work": "Efficient String Matching: An Aid to Bibliographic Search, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Snort",
+        "what": "The intrusion detector looks for the fixed strings of all its rules at once with Aho-Corasick automata."
+      },
+      {
+        "where": "ClamAV",
+        "what": "The virus scanner uses it to match many signatures in one pass over a file."
+      },
+      {
+        "where": "Rust regex crate",
+        "what": "Sets of literal strings are searched with the aho-corasick crate."
+      }
+    ]
+  },
+  "strings/manacher": {
+    "origin": {
+      "who": "Glenn Manacher",
+      "year": 1975,
+      "work": "A New Linear-Time \"On-Line\" Algorithm for Finding the Smallest Initial Palindrome of a String, Journal of the ACM"
+    }
+  },
+  "strings/suffix-array": {
+    "origin": {
+      "who": "Udi Manber and Gene Myers",
+      "year": 1990,
+      "work": "Suffix Arrays: A New Method for On-Line String Searches, ACM-SIAM Symposium on Discrete Algorithms",
+      "note": "The journal version followed in 1993; Gaston Gonnet had the same structure independently, as the PAT array."
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "The standard package index/suffixarray builds one to look up substrings quickly."
+      },
+      {
+        "where": "bsdiff",
+        "what": "This tool for small binary patches sorts the suffixes of the old file to find matching stretches."
+      },
+      {
+        "where": "STAR",
+        "what": "This RNA read aligner looks up reads in an uncompressed suffix array of the genome."
+      }
+    ]
+  },
+  "strings/lz77-compression": {
+    "origin": {
+      "who": "Jacob Ziv and Abraham Lempel",
+      "year": 1977,
+      "work": "A Universal Algorithm for Sequential Data Compression, IEEE Transactions on Information Theory"
+    },
+    "used": [
+      {
+        "where": "zlib (gzip, PNG)",
+        "what": "Repeats within the last 32 KB are replaced by a length and a distance, then Huffman coded."
+      },
+      {
+        "where": "Zstandard",
+        "what": "Repeats become literal runs, match lengths and offsets, which are then entropy coded."
+      },
+      {
+        "where": "LZ4",
+        "what": "Output is only literals and match references, with no entropy coding, so that decoding is very fast."
+      }
+    ]
+  },
+  "strings/thompson-nfa": {
+    "origin": {
+      "who": "Ken Thompson",
+      "year": 1968,
+      "work": "Regular Expression Search Algorithm, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "RE2",
+        "what": "It compiles a pattern to an automaton and tracks sets of states, so time grows linearly with the text."
+      },
+      {
+        "where": "Go",
+        "what": "The regexp package promises time linear in the input and has no backreferences."
+      }
+    ]
+  },
+  "strings/boyer-moore": {
+    "origin": {
+      "who": "Robert Boyer and J Strother Moore",
+      "year": 1977,
+      "work": "A Fast String Searching Algorithm, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "C++ standard library",
+        "what": "std::boyer_moore_searcher, in the standard since C++17, plugs into std::search."
+      },
+      {
+        "where": "Linux kernel",
+        "what": "The text search library offers Boyer-Moore as one of its algorithms for matching strings in packets."
+      }
+    ]
+  },
+  "strings/suffix-automaton": {
+    "origin": {
+      "who": "Anselm Blumer, Janet Blumer, David Haussler and others",
+      "year": 1985,
+      "work": "The Smallest Automaton Recognizing the Subwords of a Text, Theoretical Computer Science"
+    }
+  },
+  "strings/burrows-wheeler-transform": {
+    "origin": {
+      "who": "Michael Burrows and David Wheeler",
+      "year": 1994,
+      "work": "A Block-sorting Lossless Data Compression Algorithm, Digital Equipment Corporation research report"
+    },
+    "used": [
+      {
+        "where": "bzip2",
+        "what": "Each block of up to 900 kB is transformed first, so that the later stages see long runs."
+      },
+      {
+        "where": "BWA and Bowtie",
+        "what": "These DNA read aligners search a genome through an index built on its transform."
+      }
+    ]
+  },
+  "strings/move-to-front": {
+    "origin": {
+      "who": "Boris Ryabko",
+      "year": 1980,
+      "work": "Data compression by means of a \"book stack\", Problems of Information Transmission",
+      "note": "Bentley, Sleator, Tarjan and Wei found it independently and published in Communications of the ACM in 1986."
+    },
+    "used": [
+      {
+        "where": "bzip2",
+        "what": "The output of the Burrows-Wheeler stage goes through move-to-front before Huffman coding."
+      },
+      {
+        "where": "Brotli",
+        "what": "The maps that say which Huffman code to use in which context can be stored after a move-to-front pass."
+      }
+    ]
+  },
+  "strings/run-length-encoding": {
+    "used": [
+      {
+        "where": "Fax (ITU-T T.4)",
+        "what": "Group 3 fax codes each scan line as alternating white and black run lengths."
+      },
+      {
+        "where": "TIFF",
+        "what": "PackBits, a byte-wise run-length scheme, is one of the format's basic compression options."
+      },
+      {
+        "where": "Apache Parquet",
+        "what": "Dictionary indices and nesting levels are stored in a hybrid of run lengths and bit packing."
+      }
+    ]
+  },
+  "strings/lzw-compression": {
+    "origin": {
+      "who": "Terry Welch",
+      "year": 1984,
+      "work": "A Technique for High-Performance Data Compression, IEEE Computer",
+      "note": "It refines the LZ78 method of Ziv and Lempel."
+    },
+    "used": [
+      {
+        "where": "GIF",
+        "what": "Pixel data is LZW coded with codes of at most 12 bits and a special code that clears the table."
+      },
+      {
+        "where": "PDF",
+        "what": "LZWDecode is one of the standard filters for streams, though newer files mostly use Deflate."
+      },
+      {
+        "where": "Unix compress",
+        "what": "The .Z files of this once standard tool are LZW coded."
+      }
+    ]
+  },
+  "strings/arithmetic-coding": {
+    "origin": {
+      "who": "Jorma Rissanen; Richard Pasco independently",
+      "year": 1976,
+      "work": "Generalized Kraft Inequality and Arithmetic Coding, IBM Journal of Research and Development"
+    },
+    "used": [
+      {
+        "where": "H.264 and H.265 video",
+        "what": "CABAC codes binary decisions arithmetically with adaptive probabilities; H.265 always uses it, H.264 as an option."
+      },
+      {
+        "where": "JPEG 2000",
+        "what": "Its MQ-coder is an adaptive binary arithmetic coder."
+      },
+      {
+        "where": "LZMA (xz, 7-Zip)",
+        "what": "The output of the dictionary stage goes through a binary range coder, mostly with adaptive probabilities."
+      }
+    ]
+  },
+  "strings/shunting-yard": {
+    "origin": {
+      "who": "Edsger Dijkstra",
+      "year": 1961,
+      "work": "Algol 60 translation, ALGOL Bulletin Supplement, Mathematisch Centrum, Amsterdam"
+    }
+  },
+  "strings/recursive-descent-parsing": {
+    "used": [
+      {
+        "where": "Clang",
+        "what": "Its parser for C, C++ and Objective-C is one hand-written recursive descent parser."
+      },
+      {
+        "where": "GCC",
+        "what": "The C and C++ front ends use hand-written recursive descent parsers, which replaced Bison grammars."
+      },
+      {
+        "where": "TypeScript",
+        "what": "The compiler's parser is a set of hand-written functions, one for each kind of construct."
+      }
+    ]
+  },
+  "strings/backtracking-regex": {
+    "used": [
+      {
+        "where": "PCRE2",
+        "what": "Its standard matcher backtracks, and a match limit can be set to stop runaway patterns."
+      },
+      {
+        "where": "Python",
+        "what": "The re module is a backtracking matcher, with backreferences and lookaround."
+      },
+      {
+        "where": "Java",
+        "what": "java.util.regex is a backtracking matcher."
+      }
+    ]
+  },
+  "strings/subset-construction": {
+    "origin": {
+      "who": "Michael Rabin and Dana Scott",
+      "year": 1959,
+      "work": "Finite Automata and Their Decision Problems, IBM Journal of Research and Development"
+    },
+    "used": [
+      {
+        "where": "flex",
+        "what": "The scanner generator turns the patterns of all tokens into one deterministic automaton ahead of time."
+      },
+      {
+        "where": "RE2",
+        "what": "Deterministic states are built only when the text first needs them, and kept in a bounded cache."
+      }
+    ]
+  },
+  "strings/dfa-minimisation": {
+    "origin": {
+      "who": "Edward Moore",
+      "year": 1956,
+      "work": "Gedanken-experiments on Sequential Machines, Automata Studies",
+      "note": "Hopcroft's faster method dates from 1971."
+    },
+    "used": [
+      {
+        "where": "JFlex",
+        "what": "This Java scanner generator minimises the automaton before it writes out the tables."
+      },
+      {
+        "where": "OpenFst",
+        "what": "Its fstminimize operation shrinks deterministic automata and transducers."
+      }
+    ]
+  },
+  "strings/kasai-lcp-array": {
+    "origin": {
+      "who": "Toru Kasai, Gunho Lee, Hiroki Arimura and others",
+      "year": 2001,
+      "work": "Linear-Time Longest-Common-Prefix Computation in Suffix Arrays and Its Applications, Combinatorial Pattern Matching"
+    },
+    "used": [
+      {
+        "where": "sdsl-lite",
+        "what": "This C++ library of succinct data structures includes Kasai's method among its LCP constructions."
+      }
+    ]
+  },
+  "strings/ukkonen-suffix-tree": {
+    "origin": {
+      "who": "Esko Ukkonen",
+      "year": 1995,
+      "work": "On-line construction of suffix trees, Algorithmica",
+      "note": "Weiner gave the first linear-time construction in 1973 and McCreight a simpler one in 1976."
+    },
+    "used": [
+      {
+        "where": "MUMmer",
+        "what": "Up to version 3 this genome aligner found matches with a suffix tree; version 4 uses a suffix array."
+      }
+    ]
+  },
+  "strings/lz78-compression": {
+    "origin": {
+      "who": "Jacob Ziv and Abraham Lempel",
+      "year": 1978,
+      "work": "Compression of Individual Sequences via Variable-Rate Coding, IEEE Transactions on Information Theory"
+    },
+    "used": [
+      {
+        "where": "V.42bis modems",
+        "what": "This telephone modem standard compressed data with a dictionary of phrases from the LZ78 family."
+      }
+    ]
+  },
+  "strings/wildcard-matching": {
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "Its glob_match function remembers only the last star and backs up to it on a mismatch."
+      },
+      {
+        "where": "Git",
+        "what": "Patterns in .gitignore are matched by its wildmatch code, which also understands ** across directories."
+      },
+      {
+        "where": "SQLite",
+        "what": "The LIKE and GLOB operators share one wildcard matching routine."
+      }
+    ]
+  },
+  "strings/earley-parser": {
+    "origin": {
+      "who": "Jay Earley",
+      "year": 1970,
+      "work": "An Efficient Context-Free Parsing Algorithm, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Lark",
+        "what": "Earley is the default parser of this Python library, so ambiguous grammars work without changes."
+      },
+      {
+        "where": "nearley",
+        "what": "This JavaScript parser toolkit is built on Earley's algorithm."
+      }
+    ]
+  },
+  "strings/myers-diff": {
+    "origin": {
+      "who": "Eugene Myers",
+      "year": 1986,
+      "work": "An O(ND) Difference Algorithm and Its Variations, Algorithmica"
+    },
+    "used": [
+      {
+        "where": "Git",
+        "what": "It is the default diff algorithm; patience and histogram are the alternatives."
+      },
+      {
+        "where": "GNU diff",
+        "what": "File comparison is based on this algorithm, with shortcuts for very different files."
+      }
+    ]
+  },
+  "strings/lr-parsing": {
+    "origin": {
+      "who": "Donald Knuth",
+      "year": 1965,
+      "work": "On the Translation of Languages from Left to Right, Information and Control"
+    },
+    "used": [
+      {
+        "where": "GNU Bison",
+        "what": "It generates LALR(1) parsers by default, and can also produce canonical LR and GLR ones."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "The SQL grammar is a Bison file, compiled to a table-driven parser when the server is built."
+      },
+      {
+        "where": "Tree-sitter",
+        "what": "This parser for code editors runs a generalised LR parser that can re-parse just what changed."
+      }
+    ]
+  },
+  "strings/asymmetric-numeral-systems": {
+    "origin": {
+      "who": "Jarek Duda",
+      "year": 2009,
+      "work": "Asymmetric numeral systems, arXiv preprint"
+    },
+    "used": [
+      {
+        "where": "Zstandard",
+        "what": "Match lengths, literal lengths and offsets are coded with a table-driven form called FSE."
+      },
+      {
+        "where": "JPEG XL",
+        "what": "Entropy coding uses rANS, with prefix codes as the simpler alternative."
+      },
+      {
+        "where": "CRAM",
+        "what": "This compressed format for DNA reads has offered rANS as a block codec since version 3.0."
+      }
+    ]
+  },
+  "strings/pratt-parsing": {
+    "origin": {
+      "who": "Vaughan Pratt",
+      "year": 1973,
+      "work": "Top Down Operator Precedence, ACM Symposium on Principles of Programming Languages"
+    },
+    "used": [
+      {
+        "where": "JSLint",
+        "what": "Douglas Crockford wrote this JavaScript checker's parser with Pratt's method."
+      },
+      {
+        "where": "rust-analyzer",
+        "what": "Expressions are parsed by one loop driven by binding powers."
+      },
+      {
+        "where": "Clang",
+        "what": "Binary operators go through one precedence-climbing function, a close relative of this method."
+      }
+    ]
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "trees/binary-tree-traversals": {
+    "used": [
+      {
+        "where": "POSIX find",
+        "what": "It names a directory before its contents (pre-order); -depth reverses this (post-order)."
+      }
+    ]
+  },
+  "trees/binary-search-tree": {
+    "origin": {
+      "who": "P. F. Windley; A. D. Booth and A. J. T. Colin",
+      "year": 1960,
+      "work": "Trees, Forests and Rearranging, The Computer Journal (Windley)",
+      "note": "Booth and Colin published the idea in the same year, and T. N. Hibbard analysed it in 1962."
+    }
+  },
+  "trees/binary-heap": {
+    "origin": {
+      "who": "J. W. J. Williams",
+      "year": 1964,
+      "work": "Algorithm 232: Heapsort, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Python",
+        "what": "heapq keeps a plain list in heap order."
+      },
+      {
+        "where": "Go",
+        "what": "container/heap turns any type with five small methods into a binary heap."
+      },
+      {
+        "where": "libevent",
+        "what": "Pending timeouts wait in a binary min-heap ordered by expiry."
+      }
+    ]
+  },
+  "trees/priority-queue": {
+    "used": [
+      {
+        "where": "Java",
+        "what": "PriorityQueue serves the smallest item first, and PriorityBlockingQueue does so between threads."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::priority_queue adapts a vector and serves the largest item first."
+      },
+      {
+        "where": "Python",
+        "what": "asyncio keeps its scheduled callbacks in a heap ordered by time."
+      }
+    ]
+  },
+  "trees/avl-tree": {
+    "origin": {
+      "who": "Georgy Adelson-Velsky and Evgenii Landis",
+      "year": 1962,
+      "work": "An Algorithm for the Organization of Information, Doklady Akademii Nauk SSSR"
+    },
+    "used": [
+      {
+        "where": "OpenZFS",
+        "what": "Many in-memory structures of this file system use its generic AVL tree module."
+      },
+      {
+        "where": "Windows",
+        "what": "The kernel offers drivers AVL trees through the RtlGenericTableAvl routines."
+      }
+    ]
+  },
+  "trees/red-black-tree": {
+    "origin": {
+      "who": "Rudolf Bayer; Leonidas Guibas and Robert Sedgewick for the colours",
+      "year": 1972,
+      "work": "Symmetric Binary B-Trees: Data Structure and Maintenance Algorithms, Acta Informatica",
+      "note": "Guibas and Sedgewick introduced the red and black form in 1978."
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "TreeMap is a red-black tree."
+      },
+      {
+        "where": "Linux kernel",
+        "what": "epoll keeps the file descriptors it watches in a red-black tree."
+      },
+      {
+        "where": "GNU libstdc++",
+        "what": "std::map and std::set share one red-black tree implementation."
+      }
+    ]
+  },
+  "trees/b-tree": {
+    "origin": {
+      "who": "Rudolf Bayer and Edward McCreight",
+      "year": 1970,
+      "work": "Organization and Maintenance of Large Ordered Indices, Boeing Scientific Research Laboratories report",
+      "note": "The journal version appeared in Acta Informatica in 1972."
+    },
+    "used": [
+      {
+        "where": "Rust",
+        "what": "The standard BTreeMap is an in-memory B-tree with up to 11 keys per node."
+      },
+      {
+        "where": "SQLite",
+        "what": "Each index is a B-tree with keys in inner pages as well as leaves."
+      },
+      {
+        "where": "Abseil (C++)",
+        "what": "absl::btree_map packs many entries into each node to use the cache better than std::map."
+      }
+    ]
+  },
+  "trees/trie": {
+    "origin": {
+      "who": "René de la Briandais",
+      "year": 1959,
+      "work": "File Searching Using Variable Length Keys, Western Joint Computer Conference",
+      "note": "Edward Fredkin gave it the name in \"Trie Memory\" in 1960."
+    },
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "IPv4 routes are looked up in a trie with compressed levels and paths (LC-trie)."
+      },
+      {
+        "where": "SentencePiece",
+        "what": "Its unigram tokenizer finds the vocabulary pieces that start at each position with a double-array trie."
+      }
+    ]
+  },
+  "trees/segment-tree": {
+    "origin": {
+      "who": "Jon Bentley",
+      "year": 1977,
+      "work": "Algorithms for Klee's Rectangle Problems, unpublished notes, Carnegie Mellon University",
+      "note": "His tree stored intervals; the array version taught today has the same shape."
+    },
+    "used": [
+      {
+        "where": "AtCoder Library",
+        "what": "The segtree class takes any associative operation and answers range queries with it."
+      }
+    ]
+  },
+  "trees/fenwick-tree": {
+    "origin": {
+      "who": "Peter Fenwick",
+      "year": 1994,
+      "work": "A New Data Structure for Cumulative Frequency Tables, Software: Practice and Experience",
+      "note": "Boris Ryabko had proposed the same structure in 1989."
+    },
+    "used": [
+      {
+        "where": "AtCoder Library",
+        "what": "The fenwick_tree class gives point updates and range sums."
+      }
+    ]
+  },
+  "trees/b-plus-tree": {
+    "used": [
+      {
+        "where": "MySQL InnoDB",
+        "what": "A table is a B+ tree on its primary key, with the rows in the leaves."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "The default index type, btree, follows the design of Lehman and Yao with links between siblings."
+      },
+      {
+        "where": "SQLite",
+        "what": "An ordinary table is a B+ tree on the rowid, with all the data in the leaves."
+      }
+    ]
+  },
+  "trees/splay-tree": {
+    "origin": {
+      "who": "Daniel Sleator and Robert Tarjan",
+      "year": 1985,
+      "work": "Self-Adjusting Binary Search Trees, Journal of the ACM"
+    },
+    "used": [
+      {
+        "where": "GCC",
+        "what": "Its support library libiberty includes a splay tree that the compiler uses."
+      },
+      {
+        "where": "FreeBSD",
+        "what": "The header sys/tree.h provides macros that generate splay trees."
+      }
+    ]
+  },
+  "trees/treap": {
+    "origin": {
+      "who": "Cecilia Aragon and Raimund Seidel",
+      "year": 1989,
+      "work": "Randomized Search Trees, IEEE Symposium on Foundations of Computer Science"
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "The runtime keeps goroutines that wait on semaphores in treaps keyed by address."
+      }
+    ]
+  },
+  "trees/interval-tree": {
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "The memory mappings of a file are kept in one, to find those that cover a given page."
+      }
+    ]
+  },
+  "trees/kd-tree": {
+    "origin": {
+      "who": "Jon Bentley",
+      "year": 1975,
+      "work": "Multidimensional Binary Search Trees Used for Associative Searching, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "scipy.spatial.KDTree answers nearest-neighbour and radius queries."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "Nearest-neighbour models can search a KDTree, and choose it themselves for suitable data."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "SP-GiST indexes on points can use a k-d tree through the kd_point_ops operator class."
+      }
+    ]
+  },
+  "trees/quadtree": {
+    "origin": {
+      "who": "Raphael Finkel and Jon Bentley",
+      "year": 1974,
+      "work": "Quad Trees: A Data Structure for Retrieval on Composite Keys, Acta Informatica"
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "SP-GiST indexes on points are quadtrees by default."
+      },
+      {
+        "where": "D3",
+        "what": "The force layout approximates repulsion between distant nodes with a quadtree."
+      },
+      {
+        "where": "scikit-learn",
+        "what": "Its Barnes-Hut t-SNE groups distant points with a quadtree."
+      }
+    ]
+  },
+  "trees/binomial-heap": {
+    "origin": {
+      "who": "Jean Vuillemin",
+      "year": 1978,
+      "work": "A Data Structure for Manipulating Priority Queues, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "Boost.Heap",
+        "what": "binomial_heap is one of its mergeable heaps."
+      },
+      {
+        "where": "GNU libstdc++",
+        "what": "The policy-based priority queue can be built as a binomial heap (binomial_heap_tag)."
+      }
+    ]
+  },
+  "trees/fibonacci-heap": {
+    "origin": {
+      "who": "Michael Fredman and Robert Tarjan",
+      "year": 1984,
+      "work": "Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms, IEEE Symposium on Foundations of Computer Science",
+      "note": "The journal version appeared in the Journal of the ACM in 1987."
+    },
+    "used": [
+      {
+        "where": "GCC",
+        "what": "The inliner picks the next call to inline from a Fibonacci heap."
+      },
+      {
+        "where": "Boost.Heap",
+        "what": "fibonacci_heap offers constant amortised time for push and for raising a priority."
+      }
+    ]
+  },
+  "trees/radix-tree": {
+    "origin": {
+      "who": "Donald Morrison",
+      "year": 1968,
+      "work": "PATRICIA: Practical Algorithm To Retrieve Information Coded in Alphanumeric, Journal of the ACM"
+    },
+    "used": [
+      {
+        "where": "Redis",
+        "what": "Streams index their entries with the radix tree library rax."
+      },
+      {
+        "where": "DuckDB",
+        "what": "Its indexes are adaptive radix trees, whose nodes change size with their number of children."
+      }
+    ]
+  },
+  "trees/merkle-tree": {
+    "origin": {
+      "who": "Ralph Merkle",
+      "year": 1979,
+      "work": "Secrecy, Authentication, and Public Key Systems, PhD thesis, Stanford University"
+    },
+    "used": [
+      {
+        "where": "Git",
+        "what": "A tree object lists the hashes of its files and subtrees, so a commit fixes the whole content."
+      },
+      {
+        "where": "Bitcoin",
+        "what": "Each block header holds the Merkle root of the transactions in the block."
+      },
+      {
+        "where": "Certificate Transparency",
+        "what": "Public logs prove that a certificate is included with a path of hashes (RFC 6962)."
+      }
+    ]
+  },
+  "trees/d-ary-heap": {
+    "origin": {
+      "who": "Donald B. Johnson",
+      "year": 1975,
+      "work": "Priority Queues with Update and Finding Minimum Spanning Trees, Information Processing Letters"
+    },
+    "used": [
+      {
+        "where": "Go",
+        "what": "The runtime keeps the timers of each processor in a 4-ary heap."
+      },
+      {
+        "where": ".NET",
+        "what": "PriorityQueue<TElement, TPriority> is a heap in an array with four children per node."
+      },
+      {
+        "where": "libev",
+        "what": "The event loop uses a 4-ary heap for timers unless built for small code size."
+      }
+    ]
+  },
+  "trees/leftist-heap": {
+    "origin": {
+      "who": "Clark Crane",
+      "year": 1972,
+      "work": "Linear Lists and Priority Queues as Balanced Binary Trees, PhD thesis, Stanford University"
+    }
+  },
+  "trees/skew-heap": {
+    "origin": {
+      "who": "Daniel Sleator and Robert Tarjan",
+      "year": 1986,
+      "work": "Self-Adjusting Heaps, SIAM Journal on Computing"
+    },
+    "used": [
+      {
+        "where": "Boost.Heap",
+        "what": "skew_heap is one of its mergeable heaps."
+      }
+    ]
+  },
+  "trees/pairing-heap": {
+    "origin": {
+      "who": "Michael Fredman, Robert Sedgewick, Daniel Sleator and others",
+      "year": 1986,
+      "work": "The Pairing Heap: A New Form of Self-Adjusting Heap, Algorithmica",
+      "note": "The fourth author is Robert Tarjan."
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "Nearest-neighbour scans of GiST indexes keep the pages and rows still to visit in a pairing heap."
+      },
+      {
+        "where": "GNU libstdc++",
+        "what": "The policy-based priority queue is a pairing heap by default."
+      },
+      {
+        "where": "Boost.Heap",
+        "what": "pairing_heap is one of its mergeable heaps."
+      }
+    ]
+  },
+  "trees/aa-tree": {
+    "origin": {
+      "who": "Arne Andersson",
+      "year": 1993,
+      "work": "Balanced Search Trees Made Simple, Workshop on Algorithms and Data Structures (WADS)"
+    }
+  },
+  "trees/scapegoat-tree": {
+    "origin": {
+      "who": "Igal Galperin and Ronald Rivest",
+      "year": 1993,
+      "work": "Scapegoat Trees, ACM-SIAM Symposium on Discrete Algorithms",
+      "note": "Arne Andersson had published the underlying idea in 1989."
+    }
+  },
+  "trees/two-three-tree": {
+    "origin": {
+      "who": "John Hopcroft",
+      "year": 1970,
+      "work": "Unpublished; described by Aho, Hopcroft and Ullman in The Design and Analysis of Computer Algorithms (1974)"
+    }
+  },
+  "trees/ternary-search-tree": {
+    "origin": {
+      "who": "Jon Bentley and Robert Sedgewick",
+      "year": 1997,
+      "work": "Fast Algorithms for Sorting and Searching Strings, ACM-SIAM Symposium on Discrete Algorithms",
+      "note": "The authors trace the idea back at least to a 1964 paper by H. A. Clampett."
+    },
+    "used": [
+      {
+        "where": "Apache Lucene",
+        "what": "TSTLookup in the suggest module completes prefixes from a ternary search tree."
+      }
+    ]
+  },
+  "trees/sparse-table": {
+    "used": [
+      {
+        "where": "SDSL (C++)",
+        "what": "rmq_support_sparse_table answers range-minimum queries in constant time."
+      }
+    ]
+  },
+  "trees/cartesian-tree": {
+    "origin": {
+      "who": "Jean Vuillemin",
+      "year": 1980,
+      "work": "A Unifying Look at Data Structures, Communications of the ACM"
+    },
+    "used": [
+      {
+        "where": "SDSL (C++)",
+        "what": "rmq_succinct_sct answers range-minimum queries from a variant of the tree packed into bits."
+      }
+    ]
+  },
+  "trees/lazy-segment-tree": {
+    "used": [
+      {
+        "where": "AtCoder Library",
+        "what": "The lazy_segtree class applies a pending update to a range and queries any associative operation."
+      }
+    ]
+  },
+  "trees/order-statistic-tree": {
+    "used": [
+      {
+        "where": "GNU libstdc++",
+        "what": "The policy-based tree offers find_by_order and order_of_key when nodes store subtree sizes."
+      }
+    ]
+  },
+  "trees/lowest-common-ancestor": {
+    "origin": {
+      "who": "Alfred Aho, John Hopcroft and Jeffrey Ullman",
+      "year": 1973,
+      "work": "On Finding Lowest Common Ancestors in Trees, ACM Symposium on Theory of Computing",
+      "note": "This is the source of the problem; binary lifting is one of many later solutions."
+    }
+  },
+  "trees/persistent-segment-tree": {},
+  "trees/min-max-heap": {
+    "origin": {
+      "who": "M. D. Atkinson, J.-R. Sack, N. Santoro and others",
+      "year": 1986,
+      "work": "Min-Max Heaps and Generalized Priority Queues, Communications of the ACM",
+      "note": "The fourth author is T. Strothotte."
+    },
+    "used": [
+      {
+        "where": "Guava",
+        "what": "MinMaxPriorityQueue is a min-max heap that can be given a maximum size."
+      }
+    ]
+  },
+  "trees/tournament-tree": {
+    "used": [
+      {
+        "where": "Apache DataFusion",
+        "what": "The query engine merges sorted streams with a loser tree."
+      },
+      {
+        "where": "GNU libstdc++",
+        "what": "The parallel mode merges sorted sequences with loser trees."
+      }
+    ]
+  },
+  "trees/sqrt-decomposition": {},
+  "trees/heavy-light-decomposition": {
+    "origin": {
+      "who": "Daniel Sleator and Robert Tarjan",
+      "year": 1983,
+      "work": "A Data Structure for Dynamic Trees, Journal of Computer and System Sciences",
+      "note": "They split tree edges into heavy and light to analyse link-cut trees; a conference version appeared in 1981."
+    }
+  },
+  "trees/centroid-decomposition": {},
+  "trees/wavelet-tree": {
+    "origin": {
+      "who": "Roberto Grossi, Ankur Gupta and Jeffrey Vitter",
+      "year": 2003,
+      "work": "High-Order Entropy-Compressed Text Indexes, ACM-SIAM Symposium on Discrete Algorithms"
+    },
+    "used": [
+      {
+        "where": "SDSL (C++)",
+        "what": "The library has several wavelet trees and uses them inside its compressed suffix arrays."
+      }
+    ]
+  },
+  "trees/van-emde-boas-tree": {
+    "origin": {
+      "who": "Peter van Emde Boas",
+      "year": 1975,
+      "work": "Preserving Order in a Forest in Less than Logarithmic Time, IEEE Symposium on Foundations of Computer Science"
+    }
+  },
+  "trees/r-tree": {
+    "origin": {
+      "who": "Antonin Guttman",
+      "year": 1984,
+      "work": "R-Trees: A Dynamic Index Structure for Spatial Searching, ACM SIGMOD Conference"
+    },
+    "used": [
+      {
+        "where": "SQLite",
+        "what": "The R*Tree module indexes ranges and boxes in one to five dimensions."
+      },
+      {
+        "where": "PostGIS",
+        "what": "Spatial indexes on geometry columns are R-trees built on the GiST framework of PostgreSQL."
+      },
+      {
+        "where": "MySQL InnoDB",
+        "what": "A SPATIAL index is an R-tree."
+      }
+    ]
+  }
+}

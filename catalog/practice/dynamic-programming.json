@@ -1,0 +1,342 @@
+{
+  "dynamic-programming/fibonacci": {
+    "origin": {
+      "who": "Donald Michie",
+      "year": 1968,
+      "work": "\"Memo\" Functions and Machine Learning, Nature",
+      "note": "The paper describes memo functions, which store their earlier results; the number sequence itself is in Fibonacci's Liber Abaci of 1202."
+    },
+    "used": [
+      {
+        "where": "Python",
+        "what": "functools.lru_cache wraps a function so that repeated calls with the same arguments are answered from a table."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "Since version 14 a Memoize plan node caches the inner side of a nested-loop join for each parameter value."
+      }
+    ]
+  },
+  "dynamic-programming/coin-change": {},
+  "dynamic-programming/knapsack-01": {
+    "used": [
+      {
+        "where": "Google OR-Tools",
+        "what": "Its knapsack solver offers dynamic programming as one method, beside branch and bound and integer programming."
+      }
+    ]
+  },
+  "dynamic-programming/longest-common-subsequence": {
+    "used": [
+      {
+        "where": "ROUGE-L",
+        "what": "This score for machine-written summaries is based on the longest common subsequence with a reference text."
+      }
+    ]
+  },
+  "dynamic-programming/activity-selection": {},
+  "dynamic-programming/edit-distance": {
+    "origin": {
+      "who": "Vladimir Levenshtein",
+      "year": 1965,
+      "work": "Binary codes capable of correcting deletions, insertions and reversals, Doklady Akademii Nauk SSSR",
+      "note": "Levenshtein defined the distance; Wagner and Fischer published the table method in 1974, and others had found it too."
+    },
+    "used": [
+      {
+        "where": "PostgreSQL",
+        "what": "The fuzzystrmatch extension provides a levenshtein() function for comparing strings in SQL."
+      },
+      {
+        "where": "Apache Lucene",
+        "what": "Fuzzy queries match terms within one or two edits, counting a swap of neighbours as one edit by default."
+      },
+      {
+        "where": "Git",
+        "what": "A mistyped command is compared with the known ones by a weighted edit distance to suggest what was meant."
+      }
+    ]
+  },
+  "dynamic-programming/longest-increasing-subsequence": {
+    "origin": {
+      "who": "Craige Schensted",
+      "year": 1961,
+      "work": "Longest increasing and decreasing subsequences, Canadian Journal of Mathematics"
+    },
+    "used": [
+      {
+        "where": "Vue 3",
+        "what": "When a keyed list is reordered, the elements on a longest increasing subsequence stay put and the rest are moved."
+      },
+      {
+        "where": "Git",
+        "what": "git diff --patience lines up the lines that are unique in both files by a longest increasing subsequence."
+      }
+    ]
+  },
+  "dynamic-programming/kadane": {
+    "origin": {
+      "who": "Jay Kadane",
+      "year": 1984,
+      "work": "Described by Jon Bentley in Programming Pearls: Algorithm Design Techniques, Communications of the ACM",
+      "note": "Ulf Grenander posed the problem in 1977 while working on pattern matching in images."
+    }
+  },
+  "dynamic-programming/matrix-chain-multiplication": {
+    "origin": {
+      "who": "Sadashiva Godbole",
+      "year": 1973,
+      "work": "On Efficient Computation of Matrix Chain Products, IEEE Transactions on Computers"
+    },
+    "used": [
+      {
+        "where": "NumPy",
+        "what": "numpy.linalg.multi_dot picks the cheapest order for a chain of matrices before multiplying."
+      },
+      {
+        "where": "PyTorch",
+        "what": "torch.linalg.multi_dot reorders a chain of matrix products to need the fewest arithmetic operations."
+      },
+      {
+        "where": "Julia",
+        "what": "Since version 1.7 a product of three or four matrices is bracketed according to their sizes."
+      }
+    ]
+  },
+  "dynamic-programming/rod-cutting": {},
+  "dynamic-programming/subset-sum": {
+    "used": [
+      {
+        "where": "Merkle-Hellman cryptosystem",
+        "what": "This public-key scheme of 1978 rested on the hardness of subset sum; Adi Shamir broke it in the early 1980s."
+      },
+      {
+        "where": "Bitcoin Core",
+        "what": "The wallet searches for a set of coins that matches a payment closely enough to need no change output."
+      }
+    ]
+  },
+  "dynamic-programming/huffman-coding": {
+    "origin": {
+      "who": "David Huffman",
+      "year": 1952,
+      "work": "A Method for the Construction of Minimum-Redundancy Codes, Proceedings of the IRE"
+    },
+    "used": [
+      {
+        "where": "DEFLATE (gzip, zip, PNG)",
+        "what": "Literals, match lengths and distances are Huffman coded, with a fixed code or one sent as a list of code lengths."
+      },
+      {
+        "where": "JPEG",
+        "what": "Baseline JPEG files code the quantised coefficients with Huffman tables stored in the file."
+      },
+      {
+        "where": "HTTP/2 (HPACK)",
+        "what": "Header strings can be sent with a fixed Huffman code that is printed in the standard."
+      }
+    ]
+  },
+  "dynamic-programming/fractional-knapsack": {
+    "origin": {
+      "who": "George Dantzig",
+      "year": 1957,
+      "work": "Discrete-Variable Extremum Problems, Operations Research"
+    }
+  },
+  "dynamic-programming/held-karp-tsp": {
+    "origin": {
+      "who": "Michael Held and Richard Karp; Richard Bellman independently",
+      "year": 1962,
+      "work": "A Dynamic Programming Approach to Sequencing Problems, Journal of the Society for Industrial and Applied Mathematics"
+    },
+    "used": [
+      {
+        "where": "Google OR-Tools",
+        "what": "Its Hamiltonian path solver for small instances is a Held-Karp dynamic program, filled by size of set."
+      }
+    ]
+  },
+  "dynamic-programming/optimal-binary-search-tree": {
+    "origin": {
+      "who": "Donald Knuth",
+      "year": 1971,
+      "work": "Optimum Binary Search Trees, Acta Informatica",
+      "note": "This is the quadratic method; Gilbert and Moore had published a cubic one for a related problem in 1959."
+    }
+  },
+  "dynamic-programming/viterbi": {
+    "origin": {
+      "who": "Andrew Viterbi",
+      "year": 1967,
+      "work": "Error Bounds for Convolutional Codes and an Asymptotically Optimum Decoding Algorithm, IEEE Transactions on Information Theory"
+    },
+    "used": [
+      {
+        "where": "GSM and Wi-Fi",
+        "what": "Both standards define convolutional codes, which receivers commonly decode with the Viterbi algorithm."
+      },
+      {
+        "where": "HMMER",
+        "what": "Protein searches score sequences against a profile hidden Markov model, with a fast Viterbi pass as a filter."
+      },
+      {
+        "where": "MeCab",
+        "what": "This Japanese word segmenter picks the cheapest path through a lattice of dictionary words with Viterbi."
+      }
+    ]
+  },
+  "dynamic-programming/longest-palindromic-subsequence": {},
+  "dynamic-programming/longest-common-substring": {
+    "used": [
+      {
+        "where": "Python difflib",
+        "what": "SequenceMatcher finds the longest matching block, then repeats on the pieces to its left and right."
+      }
+    ]
+  },
+  "dynamic-programming/palindrome-partitioning": {},
+  "dynamic-programming/word-break": {
+    "used": [
+      {
+        "where": "jieba",
+        "what": "This Chinese segmenter lists the dictionary words at each position, then finds the most probable split."
+      },
+      {
+        "where": "SentencePiece",
+        "what": "Its unigram tokenizer picks the most probable split of the text into vocabulary pieces."
+      }
+    ]
+  },
+  "dynamic-programming/egg-dropping": {},
+  "dynamic-programming/unbounded-knapsack": {},
+  "dynamic-programming/weighted-interval-scheduling": {},
+  "dynamic-programming/interval-partitioning": {
+    "used": [
+      {
+        "where": "HotSpot JVM (C1 compiler)",
+        "what": "Its linear-scan register allocator takes live intervals in start order and gives each a free register if there is one."
+      }
+    ]
+  },
+  "dynamic-programming/job-sequencing": {},
+  "dynamic-programming/needleman-wunsch": {
+    "origin": {
+      "who": "Saul Needleman and Christian Wunsch",
+      "year": 1970,
+      "work": "A general method applicable to the search for similarities in the amino acid sequence of two proteins, Journal of Molecular Biology"
+    },
+    "used": [
+      {
+        "where": "EMBOSS",
+        "what": "Its needle program aligns two whole sequences with this algorithm and affine gap costs."
+      },
+      {
+        "where": "Biopython",
+        "what": "PairwiseAligner in global mode uses this method, or Gotoh's version when the gap costs are affine."
+      }
+    ]
+  },
+  "dynamic-programming/smith-waterman": {
+    "origin": {
+      "who": "Temple Smith and Michael Waterman",
+      "year": 1981,
+      "work": "Identification of Common Molecular Subsequences, Journal of Molecular Biology"
+    },
+    "used": [
+      {
+        "where": "EMBOSS",
+        "what": "Its water program reports the best local alignment of two sequences."
+      },
+      {
+        "where": "BWA-MEM",
+        "what": "Exact seeds between a read and the genome are extended by a banded Smith-Waterman with affine gaps."
+      }
+    ]
+  },
+  "dynamic-programming/dynamic-time-warping": {
+    "origin": {
+      "who": "Taras Vintsyuk",
+      "year": 1968,
+      "work": "Speech discrimination by dynamic programming, Kibernetika",
+      "note": "Sakoe and Chiba's paper of 1978 made the method widely known."
+    },
+    "used": [
+      {
+        "where": "librosa",
+        "what": "librosa.sequence.dtw aligns two series of audio features, for instance two performances of one piece."
+      },
+      {
+        "where": "tslearn",
+        "what": "This Python library uses the distance to classify and cluster time series."
+      }
+    ]
+  },
+  "dynamic-programming/cyk-parsing": {
+    "origin": {
+      "who": "Tadao Kasami; independently Daniel Younger and John Cocke",
+      "year": 1965,
+      "work": "An Efficient Recognition and Syntax-Analysis Algorithm for Context-Free Languages, Air Force Cambridge Research Laboratory report",
+      "note": "Younger's paper followed in 1967; Itiroo Sakai is credited with a similar method in 1961."
+    },
+    "used": [
+      {
+        "where": "Infernal",
+        "what": "RNA sequences are aligned to covariance models, a kind of stochastic grammar, with CYK among its algorithms."
+      },
+      {
+        "where": "Lark",
+        "what": "This Python parsing library still has a CYK option, kept for older users beside Earley and LALR."
+      }
+    ]
+  },
+  "dynamic-programming/catalan-numbers": {
+    "origin": {
+      "who": "Leonhard Euler",
+      "year": 1751,
+      "work": "Letter to Christian Goldbach on the number of ways to cut a polygon into triangles",
+      "note": "The numbers are named after Eugène Catalan, who wrote about them in 1838."
+    }
+  },
+  "dynamic-programming/minimum-path-sum": {},
+  "dynamic-programming/shortest-common-supersequence": {},
+  "dynamic-programming/longest-bitonic-subsequence": {},
+  "dynamic-programming/maximal-square": {},
+  "dynamic-programming/partition-problem": {},
+  "dynamic-programming/boolean-parenthesization": {},
+  "dynamic-programming/box-stacking": {},
+  "dynamic-programming/knuth-plass": {
+    "origin": {
+      "who": "Donald Knuth and Michael Plass",
+      "year": 1981,
+      "work": "Breaking Paragraphs into Lines, Software: Practice and Experience"
+    },
+    "used": [
+      {
+        "where": "TeX",
+        "what": "Every paragraph is broken this way, weighing stretch, hyphens and penalties over the whole paragraph."
+      },
+      {
+        "where": "GNU fmt",
+        "what": "The command reads a whole paragraph before choosing breaks, with a variant of this algorithm."
+      },
+      {
+        "where": "Typst",
+        "what": "Justified paragraphs use an optimised line breaker based on Knuth and Plass by default."
+      }
+    ]
+  },
+  "dynamic-programming/seam-carving": {
+    "origin": {
+      "who": "Shai Avidan and Ariel Shamir",
+      "year": 2007,
+      "work": "Seam Carving for Content-Aware Image Resizing, ACM Transactions on Graphics (SIGGRAPH)"
+    },
+    "used": [
+      {
+        "where": "ImageMagick",
+        "what": "The -liquid-rescale option resizes an image by seam carving, through the Liquid Rescale library."
+      }
+    ]
+  }
+}

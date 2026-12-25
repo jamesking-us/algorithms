@@ -7,11 +7,14 @@
 import './player.css';
 
 import { longestNames, treeFrames } from './forest';
+import { inspect, tone, type Finding, type Rule } from './invariant';
 import { Model, type State, type TextState } from './model';
-import { describe, longestCaptions } from './narrate';
+import { captions, describe, longestCaptions } from './narrate';
 import { GAP, question, type Question } from './quiz';
-import type { FilmOptions, Sink } from './film';
+import type { Caption, FilmOptions, Sink } from './film';
 import { BAR, picture, snapshot, stageRules } from './snapshot';
+import { Score, Speaker, render, type Tone } from './sound';
+import { Narrator, sayingTime } from './speech';
 import { spoken } from './spoken';
 import { Tray } from './panels';
 import { ArrayView } from './scenes/array';
@@ -50,6 +53,10 @@ const DURATIONS: Record<string, number> = {
 };
 const DEFAULT_DURATION = 420;
 const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
+/** Where the tab keeps whether sound and the voice are on. */
+const SOUND_KEY = 'algoviz.sound';
+const VOICE_KEY = 'algoviz.voice';
+const WATCH_KEY = 'algoviz.invariants';
 /** The id the input list gives to a run of the reader's own input. */
 const CUSTOM = 'custom';
 
@@ -76,6 +83,9 @@ const ICONS = {
   theme: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   film: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/>',
   snap: '<path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/>',
+  invariant: '<path d="M12 3.2l7 2.6v5.4c0 4.4-2.9 7.9-7 9.6-4.1-1.7-7-5.2-7-9.6V5.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 11.8l2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  sound: '<path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  voice: '<path d="M4 5.5h16v10.5h-8.5L7 20v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.4h8M8 12.4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 
@@ -156,6 +166,18 @@ export class AlgoPlayer extends HTMLElement {
   private score = { right: 0, asked: 0 };
   private resumeAfterAnswer = false;
 
+  // The run as sound, and the captions read aloud. Both stay on from page to page until the tab is closed.
+  private notes: Score | null = null;
+  /** What stays true while this topic runs, from the catalog, and whether it is being shown. */
+  private rules: Rule[] = [];
+  private watching = false;
+  /** The state the run on stage ends in, which some rules are held against. */
+  private ending: State | null = null;
+  private speaker: Speaker | null = null;
+  private narrator: Narrator | null = null;
+  /** The step whose caption was last given to the voice, so that it is not said twice. */
+  private said: number | null = null;
+
   connectedCallback(): void {
     if (this.el) return;
     const inputs: { id: string; title: string }[] = JSON.parse(this.getAttribute('inputs') ?? '[]');
@@ -179,6 +201,7 @@ export class AlgoPlayer extends HTMLElement {
         </div>
         <div class="ap-spoken ap-unseen"></div>
         <div class="ap-said ap-unseen" role="status"></div>
+        <ul class="ap-invariants" aria-label="What stays true" hidden></ul>
         <div class="ap-caption"><span class="ap-stepno"></span><span class="ap-text" aria-live="polite"></span></div>
         <div class="ap-transport">
           <div class="ap-buttons">
@@ -197,6 +220,9 @@ export class AlgoPlayer extends HTMLElement {
           </label>
           <div class="ap-tools">
           <button type="button" data-do="quiz" class="ap-quiz-toggle" aria-pressed="false" aria-label="Predict the next step" title="Predict the next step: stop every few steps and ask what happens next (Q)">${icon('quiz')}</button>
+          <button type="button" data-do="invariant" class="ap-toggle" aria-pressed="false" aria-label="Show what stays true" title="Show what stays true at every step: the invariant, checked against the picture (I)" hidden>${icon('invariant')}</button>
+          <button type="button" data-do="sound" class="ap-toggle" aria-pressed="false" aria-label="Sound" title="Sound: hear each step as a note, higher for a larger value (M)">${icon('sound')}</button>
+          <button type="button" data-do="narrate" class="ap-toggle" aria-pressed="false" aria-label="Read the captions aloud" title="Read the captions aloud; the run waits for the voice (N)">${icon('voice')}</button>
           <button type="button" data-do="snap" aria-label="Save this step as an image" title="Save this step as an image for slides (S)">${icon('snap')}</button>
           <button type="button" data-do="film" aria-label="Save a video of this run" title="Save a video of this run, for slides (V)">${icon('film')}</button>
           <button type="button" data-do="theme" aria-label="Switch between stage and projector themes" title="Switch between stage and projector themes (T)">${icon('theme')}</button>
@@ -279,6 +305,20 @@ export class AlgoPlayer extends HTMLElement {
     });
     this.el.input.addEventListener('change', () => void this.load(this.el.input.value, 0));
     this.el.dim.addEventListener('change', () => this.el.code.classList.toggle('ap-dimmed', this.el.dim.checked));
+    try {
+      this.rules = JSON.parse(this.getAttribute('invariants') ?? '[]');
+    } catch {
+      this.rules = [];
+    }
+    q('[data-do="invariant"]').hidden = this.rules.length === 0;
+    if (this.rules.length > 0 && !this.compact && localStorage.getItem(WATCH_KEY) === '1') this.setWatching(true);
+    q('[data-do="sound"]').hidden = !Speaker.possible;
+    q('[data-do="narrate"]').hidden = !Narrator.possible;
+    if (!this.compact) {
+      // Neither can start before the reader has pressed something, so they begin with the first command.
+      if (sessionStorage.getItem(SOUND_KEY) === '1') this.setSound(true, false);
+      if (sessionStorage.getItem(VOICE_KEY) === '1') this.setNarration(true, false);
+    }
     // A compact player is one of several on a page: the page drives it, and the address belongs to the page.
     if (!this.compact) {
       document.addEventListener('keydown', this.onKey);
@@ -309,6 +349,9 @@ export class AlgoPlayer extends HTMLElement {
     window.removeEventListener('hashchange', this.onHash);
     this.themeObserver?.disconnect();
     this.resizeObserver?.disconnect();
+    this.narrator?.stop();
+    this.speaker?.close();
+    this.speaker = null;
   }
 
   // -- the divider between the stage and the source -------------------------------------
@@ -458,7 +501,11 @@ export class AlgoPlayer extends HTMLElement {
   private show(bundle: Bundle, step: number): void {
     this.bundle = bundle;
     this.model = new Model(bundle.events);
+    this.notes = new Score(bundle.events);
+    this.said = null;
+    this.allCaptions = null;
     const final = structuredClone(this.model.stateAt(this.model.length));
+    this.ending = final;
 
     this.views = [];
     let frames: ReturnType<typeof treeFrames> | undefined;
@@ -740,6 +787,20 @@ export class AlgoPlayer extends HTMLElement {
       void this.toggleEditor();
       return;
     }
+    // A browser lets a page make sound only from a press of a button or a key, which every command is.
+    this.speaker?.wake();
+    if (name === 'sound') {
+      this.setSound(!this.speaker);
+      return;
+    }
+    if (name === 'invariant') {
+      this.setWatching(!this.watching);
+      return;
+    }
+    if (name === 'narrate') {
+      this.setNarration(!this.narrator);
+      return;
+    }
     if (!this.model) return;
     switch (name) {
       case 'resume': if (!this.playing && this.step < this.model.length) this.play(); break;
@@ -767,6 +828,96 @@ export class AlgoPlayer extends HTMLElement {
         this.toggleFull();
         break;
     }
+  }
+
+  // -- sound and voice ------------------------------------------------------------------
+
+  /** Whether each step is played as a note. Also for a page that drives several players. */
+  setSound(on: boolean, pressed = true): void {
+    if (on === !!this.speaker) return;
+    if (on) {
+      if (!Speaker.possible) return;
+      this.speaker = new Speaker();
+      if (pressed) this.speaker.wake();
+    } else {
+      this.speaker?.close();
+      this.speaker = null;
+    }
+    if (!this.compact) sessionStorage.setItem(SOUND_KEY, on ? '1' : '0');
+    this.querySelector('[data-do="sound"]')?.setAttribute('aria-pressed', String(on));
+  }
+
+  get sound(): boolean {
+    return !!this.speaker;
+  }
+
+  /** Whether the topic's invariants are shown and checked at every step. */
+  private setWatching(on: boolean): void {
+    if (on === this.watching || this.rules.length === 0) return;
+    this.watching = on;
+    if (!this.compact) localStorage.setItem(WATCH_KEY, on ? '1' : '0');
+    this.querySelector('[data-do="invariant"]')?.setAttribute('aria-pressed', String(on));
+    this.watch();
+  }
+
+  /**
+   * Hold every rule against the step on stage: a line under the stretch of an array each covers, and
+   * its sentence with a mark for whether it holds. Code a reader has edited is held to the same rules.
+   */
+  private watch(): void {
+    const list = this.querySelector<HTMLElement>('.ap-invariants');
+    if (!list) return;
+    const model = this.model;
+    const on = this.watching && !!model && !!this.state && !!this.ending;
+    list.hidden = !on;
+    const findings = on ? inspect(this.rules, this.state!, this.ending!, model!.eventAt(this.step)) : [];
+    for (const { id, view } of this.views) {
+      if (!(view instanceof ArrayView)) continue;
+      view.invariant(findings.filter((f) => f.applies).flatMap((f) => f.spans.filter((span) => span.id === id).map((span) => ({ lo: span.lo, hi: span.hi, tone: tone(f) }))));
+    }
+    if (!on) return;
+    // One line for each sentence: two rules may say the same of two stretches.
+    const lines = new Map<string, Finding[]>();
+    for (const finding of findings) lines.set(finding.rule.says, [...(lines.get(finding.rule.says) ?? []), finding]);
+    const items = [...lines].map(([says, found]) => {
+      const live = found.filter((f) => f.applies);
+      const broken = live.find((f) => tone(f) === 'broken');
+      const state = live.length === 0 ? 'waiting' : broken ? 'broken' : live.some((f) => tone(f) === 'between') ? 'between' : 'holds';
+      const mark = { waiting: '·', holds: '✓', between: '…', broken: '✗' }[state];
+      const word = { waiting: 'Not yet in play', holds: 'Holds', between: 'Being restored inside the loop', broken: 'Broken' }[state];
+      const item = document.createElement('li');
+      item.dataset.state = state;
+      const sign = document.createElement('span');
+      sign.className = 'ap-invariant-mark';
+      sign.textContent = mark;
+      sign.title = word;
+      sign.setAttribute('aria-label', `${word}:`);
+      item.append(sign, says);
+      if (broken) {
+        const why = document.createElement('em');
+        why.textContent = ` Broken here: ${broken.broken}.`;
+        item.append(why);
+      }
+      return item;
+    });
+    list.replaceChildren(...items);
+  }
+
+  /** Whether the captions are read aloud. `now` reads the caption on screen at once, to show that it works. */
+  private setNarration(on: boolean, now = true): void {
+    if (on === !!this.narrator) return;
+    if (on) {
+      if (!Narrator.possible) return;
+      this.narrator = new Narrator();
+      if (now && this.step >= 1 && this.el.caption.textContent) this.narrator.say(this.el.caption.textContent, this.speed);
+    } else {
+      this.narrator?.stop();
+      this.narrator = null;
+    }
+    sessionStorage.setItem(VOICE_KEY, on ? '1' : '0');
+    this.querySelector('[data-do="narrate"]')?.setAttribute('aria-pressed', String(on));
+    // A screen reader and the voice would read the same caption over each other.
+    this.el.caption.setAttribute('aria-live', on || this.playing ? 'off' : 'polite');
   }
 
   // -- lecture mode ---------------------------------------------------------------------
@@ -813,7 +964,7 @@ export class AlgoPlayer extends HTMLElement {
     if (!this.playing) return;
     this.playing = false;
     this.el.play.innerHTML = icon('play');
-    this.el.caption.setAttribute('aria-live', 'polite');
+    this.el.caption.setAttribute('aria-live', this.narrator ? 'off' : 'polite');
     this.describe();
     this.writeHash();
     this.announce();
@@ -853,13 +1004,28 @@ export class AlgoPlayer extends HTMLElement {
       step: this.step,
       name: `${this.bundle.topic.replace('/', '-')}-${this.input}`,
       theme: currentTheme().name === 'projector' ? 'projector' : 'stage',
-      seconds: (from, to) => {
+      seconds: (from, to, speed, paced) => {
         let total = 0;
-        for (let k = from; k < to; k++) total += DURATIONS[model.events[k]?.op] ?? DEFAULT_DURATION;
+        for (let k = from; k < to; k++) total += this.filmed(k, speed, paced);
         return total / 1000;
       },
       record: (options, made, progress, signal, recording) => this.record(options, made, progress, signal, recording),
     });
+  }
+
+  /** Every caption of the run, worked out the first time a film paced for a voice asks. */
+  private allCaptions: string[] | null = null;
+
+  /**
+   * How long a film stays on step `k` before the next, in milliseconds. Paced for a voice, no step is
+   * shorter than its caption takes to say (step 0 has only the opening line, which a film does not show).
+   */
+  private filmed(k: number, speed: number, paced: boolean): number {
+    const model = this.model!;
+    const drawn = (DURATIONS[model.events[k]?.op] ?? DEFAULT_DURATION) / speed;
+    if (!paced || k < 1) return drawn;
+    this.allCaptions ??= captions(model.events);
+    return Math.max(drawn, sayingTime(this.allCaptions[k - 1] ?? ''));
   }
 
   /**
@@ -869,7 +1035,7 @@ export class AlgoPlayer extends HTMLElement {
    */
   private async record(
     options: FilmOptions,
-    made: { sink: Sink; width: number; height: number; fps: number },
+    made: { sink: Sink; width: number; height: number; fps: number; captions?: (lines: Caption[]) => void },
     progress: (done: number, total: number, frame: HTMLCanvasElement) => void,
     signal: AbortSignal,
     recording: (done: number, total: number) => void,
@@ -903,8 +1069,20 @@ export class AlgoPlayer extends HTMLElement {
       const lead = Math.round(fps * 0.5);
       const tail = Math.round(fps * 1.2);
       let span = 0;
-      for (let k = options.from; k < options.to; k++) span += DURATIONS[model.events[k].op] ?? DEFAULT_DURATION;
-      const total = Math.ceil((span / options.speed / 1000) * fps) + lead + tail;
+      for (let k = options.from; k < options.to; k++) span += this.filmed(k, options.speed, options.paced);
+      const total = Math.ceil((span / 1000) * fps) + lead + tail;
+      // What a film has beside its pictures: the notes of each step, and each caption with its times.
+      const cues: { at: number; tones: Tone[] }[] = [];
+      const lines: Caption[] = [];
+      const turned = (): void => {
+        const at = index / fps;
+        const said = lines[lines.length - 1];
+        if (said) said.to = at;
+        const event = model.eventAt(this.step);
+        if (!event) return;
+        lines.push({ from: at, to: at, text: this.el.caption.textContent ?? '' });
+        if (options.sound && this.notes) cues.push({ at, tones: this.notes.at(event, this.state) });
+      };
 
       let index = 0;
       const emit = async (): Promise<void> => {
@@ -925,18 +1103,20 @@ export class AlgoPlayer extends HTMLElement {
 
       this.step = -1;
       this.goTo(options.from, true);
+      turned();
       for (let k = 0; k < lead; k++) {
         if (signal.aborted) break;
         await emit();
       }
       let elapsed = 0;
       while (this.step < options.to && !signal.aborted) {
-        elapsed += dt * 1000 * options.speed;
+        elapsed += dt * 1000;
         for (let guard = 0; guard < 64 && this.step < options.to; guard++) {
-          const duration = DURATIONS[model.events[this.step].op] ?? DEFAULT_DURATION;
+          const duration = this.filmed(this.step, options.speed, options.paced);
           if (elapsed < duration) break;
           elapsed -= duration;
           this.goTo(this.step + 1);
+          turned();
         }
         await emit();
       }
@@ -944,6 +1124,12 @@ export class AlgoPlayer extends HTMLElement {
       if (signal.aborted) {
         sink.cancel();
         return null;
+      }
+      if (lines.length) lines[lines.length - 1].to = index / fps;
+      made.captions?.(lines);
+      if (options.sound && sink.sound) {
+        const sound = await render(cues, index / fps, Math.max(1, Math.min(8, options.speed)));
+        if (sound) await sink.sound(sound);
       }
       const film = await sink.finish(recording, signal);
       return signal.aborted ? null : film;
@@ -1054,6 +1240,7 @@ export class AlgoPlayer extends HTMLElement {
     step = Math.max(0, Math.min(model.length, Math.round(step)));
     if (step === this.step) return;
     const adjacent = Math.abs(step - this.step) === 1;
+    const forward = step === this.step + 1;
     const before = step === this.step + 1 ? this.state : model.stateAt(step - 1);
     const state = model.stateAt(step);
     const event = model.eventAt(step);
@@ -1069,6 +1256,7 @@ export class AlgoPlayer extends HTMLElement {
       }
       this.sayEmpty(!this.views.some(({ id }) => state.structures[id]));
       this.tray?.update(state);
+      if (this.watching) this.watch();
       if (this.input === CUSTOM) this.el.message.hidden = true;
     } catch (error) {
       // Only a recording made in the browser from a reader's code or input can do this: say so, and stop.
@@ -1085,6 +1273,10 @@ export class AlgoPlayer extends HTMLElement {
       : OPENING;
     this.el.scrub.setAttribute('aria-valuetext', `Step ${step} of ${model.length}`);
     if (this.filming) return;
+    // A step taken forward is heard; a jump along the slider is not a step of the algorithm.
+    if (forward && event && this.speaker && this.notes) this.speaker.play(this.notes.at(event, state), Math.max(1, this.speed));
+    if (this.narrator && event && this.said !== step) this.narrator.say(this.el.caption.textContent ?? '', this.speed);
+    this.said = step;
     this.highlightLine();
     if (!this.playing) this.describe();
     if (!this.playing) this.writeHash();
@@ -1120,6 +1312,11 @@ export class AlgoPlayer extends HTMLElement {
         // Two players in step take the time of the longer of their two steps.
         const duration = Math.max(this.ahead, together?.playing ? together.ahead : 0);
         if (this.elapsed < duration) break;
+        // The voice sets the pace: the next step waits until this one's caption has been said.
+        if (this.narrator?.busy) {
+          this.elapsed = duration;
+          break;
+        }
         this.elapsed -= duration;
         if (together?.playing) {
           if (together.ahead) together.advance();
@@ -1213,6 +1410,8 @@ export class AlgoPlayer extends HTMLElement {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (target.closest('input:not([type=range]), textarea, select, [contenteditable]')) return;
     const jump = event.shiftKey ? 10 : 1;
+    // A key press is as good as a button for waking the sound (see `command`).
+    this.speaker?.wake();
     switch (event.key) {
       case ' ': this.command('play'); break;
       case 'ArrowRight':
@@ -1222,6 +1421,9 @@ export class AlgoPlayer extends HTMLElement {
         break;
       case 'q': case 'Q': this.command('quiz'); break;
       case 'd': case 'D': this.describe(true); break;
+      case 'm': case 'M': this.command('sound'); break;
+      case 'n': case 'N': this.command('narrate'); break;
+      case 'i': case 'I': this.command('invariant'); break;
       case 's': case 'S': this.command('snap'); break;
       case 'v': case 'V': this.command('film'); break;
       case 'ArrowLeft': this.pause(); this.goTo(this.step - jump, jump > 1); break;

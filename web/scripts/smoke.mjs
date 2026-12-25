@@ -431,6 +431,176 @@ await check('handout: six frames and the code', async (page) => {
   expect((await page.locator('.handout-costs li').count()) === 4, 'the costs are missing');
 });
 
+await check('invariant: what stays true is shown, and edited code that breaks it is told so', async (page) => {
+  await page.goto(`${origin}/topics/sorting/insertion-sort/`);
+  await loaded(page);
+  expect(await page.isHidden('.ap-invariants'), 'the invariants are shown before they are asked for');
+  await page.click('[data-do=invariant]');
+  expect((await page.getAttribute('[data-do=invariant]', 'aria-pressed')) === 'true', 'the button does not show that it is on');
+  const states = () => page.evaluate(() => Array.from(document.querySelectorAll('.ap-invariants li'), (item) => item.dataset.state));
+  const walk = async () => {
+    const seen = new Set();
+    const length = await page.evaluate(() => document.querySelector('algo-player').progress.length);
+    for (let step = 0; step <= length; step++) {
+      await page.evaluate((to) => {
+        const scrub = document.querySelector('.ap-scrub');
+        scrub.value = String(to);
+        scrub.dispatchEvent(new Event('input', { bubbles: true }));
+      }, step);
+      for (const state of await states()) seen.add(state);
+      const why = await page.evaluate(() => document.querySelector('.ap-invariants li[data-state=broken] em')?.textContent);
+      if (why) seen.why = why;
+    }
+    return seen;
+  };
+  const recorded = await walk();
+  expect(recorded.has('holds') && !recorded.has('broken'), `on the recording the rule was: ${[...recorded].join(', ')}`);
+  // Sort the wrong way round in an edited copy: the rule no longer holds, and the player says where.
+  await page.click('.ap-tabs [data-lang=typescript]');
+  await page.click('.ap-edit');
+  await page.waitForSelector('.ap-editor .cm-content');
+  const source = await page.evaluate(() => Array.from(document.querySelectorAll('.ap-source[data-lang=typescript] .line'), (line) => line.textContent).join('\n'));
+  const wrong = source.replace('a.less(j, j - 1)', 'a.less(j - 1, j)');
+  expect(wrong !== source, 'the TypeScript of insertion sort is not as this check expects');
+  await page.click('.cm-content');
+  await page.keyboard.press('Control+a');
+  await page.keyboard.insertText(wrong);
+  await page.keyboard.press('Control+Enter');
+  await ran(page);
+  expect((await status(page)).startsWith('Recorded'), `the run said: ${await status(page)}`);
+  const edited = await walk();
+  expect(edited.has('broken'), `on the edited run the rule was: ${[...edited].join(', ')}`);
+  expect((edited.why ?? '').includes('is larger than'), `a broken rule does not say why: ${edited.why}`);
+  // It is remembered for the next topic that has rules, and I turns it off.
+  await page.goto(`${origin}/topics/searching/binary-search/`);
+  await loaded(page);
+  expect(!(await page.isHidden('.ap-invariants')), 'the choice was not remembered');
+  await page.keyboard.press('i');
+  expect(await page.isHidden('.ap-invariants'), 'I did not turn it off');
+  // A topic with no rules has no button.
+  await page.goto(`${origin}/topics/sorting/bogosort/`);
+  await loaded(page);
+  expect(await page.isHidden('[data-do=invariant]'), 'a topic with no rules offers to show them');
+});
+
+await check('sound: a step forward is heard, a jump along the slider is not', async (page) => {
+  await page.addInitScript(() => {
+    window.heard = [];
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...when) {
+      window.heard.push(this.frequency.value);
+      return start.apply(this, when);
+    };
+  });
+  await page.goto(`${origin}/topics/sorting/bubble-sort/`);
+  await loaded(page);
+  const heard = () => page.evaluate(() => window.heard.length);
+  await page.click('[data-do=forward]');
+  await page.click('[data-do=forward]');
+  expect((await heard()) === 0, 'there was sound before it was turned on');
+  await page.click('[data-do=sound]');
+  expect((await page.getAttribute('[data-do=sound]', 'aria-pressed')) === 'true', 'the button does not show that sound is on');
+  // Step 3 of this run swaps two values: two notes, the larger value the higher.
+  await page.click('[data-do=forward]');
+  await page.waitForFunction(() => window.heard.length === 2, null, { timeout: 5000 });
+  const [low, high] = (await page.evaluate(() => window.heard)).sort((a, b) => a - b);
+  expect(high > low * 1.5, `the two notes are ${low} and ${high} Hz`);
+  await page.evaluate(() => {
+    const scrub = document.querySelector('.ap-scrub');
+    scrub.value = '40';
+    scrub.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  expect((await heard()) === 2, 'a jump along the slider made a sound');
+  // It stays on for the next page in this tab, and M turns it off.
+  await page.goto(`${origin}/topics/sorting/insertion-sort/`);
+  await loaded(page);
+  expect((await page.getAttribute('[data-do=sound]', 'aria-pressed')) === 'true', 'sound did not stay on for the next page');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => window.heard.length > 0, null, { timeout: 5000 });
+  await page.keyboard.press('m');
+  expect((await page.getAttribute('[data-do=sound]', 'aria-pressed')) === 'false', 'M did not turn the sound off');
+  const before = await heard();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(200);
+  expect((await heard()) === before, 'there was sound after it was turned off');
+});
+
+await check('voice: the captions are said, and the run waits for the voice', async (page) => {
+  // A voice that takes 700 ms over every caption, and keeps what it was given to say.
+  await page.addInitScript(() => {
+    window.said = [];
+    let timer = 0;
+    const voice = {
+      speak(utterance) {
+        window.said.push(utterance.text);
+        timer = setTimeout(() => utterance.onend?.(new Event('end')), 700);
+      },
+      cancel() { clearTimeout(timer); },
+      getVoices: () => [],
+    };
+    Object.defineProperty(window, 'speechSynthesis', { value: voice, configurable: true });
+  });
+  await page.goto(`${origin}/topics/sorting/bubble-sort/#speed=8`);
+  await loaded(page);
+  const at = () => page.evaluate(() => document.querySelector('algo-player').progress.step);
+  // Without the voice, eight times normal speed gets through a dozen steps in a second.
+  await page.click('[data-do=play]');
+  await page.waitForTimeout(1000);
+  await page.click('[data-do=play]');
+  const quick = await at();
+  expect(quick >= 8, `only ${quick} steps in a second at 8x`);
+  await page.click('[data-do=start]');
+  await page.click('[data-do=narrate]');
+  expect((await page.getAttribute('[data-do=narrate]', 'aria-pressed')) === 'true', 'the button does not show that the voice is on');
+  await page.click('[data-do=play]');
+  await page.waitForTimeout(2300);
+  await page.click('[data-do=play]');
+  const slow = await at();
+  expect(slow >= 2 && slow <= 5, `with a voice that takes 0.7 s a caption, ${slow} steps were shown in 2.3 s`);
+  const said = await page.evaluate(() => window.said);
+  expect(said.length === slow, `${slow} steps were shown and ${said.length} captions said`);
+  await page.click('[data-do=forward]');
+  const caption = await page.textContent('.ap-text');
+  const last = await page.evaluate(() => window.said.at(-1));
+  expect(last.length > 5 && caption.replace(/[^A-Za-z0-9]+/g, ' ').includes(last.split(' ')[0]), `the caption is "${caption}" and the voice said "${last}"`);
+  await page.keyboard.press('n');
+  expect((await page.getAttribute('[data-do=narrate]', 'aria-pressed')) === 'false', 'N did not turn the voice off');
+});
+
+await check('film: sound in the video, the captions as a file, and room for a voice', async (page) => {
+  await page.goto(`${origin}/topics/sorting/bubble-sort/`);
+  await loaded(page);
+  await page.click('[data-do=film]');
+  await page.waitForSelector('.ap-film[open]');
+  await page.fill('.ap-film [name=to]', '12');
+  const seconds = async () => Number(/about (\d+) seconds/.exec(await page.textContent('.ap-film-estimate'))?.[1]);
+  const plain = await seconds();
+  await page.check('.ap-film [name=paced]');
+  const paced = await seconds();
+  expect(paced > plain * 1.5, `the film is ${plain} seconds, and ${paced} with room to say the captions`);
+  await page.uncheck('.ap-film [name=paced]');
+  await page.check('.ap-film [name=sound]');
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 240000 }), page.click('.ap-film-make')]);
+  const film = readFileSync(await download.path());
+  const sound = await page.getAttribute('.ap-film', 'data-sound');
+  if (sound === 'true') {
+    // The file names its tracks' kinds: "vide" for the pictures, "soun" for the sound.
+    expect(film.includes('soun') && film.includes('vide'), 'the video has no sound track');
+  } else {
+    console.log('      (this browser cannot encode sound: the film is silent and says so)');
+    expect((await page.textContent('.ap-film-estimate')).includes('silent'), 'a film without the sound that was asked for does not say so');
+  }
+  await page.waitForSelector('.ap-film-captions:not([hidden])');
+  const [captions] = await Promise.all([page.waitForEvent('download'), page.click('.ap-film-captions')]);
+  expect(captions.suggestedFilename().endsWith('.vtt'), `the captions file is ${captions.suggestedFilename()}`);
+  const text = readFileSync(await captions.path(), 'utf8');
+  const cues = text.split('\n\n').slice(1).filter((cue) => cue.includes('-->'));
+  expect(text.startsWith('WEBVTT') && cues.length === 12, `the file has ${cues.length} captions for 12 steps`);
+});
+
 /** Make a film of the first steps of a topic with the dialog's settings, and return the file. */
 async function film(page, topic, settings) {
   await page.goto(`${origin}/topics/${topic}/`);

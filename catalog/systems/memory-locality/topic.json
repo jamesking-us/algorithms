@@ -1,0 +1,41 @@
+{
+  "id": "systems/memory-locality",
+  "title": "Array against linked list in memory",
+  "module": "O",
+  "tier": 2,
+  "summary": "The same values are added up from an array and from a linked list, both in O(n) reads, through a small cache that fetches memory a line at a time: the array misses once per line, a list with scattered nodes once per node.",
+  "complexity": {
+    "best": "O(n) reads",
+    "average": "O(n) reads",
+    "worst": "O(n) reads",
+    "space": "O(1)"
+  },
+  "inputs": [
+    {
+      "id": "scattered",
+      "title": "List nodes scattered through memory: a miss for every node, against one for every four array values"
+    },
+    {
+      "id": "in-order",
+      "title": "List nodes allocated one after another: far fewer misses, though still twice the array's"
+    },
+    {
+      "id": "longer-line",
+      "title": "The scattered nodes again with a line twice as long: the array gains, the list does not"
+    },
+    {
+      "id": "bigger-nodes",
+      "title": "Nodes of four words, in order: a miss for every node again"
+    }
+  ],
+  "sources": {
+    "python": "impl/python/topics/systems/memory_locality.py",
+    "cpp": "impl/cpp/topics/systems/memory_locality.cpp",
+    "csharp": "impl/csharp/Topics/Systems/MemoryLocality.cs",
+    "java": "impl/java/src/main/java/topics/systems/MemoryLocality.java",
+    "typescript": "impl/typescript/topics/systems/memory-locality.ts",
+    "go": "impl/go/topics/systems/memory-locality/memory-locality.go",
+    "rust": "impl/rust/src/topics/systems/memory_locality.rs",
+    "c": "impl/c/topics/systems/memory_locality.c"
+  }
+}

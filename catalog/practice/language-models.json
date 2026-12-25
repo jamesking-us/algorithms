@@ -1,0 +1,512 @@
+{
+  "language-models/byte-pair-encoding": {
+    "origin": {
+      "who": "Philip Gage",
+      "year": 1994,
+      "work": "A New Algorithm for Data Compression, The C Users Journal",
+      "note": "Sennrich, Haddow and Birch adapted it to splitting words for translation in work published in 2016."
+    },
+    "used": [
+      {
+        "where": "SentencePiece",
+        "what": "Trains BPE or unigram tokenizers directly on raw text."
+      },
+      {
+        "where": "Hugging Face Tokenizers",
+        "what": "Offers BPE, with a byte-level option, beside WordPiece and unigram models."
+      }
+    ]
+  },
+  "language-models/n-gram-language-model": {
+    "origin": {
+      "who": "Claude Shannon",
+      "year": 1948,
+      "work": "A Mathematical Theory of Communication, Bell System Technical Journal",
+      "note": "Andrey Markov had counted letter sequences in Eugene Onegin in 1913."
+    },
+    "used": [
+      {
+        "where": "KenLM",
+        "what": "Stores and queries large smoothed n-gram models for translation and speech systems."
+      },
+      {
+        "where": "Kaldi",
+        "what": "This speech toolkit compiles an n-gram model into the graph that its decoder searches."
+      },
+      {
+        "where": "LanguageTool",
+        "what": "Can use n-gram counts to catch words that are easily confused, such as their and there."
+      }
+    ]
+  },
+  "language-models/temperature-sampling": {
+    "origin": {
+      "who": "Ari Holtzman, Jan Buys, Li Du and others",
+      "year": 2020,
+      "work": "The Curious Case of Neural Text Degeneration, ICLR",
+      "note": "The source of top-p; Fan, Lewis and Dauphin used top-k in 2018, and temperature comes from statistical physics."
+    },
+    "used": [
+      {
+        "where": "Hugging Face Transformers",
+        "what": "generate takes temperature, top_k and top_p, each applied by its own step on the scores."
+      },
+      {
+        "where": "vLLM",
+        "what": "Sampling parameters, including temperature, top-p and top-k, are set for each request."
+      }
+    ]
+  },
+  "language-models/embedding-search": {
+    "origin": {
+      "who": "Scott Deerwester, Susan Dumais, George Furnas and others",
+      "year": 1990,
+      "work": "Indexing by Latent Semantic Analysis, Journal of the American Society for Information Science",
+      "note": "It ranked documents by the cosine between short vectors, computed by a matrix decomposition."
+    },
+    "used": [
+      {
+        "where": "pgvector",
+        "what": "Adds a vector type to PostgreSQL and an operator, <=>, for cosine distance."
+      },
+      {
+        "where": "Faiss",
+        "what": "IndexFlatIP scans every vector for the largest inner products, which are cosines for unit vectors."
+      },
+      {
+        "where": "Elasticsearch",
+        "what": "dense_vector fields can be searched by cosine similarity, exactly or through an HNSW index."
+      }
+    ]
+  },
+  "language-models/retrieval-augmented-generation": {
+    "origin": {
+      "who": "Patrick Lewis, Ethan Perez, Aleksandra Piktus and others",
+      "year": 2020,
+      "work": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS"
+    },
+    "used": [
+      {
+        "where": "Haystack",
+        "what": "Pipelines in this open-source framework connect a retriever, a prompt builder and a generator."
+      },
+      {
+        "where": "LlamaIndex",
+        "what": "Indexes documents, retrieves the parts that match a question and passes them to a model."
+      }
+    ]
+  },
+  "language-models/text-chunking": {
+    "used": [
+      {
+        "where": "LangChain",
+        "what": "RecursiveCharacterTextSplitter tries paragraph breaks first, then line breaks, then spaces."
+      },
+      {
+        "where": "LlamaIndex",
+        "what": "SentenceSplitter fills chunks up to a token limit and prefers to stop at sentence ends."
+      }
+    ]
+  },
+  "language-models/bm25": {
+    "origin": {
+      "who": "Stephen Robertson, Steve Walker, Susan Jones and others",
+      "year": 1994,
+      "work": "Okapi at TREC-3"
+    },
+    "used": [
+      {
+        "where": "Apache Lucene",
+        "what": "BM25 has been the default scoring since version 6.0; Elasticsearch and Solr inherit it."
+      },
+      {
+        "where": "SQLite",
+        "what": "The FTS5 full-text extension has a built-in bm25() function for ordering results."
+      }
+    ]
+  },
+  "language-models/reciprocal-rank-fusion": {
+    "origin": {
+      "who": "Gordon Cormack, Charles Clarke, Stefan Büttcher",
+      "year": 2009,
+      "work": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods, SIGIR"
+    },
+    "used": [
+      {
+        "where": "Elasticsearch",
+        "what": "The rrf retriever merges keyword and vector results by rank, with a constant of 60 by default."
+      },
+      {
+        "where": "Azure AI Search",
+        "what": "Hybrid queries merge the text and vector rankings with this formula."
+      },
+      {
+        "where": "Qdrant",
+        "what": "Queries can fuse several result lists with RRF inside the database."
+      }
+    ]
+  },
+  "language-models/constrained-decoding": {
+    "origin": {
+      "who": "Brandon Willard, Rémi Louf",
+      "year": 2023,
+      "work": "Efficient Guided Generation for Large Language Models",
+      "note": "They index the allowed tokens by state; masking tokens with a grammar is older."
+    },
+    "used": [
+      {
+        "where": "Outlines",
+        "what": "Compiles a regular expression or JSON Schema into a state machine that masks the tokens."
+      },
+      {
+        "where": "vLLM",
+        "what": "Structured outputs follow a JSON Schema, a regular expression or a grammar given with the request."
+      }
+    ]
+  },
+  "language-models/quantization": {
+    "origin": {
+      "who": "Benoit Jacob, Skirmantas Kligys, Bo Chen and others",
+      "year": 2018,
+      "work": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference, CVPR",
+      "note": "It set out this scale and zero-point scheme for networks; rounding numbers to fewer bits is far older."
+    },
+    "used": [
+      {
+        "where": "TensorFlow Lite (now LiteRT)",
+        "what": "Stores 8-bit tensors with a scale and a zero point, with one scale per channel for weights."
+      },
+      {
+        "where": "ONNX",
+        "what": "QuantizeLinear and DequantizeLinear apply a scale and a zero point as standard operators."
+      }
+    ]
+  },
+  "language-models/context-compaction": {
+    "used": [
+      {
+        "where": "LangChain",
+        "what": "SummarizationMiddleware replaces older messages with a summary at a set limit and keeps the recent ones."
+      },
+      {
+        "where": "Claude API",
+        "what": "Can summarise older turns on the server at a token threshold, or clear old tool results by rule."
+      }
+    ]
+  },
+  "language-models/prompt-caching": {
+    "used": [
+      {
+        "where": "vLLM",
+        "what": "Automatic prefix caching finds reusable blocks by a hash of their tokens and everything before them."
+      },
+      {
+        "where": "SGLang",
+        "what": "Keeps cached prefixes in a radix tree, so that requests share the longest common start."
+      },
+      {
+        "where": "Amazon Bedrock",
+        "what": "Callers can mark cache checkpoints in a prompt, and tokens read from the cache are billed at a lower rate."
+      }
+    ]
+  },
+  "language-models/hnsw": {
+    "origin": {
+      "who": "Yury Malkov, Dmitry Yashunin",
+      "year": 2016,
+      "work": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+      "note": "A preprint first; the journal version is in IEEE Transactions on Pattern Analysis and Machine Intelligence."
+    },
+    "used": [
+      {
+        "where": "Apache Lucene",
+        "what": "Vector search, added in version 9.0, uses an HNSW graph in each index segment."
+      },
+      {
+        "where": "pgvector",
+        "what": "Has offered HNSW indexes in PostgreSQL since version 0.5.0."
+      },
+      {
+        "where": "hnswlib",
+        "what": "A small C++ library with Python bindings from the first author of the method."
+      }
+    ]
+  },
+  "language-models/maximal-marginal-relevance": {
+    "origin": {
+      "who": "Jaime Carbonell, Jade Goldstein",
+      "year": 1998,
+      "work": "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries, SIGIR"
+    },
+    "used": [
+      {
+        "where": "LangChain",
+        "what": "Vector stores offer max_marginal_relevance_search beside plain similarity search."
+      },
+      {
+        "where": "KeyBERT",
+        "what": "Its use_mmr option keeps the chosen key phrases from repeating one another."
+      }
+    ]
+  },
+  "language-models/knowledge-distillation": {
+    "origin": {
+      "who": "Geoffrey Hinton, Oriol Vinyals, Jeff Dean",
+      "year": 2015,
+      "work": "Distilling the Knowledge in a Neural Network",
+      "note": "Buciluă, Caruana and Niculescu-Mizil had trained small models to mimic large ensembles in 2006."
+    },
+    "used": [
+      {
+        "where": "TRL",
+        "what": "GKDTrainer in this library trains a small language model to match a larger one's token probabilities."
+      },
+      {
+        "where": "DistilBERT",
+        "what": "A student with half the layers of BERT, trained to match the output probabilities of BERT itself."
+      }
+    ]
+  },
+  "language-models/low-rank-adaptation": {
+    "origin": {
+      "who": "Edward Hu, Yelong Shen, Phillip Wallis and others",
+      "year": 2021,
+      "work": "LoRA: Low-Rank Adaptation of Large Language Models"
+    },
+    "used": [
+      {
+        "where": "Hugging Face PEFT",
+        "what": "LoraConfig sets the rank and the layers to adapt; merge_and_unload adds the product into the weights."
+      },
+      {
+        "where": "vLLM",
+        "what": "Can serve many adapters over one base model and choose the adapter for each request."
+      }
+    ]
+  },
+  "language-models/repo-map": {
+    "used": [
+      {
+        "where": "Aider",
+        "what": "Ranks source files with personalised PageRank over the names they share and sends outlines up to a token budget."
+      }
+    ]
+  },
+  "language-models/kv-cache": {
+    "used": [
+      {
+        "where": "Hugging Face Transformers",
+        "what": "generate keeps keys and values between steps by default, in a cache object that grows with the text."
+      },
+      {
+        "where": "vLLM",
+        "what": "Reserves most of the graphics card's spare memory for the cache and shares it out among requests."
+      }
+    ]
+  },
+  "language-models/multi-head-attention": {
+    "origin": {
+      "who": "Ashish Vaswani, Noam Shazeer, Niki Parmar and others",
+      "year": 2017,
+      "work": "Attention Is All You Need, NIPS"
+    },
+    "used": [
+      {
+        "where": "PyTorch",
+        "what": "nn.MultiheadAttention takes the number of heads and an attention mask, which can be causal."
+      },
+      {
+        "where": "Keras",
+        "what": "MultiHeadAttention applies the causal mask when called with use_causal_mask=True."
+      }
+    ]
+  },
+  "language-models/speculative-decoding": {
+    "origin": {
+      "who": "Yaniv Leviathan, Matan Kalman, Yossi Matias",
+      "year": 2023,
+      "work": "Fast Inference from Transformers via Speculative Decoding, ICML",
+      "note": "A preprint appeared in 2022; Chen and others published the same idea independently in 2023."
+    },
+    "used": [
+      {
+        "where": "Hugging Face Transformers",
+        "what": "generate accepts an assistant model that drafts tokens for the large one to check."
+      },
+      {
+        "where": "vLLM",
+        "what": "Can draft with a smaller model or by copying n-grams from the prompt."
+      }
+    ]
+  },
+  "language-models/continuous-batching": {
+    "origin": {
+      "who": "Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim and others",
+      "year": 2022,
+      "work": "Orca: A Distributed Serving System for Transformer-Based Generative Models, OSDI",
+      "note": "The paper calls it iteration-level scheduling."
+    },
+    "used": [
+      {
+        "where": "vLLM",
+        "what": "The scheduler decides at every step which requests run, so new ones join as others finish."
+      },
+      {
+        "where": "TensorRT-LLM",
+        "what": "Provides the same scheduling under the name in-flight batching."
+      }
+    ]
+  },
+  "language-models/context-packing": {
+    "used": [
+      {
+        "where": "Priompt",
+        "what": "This prompt library gives each piece of a prompt a priority and keeps the highest priorities that fit the token limit."
+      }
+    ]
+  },
+  "language-models/rotary-position-encoding": {
+    "origin": {
+      "who": "Jianlin Su, Yu Lu, Shengfeng Pan and others",
+      "year": 2021,
+      "work": "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+    },
+    "used": [
+      {
+        "where": "ONNX",
+        "what": "RotaryEmbedding has been a standard operator since operator set 23."
+      },
+      {
+        "where": "Llama",
+        "what": "Meta's language models rotate queries and keys in every attention layer instead of adding position vectors."
+      }
+    ]
+  },
+  "language-models/mixture-of-experts": {
+    "origin": {
+      "who": "Robert Jacobs, Michael Jordan, Steven Nowlan and others",
+      "year": 1991,
+      "work": "Adaptive Mixtures of Local Experts, Neural Computation",
+      "note": "Shazeer and others made the gate sparse, with only the top few experts active, in 2017."
+    },
+    "used": [
+      {
+        "where": "DeepSpeed",
+        "what": "Its MoE layer sends each token to one or two experts and limits each expert with a capacity factor."
+      },
+      {
+        "where": "Mixtral 8x7B",
+        "what": "Each layer has eight expert networks, and a router sends every token to two of them."
+      }
+    ]
+  },
+  "language-models/output-watermarking": {
+    "origin": {
+      "who": "John Kirchenbauer, Jonas Geiping, Yuxin Wen and others",
+      "year": 2023,
+      "work": "A Watermark for Large Language Models, ICML"
+    },
+    "used": [
+      {
+        "where": "Hugging Face Transformers",
+        "what": "generate accepts a watermarking configuration, and WatermarkDetector counts the green tokens."
+      }
+    ]
+  },
+  "language-models/semantic-cache": {
+    "used": [
+      {
+        "where": "Azure API Management",
+        "what": "Gateway policies return a stored reply when a prompt's embedding is close enough to an earlier one."
+      },
+      {
+        "where": "RedisVL",
+        "what": "SemanticCache stores prompts with their embeddings and answers, with a distance threshold and an expiry time."
+      }
+    ]
+  },
+  "language-models/online-softmax": {
+    "origin": {
+      "who": "Maxim Milakov, Natalia Gimelshein",
+      "year": 2018,
+      "work": "Online normalizer calculation for softmax",
+      "note": "Dao and others built FlashAttention on it in 2022."
+    },
+    "used": [
+      {
+        "where": "FlashAttention",
+        "what": "Its GPU kernels process attention in tiles and rescale a running sum when the maximum grows."
+      },
+      {
+        "where": "PyTorch",
+        "what": "scaled_dot_product_attention can run a FlashAttention kernel on supported graphics cards."
+      }
+    ]
+  },
+  "language-models/paged-kv-cache": {
+    "origin": {
+      "who": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang and others",
+      "year": 2023,
+      "work": "Efficient Memory Management for Large Language Model Serving with PagedAttention, SOSP"
+    },
+    "used": [
+      {
+        "where": "vLLM",
+        "what": "The server written with the paper; it keeps keys and values in fixed-size blocks and shares prefixes."
+      },
+      {
+        "where": "TensorRT-LLM",
+        "what": "Its key-value cache manager hands out blocks and can reuse them between requests."
+      }
+    ]
+  },
+  "language-models/state-space-model": {
+    "origin": {
+      "who": "Albert Gu, Karan Goel, Christopher Ré",
+      "year": 2022,
+      "work": "Efficiently Modeling Long Sequences with Structured State Spaces, ICLR",
+      "note": "Gu and Dao added gates computed from the input in 2023."
+    },
+    "used": [
+      {
+        "where": "Jamba",
+        "what": "AI21's language models interleave Mamba layers, which are state-space models, with a few attention layers."
+      }
+    ]
+  },
+  "language-models/preference-learning": {
+    "origin": {
+      "who": "Rafael Rafailov, Archit Sharma, Eric Mitchell and others",
+      "year": 2023,
+      "work": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model, NeurIPS",
+      "note": "The model of pairwise comparisons under it is by Bradley and Terry, 1952."
+    },
+    "used": [
+      {
+        "where": "TRL",
+        "what": "RewardTrainer fits a reward model to preference pairs, and DPOTrainer trains the policy on them directly."
+      },
+      {
+        "where": "Llama 3",
+        "what": "Meta trained the chat versions of these models on human preference pairs with DPO."
+      }
+    ]
+  },
+  "language-models/product-quantization": {
+    "origin": {
+      "who": "Hervé Jégou, Matthijs Douze, Cordelia Schmid",
+      "year": 2011,
+      "work": "Product Quantization for Nearest Neighbor Search, IEEE Transactions on Pattern Analysis and Machine Intelligence"
+    },
+    "used": [
+      {
+        "where": "Faiss",
+        "what": "IndexPQ scans compressed codes; IndexIVFPQ first narrows the search to a few k-means groups."
+      },
+      {
+        "where": "Milvus",
+        "what": "Offers the IVF_PQ index type for collections too large to keep at full precision."
+      }
+    ]
+  }
+}

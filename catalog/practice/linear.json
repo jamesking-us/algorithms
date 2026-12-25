@@ -1,0 +1,352 @@
+{
+  "linear/static-array": {
+    "used": [
+      {
+        "where": "NumPy",
+        "what": "An ndarray is one block of equal-sized items, and an index becomes an address by multiplying by fixed strides."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::array wraps a built-in array whose length is part of its type."
+      }
+    ]
+  },
+  "linear/dynamic-array": {
+    "used": [
+      {
+        "where": "CPython",
+        "what": "list is an array of object pointers that asks for spare room of about an eighth each time it grows."
+      },
+      {
+        "where": "Go",
+        "what": "append doubles the capacity of a small slice and grows a large one by a smaller factor."
+      },
+      {
+        "where": "Java",
+        "what": "ArrayList grows its backing array by half when it is full."
+      }
+    ]
+  },
+  "linear/singly-linked-list": {
+    "origin": {
+      "who": "Allen Newell and J. C. Shaw",
+      "year": 1957,
+      "work": "Programming the Logic Theory Machine, Western Joint Computer Conference",
+      "note": "The IPL languages, which they built with Herbert Simon, were based on linked lists."
+    },
+    "used": [
+      {
+        "where": "GNU C library",
+        "what": "malloc keeps recently freed blocks of each size in singly linked lists, one set per thread (the tcache)."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::forward_list is a singly linked list."
+      }
+    ]
+  },
+  "linear/doubly-linked-list": {
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "struct list_head puts the two links inside the object itself, so one object can sit on several lists."
+      },
+      {
+        "where": ".NET",
+        "what": "LinkedList<T> hands out its nodes, so a held node is removed in constant time."
+      }
+    ]
+  },
+  "linear/stack": {
+    "origin": {
+      "who": "Alan Turing",
+      "year": 1946,
+      "work": "Proposed Electronic Calculator, his report on the Automatic Computing Engine (ACE)",
+      "note": "Written in late 1945 and presented in 1946, it nests subroutine calls with operations named BURY and UNBURY."
+    },
+    "used": [
+      {
+        "where": "Java virtual machine",
+        "what": "Bytecode works on an operand stack: instructions pop their arguments and push their result."
+      },
+      {
+        "where": "CPython",
+        "what": "The bytecode interpreter keeps the intermediate values of each frame on a stack."
+      },
+      {
+        "where": "WebAssembly",
+        "what": "The instruction set is defined as a stack machine."
+      }
+    ]
+  },
+  "linear/queue": {
+    "used": [
+      {
+        "where": "Java",
+        "what": "ThreadPoolExecutor holds tasks that wait for a free thread in a BlockingQueue."
+      },
+      {
+        "where": "Python",
+        "what": "queue.Queue passes work between threads in order of arrival, over a collections.deque."
+      }
+    ]
+  },
+  "linear/deque": {
+    "used": [
+      {
+        "where": "Java",
+        "what": "ForkJoinPool gives each worker a deque of tasks; idle workers steal from the far end."
+      },
+      {
+        "where": "C++ standard library",
+        "what": "std::stack and std::queue are thin wrappers over std::deque unless told otherwise."
+      },
+      {
+        "where": "CPython",
+        "what": "collections.deque appends and pops at both ends in constant time."
+      }
+    ]
+  },
+  "linear/circular-buffer": {
+    "used": [
+      {
+        "where": "Linux io_uring",
+        "what": "Requests and completions pass between program and kernel through two shared ring buffers."
+      },
+      {
+        "where": "Go",
+        "what": "A buffered channel keeps its waiting values in a circular array."
+      },
+      {
+        "where": "Linux kernel",
+        "what": "kfifo is a ring buffer whose size is a power of two, so wrapping is a bit mask."
+      }
+    ]
+  },
+  "linear/circular-linked-list": {
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "list_head lists are circular with a head node, so inserting and removing need no test for null."
+      },
+      {
+        "where": "GNU C library",
+        "what": "malloc keeps the free chunks of its small, large and unsorted bins in circular doubly linked lists."
+      }
+    ]
+  },
+  "linear/skip-list": {
+    "origin": {
+      "who": "William Pugh",
+      "year": 1989,
+      "work": "Skip Lists: A Probabilistic Alternative to Balanced Trees, Workshop on Algorithms and Data Structures (WADS)",
+      "note": "The better-known version appeared in Communications of the ACM in 1990."
+    },
+    "used": [
+      {
+        "where": "Java",
+        "what": "ConcurrentSkipListMap is a sorted map that many threads can use without locking the whole of it."
+      },
+      {
+        "where": "LevelDB",
+        "what": "The memtable, which holds recent writes in memory, is a skip list."
+      }
+    ]
+  },
+  "linear/lru-cache": {
+    "used": [
+      {
+        "where": "Python",
+        "what": "functools.lru_cache remembers the results of recent calls and drops the least recently used."
+      },
+      {
+        "where": "LevelDB",
+        "what": "The block cache pairs a hash table with a circular list kept in order of use."
+      },
+      {
+        "where": "Java",
+        "what": "LinkedHashMap in access order becomes an LRU cache by overriding removeEldestEntry."
+      }
+    ]
+  },
+  "linear/lfu-cache": {
+    "origin": {
+      "who": "Ketan Shah, Anirban Mitra and Dhruv Matani",
+      "year": 2010,
+      "work": "An O(1) algorithm for implementing the LFU cache eviction scheme",
+      "note": "This is the constant-time version; the LFU policy itself is older."
+    },
+    "used": [
+      {
+        "where": "Redis",
+        "what": "The allkeys-lfu policy approximates LFU with a small counter per key that decays over time."
+      },
+      {
+        "where": "Caffeine",
+        "what": "This Java cache decides which keys to admit from estimated use counts (W-TinyLFU)."
+      }
+    ]
+  },
+  "linear/rope": {
+    "origin": {
+      "who": "Hans-J. Boehm, Russ Atkinson and Michael Plass",
+      "year": 1995,
+      "work": "Ropes: an Alternative to Strings, Software: Practice and Experience",
+      "note": "The paper describes strings already in use in the Cedar environment at Xerox PARC."
+    },
+    "used": [
+      {
+        "where": "Helix editor",
+        "what": "Text buffers are ropes from the ropey library for Rust."
+      },
+      {
+        "where": "V8",
+        "what": "Joining strings makes a ConsString node that points to both, unless the result is short; it is flattened when needed."
+      },
+      {
+        "where": "GNU libstdc++",
+        "what": "The extension __gnu_cxx::rope is a rope for C++."
+      }
+    ]
+  },
+  "linear/monotonic-stack": {},
+  "linear/monotonic-queue": {
+    "used": [
+      {
+        "where": "pandas",
+        "what": "rolling().max() and min() keep a deque of candidate positions whose values stay in order."
+      },
+      {
+        "where": "Bottleneck",
+        "what": "move_max and move_min for NumPy arrays keep the candidates of the window in a ring buffer."
+      }
+    ]
+  },
+  "linear/gap-buffer": {
+    "used": [
+      {
+        "where": "GNU Emacs",
+        "what": "Every buffer stores its text with a gap, which moves to where the next edit is."
+      },
+      {
+        "where": "Java Swing",
+        "what": "GapContent stores the text of a document in a gap buffer."
+      },
+      {
+        "where": "Scintilla",
+        "what": "The editing component used by Notepad++ keeps its text in a gap buffer."
+      }
+    ]
+  },
+  "linear/piece-table": {
+    "origin": {
+      "who": "Robert Boyer and J Strother Moore",
+      "year": 1973,
+      "work": "A text editor written at the University of Edinburgh in 1972 and 1973",
+      "note": "Moore later showed the idea at Xerox PARC, where Charles Simonyi used it in the Bravo editor and named it."
+    },
+    "used": [
+      {
+        "where": "Microsoft Word",
+        "what": "Word keeps a document as pieces, and its file format records the piece table."
+      },
+      {
+        "where": "Visual Studio Code",
+        "what": "The text buffer is a piece table whose pieces are nodes of a red-black tree."
+      }
+    ]
+  },
+  "linear/bitset": {
+    "used": [
+      {
+        "where": "Linux kernel",
+        "what": "A cpumask is a bitmap with one bit per processor, used for affinity and scheduling."
+      },
+      {
+        "where": "PostgreSQL",
+        "what": "A bitmap index scan marks matching rows in bitmaps, which can be combined with AND and OR."
+      },
+      {
+        "where": "Stockfish",
+        "what": "The chess engine holds sets of squares as 64-bit words, one bit per square."
+      }
+    ]
+  },
+  "linear/unrolled-linked-list": {
+    "origin": {
+      "who": "Zhong Shao, John Reppy and Andrew Appel",
+      "year": 1994,
+      "work": "Unrolling Lists, ACM Conference on LISP and Functional Programming"
+    },
+    "used": [
+      {
+        "where": "CPython",
+        "what": "collections.deque is a doubly linked list of blocks with 64 slots each."
+      },
+      {
+        "where": "Redis",
+        "what": "Long lists are quicklists: linked lists whose nodes are compact arrays of several items."
+      }
+    ]
+  },
+  "linear/sparse-matrix": {
+    "used": [
+      {
+        "where": "SciPy",
+        "what": "csr_matrix and csr_array hold three arrays: values, column indices and row starts."
+      },
+      {
+        "where": "PETSc",
+        "what": "The default sparse matrix type, AIJ, is compressed sparse row."
+      },
+      {
+        "where": "NVIDIA cuSPARSE",
+        "what": "CSR is one of the formats its matrix-vector product on the GPU accepts."
+      }
+    ]
+  },
+  "linear/xor-linked-list": {},
+  "linear/sparse-set": {
+    "origin": {
+      "who": "Preston Briggs and Linda Torczon",
+      "year": 1993,
+      "work": "An Efficient Representation for Sparse Sets, ACM Letters on Programming Languages and Systems"
+    },
+    "used": [
+      {
+        "where": "LLVM",
+        "what": "SparseSet serves the code generator for sets of registers that are cleared often."
+      },
+      {
+        "where": "RE2",
+        "what": "The regular expression engine keeps its lists of active states in sparse sets."
+      },
+      {
+        "where": "EnTT",
+        "what": "This C++ entity-component library stores each component type in a sparse set."
+      }
+    ]
+  },
+  "linear/persistent-list": {
+    "origin": {
+      "who": "James Driscoll, Neil Sarnak, Daniel Sleator and others",
+      "year": 1986,
+      "work": "Making Data Structures Persistent, ACM Symposium on Theory of Computing",
+      "note": "This gave the general theory; sharing the tails of lists goes back to early Lisp."
+    },
+    "used": [
+      {
+        "where": "Haskell",
+        "what": "The built-in list is immutable, and putting an item in front shares the old list as the tail."
+      },
+      {
+        "where": "Scala",
+        "what": "List is an immutable linked list whose new versions share their tails with old ones."
+      },
+      {
+        "where": "Clojure",
+        "what": "Its lists never change; conj returns a new list that shares the old one."
+      }
+    ]
+  }
+}

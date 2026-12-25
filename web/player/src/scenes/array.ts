@@ -81,6 +81,8 @@ export class ArrayView implements SceneView {
   private readonly bars = new Map<number, Bar>();
   private readonly indices: CSS2DObject[] = [];
   private readonly ranges = new Map<string, RangeBar>();
+  /** Lines along the floor under the stretches an invariant covers (see `invariant`). */
+  private readonly kept: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>[] = [];
   private readonly pointers = new Map<string, { object: CSS2DObject; x: number; row: number; targetX: number; targetRow: number }>();
   private readonly floor: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial>;
   /** The line bars stand on or hang from when some values are negative. */
@@ -171,6 +173,29 @@ export class ArrayView implements SceneView {
     const span = a.max - a.min;
     const t = span > 0 ? (value - a.min) / span : value === 0 ? 0 : 0.5;
     return { base: 0, height: 0.5 + t * (this.tallest - 0.5) };
+  }
+
+  /**
+   * Underline the stretches an invariant covers at this step, along the floor the bars stand on:
+   * green where it holds, grey while a loop is part way through restoring it, red where it is broken.
+   */
+  invariant(spans: readonly { lo: number; hi: number; tone: 'holds' | 'between' | 'broken' }[]): void {
+    const colours = { holds: '#009E73', between: '#8a8f98', broken: '#D55E00' };
+    spans.forEach((span, k) => {
+      let line = this.kept[k];
+      if (!line) {
+        line = new THREE.Mesh(this.box, new THREE.MeshBasicMaterial());
+        this.kept.push(line);
+        this.group.add(line);
+      }
+      const left = this.slotX(span.lo) - PITCH / 2 + 0.04;
+      const right = this.slotX(span.hi) + PITCH / 2 - 0.04;
+      line.visible = true;
+      line.material.color.set(colours[span.tone]);
+      line.scale.set(Math.max(0.05, right - left), 0.13, 0.06);
+      line.position.set((left + right) / 2, this.floorY, BAR / 2 + 0.02);
+    });
+    for (let k = spans.length; k < this.kept.length; k++) this.kept[k].visible = false;
   }
 
   setTheme(theme: Theme): void {
@@ -505,6 +530,7 @@ export class ArrayView implements SceneView {
       range.mesh.material.dispose();
     }
     for (const pointer of this.pointers.values()) removeLabel(pointer.object);
+    for (const line of this.kept) line.material.dispose();
     for (const index of this.indices) removeLabel(index);
     removeLabel(this.title);
     this.floor.material.dispose();

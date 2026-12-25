@@ -1,7 +1,7 @@
 ---
 // The player for one topic, with each language's source highlighted at build time.
 import { Code } from 'astro:components';
-import { LANGS, base, experiments, source, type Topic } from '../lib/catalog';
+import { LANGS, base, experiments, invariants, source, type Topic } from '../lib/catalog';
 
 interface Props {
   topic: Topic;
@@ -11,6 +11,7 @@ interface Props {
 
 const { topic, editable = false } = Astro.props;
 const tries = editable ? experiments(topic.id) : [];
+const rules = invariants(topic.id);
 const sources = LANGS.map((lang) => ({ lang, code: source(topic, lang) })).filter((s) => s.code !== null);
 ---
 
@@ -20,6 +21,7 @@ const sources = LANGS.map((lang) => ({ lang, code: source(topic, lang) })).filte
   inputs={JSON.stringify(topic.inputs)}
   editable={editable ? '' : undefined}
   experiments={tries.length > 0 ? JSON.stringify(tries) : undefined}
+  invariants={rules.length > 0 ? JSON.stringify(rules) : undefined}
 >
   {
     sources.map(({ lang, code }) => (
