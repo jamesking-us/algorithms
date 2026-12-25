@@ -46,6 +46,14 @@ describe('what progress is worth', () => {
     expect(points(gains(progress, undefined, t + DAY))).toBe(POINTS.watched + POINTS.passed + POINTS.kept);
   });
 
+  it('gives a pass on a later day what a pass is worth, and counts coming back from then on', () => {
+    const t = noon(2027, 3, 1);
+    // Tried and failed on the first day, passed on the second: a pass, and not a coming back as well.
+    const tries = [sitting(t, 2, 5), sitting(t + DAY, 5, 5)];
+    expect(gains({ watched: {}, quizzes: { 'sorting/quicksort': tries } }).map((gain) => [gain.kind, gain.at - t])).toEqual([['passed', DAY]]);
+    expect(gains({ watched: {}, quizzes: { 'sorting/quicksort': [...tries, sitting(t + 2 * DAY, 5, 5)] } }).map((gain) => [gain.kind, gain.at - t])).toEqual([['passed', DAY], ['kept', 2 * DAY]]);
+  });
+
   it('never gives a topic more than its most, however the record is padded', () => {
     const t = noon(2027, 1, 1);
     const sessions = Array.from({ length: 200 }, (_, k) => sitting(t + k * DAY, k % 7 === 3 ? 1 : 5, 5));

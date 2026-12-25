@@ -13,7 +13,7 @@
   <p class="boards-about"></p>
   <div class="table-scroll">
     <table class="boards-table">
-      <thead><tr><th scope="col">Place</th><th scope="col">Handle</th><th scope="col" class="num">Level</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Points</th></tr></thead>
+      <thead><tr><th scope="col">Place</th><th scope="col">Handle</th><th scope="col" class="num boards-level">Level</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Points</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -85,7 +85,7 @@
           cells.forEach((text, k) => {
             const cell = document.createElement(k === 1 ? 'th' : 'td');
             if (k === 1) cell.scope = 'row';
-            if (k >= 2) cell.className = 'num';
+            if (k >= 2) cell.className = k === 2 ? 'num boards-level' : 'num';
             cell.textContent = text;
             tr.append(cell);
           });
@@ -213,7 +213,7 @@
 </script>
 
 <style is:global>
-  .boards { margin: 36px 0; }
+  .boards { margin: 36px 0; max-width: 1180px; }
   .boards h2 { margin: 0 0 12px; }
   .boards-pick, .boards-span, .boards-class { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
   .boards-pick[hidden], .boards-class[hidden] { display: none; }
@@ -221,6 +221,13 @@
   .boards button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 650; }
   .boards-about, .boards-you, .boards-class, .boards-more p { font-size: 0.88rem; color: var(--muted); }
   .boards-about { margin: 0 0 8px; }
+  .boards .table-scroll { overflow-x: auto; }
+  /* On a phone the handle needs the room: the level can be read off the points. */
+  @media (max-width: 560px) {
+    .boards-table .boards-level { display: none; }
+    .boards-table th, .boards-table td { padding: 8px 6px; }
+    .boards-table td:first-child { width: 3.2em; }
+  }
   .boards-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .boards-table th, .boards-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
   .boards-table thead th { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }

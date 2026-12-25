@@ -5,6 +5,20 @@
 
 <script>
   import { keepInStep } from '../lib/account';
+  import { PROGRESS_KEY } from '../lib/progress';
 
-  keepInStep();
+  const kept = () => {
+    try {
+      return localStorage.getItem(PROGRESS_KEY);
+    } catch {
+      return null;
+    }
+  };
+  let before = kept();
+  // What another device did arrives here: a page that shows progress draws it again.
+  keepInStep(() => {
+    if (kept() === before) return;
+    before = kept();
+    document.dispatchEvent(new Event('progress-changed'));
+  });
 </script>

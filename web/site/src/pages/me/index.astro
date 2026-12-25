@@ -1,6 +1,8 @@
 ---
 // What the reader has watched and passed, and what it has come to: level, points, days in a row, modules
 // and badges. All of it is worked out in the browser from the record kept there (lib/progress.ts).
+import Account from '../../components/Account.astro';
+import Boards from '../../components/Boards.astro';
 import Keep from '../../components/Keep.astro';
 import Base from '../../layouts/Base.astro';
 import { base, outline, topics } from '../../lib/catalog';
@@ -23,7 +25,7 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
     </p>
   </section>
 
-  <div id="account"></div>
+  <div id="account"><Account /></div>
 
   <noscript><p>This page is worked out in your browser, and needs JavaScript to be on.</p></noscript>
 
@@ -80,7 +82,7 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
     <p class="me-note me-earned"></p>
     <ul class="me-badges"></ul>
 
-    <div id="boards"></div>
+    <div id="boards"><Boards /></div>
 
     <h2>Latest points</h2>
     <p class="me-note me-none">Nothing yet.</p>
@@ -88,7 +90,7 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
 
     <h2>Keep it, or take it with you</h2>
     <p class="me-note">
-      Your progress is kept in this browser only. A file holds what you have watched, your answers and your reviews, to take to another browser.
+      Your progress is kept in this browser, and in your account if you have signed in. A file holds what you have watched, your answers and your reviews, to take to another browser.
     </p>
     <Keep />
   </div>

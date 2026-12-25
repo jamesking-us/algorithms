@@ -268,6 +268,9 @@ function keep(next: Note): void {
   } catch { /* a browser that keeps nothing asks again on the next page */ }
 }
 
+/** Where a reader's progress is, in words for a page to say. */
+export const whereKept = (): string => (remembered() === null ? 'Kept in this browser only.' : 'Kept in this browser and in your account.');
+
 /** The handle this browser was last told it is signed in as, or null. The service has the last word. */
 export function remembered(): string | null {
   return note()?.handle ?? null;
@@ -325,6 +328,7 @@ export async function sync(): Promise<Synced | { status: number }> {
 /** How long a page waits after the last change before sending it, and how often it sends with no change at all. */
 const SETTLE_MS = 4000;
 const STALE_MS = 10 * 60 * 1000;
+const RETRY_MS = 60 * 1000;
 
 /**
  * On any page: if this browser is signed in, keep the account in step. The record is sent when the page
@@ -335,24 +339,33 @@ export function keepInStep(then: (synced: Synced) => void = () => {}): void {
   if (remembered() === null) return;
   let timer = 0;
   let busy = false;
+  /** The record as it was when the wait to send it began: a record still changing starts the wait again. */
+  let waitingFor: string | null = null;
+  /** After a try that failed, the next is not made at once: a service that is down is not asked every few seconds. */
+  let notBefore = 0;
   const due = () => {
     const last = note();
     return last !== null && (kept() !== last.sent || Date.now() - last.at > STALE_MS);
   };
   const go = async () => {
+    waitingFor = null;
     if (busy || remembered() === null) return;
     busy = true;
     const result = await sync();
     busy = false;
     if ('standing' in result) then(result);
-  };
-  const soon = () => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => void go(), SETTLE_MS);
+    else notBefore = Date.now() + RETRY_MS;
   };
   if (due()) void go();
-  // The record changes through lib/progress.ts in this tab, and through storage events from others.
-  window.setInterval(() => due() && !busy && soon(), 2000);
+  // The record changes through lib/progress.ts in this tab, and through other tabs.
+  window.setInterval(() => {
+    if (busy || !due() || Date.now() < notBefore) return;
+    const now = kept();
+    if (now === waitingFor) return;
+    waitingFor = now;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => void go(), SETTLE_MS);
+  }, 2000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && due()) void go();
   });

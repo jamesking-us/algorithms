@@ -32,7 +32,8 @@ describe('which browser checks a change touches', () => {
   it('counts a file outside the site and the algorithms for none', () => {
     expect(ROOTS).toContain('web');
     expect(touches('README.md')).toEqual([]);
-    expect(touches('live/src/index.js')).toEqual([]);
+    expect(touches('live/src/index.js')).toEqual(['account', 'live']);
+    expect(touches('docs/notes.md')).toEqual([]);
     expect(touches('.github/workflows/ci.yml')).toEqual([]);
   });
 

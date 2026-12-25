@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** The groups of scripts/smoke.mjs, and `audit` for the look at a sample of the animations. */
 export const GROUPS = [
   'editor', 'lecture', 'compare', 'race', 'growth', 'phone', 'predict', 'handout', 'invariant',
-  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'today', 'live', 'audit',
+  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'account', 'today', 'live', 'audit',
 ];
 
 /** Raise this to have every group run once more, whatever has been written down. */
@@ -52,8 +52,10 @@ const MEASURED = ['race', 'growth', 'phone'];
  * The first rule that matches a path decides. Only the folders in ROOTS are looked at: a change anywhere
  * else (the README, the roadmap, the live service) touches no check.
  */
-export const ROOTS = ['web', 'catalog', 'impl', 'spec', 'tools'];
+export const ROOTS = ['web', 'catalog', 'impl', 'spec', 'tools', 'live'];
 export const RULES = [
+  // The service of live lectures, accounts and leaderboards.
+  [/^live\//, ['live', 'account']],
   // Tests that run without a browser, and scripts that draw no page.
   [/^web\/(site|player)\/test\//, NONE],
   [/^web\/scripts\/(cards|offline-manifest)\.mjs$/, NONE],
@@ -80,14 +82,21 @@ export const RULES = [
   [/^web\/site\/src\/pages\/map\//, ['map', 'progress', 'phone']],
   [/^web\/site\/src\/lib\/(map|mapview)\.ts$/, ['map', 'phone']],
   [/^web\/site\/src\/pages\/review\//, ['review', 'phone']],
-  [/^web\/site\/src\/pages\/me\//, ['me']],
-  [/^web\/site\/src\/lib\/(progress|score|badges|notice)\.ts$/, KEPT],
+  [/^web\/site\/src\/pages\/me\//, ['me', 'account', 'phone']],
+  // Signing in and the leaderboards, and the service they talk to.
+  [/^web\/site\/src\/components\/(Account|Boards)\.astro$/, ['account', 'me', 'phone']],
+  // On every page, and it changes what is kept.
+  [/^web\/site\/src\/(components\/Sync\.astro|lib\/account\.ts)$/, [...KEPT, 'account']],
+  [/^web\/scripts\/service\.mjs$/, ['account', 'live']],
+  [/^web\/site\/src\/lib\/(progress|score)\.ts$/, [...KEPT, 'account']],
+  [/^web\/site\/src\/lib\/(badges|notice)\.ts$/, KEPT],
   [/^web\/site\/src\/components\/(Place|Ticks|Due|Keep)\.astro$/, KEPT],
   [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'me', 'today', 'phone']],
   // The algorithm of the day is on the home page, which the checks of progress, of reviews and of points open too.
   [/^web\/site\/src\/(components\/Today\.astro|lib\/today\.ts|pages\/today\/)/, ['today', 'progress', 'review', 'me', 'phone']],
   [/^web\/site\/src\/pages\/lecture\//, ['lecture', 'live']],
-  [/^web\/site\/src\/lib\/(lecture|live)\.ts$/, ['lecture', 'live']],
+  [/^web\/site\/src\/lib\/lecture\.ts$/, ['lecture', 'live']],
+  [/^web\/site\/src\/lib\/live\.ts$/, ['lecture', 'live', 'account']],
   [/^web\/site\/src\/pages\/join\//, ['live']],
   [/^web\/site\/src\/pages\/compare\//, ['compare']],
   [/^web\/site\/src\/pages\/handout\//, ['handout']],
@@ -211,15 +220,13 @@ async function main([command, file]) {
   const now = fingerprints(tree, git('show', `HEAD:${SMOKE}`));
   const passed = read(file);
   const todo = due(now, passed, process.env.CHECKS === 'all');
-  // The live lecture is tried only where its service runs beside the site (see smoke.mjs). Elsewhere it is
-  // passed over, and not written down as passed.
-  const live = !todo.includes('live') || (await fetch('http://127.0.0.1:8787/health', { signal: AbortSignal.timeout(1500) }).then((response) => response.ok, () => false));
-  const smoke = todo.filter((group) => group !== 'audit' && (group !== 'live' || live));
+  // The live lecture and the accounts are tried only where a copy of their service can run beside the site
+  // (see smoke.mjs). Elsewhere they are passed over, and not written down as passed.
+  const smoke = todo.filter((group) => group !== 'audit');
   const audit = todo.includes('audit');
   const rest = GROUPS.filter((group) => !todo.includes(group));
   say(todo.length > 0 ? `Browser checks to run: ${todo.join(', ')}.` : 'Browser checks to run: none.');
   if (rest.length > 0) say(`Not run, because nothing they depend on has changed since they passed: ${rest.join(', ')}.`);
-  if (!live) say('The live lecture is not tried here: its service is not running on this machine.');
   if (command === 'plan') return 0;
 
   let failed = 0;
@@ -232,11 +239,12 @@ async function main([command, file]) {
     rmSync(report, { force: true });
     const fine = node('scripts/smoke.mjs', `--groups=${smoke.join(',')}`, `--report=${report}`);
     const said = read(report);
-    const broken = Array.isArray(said.failed) ? said.failed : smoke;
+    const broken = Array.isArray(said.failed) ? [...said.failed, ...(Array.isArray(said.skipped) ? said.skipped : [])] : smoke;
+    if (Array.isArray(said.skipped) && said.skipped.length > 0) say(`Passed over, with no service to try them against: ${said.skipped.join(', ')}.`);
     rmSync(report, { force: true });
     for (const group of smoke) if (!broken.includes(group)) passed[group] = now[group];
     write(file, passed);
-    if (!fine || broken.length > 0) failed += 1;
+    if (!fine || (Array.isArray(said.failed) ? said.failed.length > 0 : true)) failed += 1;
   }
   if (audit) {
     if (node('scripts/audit.mjs', '--fresh', `--sample=${SAMPLE}`) && node('scripts/audit-report.mjs', '--check')) {

@@ -64,6 +64,7 @@ const map = `${base()}map/#topic=${topic.id}`;
 <script>
   import type { AlgoPlayer } from '../../../player/src/player';
   import { ENOUGH, Sitting, Watching, change, dayName, load, mark, onElsewhere, record, review, unmark, watchedAt, whenDue, type Progress } from '../lib/progress';
+  import { whereKept } from '../lib/account';
   import { news, type Outline } from '../lib/badges';
   import { notice, prepareNotices } from '../lib/notice';
   import { best, gains, passedAt, passes, points } from '../lib/score';
@@ -122,7 +123,7 @@ const map = `${base()}map/#topic=${topic.id}`;
         );
       }
       place.classList.toggle('watched', at !== null);
-      said.textContent = at === null ? 'Not watched yet.' : `Watched on ${dayName(at, Date.now())}. Kept in this browser only.`;
+      said.textContent = at === null ? 'Not watched yet.' : `Watched on ${dayName(at, Date.now())}. ${whereKept()}`;
       button.textContent = at === null ? 'Mark as watched' : 'Undo';
       button.setAttribute('aria-label', at === null ? 'Mark this topic as watched' : 'Undo: mark this topic as not watched');
     };
@@ -177,7 +178,7 @@ const map = `${base()}map/#topic=${topic.id}`;
       const all = document.createElement('a');
       all.href = `${place.dataset.base}review/`;
       all.textContent = 'All your reviews';
-      quiz.replaceChildren(`Recorded: ${session.right} of ${session.asked} right. This topic comes back ${whenDue(next.due, Date.now())}. Kept in this browser only. `, all);
+      quiz.replaceChildren(`Recorded: ${session.right} of ${session.asked} right. This topic comes back ${whenDue(next.due, Date.now())}. ${whereKept()} `, all);
     });
 
     // The player asks its next question some steps after the last one. On another run, or the same one from

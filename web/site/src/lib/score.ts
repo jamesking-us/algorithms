@@ -61,8 +61,9 @@ export function gains(progress: Progress, known: (id: string) => boolean = () =>
     const passed = passedAt(sessions);
     if (passed === null) continue;
     add(passed, 'passed', id);
-    // Coming back counts once the topic has been passed, and not before.
-    for (const at of climbs(sessions)) if (at >= passed) add(at, 'kept', id);
+    // Coming back counts from the sitting that passed the topic on: what was tried before it earns nothing,
+    // and passing on a second day is a pass, not a pass and a coming back at once.
+    for (const at of climbs(sessions.filter((session) => session.at >= passed))) add(at, 'kept', id);
   }
   return out.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id) || a.kind.localeCompare(b.kind));
 }

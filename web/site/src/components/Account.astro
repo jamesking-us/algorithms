@@ -22,7 +22,7 @@ import { base } from '../lib/catalog';
       You are <strong class="account-handle"></strong>
       <button type="button" class="account-reroll">Another handle</button>
     </p>
-    <p class="account-rank"></p>
+    <p class="account-rank"><span></span> <a href="#leaderboards">See the leaderboards</a></p>
     <p class="account-sync" role="status"></p>
     <p class="account-acts">
       <button type="button" class="account-signout">Sign out</button>
@@ -92,10 +92,10 @@ import { base } from '../lib/catalog';
         all !== null ? `${place(all)} of all time` : null,
         `${me.standing.points.toLocaleString('en')} points`,
       ];
-      q('.account-rank').textContent = `${parts.filter(Boolean).join(' · ')}.`;
+      q('.account-rank span').textContent = `${parts.filter(Boolean).join(' · ')}.`;
     };
 
-    /** Bring the browser and the account in step, and say so. A record that came from another device is shown by loading the page again, once. */
+    /** Bring the browser and the account in step, and say so. */
     const inStep = async (): Promise<void> => {
       const status = q('.account-sync');
       status.textContent = 'Bringing this browser and your account in step…';
@@ -107,10 +107,8 @@ import { base } from '../lib/catalog';
         return;
       }
       status.textContent = 'This browser and your account are in step.';
-      if (kept() !== before && sessionStorage.getItem('algoviz.account-loaded') !== kept()) {
-        sessionStorage.setItem('algoviz.account-loaded', kept());
-        location.reload();
-      }
+      // What another device had done is here now: the page works its numbers out again.
+      if (kept() !== before) document.dispatchEvent(new Event('progress-changed'));
     };
 
     async function arrive(): Promise<void> {
@@ -177,7 +175,7 @@ import { base } from '../lib/catalog';
 </script>
 
 <style is:global>
-  .account { margin: 0 0 28px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+  .account { max-width: 1180px; box-sizing: border-box; margin: 0 0 28px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
   .account p { margin: 0 0 10px; }
   .account p:last-child { margin-bottom: 0; }
   .account-ways, .account-acts { display: flex; flex-wrap: wrap; gap: 10px; }

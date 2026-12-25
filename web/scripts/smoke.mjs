@@ -18,6 +18,7 @@ import { chromium } from 'playwright';
 
 import { serve } from './audit.mjs';
 import { GROUPS } from './checks.mjs';
+import { SERVICE, startService, up } from './service.mjs';
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const asked = process.argv[2] ?? '';
@@ -49,7 +50,8 @@ async function check(name, body, settings = {}) {
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block', acceptDownloads: true, ...settings });
   // The lecture page asks a service of its own whether live lectures are on (see /live). These checks
   // do not depend on the answer, or on the network: here it says no, except to the check that brings its own.
-  await context.route('https://live.visualalgorithms.org/**', (route) => route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'Access-Control-Allow-Origin': '*' }, body: 'off' }));
+  // (A page that sends its cookie along is answered only by a service that names the page.)
+  await context.route('https://live.visualalgorithms.org/**', (route) => route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'Access-Control-Allow-Origin': route.request().headers().origin ?? '*', 'Access-Control-Allow-Credentials': 'true' }, body: 'off' }));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -1018,7 +1020,8 @@ await check('me: with nothing done yet, the page says where to begin', async (pa
   expect((await page.locator('.me-got').count()) === 0 && (await page.locator('.me-badges li').count()) > 30, 'the badges are not all there to be earned');
   expect((await page.isVisible('.me-none')) && (await page.locator('.me-gains li').count()) === 0, 'points are listed');
   expect((await page.locator('.me-modules li').count()) === 19, 'not every module is listed');
-  expect((await page.locator('#account:empty').count()) === 1 && (await page.locator('#boards:empty').count()) === 1, 'the places for accounts and boards are not there');
+  // With no service to sign in to, nothing is said of accounts or leaderboards.
+  expect((await page.isHidden('.account')) && (await page.isHidden('.boards')), 'accounts or boards are offered with no service behind them');
   expect(!/NaN|undefined|null|Infinity/.test(await page.innerText('.me')), 'a number is missing');
   await page.click('.me-start a');
   await loaded(page);
@@ -1074,8 +1077,8 @@ await check('me: a record gives its level, points, days, modules and badges, and
   expect((await text('.map-list li[data-topic="sorting/quicksort"] .map-title')).endsWith('(passed)') && (await text('.map-list li[data-topic="sorting/heapsort"] .map-title')).endsWith('(watched)'), 'the list on the map does not say which');
 });
 
-// The first try was earlier today, or yesterday: then passing also earns the ten points of coming back.
-for (const [name, reducedMotion, before, earned] of [['', 'no-preference', 500, 30], [', a day later and with less motion', 'reduce', DAY, 40]]) {
+// The first try was earlier today, or yesterday: passing is worth the same either way.
+for (const [name, reducedMotion, before, earned] of [['', 'no-preference', 500, 30], [', a day later and with less motion', 'reduce', DAY, 30]]) {
   await check(`me: passing a topic is said at once and stays passed${name}`, async (page) => {
     // Forty points already, so that passing brings the first badge for it and level 2 as well.
     const now = Date.now();
@@ -1192,13 +1195,22 @@ await check('today: the home page plays the algorithm of the day, and the next d
   }
 });
 
-// The room is a service of its own (see /live). This check runs when a copy answers on this machine
-// (`npm run dev` in /live), and says so when none does.
-const LIVE = 'http://127.0.0.1:8787';
-const liveThere = await fetch(`${LIVE}/health`, { signal: AbortSignal.timeout(1500) }).then((response) => response.ok, () => false);
-if (!liveThere && wanted('live: a phone follows the lecture and answers its question')) {
-  console.log('skip  live: a phone follows the lecture and answers its question (no service on this machine)');
-}
+// The room, the accounts and the leaderboards are a service of its own (see /live). The checks of them
+// use a copy on this machine: one that answers already, or one started here and stopped at the end. On
+// a build machine they are passed over unless CHECKS_SERVICE=1 says to try, and say so.
+const LIVE = SERVICE;
+const ACCOUNT = "account: signing in keeps one record on two devices, with a place on the world's board and a class's";
+const needsService = ['live: a phone follows the lecture and answers its question', ACCOUNT].some(wanted);
+const stopService = needsService && (!process.env.CI || process.env.CHECKS_SERVICE === '1' || (await up())) ? await startService() : null;
+const serviceThere = stopService !== null;
+const liveThere = serviceThere;
+/** The groups passed over, which checks.mjs does not write down as passed. */
+const skippedGroups = new Set();
+const skip = (name) => {
+  skippedGroups.add(name.slice(0, name.indexOf(':')));
+  console.log(`skip  ${name} (no service on this machine)`);
+};
+if (!liveThere && wanted('live: a phone follows the lecture and answers its question')) skip('live: a phone follows the lecture and answers its question');
 if (liveThere) await check('live: a phone follows the lecture and answers its question', async (page) => {
   const local = (address) => localStorage.setItem('algoviz.live', address);
   await page.addInitScript(local, LIVE);
@@ -1279,10 +1291,147 @@ if (liveThere) await check('live: a phone follows the lecture and answers its qu
   }
 });
 
+if (!serviceThere && wanted(ACCOUNT)) skip(ACCOUNT);
+if (serviceThere) await check(ACCOUNT, async (page) => {
+  const now = Date.now();
+  const run = `check-${now}`;
+  const others = [];
+  /** A browser of its own, as another device or another person would have. */
+  const another = async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+    others.push(context);
+    const other = await context.newPage();
+    other.broken = [];
+    other.on('pageerror', (error) => other.broken.push(error.message));
+    return other;
+  };
+  /** Open the progress page on a device that will sign in under a made-up name. */
+  const open = async (device, as, record = null, hash = '') => {
+    await device.addInitScript(([address, name]) => {
+      if (location.protocol === 'about:') return;
+      localStorage.setItem('algoviz.live', address);
+      sessionStorage.setItem('algoviz.test-account', name);
+    }, [LIVE, as]);
+    if (record) await setProgress(device, record);
+    await device.goto(`${origin}/me/${hash}`);
+    await device.waitForSelector('.account-test');
+  };
+  const signIn = async (device) => {
+    await device.click('.account-test');
+    await device.waitForFunction(() => document.querySelector('.account-sync').textContent === 'This browser and your account are in step.');
+    await device.waitForSelector('.boards-me');
+  };
+  const points = (device, wanted) => device.waitForFunction((text) => document.querySelector('.me-points strong').textContent === text, String(wanted));
+  const mine = (device) => device.$eval('.boards-me', (row) => [...row.cells].map((cell) => cell.textContent));
+
+  try {
+    // One topic watched and passed, another watched: 10 + 30 + 10.
+    await open(page, `${run}-a`, {
+      watched: { 'sorting/quicksort': { at: now - 3000 }, 'sorting/heapsort': { at: now - 2000 } },
+      quizzes: { 'sorting/quicksort': [{ at: now - 1000, right: 5, asked: 5 }] },
+    });
+    await points(page, 50);
+    expect(await page.isVisible('.account-out'), 'someone signed out is not asked to sign in');
+    await page.waitForFunction(() => document.querySelector('.boards-you').textContent === 'Sign in above to take a place.');
+    expect((await page.locator('.boards-me').count()) === 0 && (await page.isHidden('.boards-more')), 'someone signed out has a place, or can start a class');
+
+    await signIn(page);
+    const first = await page.textContent('.account-handle');
+    expect(/^[A-Z][a-z]+ [A-Z][a-z]+ \d{4}$/.test(first), `the handle is "${first}"`);
+    expect(await page.isHidden('.account-out'), 'someone signed in is still asked to sign in');
+    expect(/ this week · .* of all time · 50 points\.$/.test(await page.textContent('.account-rank span')), await page.textContent('.account-rank'));
+    const row = await mine(page);
+    expect(row[1] === `${first} (you)` && row[2] === '2' && row[3] === '1' && row[4] === '50', `this week's board has ${row.join(' | ')}`);
+    await page.click('.boards-span [data-span=all]');
+    await page.waitForFunction(() => document.querySelector('.boards-about').textContent.startsWith('Points earned since the start'));
+    expect((await mine(page))[4] === '50', 'the board of all time has other points');
+    await page.click('.boards-span [data-span=week]');
+
+    // Another handle, if this one does not suit.
+    await page.click('.account-reroll');
+    await page.waitForFunction((was) => document.querySelector('.account-handle').textContent !== was, first);
+    const handle = await page.textContent('.account-handle');
+    await page.waitForFunction((called) => document.querySelector('.boards-me th')?.textContent === `${called} (you)`, handle);
+
+    // The same account on a second device, which has done nothing: what the first did arrives.
+    const second = await another();
+    await open(second, `${run}-a`);
+    await points(second, 0);
+    await signIn(second);
+    await points(second, 50);
+    expect((await second.textContent('.account-handle')) === handle, 'the second device is someone else');
+    // What is done there, on any page, is sent a few seconds later, and is on the first device when it next looks.
+    await second.goto(`${origin}/about/`);
+    await second.evaluate(([key, at]) => {
+      const record = JSON.parse(localStorage.getItem(key));
+      record.watched['sorting/merge-sort'] = { at };
+      localStorage.setItem(key, JSON.stringify(record));
+    }, [PROGRESS, Date.now()]);
+    await second.waitForFunction(([note, key]) => JSON.parse(localStorage.getItem(note)).sent === localStorage.getItem(key), ['algoviz.account', PROGRESS], { timeout: 20000 });
+    await page.reload();
+    await points(page, 60);
+    await page.waitForFunction(() => document.querySelector('.boards-me td:last-child')?.textContent === '60');
+
+    // A board for a class, and its code.
+    await page.click('.boards-more summary');
+    await page.fill('#boards-start-name', 'Algorithms 101');
+    await page.click('.boards-start button');
+    await page.waitForFunction(() => document.querySelector('.boards-pick [aria-pressed=true]')?.textContent === 'Algorithms 101');
+    const code = /^Its code is ([A-Z2-9]{3}) ([A-Z2-9]{3})\. Give it to your class\.$/.exec(await page.textContent('.boards-code'));
+    expect(code !== null, `the class says: ${await page.textContent('.boards-code')}`);
+    expect((await page.isVisible('.boards-end')) && (await page.isHidden('.boards-leave')), 'the one who started a class cannot delete it, or can leave it');
+    await page.waitForFunction(() => document.querySelectorAll('.boards-table tbody tr').length === 1 && document.querySelector('.boards-me') !== null);
+
+    // Someone else follows the link their lecturer gave, signs in and joins.
+    const student = await another();
+    await open(student, `${run}-b`, { watched: { 'graphs/dijkstra': { at: now - 500 } }, quizzes: {} }, `#join=${code[1]}${code[2]}`);
+    await signIn(student);
+    await student.waitForFunction((typed) => document.querySelector('#boards-join-code').value === typed, `${code[1]} ${code[2]}`);
+    expect(await student.isVisible('#boards-join-code'), 'the code is filled in out of sight');
+    await student.click('.boards-join button');
+    await student.waitForFunction(() => document.querySelector('.boards-pick [aria-pressed=true]')?.textContent === 'Algorithms 101' && document.querySelectorAll('.boards-table tbody tr').length === 2);
+    const rows = await student.$$eval('.boards-table tbody tr', (trs) => trs.map((tr) => [tr.className, ...[...tr.cells].map((cell) => cell.textContent)].join('|')));
+    const theirs = await student.textContent('.account-handle');
+    expect(rows[0] === `|1st|${handle}|2|1|60` && rows[1] === `boards-me|2nd|${theirs} (you)|1|0|10`, `the class board reads ${rows.join(' / ')}`);
+    expect((await student.isVisible('.boards-leave')) && (await student.isHidden('.boards-end')), 'a member can delete the class, or cannot leave it');
+    await student.setViewportSize({ width: 320, height: 640 });
+    const over = await student.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over <= 0, `signed in, with a class board, the page is ${over} pixels wider than a 320 pixel screen`);
+    await student.setViewportSize({ width: 1280, height: 900 });
+    await student.click('.boards-leave');
+    await student.waitForFunction(() => document.querySelector('.boards-pick').hidden && document.querySelector('.boards-class').hidden);
+    // A code nobody has is said to be one.
+    await student.fill('#boards-join-code', 'zzz zz9');
+    await student.click('.boards-join button');
+    await student.waitForFunction(() => document.querySelector('.boards-trouble').textContent.startsWith('There is no class board with that code.'));
+
+    // Signing out leaves the progress where it was.
+    await student.click('.account-signout');
+    await student.waitForSelector('.account-out', { state: 'visible' });
+    await points(student, 10);
+    expect(await student.evaluate(() => localStorage.getItem('algoviz.account') === null), 'the browser still takes itself for signed in');
+
+    // Deleting the account takes it off every device and every board, and leaves this browser its record.
+    await page.click('.account-delete');
+    expect(await page.isVisible('.account-sure'), 'the account goes without a second question');
+    await page.click('.account-delete-yes');
+    await page.waitForSelector('.account-out', { state: 'visible' });
+    expect((await page.textContent('.account-trouble')) === 'Your account is deleted. Your progress is still kept in this browser.', await page.textContent('.account-trouble'));
+    await points(page, 60);
+    await page.waitForFunction(() => document.querySelector('.boards-me') === null && document.querySelector('.boards-pick').hidden);
+    await second.goto(`${origin}/me/`);
+    await second.waitForSelector('.account-out', { state: 'visible' });
+    for (const other of [second, student]) expect(other.broken.length === 0, `errors on another device: ${other.broken.join(' | ')}`);
+  } finally {
+    for (const context of others) await context.close();
+  }
+});
+
 await browser.close();
 server.close();
+stopService?.();
 const report = process.argv.find((arg) => arg.startsWith('--report='))?.slice('--report='.length);
-if (report) writeFileSync(report, JSON.stringify({ failed: [...failedGroups] }));
+if (report) writeFileSync(report, JSON.stringify({ failed: [...failedGroups], skipped: [...skippedGroups] }));
 if (failed > 0) {
   console.log(`${failed} failed`);
   process.exit(1);
