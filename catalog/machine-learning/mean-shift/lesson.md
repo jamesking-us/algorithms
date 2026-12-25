@@ -62,5 +62,5 @@ Spatial indexes (grids, k-d trees) find the points in a window without checking 
 Mean shift is used for image segmentation (climbing in a space of position and colour),
 for tracking objects in video (CamShift follows the peak of a colour histogram frame by
 frame), and for finding modes in low-dimensional data. scikit-learn's MeanShift estimates a
-bandwidth from the data and starts climbs from a grid of seeds rather than every point, to
-save time.
+bandwidth from the data and starts a climb from every point, or, with `bin_seeding=True`,
+from a grid of seeds to save time.

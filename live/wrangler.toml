@@ -1,0 +1,23 @@
+# The live-lecture service of Visual Algorithms, for Cloudflare Workers (the free plan is enough).
+# See README.md for how to put it on your own Cloudflare account.
+name = "visualalgorithms-live"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# One room per lecture, each a Durable Object that holds the class's connections.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# Pages allowed to open a room or join one: the site itself.
+[vars]
+ALLOWED_ORIGINS = "https://visualalgorithms.org"
+
+# The address the site looks for. The domain must be on the same Cloudflare account.
+[[routes]]
+pattern = "live.visualalgorithms.org"
+custom_domain = true

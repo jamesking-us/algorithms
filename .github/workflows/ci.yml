@@ -31,7 +31,9 @@ jobs:
       - name: Fingerprint of the algorithms
         id: fingerprint
         run: |
-          parts=$(git rev-parse HEAD:impl HEAD:catalog HEAD:spec HEAD:tools HEAD:.github/workflows/ci.yml)
+          # Every file the tests and the export read. What only the site reads is left out: the lessons, and the
+          # catalog's notes on courses, concepts, search words, origins, prerequisites and invariants.
+          parts=$(git ls-tree -r HEAD impl catalog spec tools .github/workflows/ci.yml | awk -F'\t' '$2 !~ /^catalog\/(practice\/|[^\/]+\/[^\/]+\/lesson\.md$|(concepts|courses|invariants|keywords|prerequisites)\.json$)/')
           echo "key=animations-$(echo "$parts" | sha256sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
       - name: Restore the animations, if these algorithms have passed before
         id: animations

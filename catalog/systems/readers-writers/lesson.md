@@ -68,7 +68,7 @@ processors, which can make a readers-writers lock slower than a plain mutex for 
 
 Readers-writers locks are everywhere: `pthread_rwlock_t` in POSIX (glibc lets the caller choose
 reader or writer preference), `ReentrantReadWriteLock` in Java (with an optional fair mode),
-`std::shared_mutex` in C++ and `RWLock` in Rust. The Linux kernel goes further for read-mostly
+`std::shared_mutex` in C++ and `RwLock` in Rust. The Linux kernel goes further for read-mostly
 data: **seqlocks** let readers run without writing shared memory at all and retry if a write
 overlapped, and **RCU** (read-copy-update) lets readers run with no locking while writers publish
 new versions. Databases use shared and exclusive locks on rows and tables, the same idea at a

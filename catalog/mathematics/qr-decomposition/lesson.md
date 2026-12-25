@@ -69,9 +69,10 @@ in the first), and `R` has diagonal 2, √5 and 2.
 
 ## In practice
 
-QR is the standard way to solve least-squares problems: `numpy.linalg.lstsq` and LAPACK's
-`dgels` use Householder QR. The QR algorithm for eigenvalues repeatedly factors `A = QR` and
-forms `RQ`, which converges to a triangular matrix with the eigenvalues on its diagonal; it is
-behind every dense eigenvalue routine. Gram-Schmidt itself, usually in the modified or
-re-orthogonalised form, builds the orthonormal bases in Krylov methods such as Arnoldi and
-GMRES, where the vectors arrive one at a time.
+QR is the standard way to solve least-squares problems: LAPACK's `dgels` uses Householder QR.
+(`numpy.linalg.lstsq` calls `dgelsd`, which uses the singular value decomposition instead.)
+The QR algorithm for eigenvalues repeatedly factors `A = QR` and forms `RQ`, which converges
+to a triangular matrix with the eigenvalues on its diagonal; it is behind every dense
+eigenvalue routine. Gram-Schmidt itself, usually in the modified or re-orthogonalised form,
+builds the orthonormal bases in Krylov methods such as Arnoldi and GMRES, where the vectors
+arrive one at a time.

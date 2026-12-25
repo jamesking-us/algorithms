@@ -90,7 +90,8 @@ when the data comes from someone else: any quicksort with a fixed pivot rule has
 inputs, and they can be generated mechanically by an adversary that answers the sort's
 comparisons so as to make every pivot small. The input here was made that way.
 
-Pattern-defeating quicksort, which Rust and Go adopted for their unstable sorts and LLVM
-for its `std::sort`, is a descendant. It keeps the heapsort fallback, triggers it by counting
-badly unbalanced partitions instead of depth, shuffles a few values when it sees one, and
-handles equal values and sorted input in linear time.
+Pattern-defeating quicksort, which Rust and Go adopted for their unstable sorts, is a
+descendant. It keeps the heapsort fallback, triggers it by counting badly unbalanced
+partitions instead of depth, shuffles a few values when it sees one, and handles equal values
+and sorted input in linear time. LLVM's `std::sort` is still an introsort, with ideas borrowed
+from it.

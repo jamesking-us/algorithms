@@ -81,7 +81,7 @@ is the between-class scatter.
 
 ## In practice
 
-R. A. Fisher introduced the discriminant in 1936 on his iris measurements. LDA remains a
+R. A. Fisher introduced the discriminant in 1936 on Edgar Anderson's iris measurements. LDA remains a
 strong, fast baseline classifier and a common supervised dimensionality reduction before
 another model: face recognition's "Fisherfaces" (1997) used PCA followed by LDA. scikit-learn's
 `LinearDiscriminantAnalysis` offers both classification and projection, with a shrinkage

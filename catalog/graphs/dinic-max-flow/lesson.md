@@ -102,11 +102,11 @@ Space is O(V + E): the flow on each edge, and a level and a pointer for each nod
 Yefim Dinitz published the algorithm in 1970, two years before Edmonds and Karp's paper.
 The spelling "Dinic" comes from the English translation of his article.
 
-It is the usual choice when a maximum flow has to be written by hand: it is short, and on
-the networks that come up in practice it finishes in far fewer phases than the bound
-allows. Matching, edge-disjoint paths, project selection and image segmentation by minimum
-cut are all solved this way. With capacity scaling or dynamic trees the bound improves to
-O(V · E · log V), at the price of much more code.
+It is the usual choice when a maximum flow has to be written by hand: it is short, and on the
+networks that come up in practice it finishes in far fewer phases than the bound allows.
+Matching, edge-disjoint paths, project selection and image segmentation by minimum cut are all
+solved this way. With dynamic trees the bound improves to O(V · E · log V), and with capacity
+scaling to O(V · E · log U), where U is the largest capacity, at the price of more code.
 
 Libraries usually offer a push-relabel method as well, which keeps no paths at all and is
 often faster on large dense networks, and the Boykov-Kolmogorov algorithm for the grid-like

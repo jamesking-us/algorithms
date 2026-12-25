@@ -74,11 +74,11 @@ lanes is capped, here at four; a real one allows about log₂ of the largest siz
 
 ## In practice
 
-Skip lists do the job of a balanced tree with much less code and no rotations, and they
-suit concurrent use well, because an insert changes a few links one lane at a time rather
-than restructuring a subtree. Java's `ConcurrentSkipListMap` is the standard example.
-Redis keeps its sorted sets in one, and LevelDB and RocksDB use one for the table of
-recent writes held in memory. They were introduced by William Pugh in 1989 as a simpler
-alternative to balanced trees. Their costs are averages over random choices, so where a
-hard upper limit on every operation matters, a red-black tree or a B-tree is the safer
-choice.
+Skip lists do the job of a balanced tree with much less code and no rotations, and they suit
+concurrent use well, because an insert changes a few links one lane at a time rather than
+restructuring a subtree. Java's `ConcurrentSkipListMap` is the standard example. Redis kept
+its large sorted sets in one until version 8.12 (2026) moved them to a B+ tree. LevelDB and
+RocksDB use one for the table of recent writes held in memory. They were introduced by William
+Pugh in 1989 as a simpler alternative to balanced trees. Their costs are averages over random
+choices, so where a hard upper limit on every operation matters, a red-black tree or a B-tree
+is the safer choice.

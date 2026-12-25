@@ -89,8 +89,8 @@ distinct substrings is the formula above, and the longest common substring of tw
 comes from the array of their concatenation. Range-minimum queries over `lcp` give the
 common prefix of any two suffixes, not only neighbours, in constant time.
 
-The **Suffix array** topic builds the array by prefix doubling and then runs this same loop
-as its last stage. Libraries such as `libdivsufsort` and `sdsl-lite` compute the LCP array
-this way or with variants that save memory, such as Φ-arrays that avoid storing `rank`.
-Genome tools use the result to find repeats, and compressed indexes such as the FM-index use
-it to support searches the bare suffix array cannot answer.
+The **Suffix array** topic builds the array by prefix doubling and then runs this same loop as
+its last stage. Libraries such as `sdsl-lite` compute the LCP array this way or with variants
+that save memory, such as Φ-arrays that avoid storing `rank`. Genome tools use the result to
+find repeats, and compressed indexes such as the FM-index use it to support searches the bare
+suffix array cannot answer.

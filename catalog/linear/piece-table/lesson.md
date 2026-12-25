@@ -68,7 +68,8 @@ O(log p).
 
 ## In practice
 
-Piece tables go back to the Bravo editor at Xerox PARC and to Microsoft Word, which used one
+Piece tables go back to a text editor that Robert Boyer and J Strother Moore wrote in Edinburgh in
+1972-3. The Bravo editor at Xerox PARC took up the idea, and then Microsoft Word, which used one
 for fast saving. AbiWord uses one, and Visual Studio Code's text buffer is a **piece tree**: a
 piece table whose pieces sit in a red-black tree keyed by length and line count.
 

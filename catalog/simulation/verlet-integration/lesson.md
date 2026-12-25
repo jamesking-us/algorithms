@@ -30,7 +30,7 @@ stays flat at about 12.02.
 
 **A falling rope: fixed-length links by relaxation** replaces springs by links that must
 keep length 1. After each Verlet step, every link is pulled back towards its length four
-times in turn. This is Thomas Jakobsen's relaxation from the game *Hitman* (2001). The
+times in turn. This is Thomas Jakobsen's relaxation from the game *Hitman: Codename 47* (2000). The
 rope is released level from its pinned left end and swings down. The worst link is never
 more than about 8% off in `(d² − L²) / L²`, so about 4% in length.
 

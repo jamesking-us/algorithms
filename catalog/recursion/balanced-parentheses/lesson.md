@@ -40,7 +40,7 @@ instead of 22. Checking early is what makes backtracking efficient.
 
 The number of balanced strings is the Catalan number `Cₙ = (2n)! / (n! (n + 1)!)`: 1, 2, 5,
 14, 42, 132 for `n` = 1 to 6. It grows roughly like `4ⁿ / n^1.5`. Since there are no dead
-ends, the tree has fewer than `2n` nodes per leaf, and copying out each string costs `2n`, so
+ends, the tree has at most `2n + 1` nodes per leaf, and copying out each string costs `2n`, so
 the total is `O(n · Cₙ)`: proportional to the size of the output, which no method can beat.
 **Four pairs** builds 64 nodes for 14 strings.
 

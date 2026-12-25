@@ -76,10 +76,11 @@ depends only on `σ`.
 ## In practice
 
 Wavelet trees, introduced by Grossi, Gupta and Vitter in 2003, are a core part of compressed
-text indexes: an FM-index uses one over the Burrows-Wheeler transform of a text to count and
-locate patterns in space close to the compressed size of the text, as in the read aligners BWA
-and Bowtie used in genomics. The **wavelet matrix**, a variant that does not keep the nodes of
-a level in tree order, is simpler to implement for large alphabets; libraries such as SDSL
-offer both. In competitive programming, a wavelet tree answers "k-th smallest in a range" and
-"how many values below x in a range" in `O(log σ)` per query, which otherwise needs a
-persistent segment tree or a merge sort tree.
+text indexes: an FM-index can use one over the Burrows-Wheeler transform of a text to count
+and locate patterns in space close to the compressed size of the text. (The read aligners BWA
+and Bowtie, with an alphabet of four letters, store counts at regular intervals instead.) The
+**wavelet matrix**, a variant that does not keep the nodes of a level in tree order, is
+simpler to implement for large alphabets; libraries such as SDSL offer both. In competitive
+programming, a wavelet tree answers "k-th smallest in a range" and "how many values below x in
+a range" in `O(log σ)` per query, which otherwise needs a persistent segment tree or a merge
+sort tree.

@@ -70,5 +70,5 @@ then two long merges whose labels jump.
 Hierarchical clustering is used when the nested structure itself is wanted: gene expression
 heat maps with dendrograms along the edges, phylogenetic trees (UPGMA is average linkage),
 document and customer taxonomies. **Ward's linkage**, which merges the pair that raises the
-total within-cluster variance least, is the common default in scipy and scikit-learn
-because it tends to give even, compact clusters.
+total within-cluster variance least, is the default in scikit-learn and a common choice in
+scipy (whose own default is single linkage), because it tends to give even, compact clusters.

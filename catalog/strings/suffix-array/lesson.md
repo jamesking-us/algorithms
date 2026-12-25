@@ -106,7 +106,8 @@ everything a suffix tree can. **Search mississippi for ssi: two hits** uses the 
 intended: binary search finds the first suffix that begins with the pattern, and `lcp`
 says how many of the following suffixes begin with it as well.
 
-Real libraries do not use prefix doubling. Algorithms such as SA-IS and the one in
-`libdivsufsort` build the array in linear time with small constants. The array is also the
-route to the Burrows-Wheeler transform, on which `bzip2` and the FM-index of read aligners
-such as BWA and Bowtie are built: those search a compressed text without ever expanding it.
+Real libraries do not use prefix doubling. SA-IS builds the array in linear time. The
+algorithm in `libdivsufsort` takes O(n log n) in the worst case but is very fast in practice.
+The array is also the route to the Burrows-Wheeler transform, on which `bzip2` and the
+FM-index of read aligners such as BWA and Bowtie are built: those search a compressed text
+without ever expanding it.

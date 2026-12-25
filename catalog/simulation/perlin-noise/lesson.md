@@ -1,11 +1,12 @@
 ## The idea
 
-Ken Perlin wanted random-looking textures for the film *Tron* (1982) that did not look like
-television static: smooth hills and valleys, with features of about one size. His answer
-was *gradient noise*. Fix a lattice of points, one unit apart, and give each a random
-**gradient**: in one dimension a slope, in two a direction. The noise is 0 at every lattice
-point and rises or falls away from it as the gradient says. Between two lattice points the
-two predictions disagree, and the noise blends them.
+Ken Perlin worked on the film *Tron* (1982) and was bothered by how machine-like everything
+looked. In 1983 he set out to make random-looking textures that did not look like television
+static: smooth hills and valleys, with features of about one size. His answer was *gradient
+noise*. Fix a lattice of points, one unit apart, and give each a random **gradient**: in one
+dimension a slope, in two a direction. The noise is 0 at every lattice point and rises or
+falls away from it as the gradient says. Between two lattice points the two predictions
+disagree, and the noise blends them.
 
 In one dimension, with gradients `g₀` and `g₁` at the ends of a cell and `u` the distance
 from the left end (0 to 1):

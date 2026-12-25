@@ -95,9 +95,10 @@ the NFA has n + 1 states and the DFA 2ⁿ.
 
 ## In practice
 
-Lexer generators such as lex and flex build one NFA from the regular expressions of all
-the tokens, convert it with the subset construction, and minimise the result. The DFA
-they produce reads source code at one table lookup per character.
+Lexer generators such as lex and flex build one NFA from the regular expressions of all the
+tokens and convert it with the subset construction. Some, such as JFlex, then minimise the
+result; flex does not. The DFA they produce reads source code at one table lookup per
+character.
 
 Regular expression engines such as RE2, Rust's `regex` and GNU grep do the construction
 lazily. A DFA state is built only when the match first needs it, and kept in a cache. Most

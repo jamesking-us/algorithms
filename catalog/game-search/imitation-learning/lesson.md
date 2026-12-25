@@ -86,7 +86,7 @@ method is affordable.
 ## In practice
 
 Behaviour cloning goes back to a 1989 system that steered a van from camera images, and its
-authors already had to synthesise off-centre views to teach recovery. DAgger was published
+author soon had to synthesise off-centre views to teach recovery. DAgger was published
 in 2011 with the guarantee quoted above. Driving and robot manipulation still lean on
 imitation, with DAgger-style corrections collected by letting a person take over when the
 learner goes wrong. Training a language model to predict the next word of human text is

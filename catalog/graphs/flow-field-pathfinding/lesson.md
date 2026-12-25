@@ -79,9 +79,10 @@ The funnel cuts the zigzags and keeps 8 corners, all at the ends of walls, for a
 Real-time strategy games move hundreds of units with flow fields, often on a coarse grid of
 sectors with a field per sector, so that only the sectors on the way are computed. Navigation
 meshes, which cover the walkable floor with convex polygons, use the same funnel algorithm to
-turn a path of polygons into straight segments, and their searches often use **jump point
-search** on grids. Crowd simulation in films and evacuation studies combines a global field like
-this with local collision avoidance.
+turn a path of polygons into straight segments, and their searches usually run A* from polygon
+to polygon. **Jump point search** speeds up A* on grids where every step costs the same. Crowd
+simulation in films and evacuation studies combines a global field like this with local
+collision avoidance.
 
 Stand-ins: the maps are small hand-drawn grids, agents move one cell per tick and ignore each
 other, and the A* counts come from running A* separately, not from the units on screen.

@@ -79,7 +79,7 @@ variant usually used there is the **loser tree**: each inner node stores the los
 and the overall winner sits above the root. A replay then compares the new leaf only with the
 stored losers on its path, and never has to read the sibling, which saves memory accesses.
 
-Library merges of many sequences (Python's `heapq.merge`, Java streams' sorted merges) usually
+Library merges of many sequences (Python's `heapq.merge`, Guava's `Iterators.mergeSorted`) usually
 use a binary heap instead, which is simpler and close enough for small `k`. The same tree, with
 matches decided by largest instead of smallest, also gives the classic result that the second
 largest of `n` values needs only `n + ⌈log₂ n⌉ - 2` comparisons: it must have lost to the

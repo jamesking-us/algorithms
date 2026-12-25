@@ -75,7 +75,7 @@ gradient spend nearly all their time in its matrix-vector product, and so does P
 Graphs are stored the same way: `row start` is the adjacency list's offsets, `columns` the
 neighbours, and `values` the edge weights.
 
-SciPy has `scipy.sparse.csr_matrix` (and `coo_matrix` for triples, converted with
-`tocsr()` by this very counting sort), Eigen has `SparseMatrix`, and Intel MKL, cuSPARSE and
-PETSc all use CSR. Its mirror image, compressed sparse column (CSC), stores columns instead and
-suits algorithms that work column by column.
+SciPy has `scipy.sparse.csr_matrix` (and `coo_matrix` for triples, converted with `tocsr()` by
+this very counting sort), Eigen has `SparseMatrix` (by columns unless told otherwise), and
+Intel MKL, cuSPARSE and PETSc all use CSR. Its mirror image, compressed sparse column (CSC),
+stores columns instead and suits algorithms that work column by column.

@@ -100,7 +100,7 @@ algorithm proves that no smaller DFA exists.
 
 ## In practice
 
-Lexer generators such as flex minimise the DFA they get from the subset construction,
+Lexer generators such as JFlex minimise the DFA they get from the subset construction,
 which often removes many states. Hardware design tools minimise finite state machines the
 same way before building them in logic.
 

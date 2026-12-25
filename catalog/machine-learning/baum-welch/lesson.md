@@ -89,6 +89,7 @@ number of rounds is not bounded in advance; training stops when the likelihood s
 Leonard Baum and colleagues developed the algorithm around 1970; Dempster, Laird and Rubin
 later (1977) presented it as an instance of the general EM algorithm. It trained the acoustic
 models of speech recognisers for decades, until neural networks took over. It is still used
-to train profile HMMs for protein and DNA families (HMMER), gene finders, part-of-speech
+to train profile HMMs for protein and DNA families from sequences that have not been aligned
+(HMMER builds its profiles from an alignment instead), gene finders, part-of-speech
 taggers without labelled data, and regime-switching models in finance; hmmlearn provides it
 in Python.

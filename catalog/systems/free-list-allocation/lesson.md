@@ -73,7 +73,8 @@ hold its own size and link. Real allocators store a size at the end of each bloc
 General-purpose allocators such as glibc's `malloc` (ptmalloc), jemalloc and tcmalloc keep
 many free lists, segregated by size class, so that a request goes straight to a list of
 blocks of about the right size; within a size class they use first fit or best fit, and they
-coalesce with boundary tags. Kernels use buddy allocators for pages and slab allocators for
+merge free neighbours. glibc does that with boundary tags; the other two keep their records of
+pages outside the blocks. Kernels use buddy allocators for pages and slab allocators for
 objects of a fixed size. The garbage collectors of the JVM and .NET avoid fragmentation by
 moving live objects together (compaction), which a C allocator cannot do because programs
 hold raw addresses.

@@ -93,7 +93,7 @@ expected number of pivots polynomial.
 
 ## In practice
 
-George Dantzig published the simplex method in 1947, and linear programming is still one of
+George Dantzig devised the simplex method in 1947, and linear programming is still one of
 the most used tools in operations research: scheduling, routing, blending, planning and the
 relaxations inside integer programming. Production solvers (HiGHS, Gurobi, CPLEX) use the
 **revised** simplex method, which keeps a factorisation of the basis instead of the whole

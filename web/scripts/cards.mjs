@@ -5,9 +5,11 @@
 // to dist/og/<topic id>.png, where the page's og:image tag points. dist/og/site.png, a card for the
 // pages that are not topics, is made from two of them.
 //
-// Drawing 664 cards takes minutes, so each is kept in .cache/cards/ under a key made of everything
-// it shows: the recording, the title, the player's code and the card's own layout. Only the cards
-// whose key has changed are drawn again.
+// Drawing every card takes half an hour, so each is kept in .cache/cards/ under a key made of what
+// it shows: the recording, the title and the card's own layout. Only the cards whose key has changed
+// are drawn again. The player's code is not part of the key, because most changes to it (a new
+// button, a fix to the editor) leave the stage as it was: when the stage itself is drawn differently,
+// add one to STAGE below, and every card is drawn again.
 //
 //   node scripts/cards.mjs            every topic
 //   node scripts/cards.mjs quicksort  only the topics whose id contains "quicksort"
@@ -49,12 +51,9 @@ const topics = walk(catalog)
 
 /** Everything a topic's card shows, as one key. */
 function keyOf(topic) {
-  const page = readFileSync(join(dist, 'embed', topic.id, 'index.html'), 'utf-8');
-  // The player's code and styles: the built files carry a hash of their content in their names.
-  const assets = [...page.matchAll(/_astro\/[^"' )]+/g)].map((m) => m[0]).sort().join(' ');
   const trace = readFileSync(join(dist, 'traces', topic.id, `${topic.inputs[0].id}.json`));
   return createHash('sha256')
-    .update(LOOK).update(topic.title).update(modules.get(topic.module) ?? '').update(assets).update(trace)
+    .update(LOOK).update(topic.title).update(modules.get(topic.module) ?? '').update(trace)
     .digest('hex').slice(0, 20);
 }
 
@@ -111,7 +110,9 @@ const CARD_STYLE = `
 
 /** The layout of a card, as part of its key. Change DRAWN when draw() changes in a way these do not show. */
 const DRAWN = 1;
-const LOOK = JSON.stringify([DRAWN, WIDTH, HEIGHT, BAR, AT, BRAND, CARD_STYLE]);
+/** How the player draws a stage. Add one when that changes in a way a card would show. */
+const STAGE = 1;
+const LOOK = JSON.stringify([DRAWN, STAGE, WIDTH, HEIGHT, BAR, AT, BRAND, CARD_STYLE]);
 
 async function draw(context, origin, topic) {
   const page = await context.newPage();
@@ -177,6 +178,14 @@ mkdirSync(cache, { recursive: true });
 const indexPath = join(cache, 'index.json');
 const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf-8')) : {};
 const cached = (topic) => join(cache, `${topic.id.replace('/', '--')}.png`);
+// Keys once took in the player's built files, so every change to the player drew every card again.
+// Cards kept under those keys were up to date when the keys changed, and are taken over as they are.
+const KEYS = 2;
+if (index['keys'] !== KEYS) {
+  for (const topic of topics) if (index[topic.id] && existsSync(cached(topic))) index[topic.id] = keyOf(topic);
+  index['keys'] = KEYS;
+  writeFileSync(indexPath, JSON.stringify(Object.fromEntries(Object.entries(index).sort()), null, 1));
+}
 const published = (topic) => join(dist, 'og', `${topic.id}.png`);
 
 const wanted = topics.filter((topic) => topic.id.includes(filter));

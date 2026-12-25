@@ -49,6 +49,23 @@ const data = {
         <button type="button" class="lecture-clear">Start a new lecture</button>
       </div>
       <p class="lecture-status" role="status"></p>
+      <div class="lecture-live" hidden>
+        <button type="button" class="lecture-live-start">Share live with the class</button>
+        <div class="lecture-live-on" hidden>
+          <p>Students open <strong class="lecture-live-where"></strong> and enter</p>
+          <p class="lecture-live-code"></p>
+          <p class="lecture-live-people" role="status"></p>
+          <div class="lecture-actions">
+            <button type="button" class="lecture-live-show">Show the code on screen</button>
+            <button type="button" class="lecture-live-stop">Stop sharing</button>
+          </div>
+        </div>
+        <p class="lecture-live-about">
+          Their phones follow the step on your screen, stop by stop. With <strong>Predict the next step</strong> on in
+          the player (<kbd>Q</kbd>), each question is put to the class too, and their answers are counted when you
+          give yours. Nobody is asked for a name or an account.
+        </p>
+      </div>
     </aside>
 
     <section class="lecture-show">
@@ -59,6 +76,22 @@ const data = {
         <button type="button" class="lecture-next" aria-label="Next stop" title="Next stop (PageDown or N)">Next ›</button>
         <button type="button" class="lecture-leave" aria-label="Leave full screen" title="Leave full screen (Esc)">✕</button>
       </div>
+      <div class="lecture-live-strip" hidden>
+        <span>Follow on your phone: <strong class="lecture-live-where"></strong> · code <strong class="lecture-live-short"></strong></span>
+        <span class="lecture-live-count"></span>
+      </div>
+      <div class="lecture-live-tally" hidden>
+        <strong class="lecture-live-asked"></strong>
+        <ol></ol>
+      </div>
+      <button type="button" class="lecture-live-card" hidden title="Hide the code">
+        <span class="lecture-live-qr"></span>
+        <span class="lecture-live-big">
+          <span>Open <strong class="lecture-live-where"></strong> and enter</span>
+          <strong class="lecture-live-short"></strong>
+          <small>or point your camera at the square. Press anywhere to hide this.</small>
+        </span>
+      </button>
       <iframe class="lecture-frame" title="The animation for this stop" allow="fullscreen" hidden></iframe>
       <p class="lecture-note" hidden></p>
       <div class="lecture-empty">
@@ -75,6 +108,7 @@ const data = {
 
   <script>
     import { LECTURE_KEY, MOST_STOPS, cleanLecture, decodeLecture, encodeLecture, moved, stopAddress, type Lecture, type Stop } from '../../lib/lecture';
+    import { CODE, Link, available, cleanCounts, newCode, newKey, shares, showCode, type LivePoll } from '../../lib/live';
 
     interface Course { id: string; title: string; units: { title: string; topics: [string, string][] }[] }
     const data: { topics: Record<string, string>; courses: Course[] } = JSON.parse(document.getElementById('lecture-data')!.textContent!);
@@ -368,6 +402,199 @@ const data = {
       read();
       renderList();
       renderStop(true);
+    });
+
+    // -- live: the class follows on their phones ------------------------------------------------
+    //
+    // The step on this page's player is passed to a room (see lib/live.ts); phones that joined the
+    // room with its code follow it. The player is in a frame of this site, so this page can listen
+    // to it: `ap-progress` for every step, `ap-question` and `ap-answer` for a prediction.
+
+    interface Followed { progress: { input: string; step: number; lang: string } }
+    const liveEl = {
+      box: q('.lecture-live'), start: q<HTMLButtonElement>('.lecture-live-start'), on: q('.lecture-live-on'),
+      code: q('.lecture-live-code'), people: q('.lecture-live-people'), strip: q('.lecture-live-strip'), count: q('.lecture-live-count'),
+      tally: q('.lecture-live-tally'), asked: q('.lecture-live-asked'), bars: q('.lecture-live-tally ol'),
+      card: q<HTMLButtonElement>('.lecture-live-card'), qr: q('.lecture-live-qr'),
+    };
+    const ROOM = 'algoviz.live.room';
+    const joinAt = new URL(`${base}join/`, location.href);
+    for (const where of root.querySelectorAll('.lecture-live-where')) where.textContent = `${joinAt.host}${joinAt.pathname}`.replace(/\/$/, '');
+    let link: Link | null = null;
+    let room = '';
+    let poll: (LivePoll & { counts: number[]; n: number; answer: number | null }) | null = null;
+    let followers = 0;
+    let lastSent = '';
+    let sendTimer = 0;
+
+    const playerNow = (): Followed | null => {
+      try {
+        const player = el.frame.contentDocument?.querySelector('algo-player') as (Element & Partial<Followed>) | null;
+        return player?.progress ? (player as Followed) : null;
+      } catch {
+        return null;
+      }
+    };
+
+    /** Say what is on screen, unless it has just been said. `again` says it regardless, for a new connection. */
+    function sendState(again = false): void {
+      const stop = lecture.stops[at];
+      const player = playerNow();
+      if (!link || !stop || !data.topics[stop.topic] || !player) return;
+      // The frame may still hold the stop before this one for a moment.
+      if (!el.frame.contentWindow?.location.pathname.endsWith(`/embed/${stop.topic}/`)) return;
+      const { input, step, lang } = player.progress;
+      const state = { t: 'state', topic: stop.topic, input, step, lang };
+      const text = JSON.stringify(state);
+      if (text === lastSent && !again) return;
+      lastSent = text;
+      link.send(state);
+      // A question stays up while its answer is shown, and goes when the lecture moves on.
+      if (poll && (step < poll.step || step > poll.step + 1)) showTally(null);
+    }
+
+    /** Steps of a playing run come quickly: the newest is sent, a few times a second at most. */
+    function progressed(): void {
+      if (!link || sendTimer) return;
+      sendTimer = window.setTimeout(() => {
+        sendTimer = 0;
+        sendState();
+      }, 60);
+    }
+
+    function showTally(next: typeof poll): void {
+      poll = next;
+      liveEl.tally.hidden = !poll;
+      if (!poll) return;
+      const answered = poll.answer !== null;
+      // The class sees this screen: how they are answering is kept back until the answer is given.
+      liveEl.asked.textContent = answered
+        ? `${poll.n} of ${followers} answered`
+        : `What happens next? ${poll.n} of ${followers} have answered`;
+      const share = shares(poll.counts);
+      liveEl.bars.hidden = !answered;
+      liveEl.bars.replaceChildren(...poll.choices.map((choice, k) => {
+        const item = document.createElement('li');
+        item.classList.toggle('right', k === poll!.answer);
+        const bar = document.createElement('span');
+        bar.className = 'lecture-live-bar';
+        bar.style.width = `${share[k]}%`;
+        const text = document.createElement('span');
+        text.textContent = choice;
+        const count = document.createElement('small');
+        count.textContent = `${poll!.counts[k]} (${share[k]}%)`;
+        item.append(bar, text, count);
+        return item;
+      }));
+    }
+
+    function showPeople(): void {
+      const text = `${followers} following`;
+      liveEl.people.textContent = text;
+      liveEl.count.textContent = text;
+    }
+
+    async function showCard(): Promise<void> {
+      const { default: qrcode } = await import('qrcode-generator');
+      const qr = qrcode(0, 'M');
+      qr.addData(`${joinAt.href}#${room}`);
+      qr.make();
+      liveEl.qr.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+      liveEl.card.hidden = false;
+    }
+
+    function startLive(code: string, key: string): void {
+      room = code;
+      followers = 0;
+      lastSent = '';
+      liveEl.code.textContent = showCode(code);
+      for (const short of root.querySelectorAll('.lecture-live-short')) short.textContent = showCode(code);
+      liveEl.start.hidden = true;
+      liveEl.on.hidden = false;
+      liveEl.strip.hidden = false;
+      showPeople();
+      link = new Link(code, key, {
+        open: () => {
+          sendState(true);
+          if (poll && poll.answer === null) link?.send({ t: 'poll', step: poll.step, choices: poll.choices });
+        },
+        status: (status, why) => {
+          if (status === 'retrying') liveEl.people.textContent = 'Reconnecting…';
+          else if (status === 'open') showPeople();
+          else if (status === 'closed') {
+            stopLive(false);
+            say(why ?? 'Sharing has stopped.');
+          }
+        },
+        message: (message) => {
+          if (message.t === 'people' && Number.isInteger(message.n)) {
+            followers = message.n as number;
+            showPeople();
+            if (poll) showTally(poll);
+          } else if (message.t === 'tally' && poll && message.step === poll.step) {
+            const counted = cleanCounts(message, poll.choices.length);
+            if (counted) showTally({ ...poll, ...counted });
+          }
+        },
+      });
+      try {
+        sessionStorage.setItem(ROOM, JSON.stringify({ code, key }));
+      } catch { /* a reload starts a new room */ }
+    }
+
+    function stopLive(tell: boolean): void {
+      if (tell) link?.send({ t: 'end' });
+      // Leave the last message time to go before the connection does.
+      const going = link;
+      window.setTimeout(() => going?.close(), tell ? 300 : 0);
+      link = null;
+      showTally(null);
+      liveEl.start.hidden = false;
+      liveEl.on.hidden = true;
+      liveEl.strip.hidden = true;
+      liveEl.card.hidden = true;
+      try {
+        sessionStorage.removeItem(ROOM);
+      } catch { /* nothing was kept */ }
+    }
+
+    liveEl.start.addEventListener('click', () => {
+      startLive(newCode(), newKey());
+      void showCard();
+    });
+    q('.lecture-live-stop').addEventListener('click', () => {
+      stopLive(true);
+      say('Sharing has stopped. The code no longer works.');
+    });
+    q('.lecture-live-show').addEventListener('click', () => void showCard());
+    liveEl.card.addEventListener('click', () => { liveEl.card.hidden = true; });
+    el.frame.addEventListener('load', () => {
+      try {
+        const inside = el.frame.contentDocument;
+        if (!inside) return;
+        inside.addEventListener('ap-progress', progressed);
+        inside.addEventListener('ap-question', (event) => {
+          const asked = (event as CustomEvent<LivePoll>).detail;
+          showTally(link ? { step: asked.step, choices: asked.choices.slice(0, 6), counts: asked.choices.slice(0, 6).map(() => 0), n: 0, answer: null } : null);
+          link?.send({ t: 'poll', step: asked.step, choices: asked.choices.slice(0, 6) });
+        });
+        inside.addEventListener('ap-answer', (event) => {
+          const { step, answer } = (event as CustomEvent<{ step: number; answer: number }>).detail;
+          if (!poll || poll.step !== step) return;
+          link?.send({ t: 'reveal', step, answer });
+          showTally({ ...poll, answer });
+        });
+        progressed();
+      } catch { /* another origin: nothing to follow */ }
+    });
+    void available().then((there) => {
+      liveEl.box.hidden = !there;
+      if (!there) return;
+      // A reload of this page keeps its room: the class stays where it is.
+      try {
+        const kept = JSON.parse(sessionStorage.getItem(ROOM) ?? 'null');
+        if (kept && CODE.test(kept.code) && typeof kept.key === 'string') startLive(kept.code, kept.key);
+      } catch { /* start afresh when asked */ }
     });
 
     read();

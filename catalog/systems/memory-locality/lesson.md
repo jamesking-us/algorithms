@@ -1,8 +1,8 @@
 ## The idea
 
-Adding up n values takes n steps from an array and n steps from a linked list. Both are O(n). On a
-real machine the array is usually much faster, and the reason is not in the count of steps. It is in
-where the values are.
+Adding up n values takes n steps from an array and n steps from a linked list. Both are O(n). On a real
+machine the array is usually faster, often by a lot, and the reason is not in the count of steps. It is
+in where the values are.
 
 Memory is not fetched word by word. When the processor needs a word it does not have, a whole **line**
 of neighbouring words comes in and stays for a while in a small, fast **cache**. If the next word needed

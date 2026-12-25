@@ -82,7 +82,7 @@ the test runs dominate everything.
 ## In practice
 
 Generate-and-validate repair was demonstrated on real C programs around 2009 using genetic
-search over statement-level edits, and the overfitting problem was documented soon after:
+search over statement-level edits, and the overfitting problem was documented around 2015:
 many "repairs" simply deleted the functionality the failing test exercised. Later systems
 restrict edits to templates mined from human fixes, or synthesise a condition from the
 values seen at the fault. Repair with language models changes the generator, proposing whole

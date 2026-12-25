@@ -832,6 +832,20 @@ export class AlgoPlayer extends HTMLElement {
 
   // -- sound and voice ------------------------------------------------------------------
 
+  /**
+   * Go where another player is, for a page that follows a lecture: a step next to this one is
+   * animated as if it had been taken here, and anything further is jumped to.
+   */
+  follow(to: { input?: string; step: number; lang?: Lang }): void {
+    if (to.lang && to.lang !== this.language && this.sources.has(to.lang)) this.setLang(to.lang);
+    if (to.input && to.input !== this.input && this.input !== CUSTOM) {
+      if (Array.from(this.el.input.options).some((option) => option.value === to.input)) void this.load(to.input, to.step);
+      return;
+    }
+    this.pause();
+    this.goTo(to.step);
+  }
+
   /** Whether each step is played as a note. Also for a page that drives several players. */
   setSound(on: boolean, pressed = true): void {
     if (on === !!this.speaker) return;
@@ -1209,12 +1223,15 @@ export class AlgoPlayer extends HTMLElement {
     );
     this.el.quiz.hidden = false;
     (this.el.quizChoices.firstElementChild as HTMLElement | null)?.focus({ preventScroll: true });
+    // For a page that puts the question to a class as well (a live lecture).
+    this.dispatchEvent(new CustomEvent('ap-question', { detail: { step: asked.step, choices: asked.choices }, bubbles: true }));
   }
 
   private answer(choice: number): void {
     const asked = this.asking;
     if (!asked || this.el.quiz.classList.contains('ap-answered')) return;
     const right = choice === asked.answer;
+    this.dispatchEvent(new CustomEvent('ap-answer', { detail: { step: asked.step, answer: asked.answer }, bubbles: true }));
     this.score.asked++;
     if (right) this.score.right++;
     const buttons = Array.from(this.el.quizChoices.children) as HTMLElement[];
