@@ -29,7 +29,9 @@ export async function startService() {
   rmSync(state, { recursive: true, force: true });
   const child = spawn(
     resolve(live, 'node_modules', '.bin', 'wrangler'),
-    ['dev', '--port', '8787', '--persist-to', state, '--var', 'ALLOWED_ORIGINS:*', '--var', 'DEV_SIGNIN:1', '--var', 'ACCOUNT_PEPPER:checks'],
+    // Without the second flag wrangler tells the service it was reached at the address in wrangler.toml,
+    // and the service then takes itself for the real one, where nobody signs in with a made-up name.
+    ['dev', '--port', '8787', '--infer-origin-from-routes=false', '--persist-to', state, '--var', 'ALLOWED_ORIGINS:*', '--var', 'DEV_SIGNIN:1', '--var', 'ACCOUNT_PEPPER:checks'],
     { cwd: live, stdio: 'ignore', detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } },
   );
   const stop = () => {
