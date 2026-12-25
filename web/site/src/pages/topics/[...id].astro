@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import Growth from '../../components/Growth.astro';
+import Place from '../../components/Place.astro';
 import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
 import { anchor, base, concepts, invariants, languages, modules, practice, topics, LANG_NAMES, type Topic } from '../../lib/catalog';
@@ -65,6 +66,8 @@ const jsonLd = {
     <a class="teach-print" href={`${base()}handout/#topic=${topic.id}`}>Print a handout</a>
     <span role="status"></span>
   </div>
+
+  <Place topic={topic} />
 
   <p class="keys">
     <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> ten steps ·{' '}

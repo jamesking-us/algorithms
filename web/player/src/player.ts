@@ -1257,6 +1257,8 @@ export class AlgoPlayer extends HTMLElement {
     if (!right) buttons[choice].classList.add('ap-wrong');
     this.el.quiz.classList.add('ap-answered');
     this.el.quizScore.textContent = `${right ? 'Right' : 'Not this time'} · ${this.score.right} of ${this.score.asked}`;
+    // The page may keep the score, to ask about the topic again another day.
+    this.dispatchEvent(new CustomEvent('ap-quiz', { detail: { ...this.score }, bubbles: true }));
     // Leave the answer on screen for a moment, then show the step itself.
     window.setTimeout(() => {
       this.el.quiz.classList.remove('ap-answered');

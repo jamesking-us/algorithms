@@ -1,0 +1,86 @@
+---
+// What to come back to: the topics the reader has answered questions on, each on the day it is due.
+import Base from '../../layouts/Base.astro';
+import { base, topics } from '../../lib/catalog';
+import '../../styles/progress.css';
+
+const titles = Object.fromEntries(topics().map((topic) => [topic.id, topic.title]));
+---
+
+<Base title="Reviews · Visual Algorithms" description="Topics that come back a day, three days, a week and longer after you predicted their steps.">
+  <section class="compare-head">
+    <h1>Reviews</h1>
+    <p>
+      Recalling something after a gap helps you to keep it. When you answer at least five
+      questions of <strong>Predict the next step</strong> on a topic (press <kbd>Q</kbd> on its page), the topic comes back here
+      the next day. After that, a session with at least 80% right moves it on: 3 days, then 7, 16 and 35. Under 60% takes it back to one day.
+    </p>
+  </section>
+
+  <div class="reviews" data-base={base()}>
+    <p>
+      This site sends no notifications, because it has no server and asks your browser for no permissions: the reviews are here when you come back.
+      They are kept in this browser only, and nothing is sent anywhere. You can move or clear them <a href={`${base()}map/`}>on the map</a>.
+    </p>
+    <h2>Due today</h2>
+    <p class="due-none">Nothing is due.</p>
+    <ul class="review-list due-list"></ul>
+    <h2>Coming back</h2>
+    <p class="later-none">Nothing yet. Open a topic, press <kbd>Q</kbd>, play it and answer five questions.</p>
+    <ul class="review-list later-list"></ul>
+  </div>
+
+  <script type="application/json" id="titles" set:html={JSON.stringify(titles).replace(/</g, '\\u003c')} />
+  <script>
+    import { BOXES, dayName, load, onElsewhere, reviews, whenDue } from '../../lib/progress';
+
+    const titles = JSON.parse(document.getElementById('titles')!.textContent!) as Record<string, string>;
+    const root = document.querySelector<HTMLElement>('.reviews')!;
+    const base = root.dataset.base!;
+    const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
+
+    const show = () => {
+      const now = Date.now();
+      const rows = { due: [] as Node[], later: [] as Node[] };
+      // A topic can leave the catalog, or come from a file: only what has a page is listed.
+      for (const { id, box, due, last } of reviews(load()).filter((entry) => Object.hasOwn(titles, entry.id))) {
+        const ready = due <= now;
+        const item = document.createElement('li');
+        item.dataset.topic = id;
+        const about = document.createElement('div');
+        const title = document.createElement('strong');
+        const page = document.createElement('a');
+        page.href = `${base}topics/${id}/`;
+        page.textContent = titles[id];
+        title.append(page);
+        const line = document.createElement('p');
+        line.textContent = `Last time, on ${dayName(last.at, now)}: ${last.right} of ${last.asked} right. Interval: ${BOXES[box - 1]} ${BOXES[box - 1] === 1 ? 'day' : 'days'}.`;
+        about.append(title, line);
+        item.append(about);
+        if (ready) {
+          const start = document.createElement('a');
+          start.className = 'review-start';
+          start.href = `${base}topics/${id}/#quiz=1`;
+          start.textContent = 'Review now';
+          start.setAttribute('aria-label', `Review ${titles[id]} now`);
+          item.append(start);
+        } else {
+          const when = document.createElement('span');
+          when.className = 'review-when';
+          const words = whenDue(due, now);
+          when.textContent = words[0].toUpperCase() + words.slice(1);
+          item.append(when);
+        }
+        rows[ready ? 'due' : 'later'].push(item);
+      }
+      find('.due-list').replaceChildren(...rows.due);
+      find('.later-list').replaceChildren(...rows.later);
+      find('.due-none').hidden = rows.due.length > 0;
+      find('.later-none').hidden = rows.later.length > 0;
+    };
+    show();
+    onElsewhere(show);
+    // A page left open overnight.
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && show());
+  </script>
+</Base>

@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { base, topics } from '../lib/catalog';
 
-const PAGES = ['', 'courses/', 'concepts/', 'compare/', 'race/', 'lab/', 'lecture/', 'join/', 'handout/', 'about/'];
+const PAGES = ['', 'map/', 'courses/', 'concepts/', 'compare/', 'race/', 'lab/', 'lecture/', 'join/', 'handout/', 'review/', 'about/'];
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [...PAGES, ...topics().map((topic) => `topics/${topic.id}/`)];

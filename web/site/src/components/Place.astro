@@ -1,0 +1,165 @@
+---
+// Where a topic stands among the others: what comes before it, what it opens up, whether the reader has
+// watched it, and what a session of "predict the next step" has led to. For a topic's page, with its player.
+import { base, topicGraph, topics, type Topic } from '../lib/catalog';
+import { linked, reach } from '../lib/map';
+import '../styles/progress.css';
+
+interface Props {
+  topic: Topic;
+}
+
+const { topic } = Astro.props;
+const links = topicGraph();
+const title = new Map(topics().map(({ id, title }) => [id, title]));
+const before = links.before[topic.id] ?? [];
+// The ones that lead furthest come first; the rest are on the map.
+const after = (links.after[topic.id] ?? [])
+  .map((id) => ({ id, leads: reach(links.after, id).size }))
+  .sort((a, b) => b.leads - a.leads)
+  .map(({ id }) => id);
+const SHOWN = 3;
+const more = after.length - SHOWN;
+const map = `${base()}map/#topic=${topic.id}`;
+---
+
+<section class="place" data-topic={topic.id} data-base={base()} aria-label="Where this topic stands">
+  {
+    linked(links, topic.id) ? (
+      <Fragment>
+        <p class="shows">
+          Before this:
+          {before.length > 0 ? before.map((id) => <a href={`${base()}topics/${id}/`}>{title.get(id)}</a>) : <span>nothing, it is a place to start</span>}
+        </p>
+        {after.length > 0 && (
+          <p class="shows">
+            Opens up:
+            {after.slice(0, SHOWN).map((id) => <a href={`${base()}topics/${id}/`}>{title.get(id)}</a>)}
+            {more > 0 && <a class="place-more" href={map}>+{more} more</a>}
+          </p>
+        )}
+      </Fragment>
+    ) : <p class="shows">This topic stands on its own: it needs no other topic first.</p>
+  }
+  <p class="place-line">
+    <a href={map}>See it on the map</a>
+    <span class="place-watched"><span class="place-said">Not watched yet.</span> <button type="button" class="place-mark">Mark as watched</button></span>
+  </p>
+  <p class="place-quiz" role="status"></p>
+</section>
+
+<script is:inline>
+  // A review opens the page with #quiz=1. Before the player reads the address, put a random input in it.
+  (() => {
+    const player = document.querySelector('algo-player');
+    if (!player || new URLSearchParams(location.hash.slice(1)).get('quiz') !== '1') return;
+    const inputs = JSON.parse(player.getAttribute('inputs') || '[]');
+    const input = inputs[Math.floor(Math.random() * inputs.length)];
+    document.querySelector('.place').dataset.review = '';
+    history.replaceState(null, '', input ? `#input=${encodeURIComponent(input.id)}&step=0` : location.pathname);
+  })();
+</script>
+
+<script>
+  import type { AlgoPlayer } from '../../../player/src/player';
+  import { ENOUGH, Sitting, Watching, change, dayName, load, mark, onElsewhere, record, review, unmark, watchedAt, whenDue } from '../lib/progress';
+
+  const place = document.querySelector<HTMLElement>('.place');
+  const player = document.querySelector<AlgoPlayer>('algo-player');
+  if (place && player) {
+    const id = place.dataset.topic!;
+    const said = place.querySelector<HTMLElement>('.place-said')!;
+    const button = place.querySelector<HTMLButtonElement>('.place-mark')!;
+    const quiz = place.querySelector<HTMLElement>('.place-quiz')!;
+    const refused = 'This browser would not keep it.';
+
+    // -- watched
+    const show = () => {
+      const at = watchedAt(load(), id);
+      place.classList.toggle('watched', at !== null);
+      said.textContent = at === null ? 'Not watched yet.' : `Watched on ${dayName(at, Date.now())}. Kept in this browser only.`;
+      button.textContent = at === null ? 'Mark as watched' : 'Undo';
+      button.setAttribute('aria-label', at === null ? 'Mark this topic as watched' : 'Undo: mark this topic as not watched');
+    };
+    show();
+    onElsewhere(show);
+    button.addEventListener('click', () => {
+      const kept = change((progress) => (watchedAt(progress, id) === null ? mark(progress, id, Date.now()) : unmark(progress, id, Date.now())));
+      show();
+      if (!kept) said.textContent = refused;
+    });
+    const watching = new Watching();
+    // The last step stays on screen for a while with the player saying so more than once: it counts once,
+    // so that a reader who takes the mark back at the end of a run does not see it return.
+    let counted = false;
+    player.addEventListener('ap-progress', (event) => {
+      const now = (event as CustomEvent<AlgoPlayer['progress']>).detail;
+      const done = watching.see(now);
+      if (done && !counted) {
+        const kept = change((progress) => mark(progress, id, Date.now()));
+        show();
+        if (!kept) said.textContent = refused;
+      }
+      counted = done;
+      follow(now);
+    });
+
+    // -- predicting the next step
+    const sitting = new Sitting();
+    let session = { at: 0, right: 0, asked: 0 };
+    player.addEventListener('ap-quiz', (event) => {
+      session = sitting.answer((event as CustomEvent<{ right: number; asked: number }>).detail, Date.now());
+      if (session.asked < ENOUGH) {
+        const left = ENOUGH - session.asked;
+        quiz.textContent = `${session.asked} answered. ${left} more, on this input or another, and the session counts towards your reviews.`;
+        return;
+      }
+      const kept = change((progress) => record(progress, id, session));
+      const next = kept && review(kept.quizzes[id] ?? []);
+      if (!next) {
+        quiz.textContent = `${session.right} of ${session.asked} right. ${refused}`;
+        return;
+      }
+      const all = document.createElement('a');
+      all.href = `${place.dataset.base}review/`;
+      all.textContent = 'All your reviews';
+      quiz.replaceChildren(`Recorded: ${session.right} of ${session.asked} right. This topic comes back ${whenDue(next.due, Date.now())}. Kept in this browser only. `, all);
+    });
+
+    // The player asks its next question some steps after the last one. On another run, or the same one from
+    // the start, that place may be far ahead: turning the questions off and on again starts from here.
+    const asking = () => player.querySelector('.ap-quiz-toggle')?.getAttribute('aria-pressed') === 'true';
+    let last = { input: '', step: 0 };
+    const follow = ({ input, step }: AlgoPlayer['progress']) => {
+      const restarted = input !== last.input || (step === 0 && last.step > 0);
+      last = { input, step };
+      if (restarted && asking()) {
+        player.command('quiz');
+        player.command('quiz');
+      }
+    };
+
+    // -- a review: the questions on, from an early step chosen at random
+    if (place.dataset.review !== undefined) {
+      const begin = () => {
+        const { length, input } = player.progress;
+        if (length === 0) return;
+        player.removeEventListener('ap-progress', begin);
+        // Far enough from the end for five questions, where the run is long enough to choose.
+        const step = Math.floor(Math.random() * Math.max(1, Math.min(length / 3, length - 60)));
+        // The player follows its address. It is handed over once the step on screen is settled.
+        setTimeout(() => {
+          const settled = () => {
+            if (!asking()) player.command('quiz');
+            quiz.textContent = 'A review: press play or step forward, and the first question comes in a few steps.';
+          };
+          if (step === 0) return settled();
+          window.addEventListener('hashchange', () => setTimeout(settled), { once: true });
+          location.replace(`#input=${encodeURIComponent(input)}&step=${step}`);
+        });
+      };
+      player.addEventListener('ap-progress', begin);
+      begin();
+    }
+  }
+</script>

@@ -1,6 +1,7 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
 // editing the Python or the TypeScript and running it, a lecture made from a course, a handout, a video of a run,
-// two runs side by side, a race, how a topic's work grows, and the player on a phone.
+// two runs side by side, a race, how a topic's work grows, the map and the reviews, sound, a live lecture,
+// and the player on a phone.
 // Each check prints a line; the script exits with 1 if any fails.
 //
 //   npm run build && node scripts/smoke.mjs            every check
@@ -772,6 +773,208 @@ await check('film: recorded as it plays where no video can be encoded', async (p
   expect(['webm', 'mp4'].includes(kind) && BEGINS[kind](file.head), `the file is ${file.name}`);
   expect(file.size > 20000, `the file is only ${file.size} bytes`);
 });
+
+// -- what the reader has watched, the map and the reviews -------------------------------------------------
+
+const PROGRESS = 'algoviz.progress';
+const progressKept = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{"watched":{},"quizzes":{}}'), PROGRESS);
+const stepToEnd = (page) => page.evaluate(() => {
+  const player = document.querySelector('algo-player');
+  player.command('start');
+  while (player.progress.step < player.progress.length) player.command('forward');
+});
+
+await check('progress: a run stepped to the end is ticked, a jump to the end is not', async (page) => {
+  const line = () => page.textContent('.place-said');
+  await page.goto(`${origin}/topics/sorting/bubble-sort/`);
+  await loaded(page);
+  await page.click('.ap-stepno');
+  await page.keyboard.press('End');
+  await page.waitForFunction(() => document.querySelector('algo-player').progress.step === document.querySelector('algo-player').progress.length);
+  await page.$eval('.ap-scrub', (scrub) => {
+    for (const value of ['0', scrub.max]) {
+      scrub.value = value;
+      scrub.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+  expect((await line()) === 'Not watched yet.', `after a jump to the end: ${await line()}`);
+  expect(Object.keys((await progressKept(page)).watched).length === 0, 'a jump to the end was kept');
+
+  // Played, at the greatest speed, to the last step.
+  await page.evaluate(() => {
+    const player = document.querySelector('algo-player');
+    player.command('start');
+    player.setSpeed(Math.max(...Array.from(document.querySelectorAll('.ap-speed option'), (option) => Number(option.value))));
+    player.command('resume');
+  });
+  await page.waitForFunction(() => /^Watched on/.test(document.querySelector('.place-said').textContent), null, { timeout: 120000 });
+  expect((await line()).includes('Kept in this browser only'), 'the line does not say where it is kept');
+
+  // The ticks lie over the lists: nothing may stand elsewhere than on a page without them.
+  for (const [path, list] of [['', '.modules'], ['courses/', '.units']]) {
+    const places = () => page.$$eval(`${list} li`, (items) => items.map((item) => { const b = item.getBoundingClientRect(); return [b.x, b.y + scrollY, b.width, b.height].map(Math.round).join(); }).join(' '));
+    await page.goto(`${origin}/${path}`);
+    await page.waitForSelector(`${list} li.watched a[href$="/topics/sorting/bubble-sort/"]`, { state: 'attached' });
+    expect((await page.locator(`${list} li.watched:not(:has(a[href$="/topics/sorting/bubble-sort/"]))`).count()) === 0, `on /${path} another topic is ticked`);
+    const ticked = await places();
+    await page.$$eval(`${list} li.watched`, (items) => items.forEach((item) => { item.classList.remove('watched'); item.querySelector('.tick-said').remove(); }));
+    expect((await places()) === ticked, `on /${path} the ticks move the list`);
+  }
+  expect(await page.evaluate(() => document.querySelector('.due') === null), 'the courses page has a line for reviews');
+  await page.goto(`${origin}/`);
+  expect(!(await page.isVisible('.due')), 'the home page speaks of reviews when none are due');
+
+  await page.goto(`${origin}/topics/sorting/bubble-sort/`);
+  await page.waitForFunction(() => /^Watched/.test(document.querySelector('.place-said').textContent));
+  await page.click('.place-mark');
+  expect((await line()) === 'Not watched yet.', 'undo did not take the mark back');
+  await page.click('.place-mark');
+  expect((await line()).startsWith('Watched on'), 'the topic could not be marked by hand');
+});
+
+await check('map: a search finds Dijkstra, and what comes before it', async (page) => {
+  await page.goto(`${origin}/map/`);
+  await page.waitForSelector('.map-side .map-next li');
+  await page.fill('#map-find', 'dijkstra');
+  await page.waitForSelector('#map-found li');
+  expect((await page.textContent('#map-found li:first-child span')) === "Dijkstra's algorithm", 'the search does not put Dijkstra first');
+  await page.click('#map-found li:first-child');
+  expect((await page.textContent('.map-side h2')) === "Dijkstra's algorithm", 'the panel is not about Dijkstra');
+  const chain = await page.$$eval('.map-chain a', (links) => links.map((link) => link.dataset.topic));
+  expect(chain.includes('trees/binary-heap'), `before this: ${chain}`);
+  expect(new URL(page.url()).hash === '#topic=graphs/dijkstra', `the address is ${page.url()}`);
+
+  // The list has the same links: the ones needed directly are the first of the chain.
+  const [direct, after] = [
+    await page.$$eval('.map-chain li:has(small) a', (links) => links.map((link) => link.dataset.topic).sort().join()),
+    await page.$$eval('.map-opens a', (links) => links.map((link) => link.dataset.topic).sort().join()),
+  ];
+  await page.click('[data-view=list]');
+  const inList = (kind) => page.$$eval(`.map-list li[data-topic="graphs/dijkstra"] .map-${kind} a`, (links) => links.map((link) => /topics\/(.+)\/$/.exec(link.href)[1]).sort().join());
+  expect(direct !== '' && (await inList('before')) === direct, `the list has ${await inList('before')} before it, the panel ${direct}`);
+  expect(after !== '' && (await inList('after')) === after, `the list has ${await inList('after')} after it, the panel ${after}`);
+  expect(!(await page.isVisible('#map')) && (await page.isVisible('.map-list')), 'the list is not in the place of the map');
+  await page.click('[data-view=map]');
+
+  // The address opens the same thing, and an address changed by hand is followed.
+  await page.goto('about:blank');
+  await page.goto(`${origin}/map/#topic=graphs/dijkstra`);
+  await page.waitForFunction(() => document.querySelector('.map-side h2')?.textContent === "Dijkstra's algorithm");
+  await page.evaluate(() => { location.hash = '#course=data-structures'; });
+  await page.waitForFunction(() => document.querySelector('.map-side h2')?.textContent === 'Data structures');
+  expect((await page.locator('.map-ordered li').count()) > 20, 'the course does not list its topics');
+});
+
+await check('map: the pointer and the keyboard choose topics', async (page) => {
+  await page.goto(`${origin}/map/`);
+  await page.waitForSelector('.map-side .map-next li');
+  const canvas = await box(page, '#map');
+  // Sweep the pointer down a column until a dot says its name, and click there.
+  let name = null;
+  for (let y = canvas.top + 60; y < canvas.bottom - 60 && !name; y += 6) {
+    await page.mouse.move(canvas.left + canvas.width * 0.45, y);
+    if (await page.isVisible('.map-tip')) {
+      name = await page.textContent('.map-tip');
+      await page.mouse.down();
+      await page.mouse.up();
+    }
+  }
+  expect(name !== null, 'no dot said its name');
+  expect((await page.textContent('.map-side h2')) === name, `clicked on ${name}, the panel says ${await page.textContent('.map-side h2')}`);
+  await page.keyboard.press('Escape');
+  await page.fill('#map-find', 'binary heap');
+  await page.keyboard.press('Enter');
+  expect((await page.textContent('.map-side h2')) === 'Binary heap', 'Enter did not take the first topic found');
+  await page.keyboard.press('ArrowLeft');
+  const before = new URL(page.url()).hash;
+  expect(before !== '#topic=trees/binary-heap' && before.startsWith('#topic='), `ArrowLeft led to ${before}`);
+  await page.keyboard.press('ArrowRight');
+  expect(new URL(page.url()).hash === '#topic=trees/binary-heap', 'ArrowRight did not lead back');
+  await page.keyboard.press('Enter');
+  expect(await page.evaluate(() => document.activeElement?.closest('.map-side') !== null), 'Enter did not go to the panel');
+});
+
+await check('review: five answers are kept, come back tomorrow, and are due when older', async (page) => {
+  await page.goto(`${origin}/topics/sorting/quicksort/`);
+  await loaded(page);
+  await page.click('.ap-quiz-toggle');
+  for (let answered = 0; answered < 5; answered++) {
+    for (let k = 0; k < 60 && !(await page.isVisible('.ap-quiz-card')); k++) await page.evaluate(() => document.querySelector('algo-player').command('forward'));
+    if (answered === 4) expect(Object.keys((await progressKept(page)).quizzes).length === 0, 'four answers were kept');
+    await page.click('.ap-quiz-choices button:first-child');
+    await page.waitForSelector('.ap-quiz-card', { state: 'hidden' });
+  }
+  const said = await page.textContent('.place-quiz');
+  expect(/^Recorded: \d of 5 right\. This topic comes back tomorrow\./.test(said), `the page said: ${said}`);
+  const sessions = (await progressKept(page)).quizzes['sorting/quicksort'];
+  expect(sessions.length === 1 && sessions[0].asked === 5, `kept: ${JSON.stringify(sessions)}`);
+  await page.goto(`${origin}/review/`);
+  expect((await page.textContent('.later-list li[data-topic="sorting/quicksort"] .review-when')) === 'Tomorrow', 'it is not listed for tomorrow');
+  expect((await page.locator('.due-list li').count()) === 0, 'it is due already');
+
+  await page.evaluate((key) => {
+    const kept = JSON.parse(localStorage.getItem(key));
+    kept.quizzes['sorting/quicksort'][0].at -= 3 * 86400000;
+    localStorage.setItem(key, JSON.stringify(kept));
+  }, PROGRESS);
+  await page.goto(`${origin}/`);
+  await page.waitForSelector('.due:not([hidden])');
+  expect((await page.textContent('.due')).trim() === '1 topic is due for review', `the home page says: ${await page.textContent('.due')}`);
+  await page.click('.due a');
+  await page.click('.due-list li[data-topic="sorting/quicksort"] .review-start');
+  await loaded(page);
+  await page.waitForSelector('.ap-quiz-toggle[aria-pressed=true]');
+  const { step, length } = await page.evaluate(() => document.querySelector('algo-player').progress);
+  expect(step < length / 2, `the review starts at step ${step} of ${length}`);
+  for (let k = 0; k < 60 && !(await page.isVisible('.ap-quiz-card')); k++) await page.evaluate(() => document.querySelector('algo-player').command('forward'));
+  expect(await page.isVisible('.ap-quiz-card'), 'the review asks nothing');
+});
+
+await check('progress: goes to a file and back', async (page) => {
+  await page.goto(`${origin}/topics/trees/binary-heap/`);
+  await loaded(page);
+  await stepToEnd(page);
+  await page.waitForFunction(() => /^Watched on/.test(document.querySelector('.place-said').textContent));
+  await page.goto(`${origin}/map/#topic=graphs/dijkstra`);
+  expect((await page.locator('.map-chain li.watched').count()) === 1, 'the heap is not ticked in the chain');
+  expect((await page.textContent('#map-total')).startsWith('1 of '), await page.textContent('#map-total'));
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#map-export')]);
+  const file = await download.path();
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.click('#map-clear');
+  await page.waitForFunction(() => document.querySelector('#map-total').textContent.startsWith('0 of'));
+  await page.setInputFiles('#map-file', file);
+  await page.waitForFunction(() => document.querySelector('#map-total').textContent.startsWith('1 of'));
+});
+
+await check('phone: the map, the reviews and a topic page fit 320 pixels', async (page) => {
+  // A blank page, opened between two addresses so that the second loads afresh, has no storage.
+  await page.addInitScript((key) => location.protocol !== 'about:' && localStorage.setItem(key, JSON.stringify({
+    watched: { 'trees/binary-heap': { at: 1.7e12 } },
+    quizzes: { 'graphs/dijkstra': [{ at: 1.7e12, right: 4, asked: 5 }], 'dynamic-programming/fibonacci': [{ at: Date.now(), right: 4, asked: 5 }] },
+  })), PROGRESS);
+  for (const path of ['map/', 'map/#topic=graphs/dijkstra', 'map/#course=algorithms', 'map/#view=list', 'review/', 'topics/graphs/dijkstra/', 'topics/searching/binary-search/']) {
+    await page.goto('about:blank');
+    await page.goto(`${origin}/${path}`);
+    if (path.startsWith('topics')) await loaded(page);
+    await page.waitForTimeout(300);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over <= 0, `/${path} is ${over} pixels wider than the phone`);
+    const small = await page.$$eval('input:not([type=range], [type=checkbox], [type=file]), select', (fields) => fields.filter((field) => parseFloat(getComputedStyle(field).fontSize) < 16).length);
+    expect(small === 0, `/${path} has ${small} fields that zoom the page`);
+  }
+  // A tap on the map brings the panel into sight.
+  await page.goto('about:blank');
+  await page.goto(`${origin}/map/`);
+  await page.waitForSelector('.map-side .map-next li');
+  await page.evaluate(() => document.querySelector('.map-tools').scrollIntoView({ block: 'start', behavior: 'instant' }));
+  const map = await box(page, '#map');
+  await page.touchscreen.tap(map.left + map.width * 0.45, map.top + map.height * 0.5);
+  await page.waitForSelector('.map-side .map-open');
+  await page.waitForTimeout(700);
+  const title = await box(page, '.map-side h2');
+  expect(title.bottom < 660, `the title of the topic is at ${title.top}`);
+}, { ...PHONE, viewport: { width: 320, height: 660 } });
 
 await browser.close();
 server.close();
