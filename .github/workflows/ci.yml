@@ -23,17 +23,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Testing the eight languages takes half the build, and a change to the site alone does not need it. The
+      # animations are exported and kept only after all of those tests have passed, under a fingerprint of
+      # everything the tests and the export read. When that same fingerprint comes up again, the steps marked
+      # `if: steps.animations...` are left out and the kept animations are used. Any change to an algorithm, its
+      # tools or this file runs them all, and so does starting the workflow by hand.
+      - name: Fingerprint of the algorithms
+        id: fingerprint
+        run: |
+          parts=$(git rev-parse HEAD:impl HEAD:catalog HEAD:spec HEAD:tools HEAD:.github/workflows/ci.yml)
+          echo "key=animations-$(echo "$parts" | sha256sum | cut -c1-40)" >> "$GITHUB_OUTPUT"
+      - name: Restore the animations, if these algorithms have passed before
+        id: animations
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/cache/restore@v4
+        with:
+          path: web/site/public/traces
+          key: ${{ steps.fingerprint.outputs.key }}
+
       - uses: actions/setup-python@v5
+        if: steps.animations.outputs.cache-hit != 'true'
         with:
           python-version: '3.13'
       - uses: actions/setup-java@v4
+        if: steps.animations.outputs.cache-hit != 'true'
         with:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.animations.outputs.cache-hit != 'true'
         with:
           gradle-version: '8.14.3'
       - uses: actions/setup-dotnet@v4
+        if: steps.animations.outputs.cache-hit != 'true'
         with:
           dotnet-version: '10.0.x'
       - uses: actions/setup-node@v4
@@ -42,46 +64,58 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - name: Install build tools
+        if: steps.animations.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ninja-build
           python -m pip install --quiet pytest hypothesis numpy
 
       - name: Python tests
+        if: steps.animations.outputs.cache-hit != 'true'
         run: python -m pytest impl/python -q
       - name: C++ tests
+        if: steps.animations.outputs.cache-hit != 'true'
         run: |
           cmake -S impl/cpp -B build/cpp -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/cpp
           ctest --test-dir build/cpp --output-on-failure
       - name: C# tests
+        if: steps.animations.outputs.cache-hit != 'true'
         run: dotnet test impl/csharp/Algoviz.Tests --nologo
       - name: Java tests
+        if: steps.animations.outputs.cache-hit != 'true'
         run: gradle -p impl/java test
       - uses: dtolnay/rust-toolchain@stable
+        if: steps.animations.outputs.cache-hit != 'true'
       - uses: Swatinem/rust-cache@v2
+        if: steps.animations.outputs.cache-hit != 'true'
         with:
           workspaces: impl/rust -> ../../build/rust
       - name: Rust tests
+        if: steps.animations.outputs.cache-hit != 'true'
         # About two minutes normally; a runner once stalled here for over an hour.
         timeout-minutes: 20
         run: cargo test --release --target-dir ../../build/rust
         working-directory: impl/rust
       - name: C tests
+        if: steps.animations.outputs.cache-hit != 'true'
         run: |
           cmake -S impl/c -B build/c -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/c
           ctest --test-dir build/c --output-on-failure
       - name: TypeScript tests
+        if: steps.animations.outputs.cache-hit != 'true'
         run: |
           npm ci
           npm test
         working-directory: impl/typescript
       - uses: actions/setup-go@v5
+        if: steps.animations.outputs.cache-hit != 'true'
         with:
           go-version: '1.24'
           cache-dependency-path: impl/go/go.mod
       - name: Go tests
+        if: steps.animations.outputs.cache-hit != 'true'
         run: |
           go -C impl/go generate ./cmd/algoviz-runner
           test -z "$(gofmt -l impl/go)" || { gofmt -l impl/go; exit 1; }
@@ -89,11 +123,23 @@ jobs:
           go -C impl/go test ./...
 
       - name: Conformance (all languages match the golden traces)
+        if: steps.animations.outputs.cache-hit != 'true'
         run: python tools/algoviz.py check
       - name: Fuzz (all languages agree on generated inputs)
+        if: steps.animations.outputs.cache-hit != 'true'
         run: python tools/algoviz.py fuzz
       - name: Coverage matrix
+        if: steps.animations.outputs.cache-hit != 'true'
         run: python tools/algoviz.py coverage >> "$GITHUB_STEP_SUMMARY"
+      - name: Export the animations
+        if: steps.animations.outputs.cache-hit != 'true'
+        run: python tools/algoviz.py export web/site/public/traces
+      - name: Keep the animations
+        if: steps.animations.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: web/site/public/traces
+          key: ${{ steps.fingerprint.outputs.key }}
 
       - name: Web install
         run: npm ci
@@ -103,10 +149,8 @@ jobs:
           npm run typecheck
           npm test
         working-directory: web
-      - name: Export traces and build the site
-        run: |
-          python tools/algoviz.py export web/site/public/traces
-          npm --prefix web run build
+      - name: Build the site
+        run: npm --prefix web run build
 
       # What only a browser can show. The first tries what a reader does on the built site: edit the
       # Python and run it, present a lecture, make a handout, save a video. The second looks at a
