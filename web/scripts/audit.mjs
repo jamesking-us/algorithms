@@ -22,6 +22,8 @@ import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+import { sampled } from './checks.mjs';
+
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** The built site; AUDIT_DIST names another copy of it, so that a long audit is not disturbed by a new build. */
 const dist = process.env.AUDIT_DIST ?? join(web, 'dist');
@@ -280,12 +282,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       }
     }
   }
-  const topics = walk(catalog)
-    .filter((path) => path.endsWith('topic.json'))
-    .map((path) => JSON.parse(readFileSync(path, 'utf-8')))
-    .filter((topic) => topic.id.includes(filter) && (!chosen || chosen.includes(topic.id)))
-    .sort((a, b) => a.id.localeCompare(b.id))
-    .filter((_, k) => k % sample === 0);
+  const found = new Map(
+    walk(catalog)
+      .filter((path) => path.endsWith('topic.json'))
+      .map((path) => JSON.parse(readFileSync(path, 'utf-8')))
+      .filter((topic) => topic.id.includes(filter) && (!chosen || chosen.includes(topic.id)))
+      .map((topic) => [topic.id, topic]),
+  );
+  // Which topics a sample holds is also worked out by checks.mjs, from the names of the files alone.
+  const topics = sampled(found.keys(), sample).map((id) => found.get(id));
   const queue = topics.flatMap((topic) => screens.map((screen) => ({ topic, screen }))).filter((job) => !done.has(`${job.topic.id} ${job.screen}`));
   const total = queue.length;
   const server = await serve();

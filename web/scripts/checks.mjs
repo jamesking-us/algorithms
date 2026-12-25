@@ -8,7 +8,9 @@
 // is what the files hold, not which commit came before: a build that failed wrote nothing down, and its
 // checks are run again.
 //
-// A file no rule names counts for every group, so a new file is never overlooked.
+// A file no rule names counts for every group, so a new file is never overlooked. Two files are read more
+// closely: of smoke.mjs, a group depends on its own checks and on what all of them share, and of the
+// lessons, the audit depends on those of the topics it looks at.
 //
 //   node scripts/checks.mjs plan [passed.json]     say what would run, and why
 //   node scripts/checks.mjs run [passed.json]      run it, and write down what passed
@@ -29,6 +31,14 @@ export const GROUPS = [
 /** Raise this to have every group run once more, whatever has been written down. */
 const VERSION = 1;
 
+/** A build looks at every 25th topic on three screens; `npm run audit` looks at all of them. */
+export const SAMPLE = 25;
+
+/** Every nth of these topics, in the order of their ids: the ones a build looks at. */
+export function sampled(ids, n = SAMPLE) {
+  return [...ids].sort((a, b) => a.localeCompare(b)).filter((_, k) => k % n === 0);
+}
+
 const ALL = GROUPS;
 const NONE = [];
 const but = (...left) => GROUPS.filter((group) => !left.includes(group));
@@ -48,7 +58,7 @@ export const RULES = [
   [/^web\/(site|player)\/test\//, NONE],
   [/^web\/scripts\/(cards|offline-manifest)\.mjs$/, NONE],
   [/^web\/scripts\/audit-report\.mjs$/, ['audit']],
-  // The checks themselves. The audit serves the built site to both, and has no part in what smoke.mjs tries.
+  // The checks themselves, when their text is not at hand to be read group by group (see `shares`).
   [/^web\/scripts\/smoke\.mjs$/, but('audit')],
   [/^web\/scripts\/copy-pyodide\.mjs$/, RUNS_CODE],
 
@@ -84,6 +94,7 @@ export const RULES = [
   [/^web\/site\/src\/(styles|layouts)\//, but('film', 'sound', 'voice')],
 
   // The catalog: words on a topic page touch the checks that measure pages; the data of one feature, its checks.
+  // (The audit depends on the lessons of the topics it looks at: see `fingerprints`.)
   [/^catalog\/[^/]+\/[^/]+\/lesson\.md$/, ['phone', 'handout', 'audit']],
   [/^catalog\/practice\//, ['phone', 'audit']],
   [/^catalog\/concepts\.json$/, ['phone', 'audit']],
@@ -103,14 +114,58 @@ export function touches(path) {
   return ALL;
 }
 
-/** A fingerprint for each group, from the files of the commit: lines of `git ls-tree -r`, "mode type hash\tpath". */
-export function fingerprints(tree) {
+const SMOKE = 'web/scripts/smoke.mjs';
+const NAMED = /(?:check|wanted)\(\s*[`'"]([a-z]+): /g;
+
+/**
+ * The text of smoke.mjs, shared out: for each of its groups, the statements that hold a check of that group,
+ * and under `shared` every other statement (what is imported, the helpers, what is set up and taken down).
+ * A statement starts at a line that begins in the first column with something other than a closing bracket;
+ * a comment above it belongs to it. A check can use nothing of another check, so a group depends on its
+ * own statements and on the shared ones.
+ */
+export function shares(text) {
+  const statements = [];
+  let comment = false;
+  for (const line of text.split('\n')) {
+    const starts = line !== '' && !/^[\s})\]]/.test(line);
+    if (starts && !comment) statements.push([]);
+    if (statements.length === 0) statements.push([]);
+    statements.at(-1).push(line);
+    if (starts) comment = line.startsWith('//');
+  }
+  const out = { shared: '' };
+  for (const lines of statements) {
+    const statement = `${lines.join('\n')}\n`;
+    const groups = [...new Set([...statement.matchAll(NAMED)].map((match) => match[1]))];
+    if (groups.length === 0) out.shared += statement;
+    for (const group of groups) out[group] = (out[group] ?? '') + statement;
+  }
+  return out;
+}
+
+/**
+ * A fingerprint for each group, from the files of the commit: lines of `git ls-tree -r`, "mode type hash\tpath".
+ * With the text of smoke.mjs, that file is read group by group.
+ */
+export function fingerprints(tree, smoke = null) {
   const hashes = new Map(GROUPS.map((group) => [group, createHash('sha256').update(`checks ${VERSION}\n`)]));
-  for (const line of tree.split('\n')) {
-    const tab = line.indexOf('\t');
-    if (tab < 0) continue;
-    const path = line.slice(tab + 1);
-    for (const group of touches(path)) hashes.get(group).update(`${line}\n`);
+  const lines = tree.split('\n').filter((line) => line.includes('\t'));
+  const path = (line) => line.slice(line.indexOf('\t') + 1);
+  const looked = new Set(sampled(lines.flatMap((line) => /^catalog\/([^/]+\/[^/]+)\/topic\.json$/.exec(path(line))?.[1] ?? [])));
+  for (const line of lines) {
+    const file = path(line);
+    if (file === SMOKE && smoke !== null) continue;
+    const lesson = /^catalog\/([^/]+\/[^/]+)\/lesson\.md$/.exec(file);
+    for (const group of touches(file)) {
+      if (group === 'audit' && lesson && !looked.has(lesson[1])) continue;
+      hashes.get(group).update(`${line}\n`);
+    }
+  }
+  if (smoke !== null) {
+    const { shared, ...own } = shares(smoke);
+    for (const group of touches(SMOKE)) hashes.get(group).update(`smoke\n${shared}\n${own[group] ?? ''}`);
+    // A group smoke.mjs has and this file does not list is refused by smoke.mjs itself.
   }
   return Object.fromEntries([...hashes].map(([group, hash]) => [group, hash.digest('hex')]));
 }
@@ -149,7 +204,8 @@ function main([command, file]) {
     return 2;
   }
   const tree = execFileSync('git', ['ls-tree', '-r', 'HEAD', ...ROOTS], { cwd: resolve(web, '..'), encoding: 'utf8', maxBuffer: 1 << 28 });
-  const now = fingerprints(tree);
+  const git = (...args) => execFileSync('git', args, { cwd: resolve(web, '..'), encoding: 'utf8', maxBuffer: 1 << 28 });
+  const now = fingerprints(tree, git('show', `HEAD:${SMOKE}`));
   const passed = read(file);
   const todo = due(now, passed, process.env.CHECKS === 'all');
   const smoke = todo.filter((group) => group !== 'audit');
@@ -168,7 +224,7 @@ function main([command, file]) {
     } else failed += 1;
   }
   if (audit) {
-    if (node('scripts/audit.mjs', '--fresh', '--sample=25') && node('scripts/audit-report.mjs', '--check')) {
+    if (node('scripts/audit.mjs', '--fresh', `--sample=${SAMPLE}`) && node('scripts/audit-report.mjs', '--check')) {
       passed.audit = now.audit;
       write(file, passed);
     } else failed += 1;

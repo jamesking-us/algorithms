@@ -51,6 +51,7 @@ npm run dev                                                     # http://localho
 npm run typecheck && npm test
 npm run build && npm run cards                                  # the site in dist/, then its link preview images
 npm run smoke                                                   # the built site in a real browser: editing, lectures, handouts, video
+npm run checks plan                                             # which of those checks a build would run for the last commit
 npm run audit                                                   # every animation on three screens; report in web/.cache/audit/report.html
 ```
 

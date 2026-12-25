@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // @ts-ignore: a script of the build, written without types
-import { GROUPS, ROOTS, RULES, due, fingerprints, touches } from '../../scripts/checks.mjs';
+import { GROUPS, ROOTS, RULES, SAMPLE, due, fingerprints, sampled, shares, touches } from '../../scripts/checks.mjs';
 
 const smoke = readFileSync(resolve(__dirname, '../../scripts/smoke.mjs'), 'utf8');
 const line = (path: string, hash = 'a'.repeat(40)) => `100644 blob ${hash}\t${path}`;
@@ -47,7 +47,7 @@ describe('which browser checks a change touches', () => {
   });
 
   it('runs a group again only when a file it depends on has changed', () => {
-    const before = [line('web/player/src/player.ts'), line('web/player/src/film.ts'), line('catalog/sorting/quicksort/lesson.md'), line('README.md')];
+    const before = [line('web/player/src/player.ts'), line('web/player/src/film.ts'), line('catalog/sorting/quicksort/topic.json'), line('catalog/sorting/quicksort/lesson.md'), line('README.md')];
     const passed = fingerprints(before.join('\n'));
     expect(due(passed, {})).toEqual(GROUPS);
     expect(due(passed, passed)).toEqual([]);
@@ -63,5 +63,38 @@ describe('which browser checks a change touches', () => {
     expect(due(fingerprints(before.slice(1).join('\n')), passed)).toEqual(GROUPS);
     // A group that failed is not written down, and is run again.
     expect(due(passed, { ...passed, film: undefined })).toEqual(['film']);
+  });
+
+  it('reads smoke.mjs group by group', () => {
+    const own = shares(smoke);
+    // Every line is in the shared part or in some group's part, and every group has checks of its own.
+    for (const group of GROUPS.filter((name: string) => name !== 'audit')) expect(own[group], group).toContain(`${group}: `);
+    expect(own.shared).toContain('async function check(');
+    expect(own.shared).not.toMatch(/check\(\s*[`'"][a-z]+: /);
+    const lines = (text: string) => text.split('\n').filter((entry) => entry.trim() !== '');
+    const kept = new Set(Object.values(own as Record<string, string>).flatMap(lines));
+    expect(lines(smoke).filter((entry) => !kept.has(entry))).toEqual([]);
+
+    const tree = [line('web/scripts/smoke.mjs'), line('web/player/src/player.ts')].join('\n');
+    const passed = fingerprints(tree, smoke);
+    // A change inside one check touches its group; a change to a helper they share touches every group but the audit.
+    const film = smoke.replace("'film: recorded as it plays", "'film: recorded, as it plays");
+    expect(film).not.toBe(smoke);
+    expect(due(fingerprints(tree, film), passed)).toEqual(['film']);
+    const helper = smoke.replace('function expect(condition, message) {', 'function expect(condition, message) {\n  void 0;');
+    expect(helper).not.toBe(smoke);
+    expect(due(fingerprints(tree, helper), passed)).toEqual(GROUPS.filter((name: string) => name !== 'audit'));
+    // A new check of a group is a change to that group alone.
+    expect(due(fingerprints(tree, `${smoke}\nawait check('map: something new', async () => {});\n`), passed)).toEqual(['map']);
+  });
+
+  it('counts a lesson for the audit only when the audit looks at its topic', () => {
+    const ids = Array.from({ length: 60 }, (_, k) => `module/topic-${String(k).padStart(2, '0')}`);
+    expect(sampled(ids)).toEqual(['module/topic-00', 'module/topic-25', 'module/topic-50']);
+    expect(SAMPLE).toBe(25);
+    const tree = (changed = '') => ids.flatMap((id) => [line(`catalog/${id}/topic.json`), line(`catalog/${id}/lesson.md`, id === changed ? 'b'.repeat(40) : undefined)]).join('\n');
+    const passed = fingerprints(tree());
+    expect(due(fingerprints(tree('module/topic-25')), passed)).toEqual(['phone', 'handout', 'audit']);
+    expect(due(fingerprints(tree('module/topic-26')), passed)).toEqual(['phone', 'handout']);
   });
 });
