@@ -9,10 +9,8 @@ interface Span {
   bottom: number;
 }
 
-/** Pixels kept free above the bar: a phone's clock and camera can lie over the top of the page. */
-const ABOVE = 64;
-/** Pixels kept free under the line being typed: a phone floats its own buttons and the site's address there. */
-const BELOW = 112;
+/** Pixels kept free above the bar and under the line being typed. What a phone lays over the page, its clock and floating buttons, is already left out of what `visualViewport` calls seen. */
+const [ABOVE, BELOW] = [16, 16];
 
 /**
  * How far to scroll the page down for the bar and the line being typed to be seen, with `seen` the part of
@@ -28,14 +26,10 @@ export function pageShift(bar: Span, line: Span, seen: Span): number {
   return Math.min(Math.max(bar.top - top, line.bottom - bottom), Math.max(line.top - top, line.bottom - bottom));
 }
 
-/** Pixels that something as tall as a keyboard covers at least; a browser's own bars coming and going are less. */
-const KEYBOARD = 100;
-/** The part of a phone's page left above its keyboard, at least, for a browser that does not say. */
-const LEFT = 0.55;
-/** Milliseconds to wait for the browser to say how much the keyboard covers, before going by `LEFT`. */
-const PATIENCE = 600;
-/** How long to go on looking after the keyboard may have changed, and how often: it slides in, slower on some phones, and the browser may scroll too. */
+/** How long to go on looking after the keyboard may have changed, and how often: it slides in, and the browser may scroll too. */
 const [WATCH, EVERY] = [3000, 150];
+/** The most times to move the page for one change. More would be a tug of war with the browser. */
+const MOVES = 4;
 /** Pixels a finger moves before it is scrolling rather than tapping. */
 const SLOP = 10;
 
@@ -46,36 +40,44 @@ const SLOP = 10;
 export function keepAboveKeyboard(element: HTMLElement, bar: HTMLElement, line: () => Span): void {
   const seen = window.visualViewport;
   if (!seen || !window.matchMedia('(pointer: coarse)').matches) return;
-  const phone = Math.min(window.screen.width, window.screen.height) < 500;
   const page = document.documentElement;
   let [width, height] = [seen.width, seen.height];
   /** The page's own size, at its tallest for this width: most browsers lay a keyboard over it, some make it shorter. */
   let [across, full] = [page.clientWidth, page.clientHeight];
-  let [timer, since] = [0, 0];
+  let [timer, since, moves, last] = [0, 0, 0, ''];
   /** Whether the reader has scrolled since choosing a line: the page is then theirs to move. */
   let taken = false;
   let finger: { x: number; y: number } | null = null;
 
-  /** Where the part of the page above the keyboard ends, or null when no keyboard is known to be open. */
-  const edge = (): number | null => {
+  /** The part of the page seen above the keyboard, as `getBoundingClientRect` counts; null when no keyboard is open or it is still changing. */
+  const above = (): Span | null => {
     if (page.clientWidth !== across) [across, full] = [page.clientWidth, 0];
     full = Math.max(full, page.clientHeight);
-    if (seen.height < full - KEYBOARD) return seen.offsetTop + seen.height;
-    return phone && performance.now() - since > PATIENCE ? seen.offsetTop + full * LEFT : null;
+    // Not `offsetTop`: Safari counts rectangles from what is seen, and other browsers from the page behind it.
+    const top = seen.pageTop - window.scrollY;
+    const now = [seen.width, seen.height, seen.pageTop, window.scrollY].map(Math.round).join();
+    const settled = now === last;
+    last = now;
+    // While a phone is turned, the page has its new size for half a second before the rest does.
+    if (!settled || Math.abs(seen.width - across) > 1) return null;
+    // A browser's own bars coming and going cover less than this.
+    return seen.height < full - Math.min(100, full * 0.25) ? { top, bottom: top + seen.height } : null;
   };
   const stop = () => window.clearInterval(timer);
   const look = () => {
-    if (taken || performance.now() - since > WATCH || !element.contains(document.activeElement)) return stop();
-    const bottom = edge();
+    if (taken || moves >= MOVES || performance.now() - since > WATCH || !element.contains(document.activeElement)) return stop();
+    const free = above();
     // A page the reader has zoomed into is theirs too.
-    if (bottom === null || seen.scale > 1.01) return;
+    if (!free || seen.scale > 1.01) return;
     const at = line();
-    const by = pageShift(bar.getBoundingClientRect(), at, { top: seen.offsetTop, bottom });
-    if (Math.abs(by) > 1) window.scrollBy({ top: by, behavior: 'instant' });
+    const by = pageShift(bar.getBoundingClientRect(), at, free);
+    if (Math.abs(by) <= 2) return;
+    moves += 1;
+    window.scrollBy({ top: by, behavior: 'instant' });
   };
   const watch = () => {
     stop();
-    since = performance.now();
+    [since, moves, last] = [performance.now(), 0, ''];
     timer = window.setInterval(look, EVERY);
   };
   const chosen = () => {
@@ -90,6 +92,8 @@ export function keepAboveKeyboard(element: HTMLElement, bar: HTMLElement, line: 
     if (turned) taken = false;
     if ((turned || less) && !taken && element.contains(document.activeElement)) watch();
   });
+  // What the browser says is out of date until it gives the new width.
+  window.addEventListener('orientationchange', stop);
   element.addEventListener('focusin', chosen);
   element.addEventListener('click', (event) => {
     if (!(event.target instanceof Element && event.target.closest('button, summary'))) chosen();
