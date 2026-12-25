@@ -501,6 +501,7 @@ const data = {
       qr.make();
       liveEl.qr.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
       liveEl.card.hidden = false;
+      liveEl.card.scrollIntoView({ block: 'nearest' });
     }
 
     function startLive(code: string, key: string): void {

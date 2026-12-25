@@ -32,6 +32,9 @@ const PHONE = { viewport: { width: 393, height: 660 }, hasTouch: true, isMobile:
 async function check(name, body, settings = {}) {
   if (!name.includes(only)) return;
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block', acceptDownloads: true, ...settings });
+  // The lecture page asks a service of its own whether live lectures are on (see /live). These checks
+  // do not depend on the answer, or on the network: here it says no, except to the check that brings its own.
+  await context.route('https://live.visualalgorithms.org/**', (route) => route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'Access-Control-Allow-Origin': '*' }, body: 'off' }));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
