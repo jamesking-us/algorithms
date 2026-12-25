@@ -976,6 +976,93 @@ await check('phone: the map, the reviews and a topic page fit 320 pixels', async
   expect(title.bottom < 660, `the title of the topic is at ${title.top}`);
 }, { ...PHONE, viewport: { width: 320, height: 660 } });
 
+// The room is a service of its own (see /live). This check runs when a copy answers on this machine
+// (`npm run dev` in /live), and says so when none does.
+const LIVE = 'http://127.0.0.1:8787';
+const liveThere = await fetch(`${LIVE}/health`, { signal: AbortSignal.timeout(1500) }).then((response) => response.ok, () => false);
+if (!liveThere && 'live: a phone follows the lecture and answers its question'.includes(only)) {
+  console.log('skip  live: a phone follows the lecture and answers its question (no service on this machine)');
+}
+if (liveThere) await check('live: a phone follows the lecture and answers its question', async (page) => {
+  const local = (address) => localStorage.setItem('algoviz.live', address);
+  await page.addInitScript(local, LIVE);
+  await page.goto(`${origin}/lecture/#course=data-structures&unit=1`);
+  const frame = page.frameLocator('.lecture-frame');
+  await frame.locator('algo-player .ap-stage canvas').waitFor({ timeout: 60000 });
+  await page.waitForSelector('.lecture-live-start', { state: 'visible' });
+  await page.click('.lecture-live-start');
+  await page.waitForSelector('.lecture-live-card svg');
+  const code = (await page.textContent('.lecture-live-code')).replace(/\s/g, '');
+  expect(/^[A-HJ-NP-Z2-9]{6}$/.test(code), `the code is "${code}"`);
+  expect((await page.textContent('.lecture-live-card')).includes('/join'), 'the card does not say where to join');
+  await page.click('.lecture-live-card');
+  expect(await page.isHidden('.lecture-live-card'), 'the card did not go away');
+
+  // A phone joins with the code, typed as people type: lower case, with a space.
+  const phone = await browser.newContext({ ...PHONE, serviceWorkers: 'block' });
+  const student = await phone.newPage();
+  const errors = [];
+  student.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await student.addInitScript(local, LIVE);
+    await student.goto(`${origin}/join/`);
+    await student.waitForSelector('.join-code:focus');
+    expect(await student.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.join-code')).fontSize) >= 16), 'typing the code would zoom the page');
+    await student.fill('.join-code', `${code.slice(0, 3).toLowerCase()} ${code.slice(3).toLowerCase()}`);
+    await student.click('.join-form button');
+    const theirs = student.frameLocator('.join-frame');
+    await theirs.locator('algo-player .ap-stage canvas').waitFor({ timeout: 60000 });
+    await page.waitForFunction(() => document.querySelector('.lecture-live-people').textContent === '1 following');
+    const stepOf = (where) => where.locator('algo-player').evaluate((player) => player.progress.step);
+    const topicOf = (which, selector) => which.evaluate((s) => document.querySelector(s).contentWindow.location.pathname, selector);
+    expect((await topicOf(student, '.join-frame')) === (await topicOf(page, '.lecture-frame')), 'the phone opened another topic');
+
+    // Steps on the lecturer's screen are steps on the phone.
+    for (let k = 0; k < 3; k++) await frame.locator('[data-do=forward]').click();
+    const shown = await stepOf(frame);
+    expect(shown >= 3, `the lecturer is at step ${shown}`);
+    await student.waitForFunction((step) => document.querySelector('.join-frame').contentDocument.querySelector('algo-player')?.progress.step === step, shown);
+
+    // A question on the lecturer's player is put to the phone; the answer comes when the lecturer gives it.
+    await frame.locator('.ap-quiz-toggle').click();
+    for (let k = 0; k < 40 && (await frame.locator('.ap-quiz-card').isHidden()); k++) await frame.locator('[data-do=forward]').click();
+    expect(await frame.locator('.ap-quiz-card').isVisible(), 'the lecturer was not asked a question');
+    const choices = await frame.locator('.ap-quiz-choices button').allTextContents();
+    await student.waitForSelector('.join-poll', { state: 'visible' });
+    expect(JSON.stringify(await student.locator('.join-choices button').allTextContents()) === JSON.stringify(choices), 'the phone was asked something else');
+    expect((await page.textContent('.lecture-live-asked')).includes('0 of 1'), `the tally says: ${await page.textContent('.lecture-live-asked')}`);
+    expect(await page.isHidden('.lecture-live-tally ol'), 'the class can see how it is answering before the answer is given');
+    await student.locator('.join-choices button').first().click();
+    await page.waitForFunction(() => document.querySelector('.lecture-live-asked').textContent.includes('1 of 1'));
+    await frame.locator('.ap-quiz-choices button').first().click();
+    await student.waitForSelector('.join-choices button.right');
+    expect((await student.textContent('.join-told')).includes('% of the class'), `the phone was told: ${await student.textContent('.join-told')}`);
+    await page.waitForSelector('.lecture-live-tally li.right');
+    expect((await page.locator('.lecture-live-tally li small').first().textContent()) === '1 (100%)', 'the tally does not count the phone');
+    expect(await student.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'the phone page is wider than its screen');
+
+    // The next stop is another topic: the phone goes there too.
+    const before = await topicOf(student, '.join-frame');
+    await page.keyboard.press('PageDown');
+    await student.waitForFunction((was) => document.querySelector('.join-frame').contentWindow.location.pathname !== was, before);
+    await page.waitForFunction(() => document.querySelector('.lecture-frame').contentDocument?.querySelector('algo-player')?.progress?.length > 0);
+    expect((await topicOf(student, '.join-frame')) === (await topicOf(page, '.lecture-frame')), 'the phone did not follow to the next stop');
+    expect(await student.isHidden('.join-poll'), 'the old question is still on the phone');
+
+    // A reload of the lecturer's page keeps the room, and stopping ends it for everyone.
+    await page.reload();
+    await page.waitForSelector('.lecture-live-on', { state: 'visible' });
+    expect((await page.textContent('.lecture-live-code')).replace(/\s/g, '') === code, 'a reload made a new room');
+    await page.waitForFunction(() => document.querySelector('.lecture-live-people').textContent === '1 following');
+    await page.click('.lecture-live-stop');
+    await student.waitForFunction(() => document.querySelector('.join-status').textContent === 'The lecture has ended.');
+    expect(await student.isVisible('.join-form'), 'the phone cannot join another lecture');
+    expect(errors.length === 0, `errors on the phone: ${errors.join(' | ')}`);
+  } finally {
+    await phone.close();
+  }
+});
+
 await browser.close();
 server.close();
 if (failed > 0) {
