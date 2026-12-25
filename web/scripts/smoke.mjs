@@ -1199,8 +1199,7 @@ await check('today: the home page plays the algorithm of the day, and the next d
 // use a copy on this machine: one that answers already, or one started here and stopped at the end. On
 // a build machine they are passed over unless CHECKS_SERVICE=1 says to try, and say so.
 const LIVE = SERVICE;
-const ACCOUNT = "account: signing in keeps one record on two devices, with a place on the world's board and a class's";
-const needsService = ['live: a phone follows the lecture and answers its question', ACCOUNT].some(wanted);
+const needsService = ['live: a phone follows the lecture and answers its question', 'account: signing in keeps one record on two devices, with a place on the world board and a class board'].some(wanted);
 const stopService = needsService && (!process.env.CI || process.env.CHECKS_SERVICE === '1' || (await up())) ? await startService() : null;
 const serviceThere = stopService !== null;
 const liveThere = serviceThere;
@@ -1291,8 +1290,8 @@ if (liveThere) await check('live: a phone follows the lecture and answers its qu
   }
 });
 
-if (!serviceThere && wanted(ACCOUNT)) skip(ACCOUNT);
-if (serviceThere) await check(ACCOUNT, async (page) => {
+if (!serviceThere && wanted('account: signing in keeps one record on two devices, with a place on the world board and a class board')) skip('account: signing in keeps one record on two devices, with a place on the world board and a class board');
+if (serviceThere) await check('account: signing in keeps one record on two devices, with a place on the world board and a class board', async (page) => {
   const now = Date.now();
   const run = `check-${now}`;
   const others = [];

@@ -29,10 +29,10 @@ describe('which browser checks a change touches', () => {
     expect(touches('web/scripts/audit.mjs')).toEqual(GROUPS);
   });
 
-  it('counts a file outside the site and the algorithms for none', () => {
+  it('counts a file outside the site, the algorithms and the service for none', () => {
     expect(ROOTS).toContain('web');
     expect(touches('README.md')).toEqual([]);
-    expect(touches('live/src/index.js')).toEqual(['account', 'live']);
+    expect(touches('live/src/index.js')).toEqual(['live', 'account']);
     expect(touches('docs/notes.md')).toEqual([]);
     expect(touches('.github/workflows/ci.yml')).toEqual([]);
   });
@@ -42,7 +42,7 @@ describe('which browser checks a change touches', () => {
     expect(touches('catalog/sorting/quicksort/lesson.md')).toEqual(['phone', 'handout', 'audit']);
     expect(touches('web/site/src/pages/about.astro')).toEqual([]);
     expect(touches('web/site/src/pages/join/index.astro')).toEqual(['live']);
-    expect(touches('web/site/src/pages/me/index.astro')).toEqual(['me']);
+    expect(touches('web/site/src/pages/me/index.astro')).toEqual(['me', 'account', 'phone']);
     expect(touches('web/site/src/lib/badges.ts')).toContain('me');
     expect(touches('web/scripts/smoke.mjs')).not.toContain('audit');
     expect(touches('web/site/src/styles/site.css')).not.toContain('film');
