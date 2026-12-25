@@ -79,9 +79,11 @@ browser's console on that page:
 localStorage.setItem('algoviz.live', 'http://127.0.0.1:8787')
 ```
 
-Only an address on the local machine is accepted there. `web/scripts/smoke.mjs` has a check,
-`live: a phone follows the lecture and answers its question`, that does this by itself when the
-service is running locally.
+Only an address on the local machine is accepted there. `web/scripts/smoke.mjs` has two checks that do
+this by themselves, `live: a phone follows the lecture and answers its question` and
+`account: signing in keeps one record on two devices, with a place on the world board and a class board`.
+They use the copy that is running, or start one with storage of its own (`web/scripts/service.mjs`) and
+stop it afterwards. On a build machine they are passed over unless `CHECKS_SERVICE=1` is set.
 
 ## The messages
 
@@ -129,17 +131,19 @@ started.
 You need two apps, one at Google and one at GitHub. One alone works too: the site offers the ones that are
 set up. An app here is only an entry with a name, an id and a secret.
 
-**1. Google.** Open <https://console.cloud.google.com/> and make a project, or choose one.
+**1. Google.** Open <https://console.cloud.google.com/auth/clients> (the **Clients** page of the **Google Auth
+Platform**) and make a project, or choose one. The menus have been renamed more than once: if a name below is
+not there, look for the nearest one.
 
-1. Go to **APIs & Services**, then **OAuth consent screen**. Fill in the app name (Visual Algorithms) and
-   your email address. Choose **External** as the audience.
+1. The first time, it asks you to set the platform up (**Get started**). Fill in the app name (Visual
+   Algorithms) and your email address, and choose **External** as the audience.
 2. Add no scopes. The service asks for `openid` alone, which needs no review by Google.
 3. Under **Audience**, press **Publish app**. Until then only the test users you list can sign in.
-4. Go to **Clients** (or **Credentials**), then **Create client** (**OAuth client ID**). The type is
-   **Web application**.
+4. Under **Clients**, press **Create client**. The type is **Web application**.
 5. Under **Authorized redirect URIs** add exactly
    `https://live.visualalgorithms.org/auth/google/callback`.
-6. Press **Create**. Keep the client ID and the client secret for step 3 below.
+6. Press **Create**. Copy the client ID and the client secret now, for step 3 below: Google shows the secret
+   only this once. A change here can take a few minutes to take effect.
 
 **2. GitHub.** Open <https://github.com/settings/developers>.
 
