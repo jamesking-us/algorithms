@@ -1,0 +1,193 @@
+---
+// The account panel of the Progress page: signing in, the handle, and deleting the account. It shows
+// nothing at all when the service has no accounts (or is not there): the site is whole without one.
+import { base } from '../lib/catalog';
+---
+
+<section class="account" aria-labelledby="account-name" data-about={`${base()}about/#accounts`} hidden>
+  <h2 id="account-name" class="visually-hidden">Your account</h2>
+  <div class="account-out" hidden>
+    <p>
+      <strong>Keep your progress on every device, and take a place on the leaderboard.</strong>{' '}
+      Sign in, and what this browser has kept goes with you.
+    </p>
+    <p class="account-ways"></p>
+    <p class="account-small">
+      The site is never told your name or your email address. It keeps a made-up handle and your progress.{' '}
+      <a href={`${base()}about/#accounts`}>What is kept</a>
+    </p>
+  </div>
+  <div class="account-in" hidden>
+    <p class="account-who">
+      You are <strong class="account-handle"></strong>
+      <button type="button" class="account-reroll">Another handle</button>
+    </p>
+    <p class="account-rank"></p>
+    <p class="account-sync" role="status"></p>
+    <p class="account-acts">
+      <button type="button" class="account-signout">Sign out</button>
+      <button type="button" class="account-delete">Delete my account</button>
+    </p>
+    <div class="account-sure" hidden>
+      <p>
+        This removes your handle, your place on every board, the class boards you started, and the copy of your
+        progress the service keeps. What this browser has kept stays here.
+      </p>
+      <p class="account-acts">
+        <button type="button" class="account-delete-yes">Delete it</button>
+        <button type="button" class="account-delete-no">Keep it</button>
+      </p>
+    </div>
+  </div>
+  <p class="account-trouble" role="alert" hidden></p>
+</section>
+
+<script>
+  import { PROVIDER_NAMES, deleteAccount, newHandle, place, signInAddress, signInForTest, signOut, sync, trouble, ways, whoAmI, type Me, type Who } from '../lib/account';
+  import { PROGRESS_KEY } from '../lib/progress';
+
+  const root = document.querySelector<HTMLElement>('.account');
+  if (root) void start(root);
+
+  /** Other parts of the page (the boards) hear who is signed in through this. */
+  const tell = (who: Who) => window.dispatchEvent(new CustomEvent<Who>('algoviz-account', { detail: who }));
+
+  async function start(root: HTMLElement): Promise<void> {
+    const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const [out, within, said] = [q('.account-out'), q('.account-in'), q('.account-trouble')];
+    const say = (text: string) => {
+      said.textContent = text;
+      said.hidden = text === '';
+    };
+
+    const offered = await ways();
+    if (offered.providers.length === 0 && !offered.dev) return;
+    root.hidden = false;
+
+    // Signing in is a visit to the provider and back: a link, not a request from this page.
+    const waysTo = q('.account-ways');
+    for (const provider of offered.providers) {
+      const link = Object.assign(document.createElement('a'), { className: 'account-way', textContent: `Sign in with ${PROVIDER_NAMES[provider]}` });
+      link.href = signInAddress(provider, location.href);
+      waysTo.append(link);
+    }
+    if (offered.dev) {
+      const test = Object.assign(document.createElement('button'), { type: 'button', className: 'account-way account-test', textContent: 'Sign in for a test' });
+      test.addEventListener('click', async () => {
+        if (await signInForTest(sessionStorage.getItem('algoviz.test-account') ?? `test-${Date.now()}`)) await arrive();
+        else say('The test sign-in was refused.');
+      });
+      waysTo.append(test);
+    }
+
+    const kept = () => localStorage.getItem(PROGRESS_KEY) ?? '';
+    const show = (me: Me | null) => {
+      out.hidden = me !== null;
+      within.hidden = me === null;
+      if (!me) return;
+      q('.account-handle').textContent = me.handle;
+      const { all, week } = me.rank;
+      const parts = [
+        week !== null ? `${place(week)} this week` : 'Not on this week\'s board yet',
+        all !== null ? `${place(all)} of all time` : null,
+        `${me.standing.points.toLocaleString('en')} points`,
+      ];
+      q('.account-rank').textContent = `${parts.filter(Boolean).join(' · ')}.`;
+    };
+
+    /** Bring the browser and the account in step, and say so. A record that came from another device is shown by loading the page again, once. */
+    const inStep = async (): Promise<void> => {
+      const status = q('.account-sync');
+      status.textContent = 'Bringing this browser and your account in step…';
+      const before = kept();
+      const result = await sync();
+      if (!('standing' in result)) {
+        status.textContent = '';
+        say(trouble(result.status));
+        return;
+      }
+      status.textContent = 'This browser and your account are in step.';
+      if (kept() !== before && sessionStorage.getItem('algoviz.account-loaded') !== kept()) {
+        sessionStorage.setItem('algoviz.account-loaded', kept());
+        location.reload();
+      }
+    };
+
+    async function arrive(): Promise<void> {
+      const who = await whoAmI();
+      if (who.state === 'down') {
+        show(null);
+        say(trouble(who.status));
+        tell(who);
+        return;
+      }
+      say('');
+      show(who.state === 'in' ? who.me : null);
+      if (who.state === 'in') {
+        await inStep();
+        // The points and the places are worked out from what was just sent.
+        const again = await whoAmI();
+        if (again.state === 'in') show(again.me);
+        tell(again);
+        return;
+      }
+      tell(who);
+    }
+
+    // Back from the provider: the address says how it went, and is tidied.
+    const back = location.hash;
+    if (back === '#signed-in' || back === '#sign-in-failed') history.replaceState(null, '', location.pathname + location.search);
+    await arrive();
+    if (back === '#sign-in-failed') say('Signing in did not work, and nothing was changed. Try again, or try the other way of signing in.');
+
+    q('.account-reroll').addEventListener('click', async () => {
+      const result = await newHandle();
+      if ('handle' in result) {
+        q('.account-handle').textContent = result.handle;
+        say('');
+        tell(await whoAmI());
+      } else say(result.status === 429 ? 'That is enough new handles for one day. This one stays until tomorrow.' : trouble(result.status));
+    });
+    q('.account-signout').addEventListener('click', async () => {
+      if (await signOut()) {
+        show(null);
+        say('');
+        tell({ state: 'out' });
+      } else say(trouble(0));
+    });
+    const sure = q('.account-sure');
+    q('.account-delete').addEventListener('click', () => {
+      sure.hidden = false;
+      q<HTMLButtonElement>('.account-delete-no').focus();
+    });
+    q('.account-delete-no').addEventListener('click', () => {
+      sure.hidden = true;
+      q<HTMLButtonElement>('.account-delete').focus();
+    });
+    q('.account-delete-yes').addEventListener('click', async () => {
+      const status = await deleteAccount();
+      sure.hidden = true;
+      if (status === 200) {
+        show(null);
+        say('Your account is deleted. Your progress is still kept in this browser.');
+        tell({ state: 'out' });
+      } else say(trouble(status));
+    });
+  }
+</script>
+
+<style is:global>
+  .account { margin: 0 0 28px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+  .account p { margin: 0 0 10px; }
+  .account p:last-child { margin-bottom: 0; }
+  .account-ways, .account-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .account-way { display: inline-block; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 650; cursor: pointer; }
+  .account-way:hover { text-decoration: none; filter: brightness(1.08); }
+  .account-small, .account-sync, .account-rank { font-size: 0.88rem; color: var(--muted); }
+  .account-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 1.05rem; }
+  .account-handle { font-size: 1.2rem; }
+  .account button:not(.account-way) { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 0.88rem; cursor: pointer; }
+  .account-sure { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .account-sure[hidden], .account-out[hidden], .account-in[hidden] { display: none; }
+  .account-trouble { margin-top: 10px; color: var(--text); font-size: 0.92rem; }
+</style>

@@ -1,0 +1,239 @@
+---
+// The leaderboards of the Progress page: the world's, and the private ones of classes. Shown only when
+// the service has accounts. Everyone on a board is a made-up handle; nobody's name is ever here.
+---
+
+<section class="boards" id="leaderboards" aria-labelledby="boards-name" hidden>
+  <h2 id="boards-name">Leaderboards</h2>
+  <div class="boards-pick" role="group" aria-label="Which board"></div>
+  <div class="boards-span" role="group" aria-label="Over what time">
+    <button type="button" data-span="week" aria-pressed="true">This week</button>
+    <button type="button" data-span="all" aria-pressed="false">All time</button>
+  </div>
+  <p class="boards-about"></p>
+  <div class="table-scroll">
+    <table class="boards-table">
+      <thead><tr><th scope="col">Place</th><th scope="col">Handle</th><th scope="col" class="num">Level</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Points</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="boards-you" role="status"></p>
+  <p class="boards-class" hidden>
+    <span class="boards-code"></span>
+    <button type="button" class="boards-leave" hidden>Leave this board</button>
+    <button type="button" class="boards-end" hidden>Delete this board</button>
+  </p>
+  <details class="boards-more" hidden>
+    <summary>Class boards</summary>
+    <p>A class board is private: only those who have its code see it, and the code is all a class needs.</p>
+    <form class="boards-join">
+      <label for="boards-join-code">Join one with its code</label>
+      <input id="boards-join-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABC DEF" required />
+      <button type="submit">Join</button>
+    </form>
+    <form class="boards-start">
+      <label for="boards-start-name">Start one for your class</label>
+      <input id="boards-start-name" name="name" autocomplete="off" maxlength="60" placeholder="Its name, such as Algorithms 101" required />
+      <button type="submit">Start</button>
+    </form>
+  </details>
+  <p class="boards-trouble" role="alert" hidden></p>
+</section>
+
+<script>
+  import { board, endClass, joinClass, leaveClass, place, readClassCode, startClass, trouble, whoAmI, type Board, type Klass, type Span, type Who } from '../lib/account';
+  import { dayName } from '../lib/progress';
+
+  const root = document.querySelector<HTMLElement>('.boards');
+  if (root) start(root);
+
+  function start(root: HTMLElement): void {
+    const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const [pick, body, about, yours, said, klass, more] = [q('.boards-pick'), q('tbody'), q('.boards-about'), q('.boards-you'), q('.boards-trouble'), q('.boards-class'), q<HTMLDetailsElement>('.boards-more')];
+    const show = (code: string) => `${code.slice(0, 3)} ${code.slice(3)}`;
+    const say = (text: string) => {
+      said.textContent = text;
+      said.hidden = text === '';
+    };
+
+    let signedIn = false;
+    let classes: Klass[] = [];
+    /** '' is the world's board, otherwise a class's code. */
+    let chosen = '';
+    let span: Span = 'week';
+    /** Only the answer to the last question asked is drawn. */
+    let turn = 0;
+
+    function tabs(): void {
+      pick.replaceChildren(
+        ...[{ code: '', name: 'World' }, ...classes].map((entry) => {
+          const button = Object.assign(document.createElement('button'), { type: 'button', textContent: entry.name });
+          button.dataset.board = entry.code;
+          button.setAttribute('aria-pressed', String(entry.code === chosen));
+          return button;
+        }),
+      );
+      pick.hidden = classes.length === 0;
+    }
+
+    function draw(result: Board): void {
+      body.replaceChildren(
+        ...result.top.map((row) => {
+          const tr = document.createElement('tr');
+          if (row.you) tr.className = 'boards-me';
+          const cells = [place(row.rank), row.you ? `${row.handle} (you)` : row.handle, String(row.level), row.passed.toLocaleString('en'), row.points.toLocaleString('en')];
+          cells.forEach((text, k) => {
+            const cell = document.createElement(k === 1 ? 'th' : 'td');
+            if (k === 1) cell.scope = 'row';
+            if (k >= 2) cell.className = 'num';
+            cell.textContent = text;
+            tr.append(cell);
+          });
+          return tr;
+        }),
+      );
+      const who = result.players === 1 ? '1 is on it' : `${result.players.toLocaleString('en')} are on it`;
+      about.textContent = result.span === 'week'
+        ? `Points earned since Monday ${result.weekStart > 0 ? dayName(result.weekStart, Date.now()) : ''}, universal time: ${who}.`.replace('Monday ,', 'Monday,')
+        : `Points earned since the start: ${who}.`;
+      if (result.top.length === 0) {
+        body.innerHTML = '';
+        const empty = body.insertRow().insertCell();
+        empty.colSpan = 5;
+        empty.textContent = result.span === 'week' ? 'Nobody has earned a point this week yet. The first place is open.' : 'Nobody is on this board yet.';
+      }
+      if (!signedIn) yours.textContent = 'Sign in above to take a place.';
+      else if (result.you === null) yours.textContent = result.span === 'week' ? 'You have no points this week yet: watch a topic to its end, or pass one, to appear.' : 'You have no points yet: watch a topic to its end to appear.';
+      else if (result.top.some((row) => row.you)) yours.textContent = '';
+      else yours.textContent = `You are ${place(result.you.rank)}, with ${result.you.points.toLocaleString('en')} points.`;
+    }
+
+    async function load(): Promise<void> {
+      const mine = ++turn;
+      for (const button of root.querySelectorAll<HTMLButtonElement>('.boards-span button')) button.setAttribute('aria-pressed', String(button.dataset.span === span));
+      for (const button of pick.querySelectorAll<HTMLButtonElement>('button')) button.setAttribute('aria-pressed', String(button.dataset.board === chosen));
+      const here = classes.find((entry) => entry.code === chosen);
+      klass.hidden = !here;
+      if (here) {
+        q('.boards-code').textContent = `Its code is ${show(here.code)}. ${here.owner ? 'Give it to your class.' : ''}`.trim();
+        q('.boards-leave').hidden = here.owner;
+        q('.boards-end').hidden = !here.owner;
+      }
+      const result = await board(span, chosen || undefined);
+      if (mine !== turn) return;
+      if ('status' in result) {
+        say(trouble(result.status));
+        return;
+      }
+      say('');
+      draw(result);
+    }
+
+    /** Ask who is signed in again (a class was joined, left, started or deleted), and draw. */
+    async function refresh(choose?: string): Promise<void> {
+      const who = await whoAmI();
+      classes = who.state === 'in' ? who.me.classes : [];
+      signedIn = who.state === 'in';
+      if (choose !== undefined) chosen = choose;
+      if (!classes.some((entry) => entry.code === chosen)) chosen = '';
+      tabs();
+      await load();
+    }
+
+    window.addEventListener('algoviz-account', (event) => {
+      const who = (event as CustomEvent<Who>).detail;
+      root.hidden = who.state === 'down';
+      if (who.state === 'down') return;
+      signedIn = who.state === 'in';
+      classes = who.state === 'in' ? who.me.classes : [];
+      if (!classes.some((entry) => entry.code === chosen)) chosen = '';
+      more.hidden = !signedIn;
+      tabs();
+      // A link a lecturer gave: .../me/#join=ABCDEF puts the code in the box, ready to join.
+      const given = readClassCode(/^#join=(.+)$/.exec(location.hash)?.[1] ?? '');
+      if (given && signedIn && !classes.some((entry) => entry.code === given)) {
+        more.open = true;
+        q<HTMLInputElement>('#boards-join-code').value = show(given);
+      }
+      void load();
+    });
+
+    pick.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-board]');
+      if (!button) return;
+      chosen = button.dataset.board ?? '';
+      void load();
+    });
+    q('.boards-span').addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-span]');
+      if (!button) return;
+      span = button.dataset.span === 'all' ? 'all' : 'week';
+      void load();
+    });
+
+    q<HTMLFormElement>('.boards-join').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const field = q<HTMLInputElement>('#boards-join-code');
+      const code = readClassCode(field.value);
+      if (!code) return say('A code is six letters and digits, such as ABC DEF.');
+      const result = await joinClass(code);
+      if ('status' in result) return say(result.status === 404 ? 'There is no class board with that code. Check it against what you were given.' : trouble(result.status));
+      field.value = '';
+      await refresh(result.code);
+    });
+    q<HTMLFormElement>('.boards-start').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const field = q<HTMLInputElement>('#boards-start-name');
+      if (field.value.trim() === '') return;
+      const result = await startClass(field.value);
+      if ('status' in result) return say(result.status === 429 ? 'One account can start twenty class boards, and this one has.' : trouble(result.status));
+      field.value = '';
+      await refresh(result.code);
+    });
+    q('.boards-leave').addEventListener('click', async () => {
+      const status = await leaveClass(chosen);
+      if (status !== 200) return say(trouble(status));
+      await refresh('');
+    });
+    q('.boards-end').addEventListener('click', async (event) => {
+      // Asked twice: the board goes for the whole class.
+      const button = event.currentTarget as HTMLButtonElement;
+      if (button.dataset.sure !== chosen) {
+        button.dataset.sure = chosen;
+        button.textContent = 'Delete it for the whole class?';
+        return;
+      }
+      const status = await endClass(chosen);
+      delete button.dataset.sure;
+      button.textContent = 'Delete this board';
+      if (status !== 200) return say(trouble(status));
+      await refresh('');
+    });
+  }
+</script>
+
+<style is:global>
+  .boards { margin: 36px 0; }
+  .boards h2 { margin: 0 0 12px; }
+  .boards-pick, .boards-span, .boards-class { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .boards-pick[hidden], .boards-class[hidden] { display: none; }
+  .boards button { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: 0.88rem; cursor: pointer; }
+  .boards button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+  .boards-about, .boards-you, .boards-class, .boards-more p { font-size: 0.88rem; color: var(--muted); }
+  .boards-about { margin: 0 0 8px; }
+  .boards-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .boards-table th, .boards-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
+  .boards-table thead th { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .boards-table .num { text-align: right; }
+  .boards-table tbody th { font-weight: 600; }
+  .boards-table td:first-child { width: 5.5em; color: var(--muted); }
+  .boards-me th, .boards-me td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .boards-you { margin: 10px 0 0; min-height: 1.3em; }
+  .boards-more { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+  .boards-more summary { cursor: pointer; font-weight: 600; }
+  .boards-more form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .boards-more label { flex: 1 0 100%; font-size: 0.88rem; }
+  /* 16 pixels at least, or a phone zooms into the field when it is touched. */
+  .boards-more input { flex: 1 1 14em; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: max(1rem, 16px); }
+  .boards-trouble { margin-top: 10px; font-size: 0.92rem; }
+</style>
