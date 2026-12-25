@@ -1,0 +1,204 @@
+---
+// What the reader has watched and passed, and what it has come to: level, points, days in a row, modules
+// and badges. All of it is worked out in the browser from the record kept there (lib/progress.ts).
+import Keep from '../../components/Keep.astro';
+import Base from '../../layouts/Base.astro';
+import { base, outline, topics } from '../../lib/catalog';
+import { ENOUGH } from '../../lib/progress';
+import { POINTS } from '../../lib/score';
+import '../../styles/progress.css';
+
+const all = outline();
+const total = all.modules.reduce((sum, module) => sum + module.topics.length, 0);
+const first = topics().find((topic) => topic.id === 'searching/binary-search') ?? topics()[0];
+---
+
+<Base title="Progress · Visual Algorithms" description="Your level, points, days in a row and badges on Visual Algorithms, and how much of each module you have watched and passed.">
+  <section class="compare-head">
+    <h1>Progress</h1>
+    <p>
+      Watch a topic to its end for {POINTS.watched} points. Pass it for {POINTS.passed} more: turn on <strong>Predict the next step</strong>{' '}
+      (<kbd>Q</kbd> on its page) and get four in five right, over at least {ENOUGH} questions. Coming back days later and still
+      knowing it earns {POINTS.kept} each time, up to four times.
+    </p>
+  </section>
+
+  <div id="account"></div>
+
+  <noscript><p>This page is worked out in your browser, and needs JavaScript to be on.</p></noscript>
+
+  <div class="me" data-base={base()}>
+    <p class="me-start" hidden>
+      No points yet. A good first topic is <a href={`${base()}topics/${first.id}/`}>{first.title}</a>: play it to the end, then
+      press <kbd>Q</kbd> on the same page and answer five questions.
+    </p>
+
+    <div class="me-figures">
+      <section class="me-level" aria-label="Level">
+        <h2>Level</h2>
+        <strong>1</strong>
+        <span class="me-bar" aria-hidden="true"><span></span></span>
+        <p></p>
+      </section>
+      <section class="me-points" aria-label="Points">
+        <h2>Points</h2>
+        <strong>0</strong>
+        <p></p>
+      </section>
+      <section class="me-streak" aria-label="Days in a row">
+        <h2>Days in a row</h2>
+        <strong>0</strong>
+        <div class="me-days" role="img"></div>
+        <p></p>
+      </section>
+      <section class="me-topics" aria-label="Topics">
+        <h2>Topics</h2>
+        <strong>0</strong>
+        <span class="me-bar" aria-hidden="true"><i></i><span></span></span>
+        <p></p>
+      </section>
+    </div>
+
+    <p class="me-links">
+      <a class="me-reviews" href={`${base()}review/`}>Your reviews</a>
+      <a href={`${base()}map/`}>What to watch next, on the map</a>
+    </p>
+
+    <h2>By module</h2>
+    <p class="me-note">The solid part of a bar is what you have passed, the pale part what you have only watched.</p>
+    <ul class="me-modules">
+      {all.modules.map((module) => (
+        <li data-module={module.id}>
+          <a href={`${base()}#${module.id}`}>{module.name}</a>
+          <span class="me-count">0 of {module.topics.length} passed</span>
+          <span class="me-bar" aria-hidden="true"><i></i><span></span></span>
+        </li>
+      ))}
+    </ul>
+
+    <h2>Badges</h2>
+    <p class="me-note me-earned"></p>
+    <ul class="me-badges"></ul>
+
+    <div id="boards"></div>
+
+    <h2>Latest points</h2>
+    <p class="me-note me-none">Nothing yet.</p>
+    <ol class="me-gains"></ol>
+
+    <h2>Keep it, or take it with you</h2>
+    <p class="me-note">
+      Your progress is kept in this browser only. A file holds what you have watched, your answers and your reviews, to take to another browser.
+    </p>
+    <Keep />
+  </div>
+
+  <script type="application/json" id="me-outline" data-total={total} set:html={JSON.stringify(all).replace(/</g, '\\u003c')} />
+  <script>
+    import { badges, knows, type Outline } from '../../lib/badges';
+    import { dayAfter, dayName, dueAt, load, onElsewhere } from '../../lib/progress';
+    import { activeDays, gains, level, localDay, standing, streak, type Kind } from '../../lib/score';
+
+    const data = document.getElementById('me-outline')!;
+    const outline = JSON.parse(data.textContent!) as Outline;
+    const total = Number(data.dataset.total);
+    const titles = new Map(outline.modules.flatMap((module) => module.topics));
+    const known = knows(outline);
+    const root = document.querySelector<HTMLElement>('.me')!;
+    const base = root.dataset.base!;
+    const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
+    const number = (value: number) => value.toLocaleString('en-GB');
+    const count = (value: number, one: string, many = `${one}s`) => `${number(value)} ${value === 1 ? one : many}`;
+    const WHY: Record<Kind, string> = { watched: 'Watched', passed: 'Passed', kept: 'Still known' };
+
+    function make<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', ...inside: (Node | string)[]): HTMLElementTagNameMap[K] {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.append(...inside);
+      return element;
+    }
+    const fill = (bar: Element, part: number, of: number) => {
+      (bar as HTMLElement).style.width = `${of > 0 ? (100 * part) / of : 0}%`;
+    };
+
+    const show = () => {
+      const progress = load();
+      const now = Date.now();
+      const stand = standing(progress, now, known);
+      const all = gains(progress, known, now + 5 * 60_000);
+      const watched = new Set(all.filter((gain) => gain.kind === 'watched').map((gain) => gain.id));
+      const passed = new Set(all.filter((gain) => gain.kind === 'passed').map((gain) => gain.id));
+      const either = (ids: string[]) => ids.filter((id) => watched.has(id) || passed.has(id)).length;
+      find('.me-start').hidden = all.length > 0;
+
+      const { from, next } = level(stand.points);
+      find('.me-level strong').textContent = number(stand.level);
+      fill(find('.me-level .me-bar span'), stand.points - from, next - from);
+      find('.me-level p').textContent = `${count(next - stand.points, 'point')} to level ${stand.level + 1}`;
+      find('.me-points strong').textContent = number(stand.points);
+      find('.me-points p').textContent = `${number(stand.week)} this week`;
+
+      const days = streak(progress, now);
+      find('.me-streak strong').textContent = number(days.days);
+      find('.me-streak p').textContent =
+        days.best === 0 ? 'Watch a topic or answer questions to begin.'
+        : days.days > 0 && !days.today ? `Do something today to go on. Longest: ${number(days.best)}.`
+        : `Longest: ${number(days.best)}.`;
+      const active = activeDays(progress);
+      const row = Array.from({ length: 14 }, (_, k) => dayAfter(now, k - 13));
+      find('.me-days').replaceChildren(...row.map((day) => {
+        const square = make('i', active.has(localDay(day)) ? 'on' : '');
+        square.title = `${dayName(day, now)}: ${active.has(localDay(day)) ? 'something done' : 'nothing'}`;
+        return square;
+      }));
+      find('.me-days').setAttribute('aria-label', `Something done on ${row.filter((day) => active.has(localDay(day))).length} of the last 14 days`);
+
+      find('.me-topics strong').textContent = `${number(stand.passed)} passed`;
+      find('.me-topics p').textContent = `${number(stand.watched)} watched, of ${number(total)} topics`;
+      fill(find('.me-topics .me-bar i'), either([...titles.keys()]), total);
+      fill(find('.me-topics .me-bar span'), stand.passed, total);
+
+      const due = dueAt(progress, now).filter((entry) => known(entry.id)).length;
+      find('.me-reviews').textContent = due === 0 ? 'Your reviews' : `Your reviews: ${number(due)} due`;
+
+      for (const { id, topics } of outline.modules) {
+        const item = find(`.me-modules [data-module="${id}"]`);
+        const ids = topics.map(([topic]) => topic);
+        const [done, seen] = [ids.filter((topic) => passed.has(topic)).length, ids.filter((topic) => watched.has(topic)).length];
+        item.querySelector('.me-count')!.textContent = `${done} of ${ids.length} passed${seen > 0 ? `, ${seen} watched` : ''}`;
+        fill(item.querySelector('.me-bar i')!, either(ids), ids.length);
+        fill(item.querySelector('.me-bar span')!, done, ids.length);
+        item.classList.toggle('me-whole', done === ids.length);
+      }
+
+      const every = badges(progress, outline, now);
+      const earned = every.filter((badge) => badge.at !== null).sort((a, b) => b.at! - a.at!);
+      const locked = every.filter((badge) => badge.at === null);
+      find('.me-earned').textContent = `${earned.length} of ${every.length} earned.`;
+      find('.me-badges').replaceChildren(...[...earned, ...locked].map((badge) => {
+        const item = make('li', badge.at === null ? '' : 'me-got', make('strong', '', badge.name), make('p', '', badge.how));
+        item.dataset.badge = badge.id;
+        if (badge.at === null) {
+          const bar = make('span', 'me-bar', make('span'));
+          bar.setAttribute('aria-hidden', 'true');
+          fill(bar.firstElementChild!, badge.have, badge.need);
+          item.append(bar, make('small', '', `${badge.have} of ${badge.need}`));
+        } else item.append(make('small', '', `Earned on ${dayName(badge.at, now)}`));
+        return item;
+      }));
+
+      const latest = all.slice(-10).reverse();
+      find('.me-none').hidden = latest.length > 0;
+      find('.me-gains').replaceChildren(...latest.map((gain) => {
+        const link = make('a', '', titles.get(gain.id)!);
+        link.href = `${base}topics/${gain.id}/`;
+        return make('li', '', make('span', '', `${WHY[gain.kind]}: `, link), make('time', '', dayName(gain.at, now)), make('b', '', `+${gain.points}`));
+      }));
+    };
+    show();
+    onElsewhere(show);
+    document.addEventListener('progress-changed', show);
+    // A page left open overnight.
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && show());
+  </script>
+</Base>

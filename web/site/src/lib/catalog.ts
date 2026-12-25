@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import type { GroupSpec } from './arena';
+import type { Outline } from './badges';
 import { graph, type Graph } from './map';
 
 /** Every language a topic can be implemented in, in the order of the source tabs. */
@@ -204,6 +205,15 @@ export function base(): string {
 /** For each topic, the topics to understand first. A topic that is not in the file has none listed. */
 export function prerequisites(): Record<string, string[]> {
   return JSON.parse(readFileSync(join(CATALOG, 'prerequisites.json'), 'utf-8')).topics;
+}
+
+/** The topics by module and by course, for the browser to work out badges with: only topics that have a page. */
+export function outline(): Outline {
+  const titles = new Map(topics().map(({ id, title }) => [id, title]));
+  return {
+    modules: modules().map(({ dir, name, topics }) => ({ id: dir, name, topics: topics.flatMap(({ id }): [string, string][] => (titles.has(id) ? [[id, titles.get(id)!]] : [])) })),
+    courses: courses().map(({ id, title, units }) => ({ id, name: title, topics: [...new Set(units.flatMap((unit) => unit.topics.map(([topic]) => topic)))].filter((topic) => titles.has(topic)) })),
+  };
 }
 
 let links: Graph | null = null;

@@ -29,9 +29,10 @@ export interface Focus {
   /** The topics suggested next, ringed. */
   next: Set<string>;
   watched: Set<string>;
+  passed: Set<string>;
 }
 
-export const NO_FOCUS: Focus = { chosen: null, chain: new Set(), opens: new Set(), path: [], module: null, matches: null, next: new Set(), watched: new Set() };
+export const NO_FOCUS: Focus = { chosen: null, chain: new Set(), opens: new Set(), path: [], module: null, matches: null, next: new Set(), watched: new Set(), passed: new Set() };
 
 const HEAD = 24;
 const FOOT = 8;
@@ -482,14 +483,22 @@ export class MapView {
         pen.arc(x, y, r + 3, 0, 2 * Math.PI);
         pen.stroke();
       }
-      if (focus.watched.has(dot.id)) {
-        // A tick on a small disc at the shoulder of the dot, large enough to see on the whole map.
+      const passed = focus.passed.has(dot.id);
+      if (passed || focus.watched.has(dot.id)) {
+        // A tick on a small disc at the shoulder of the dot, large enough to see on the whole map. The disc is
+        // filled for a topic passed.
         const [cx, cy, s] = [x + r * 0.8, y - r * 0.8, Math.max(3.6, r * 0.75)];
         pen.fillStyle = colours.bg;
         pen.beginPath();
-        pen.arc(cx, cy, s + 1, 0, 2 * Math.PI);
+        pen.arc(cx, cy, s + (passed ? 2 : 1), 0, 2 * Math.PI);
         pen.fill();
-        pen.strokeStyle = colours.done;
+        if (passed) {
+          pen.fillStyle = colours.done;
+          pen.beginPath();
+          pen.arc(cx, cy, s + 0.5, 0, 2 * Math.PI);
+          pen.fill();
+        }
+        pen.strokeStyle = passed ? colours.bg : colours.done;
         pen.lineWidth = Math.max(1.5, s * 0.32);
         pen.lineCap = 'round';
         pen.beginPath();
@@ -540,7 +549,7 @@ export class MapView {
       const long = pen.measureText(text).width;
       const half = size * 0.66;
       const ringed = !focused && focus.next.has(dot.id);
-      const aside = r + (focus.watched.has(dot.id) || ringed ? 7 : 4);
+      const aside = r + (focus.watched.has(dot.id) || focus.passed.has(dot.id) || ringed ? 7 : 4);
       const places: Box[] = [
         [x + aside, y - half, x + aside + long, y + half],
         [x - r - (ringed ? 7 : 4) - long, y - half, x - r - (ringed ? 7 : 4), y + half],

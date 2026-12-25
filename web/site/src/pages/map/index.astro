@@ -1,5 +1,6 @@
 ---
 // The map of the catalog: every topic, with a line from each to the topics it opens up.
+import Keep from '../../components/Keep.astro';
 import Base from '../../layouts/Base.astro';
 import { base, courses, keywords, modules, topicGraph, topics } from '../../lib/catalog';
 import { layout, reach } from '../../lib/map';
@@ -81,6 +82,7 @@ const href = (id: string) => `${base()}topics/${id}/`;
         <ul class="map-key" aria-label="Key">
           <li><i class="map-key-next"></i>What next</li>
           <li><i class="map-key-done">✓</i>Watched</li>
+          <li><i class="map-key-done map-key-passed">✓</i>Passed</li>
           <li><i class="map-key-before"></i>Before the chosen topic</li>
           <li><i class="map-key-after"></i>After it</li>
         </ul>
@@ -127,7 +129,7 @@ const href = (id: string) => `${base()}topics/${id}/`;
     <p>
       <strong id="map-total">0 of {links.ids.length} topics watched.</strong>{' '}
       A topic counts when you have played or stepped one of its runs to the end on its page. This is kept in this browser
-      only: nothing is sent anywhere. <a href={`${base()}review/`}>Your reviews</a>
+      only: nothing is sent anywhere. <a href={`${base()}me/`}>Your progress</a> · <a href={`${base()}review/`}>Your reviews</a>
     </p>
     <div class="map-modules">
       {groups.map((group) => (
@@ -139,13 +141,7 @@ const href = (id: string) => `${base()}topics/${id}/`;
         </button>
       ))}
     </div>
-    <div class="map-keep">
-      <button type="button" id="map-export">Save to a file</button>
-      <button type="button" id="map-import">Add from a file</button>
-      <button type="button" id="map-clear">Clear everything</button>
-      <input type="file" id="map-file" accept="application/json,.json" hidden />
-      <span role="status" id="map-kept"></span>
-    </div>
+    <Keep />
     <p class="map-help">The file holds what you have watched and your reviews, to take to another browser.</p>
   </section>
 
@@ -154,7 +150,8 @@ const href = (id: string) => `${base()}topics/${id}/`;
   <script>
     import { type Graph, type Layout, linked, reach, walk, whatNext, type Direction } from '../../lib/map';
     import { MapView, type Dot } from '../../lib/mapview';
-    import { change, exported, forget, imported, load, merge, onElsewhere, watchedAt, watchedTopics } from '../../lib/progress';
+    import { load, onElsewhere, watchedAt, watchedTopics } from '../../lib/progress';
+    import { passed, passedAt } from '../../lib/score';
 
     type Row = [string, string, string, number, number, number[], number, number, string];
     interface Course { id: string; title: string; summary: string; units: { title: string; topics: string[] }[] }
@@ -182,7 +179,6 @@ const href = (id: string) => `${base()}topics/${id}/`;
     const moduleChoice = find<HTMLSelectElement>('#map-module');
     const courseChoice = find<HTMLSelectElement>('#map-course');
     const said = find('#map-said');
-    const kept = find('#map-kept');
     const list = find('.map-list');
     const tip = find('.map-tip');
     const view = new MapView(canvas, data.map, [...dots.values()], data.short);
@@ -202,13 +198,15 @@ const href = (id: string) => `${base()}topics/${id}/`;
       element.append(...inside);
       return element;
     }
+    const isPassed = (id: string) => passedAt(progress.quizzes[id]) !== null;
     /** A topic as a link that chooses it on the map. */
     const pick = (id: string, small = ''): HTMLLIElement => {
       const link = make('a', { href: `#topic=${id}` }, dots.get(id)!.title);
       link.dataset.topic = id;
       const watched = watchedAt(progress, id) !== null;
-      if (watched) link.append(make('span', { className: 'visually-hidden' }, ' (watched)'));
-      const item = make('li', { className: watched ? 'watched' : '' }, link);
+      const done = isPassed(id);
+      if (watched || done) link.append(make('span', { className: 'visually-hidden' }, done ? ' (passed)' : ' (watched)'));
+      const item = make('li', { className: [watched && 'watched', done && 'passed'].filter(Boolean).join(' ') }, link);
       if (small) item.append(make('small', {}, small));
       return item;
     };
@@ -226,7 +224,7 @@ const href = (id: string) => `${base()}topics/${id}/`;
       close.addEventListener('click', () => { choose(null); canvas.focus({ preventScroll: true }); });
       const at = watchedAt(progress, id);
       const out: Node[] = [
-        make('div', { className: 'map-crumb' }, `${data.names[links.module[id]]}${at === null ? '' : ' · watched'}`, close),
+        make('div', { className: 'map-crumb' }, `${data.names[links.module[id]]}${isPassed(id) ? ' · passed' : at === null ? '' : ' · watched'}`, close),
         title,
         make('p', {}, summaries.get(id)!),
         make('a', { className: 'map-open', href: `${base}topics/${id}/` }, 'Open its page'),
@@ -307,6 +305,7 @@ const href = (id: string) => `${base()}topics/${id}/`;
         matches: matches && new Set(matches),
         next: new Set(suggestions().next),
         watched: new Set(watchedTopics(progress).map(([id]) => id)),
+        passed: new Set(passed(progress).map(([id]) => id)),
       };
       view.draw();
       side.replaceChildren(...(chosen ? topicPanel(chosen) : course ? coursePanel(course) : nextPanel()));
@@ -350,7 +349,12 @@ const href = (id: string) => `${base()}topics/${id}/`;
         for (const item of section.querySelectorAll<HTMLElement>('li')) {
           const id = item.dataset.topic!;
           item.hidden = (module !== null && links.module[id] !== module) || (path !== null && !path.has(id)) || (hits !== null && !hits.has(id));
-          item.classList.toggle('watched', watchedAt(progress, id) !== null);
+          const [watched, done] = [watchedAt(progress, id) !== null, isPassed(id)];
+          item.classList.toggle('watched', watched);
+          item.classList.toggle('passed', done);
+          const title = item.querySelector('.map-title')!;
+          title.querySelector('.visually-hidden')?.remove();
+          if (watched || done) title.append(make('span', { className: 'visually-hidden' }, done ? ' (passed)' : ' (watched)'));
           item.classList.toggle('map-here', id === chosen);
           if (!item.hidden) shown++;
         }
@@ -570,33 +574,7 @@ const href = (id: string) => `${base()}topics/${id}/`;
       show();
     };
     onElsewhere(again);
-    find('#map-export').addEventListener('click', () => {
-      const link = make('a', { download: 'visual-algorithms-progress.json', href: URL.createObjectURL(new Blob([exported(load())], { type: 'application/json' })) });
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
-      kept.textContent = 'Saved.';
-    });
-    const file = find<HTMLInputElement>('#map-file');
-    find('#map-import').addEventListener('click', () => file.click());
-    file.addEventListener('change', async () => {
-      const [one] = file.files ?? [];
-      file.value = '';
-      if (!one) return;
-      const read = one.size < 5_000_000 ? imported(await one.text().catch(() => '')) : null;
-      if (!read) {
-        kept.textContent = 'That is not a file saved from this page.';
-        return;
-      }
-      const done = change((held) => merge(held, read));
-      again();
-      kept.textContent = done ? `Added to what was here: ${watchedTopics(done).length} topics watched, ${Object.keys(done.quizzes).length} with reviews.` : 'This browser would not keep it.';
-    });
-    find('#map-clear').addEventListener('click', () => {
-      if (!window.confirm('Forget every topic you have watched and all your reviews? This cannot be undone.')) return;
-      forget();
-      again();
-      kept.textContent = 'Cleared.';
-    });
+    document.addEventListener('progress-changed', again);
 
     readAddress();
   </script>

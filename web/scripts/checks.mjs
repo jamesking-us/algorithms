@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** The groups of scripts/smoke.mjs, and `audit` for the look at a sample of the animations. */
 export const GROUPS = [
   'editor', 'lecture', 'compare', 'race', 'growth', 'phone', 'predict', 'handout', 'invariant',
-  'sound', 'voice', 'film', 'progress', 'map', 'review', 'today', 'live', 'audit',
+  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'today', 'live', 'audit',
 ];
 
 /** Raise this to have every group run once more, whatever has been written down. */
@@ -44,8 +44,8 @@ const NONE = [];
 const but = (...left) => GROUPS.filter((group) => !left.includes(group));
 /** The checks that run code a reader wrote, or count the work of a run, in the browser. */
 const RUNS_CODE = ['editor', 'invariant', 'phone', 'race', 'growth'];
-/** The pages that show what a reader has watched and answered. */
-const KEPT = ['map', 'progress', 'review', 'phone'];
+/** The pages that show what a reader has watched, answered and earned. */
+const KEPT = ['map', 'progress', 'review', 'me', 'phone'];
 const MEASURED = ['race', 'growth', 'phone'];
 
 /**
@@ -67,7 +67,7 @@ export const RULES = [
   [/^web\/player\/src\/sound\.ts$/, ['sound', 'film']],
   [/^web\/player\/src\/speech\.ts$/, ['voice', 'film']],
   [/^web\/player\/src\/invariant\.ts$/, ['invariant']],
-  [/^web\/player\/src\/quiz\.ts$/, ['predict', 'review', 'live']],
+  [/^web\/player\/src\/quiz\.ts$/, ['predict', 'review', 'me', 'live']],
   [/^web\/player\/src\/(editor|keyboard)\.ts$/, ['editor', 'invariant', 'phone']],
   [/^web\/player\/src\/(python|sandbox|typescript|ts-record|ts-worker|count-worker)\.ts$/, RUNS_CODE],
   [/^web\/site\/public\/py-worker\.js$/, RUNS_CODE],
@@ -80,11 +80,12 @@ export const RULES = [
   [/^web\/site\/src\/pages\/map\//, ['map', 'progress', 'phone']],
   [/^web\/site\/src\/lib\/(map|mapview)\.ts$/, ['map', 'phone']],
   [/^web\/site\/src\/pages\/review\//, ['review', 'phone']],
-  [/^web\/site\/src\/lib\/progress\.ts$/, KEPT],
-  [/^web\/site\/src\/components\/(Place|Ticks|Due)\.astro$/, KEPT],
-  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'today', 'phone']],
-  // The algorithm of the day is on the home page, which the checks of progress and of reviews open too.
-  [/^web\/site\/src\/(components\/Today\.astro|lib\/today\.ts|pages\/today\/)/, ['today', 'progress', 'review', 'phone']],
+  [/^web\/site\/src\/pages\/me\//, ['me']],
+  [/^web\/site\/src\/lib\/(progress|score|badges|notice)\.ts$/, KEPT],
+  [/^web\/site\/src\/components\/(Place|Ticks|Due|Keep)\.astro$/, KEPT],
+  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'me', 'today', 'phone']],
+  // The algorithm of the day is on the home page, which the checks of progress, of reviews and of points open too.
+  [/^web\/site\/src\/(components\/Today\.astro|lib\/today\.ts|pages\/today\/)/, ['today', 'progress', 'review', 'me', 'phone']],
   [/^web\/site\/src\/pages\/lecture\//, ['lecture', 'live']],
   [/^web\/site\/src\/lib\/(lecture|live)\.ts$/, ['lecture', 'live']],
   [/^web\/site\/src\/pages\/join\//, ['live']],
@@ -103,7 +104,7 @@ export const RULES = [
   [/^catalog\/keywords\.json$/, NONE],
   [/^catalog\/invariants\.json$/, ['invariant', 'phone', 'audit']],
   [/^catalog\/prerequisites\.json$/, ['map', 'progress', 'phone']],
-  [/^catalog\/courses\.json$/, ['lecture', 'live', 'map', 'phone']],
+  [/^catalog\/courses\.json$/, ['lecture', 'live', 'map', 'me', 'phone']],
   [/^catalog\/lab\.json$/, MEASURED],
   [/^catalog\/experiments\.json$/, ['editor', 'phone']],
   // Everything else (the rest of the player and the site, the algorithms and their recordings): every group.

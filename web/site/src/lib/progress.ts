@@ -151,21 +151,25 @@ export const ENOUGH = 5;
 /** How long without an answer ends a sitting: a page left open overnight starts a new one in the morning. */
 const BREAK = 60 * 60 * 1000;
 
-/** Counts one sitting's answers across every run of a topic. The player's own score starts again with each. */
+/**
+ * Counts one sitting's answers across every run of a topic. The player's own score starts again with each.
+ * `done` says that a sitting has reached what it was for (it passes its topic, see lib/score.ts). A sitting
+ * that has is never taken back below it: the answer that would do so begins the next one.
+ */
 export class Sitting {
   private session: Session = { at: 0, right: 0, asked: 0 };
   private last = 0;
   private before = { right: 0, asked: 0 };
 
+  constructor(private readonly done: (session: Session) => boolean = () => false) {}
+
   /** Take in the player's score after an answer, and give the sitting as it now stands. */
   answer(score: { right: number; asked: number }, now: number): Session {
     if (score.asked <= this.before.asked) this.before = { right: 0, asked: 0 };
     if (this.session.asked === 0 || now - this.last > BREAK) this.session = { at: now, right: 0, asked: 0 };
-    this.session = {
-      at: this.session.at,
-      right: this.session.right + score.right - this.before.right,
-      asked: this.session.asked + score.asked - this.before.asked,
-    };
+    const [right, asked] = [score.right - this.before.right, score.asked - this.before.asked];
+    const more = { at: this.session.at, right: this.session.right + right, asked: this.session.asked + asked };
+    this.session = this.done(this.session) && !this.done(more) ? { at: now, right, asked } : more;
     this.before = { right: score.right, asked: score.asked };
     this.last = now;
     return this.session;
