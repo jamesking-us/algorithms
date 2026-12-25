@@ -717,6 +717,24 @@ export class AlgoPlayer extends HTMLElement {
     [other.partner, other.leads] = [this, false];
   }
 
+  /**
+   * Go to a step, for a page that keeps the time itself. A short way forward is walked step by
+   * step, so that it is drawn moving; any other move is a jump.
+   */
+  seek(step: number): void {
+    if (!this.model) return;
+    this.pause();
+    const to = Math.max(0, Math.min(this.model.length, step));
+    if (to > this.step && to - this.step <= 24) while (this.step < to) this.goTo(this.step + 1);
+    else this.goTo(to, true);
+  }
+
+  /** Stop drawing while the player is out of sight, and start again when it is back. */
+  rest(on: boolean): void {
+    cancelAnimationFrame(this.frameHandle);
+    if (!on && this.stage) this.frameHandle = requestAnimationFrame(this.frame);
+  }
+
   /** How long the step ahead stays on screen, or 0 at the end. */
   private get ahead(): number {
     const next = this.model?.events[this.step];

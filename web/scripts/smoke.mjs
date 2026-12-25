@@ -1,6 +1,6 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
 // editing the Python or the TypeScript and running it, a lecture made from a course, a handout, a video of a run,
-// two runs side by side, and the player on a phone.
+// two runs side by side, a race, how a topic's work grows, and the player on a phone.
 // Each check prints a line; the script exits with 1 if any fails.
 //
 //   npm run build && node scripts/smoke.mjs            every check
@@ -174,6 +174,130 @@ await check('compare: both runs keep the same step', async (page) => {
   }
   expect(most > 5, `after eight seconds the runs are at step ${most}`);
 });
+
+const raced = (page, lanes) => page.waitForFunction((n) => document.querySelectorAll('.race-board tbody tr').length === n && !document.querySelector('#race-note').textContent.startsWith('Recording'), lanes, { timeout: 60000 });
+/** The leaderboard as it reads: place, name, operations and how far, for each row. */
+const leaderboard = (page) => page.evaluate(() => Array.from(document.querySelectorAll('.race-board tbody tr'), (tr) => Array.from(tr.children, (cell) => cell.textContent.trim())));
+
+await check('race: three sorts run to the end, and the board is right', async (page) => {
+  await page.goto(`${origin}/race/?group=sorting&who=sorting/insertion-sort,sorting/merge-sort,sorting/heapsort&shape=random&size=12&seed=3`);
+  await raced(page, 3);
+  expect((await leaderboard(page)).every(([place, , done]) => place === '–' && done === '0'), 'somebody leads before the start');
+  await page.selectOption('#race-speed', '50');
+  await page.click('[data-race=play]');
+  await page.waitForTimeout(900);
+  const middle = await leaderboard(page);
+  expect(middle.some((row) => row[3].endsWith('%') && Number(row[2]) > 0), `after a second the board says ${JSON.stringify(middle)}`);
+  await page.waitForFunction(() => document.querySelector('[data-race=play]').textContent === 'Race again', null, { timeout: 60000 });
+  // What each lane's own recording holds, counted here and not by the page.
+  const lanes = await page.evaluate(() => Array.from(document.querySelectorAll('.race-lane:not([hidden])'), (lane) => {
+    const player = lane.querySelector('algo-player');
+    const counted = ['array.compare', 'array.get', 'array.set', 'array.swap'];
+    return { name: lane.querySelector('h2').textContent, done: player.progress.step === player.progress.length, count: player.model.events.filter((e) => counted.includes(e.op)).length };
+  }));
+  expect(lanes.length === 3 && lanes.every((lane) => lane.done), 'a lane did not reach its end');
+  const expected = lanes.sort((a, b) => a.count - b.count).map((lane, k) => `${['1st', '2nd', '3rd'][k]} ${lane.name} ${lane.count} finished`);
+  const board = (await leaderboard(page)).map((row) => row.join(' '));
+  expect(board.join() === expected.join(), `the board says ${board}, the recordings ${expected}`);
+  expect((await page.textContent('#race-said')).includes('finished 3rd'), 'the last finish was not announced');
+});
+
+await check('race: the usual winner loses a preset, and its link gives the same race', async (page) => {
+  await page.goto(`${origin}/race/`);
+  await raced(page, 4);
+  await page.selectOption('#race-preset', { label: 'Quicksort at its worst: values already in order' });
+  await page.waitForFunction(() => /shape=sorted/.test(location.search));
+  await raced(page, 4);
+  await page.click('[data-race=end]');
+  const board = await leaderboard(page);
+  expect(board[0][1] === 'Insertion sort' && board[3][1] === 'Quicksort', `the order was ${board.map((row) => row[1])}`);
+  const link = page.url();
+  const seen = () => page.evaluate(() => Array.from(document.querySelectorAll('.race-lane:not([hidden]) algo-player'), (player) => JSON.stringify(player.data)));
+  const before = await seen();
+  await page.goto('about:blank');
+  await page.goto(link);
+  await raced(page, 4);
+  await page.click('[data-race=end]');
+  expect(JSON.stringify(await leaderboard(page)) === JSON.stringify(board), 'the link gives another result');
+  expect((await seen()).join() === before.join(), 'the link gives another input');
+  expect((await page.inputValue('#race-preset')) !== 'custom', 'the link does not name its preset');
+  // Every lane is at the step where it has done as much as the clock says.
+  await page.focus('#race-scrub');
+  await page.keyboard.press('Home');
+  await page.click('[data-race=forward]');
+  expect((await leaderboard(page)).every((row) => row[2] === '1'), 'one operation forward is not one operation in every lane');
+});
+
+await check('race: a lane whose run fails says so, and the others carry on', async (page) => {
+  await page.route('**/arena.json', async (route) => {
+    const groups = await (await route.fetch()).json();
+    groups[0].topics.find((topic) => topic.id === 'sorting/merge-sort').source = 'export function run() { throw new Error("broken on purpose"); }';
+    await route.fulfill({ json: groups });
+  });
+  await page.goto(`${origin}/race/`);
+  await raced(page, 4);
+  await page.click('[data-race=end]');
+  const board = await leaderboard(page);
+  expect(board[0].join(' ') === '1st Quicksort 100 finished' && board[3][1] === 'Merge sort' && board[3][3] === 'did not run', `the board says ${JSON.stringify(board)}`);
+  expect((await page.innerText('.race-lanes')).includes('broken on purpose'), 'the lane does not say why');
+});
+
+const growth = async (page, topic) => {
+  await page.goto(`${origin}/topics/${topic}/`);
+  await loaded(page);
+  await page.click('.growth > summary');
+  await page.waitForFunction(() => /^Measured/.test(document.querySelector('.growth .try-status').textContent), null, { timeout: 60000 });
+};
+
+await check('growth: insertion sort is measured and its law named', async (page) => {
+  await growth(page, 'sorting/insertion-sort');
+  const read = () => page.evaluate(() => ({
+    dots: document.querySelectorAll('.growth circle.lab-dot').length,
+    curves: document.querySelectorAll('.growth .lab-book').length,
+    rows: document.querySelectorAll('.growth .lab-table tbody tr').length,
+    key: document.querySelector('.growth-key').textContent,
+  }));
+  const random = await read();
+  expect(random.dots >= 6 && random.dots === random.rows, `${random.dots} dots, ${random.rows} rows`);
+  expect(random.curves === 2 && /≈ [\d.]+ · n²/.test(random.key) && random.key.includes('the shape of O(n²)'), `the key says ${random.key}`);
+  await page.selectOption('.growth-shape', 'sorted');
+  await page.waitForFunction(() => /≈ [\d.]+ · n(?!²| log)/.test(document.querySelector('.growth-key li').textContent) && /^Measured/.test(document.querySelector('.growth .try-status').textContent), null, { timeout: 60000 });
+  await page.selectOption('.growth-other', 'sorting/merge-sort');
+  await page.waitForFunction(() => /Merge sort, measured: ≈ [\d.]+ · n log₂ n/.test(document.querySelector('.growth-key').textContent) && /^Measured/.test(document.querySelector('.growth .try-status').textContent), null, { timeout: 60000 });
+});
+
+await check('growth: a run can be stopped and carried on', async (page) => {
+  await page.addInitScript(() => {
+    // Hold the counts back a little, so that there is something to stop.
+    const post = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (...given) { setTimeout(() => post.apply(this, given), 300); };
+  });
+  await page.goto(`${origin}/topics/sorting/bubble-sort/`);
+  await loaded(page);
+  await page.click('.growth > summary');
+  await page.waitForFunction(() => document.querySelectorAll('.growth .lab-table tbody tr').length >= 2);
+  expect((await page.textContent('.growth .try-status')) === 'Running…', 'it does not say that it is running');
+  await page.click('.growth-run');
+  expect((await page.textContent('.growth .try-status')) === 'Stopped.', 'it did not stop');
+  await page.waitForTimeout(800);
+  const stopped = await page.locator('.growth .lab-table tbody tr').count();
+  await page.click('.growth-run');
+  await page.waitForFunction((n) => /^Measured/.test(document.querySelector('.growth .try-status').textContent) && document.querySelectorAll('.growth .lab-table tbody tr').length > n, stopped, { timeout: 60000 });
+});
+
+await check('phone: a race and a growth panel are no wider than 320 pixels', async (page) => {
+  const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
+  for (const query of ['', '?group=matching&size=48', '?group=search-trees&shape=sorted&size=48&seed=999999']) {
+    await page.goto(`${origin}/race/${query}`);
+    await raced(page, 4);
+    await page.click('[data-race=end]');
+    expect((await wide()) <= 320, `the race page is ${await wide()} pixels wide${query && ` at ${query}`}`);
+  }
+  for (const topic of ['sorting/insertion-sort', 'strings/boyer-moore']) {
+    await growth(page, topic);
+    expect((await wide()) <= 320, `the page of ${topic} is ${await wide()} pixels wide`);
+  }
+}, { viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true });
 
 const box = (page, selector) => page.evaluate((q) => {
   const { top, bottom, left, width, height } = document.querySelector(q).getBoundingClientRect();

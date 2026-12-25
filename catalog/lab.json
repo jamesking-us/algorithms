@@ -29,6 +29,22 @@
       {
         "id": "few-distinct",
         "title": "Four distinct values"
+      },
+      {
+        "id": "nearly-sorted",
+        "title": "Sorted, but for a few neighbours swapped"
+      },
+      {
+        "id": "smallest-last",
+        "title": "Sorted, but the smallest value is last"
+      },
+      {
+        "id": "four-runs",
+        "title": "Four sorted runs, end to end"
+      },
+      {
+        "id": "organ-pipe",
+        "title": "Organ pipe: up, then down"
       }
     ],
     "measures": [
@@ -89,6 +105,9 @@
       "sorting/timsort": {
         "min_run": 8
       }
+    },
+    "with_n": {
+      "k": "the largest value, which stays below 4n in these inputs"
     }
   },
   {
@@ -194,6 +213,80 @@
       "trees/binary-search-tree",
       "trees/avl-tree",
       "trees/red-black-tree"
-    ]
+    ],
+    "repeated": "insertion"
+  },
+  {
+    "id": "matching",
+    "title": "Finding a pattern in a text",
+    "about": "Each algorithm looks for every place where one pattern occurs in a text of n characters. The pattern is a quarter as long as the text, so an algorithm that compares the whole pattern at every place does work that grows like n\u00b2.",
+    "generator": "match",
+    "sizes": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "trials": 3,
+    "shapes": [
+      {
+        "id": "cut-out",
+        "title": "Random letters A, C, G, T; the pattern is cut from the text"
+      },
+      {
+        "id": "strangers",
+        "title": "The pattern uses letters the text does not"
+      },
+      {
+        "id": "last-differs",
+        "title": "All As, but the pattern ends in B"
+      },
+      {
+        "id": "first-differs",
+        "title": "All As, but the pattern begins with B"
+      },
+      {
+        "id": "all-same",
+        "title": "All As: the pattern is everywhere"
+      }
+    ],
+    "measures": [
+      {
+        "id": "all",
+        "title": "Characters and table cells",
+        "ops": {
+          "text.compare": 1,
+          "text.get": 1,
+          "grid.get": 1,
+          "grid.set": 1
+        }
+      },
+      {
+        "id": "comparisons",
+        "title": "Character comparisons",
+        "ops": {
+          "text.compare": 1
+        }
+      }
+    ],
+    "topics": [
+      "strings/naive-pattern-matching",
+      "strings/knuth-morris-pratt",
+      "strings/boyer-moore",
+      "strings/boyer-moore-horspool",
+      "strings/rabin-karp",
+      "strings/z-algorithm"
+    ],
+    "shown": [
+      "strings/naive-pattern-matching",
+      "strings/knuth-morris-pratt",
+      "strings/boyer-moore",
+      "strings/rabin-karp"
+    ],
+    "with_n": {
+      "m": "the length of the pattern, which is a quarter of n in these inputs"
+    }
   }
 ]

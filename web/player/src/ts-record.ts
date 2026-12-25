@@ -135,3 +135,42 @@ export async function recordTypeScript(topic: string, data: unknown, source: str
   if (text) result.output = text.length <= PRINTED ? text : `${text.slice(0, PRINTED)}\n… (more was printed)`;
   return result;
 }
+
+/** Operations written in one count: past this a run is taken to be too long to wait for. */
+export const COUNT_LIMIT = 4_000_000;
+
+export interface CountResult {
+  /** How many times each operation was recorded, over all the runs together. */
+  ops?: Record<string, number>;
+  /** All the events written, annotations included: a measure of how long the runs were. */
+  events?: number;
+  error?: string;
+}
+
+/**
+ * Runs a topic's TypeScript on several inputs and counts the operations, keeping no recording: that
+ * of a large run would be huge. So it is not held to LIMIT, which is about what can be watched.
+ */
+export async function countTypeScript(inputs: unknown[], source: string, loader: Loader = byEval): Promise<CountResult> {
+  const ops: Record<string, number> = {};
+  let events = 0;
+  const sink = {
+    write(text: string) {
+      if (++events > COUNT_LIMIT) throw new Error('the run is too long to count');
+      // Every event begins {"op":"...": reading only that is several times faster than parsing the line.
+      const op = text.slice(7, text.indexOf('"', 7));
+      ops[op] = (ops[op] ?? 0) + 1;
+    },
+    line: () => 0,
+  };
+  const quiet = () => {};
+  const console = { log: quiet, info: quiet, warn: quiet, error: quiet, debug: quiet };
+  try {
+    const exported: Exports = {};
+    (await loader(compile(source)))(() => algoviz, exported, console);
+    for (const data of inputs) exported.run!(structuredClone(data), new algoviz.Tracer(sink));
+    return { ops, events };
+  } catch (error) {
+    return { error: (error as Error).message };
+  }
+}

@@ -47,7 +47,8 @@ import { base } from '../../lib/catalog';
 </Base>
 
 <script>
-  import { describeFit, fit, ticks, type Fit } from '../../lib/growth';
+  import { describeFit, fit, type Fit } from '../../lib/growth';
+  import { GrowthChart, colourKey, number } from '../../lib/growth-chart';
 
   interface Named { id: string; title: string }
   interface Series { topic: string; title: string; counts: Record<string, Record<string, number[]>> }
@@ -55,9 +56,6 @@ import { base } from '../../lib/catalog';
     id: string; title: string; about: string; sizes: number[]; trials: number;
     shapes: Named[]; measures: Named[]; shown: string[]; series: Series[];
   }
-
-  const SVG = 'http://www.w3.org/2000/svg';
-  const HUES = 8;
 
   const root = document.querySelector<HTMLElement>('.lab')!;
   const base = root.dataset.base!;
@@ -67,29 +65,13 @@ import { base } from '../../lib/catalog';
   const logBox = document.querySelector<HTMLInputElement>('#lab-log')!;
   const about = root.querySelector<HTMLElement>('.lab-about')!;
   const legend = root.querySelector<HTMLElement>('.lab-legend')!;
-  const chart = root.querySelector<HTMLElement>('.lab-chart')!;
-  const plot = root.querySelector<SVGSVGElement>('.lab-plot')!;
-  const tip = root.querySelector<HTMLElement>('.lab-tip')!;
+  const chart = new GrowthChart(root.querySelector<HTMLElement>('.lab-chart')!);
   const thead = root.querySelector<HTMLElement>('.lab-table thead')!;
   const tbody = root.querySelector<HTMLElement>('.lab-table tbody')!;
 
   let labs: Lab[] = [];
   let lab: Lab;
   let shown = new Set<string>();
-  /** The size the readout is on, as an index into lab.sizes, or -1 when nothing is being read. */
-  let reading = -1;
-  /** Set by draw(): moves the crosshair and fills the readout. */
-  let read: (index: number) => void = () => {};
-
-  const number = (value: number): string =>
-    value.toLocaleString('en', { maximumFractionDigits: value < 100 && !Number.isInteger(value) ? 1 : 0 });
-
-  function el<K extends keyof SVGElementTagNameMap>(name: K, attrs: Record<string, string | number>, parent: Element): SVGElementTagNameMap[K] {
-    const node = document.createElementNS(SVG, name);
-    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
-    parent.appendChild(node);
-    return node;
-  }
 
   function options(select: HTMLSelectElement, items: Named[], chosen: string): void {
     select.replaceChildren(
@@ -103,18 +85,6 @@ import { base } from '../../lib/catalog';
     );
   }
 
-  /** A series keeps its colour and line style whatever else is shown: both come from its place in the experiment. */
-  const hue = (index: number): string => `var(--series-${(index % HUES) + 1})`;
-  const second = (index: number): boolean => index >= HUES;
-
-  function key(index: number): HTMLElement {
-    const span = document.createElement('span');
-    span.className = 'lab-key';
-    span.style.setProperty('--c', hue(index));
-    if (second(index)) span.dataset.second = '';
-    return span;
-  }
-
   function choose(id: string, params: URLSearchParams | null): void {
     lab = labs.find((item) => item.id === id) ?? labs[0];
     pick.value = lab.id;
@@ -125,12 +95,12 @@ import { base } from '../../lib/catalog';
     const asked = (params?.get('show') ?? '').split(',').filter((topic) => lab.series.some((s) => s.topic === topic));
     shown = new Set(asked.length ? asked : lab.shown);
     about.textContent = lab.about;
-    reading = -1;
+    chart.read(-1);
     legend.replaceChildren(
       ...lab.series.map((series, index) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.append(key(index), document.createTextNode(series.title));
+        button.append(colourKey(index), document.createTextNode(series.title));
         button.setAttribute('aria-pressed', String(shown.has(series.topic)));
         button.addEventListener('click', () => {
           if (shown.has(series.topic)) shown.delete(series.topic);
@@ -164,155 +134,12 @@ import { base } from '../../lib/catalog';
     });
     const visible = rows.filter((row) => row.visible);
 
-    // -- the plot ---------------------------------------------------------------------
-    const width = Math.max(360, chart.clientWidth);
-    const height = Math.round(Math.min(520, Math.max(320, width * 0.5)));
-    const m = { left: 66, right: width < 640 ? 18 : 170, top: 38, bottom: 46 };
-    const labelled = m.right > 100;
-    plot.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    plot.setAttribute('width', String(width));
-    plot.setAttribute('height', String(height));
-    plot.setAttribute('aria-label', `${measureTitle} against input size n for ${visible.map((r) => r.series.title).join(', ') || 'no algorithms'}`);
-    plot.replaceChildren();
-
-    const all = visible.flatMap((row) => row.counts);
-    const top = Math.max(1, ...all);
-    const positive = all.filter((v) => v > 0);
-    const floor = log ? Math.max(0.5, Math.min(1, ...positive)) : 0;
-    const first = sizes[0];
-    const last = sizes[sizes.length - 1];
-    const x = (n: number): number => {
-      const t = log ? (Math.log2(n) - Math.log2(first)) / (Math.log2(last) - Math.log2(first)) : (n - 0) / (last - 0);
-      return m.left + t * (width - m.left - m.right);
-    };
-    const yTicks = log
-      ? Array.from({ length: Math.ceil(Math.log10(top)) + 1 }, (_, k) => 10 ** k).filter((v) => v >= floor)
-      : ticks(top);
-    const ceiling = log ? 10 ** Math.ceil(Math.log10(top)) : Math.max(top, yTicks[yTicks.length - 1]);
-    const y = (v: number): number => {
-      const t = log
-        ? (Math.log10(Math.max(v, floor)) - Math.log10(floor)) / (Math.log10(ceiling) - Math.log10(floor))
-        : v / ceiling;
-      return height - m.bottom - t * (height - m.top - m.bottom);
-    };
-
-    const grid = el('g', { class: 'lab-grid' }, plot);
-    for (const v of yTicks) {
-      el('line', { x1: m.left, x2: width - m.right, y1: y(v), y2: y(v) }, grid);
-      el('text', { x: m.left - 10, y: y(v), dy: '0.32em', 'text-anchor': 'end' }, grid).textContent = number(v);
-    }
-    // Sizes double, so on a linear axis the small ones crowd together: label from the right and skip any that would touch.
-    let free = Infinity;
-    for (let k = sizes.length - 1; k >= 0; k--) {
-      const at = x(sizes[k]);
-      el('line', { x1: at, x2: at, y1: height - m.bottom, y2: height - m.bottom + 5 }, grid);
-      if (free - at < 30) continue;
-      el('text', { x: at, y: height - m.bottom + 20, 'text-anchor': 'middle' }, grid).textContent = String(sizes[k]);
-      free = at;
-    }
-    el('text', { x: (m.left + width - m.right) / 2, y: height - 6, 'text-anchor': 'middle', class: 'lab-axis' }, grid).textContent =
-      'n, the size of the input';
-    el('text', { x: 14, y: 14, class: 'lab-axis' }, grid).textContent = measureTitle;
-
-    const cross = el('line', { class: 'lab-cross', y1: m.top, y2: height - m.bottom, visibility: 'hidden' }, plot);
-
-    const dots: SVGGraphicsElement[][] = [];
-    for (const row of visible) {
-      const group = el('g', { style: `--c: ${hue(row.index)}` }, plot);
-      if (second(row.index)) group.setAttribute('data-second', '');
-      if (row.fit) {
-        // The fitted law, drawn as a smooth curve across the sizes measured.
-        const steps = 48;
-        const points = Array.from({ length: steps + 1 }, (_, k) => {
-          const n = log ? first * (last / first) ** (k / steps) : first + ((last - first) * k) / steps;
-          return `${x(n).toFixed(1)},${y(row.fit!.at(n)).toFixed(1)}`;
-        });
-        el('polyline', { class: 'lab-fit', points: points.join(' ') }, group);
-      }
-      dots.push(
-        row.counts.map((count, k) => {
-          // Zero has no place on a logarithmic axis: the readout and the table still give it.
-          const hide = log && count <= 0 ? { visibility: 'hidden' } : {};
-          if (second(row.index)) {
-            const side = 7.5;
-            return el('rect', {
-              class: 'lab-dot', x: x(sizes[k]) - side / 2, y: y(count) - side / 2, width: side, height: side,
-              transform: `rotate(45 ${x(sizes[k])} ${y(count)})`, ...hide,
-            }, group);
-          }
-          return el('circle', { class: 'lab-dot', cx: x(sizes[k]), cy: y(count), r: 4.5, ...hide }, group);
-        }),
-      );
-    }
-
-    // Names at the right-hand end of each curve, nudged apart where curves finish close together.
-    if (labelled) {
-      const ends = visible
-        .filter((row) => !log || row.counts[row.counts.length - 1] > 0)
-        .map((row) => ({ row, at: y(row.counts[row.counts.length - 1]) }))
-        .sort((a, b) => a.at - b.at);
-      const gap = 17;
-      for (let k = 1; k < ends.length; k++) ends[k].at = Math.max(ends[k].at, ends[k - 1].at + gap);
-      const over = ends.length ? ends[ends.length - 1].at - (height - m.bottom) : 0;
-      if (over > 0) {
-        ends[ends.length - 1].at -= over;
-        for (let k = ends.length - 2; k >= 0; k--) ends[k].at = Math.min(ends[k].at, ends[k + 1].at - gap);
-      }
-      for (const { row, at } of ends) {
-        const group = el('g', { class: 'lab-end', style: `--c: ${hue(row.index)}` }, plot);
-        if (second(row.index)) group.setAttribute('data-second', '');
-        el('line', { x1: width - m.right + 12, x2: width - m.right + 26, y1: at, y2: at }, group);
-        el('text', { x: width - m.right + 32, y: at, dy: '0.32em' }, group).textContent = row.series.title;
-      }
-    }
-
-    // -- the readout ------------------------------------------------------------------
-    read = (index: number): void => {
-      reading = index;
-      dots.forEach((list) => list.forEach((dot, k) => dot.classList.toggle('lab-on', k === index)));
-      if (index < 0 || !visible.length) {
-        cross.setAttribute('visibility', 'hidden');
-        tip.hidden = true;
-        return;
-      }
-      const at = x(sizes[index]);
-      cross.setAttribute('x1', String(at));
-      cross.setAttribute('x2', String(at));
-      cross.setAttribute('visibility', 'visible');
-      const head = document.createElement('div');
-      head.className = 'lab-tip-head';
-      head.textContent = `n = ${sizes[index]}`;
-      const list = [...visible].sort((a, b) => b.counts[index] - a.counts[index]).map((row) => {
-        const line = document.createElement('div');
-        line.className = 'lab-tip-row';
-        const value = document.createElement('strong');
-        value.textContent = number(row.counts[index]);
-        const name = document.createElement('span');
-        name.textContent = row.series.title;
-        line.append(key(row.index), value, name);
-        return line;
-      });
-      tip.replaceChildren(head, ...list);
-      tip.hidden = false;
-      // Beside the crosshair, on whichever side has room.
-      const room = at + 16 + tip.offsetWidth < width - 8;
-      tip.style.left = `${room ? at + 16 : at - 16 - tip.offsetWidth}px`;
-      tip.style.top = `${m.top + 6}px`;
-    };
-    read(Math.min(reading, sizes.length - 1));
-
-    plot.onpointermove = (event) => {
-      const box = plot.getBoundingClientRect();
-      const at = ((event.clientX - box.left) / box.width) * width;
-      let nearest = 0;
-      sizes.forEach((n, k) => {
-        if (Math.abs(x(n) - at) < Math.abs(x(sizes[nearest]) - at)) nearest = k;
-      });
-      if (nearest !== reading) read(nearest);
-    };
-    plot.onpointerleave = () => {
-      if (document.activeElement !== plot) read(-1);
-    };
+    chart.draw({
+      sizes,
+      rows: visible.map(({ series, index, counts, fit: found }) => ({ title: series.title, index, counts, at: found?.at ?? null })),
+      measure: measureTitle,
+      log,
+    });
 
     // -- the table --------------------------------------------------------------------
     const headRow = document.createElement('tr');
@@ -337,7 +164,7 @@ import { base } from '../../lib/catalog';
         const link = document.createElement('a');
         link.href = `${base}topics/${row.series.topic}/`;
         link.textContent = row.series.title;
-        name.append(key(row.index), link);
+        name.append(colourKey(row.index), link);
         tr.appendChild(name);
         for (const count of row.counts) {
           const td = document.createElement('td');
@@ -357,15 +184,6 @@ import { base } from '../../lib/catalog';
       }),
     );
   }
-
-  plot.addEventListener('focus', () => read(reading < 0 ? lab.sizes.length - 1 : reading));
-  plot.addEventListener('blur', () => read(-1));
-  plot.addEventListener('keydown', (event) => {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (!step) return;
-    event.preventDefault();
-    read(Math.max(0, Math.min(lab.sizes.length - 1, reading + step)));
-  });
 
   pick.addEventListener('change', () => choose(pick.value, null));
   shapePick.addEventListener('change', draw);
