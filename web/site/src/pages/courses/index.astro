@@ -1,5 +1,6 @@
 ---
 // Course packs: the catalog arranged as playlists in a teaching order, with a note for the instructor on each topic.
+import Ticks from '../../components/Ticks.astro';
 import Base from '../../layouts/Base.astro';
 import { base, courses, modules, topics } from '../../lib/catalog';
 
@@ -57,4 +58,5 @@ const count = (course: (typeof all)[number]) => course.units.reduce((sum, unit) 
       </section>
     ))
   }
+  <Ticks within=".units" />
 </Base>

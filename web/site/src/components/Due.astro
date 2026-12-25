@@ -1,0 +1,22 @@
+---
+// "3 topics are due for review", when any are, and nothing otherwise.
+import { base } from '../lib/catalog';
+import '../styles/progress.css';
+---
+
+<p class="due browse" hidden><a href={`${base()}review/`}></a></p>
+
+<script>
+  import { dueAt, load, onElsewhere } from '../lib/progress';
+
+  const line = document.querySelector<HTMLElement>('.due');
+  if (line) {
+    const show = () => {
+      const count = dueAt(load(), Date.now()).length;
+      line.hidden = count === 0;
+      line.querySelector('a')!.textContent = count === 1 ? '1 topic is due for review' : `${count} topics are due for review`;
+    };
+    show();
+    onElsewhere(show);
+  }
+</script>

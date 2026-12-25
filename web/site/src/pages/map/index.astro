@@ -1,0 +1,603 @@
+---
+// The map of the catalog: every topic, with a line from each to the topics it opens up.
+import Base from '../../layouts/Base.astro';
+import { base, courses, keywords, modules, topicGraph, topics } from '../../lib/catalog';
+import { layout, reach } from '../../lib/map';
+import '../../styles/map.css';
+import '../../styles/progress.css';
+
+const links = topicGraph();
+const map = layout(links);
+const about = new Map(topics().map((topic) => [topic.id, topic]));
+const also = keywords();
+const groups = modules()
+  .map((module) => ({ dir: module.dir, name: module.name, ids: links.ids.filter((id) => links.module[id] === module.dir) }))
+  .filter((module) => module.ids.length > 0);
+const playlists = courses().map(({ id, title, summary, units }) => ({
+  id,
+  title,
+  summary,
+  units: units.map((unit) => ({ title: unit.title, topics: unit.topics.map(([topic]) => topic).filter((topic) => about.has(topic)) })),
+}));
+const count = links.ids.reduce((sum, id) => sum + links.before[id].length, 0);
+// What the drawing needs, with each topic given once and then by its number.
+const number = new Map(links.ids.map((id, k) => [id, k]));
+const spots = new Map(map.spots.map((spot) => [spot.id, spot]));
+const round = (value: number) => Math.round(value * 1000) / 1000;
+const data = {
+  topics: links.ids.map((id) => {
+    const { x, y } = spots.get(id)!;
+    return [id, about.get(id)!.title, about.get(id)!.summary, round(x), round(y), links.before[id].map((first) => number.get(first)), reach(links.after, id).size, links.depth[id], also[id] ?? ''];
+  }),
+  names: Object.fromEntries(groups.map((group) => [group.dir, group.name])),
+  // The full names are too long to stand beside the bands: the folder's name says enough.
+  short: Object.fromEntries(groups.map(({ dir }) => [dir, dir[0].toUpperCase() + dir.slice(1).replaceAll('-', ' ')])),
+  map: { ...map, spots: [] },
+  courses: playlists,
+};
+const href = (id: string) => `${base()}topics/${id}/`;
+---
+
+<Base title="Map of the catalog · Visual Algorithms" description={`${links.ids.length} algorithms and data structures drawn as a map of what to learn before what.`}>
+  <section class="compare-head map-top">
+    <h1>Map of the catalog</h1>
+    <p>
+      {links.ids.length} topics and {count} links. A line runs from a topic to each one it prepares you for, left to right.
+      The number over a column is the length of the longest chain of topics that comes before it.
+    </p>
+  </section>
+
+  <div class="map-tools" role="search" aria-label="Find a place on the map">
+    <div class="map-search">
+      <label class="visually-hidden" for="map-find">Find a topic on the map</label>
+      <input id="map-find" type="search" placeholder="Find a topic" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="map-found" aria-autocomplete="list" />
+      <ul id="map-found" role="listbox" aria-label="Topics found" hidden></ul>
+    </div>
+    <label>
+      <span class="visually-hidden">Module</span>
+      <select id="map-module">
+        <option value="">All modules</option>
+        {groups.map((group) => <option value={group.dir}>{group.name}</option>)}
+      </select>
+    </label>
+    <label>
+      <span class="visually-hidden">Course</span>
+      <select id="map-course">
+        <option value="">No course</option>
+        {playlists.map((course) => <option value={course.id}>Course: {course.title}</option>)}
+      </select>
+    </label>
+    <div class="map-views" role="group" aria-label="View">
+      <button type="button" data-view="map" aria-pressed="true">Map</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
+  </div>
+
+  <div class="map-page">
+    <div class="map-stage">
+      <canvas id="map" tabindex="0" role="application" aria-label="Map of topics" aria-describedby="map-help"></canvas>
+      <div class="map-tip" hidden></div>
+      <div class="map-foot">
+        <ul class="map-key" aria-label="Key">
+          <li><i class="map-key-next"></i>What next</li>
+          <li><i class="map-key-done">✓</i>Watched</li>
+          <li><i class="map-key-before"></i>Before the chosen topic</li>
+          <li><i class="map-key-after"></i>After it</li>
+        </ul>
+        <div class="map-buttons">
+          <button type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+          <button type="button" data-zoom="all" aria-label="Show the whole map" title="Show the whole map (0)">All</button>
+        </div>
+      </div>
+    </div>
+    <aside class="map-side" aria-label="The chosen topic, and what to watch next"></aside>
+    <div class="map-list" hidden>
+      <p class="map-none" hidden>No topic matches.</p>
+      {groups.map((group) => (
+        <section data-module={group.dir}>
+          <h2>{group.name}</h2>
+          <ul>
+            {group.ids.map((id) => (
+              <li data-topic={id}>
+                <a class="map-title" href={href(id)}>{about.get(id)!.title}</a>
+                {links.before[id].length > 0 && <p class="map-before">Before this: {links.before[id].map((other, k) => <Fragment>{k > 0 && ', '}<a href={href(other)}>{about.get(other)!.title}</a></Fragment>)}</p>}
+                {links.after[id].length > 0 && <p class="map-after">Opens up: {links.after[id].map((other, k) => <Fragment>{k > 0 && ', '}<a href={href(other)}>{about.get(other)!.title}</a></Fragment>)}</p>}
+                {links.before[id].length + links.after[id].length === 0 && <p>Stands on its own.</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  <noscript>
+    <style is:inline>.map-tools, .map-stage, .map-side, .map-progress { display: none !important; } .map-page { display: block !important; } .map-list[hidden] { display: block !important; }</style>
+  </noscript>
+  <p id="map-help" class="map-help">
+    Click or tap a dot to see what leads to it. Zoom with the wheel, two fingers or the buttons, and drag to move.
+    With the map in focus, <kbd>←</kbd> and <kbd>→</kbd> follow the links from the chosen topic, <kbd>↑</kbd> and <kbd>↓</kbd> go
+    through the others beside it, <kbd>Enter</kbd> goes to what is said about it, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>0</kbd> shows
+    everything and <kbd>Esc</kbd> lets go. The list holds the same links as text.
+  </p>
+  <p class="visually-hidden" id="map-said" role="status"></p>
+
+  <section class="map-progress" aria-labelledby="map-progress-title">
+    <h2 id="map-progress-title">What you have watched</h2>
+    <p>
+      <strong id="map-total">0 of {links.ids.length} topics watched.</strong>{' '}
+      A topic counts when you have played or stepped one of its runs to the end on its page. This is kept in this browser
+      only: nothing is sent anywhere. <a href={`${base()}review/`}>Your reviews</a>
+    </p>
+    <div class="map-modules">
+      {groups.map((group) => (
+        <button type="button" data-module={group.dir} aria-pressed="false" title={`Show ${group.name} on the map`}>
+          <span class="map-swatch"></span>
+          <span class="map-name">{group.name}</span>
+          <span class="map-count">0 / {group.ids.length}</span>
+          <span class="map-bar"><span></span></span>
+        </button>
+      ))}
+    </div>
+    <div class="map-keep">
+      <button type="button" id="map-export">Save to a file</button>
+      <button type="button" id="map-import">Add from a file</button>
+      <button type="button" id="map-clear">Clear everything</button>
+      <input type="file" id="map-file" accept="application/json,.json" hidden />
+      <span role="status" id="map-kept"></span>
+    </div>
+    <p class="map-help">The file holds what you have watched and your reviews, to take to another browser.</p>
+  </section>
+
+  <script type="application/json" id="map-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+
+  <script>
+    import { type Graph, type Layout, linked, reach, walk, whatNext, type Direction } from '../../lib/map';
+    import { MapView, type Dot } from '../../lib/mapview';
+    import { change, exported, forget, imported, load, merge, onElsewhere, watchedAt, watchedTopics } from '../../lib/progress';
+
+    type Row = [string, string, string, number, number, number[], number, number, string];
+    interface Course { id: string; title: string; summary: string; units: { title: string; topics: string[] }[] }
+    const data = JSON.parse(document.getElementById('map-data')!.textContent!) as { topics: Row[]; names: Record<string, string>; short: Record<string, string>; map: Layout; courses: Course[] };
+    const base = document.body.dataset.base!;
+    const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+
+    const ids = data.topics.map(([id]) => id);
+    const summaries = new Map(data.topics.map(([id, , summary]) => [id, summary]));
+    const dots = new Map(data.topics.map(([id, title, , x, y, before, weight]): [string, Dot] => [id, { id, title, module: id.split('/')[0], x, y, weight, before: before.map((k) => ids[k]) }]));
+    const links: Graph = { ids, module: {}, before: {}, after: Object.fromEntries(ids.map((id) => [id, []])), depth: {}, warnings: [] };
+    for (const [id, , , , , , , depth] of data.topics) {
+      links.module[id] = dots.get(id)!.module;
+      links.before[id] = dots.get(id)!.before;
+      links.depth[id] = depth;
+      for (const first of links.before[id]) links.after[first].push(id);
+    }
+    const plain = (text: string) => ` ${text.toLowerCase().replace(/[^a-z0-9*+]+/g, ' ').trim()}`;
+    const searched = data.topics.map(([id, title, summary, , , , , , also]) => ({ id, title: plain(title), all: plain(`${title} ${also} ${summary}`) }));
+
+    const canvas = find<HTMLCanvasElement>('#map');
+    const side = find('.map-side');
+    const box = find<HTMLInputElement>('#map-find');
+    const found = find('#map-found');
+    const moduleChoice = find<HTMLSelectElement>('#map-module');
+    const courseChoice = find<HTMLSelectElement>('#map-course');
+    const said = find('#map-said');
+    const kept = find('#map-kept');
+    const list = find('.map-list');
+    const tip = find('.map-tip');
+    const view = new MapView(canvas, data.map, [...dots.values()], data.short);
+
+    let chosen: string | null = null;
+    let cameFrom: string | null = null;
+    let course: Course | null = null;
+    let module: string | null = null;
+    let listing = false;
+    let matches: string[] | null = null;
+    let progress = load();
+
+    // -- building the panel ------------------------------------------------------------------
+
+    function make<K extends keyof HTMLElementTagNameMap>(tag: K, set: Partial<HTMLElementTagNameMap[K]> = {}, ...inside: (Node | string)[]): HTMLElementTagNameMap[K] {
+      const element = Object.assign(document.createElement(tag), set);
+      element.append(...inside);
+      return element;
+    }
+    /** A topic as a link that chooses it on the map. */
+    const pick = (id: string, small = ''): HTMLLIElement => {
+      const link = make('a', { href: `#topic=${id}` }, dots.get(id)!.title);
+      link.dataset.topic = id;
+      const watched = watchedAt(progress, id) !== null;
+      if (watched) link.append(make('span', { className: 'visually-hidden' }, ' (watched)'));
+      const item = make('li', { className: watched ? 'watched' : '' }, link);
+      if (small) item.append(make('small', {}, small));
+      return item;
+    };
+    const picks = (all: string[], className: string, note: (id: string) => string = () => '') => make('ol', { className: `map-picks ${className}` }, ...all.map((id) => pick(id, note(id))));
+    /** The first few of a long list, with the rest behind a line that says how many. */
+    const folded = (all: string[], className: string, note?: (id: string) => string): Node[] => {
+      const SHOWN = 10;
+      if (all.length <= SHOWN + 2) return [picks(all, className, note)];
+      return [picks(all.slice(0, SHOWN), className, note), make('details', {}, make('summary', {}, `${all.length - SHOWN} more`), picks(all.slice(SHOWN), className, note))];
+    };
+
+    function topicPanel(id: string): Node[] {
+      const title = make('h2', { tabIndex: -1 }, dots.get(id)!.title);
+      const close = make('button', { type: 'button', className: 'map-close', title: 'Let go of this topic (Esc)' }, 'Close');
+      close.addEventListener('click', () => { choose(null); canvas.focus({ preventScroll: true }); });
+      const at = watchedAt(progress, id);
+      const out: Node[] = [
+        make('div', { className: 'map-crumb' }, `${data.names[links.module[id]]}${at === null ? '' : ' · watched'}`, close),
+        title,
+        make('p', {}, summaries.get(id)!),
+        make('a', { className: 'map-open', href: `${base}topics/${id}/` }, 'Open its page'),
+      ];
+      const chain = reach(links.before, id);
+      const after = links.after[id].slice().sort((a, b) => dots.get(b)!.weight - dots.get(a)!.weight);
+      out.push(make('h3', {}, 'Before this'));
+      if (chain.size > 0) {
+        const direct = links.before[id].length;
+        if (chain.size > direct) out.push(make('p', { className: 'map-note' }, `${direct === 1 ? 'The first is' : `The first ${direct} are`} needed directly, the rest lead up to ${direct === 1 ? 'it' : 'them'}.`));
+        out.push(...folded([...chain.keys()], 'map-chain', (other) => (chain.get(other) === 1 ? 'directly' : '')));
+      } else out.push(make('p', { className: 'map-note' }, linked(links, id) ? 'Nothing: this is a place to start.' : 'Nothing: this topic stands on its own.'));
+      if (after.length > 0) out.push(make('h3', {}, 'After this'), ...folded(after, 'map-opens'));
+      return out;
+    }
+
+    function coursePanel(shown: Course): Node[] {
+      const all = shown.units.flatMap((unit) => unit.topics);
+      const watched = all.filter((id) => watchedAt(progress, id) !== null).length;
+      const close = make('button', { type: 'button', className: 'map-close' }, 'Close');
+      close.addEventListener('click', () => setCourse(''));
+      let from = 1;
+      return [
+        make('div', { className: 'map-crumb' }, 'Course', close),
+        make('h2', { tabIndex: -1 }, shown.title),
+        make('p', {}, shown.summary),
+        make('p', { className: 'map-note' }, `${watched} of ${all.length} watched. The line on the map runs through them in teaching order. `, make('a', { href: `${base}courses/#${shown.id}` }, 'Notes for the instructor')),
+        ...shown.units.flatMap((unit) => {
+          const topics = picks(unit.topics, 'map-ordered');
+          topics.start = from;
+          topics.style.counterReset = `place ${from - 1}`;
+          from += unit.topics.length;
+          return [make('h3', {}, unit.title), topics];
+        }),
+      ];
+    }
+
+    const suggestions = () => {
+      const watched = watchedTopics(progress).map(([id]) => id);
+      const all = whatNext(links, watched, ids.length);
+      return { watched, next: (module ? all.filter((id) => links.module[id] === module) : all).slice(0, 7) };
+    };
+
+    function nextPanel(): Node[] {
+      const { watched, next } = suggestions();
+      const last = watched.find((id) => dots.has(id));
+      const where = module ? ` in ${data.names[module]}` : '';
+      const seen = new Set(watched);
+      // How many topics are still to watch before each. With none ready, the ones that need fewest are the way in.
+      const missing = (id: string) => [...reach(links.before, id).keys()].filter((first) => !seen.has(first)).length;
+      const nearest = next.length > 0 ? [] : ids
+        .filter((id) => links.module[id] === module && !seen.has(id) && linked(links, id))
+        .map((id) => ({ id, missing: missing(id) }))
+        .sort((a, b) => a.missing - b.missing || dots.get(b.id)!.weight - dots.get(a.id)!.weight)
+        .slice(0, 7);
+      const why = next.length === 0
+        ? nearest.length > 0
+          ? `Every topic left${where} has something before it that you have not watched. These need the fewest: choose one to see what.`
+          : `You have watched everything${where} that has a place on the lines.`
+        : last
+          ? `You have watched everything directly before these${where}. The nearest to ${dots.get(last)!.title}, which you watched last, come first.`
+          : `Places to start${where}: these need no other topic first. The ones that lead furthest come first.`;
+      const due = make('p', { className: 'map-note' }, make('a', { href: `${base}review/` }, 'Your reviews'), ' bring back the topics you have answered questions on.');
+      if (nearest.length > 0) return [make('h2', { tabIndex: -1 }, 'What next'), make('p', {}, why), picks(nearest.map(({ id }) => id), 'map-next', (id) => `${missing(id)} before it`), due];
+      return [make('h2', { tabIndex: -1 }, 'What next'), make('p', {}, why), picks(next, 'map-next', (id) => data.short[links.module[id]]), due];
+    }
+
+    // -- showing the state ---------------------------------------------------------------------
+
+    function show(): void {
+      const chain = new Set(chosen ? reach(links.before, chosen).keys() : []);
+      view.focus = {
+        chosen,
+        chain,
+        opens: new Set(chosen ? links.after[chosen] : []),
+        path: course ? course.units.flatMap((unit) => unit.topics) : [],
+        module,
+        matches: matches && new Set(matches),
+        next: new Set(suggestions().next),
+        watched: new Set(watchedTopics(progress).map(([id]) => id)),
+      };
+      view.draw();
+      side.replaceChildren(...(chosen ? topicPanel(chosen) : course ? coursePanel(course) : nextPanel()));
+      side.scrollTop = 0;
+      moduleChoice.value = module ?? '';
+      courseChoice.value = course?.id ?? '';
+
+      const total = ids.filter((id) => watchedAt(progress, id) !== null).length;
+      find('#map-total').textContent = `${total} of ${ids.length} topics watched.`;
+      for (const button of document.querySelectorAll<HTMLElement>('.map-modules button')) {
+        const of = ids.filter((id) => links.module[id] === button.dataset.module);
+        const done = of.filter((id) => watchedAt(progress, id) !== null).length;
+        button.querySelector('.map-count')!.textContent = `${done} / ${of.length}`;
+        button.querySelector<HTMLElement>('.map-bar span')!.style.width = `${(100 * done) / of.length}%`;
+        button.querySelector<HTMLElement>('.map-swatch')!.style.background = view.colour(button.dataset.module!);
+        button.setAttribute('aria-pressed', String(button.dataset.module === module));
+      }
+
+      find('.map-page').classList.toggle('map-listing', listing);
+      find('.map-stage').hidden = listing;
+      side.hidden = listing;
+      list.hidden = !listing;
+      for (const button of document.querySelectorAll<HTMLElement>('.map-views button')) button.setAttribute('aria-pressed', String((button.dataset.view === 'list') === listing));
+      if (listing) showList();
+      const params = new URLSearchParams();
+      if (chosen) params.set('topic', chosen);
+      if (module) params.set('module', module);
+      if (course) params.set('course', course.id);
+      if (listing) params.set('view', 'list');
+      // A topic's name keeps its slash, so that the address can be read and typed.
+      const address = params.toString().replaceAll('%2F', '/');
+      history.replaceState(null, '', address ? `#${address}` : location.pathname + location.search);
+    }
+
+    function showList(): void {
+      const path = course && new Set(course.units.flatMap((unit) => unit.topics));
+      const hits = matches && new Set(matches);
+      let any = false;
+      for (const section of list.querySelectorAll<HTMLElement>('section')) {
+        let shown = 0;
+        for (const item of section.querySelectorAll<HTMLElement>('li')) {
+          const id = item.dataset.topic!;
+          item.hidden = (module !== null && links.module[id] !== module) || (path !== null && !path.has(id)) || (hits !== null && !hits.has(id));
+          item.classList.toggle('watched', watchedAt(progress, id) !== null);
+          item.classList.toggle('map-here', id === chosen);
+          if (!item.hidden) shown++;
+        }
+        section.hidden = shown === 0;
+        any ||= shown > 0;
+      }
+      find('.map-none').hidden = any;
+    }
+
+    function choose(id: string | null, how: 'stay' | 'move' | 'reveal' = 'stay', from: string | null = null): void {
+      chosen = id;
+      cameFrom = from;
+      matches = null;
+      show();
+      if (id) {
+        const [before, after] = [links.before[id], links.after[id]];
+        const words = (some: string[]) => (some.length === 0 ? 'nothing' : some.map((other) => dots.get(other)!.title).join(', '));
+        said.textContent = `${dots.get(id)!.title}. ${data.names[links.module[id]]}. Before this: ${words(before)}. Opens up ${after.length} ${after.length === 1 ? 'topic' : 'topics'}.`;
+        if (how === 'move') view.show([id, ...reach(links.before, id).keys(), ...links.after[id]]);
+        if (how === 'reveal') view.reveal(id);
+      }
+    }
+
+    /** On a phone the panel is under the map: bring its first lines up from below the screen. */
+    function peek(): void {
+      const { top } = side.getBoundingClientRect();
+      const hidden = top + 190 - window.innerHeight;
+      if (hidden > 0) window.scrollBy({ top: hidden, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+
+    function setModule(dir: string, move = true): void {
+      module = data.names[dir] ? dir : null;
+      chosen = null;
+      if (module) course = null;
+      show();
+      if (!move) return;
+      if (module) view.show(ids.filter((id) => links.module[id] === module && linked(links, id)));
+      else view.whole();
+    }
+
+    function setCourse(id: string): void {
+      course = data.courses.find((one) => one.id === id) ?? null;
+      chosen = null;
+      if (course) module = null;
+      show();
+      if (course) view.show(course.units.flatMap((unit) => unit.topics));
+      else view.whole();
+    }
+
+    // -- the address -------------------------------------------------------------------------
+
+    function readAddress(): void {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const [topic, dir] = [params.get('topic'), params.get('module')];
+      module = dir && data.names[dir] ? dir : null;
+      course = data.courses.find((one) => one.id === params.get('course')) ?? null;
+      listing = params.get('view') === 'list';
+      if (topic && dots.has(topic)) choose(topic, 'move');
+      else {
+        choose(null);
+        if (course) view.show(course.units.flatMap((unit) => unit.topics), false);
+        else if (module) view.show(ids.filter((id) => links.module[id] === module && linked(links, id)), false);
+      }
+    }
+    window.addEventListener('hashchange', readAddress);
+
+    // -- search ---------------------------------------------------------------------------------
+
+    let active = -1;
+    const lookUp = (): string[] | null => {
+      const words = plain(box.value).split(' ').filter(Boolean);
+      if (words.length === 0) return null;
+      const text = plain(box.value);
+      return searched
+        .filter((topic) => words.every((word) => topic.all.includes(` ${word}`)))
+        .map((topic) => ({ id: topic.id, score: topic.title.startsWith(text) ? 0 : topic.title.includes(text) ? 1 : words.every((word) => topic.title.includes(` ${word}`)) ? 2 : 3 }))
+        .sort((a, b) => a.score - b.score || dots.get(b.id)!.weight - dots.get(a.id)!.weight)
+        .map(({ id }) => id);
+    };
+    const closeFound = () => {
+      found.hidden = true;
+      box.setAttribute('aria-expanded', 'false');
+      box.removeAttribute('aria-activedescendant');
+      active = -1;
+    };
+    const take = (id: string) => {
+      closeFound();
+      box.value = '';
+      if (listing) {
+        listing = false;
+      }
+      choose(id, 'move');
+      peek();
+    };
+    const setActive = (k: number) => {
+      const options = [...found.querySelectorAll<HTMLElement>('[role=option]')];
+      if (options.length === 0) return;
+      active = (k + options.length) % options.length;
+      options.forEach((option, at) => option.setAttribute('aria-selected', String(at === active)));
+      box.setAttribute('aria-activedescendant', options[active].id);
+      options[active].scrollIntoView({ block: 'nearest' });
+    };
+    box.addEventListener('input', () => {
+      matches = lookUp();
+      const first = (matches ?? []).slice(0, 8);
+      found.replaceChildren(...first.map((id, k) => {
+        const option = make('li', { id: `map-found-${k}` }, make('span', {}, dots.get(id)!.title), make('small', {}, data.names[links.module[id]]));
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', 'false');
+        // Before the box loses the focus, which closes the list.
+        option.addEventListener('pointerdown', (event) => event.preventDefault());
+        option.addEventListener('click', () => take(id));
+        return option;
+      }));
+      active = -1;
+      box.removeAttribute('aria-activedescendant');
+      found.hidden = first.length === 0 || listing;
+      box.setAttribute('aria-expanded', String(!found.hidden));
+      if (matches) said.textContent = matches.length === 0 ? 'No topic matches.' : `${matches.length} ${matches.length === 1 ? 'topic' : 'topics'} found.`;
+      box.classList.toggle('map-nothing', matches !== null && matches.length === 0);
+      view.focus = { ...view.focus, matches: matches && matches.length > 0 ? new Set(matches) : null };
+      view.draw();
+      if (listing) showList();
+    });
+    box.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        setActive(active < 0 && event.key === 'ArrowUp' ? -1 : active + (event.key === 'ArrowDown' ? 1 : -1));
+      } else if (event.key === 'Enter' && matches && matches.length > 0) {
+        event.preventDefault();
+        take(matches[Math.max(0, active)]);
+        if (!side.hidden) canvas.focus({ preventScroll: true });
+      } else if (event.key === 'Escape') {
+        box.value = '';
+        box.dispatchEvent(new Event('input'));
+      }
+    });
+    box.addEventListener('blur', closeFound);
+
+    // -- the map's own controls ------------------------------------------------------------------
+
+    view.onChoose = (id) => {
+      if (id === null && chosen === null) return;
+      choose(id);
+      if (id) peek();
+    };
+    view.onHover = (id, x, y) => {
+      tip.hidden = id === null;
+      if (id === null) return;
+      tip.textContent = dots.get(id)!.title;
+      const half = Math.min(tip.offsetWidth / 2, canvas.clientWidth / 2 - 4);
+      tip.style.left = `${Math.min(canvas.clientWidth - half - 4, Math.max(half + 4, x))}px`;
+      tip.style.top = `${y}px`;
+      tip.classList.toggle('map-tip-below', y < 70);
+    };
+    for (const button of document.querySelectorAll<HTMLElement>('[data-zoom]')) {
+      button.addEventListener('click', () => {
+        if (button.dataset.zoom === 'all') view.whole();
+        else view.zoomBy(button.dataset.zoom === 'in' ? 1.7 : 1 / 1.7, undefined, undefined, true);
+      });
+    }
+    const ARROWS: Record<string, Direction> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+    canvas.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const direction = ARROWS[event.key];
+      if (direction) {
+        const row = (id: string) => dots.get(id)!.y;
+        if (!chosen) {
+          // The walk starts at the first suggestion, or with the course or module on show.
+          const start = course?.units[0].topics[0] ?? suggestions().next[0] ?? ids.find((id) => !module || links.module[id] === module);
+          if (start) choose(start, 'reveal');
+        } else {
+          const to = walk(links, chosen, direction, cameFrom, row);
+          if (to) choose(to, 'reveal', direction === 'left' || direction === 'right' ? chosen : cameFrom);
+          else said.textContent = direction === 'left' ? 'Nothing comes before this.' : direction === 'right' ? 'This opens up nothing further.' : 'No more on this side.';
+        }
+      } else if (event.key === 'Enter') side.querySelector<HTMLElement>('h2')?.focus();
+      else if (event.key === '+' || event.key === '=') view.zoomBy(1.7, undefined, undefined, true);
+      else if (event.key === '-' || event.key === '_') view.zoomBy(1 / 1.7, undefined, undefined, true);
+      else if (event.key === '0') view.whole();
+      else if (event.key === 'Escape') {
+        if (chosen) choose(null);
+        else if (course || module) { course = null; setModule(''); }
+        else return;
+      } else return;
+      event.preventDefault();
+    });
+    side.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLElement>('a[data-topic]');
+      // Opened in a new tab, the link is an address like any other.
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      choose(link.dataset.topic!, 'move');
+      side.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+      if (side.getBoundingClientRect().top < 0) side.scrollIntoView({ block: 'start' });
+    });
+    moduleChoice.addEventListener('change', () => setModule(moduleChoice.value));
+    courseChoice.addEventListener('change', () => setCourse(courseChoice.value));
+    for (const button of document.querySelectorAll<HTMLElement>('.map-views button')) {
+      button.addEventListener('click', () => {
+        listing = button.dataset.view === 'list';
+        show();
+        if (listing) list.querySelector('.map-here')?.scrollIntoView({ block: 'center' });
+      });
+    }
+    for (const button of document.querySelectorAll<HTMLElement>('.map-modules button')) {
+      button.addEventListener('click', () => {
+        setModule(module === button.dataset.module ? '' : button.dataset.module!);
+        find('.map-tools').scrollIntoView({ block: 'start' });
+      });
+    }
+
+    // -- keeping, moving and clearing what has been watched ------------------------------------------
+
+    const again = () => {
+      progress = load();
+      show();
+    };
+    onElsewhere(again);
+    find('#map-export').addEventListener('click', () => {
+      const link = make('a', { download: 'visual-algorithms-progress.json', href: URL.createObjectURL(new Blob([exported(load())], { type: 'application/json' })) });
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+      kept.textContent = 'Saved.';
+    });
+    const file = find<HTMLInputElement>('#map-file');
+    find('#map-import').addEventListener('click', () => file.click());
+    file.addEventListener('change', async () => {
+      const [one] = file.files ?? [];
+      file.value = '';
+      if (!one) return;
+      const read = one.size < 5_000_000 ? imported(await one.text().catch(() => '')) : null;
+      if (!read) {
+        kept.textContent = 'That is not a file saved from this page.';
+        return;
+      }
+      const done = change((held) => merge(held, read));
+      again();
+      kept.textContent = done ? `Added to what was here: ${watchedTopics(done).length} topics watched, ${Object.keys(done.quizzes).length} with reviews.` : 'This browser would not keep it.';
+    });
+    find('#map-clear').addEventListener('click', () => {
+      if (!window.confirm('Forget every topic you have watched and all your reviews? This cannot be undone.')) return;
+      forget();
+      again();
+      kept.textContent = 'Cleared.';
+    });
+
+    readAddress();
+  </script>
+</Base>

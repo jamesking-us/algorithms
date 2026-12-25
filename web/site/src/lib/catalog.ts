@@ -3,6 +3,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+import { graph, type Graph } from './map';
+
 /** Every language a topic can be implemented in, in the order of the source tabs. */
 export type Lang = 'python' | 'cpp' | 'csharp' | 'java' | 'typescript' | 'go' | 'rust' | 'c';
 export const LANGS: Lang[] = ['python', 'cpp', 'csharp', 'java', 'typescript', 'go', 'rust', 'c'];
@@ -163,4 +165,27 @@ export function source(topic: Topic, lang: Lang): string | null {
 /** The site's base path with exactly one trailing slash. */
 export function base(): string {
   return import.meta.env.BASE_URL.replace(/\/*$/, '/');
+}
+
+/** For each topic, the topics to understand first. A topic that is not in the file has none listed. */
+export function prerequisites(): Record<string, string[]> {
+  return JSON.parse(readFileSync(join(CATALOG, 'prerequisites.json'), 'utf-8')).topics;
+}
+
+let links: Graph | null = null;
+
+/** The links between the topics that are ready, in the catalog's order. What is wrong with the data is said once. */
+export function topicGraph(): Graph {
+  if (!links) {
+    const ready = new Map(topics().map((topic) => [topic.id, topic]));
+    links = graph(
+      modules().flatMap((module) => module.topics.flatMap(({ id }) => {
+        const topic = ready.get(id);
+        return topic ? [{ id, title: topic.title, module: module.dir }] : [];
+      })),
+      prerequisites(),
+    );
+    for (const warning of links.warnings) console.warn(`prerequisites: ${warning}`);
+  }
+  return links;
 }

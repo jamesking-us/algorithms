@@ -1,0 +1,34 @@
+---
+// Marks the topics the reader has watched, on a page that lists topics. Put it after the lists:
+// each entry is an <li> with a link to the topic's page, inside an element that matches `within`.
+interface Props {
+  within: string;
+}
+import '../styles/progress.css';
+---
+
+<span hidden class="ticks" data-within={Astro.props.within}></span>
+
+<script>
+  import { load, onElsewhere, watchedAt } from '../lib/progress';
+
+  const show = () => {
+    const progress = load();
+    for (const { dataset } of document.querySelectorAll<HTMLElement>('.ticks')) {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>(`${dataset.within} li > a[href*="/topics/"]`)) {
+        const id = /topics\/([^/]+\/[^/]+)\//.exec(link.getAttribute('href')!)?.[1];
+        const watched = id !== undefined && watchedAt(progress, id) !== null;
+        link.parentElement!.classList.toggle('watched', watched);
+        const said = link.querySelector('.tick-said');
+        if (watched && !said) {
+          const words = document.createElement('span');
+          words.className = 'tick-said visually-hidden';
+          words.textContent = ' (watched)';
+          link.append(words);
+        } else if (!watched) said?.remove();
+      }
+    }
+  };
+  show();
+  onElsewhere(show);
+</script>

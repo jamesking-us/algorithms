@@ -1,4 +1,6 @@
 ---
+import Due from '../components/Due.astro';
+import Ticks from '../components/Ticks.astro';
 import Base from '../layouts/Base.astro';
 import { base, concepts, keywords, languageCounts, modules, topics } from '../lib/catalog';
 
@@ -51,6 +53,7 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
       <div><strong>{planned}</strong><span>planned</span></div>
       <div><strong>{languageCounts().length}</strong><span>languages</span></div>
     </div>
+    <Due />
   </section>
 
   {
@@ -122,6 +125,8 @@ const featured = showcase.length >= 4 ? showcase : topics().slice(0, 12);
       ))
     }
   </div>
+
+  <Ticks within=".modules" />
 
   <script is:inline>
     (() => {
