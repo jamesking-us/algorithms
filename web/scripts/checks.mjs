@@ -18,7 +18,7 @@
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -198,7 +198,7 @@ function say(text) {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
 }
 
-function main([command, file]) {
+async function main([command, file]) {
   if (command !== 'plan' && command !== 'run') {
     console.error('usage: node scripts/checks.mjs plan|run [passed.json]');
     return 2;
@@ -208,20 +208,32 @@ function main([command, file]) {
   const now = fingerprints(tree, git('show', `HEAD:${SMOKE}`));
   const passed = read(file);
   const todo = due(now, passed, process.env.CHECKS === 'all');
-  const smoke = todo.filter((group) => group !== 'audit');
+  // The live lecture is tried only where its service runs beside the site (see smoke.mjs). Elsewhere it is
+  // passed over, and not written down as passed.
+  const live = !todo.includes('live') || (await fetch('http://127.0.0.1:8787/health', { signal: AbortSignal.timeout(1500) }).then((response) => response.ok, () => false));
+  const smoke = todo.filter((group) => group !== 'audit' && (group !== 'live' || live));
   const audit = todo.includes('audit');
   const rest = GROUPS.filter((group) => !todo.includes(group));
   say(todo.length > 0 ? `Browser checks to run: ${todo.join(', ')}.` : 'Browser checks to run: none.');
   if (rest.length > 0) say(`Not run, because nothing they depend on has changed since they passed: ${rest.join(', ')}.`);
+  if (!live) say('The live lecture is not tried here: its service is not running on this machine.');
   if (command === 'plan') return 0;
 
   let failed = 0;
   const node = (...args) => spawnSync(process.execPath, args, { cwd: web, stdio: 'inherit' }).status === 0;
   if (smoke.length > 0) {
-    if (node('scripts/smoke.mjs', `--groups=${smoke.join(',')}`)) {
-      for (const group of smoke) passed[group] = now[group];
-      write(file, passed);
-    } else failed += 1;
+    // smoke.mjs says which groups had a check that failed. A group that passed is written down even so,
+    // and is not run again because another failed. With nothing said (it stopped early), none is.
+    const report = resolve(web, '.cache', 'checks', 'smoke.json');
+    mkdirSync(dirname(report), { recursive: true });
+    rmSync(report, { force: true });
+    const fine = node('scripts/smoke.mjs', `--groups=${smoke.join(',')}`, `--report=${report}`);
+    const said = read(report);
+    const broken = Array.isArray(said.failed) ? said.failed : smoke;
+    rmSync(report, { force: true });
+    for (const group of smoke) if (!broken.includes(group)) passed[group] = now[group];
+    write(file, passed);
+    if (!fine || broken.length > 0) failed += 1;
   }
   if (audit) {
     if (node('scripts/audit.mjs', '--fresh', `--sample=${SAMPLE}`) && node('scripts/audit-report.mjs', '--check')) {
@@ -232,4 +244,4 @@ function main([command, file]) {
   return failed > 0 ? 1 : 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(await main(process.argv.slice(2)));

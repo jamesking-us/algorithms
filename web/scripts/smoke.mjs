@@ -10,7 +10,7 @@
 //
 // A build runs the groups that a change touches: see scripts/checks.mjs, which also lists the groups.
 
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -34,6 +34,8 @@ const server = await serve();
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 let failed = 0;
+/** The groups with a check that failed, written to the file named by --report= for checks.mjs to read. */
+const failedGroups = new Set();
 
 function expect(condition, message) {
   if (!condition) throw new Error(message);
@@ -58,6 +60,7 @@ async function check(name, body, settings = {}) {
     console.log(`ok    ${name} (${((Date.now() - began) / 1000).toFixed(1)} s)`);
   } catch (error) {
     failed += 1;
+    failedGroups.add(name.slice(0, name.indexOf(':')));
     console.log(`FAIL  ${name}: ${error.message.split('\n')[0]}`);
   }
   await context.close();
@@ -1080,6 +1083,8 @@ if (liveThere) await check('live: a phone follows the lecture and answers its qu
 
 await browser.close();
 server.close();
+const report = process.argv.find((arg) => arg.startsWith('--report='))?.slice('--report='.length);
+if (report) writeFileSync(report, JSON.stringify({ failed: [...failedGroups] }));
 if (failed > 0) {
   console.log(`${failed} failed`);
   process.exit(1);
