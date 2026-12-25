@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
 import { anchor, base, concepts, languages, modules, topics, LANG_NAMES, type Topic } from '../../lib/catalog';
@@ -15,7 +15,9 @@ interface Props {
 const { topic } = Astro.props;
 const module = modules().find((m) => m.letter === topic.module);
 const lesson = await getEntry('lessons', topic.id);
-const Lesson = lesson ? (await render(lesson)).Content : null;
+// A table wider than a phone scrolls in a box of its own, so the page does not.
+const text = lesson?.rendered?.html.replaceAll('<table>', '<div class="table-scroll"><table>').replaceAll('</table>', '</table></div>');
+if (lesson && !text) throw new Error(`the lesson of ${topic.id} came out empty`);
 const complexity = Object.entries(topic.complexity ?? {});
 const langs = languages(topic);
 const shows = concepts().flatMap((group) => group.terms.filter((concept) => concept.topics.includes(topic.id)));
@@ -99,7 +101,7 @@ const jsonLd = {
     )
   }
 
-  {Lesson && <article class="lesson"><Lesson /></article>}
+  {text && <article class="lesson" set:html={text} />}
 
   <script>
     import type { AlgoPlayer } from '../../../../player/src/player';

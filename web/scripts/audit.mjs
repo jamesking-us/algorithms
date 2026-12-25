@@ -221,7 +221,7 @@ function measureInPage(step) {
     captionLines: caption && text ? Math.round(text.getBoundingClientRect().height / (parseFloat(captionStyle.lineHeight) || parseFloat(captionStyle.fontSize) * 1.4)) : 0,
     // The stage is empty and says when the picture starts.
     waiting: !(document.querySelector('.ap-waiting')?.hidden ?? true),
-    pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+    pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   };
 }
 

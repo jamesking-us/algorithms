@@ -58,8 +58,9 @@ export function keepAboveKeyboard(element: HTMLElement, bar: HTMLElement, line: 
     const now = [seen.width, seen.height, seen.pageTop, window.scrollY].map(Math.round).join();
     const settled = now === last;
     last = now;
-    // While a phone is turned, the page has its new size for half a second before the rest does.
-    if (!settled || Math.abs(seen.width - across) > 1) return null;
+    // While a phone is turned, the page has its new size for half a second before the rest does. Nearly the same
+    // is the same: something wider than the screen can stretch what the browser says is seen a little.
+    if (!settled || Math.abs(seen.width * seen.scale - across) > across * 0.15) return null;
     // A browser's own bars coming and going cover less than this.
     return seen.height < full - Math.min(100, full * 0.25) ? { top, bottom: top + seen.height } : null;
   };

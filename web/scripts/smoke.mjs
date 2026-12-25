@@ -246,6 +246,17 @@ await check('phone: nothing typed into is small enough to zoom', async (page) =>
   }
 }, PHONE);
 
+await check('phone: a wide table scrolls by itself, not the page', async (page) => {
+  await page.goto(`${origin}/topics/searching/compressed-posting-lists/`);
+  await loaded(page);
+  const [over, table] = await page.evaluate(() => {
+    const box = document.querySelector('.lesson .table-scroll');
+    return [document.documentElement.scrollWidth - document.documentElement.clientWidth, box.scrollWidth - box.clientWidth];
+  });
+  expect(over <= 0, `the page is ${over} pixels wider than the phone`);
+  expect(table > 0, 'the table no longer needs to scroll: check another');
+}, PHONE);
+
 await check('phone: two quick taps on a control do not zoom', async (page) => {
   for (const path of ['topics/graphs/dijkstra/', 'compare/', 'lecture/']) {
     await page.goto(`${origin}/${path}`);
@@ -287,7 +298,7 @@ for (const [name, held, language, wait] of [
       let [above, wide, pageTop, behind] = [null, null, 0, 0]; // until played, as the page is
       const seen = Object.assign(new EventTarget(), { offsetLeft: 0, scale: 1 });
       const tall = () => above ?? innerHeight;
-      Object.defineProperty(seen, 'width', { get: () => wide ?? innerWidth });
+      Object.defineProperty(seen, 'width', { get: () => wide ?? document.documentElement.clientWidth });
       Object.defineProperty(seen, 'height', { get: tall });
       Object.defineProperty(seen, 'pageTop', { get: () => pageTop });
       Object.defineProperty(seen, 'offsetTop', { get: () => pageTop - behind });
@@ -307,7 +318,7 @@ for (const [name, held, language, wait] of [
           await new Promise((done) => setTimeout(done, 30));
         }
       };
-      window.freeze = () => { wide = innerWidth; dispatchEvent(new Event('orientationchange')); };
+      window.freeze = () => { wide = seen.width; dispatchEvent(new Event('orientationchange')); };
       window.turned = (to) => { [wide, above] = [null, to]; seen.dispatchEvent(new Event('resize')); follow(); };
       window.moves = 0;
       const scrollBy = window.scrollBy.bind(window);
