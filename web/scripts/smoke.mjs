@@ -6,6 +6,9 @@
 //
 //   npm run build && node scripts/smoke.mjs            every check
 //   node scripts/smoke.mjs editor                      only the checks whose name contains "editor"
+//   node scripts/smoke.mjs --groups=editor,phone       only these groups: the word before the colon in a name
+//
+// A build runs the groups that a change touches: see scripts/checks.mjs, which also lists the groups.
 
 import { readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -13,9 +16,18 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 import { serve } from './audit.mjs';
+import { GROUPS } from './checks.mjs';
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const only = process.argv[2] ?? '';
+const asked = process.argv[2] ?? '';
+const groups = asked.startsWith('--groups=') ? asked.slice('--groups='.length).split(',') : null;
+const only = groups ? '' : asked;
+/** Whether a check of this name is to run. A group that checks.mjs does not list would never run in a build. */
+function wanted(name) {
+  const group = name.slice(0, name.indexOf(':'));
+  if (!GROUPS.includes(group)) throw new Error(`"${group}" is not a group listed in scripts/checks.mjs`);
+  return groups ? groups.includes(group) : name.includes(only);
+}
 const experiments = JSON.parse(readFileSync(resolve(web, '..', 'catalog', 'experiments.json'), 'utf8')).experiments;
 
 const server = await serve();
@@ -30,7 +42,7 @@ function expect(condition, message) {
 const PHONE = { viewport: { width: 393, height: 660 }, hasTouch: true, isMobile: true };
 
 async function check(name, body, settings = {}) {
-  if (!name.includes(only)) return;
+  if (!wanted(name)) return;
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block', acceptDownloads: true, ...settings });
   // The lecture page asks a service of its own whether live lectures are on (see /live). These checks
   // do not depend on the answer, or on the network: here it says no, except to the check that brings its own.
@@ -983,7 +995,7 @@ await check('phone: the map, the reviews and a topic page fit 320 pixels', async
 // (`npm run dev` in /live), and says so when none does.
 const LIVE = 'http://127.0.0.1:8787';
 const liveThere = await fetch(`${LIVE}/health`, { signal: AbortSignal.timeout(1500) }).then((response) => response.ok, () => false);
-if (!liveThere && 'live: a phone follows the lecture and answers its question'.includes(only)) {
+if (!liveThere && wanted('live: a phone follows the lecture and answers its question')) {
   console.log('skip  live: a phone follows the lecture and answers its question (no service on this machine)');
 }
 if (liveThere) await check('live: a phone follows the lecture and answers its question', async (page) => {

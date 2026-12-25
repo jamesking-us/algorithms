@@ -159,13 +159,33 @@ jobs:
       # sample of the animations on three screen sizes for an empty stage, a page wider than its
       # screen and errors in the console (the whole catalog is looked at with `npm run audit`).
       # Before the cards, which can take longer than all the rest: a failure here should show early.
+      #
+      # All of them take about 25 minutes, so a build runs only those that its change touches.
+      # `web/scripts/checks.mjs` says which files each group of checks depends on, and writes down a
+      # fingerprint of those files when the group passes; a group whose files are as they were then is
+      # not run again. What has passed is kept between builds. A build started by hand, or a commit
+      # whose message contains [all checks], runs every one.
+      - name: Restore what the browser checks have passed on
+        uses: actions/cache/restore@v4
+        with:
+          path: web/.cache/checks
+          key: checks-${{ github.sha }}
+          restore-keys: checks-
       - name: Browser checks
         timeout-minutes: 45
+        env:
+          CHECKS: ${{ (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[all checks]')) && 'all' || '' }}
         run: |
           npx playwright install --with-deps chromium
-          npm run smoke
-          npm run audit:check
+          node scripts/checks.mjs run .cache/checks/passed.json
         working-directory: web
+      # Also after a failure: a group that passed has passed, whatever another did.
+      - name: Keep what the browser checks have passed on
+        if: always() && hashFiles('web/.cache/checks/passed.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: web/.cache/checks
+          key: checks-${{ hashFiles('web/.cache/checks/passed.json') }}
 
       # The picture shown when a link to a page is shared, one per topic. They are kept between
       # builds, and only the ones whose recording, title or player has changed are drawn again.
