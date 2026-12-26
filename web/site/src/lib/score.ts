@@ -4,23 +4,26 @@
 // them to show a reader where they stand, and the service (/live) uses the same ones to work out a
 // signed-in reader's place on a leaderboard, so the two cannot disagree.
 //
-// Points come from three things, each with the moment it happened:
-//   watched  a run followed to its end                                  10
-//   passed   a sitting of at least five questions, four in five right   30
-//   kept     coming back days later and still knowing it, up to four times a topic (the boxes of the reviews)   10 each
-// so a topic is worth 80 at most, and nothing is earned twice.
+// Points come from four things, each with the moment it happened:
+//   watched    a run followed to its end                                  10
+//   passed     a sitting of at least five questions, four in five right   30
+//   kept       coming back days later and still knowing it, up to four times a topic (the boxes of the reviews)   10 each
+//   challenge  the five topics of a week's challenge all passed within that week (lib/challenge.ts)   50
+// so a topic is worth 80 at most, a week 50 more, and nothing is earned twice.
 
-import { ENOUGH, climbs, type Progress, type Session } from './progress';
+import { ENOUGH, WEEK, climbs, type Progress, type Session } from './progress';
 
 /** The share of right answers that passes a topic, in a sitting of at least ENOUGH questions. */
 export const PASS = 0.8;
-export const POINTS = { watched: 10, passed: 30, kept: 10 } as const;
+export const POINTS = { watched: 10, passed: 30, kept: 10, challenge: 50 } as const;
+/** How many topics a week's challenge has. */
+export const CHALLENGE = 5;
 /** The most a topic can earn. */
 export const MOST = POINTS.watched + POINTS.passed + 4 * POINTS.kept;
 
 export type Kind = keyof typeof POINTS;
 
-/** Something that earned points. */
+/** Something that earned points. `id` is a topic, or for a challenge the moment its week began, as text. */
 export interface Gain {
   at: number;
   points: number;
@@ -64,6 +67,14 @@ export function gains(progress: Progress, known: (id: string) => boolean = () =>
     // Coming back counts from the sitting that passed the topic on: what was tried before it earns nothing,
     // and passing on a second day is a pass, not a pass and a coming back at once.
     for (const at of climbs(sessions.filter((session) => session.at >= passed))) add(at, 'kept', id);
+  }
+  // A week's challenge counts if the record bears it out: enough topics that exist, each with a sitting
+  // that passes inside that week. Which topics the week asked for is the page's business (lib/challenge.ts).
+  for (const [week, at] of Object.entries(progress.challenges ?? {})) {
+    const from = Number(week);
+    if (weekStart(from) !== from || at < from || at >= from + WEEK) continue;
+    const within = Object.entries(progress.quizzes).filter(([id, sessions]) => known(id) && sessions.some((session) => session.at >= from && session.at <= at && passes(session)));
+    if (within.length >= CHALLENGE) add(at, 'challenge', week);
   }
   return out.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id) || a.kind.localeCompare(b.kind));
 }

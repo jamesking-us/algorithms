@@ -30,6 +30,7 @@ const TO_LAST_BOX = 4;
 
 const NUMBERS: [need: number, name: string][] = [[10, 'Ten passed'], [50, 'Fifty passed'], [100, 'One hundred passed'], [250, 'Two hundred and fifty passed']];
 const RUNS: [need: number, name: string][] = [[3, 'Three days in a row'], [7, 'Seven days in a row'], [30, 'Thirty days in a row']];
+const WEEKS: [need: number, name: string][] = [[1, 'A weekly challenge'], [4, 'Four weekly challenges'], [12, 'Twelve weekly challenges']];
 
 /** Whether the catalog has a topic. */
 export function knows(outline: Outline): (id: string) => boolean {
@@ -54,6 +55,7 @@ export function badges(progress: Progress, outline: Outline, now: number): Badge
   const whole = (id: string, name: string, how: string, topics: string[]) => count(id, name, how, topics.flatMap((topic) => passed.get(topic) ?? []), topics.length);
 
   const times = [...passed.values()];
+  const weekly = all.filter((gain) => gain.kind === 'challenge').map((gain) => gain.at);
   const total = outline.modules.reduce((sum, module) => sum + module.topics.length, 0);
   const lasting = Object.entries(progress.quizzes).flatMap(([id, sessions]) => {
     const at = known(id) ? climbs(sessions)[TO_LAST_BOX - 1] : undefined;
@@ -79,6 +81,7 @@ export function badges(progress: Progress, outline: Outline, now: number): Badge
     count('passed-all', 'The whole catalog', `Pass all ${total} topics.`, times, total),
     ...RUNS.map(([need, name]) => count(`streak-${need}`, name, `Watch a topic or answer questions on ${need} days in a row.`, reached, need)),
     count('kept-10', 'Ten kept for good', 'Bring 10 topics to the last interval of the reviews, 35 days.', lasting, 10),
+    ...WEEKS.map(([need, name]) => count(`challenge-${need}`, name, need === 1 ? 'Pass all five topics of a week\'s challenge inside the week.' : `Finish the weekly challenge in ${need} weeks.`, weekly, need)),
     ...outline.courses.map(({ id, name, topics }) => whole(`course-${id}`, `Course: ${name}`, `Pass all ${topics.length} topics of the course.`, topics)),
     ...outline.modules.map(({ id, name, topics }) => whole(`module-${id}`, name, `Pass all ${topics.length} topics of the module.`, topics.map(([topic]) => topic))),
   ];

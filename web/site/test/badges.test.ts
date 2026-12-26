@@ -21,7 +21,7 @@ const badge = (progress: Progress, id: string, now = noon(300), of = small) => b
 describe('badges', () => {
   it('are all unearned for an empty record, each with a name, a line and somewhere to go', () => {
     const all = badges(empty(), outline(), noon(1));
-    expect(all.length).toBe(1 + 1 + 4 + 1 + 3 + 1 + courses().length + modules().length);
+    expect(all.length).toBe(1 + 1 + 4 + 1 + 3 + 1 + 3 + courses().length + modules().length);
     expect(new Set(all.map((one) => one.id)).size).toBe(all.length);
     expect(new Set(all.map((one) => one.name)).size).toBe(all.length);
     for (const one of all) {
@@ -55,7 +55,7 @@ describe('badges', () => {
   it('reach the larger numbers in the real catalog', () => {
     const real = outline();
     const everything = passing(topics().map((topic) => topic.id));
-    expect(badges(everything, real, noon(300)).filter((one) => one.at === null).map((one) => one.id)).toEqual(['watched-1', 'streak-3', 'streak-7', 'streak-30', 'kept-10']);
+    expect(badges(everything, real, noon(300)).filter((one) => one.at === null).map((one) => one.id)).toEqual(['watched-1', 'streak-3', 'streak-7', 'streak-30', 'kept-10', 'challenge-1', 'challenge-4', 'challenge-12']);
     const some = passing(topics().slice(0, 100).map((topic) => topic.id));
     for (const [need, got] of [[50, true], [100, true], [250, false]] as const) expect(badge(some, `passed-${need}`, noon(300), real).at !== null).toBe(got);
   });

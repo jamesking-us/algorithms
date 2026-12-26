@@ -1197,6 +1197,52 @@ await check('today: the home page plays the algorithm of the day, and the next d
   }
 });
 
+await check('challenge: the five of the week are on the home page, and passing the last of them finishes it', async (page) => {
+  await page.goto(`${origin}/`);
+  await page.waitForSelector('.challenge:not([hidden])');
+  expect(/^Five from \S/.test(await page.textContent('.challenge h2')), `it is called "${await page.textContent('.challenge h2')}"`);
+  expect((await page.textContent('.challenge-said')).startsWith('None passed yet this week.') && (await page.textContent('.challenge-left')).startsWith('Until '), await page.textContent('.challenge-said'));
+  const ids = await page.$$eval('.challenge-topics a', (links) => links.map((link) => new URL(link.href).pathname.replace(/^.*\/topics\/|\/$/g, '')));
+  expect(ids.length === 5 && new Set(ids).size === 5 && new Set(ids.map((id) => id.split('/')[0])).size === 1, `the five are ${ids.join(', ')}`);
+  // The week's file is the one the page worked out for itself, and next week's is another.
+  const weeks = Number(await page.getAttribute('.challenge', 'data-weeks'));
+  // Week 0 began on Monday 5 January 1970.
+  const week = Math.floor((Date.now() / DAY - 4) / 7) % weeks;
+  const file = async (k) => (await (await fetch(`${origin}/challenge/${k % weeks}.json`)).json());
+  expect((await file(week)).topics.map((topic) => topic.id).join() === ids.join(), 'the page shows another week than this one');
+  expect((await file(week + 1)).module.id !== (await file(week)).module.id, 'next week is on the same module');
+
+  // Four passed since Monday, and the fifth passed only last week: four count.
+  await page.evaluate(([key, topics, day]) => {
+    const now = Date.now();
+    const monday = (Math.floor((now / day - 4) / 7) * 7 + 4) * day;
+    const sitting = (at) => [{ at, right: 5, asked: 5 }];
+    localStorage.setItem(key, JSON.stringify({ watched: {}, quizzes: Object.fromEntries(topics.map((id, k) => [id, sitting(k < 4 ? Math.max(monday, now - (k + 1) * 1000) : monday - day)])) }));
+  }, [PROGRESS, ids, DAY]);
+  await page.reload();
+  await page.waitForSelector('.challenge[data-passed="4"]');
+  expect((await page.locator('.challenge-topics li.passed').count()) === 4 && (await page.textContent('.challenge-said')) === '4 of 5 passed this week.', await page.textContent('.challenge-said'));
+  expect((await page.textContent('.challenge-topics li.passed span')) === ' (passed this week)', 'a passed topic is told by its colour alone');
+  const over = await page.evaluate(() => document.querySelector('.challenge').scrollWidth - document.querySelector('.challenge').clientWidth);
+  expect(over <= 0, `the panel is ${over} pixels wider than its room`);
+
+  // The fifth, passed again now.
+  await page.click('.challenge-topics li:not(.passed) a');
+  await loaded(page);
+  await page.click('.ap-quiz-toggle');
+  for (let k = 0; k < 5; k++) await answerNext(page, true);
+  await page.waitForFunction(() => document.querySelector('.notice').textContent === 'Weekly challenge finished. +50 points', null, { timeout: 40000 });
+  expect(await page.evaluate((key) => Object.keys(JSON.parse(localStorage.getItem(key)).challenges ?? {}).length === 1, PROGRESS), 'the week is not written down as finished');
+  await page.goto(`${origin}/me/`);
+  await page.waitForSelector('.challenge.challenge-done');
+  expect((await page.textContent('.challenge-left')) === 'Finished' && (await page.textContent('.challenge-said')).startsWith('All five passed. The next five come on '), await page.textContent('.challenge-said'));
+  await page.waitForSelector('[data-badge=challenge-1].me-got');
+  expect((await page.textContent('.me-gains li:first-child')).startsWith('Weekly challenge: the week of ') && (await page.textContent('.me-gains li:first-child b')) === '+50', await page.textContent('.me-gains li:first-child'));
+  await page.setViewportSize({ width: 320, height: 640 });
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(wide <= 0, `with the challenge on it the progress page is ${wide} pixels wider than a 320 pixel screen`);
+});
+
 // The room, the accounts and the leaderboards are a service of its own (see /live). The checks of them
 // use a copy on this machine: one that answers already, or one started here and stopped at the end. On
 // a build machine they are passed over unless CHECKS_SERVICE=1 says to try, and say so.

@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** The groups of scripts/smoke.mjs, and `audit` for the look at a sample of the animations. */
 export const GROUPS = [
   'editor', 'lecture', 'compare', 'race', 'growth', 'phone', 'predict', 'handout', 'invariant',
-  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'account', 'today', 'live', 'audit',
+  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'account', 'today', 'challenge', 'live', 'audit',
 ];
 
 /** Raise this to have every group run once more, whatever has been written down. */
@@ -45,7 +45,7 @@ const but = (...left) => GROUPS.filter((group) => !left.includes(group));
 /** The checks that run code a reader wrote, or count the work of a run, in the browser. */
 const RUNS_CODE = ['editor', 'invariant', 'phone', 'race', 'growth'];
 /** The pages that show what a reader has watched, answered and earned. */
-const KEPT = ['map', 'progress', 'review', 'me', 'phone'];
+const KEPT = ['map', 'progress', 'review', 'me', 'challenge', 'phone'];
 const MEASURED = ['race', 'growth', 'phone'];
 
 /**
@@ -82,7 +82,7 @@ export const RULES = [
   [/^web\/site\/src\/pages\/map\//, ['map', 'progress', 'phone']],
   [/^web\/site\/src\/lib\/(map|mapview)\.ts$/, ['map', 'phone']],
   [/^web\/site\/src\/pages\/review\//, ['review', 'phone']],
-  [/^web\/site\/src\/pages\/me\//, ['me', 'account', 'phone']],
+  [/^web\/site\/src\/pages\/me\//, ['me', 'account', 'challenge', 'phone']],
   // Signing in and the leaderboards, and the service they talk to.
   [/^web\/site\/src\/components\/(Account|Boards)\.astro$/, ['account', 'me', 'phone']],
   // On every page, and it changes what is kept.
@@ -91,7 +91,9 @@ export const RULES = [
   [/^web\/site\/src\/lib\/(progress|score)\.ts$/, [...KEPT, 'account']],
   [/^web\/site\/src\/lib\/(badges|notice)\.ts$/, KEPT],
   [/^web\/site\/src\/components\/(Place|Ticks|Due|Keep)\.astro$/, KEPT],
-  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'me', 'today', 'phone']],
+  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'me', 'today', 'challenge', 'phone']],
+  // The week's challenge is on the home page and the progress page, and a topic page finishes it.
+  [/^web\/site\/src\/(components\/Challenge\.astro|lib\/challenges?\.ts|pages\/challenge\/)/, ['challenge', 'progress', 'review', 'me', 'today', 'phone']],
   // The algorithm of the day is on the home page, which the checks of progress, of reviews and of points open too.
   [/^web\/site\/src\/(components\/Today\.astro|lib\/today\.ts|pages\/today\/)/, ['today', 'progress', 'review', 'me', 'phone']],
   [/^web\/site\/src\/pages\/lecture\//, ['lecture', 'live']],

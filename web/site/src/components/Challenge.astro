@@ -1,0 +1,102 @@
+---
+// The week's challenge: five topics to pass before the week is out, the same five for every reader.
+// The page is built now and then and not every week, so the reader's browser works out which week it
+// is (see lib/challenge.ts), fetches that week's five and marks the ones passed since Monday.
+import { base } from '../lib/catalog';
+import { challenges } from '../lib/challenges';
+import { POINTS } from '../lib/score';
+---
+
+<section class="challenge browse" aria-labelledby="challenge-name" data-weeks={challenges().length} data-files={`${base()}challenge/`} data-base={base()} hidden>
+  <p class="challenge-when"><span id="challenge-name">This week's challenge</span><span class="challenge-left"></span></p>
+  <div class="challenge-body">
+    <div class="challenge-what">
+      <h2></h2>
+      <p>Pass all five before the week is out, for {POINTS.challenge} points more.</p>
+      <p class="challenge-said" role="status"></p>
+    </div>
+    <ol class="challenge-topics"></ol>
+  </div>
+</section>
+
+<script>
+  import { settle, standing, weekNumber, type Challenge } from '../lib/challenge';
+  import { change, load, onElsewhere } from '../lib/progress';
+  import { turn } from '../lib/today';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.challenge')) void begin(root).catch(() => root.remove());
+
+  async function begin(root: HTMLElement): Promise<void> {
+    const weeks = Number(root.dataset.weeks);
+    if (!(weeks > 0)) throw new Error('no weeks');
+    const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const when = (at: number) => new Date(at).toLocaleString('en-GB', { weekday: 'long', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+    /** The week whose five are on the page, and the five. */
+    let week = Number.NaN;
+    let ids: string[] = [];
+
+    const fetchWeek = async (now: number): Promise<void> => {
+      const response = await fetch(`${root.dataset.files}${turn(weeks, weekNumber(now))}.json`);
+      if (!response.ok) throw new Error(String(response.status));
+      const { module, topics }: Challenge = await response.json();
+      q('h2').textContent = `Five from ${module.name}`;
+      q('.challenge-topics').replaceChildren(...topics.map((topic) => {
+        const item = document.createElement('li');
+        // Straight to its questions: that is what there is to do.
+        const link = Object.assign(document.createElement('a'), { href: `${root.dataset.base}topics/${topic.id}/`, textContent: topic.title, title: topic.summary });
+        item.append(link, Object.assign(document.createElement('span'), { className: 'visually-hidden' }));
+        return item;
+      }));
+      [week, ids] = [weekNumber(now), topics.map((topic) => topic.id)];
+    };
+
+    const show = async (): Promise<void> => {
+      const now = Date.now();
+      // A page left open over a Sunday night: the week's five are other topics now.
+      if (weekNumber(now) !== week) await fetchWeek(now);
+      // Passed on a page that could not write it down (no network for the week's file, say): written down here.
+      const progress = change((kept) => settle(kept, ids, now)) ?? load();
+      const { until, passed, done } = standing(progress, ids, now);
+      for (const [k, item] of [...root.querySelectorAll<HTMLElement>('.challenge-topics li')].entries()) {
+        item.classList.toggle('passed', passed[k] !== null);
+        item.querySelector('span')!.textContent = passed[k] !== null ? ' (passed this week)' : '';
+      }
+      const count = passed.filter((at) => at !== null).length;
+      root.classList.toggle('challenge-done', done !== null);
+      root.dataset.passed = String(count);
+      q('.challenge-left').textContent = done !== null ? 'Finished' : `Until ${when(until)}`;
+      q('.challenge-said').textContent =
+        done !== null ? `All five passed. The next five come on ${when(until)}.`
+        : count === 0 ? 'None passed yet this week. A topic you passed before counts when you pass it again.'
+        : `${count} of 5 passed this week.`;
+      root.hidden = false;
+    };
+    await show();
+    const again = () => void show().catch(() => {});
+    onElsewhere(again);
+    document.addEventListener('progress-changed', again);
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && again());
+  }
+</script>
+
+<style is:global>
+  .challenge { margin: 0 0 36px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); }
+  .challenge[hidden] { display: none; }
+  .challenge-when { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; }
+  .challenge-when span:first-child { color: var(--accent); font-weight: 700; }
+  .challenge-left { color: var(--muted); }
+  .challenge-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 36px; align-items: start; }
+  .challenge h2 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; }
+  .challenge-what p { margin: 0 0 4px; font-size: 0.92rem; color: var(--muted); }
+  .challenge-said { min-height: 1.4em; }
+  .challenge-done .challenge-said { color: var(--text); font-weight: 600; }
+  .challenge-topics { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; counter-reset: challenge; }
+  .challenge-topics li { counter-increment: challenge; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+  /* The number of the topic, and in its place a tick once it is passed. */
+  .challenge-topics li::before { content: counter(challenge); flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; border: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+  .challenge-topics li.passed::before { content: '\2713'; border-color: var(--done); background: var(--done); color: var(--accent-ink); font-weight: 700; }
+  .challenge-topics a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text); }
+  @media (min-width: 900px) {
+    .challenge-body { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+  }
+</style>

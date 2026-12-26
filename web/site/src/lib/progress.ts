@@ -24,6 +24,12 @@ export interface Mark {
 export interface Progress {
   watched: Record<string, Mark>;
   quizzes: Record<string, Session[]>;
+  /**
+   * The weekly challenges finished: for the moment a week began (in milliseconds, as text), when its last
+   * topic was passed. Left out while there is none. What a week's challenge is, and what finishing one is
+   * worth, are in lib/challenge.ts and lib/score.ts.
+   */
+  challenges?: Record<string, number>;
 }
 
 const TOPIC = /^[a-z0-9-]+\/[a-z0-9-]+$/;
@@ -31,6 +37,10 @@ const TOPIC = /^[a-z0-9-]+\/[a-z0-9-]+$/;
 const MOST_SESSIONS = 500;
 /** The last moment a Date can hold. */
 const LAST_TIME = 8.64e15;
+/** A week, in milliseconds. Weeks are counted in universal time, so every one is this long. */
+export const WEEK = 7 * 86_400_000;
+/** Twenty years of them: a limit only so that a bad file cannot fill the browser. */
+const MOST_WEEKS = 1040;
 
 export function empty(): Progress {
   return { watched: {}, quizzes: {} };
@@ -58,6 +68,14 @@ export function clean(value: unknown): Progress {
     });
     if (sessions.length > 0) out.quizzes[id] = joined(sessions);
   }
+  const weeks = (value as { challenges?: unknown }).challenges;
+  if (weeks && typeof weeks === 'object' && !Array.isArray(weeks)) {
+    const kept = Object.entries(weeks)
+      .filter(([week, at]) => /^[1-9]\d{0,15}$/.test(week) && isTime(at) && at >= Number(week) && at < Number(week) + WEEK)
+      .sort((a, b) => Number(a[0]) - Number(b[0]))
+      .slice(-MOST_WEEKS) as [string, number][];
+    if (kept.length > 0) out.challenges = Object.fromEntries(kept);
+  }
   return out;
 }
 
@@ -81,6 +99,12 @@ export function merge(a: Progress, b: Progress): Progress {
   }
   for (const id of new Set([...Object.keys(a.quizzes), ...Object.keys(b.quizzes)])) {
     out.quizzes[id] = joined([...(a.quizzes[id] ?? []), ...(b.quizzes[id] ?? [])]);
+  }
+  // A week finished on either device is finished, at the earlier of the two moments.
+  const weeks = [...Object.entries(a.challenges ?? {}), ...Object.entries(b.challenges ?? {})].sort((x, y) => Number(x[0]) - Number(y[0]) || x[1] - y[1]);
+  if (weeks.length > 0) {
+    out.challenges = {};
+    for (const [week, at] of weeks) out.challenges[week] ??= at;
   }
   return out;
 }

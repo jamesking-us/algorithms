@@ -2,6 +2,7 @@
 // Where a topic stands among the others: what comes before it, what it opens up, whether the reader has
 // watched it and passed it, and what a session of "predict the next step" has led to. For a topic's page, with its player.
 import { base, topicGraph, topics, type Topic } from '../lib/catalog';
+import { challenges } from '../lib/challenges';
 import { linked, reach } from '../lib/map';
 import '../styles/progress.css';
 
@@ -23,7 +24,7 @@ const more = after.length - SHOWN;
 const map = `${base()}map/#topic=${topic.id}`;
 ---
 
-<section class="place" data-topic={topic.id} data-base={base()} aria-label="Where this topic stands">
+<section class="place" data-topic={topic.id} data-base={base()} data-weeks={challenges().length} aria-label="Where this topic stands">
   {
     linked(links, topic.id) ? (
       <Fragment>
@@ -65,9 +66,11 @@ const map = `${base()}map/#topic=${topic.id}`;
   import type { AlgoPlayer } from '../../../player/src/player';
   import { ENOUGH, Sitting, Watching, change, dayName, load, mark, onElsewhere, record, review, unmark, watchedAt, whenDue, type Progress } from '../lib/progress';
   import { whereKept } from '../lib/account';
+  import { settle, weekNumber, type Challenge } from '../lib/challenge';
+  import { turn } from '../lib/today';
   import { news, type Outline } from '../lib/badges';
   import { notice, prepareNotices } from '../lib/notice';
-  import { best, gains, passedAt, passes, points } from '../lib/score';
+  import { POINTS, best, gains, passedAt, passes, points } from '../lib/score';
 
   const place = document.querySelector<HTMLElement>('.place');
   const player = document.querySelector<AlgoPlayer>('algo-player');
@@ -91,7 +94,6 @@ const map = `${base()}map/#topic=${topic.id}`;
     const told = new Set<string>();
     const celebrate = async (before: Progress, after: Progress) => {
       const now = Date.now();
-      // Passing on a later day than the first try earns the points of coming back as well.
       const [had, has] = [before, after].map((progress) => points(gains(progress, (topic) => topic === id)));
       if (passedAt(before.quizzes[id]) === null && passedAt(after.quizzes[id]) !== null) notice(`Passed. +${has - had} points`);
       try {
@@ -103,6 +105,25 @@ const map = `${base()}map/#topic=${topic.id}`;
       } catch {
         // Without a network the badge is on the progress page all the same. The next change tries again.
         outline = null;
+      }
+    };
+
+    // -- the week's challenge: a sitting that passes may be the last of its five
+    const weekly = async (after: Progress) => {
+      const now = Date.now();
+      const weeks = Number(place.dataset.weeks);
+      if (!(weeks > 0)) return;
+      try {
+        const response = await fetch(`${place.dataset.base}challenge/${turn(weeks, weekNumber(now))}.json`);
+        if (!response.ok) return;
+        const ids = ((await response.json()) as Challenge).topics.map((topic) => topic.id);
+        if (!ids.includes(id)) return;
+        const kept = change((progress) => settle(progress, ids, now));
+        if (!kept || kept.challenges === after.challenges || Object.keys(kept.challenges ?? {}).length === Object.keys(after.challenges ?? {}).length) return;
+        notice(`Weekly challenge finished. +${POINTS.challenge} points`);
+        void celebrate(after, kept);
+      } catch {
+        // Without a network it is written down when the home page or the progress page is next opened.
       }
     };
 
@@ -168,7 +189,7 @@ const map = `${base()}map/#topic=${topic.id}`;
       const kept = change((progress) => record(progress, id, session));
       if (kept) {
         show();
-        void celebrate(before, kept);
+        void celebrate(before, kept).then(() => passes(session) && weekly(kept));
       }
       const next = kept && review(kept.quizzes[id] ?? []);
       if (!next) {

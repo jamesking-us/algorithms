@@ -3,6 +3,7 @@
 // and badges. All of it is worked out in the browser from the record kept there (lib/progress.ts).
 import Account from '../../components/Account.astro';
 import Boards from '../../components/Boards.astro';
+import Challenge from '../../components/Challenge.astro';
 import Keep from '../../components/Keep.astro';
 import Base from '../../layouts/Base.astro';
 import { base, outline, topics } from '../../lib/catalog';
@@ -66,6 +67,8 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
       <a href={`${base()}map/`}>What to watch next, on the map</a>
     </p>
 
+    <Challenge />
+
     <h2>By module</h2>
     <p class="me-note">The solid part of a bar is what you have passed, the pale part what you have only watched.</p>
     <ul class="me-modules">
@@ -111,7 +114,7 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
     const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
     const number = (value: number) => value.toLocaleString('en-GB');
     const count = (value: number, one: string, many = `${one}s`) => `${number(value)} ${value === 1 ? one : many}`;
-    const WHY: Record<Kind, string> = { watched: 'Watched', passed: 'Passed', kept: 'Still known' };
+    const WHY: Record<Kind, string> = { watched: 'Watched', passed: 'Passed', kept: 'Still known', challenge: 'Weekly challenge' };
 
     function make<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', ...inside: (Node | string)[]): HTMLElementTagNameMap[K] {
       const element = document.createElement(tag);
@@ -192,9 +195,10 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
       const latest = all.slice(-10).reverse();
       find('.me-none').hidden = latest.length > 0;
       find('.me-gains').replaceChildren(...latest.map((gain) => {
-        const link = make('a', '', titles.get(gain.id)!);
-        link.href = `${base}topics/${gain.id}/`;
-        return make('li', '', make('span', '', `${WHY[gain.kind]}: `, link), make('time', '', dayName(gain.at, now)), make('b', '', `+${gain.points}`));
+        // A week's challenge is not a topic: it is named by its week.
+        const what = gain.kind === 'challenge' ? `the week of ${dayName(Number(gain.id), now)}` : make('a', '', titles.get(gain.id)!);
+        if (typeof what !== 'string') what.href = `${base}topics/${gain.id}/`;
+        return make('li', '', make('span', '', `${WHY[gain.kind]}: `, what), make('time', '', dayName(gain.at, now)), make('b', '', `+${gain.points}`));
       }));
     };
     show();
