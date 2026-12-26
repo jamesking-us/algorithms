@@ -83,6 +83,13 @@ async function session(request) {
   return token && TOKEN.test(token) ? sha256(token) : null;
 }
 
+/** Whether a request carries the key of the site's owner. Hashes are compared, since they are of one length whatever was sent. */
+async function holdsKey(request, key) {
+  const [, given = ''] = /^Bearer (.+)$/.exec(request.headers.get('Authorization') ?? '') ?? [];
+  const [one, two] = await Promise.all([given, key].map((text) => crypto.subtle.digest('SHA-256', bytes(text))));
+  return crypto.subtle.timingSafeEqual(one, two);
+}
+
 // -- signing in -----------------------------------------------------------------------------
 
 /** A way of signing in with its two values, or null if it is not set up here. */
@@ -213,6 +220,23 @@ function className(value) {
   return length >= 1 && length <= 60 ? name : null;
 }
 
+/** The handle in a request's body, or what is wrong with it. */
+async function named(request) {
+  const { error, value } = await body(request);
+  if (error) return { error };
+  return typeof value.handle === 'string' && value.handle ? { handle: value.handle } : { error: 'bad-request' };
+}
+
+const ADMIN = /^\/admin\/(hide|show)$/;
+
+/** What the site's owner asks for with their key, from a terminal and not from a page. */
+async function admin(request, url, env) {
+  if (request.method !== 'POST' || !env.ADMIN_KEY) return { error: 'not-found' };
+  if (!(await holdsKey(request, env.ADMIN_KEY))) return { error: 'forbidden' };
+  const { error, handle } = await named(request);
+  return error ? { error } : ledger(env).hide(handle, url.pathname === '/admin/hide');
+}
+
 async function answer(request, url, env) {
   const { method } = request;
   const path = url.pathname;
@@ -228,6 +252,13 @@ async function answer(request, url, env) {
     if (error) return { error };
     if (typeof value.as !== 'string' || !value.as || value.as.length > 100) return { error: 'bad-request' };
     return [{ signedIn: true }, await open(request, url, env, 'dev', value.as)];
+  }
+
+  if (is('POST', '/dev/clock')) {
+    if (!testing(url, env)) return { error: 'not-found' };
+    const { error, value } = await body(request);
+    if (error) return { error };
+    return Number.isSafeInteger(value.ahead) ? ledger(env).setClock(value.ahead) : { error: 'bad-request' };
   }
 
   const token = await session(request);
@@ -260,19 +291,23 @@ async function answer(request, url, env) {
     const name = className(value.name);
     return name ? book.startClass(token, name) : { error: 'bad-request' };
   }
-  const [, code, action] = /^\/classes\/([^/]+)(?:\/(join|leave|board))?$/.exec(path) ?? [];
+  const [, code, action] = /^\/classes\/([^/]+)(?:\/(join|leave|remove|board))?$/.exec(path) ?? [];
   if (!code || !CODE.test(code)) return { error: 'not-found' };
   if (method === 'GET' && !action) return book.lookUp(token, code);
   if (method === 'DELETE' && !action) return book.endClass(token, code);
   if (method === 'POST' && action === 'join') return book.join(token, code);
   if (method === 'POST' && action === 'leave') return book.leave(token, code);
+  if (method === 'POST' && action === 'remove') {
+    const { error, handle } = await named(request);
+    return error ? { error } : book.remove(token, code, handle);
+  }
   if (method === 'GET' && action === 'board') return spanned ? book.classBoard(token, code, span) : { error: 'bad-request' };
   return { error: 'not-found' };
 }
 
 /** Whether a path is one of these, and not of the lecture rooms. */
 export function forAccounts(path) {
-  return /^\/(accounts|me|me\/progress|me\/handle|board|classes|classes\/[^/]+(\/(join|leave|board))?|auth\/(signout|dev)|auth\/[a-z]+\/(start|callback))$/.test(path);
+  return /^\/(accounts|me|me\/progress|me\/handle|board|classes|classes\/[^/]+(\/(join|leave|remove|board))?|admin\/(hide|show)|dev\/clock|auth\/(signout|dev)|auth\/[a-z]+\/(start|callback))$/.test(path);
 }
 
 export async function accounts(request, url, env) {
@@ -294,7 +329,9 @@ export async function accounts(request, url, env) {
   let out;
   try {
     // A browser says which page a change comes from. Another site cannot make one in a reader's name.
-    out = request.method !== 'GET' && !origin ? { error: 'forbidden' } : await answer(request, url, env);
+    // The site's owner proves who they are with a key instead, which no page has.
+    if (ADMIN.test(url.pathname)) out = await admin(request, url, env);
+    else out = request.method !== 'GET' && !origin ? { error: 'forbidden' } : await answer(request, url, env);
   } catch (error) {
     console.error(error);
     out = { error: 'broken' };

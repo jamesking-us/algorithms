@@ -66,7 +66,14 @@ npm test         # the tests, against that (they start it if it is not running)
 
 This copy lets anyone sign in under a made-up name (`POST /auth/dev`), and its Google and GitHub are
 stand-ins that only answer while the tests run. What it keeps is in `live/.wrangler`: delete that folder
-to begin again.
+to begin again, and also after a change to the tables in `src/ledger.js`. The tests move this copy's clock
+(`POST /dev/clock`), which a deployed service does not allow.
+
+To run the tests while something else uses these ports, choose others:
+
+```sh
+LIVE_SERVER=http://127.0.0.1:8797 LIVE_PROVIDER=http://127.0.0.1:8796 LIVE_BARE=http://127.0.0.1:8799 npm test
+```
 
 After a topic is added to the catalog or removed from it, run `node live/scripts/topics.mjs` and commit
 `live/src/topics.json`. Only the topics in that file earn points. The service has to be deployed again to
@@ -114,9 +121,11 @@ Accounts are off until you do the steps below. Live lectures do not need them.
 
 - **For each account:** a scrambled form of the Google or GitHub account number, which cannot be turned
   back without a secret that only the service has; a made-up name such as `Patient Heap 4821`; the day it
-  was made; what was watched and how the questions went; and the points for that.
+  was made; what was watched and how the questions went; and whether you have hidden it from the world boards.
+- **What each account was credited with:** the topic, what it was for, the points, and when the service
+  counted it.
 - **For each device signed in:** a scrambled form of its session cookie, for 60 days.
-- **For each class:** its name, its code, who started it and who is in it.
+- **For each class:** its name, its code, who started it, who is in it and who was taken out of it.
 - **How many accounts have each number of points,** so that a place on the board can be found without
   counting everyone.
 - **Not stored:** email addresses, real names, pictures, IP addresses. Google and GitHub are not asked for
@@ -181,6 +190,47 @@ curl https://live.visualalgorithms.org/accounts     # prints: {"providers":["goo
 A provider that is missing from the list lacks one of its two values, or `ACCOUNT_PEPPER` is not set. Then
 sign in on the site once with each. If you come back to the site and are not signed in, look at the
 callback address first: it must match to the letter. `npx wrangler tail` shows why a sign-in failed.
+
+## Keeping the boards honest
+
+A reader's record is made in their browser, and the service has only the browser's word for it. So it does not
+take the record's word for when things happened, or let points come all at once:
+
+- Each thing is credited once, at the service's own time.
+- An account is credited with at most 2000 points a day. The rest waits for another day. Someone who signs in
+  for the first time with a lot of progress therefore sees it arrive over a few days.
+- Only topics in the catalog count, each up to a fixed number of points.
+
+**What this stops:** one made-up request that puts someone at the top of every board, points dated in the past
+or the future, and the same thing counted twice.
+
+**What it does not stop:** a patient script. It can claim what nobody did and still be credited with up to 2000
+points every day, for as long as there is something left to claim. The service cannot tell it from a person.
+That is what the two things below are for.
+
+**In a class,** the one who started it can remove a member, who then cannot join that class again.
+
+**On the world boards,** you can hide an account. Give the service a key of your own first, long and random
+(such as the output of `openssl rand -hex 32`), and keep a copy:
+
+```sh
+cd live
+npx wrangler secret put ADMIN_KEY
+```
+
+Then, with the name as it stands on the board:
+
+```sh
+curl -X POST https://live.visualalgorithms.org/admin/hide -H "Authorization: Bearer $ADMIN_KEY" -d '{"handle":"Patient Heap 4821"}'
+curl -X POST https://live.visualalgorithms.org/admin/show -H "Authorization: Bearer $ADMIN_KEY" -d '{"handle":"Patient Heap 4821"}'
+```
+
+(`$ADMIN_KEY` here is a variable in your terminal: `read -rs ADMIN_KEY`, then paste the key.) Without the
+secret, both answer 404. A hidden account keeps its progress, its points and its classes, and stays hidden
+under a new name.
+
+Deleting an account deletes everything about it, and so also that it was hidden or removed. Someone can do that
+and sign in again, but they begin from no points.
 
 ## When it grows
 

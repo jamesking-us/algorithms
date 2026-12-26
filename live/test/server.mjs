@@ -2,14 +2,19 @@
 // name, and the tests stand in for Google and GitHub at PROVIDER.
 //
 //   npm run dev       runs it until it is stopped
+//
+// LIVE_SERVER, LIVE_PROVIDER and LIVE_BARE choose other addresses, so that two runs can go on at once.
 
 import { spawn } from 'node:child_process';
 
 export const HTTP = process.env.LIVE_SERVER ?? 'http://127.0.0.1:8787';
-export const PROVIDER = 'http://127.0.0.1:8786';
+export const PROVIDER = process.env.LIVE_PROVIDER ?? 'http://127.0.0.1:8786';
+/** Where the tests start a second copy, set up as it is on Cloudflare. */
+export const BARE = process.env.LIVE_BARE ?? 'http://127.0.0.1:8789';
+export const ADMIN_KEY = 'admin-key';
 
 const VARS = {
-  ALLOWED_ORIGINS: '*', DEV_SIGNIN: '1', DEV_PROVIDER: PROVIDER, ACCOUNT_PEPPER: 'test',
+  ALLOWED_ORIGINS: '*', DEV_SIGNIN: '1', DEV_PROVIDER: PROVIDER, ACCOUNT_PEPPER: 'test', ADMIN_KEY,
   GOOGLE_CLIENT_ID: 'google-id', GOOGLE_CLIENT_SECRET: 'google-secret', GITHUB_CLIENT_ID: 'github-id', GITHUB_CLIENT_SECRET: 'github-secret',
 };
 
@@ -46,4 +51,4 @@ export async function serve(at = HTTP, vars = VARS, more = []) {
   return stop;
 }
 
-if (process.argv[1] === import.meta.filename) run(8787, VARS, [], 'inherit').on('exit', (code) => process.exit(code ?? 0));
+if (process.argv[1] === import.meta.filename) run(new URL(HTTP).port, VARS, [], 'inherit').on('exit', (code) => process.exit(code ?? 0));
