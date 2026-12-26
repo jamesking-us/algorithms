@@ -1,4 +1,4 @@
-// After the build: the picture shown when a link to a page is shared (its "card"), one per topic.
+// After the build: the picture shown when a link to a page is shared (its "card"), one per topic and one per badge.
 //
 // A card is 1200 x 630: the topic's stage part of the way through its first input, over a bar with
 // the topic's title. It is a screenshot of the built site, taken in a headless browser, and written
@@ -11,7 +11,12 @@
 // button, a fix to the editor) leave the stage as it was: when the stage itself is drawn differently,
 // add one to STAGE below, and every card is drawn again.
 //
-//   node scripts/cards.mjs            every topic
+// A badge's card is drawn by its own page, on a canvas (site/src/lib/card.ts), and taken from there to
+// dist/og/badge/<badge id>.png. All of them take a few seconds. They are kept in the same way, under a key
+// made of the badge's words and the text of card.ts.
+//
+//   node scripts/cards.mjs            every topic and badge
+//   node scripts/cards.mjs badge/     only the badges
 //   node scripts/cards.mjs quicksort  only the topics whose id contains "quicksort"
 
 import { createHash } from 'node:crypto';
@@ -249,8 +254,35 @@ if (filter === '') {
   copyFileSync(join(cache, 'site.png'), join(dist, 'og', 'site.png'));
 }
 
-for (const topic of wanted) {
+// The badges' cards. The pages of the site say which badges there are, and what each card says.
+const badgePages = join(dist, 'badge');
+const drawing = readFileSync(join(web, 'site', 'src', 'lib', 'card.ts'));
+const badges = (existsSync(badgePages) ? readdirSync(badgePages).sort() : []).map((name) => ({ id: `badge/${name}` })).filter((badge) => badge.id.includes(filter));
+for (const badge of badges) {
+  const canvas = /<canvas class="badge-card"[^>]*>/.exec(readFileSync(join(dist, badge.id, 'index.html'), 'utf-8'));
+  if (!canvas) throw new Error(`cards: the page of ${badge.id} has no card on it`);
+  badge.key = createHash('sha256').update(drawing).update(canvas[0]).digest('hex').slice(0, 20);
+}
+const staleBadges = badges.filter((badge) => index[badge.id] !== badge.key || !existsSync(cached(badge)));
+if (staleBadges.length > 0) {
+  const server = await serve();
+  const { browser, context } = await open();
+  const page = await context.newPage();
+  for (const badge of staleBadges) {
+    await page.goto(`http://127.0.0.1:${server.address().port}/${badge.id}/`, { waitUntil: 'load' });
+    await page.waitForSelector('.badge-card[data-drawn]', { timeout: 30000 });
+    const png = await page.evaluate(() => document.querySelector('.badge-card').toDataURL('image/png'));
+    writeFileSync(cached(badge), Buffer.from(png.slice(png.indexOf(',') + 1), 'base64'));
+    index[badge.id] = badge.key;
+  }
+  await browser.close();
+  server.close();
+  writeFileSync(indexPath, JSON.stringify(Object.fromEntries(Object.entries(index).sort()), null, 1));
+}
+
+for (const topic of [...wanted, ...badges]) {
   mkdirSync(dirname(published(topic)), { recursive: true });
   copyFileSync(cached(topic), published(topic));
 }
-console.log(`cards: ${wanted.length} in dist/og (${stale.length} drawn, ${wanted.length - stale.length} from the cache)`);
+const drawn = stale.length + staleBadges.length;
+console.log(`cards: ${wanted.length + badges.length} in dist/og (${drawn} drawn, ${wanted.length + badges.length - drawn} from the cache)`);

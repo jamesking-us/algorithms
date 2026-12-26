@@ -1,0 +1,82 @@
+---
+// A page for each badge, for whoever follows a link a reader has shared: what the badge is, how it is
+// earned, and where to begin. It is the same for everyone and says nothing of who shared it.
+import Base from '../../layouts/Base.astro';
+import { badges, type Badge } from '../../lib/badges';
+import { base, outline } from '../../lib/catalog';
+import { ENOUGH, empty } from '../../lib/progress';
+
+export function getStaticPaths() {
+  return badges(empty(), outline(), 0).map((badge, _, all) => ({ params: { id: badge.id }, props: { badge, many: all.length } }));
+}
+
+interface Props {
+  badge: Badge;
+  many: number;
+}
+const { badge, many } = Astro.props;
+
+/** Where to begin: the course, the module, the catalog for topics watched or passed, and the progress page for the rest. */
+function start(id: string): { href: string; text: string } {
+  const { courses, modules } = outline();
+  const course = courses.find((one) => id === `course-${one.id}`);
+  if (course) return { href: `${base()}courses/#${course.id}`, text: 'Begin the course' };
+  const module = modules.find((one) => id === `module-${one.id}`);
+  if (module) return { href: `${base()}#${module.id}`, text: 'Begin the module' };
+  if (/^(watched|passed)-/.test(id)) return { href: base(), text: 'Choose a topic to begin with' };
+  return { href: `${base()}me/`, text: 'See where you stand' };
+}
+const begin = start(badge.id);
+---
+
+<Base
+  title={`Badge: ${badge.name} · Visual Algorithms`}
+  description={`${badge.how} A badge on Visual Algorithms, where you watch algorithms and data structures run, as real code.`}
+  image={`og/badge/${badge.id}.png`}
+>
+  <article class="badge">
+    <div>
+      <p class="badge-kind">Badge</p>
+      <h1>{badge.name}</h1>
+      <p class="badge-how">{badge.how}</p>
+      <p>
+        Visual Algorithms plays algorithms and data structures as recordings of real code, one step at a time. This is one
+        of its {many} badges.
+      </p>
+      <p>
+        To pass a topic, turn on <strong>Predict the next step</strong> on its page and get four in five right, over at
+        least {ENOUGH} questions. It is free, and you need no account.
+      </p>
+      <p class="badge-links">
+        <a class="badge-begin" href={begin.href}>{begin.text}</a>
+        {begin.href !== `${base()}me/` && <a href={`${base()}me/`}>All the badges</a>}
+      </p>
+    </div>
+    {/* The same words as beside it. scripts/cards.mjs takes the page's preview image from here. */}
+    <canvas class="badge-card" width="1200" height="630" aria-hidden="true" data-name={badge.name} data-how={badge.how}></canvas>
+    <noscript><style is:inline>.badge-card { display: none; }</style></noscript>
+  </article>
+
+  <script>
+    import { draw } from '../../lib/card';
+
+    const canvas = document.querySelector<HTMLCanvasElement>('.badge-card')!;
+    const { name, how } = canvas.dataset;
+    void draw(canvas, { name: name!, how: how! }).then(() => {
+      canvas.dataset.drawn = '';
+    });
+  </script>
+</Base>
+
+<style is:global>
+  .badge { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 48px; align-items: center; max-width: 1180px; padding: 28px 0 0; }
+  @media (min-width: 900px) { .badge { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+  .badge h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.02em; line-height: 1.1; overflow-wrap: break-word; }
+  .badge p { margin: 0 0 14px; color: var(--muted); }
+  .badge .badge-kind { margin: 0 0 4px; color: var(--accent); font-weight: 650; }
+  .badge .badge-how { color: var(--text); font-size: 1.15rem; }
+  .badge-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-weight: 600; }
+  .badge-begin { padding: 10px 18px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); }
+  .badge-begin:hover { filter: brightness(1.08); text-decoration: none; }
+  .badge-card { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; background: #070b16; }
+</style>
