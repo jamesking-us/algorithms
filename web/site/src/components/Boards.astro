@@ -41,7 +41,7 @@
 </section>
 
 <script>
-  import { board, endClass, joinClass, leaveClass, place, readClassCode, removeMember, startClass, trouble, whoAmI, type Board, type Klass, type Span, type Who } from '../lib/account';
+  import { board, endClass, forgetInvite, invite, joinClass, leaveClass, place, readClassCode, removeMember, startClass, trouble, whoAmI, type Board, type Klass, type Span, type Who } from '../lib/account';
   import { dayName } from '../lib/progress';
 
   const root = document.querySelector<HTMLElement>('.boards');
@@ -51,6 +51,18 @@
     const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
     const [pick, body, about, yours, said, klass, more] = [q('.boards-pick'), q('tbody'), q('.boards-about'), q('.boards-you'), q('.boards-trouble'), q('.boards-class'), q<HTMLDetailsElement>('.boards-more')];
     const show = (code: string) => `${code.slice(0, 3)} ${code.slice(3)}`;
+    const session = (): Storage | null => {
+      try {
+        return sessionStorage;
+      } catch {
+        return null;
+      }
+    };
+    // The week begins on Monday at midnight, universal time: said as the reader's own day and hour, which
+    // is a Sunday afternoon in America and a Monday morning in Asia.
+    const since = (at: number) =>
+      `${new Date(at).toLocaleDateString('en-GB', { weekday: 'long' })} ${dayName(at, Date.now())}, ${new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+    let shown = false;
     const say = (text: string) => {
       said.textContent = text;
       said.hidden = text === '';
@@ -102,7 +114,7 @@
       );
       const who = result.players === 1 ? '1 is on it' : `${result.players.toLocaleString('en')} are on it`;
       about.textContent = result.span === 'week'
-        ? `Points earned since Monday ${result.weekStart > 0 ? dayName(result.weekStart, Date.now()) : ''}, universal time: ${who}.`.replace('Monday ,', 'Monday,')
+        ? `Points earned since ${result.weekStart > 0 ? since(result.weekStart) : 'Monday'}: ${who}.`
         : `Points earned since the start: ${who}.`;
       if (result.top.length === 0) {
         body.innerHTML = '';
@@ -157,11 +169,17 @@
       if (!classes.some((entry) => entry.code === chosen)) chosen = '';
       more.hidden = !signedIn;
       tabs();
-      // A link a lecturer gave: .../me/#join=ABCDEF puts the code in the box, ready to join.
-      const given = readClassCode(/^#join=(.+)$/.exec(location.hash)?.[1] ?? '');
-      if (given && signedIn && !classes.some((entry) => entry.code === given)) {
+      // A link a lecturer gave: .../me/#join=ABCDEF puts the code in the box, ready to join, and brings the
+      // box into view, since it is far down the page. The code is kept while the reader signs in.
+      const given = invite(location.hash, session());
+      if (given && signedIn && classes.some((entry) => entry.code === given)) forgetInvite(session());
+      else if (given && signedIn && !shown) {
+        shown = true;
         more.open = true;
         q<HTMLInputElement>('#boards-join-code').value = show(given);
+        const join = q<HTMLButtonElement>('.boards-join button');
+        join.focus({ preventScroll: true });
+        more.scrollIntoView({ block: 'center' });
       }
       void load();
     });
@@ -191,6 +209,7 @@
           : trouble(result.status));
       }
       field.value = '';
+      forgetInvite(session());
       await refresh(result.code);
     });
     q<HTMLFormElement>('.boards-start').addEventListener('submit', async (event) => {
@@ -209,6 +228,7 @@
       if (button.dataset.sure !== '1') {
         button.dataset.sure = '1';
         button.textContent = 'Remove for good?';
+        button.setAttribute('aria-label', `Remove ${button.dataset.handle} for good? They cannot join this board again.`);
         return;
       }
       const status = await removeMember(chosen, button.dataset.handle ?? '');

@@ -1544,9 +1544,20 @@ if (serviceThere) await check('account: signing in keeps one record on two devic
     // Someone else follows the link their lecturer gave, signs in and joins.
     const student = await another();
     await open(student, `${run}-b`, { watched: { 'graphs/dijkstra': { at: now - 500 } }, quizzes: {} }, `#join=${code[1]}${code[2]}`);
+    await student.waitForFunction(() => !document.querySelector('.account').hidden);
+    expect(await student.isVisible('.account-invite'), 'someone sent by a class link is not told what signing in is for');
+    // Signing in with Google or GitHub is a visit there and back, and the address that comes back has lost its end.
+    await student.evaluate(() => history.replaceState(null, '', location.pathname));
+    await student.reload();
     await signIn(student);
     await student.waitForFunction((typed) => document.querySelector('#boards-join-code').value === typed, `${code[1]} ${code[2]}`);
     expect(await student.isVisible('#boards-join-code'), 'the code is filled in out of sight');
+    expect(await student.evaluate(() => {
+      const button = document.querySelector('.boards-join button');
+      const box = button.getBoundingClientRect();
+      return document.activeElement === button && box.top >= 0 && box.bottom <= innerHeight;
+    }), 'the box to join by is filled in somewhere down the page, where nobody is looking');
+    expect(/^Points earned since (Sun|Mon|Tues)day \d+ [A-Z][a-z]+( \d{4})?, \d\d:\d\d: /.test(await student.textContent('.boards-about')), `the week's board says: ${await student.textContent('.boards-about')}`);
     await student.click('.boards-join button');
     await student.waitForFunction(() => document.querySelector('.boards-pick [aria-pressed=true]')?.textContent === 'Algorithms 101' && document.querySelectorAll('.boards-table tbody tr').length === 2);
     const rows = await student.$$eval('.boards-table tbody tr', (trs) => trs.map((tr) => [tr.className, ...[...tr.cells].map((cell) => cell.textContent)].join('|')));
@@ -1573,7 +1584,7 @@ if (serviceThere) await check('account: signing in keeps one record on two devic
     expect((await page.locator('.boards-remove').count()) === 1 && (await page.locator('.boards-me .boards-remove').count()) === 0, 'the one who started the board can remove themself, or cannot remove a member');
     expect((await student.locator('.boards-remove').count()) === 0, 'a member can remove another');
     await page.click('.boards-remove');
-    expect((await page.textContent('.boards-remove')) === 'Remove for good?', 'a member goes without a second question');
+    expect((await page.textContent('.boards-remove')) === 'Remove for good?' && (await page.getAttribute('.boards-remove', 'aria-label')).includes('for good?'), 'a member goes without a second question, or it is asked only of those who can see');
     await page.click('.boards-remove');
     await page.waitForFunction(() => document.querySelectorAll('.boards-table tbody tr').length === 1 && document.querySelector('.boards-remove') === null);
     await student.reload();

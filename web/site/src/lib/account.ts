@@ -140,6 +140,32 @@ export function readClassCode(typed: string): string | null {
   return CODE.test(code) ? code : null;
 }
 
+/** Where the code of a link is kept while its reader is away signing in. */
+export const INVITE_KEY = 'algoviz.join';
+
+/**
+ * The code of a class board this reader was sent, in a link that ends #join=ABCDEF. Signing in is a visit
+ * to another site and back, and the address that comes back has lost its end: so the code is kept for the
+ * tab, until `forgetInvite`.
+ */
+export function invite(hash: string, kept: Pick<Storage, 'getItem' | 'setItem'> | null): string | null {
+  const given = readClassCode(/^#join=(.+)$/.exec(hash)?.[1] ?? '');
+  try {
+    if (given) kept?.setItem(INVITE_KEY, given);
+    return given ?? readClassCode(kept?.getItem(INVITE_KEY) ?? '');
+  } catch {
+    return given;
+  }
+}
+
+export function forgetInvite(kept: Pick<Storage, 'removeItem'> | null): void {
+  try {
+    kept?.removeItem(INVITE_KEY);
+  } catch {
+    // Storage that refuses has nothing to forget.
+  }
+}
+
 /** "1st", "2nd", "23rd". */
 export function place(n: number): string {
   const tens = n % 100;

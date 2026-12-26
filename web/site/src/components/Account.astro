@@ -11,6 +11,7 @@ import { base } from '../lib/catalog';
       <strong>Keep your progress on every device, and take a place on the leaderboard.</strong>{' '}
       Sign in, and what this browser has kept goes with you.
     </p>
+    <p class="account-invite" hidden>You have the code of a class board. Sign in, and it will be ready for you to join.</p>
     <p class="account-ways"></p>
     <p class="account-small">
       The site is never told your name or your email address. It keeps a made-up handle and your progress.{' '}
@@ -44,7 +45,7 @@ import { base } from '../lib/catalog';
 </section>
 
 <script>
-  import { PROVIDER_NAMES, deleteAccount, newHandle, place, signInAddress, signInForTest, signOut, sync, trouble, ways, whoAmI, type Me, type Who } from '../lib/account';
+  import { PROVIDER_NAMES, deleteAccount, invite, newHandle, place, signInAddress, signInForTest, signOut, sync, trouble, ways, whoAmI, type Me, type Who } from '../lib/account';
   import { PROGRESS_KEY } from '../lib/progress';
 
   const root = document.querySelector<HTMLElement>('.account');
@@ -64,6 +65,13 @@ import { base } from '../lib/catalog';
     const offered = await ways();
     if (offered.providers.length === 0 && !offered.dev) return;
     root.hidden = false;
+
+    // Someone sent here by a class's link is told what signing in is for. (The code waits: see `invite`.)
+    try {
+      q('.account-invite').hidden = invite(location.hash, sessionStorage) === null;
+    } catch {
+      // No storage for the tab: the code is typed in after signing in.
+    }
 
     // Signing in is a visit to the provider and back: a link, not a request from this page.
     const waysTo = q('.account-ways');

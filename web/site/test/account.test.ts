@@ -1,9 +1,34 @@
 import { describe, expect, it } from 'vitest';
 
-import { cleanBoard, cleanClass, cleanMe, cleanRank, cleanStanding, cleanWays, place, readClassCode, signInAddress, trouble } from '../src/lib/account';
+import { cleanBoard, cleanClass, cleanMe, cleanRank, cleanStanding, cleanWays, forgetInvite, invite, place, readClassCode, signInAddress, trouble } from '../src/lib/account';
 
 const standing = { points: 120, week: 40, watched: 4, passed: 2, level: 2, waiting: 0 };
 const me = { signedIn: true, handle: 'Patient Heap 4821', since: 1_800_000_000_000, standing, rank: { all: 7, week: 2 }, classes: [{ code: 'ABCDEF', name: 'Algorithms 101', owner: true, members: 31 }] };
+
+describe('the code of a class link', () => {
+  const tab = () => {
+    const held = new Map<string, string>();
+    return { getItem: (key: string) => held.get(key) ?? null, setItem: (key: string, value: string) => void held.set(key, value), removeItem: (key: string) => void held.delete(key) };
+  };
+
+  it('is read from the address, and waits through a sign-in that loses the end of the address', () => {
+    const kept = tab();
+    expect(invite('#join=abc def', kept)).toBe('ABCDEF');
+    expect(invite('', kept)).toBe('ABCDEF');
+    expect(invite('#leaderboards', kept)).toBe('ABCDEF');
+    forgetInvite(kept);
+    expect(invite('', kept)).toBeNull();
+  });
+
+  it('is nothing when it is not a code, and works with no storage at all', () => {
+    expect(invite('#join=<b>', tab())).toBeNull();
+    expect(invite('#join=ABC234', null)).toBe('ABC234');
+    expect(invite('', null)).toBeNull();
+    const refuses = { getItem: () => { throw new Error('no'); }, setItem: () => { throw new Error('no'); }, removeItem: () => { throw new Error('no'); } };
+    expect(invite('#join=ABC234', refuses)).toBe('ABC234');
+    expect(() => forgetInvite(refuses)).not.toThrow();
+  });
+});
 
 describe('what the account service says, checked before it is used', () => {
   it('takes an account as it should be', () => {
