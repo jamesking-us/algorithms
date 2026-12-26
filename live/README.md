@@ -148,8 +148,10 @@ not there, look for the nearest one.
 **2. GitHub.** Open <https://github.com/settings/developers>.
 
 1. Choose **OAuth Apps**, then **New OAuth App**. (Not a "GitHub App".)
-2. The homepage is `https://visualalgorithms.org`.
-3. The **Authorization callback URL** is exactly `https://live.visualalgorithms.org/auth/github/callback`.
+2. The homepage is `https://visualalgorithms.org`, with no space after it: a phone's keyboard likes to add
+   one, and GitHub then says the address is not valid.
+3. Under **Redirect URIs** press **Add redirect URI** (older forms call this field **Authorization callback
+   URL**) and enter exactly `https://live.visualalgorithms.org/auth/github/callback`. Leave wildcard matching off.
 4. Press **Register application**, then **Generate a new client secret**. Keep the client ID and the secret.
    There are no scopes to choose.
 
