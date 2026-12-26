@@ -36,6 +36,8 @@ has not credited yet, and credits them:
 - **At most 2000 points a day** for one account (`DAILY_POINTS`; a day of universal time). The rest waits,
   and is credited when the record is sent on a later day, oldest first. The first gain that does not fit ends
   the day's crediting, so a day can end a few points short of 2000.
+- **A week's challenge in its week or the next.** A gain of kind `challenge` whose week began more than a week
+  before this one is never credited: the weeks in a record are the browser's word.
 - **For good.** Taking back a "watched" mark, or a topic leaving the catalog, takes no points away.
 
 `points`, `week`, `watched` and `passed` in a standing are sums and counts of these credits, and `level` comes

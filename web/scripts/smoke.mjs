@@ -1498,7 +1498,7 @@ if (serviceThere) await check('account: signing in keeps one record on two devic
     const first = await page.textContent('.account-handle');
     expect(/^[A-Z][a-z]+ [A-Z][a-z]+ \d{4}$/.test(first), `the handle is "${first}"`);
     expect(await page.isHidden('.account-out'), 'someone signed in is still asked to sign in');
-    expect(/ this week · .* of all time · 50 points\.$/.test(await page.textContent('.account-rank span')), await page.textContent('.account-rank'));
+    expect(/ this week · .* of all time · 50 points on the board\.$/.test(await page.textContent('.account-rank span')), await page.textContent('.account-rank'));
     const row = await mine(page);
     expect(row[1] === `${first} (you)` && row[2] === '2' && row[3] === '1' && row[4] === '50', `this week's board has ${row.join(' | ')}`);
     await page.click('.boards-span [data-span=all]');
@@ -1564,6 +1564,40 @@ if (serviceThere) await check('account: signing in keeps one record on two devic
     await student.click('.boards-join button');
     await student.waitForFunction(() => document.querySelector('.boards-trouble').textContent.startsWith('There is no class board with that code.'));
 
+    // Back in with the code, and then taken out by the one who started the board: for good.
+    await student.fill('#boards-join-code', `${code[1]}${code[2]}`);
+    await student.click('.boards-join button');
+    await student.waitForFunction(() => document.querySelector('.boards-pick [aria-pressed=true]')?.textContent === 'Algorithms 101');
+    await page.click('.boards-pick [aria-pressed=true]');
+    await page.waitForSelector('.boards-remove');
+    expect((await page.locator('.boards-remove').count()) === 1 && (await page.locator('.boards-me .boards-remove').count()) === 0, 'the one who started the board can remove themself, or cannot remove a member');
+    expect((await student.locator('.boards-remove').count()) === 0, 'a member can remove another');
+    await page.click('.boards-remove');
+    expect((await page.textContent('.boards-remove')) === 'Remove for good?', 'a member goes without a second question');
+    await page.click('.boards-remove');
+    await page.waitForFunction(() => document.querySelectorAll('.boards-table tbody tr').length === 1 && document.querySelector('.boards-remove') === null);
+    await student.reload();
+    await student.waitForFunction(() => !document.querySelector('.boards').hidden && document.querySelector('.boards-pick').hidden && !document.querySelector('.boards-more').hidden);
+    // (The link they first came by is still in the address, so the box may be open and filled in already.)
+    await student.evaluate(() => (document.querySelector('.boards-more').open = true));
+    await student.fill('#boards-join-code', `${code[1]}${code[2]}`);
+    await student.click('.boards-join button');
+    await student.waitForFunction(() => document.querySelector('.boards-trouble').textContent === 'The one who started that board has taken this account out of it.');
+
+    // The board counts no more than 2,000 points a day from one account. Sixty topics watched and passed are
+    // 2,400: the page shows them all, the board the first 1,980, and says that the rest wait.
+    const keen = await another();
+    const many = await page.evaluate(() => JSON.parse(document.getElementById('me-outline').textContent).modules.flatMap((module) => module.topics.map(([id]) => id)).slice(0, 60));
+    await open(keen, `${run}-c`, {
+      watched: Object.fromEntries(many.map((id, k) => [id, { at: now - 100000 + k }])),
+      quizzes: Object.fromEntries(many.map((id, k) => [id, [{ at: now - 50000 + k, right: 5, asked: 5 }]])),
+    });
+    await signIn(keen);
+    await points(keen, '2,400');
+    expect((await keen.textContent('.account-rank span')).endsWith('1,980 points on the board.'), await keen.textContent('.account-rank span'));
+    expect((await keen.isVisible('.account-waiting')) && (await keen.textContent('.account-waiting')).startsWith('420 more points are waiting to be counted.'), await keen.textContent('.account-waiting'));
+    expect((await mine(keen))[4] === '1,980' && (await page.isHidden('.account-waiting')), 'the board does not show what was counted, or points wait for someone with few');
+
     // Signing out leaves the progress where it was.
     await student.click('.account-signout');
     await student.waitForSelector('.account-out', { state: 'visible' });
@@ -1580,7 +1614,7 @@ if (serviceThere) await check('account: signing in keeps one record on two devic
     await page.waitForFunction(() => document.querySelector('.boards-me') === null && document.querySelector('.boards-pick').hidden);
     await second.goto(`${origin}/me/`);
     await second.waitForSelector('.account-out', { state: 'visible' });
-    for (const other of [second, student]) expect(other.broken.length === 0, `errors on another device: ${other.broken.join(' | ')}`);
+    for (const other of [second, student, keen]) expect(other.broken.length === 0, `errors on another device: ${other.broken.join(' | ')}`);
   } finally {
     for (const context of others) await context.close();
   }

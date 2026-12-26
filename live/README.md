@@ -200,6 +200,7 @@ take the record's word for when things happened, or let points come all at once:
 - An account is credited with at most 2000 points a day. The rest waits for another day. Someone who signs in
   for the first time with a lot of progress therefore sees it arrive over a few days.
 - Only topics in the catalog count, each up to a fixed number of points.
+- A weekly challenge counts in its own week or the week after, and not later.
 
 **What this stops:** one made-up request that puts someone at the top of every board, points dated in the past
 or the future, and the same thing counted twice.
