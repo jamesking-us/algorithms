@@ -675,13 +675,15 @@ await check('sound: a step forward is heard, a jump along the slider is not', as
 });
 
 await check('voice: the captions are said, and the run waits for the voice', async (page) => {
-  // A voice that takes 700 ms over every caption, and keeps what it was given to say.
+  // A voice that takes 700 ms over every caption, and keeps what it was given to say, and when.
   await page.addInitScript(() => {
     window.said = [];
+    window.saidAt = [];
     let timer = 0;
     const voice = {
       speak(utterance) {
         window.said.push(utterance.text);
+        window.saidAt.push(performance.now());
         timer = setTimeout(() => utterance.onend?.(new Event('end')), 700);
       },
       cancel() { clearTimeout(timer); },
@@ -702,11 +704,11 @@ await check('voice: the captions are said, and the run waits for the voice', asy
   await page.click('[data-do=narrate]');
   expect((await page.getAttribute('[data-do=narrate]', 'aria-pressed')) === 'true', 'the button does not show that the voice is on');
   await page.click('[data-do=play]');
-  await page.waitForTimeout(2300);
+  await page.waitForFunction(() => window.said.length >= 4, null, { timeout: 20000 });
   await page.click('[data-do=play]');
-  const slow = await at();
-  expect(slow >= 2 && slow <= 5, `with a voice that takes 0.7 s a caption, ${slow} steps were shown in 2.3 s`);
-  const said = await page.evaluate(() => window.said);
+  // By the page's own clock, not this script's: a busy machine is slow to press the button, and that is no fault of the player.
+  const [slow, said, gaps] = [await at(), await page.evaluate(() => window.said), await page.evaluate(() => window.saidAt.slice(1).map((at, k) => Math.round(at - window.saidAt[k])))];
+  expect(gaps.every((gap) => gap >= 650), `with a voice that takes 0.7 s a caption, the captions began ${gaps.join(', ')} ms apart`);
   expect(said.length === slow, `${slow} steps were shown and ${said.length} captions said`);
   await page.click('[data-do=forward]');
   const caption = await page.textContent('.ap-text');
