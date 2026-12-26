@@ -96,7 +96,9 @@ import { POINTS } from '../lib/score';
   .challenge-topics li::before { content: counter(challenge); flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; border: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
   .challenge-topics li.passed::before { content: '\2713'; border-color: var(--done); background: var(--done); color: var(--accent-ink); font-weight: 700; }
   .challenge-topics a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text); }
-  @media (min-width: 900px) {
+  /* Wide enough for the words beside the five: by the room the panel has, which on the home page is half the screen. */
+  .challenge { container-type: inline-size; }
+  @container (min-width: 860px) {
     .challenge-body { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
   }
 </style>

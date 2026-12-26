@@ -177,6 +177,29 @@ test('records are merged, in either order and any number of times, and earn what
   assert.deepEqual((await send(other, phone)).progress, both);
 });
 
+test('a week\'s challenge is credited in its own week, and one from long ago is not', async () => {
+  const now = Date.now();
+  // Monday at midnight, universal time: 1 January 1970 was a Thursday.
+  const monday = (Math.floor(now / DAY) - ((Math.floor(now / DAY) + 3) % 7)) * DAY;
+  const five = (from, until) => Object.fromEntries(TOPICS.slice(0, 5).map((id, k) => [id, good(Math.min(from + k, until - 1))]));
+  const thisWeek = { watched: {}, quizzes: five(monday, now), challenges: { [monday]: now } };
+  const one = await person('challenge');
+  const first = await send(one, thisWeek);
+  assert.deepEqual(first.progress, thisWeek);
+  // Five passed, and the fifty of the week.
+  assert.equal(first.standing.points, 5 * 30 + 50);
+  assert.equal(first.standing.waiting, 0);
+  assert.equal((await send(one, thisWeek)).standing.points, 200);
+  // Four passed is not the challenge, whatever the record says.
+  const four = await person('challenge of four');
+  assert.equal((await send(four, { ...thisWeek, quizzes: Object.fromEntries(Object.entries(thisWeek.quizzes).slice(1)) })).standing.points, 4 * 30);
+  // A week of last month: its passes are paid for, the challenge is not, and nothing is left waiting for it.
+  const old = monday - 4 * 7 * DAY;
+  const late = await person('challenge of long ago');
+  const then = await send(late, { watched: {}, quizzes: five(old, old + DAY), challenges: { [old]: old + DAY } });
+  assert.deepEqual([then.standing.points, then.standing.waiting], [150, 0]);
+});
+
 test('topics that do not exist and dates to come earn nothing', async () => {
   const now = Date.now();
   const one = await person('made up');

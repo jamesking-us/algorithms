@@ -9,7 +9,15 @@
 
 import { service } from './live';
 import { PROGRESS_KEY, change, clean, load, merge, type Progress } from './progress';
-import type { Standing } from './score';
+import type { Standing as Earned } from './score';
+
+/**
+ * Where an account stands with the service. The service counts a point when it first sees it, by its own
+ * clock, and no more than so many a day: `waiting` is what the record holds that is not counted yet.
+ */
+export interface Standing extends Earned {
+  waiting: number;
+}
 
 export const PROVIDERS = ['google', 'github'] as const;
 export type Provider = (typeof PROVIDERS)[number];
@@ -72,9 +80,9 @@ const name = (value: unknown): string | null => {
 };
 
 export function cleanStanding(value: unknown): Standing | null {
-  const { points, week, watched, passed, level } = record(value);
+  const { points, week, watched, passed, level, waiting } = record(value);
   return count(points) && count(week) && count(watched) && count(passed) && count(level) && level >= 1 && week <= points
-    ? { points, week, watched, passed, level }
+    ? { points, week, watched, passed, level, waiting: count(waiting) ? waiting : 0 }
     : null;
 }
 
@@ -240,6 +248,8 @@ export const lookUpClass = (code: string) => classCall(`/classes/${code}`, 'GET'
 export const joinClass = (code: string) => classCall(`/classes/${code}/join`, 'POST', {});
 export const leaveClass = async (code: string): Promise<number> => (await ask(`/classes/${code}/leave`, 'POST', {})).status;
 export const endClass = async (code: string): Promise<number> => (await ask(`/classes/${code}`, 'DELETE')).status;
+/** For the one who started a class: take a member out of it, for good. */
+export const removeMember = async (code: string, called: string): Promise<number> => (await ask(`/classes/${code}/remove`, 'POST', { handle: called })).status;
 
 // -- what this browser remembers, and keeping in step ------------------------------------------------
 

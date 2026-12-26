@@ -193,7 +193,9 @@ async function callback(name, request, url, env) {
 
 // -- answering --------------------------------------------------------------------------------
 
-const ledger = (env) => env.LEDGER.get(env.LEDGER.idFromName('ledger'));
+// The name carries the number of the storage's layout. A layout that changes takes the next number and
+// begins empty, in place of code that would rewrite what is stored. (1 was never open to readers.)
+const ledger = (env) => env.LEDGER.get(env.LEDGER.idFromName('ledger-2'));
 
 /** The JSON object in a request, or what is wrong with it. Reading stops at the limit, whatever length was declared. */
 async function body(request) {

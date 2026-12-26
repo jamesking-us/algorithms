@@ -119,11 +119,13 @@ body.bare algo-player { --around-stage: 280px; }
 
 .hero { padding: 48px 0 36px; max-width: 820px; }
 
-/* The top of the home page: what the site is, and beside it (below it on a narrow screen) the algorithm of the day. */
+/* The top of the home page: what the site is, and beside it (below it on a narrow screen) the algorithm of the day.
+   The week's challenge comes last on a narrow screen, and on a wide one sits under the words, beside the day's algorithm. */
 .top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 44px; align-items: start; }
 @media (min-width: 1180px) {
-  .top { grid-template-columns: minmax(0, 1fr) minmax(0, min(46%, 640px)); }
-  .top .today { margin-top: 48px; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, min(46%, 640px)); grid-template-rows: auto 1fr; }
+  .top .today { margin-top: 48px; grid-column: 2; grid-row: 1 / span 2; }
+  .top .challenge { grid-column: 1; grid-row: 2; }
 }
 .today { margin: 0 0 36px; padding: 18px 20px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); min-width: 0; }
 .today-when { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; }

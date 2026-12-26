@@ -41,7 +41,7 @@
 </section>
 
 <script>
-  import { board, endClass, joinClass, leaveClass, place, readClassCode, startClass, trouble, whoAmI, type Board, type Klass, type Span, type Who } from '../lib/account';
+  import { board, endClass, joinClass, leaveClass, place, readClassCode, removeMember, startClass, trouble, whoAmI, type Board, type Klass, type Span, type Who } from '../lib/account';
   import { dayName } from '../lib/progress';
 
   const root = document.querySelector<HTMLElement>('.boards');
@@ -77,6 +77,7 @@
     }
 
     function draw(result: Board): void {
+      const owned = classes.some((entry) => entry.code === chosen && entry.owner);
       body.replaceChildren(
         ...result.top.map((row) => {
           const tr = document.createElement('tr');
@@ -89,6 +90,13 @@
             cell.textContent = text;
             tr.append(cell);
           });
+          // The one who started a class can take a member out of it.
+          if (owned && !row.you) {
+            const out = Object.assign(document.createElement('button'), { type: 'button', className: 'boards-remove', textContent: 'Remove' });
+            out.dataset.handle = row.handle;
+            out.setAttribute('aria-label', `Remove ${row.handle} from this board`);
+            tr.cells[1].append(' ', out);
+          }
           return tr;
         }),
       );
@@ -177,7 +185,11 @@
       const code = readClassCode(field.value);
       if (!code) return say('A code is six letters and digits, such as ABC DEF.');
       const result = await joinClass(code);
-      if ('status' in result) return say(result.status === 404 ? 'There is no class board with that code. Check it against what you were given.' : trouble(result.status));
+      if ('status' in result) {
+        return say(result.status === 404 ? 'There is no class board with that code. Check it against what you were given.'
+          : result.status === 403 ? 'The one who started that board has taken this account out of it.'
+          : trouble(result.status));
+      }
       field.value = '';
       await refresh(result.code);
     });
@@ -189,6 +201,19 @@
       if ('status' in result) return say(result.status === 429 ? 'One account can start twenty class boards, and this one has.' : trouble(result.status));
       field.value = '';
       await refresh(result.code);
+    });
+    body.addEventListener('click', async (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.boards-remove');
+      if (!button) return;
+      // Asked twice: they cannot come back to this board.
+      if (button.dataset.sure !== '1') {
+        button.dataset.sure = '1';
+        button.textContent = 'Remove for good?';
+        return;
+      }
+      const status = await removeMember(chosen, button.dataset.handle ?? '');
+      if (status !== 200 && status !== 404) return say(trouble(status));
+      await refresh(chosen);
     });
     q('.boards-leave').addEventListener('click', async () => {
       const status = await leaveClass(chosen);
@@ -220,6 +245,7 @@
   .boards button { padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font: inherit; font-size: 0.88rem; cursor: pointer; }
   .boards button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 650; }
   .boards-about, .boards-you, .boards-class, .boards-more p { font-size: 0.88rem; color: var(--muted); }
+  .boards-table .boards-remove { margin-left: 8px; padding: 2px 9px; font-size: 0.78rem; font-weight: 400; color: var(--muted); }
   .boards-about { margin: 0 0 8px; }
   .boards .table-scroll { overflow-x: auto; }
   /* On a phone the handle needs the room: the level can be read off the points. */

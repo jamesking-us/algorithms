@@ -206,7 +206,9 @@ export class Ledger extends DurableObject {
 
     const now = this.now();
     const today = Math.floor(now / DAY_MS);
-    const all = gains(progress, known, now + AHEAD_MS);
+    // A week's challenge is credited in its own week or the one after. A record that claims weeks long past
+    // is not paid for them: the weeks of the record are the browser's word, and this clock is not.
+    const all = gains(progress, known, now + AHEAD_MS).filter((gain) => gain.kind !== 'challenge' || Number(gain.id) >= weekStart(now) - 7 * DAY_MS);
     // Browsers send their record often and mostly with nothing new in it. Then nothing is read of the credits
     // and nothing is written, since both cost. What waits is looked at again once a day has passed.
     if (text === kept && all.length === user.counted && (user.waiting === 0 || user.day === today)) return { progress, ...this.place(user) };

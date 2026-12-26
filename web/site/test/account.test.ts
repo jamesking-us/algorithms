@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { cleanBoard, cleanClass, cleanMe, cleanRank, cleanStanding, cleanWays, place, readClassCode, signInAddress, trouble } from '../src/lib/account';
 
-const standing = { points: 120, week: 40, watched: 4, passed: 2, level: 2 };
+const standing = { points: 120, week: 40, watched: 4, passed: 2, level: 2, waiting: 0 };
 const me = { signedIn: true, handle: 'Patient Heap 4821', since: 1_800_000_000_000, standing, rank: { all: 7, week: 2 }, classes: [{ code: 'ABCDEF', name: 'Algorithms 101', owner: true, members: 31 }] };
 
 describe('what the account service says, checked before it is used', () => {
@@ -23,6 +23,10 @@ describe('what the account service says, checked before it is used', () => {
 
   it('refuses a standing that cannot be', () => {
     expect(cleanStanding(standing)).toEqual(standing);
+    // A service that says nothing of points that wait has none waiting.
+    expect(cleanStanding({ points: 120, week: 40, watched: 4, passed: 2, level: 2 })).toEqual(standing);
+    expect(cleanStanding({ ...standing, waiting: 300 })?.waiting).toBe(300);
+    expect(cleanStanding({ ...standing, waiting: -5 })?.waiting).toBe(0);
     for (const bad of [{ ...standing, points: -1 }, { ...standing, week: 121 }, { ...standing, level: 0 }, { ...standing, passed: 1.5 }, { ...standing, watched: '4' }, {}, null, []]) {
       expect(cleanStanding(bad), JSON.stringify(bad)).toBeNull();
     }
