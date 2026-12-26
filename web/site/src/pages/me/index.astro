@@ -5,6 +5,7 @@ import Account from '../../components/Account.astro';
 import Boards from '../../components/Boards.astro';
 import Challenge from '../../components/Challenge.astro';
 import Keep from '../../components/Keep.astro';
+import Share from '../../components/Share.astro';
 import Base from '../../layouts/Base.astro';
 import { base, outline, topics } from '../../lib/catalog';
 import { ENOUGH } from '../../lib/progress';
@@ -97,6 +98,7 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
     </p>
     <Keep />
   </div>
+  <Share />
 
   <script type="application/json" id="me-outline" data-total={total} set:html={JSON.stringify(all).replace(/</g, '\\u003c')} />
   <script>
@@ -188,7 +190,11 @@ const first = topics().find((topic) => topic.id === 'searching/binary-search') ?
           bar.setAttribute('aria-hidden', 'true');
           fill(bar.firstElementChild!, badge.have, badge.need);
           item.append(bar, make('small', '', `${badge.have} of ${badge.need}`));
-        } else item.append(make('small', '', `Earned on ${dayName(badge.at, now)}`));
+        } else {
+          const share = Object.assign(make('button', 'me-share', 'Share'), { type: 'button', ariaLabel: `Share the badge ${badge.name}` });
+          share.dataset.at = String(badge.at);
+          item.append(make('small', '', `Earned on ${dayName(badge.at, now)}`), share);
+        }
         return item;
       }));
 

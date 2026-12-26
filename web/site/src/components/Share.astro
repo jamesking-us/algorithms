@@ -1,0 +1,119 @@
+---
+// Showing a badge to others, on the progress page: a dialog with the reader's own card, drawn here in the
+// browser, to share, to save or to link to. It opens from any button of class `me-share` inside a badge
+// (an element with `data-badge`), and reads the badge's words from there. The card holds the badge, the day
+// and the made-up handle of a reader who is signed in, and nothing else about them.
+import { base } from '../lib/catalog';
+
+// A whole address: it is for other people, wherever this copy of the site is being read.
+const pages = new URL(`${base()}badge/`, Astro.site).href;
+---
+
+<dialog class="share" aria-labelledby="share-name" data-pages={pages}>
+  <h2 id="share-name">Share this badge</h2>
+  <canvas width="1200" height="630" role="img"></canvas>
+  <p class="share-acts">
+    <button type="button" class="share-send" hidden>Share</button>
+    <button type="button" class="share-save">Save the image</button>
+    <button type="button" class="share-copy">Copy the link</button>
+    <button type="button" class="share-close">Close</button>
+  </p>
+  <p class="share-said" role="status"></p>
+</dialog>
+
+<script>
+  import { remembered } from '../lib/account';
+  import { draw, earnedLine } from '../lib/card';
+
+  const dialog = document.querySelector<HTMLDialogElement>('.share')!;
+  const q = <T extends HTMLElement>(selector: string) => dialog.querySelector<T>(selector)!;
+  const [canvas, send, said] = [q<HTMLCanvasElement>('canvas'), q('.share-send'), q('.share-said')];
+
+  interface Shown {
+    id: string;
+    name: string;
+    link: string;
+    /** The picture, once it is drawn. */
+    file: Promise<File>;
+  }
+  let shown: Shown | null = null;
+
+  const fileOf = (id: string, parts: BlobPart[]) => new File(parts, `visual-algorithms-${id}.png`, { type: 'image/png' });
+  const picture = async (id: string, text: Parameters<typeof draw>[1]): Promise<File> => {
+    await draw(canvas, text);
+    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
+    if (!blob) throw new Error('the canvas gave no picture');
+    return fileOf(id, [blob]);
+  };
+
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest<HTMLElement>('.me-share') : null;
+    const badge = button?.closest<HTMLElement>('[data-badge]');
+    if (!button || !badge) return;
+    const id = badge.dataset.badge!;
+    const [name, how] = ['strong', 'p'].map((part) => badge.querySelector(part)!.textContent!);
+    const earned = earnedLine(Number(button.dataset.at), remembered());
+    const file = picture(id, { name, how, earned });
+    file.catch(() => (said.textContent = 'This browser could not draw the picture. The link can still be copied.'));
+    shown = { id, name, link: `${dialog.dataset.pages}${id}/`, file };
+    canvas.setAttribute('aria-label', `A card that says: ${name}. ${how} ${earned}.`);
+    said.textContent = '';
+    send.hidden = !navigator.canShare?.({ files: [fileOf(id, [''])] });
+    dialog.showModal();
+  });
+
+  // The list of badges may have been made again while the dialog was open, so its button is looked for again.
+  dialog.addEventListener('close', () => {
+    document.querySelector<HTMLElement>(`[data-badge="${shown?.id}"] .me-share`)?.focus();
+  });
+  q('.share-close').addEventListener('click', () => dialog.close());
+
+  send.addEventListener('click', async () => {
+    if (!shown) return;
+    const { name, link, file } = shown;
+    said.textContent = '';
+    try {
+      await navigator.share({ files: [await file], text: `I earned the badge "${name}" on Visual Algorithms.`, url: link });
+    } catch (error) {
+      // Closing the list of places to share to is not a failure.
+      if ((error as Error).name !== 'AbortError') said.textContent = 'It could not be shared. Try saving the image instead.';
+    }
+  });
+  q('.share-save').addEventListener('click', async () => {
+    const file = await shown?.file.catch(() => null);
+    if (!file) return;
+    const link = document.createElement('a');
+    link.download = file.name;
+    link.href = URL.createObjectURL(file);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    said.textContent = 'Saved.';
+  });
+  q('.share-copy').addEventListener('click', async () => {
+    if (!shown) return;
+    const { link } = shown;
+    said.textContent = '';
+    try {
+      await navigator.clipboard.writeText(link);
+      said.textContent = 'Copied.';
+    } catch {
+      said.textContent = `This browser would not copy it. The link is ${link}`;
+    }
+  });
+</script>
+
+<style is:global>
+  .me-share { align-self: flex-start; padding: 5px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 0.84rem; cursor: pointer; }
+  .me-share:hover { border-color: var(--accent); }
+  .share { width: min(720px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
+  .share::backdrop { background: rgba(4, 7, 15, 0.65); }
+  .share h2 { margin: 0 0 14px; font-size: 1.2rem; }
+  .share canvas { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border: 1px solid var(--border); border-radius: 10px; background: #070b16; }
+  .share-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+  .share-acts button { padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 0.92rem; cursor: pointer; }
+  .share-acts button:hover { border-color: var(--accent); }
+  .share-acts .share-send { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+  .share-acts [hidden] { display: none; }
+  .share-acts .share-close { margin-left: auto; }
+  .share-said { min-height: 1.5em; margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+</style>

@@ -1,7 +1,7 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
 // editing the Python or the TypeScript and running it, a lecture made from a course, a handout, a video of a run,
 // two runs side by side, a race, how a topic's work grows, the map and the reviews, sound, a live lecture,
-// the algorithm of the day, points and badges,
+// the algorithm of the day, points and badges, sharing a badge,
 // and the player on a phone.
 // Each check prints a line; the script exits with 1 if any fails.
 //
@@ -1138,6 +1138,118 @@ await check('me: the page fits 320 pixels, and the menu one line at 1100', async
   const tops = await page.$$eval('.site-header nav a', (links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
   expect(tops.length === 11 && new Set(tops).size === 1, `the ${tops.length} links of the menu are at ${[...new Set(tops)]}`);
 });
+
+// -- sharing a badge: the dialog on the progress page, and the pages the links lead to -----------------------
+
+/** What a canvas holds: how many of its colours, sampled, differ, and how many samples are of light text. */
+const sampledCard = (page, selector) => page.evaluate((selector) => {
+  const canvas = document.querySelector(selector);
+  const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+  const colours = new Set();
+  let light = 0;
+  for (let at = 0; at < data.length; at += 4 * 37) {
+    colours.add(`${data[at] >> 4},${data[at + 1] >> 4},${data[at + 2] >> 4},${data[at + 3] >> 4}`);
+    if (data[at] > 200 && data[at + 1] > 200 && data[at + 2] > 200 && data[at + 3] > 200) light += 1;
+  }
+  return { width: canvas.width, height: canvas.height, colours: colours.size, light };
+}, selector);
+const cardDrawn = async (page, selector) => {
+  // A canvas that is only a filled rectangle has one colour; a drawn card has the mark's four, the text and its edges.
+  for (let k = 0; k < 50; k++) {
+    const card = await sampledCard(page, selector);
+    if (card.colours > 8 && card.light > 100) return card;
+    await page.waitForTimeout(100);
+  }
+  throw new Error(`the card is not drawn: ${JSON.stringify(await sampledCard(page, selector))}`);
+};
+/** The width and height a PNG says it has. */
+const pngSize = (bytes) => (bytes.subarray(1, 4).toString() === 'PNG' ? `${bytes.readUInt32BE(16)} x ${bytes.readUInt32BE(20)}` : 'not a PNG');
+const EARNED = Date.UTC(2026, 11, 25, 12);
+
+await check('share: an earned badge opens its card, to save, to link to and to close', async (page) => {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+  await setProgress(page, { watched: { 'sorting/quicksort': { at: EARNED } }, quizzes: {} });
+  await page.goto(`${origin}/me/`);
+  await page.waitForSelector('.me-got');
+  expect((await page.locator('.me-share').count()) === (await page.locator('.me-got').count()), 'the earned badges and no others should have a Share button');
+  const button = '[data-badge=watched-1] .me-share';
+  await page.click(button);
+  await page.waitForSelector('.share[open]');
+  const card = await cardDrawn(page, '.share canvas');
+  expect(card.width === 1200 && card.height === 630, `the card is ${card.width} x ${card.height}`);
+  const label = await page.getAttribute('.share canvas', 'aria-label');
+  expect(label.includes('First topic watched') && label.endsWith('Earned on 25 December 2026.'), `the card says: ${label}`);
+  expect(await page.isHidden('.share-send'), 'Share is offered by a browser that cannot share a file');
+
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('.share-save')]);
+  expect(download.suggestedFilename() === 'visual-algorithms-watched-1.png', `the file is called ${download.suggestedFilename()}`);
+  const size = pngSize(readFileSync(await download.path()));
+  expect(size === '1200 x 630', `the file is ${size}`);
+
+  await page.click('.share-copy');
+  await page.waitForFunction(() => document.querySelector('.share-said').textContent === 'Copied.');
+  expect((await page.getAttribute('.share-said', 'role')) === 'status', 'the word is not announced');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link === 'https://visualalgorithms.org/badge/watched-1/', `the link copied is ${link}`);
+
+  // The page hears of the closing a moment after the dialog is gone.
+  const focused = () => page.waitForFunction(() => document.activeElement.matches('[data-badge=watched-1] .me-share'), null, { timeout: 3000 }).then(() => true, () => false);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.share', { state: 'hidden' });
+  expect(await focused(), 'after Escape the focus is not on the button');
+  // The list is made again while the dialog is open, as it is when the reader comes back to the tab.
+  await page.click(button);
+  await page.evaluate(() => document.dispatchEvent(new Event('progress-changed')));
+  await page.click('.share-close');
+  await page.waitForSelector('.share', { state: 'hidden' });
+  expect(await focused(), 'after Close the focus is not on the button');
+
+  await page.goto(`${origin}${new URL(link).pathname}`);
+  expect((await page.textContent('h1')) === 'First topic watched', `the page of the badge is headed ${await page.textContent('h1')}`);
+  expect((await page.getAttribute('meta[property="og:image"]', 'content')) === 'https://visualalgorithms.org/og/badge/watched-1.png', 'the page has no preview image of its own');
+  await cardDrawn(page, '.badge-card');
+});
+
+await check('share: the card carries the handle, and goes to the apps of a phone that takes files', async (page) => {
+  await setProgress(page, { watched: { 'sorting/quicksort': { at: EARNED } }, quizzes: {} });
+  await page.addInitScript(() => {
+    if (location.protocol === 'about:') return;
+    // Signed in, as far as this browser remembers, with nothing new to send.
+    localStorage.setItem('algoviz.account', JSON.stringify({ handle: 'Patient Heap 4821', at: Date.now(), sent: localStorage.getItem('algoviz.progress') }));
+    navigator.canShare = ({ files }) => files?.[0]?.type === 'image/png';
+    navigator.share = async ({ files, text, url }) => {
+      window.shared = { name: files[0].name, bytes: files[0].size, text, url };
+    };
+  });
+  await page.goto(`${origin}/me/`);
+  await page.click('[data-badge=watched-1] .me-share');
+  await cardDrawn(page, '.share canvas');
+  const label = await page.getAttribute('.share canvas', 'aria-label');
+  expect(label.endsWith('Earned by Patient Heap 4821 on 25 December 2026.'), `the card says: ${label}`);
+  await page.click('.share-send');
+  await page.waitForFunction(() => window.shared);
+  const { name, bytes, text, url } = await page.evaluate(() => window.shared);
+  expect(name === 'visual-algorithms-watched-1.png' && bytes > 5000, `it shared ${name}, ${bytes} bytes`);
+  expect(text.includes('First topic watched') && url === 'https://visualalgorithms.org/badge/watched-1/', `it shared "${text}" and ${url}`);
+});
+
+await check('share: the dialog and the page of a badge fit 320 pixels', async (page) => {
+  const over = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await setProgress(page, { watched: { 'sorting/quicksort': { at: EARNED } }, quizzes: {} });
+  await page.goto(`${origin}/me/`);
+  await page.click('[data-badge=watched-1] .me-share');
+  await cardDrawn(page, '.share canvas');
+  expect((await over()) <= 0, `with the dialog open the page is ${await over()} pixels too wide`);
+  const [dialog, inside] = await page.evaluate(() => {
+    const dialog = document.querySelector('.share');
+    const { left, right } = dialog.getBoundingClientRect();
+    return [left >= 0 && right <= innerWidth, dialog.scrollWidth <= dialog.clientWidth];
+  });
+  expect(dialog && inside, 'the dialog is wider than the phone');
+  await page.goto(`${origin}/badge/course-machine-learning/`);
+  await cardDrawn(page, '.badge-card');
+  expect((await over()) <= 0, `the page of a badge is ${await over()} pixels too wide`);
+}, { ...PHONE, viewport: { width: 320, height: 660 } });
 
 await check('today: the home page plays the algorithm of the day, and the next day has another', async (page) => {
   const noon = (day) => new Date(2027, 2, day, 12, 0, 0);
