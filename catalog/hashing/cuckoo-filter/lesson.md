@@ -60,8 +60,9 @@ fingerprint and cause a false negative.
 The false positive rate is about 2b / 2^f for buckets of b slots and f-bit fingerprints: a
 query compares against at most 2b fingerprints, each matching by chance with probability
 1 / 2^f. With b = 4 and f = 12 that is about 0.2%. Buckets of four slots let the table be
-filled to about 95% before inserts start to fail, which makes the filter smaller than a Bloom
-filter for false positive rates below about 3%.
+filled to about 95% before inserts start to fail. At that load the filter is smaller than a
+Bloom filter when the false positive rate must be below about 0.4%, and below about 3% if each
+bucket is also stored in sorted, compressed form, as the original paper does.
 
 ## Pitfalls
 

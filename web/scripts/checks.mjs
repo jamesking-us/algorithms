@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** The groups of scripts/smoke.mjs, and `audit` for the look at a sample of the animations. */
 export const GROUPS = [
   'editor', 'lecture', 'compare', 'race', 'growth', 'phone', 'predict', 'handout', 'invariant',
-  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'share', 'account', 'today', 'challenge', 'choose', 'live', 'audit',
+  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'share', 'account', 'today', 'challenge', 'choose', 'agents', 'live', 'audit',
 ];
 
 /** Raise this to have every group run once more, whatever has been written down. */
@@ -124,6 +124,10 @@ export const RULES = [
   [/^catalog\/courses\.json$/, ['lecture', 'live', 'map', 'me', 'share', 'phone']],
   [/^catalog\/lab\.json$/, MEASURED],
   [/^catalog\/choose\.json$/, ['choose']],
+  // The catalog for programs and AI agents: the page that says how, and the files it names. The server in mcp/
+  // has tests of its own, which no page takes part in.
+  [/^web\/site\/src\/(lib\/agents\.ts|pages\/agents\/|pages\/llms\.txt\.ts$)/, ['agents']],
+  [/^mcp\//, NONE],
   [/^catalog\/experiments\.json$/, ['editor', 'phone']],
   // Everything else (the rest of the player and the site, the algorithms and their recordings): every group.
 ];

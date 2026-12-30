@@ -31,6 +31,11 @@ the estimate misleading, A* has to explore more.
 ## Pitfalls
 
 - **An estimate that overestimates** makes A* faster but lets it return a longer path.
+- **An estimate that is never too high, but uneven.** This version settles a cell the first
+  time it is taken and never looks at it again. That is safe only if the estimate also never
+  falls by more than the cost of the step between two neighbours. Manhattan distance on a
+  grid never does. With an estimate that can, a settled cell must be opened again when a
+  cheaper way to it turns up.
 - **Ties.** Many cells can share the same `f`. How ties are broken changes which cells are
   explored, though not the length of the answer. Here ties go to the lower-numbered cell.
 - **Wrong estimate for the movement rules.** If diagonal moves are allowed, Manhattan

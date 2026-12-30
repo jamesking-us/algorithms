@@ -48,6 +48,10 @@ describe('which browser checks a change touches', () => {
     for (const path of ['catalog/choose.json', 'web/site/src/lib/choose.ts', 'web/site/src/pages/choose/index.astro', 'web/site/src/pages/choose.json.ts']) {
       expect(touches(path), path).toEqual(['choose']);
     }
+    for (const path of ['web/site/src/lib/agents.ts', 'web/site/src/pages/agents/index.astro', 'web/site/src/pages/agents/topics/[...id].json.ts', 'web/site/src/pages/llms.txt.ts']) {
+      expect(touches(path), path).toEqual(['agents']);
+    }
+    expect(touches('mcp/src/tools.js')).toEqual([]);
     expect(touches('web/site/src/lib/badges.ts')).toContain('me');
     expect(touches('web/scripts/smoke.mjs')).not.toContain('audit');
     expect(touches('web/site/src/styles/site.css')).not.toContain('film');

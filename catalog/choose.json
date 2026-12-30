@@ -7,7 +7,7 @@
         {
           "id": "membership",
           "need": "Check whether something has been seen before",
-          "also": ["membership", "dedupe", "remove duplicates", "have I seen this before", "contains", "set of unique items"],
+          "also": ["membership", "dedupe", "remove duplicates", "find duplicates", "have I seen this before", "contains", "set of unique items"],
           "decides": "What the items are, how many there are, and whether a rare wrong answer is acceptable.",
           "picks": [
             { "topic": "hashing/hash-set", "when": "The usual answer, and always exact, because the items themselves are kept. Each item takes constant time on average, so n of them take O(n)." },
@@ -61,8 +61,8 @@
           "decides": "Whether keys are ever removed, how low the false alarm rate must be, and whether the filter itself fits in memory.",
           "picks": [
             { "topic": "hashing/bloom-filter", "when": "When keys are only ever added: with 10 bits for each key a little under 1% of the answers for absent keys are wrong." },
-            { "topic": "hashing/cuckoo-filter", "when": "When keys must also be removed, or the false alarm rate must be below about 3%, where it is the smaller of the two. Adding fails once it is nearly full." },
-            { "topic": "hashing/quotient-filter", "when": "When the filter is too big for memory or two filters must be merged: a lookup reads one short stretch, where the probes of a Bloom filter land anywhere." }
+            { "topic": "hashing/cuckoo-filter", "when": "When keys must also be removed, or the false alarm rate must be well below 1%, where it is the smaller of the two. Adding fails once it is nearly full." },
+            { "topic": "hashing/quotient-filter", "when": "When the filter is too big for memory, or must grow or be merged into a larger one without the keys at hand: a lookup reads one short stretch, where the probes of a Bloom filter land anywhere." }
           ],
           "avoid": "Removing a key from a plain Bloom filter by clearing its bits: other keys may share them, and would then be denied."
         },
@@ -72,7 +72,7 @@
           "also": ["k-th largest", "k-th smallest", "kth largest element", "median of an array", "selection", "nth element"],
           "decides": "Whether you ask once or again and again, and whether a slow worst case would hurt.",
           "picks": [
-            { "topic": "searching/quickselect", "when": "When you ask once and the list is in memory: linear time on average, though an unlucky run of pivots costs n²/2 comparisons." },
+            { "topic": "searching/quickselect", "when": "When you ask once and the list is in memory: linear time on average if the pivot is chosen at random. With the last value as pivot, as here, a list already in order costs up to n²/2 comparisons." },
             { "topic": "searching/median-of-medians", "when": "When linear time must hold for every input, even one made to cause trouble. On ordinary data it does about three times the work of quickselect." },
             { "topic": "trees/order-statistic-tree", "when": "When values keep being added and you ask again and again: one walk down the tree for each question, O(log n) if the tree is kept balanced. The one in this topic is not." }
           ],
@@ -113,10 +113,10 @@
           "also": ["sorted set", "ordered map", "sorted list that changes", "balanced tree", "range of keys"],
           "decides": "How often it changes, whether many threads share it, and whether it lives on disk.",
           "picks": [
-            { "topic": "trees/red-black-tree", "when": "The usual answer in memory: O(log n) for each operation in the worst case, with at most a few rotations for a change." },
+            { "topic": "trees/red-black-tree", "when": "The usual answer in memory: O(log n) for each operation in the worst case, with at most a few rotations for a change. The code of this topic adds and searches, and does not remove." },
             { "topic": "linear/skip-list", "when": "The same costs on average with simpler code, and easier to share between threads. Its worst case is O(n), though it is very unlikely." },
-            { "topic": "trees/b-tree", "when": "When the data is on disk or much larger than the cache: few, wide nodes mean few reads." },
-            { "topic": "trees/avl-tree", "when": "When searches far outnumber changes: it is kept more strictly balanced than a red-black tree, so a search visits slightly fewer nodes." }
+            { "topic": "trees/b-tree", "when": "When the data is on disk or much larger than the cache: few, wide nodes mean few reads. This topic only adds." },
+            { "topic": "trees/avl-tree", "when": "When searches far outnumber changes: it is kept more strictly balanced than a red-black tree, so a search visits slightly fewer nodes. This topic only adds." }
           ],
           "avoid": "A sorted array, if items are added often: an insertion moves half of it on average."
         },
@@ -315,7 +315,7 @@
         {
           "id": "edit-distance",
           "need": "Measure how alike two strings or sequences are",
-          "also": ["edit distance", "levenshtein", "fuzzy match", "spelling correction", "did you mean", "align DNA"],
+          "also": ["edit distance", "levenshtein", "fuzzy match", "spelling correction", "spell checker", "did you mean", "align DNA"],
           "decides": "Whether the whole of both must match or only a part, and whether time may run faster in one of them.",
           "picks": [
             { "topic": "dynamic-programming/edit-distance", "when": "The usual answer for words and typing errors: the fewest insertions, deletions and replacements, in O(n · m)." },
@@ -385,6 +385,18 @@
             { "topic": "strings/earley-parser", "when": "When the grammar is ambiguous or written by someone else: it accepts any context-free grammar, at up to O(n³)." }
           ],
           "avoid": "Pure regular expressions for nested input: a finite automaton cannot keep count of open brackets."
+        },
+        {
+          "id": "nested-pairs",
+          "need": "Check that brackets or tags are properly nested",
+          "also": ["balanced brackets", "valid parentheses", "matching brackets", "balanced parentheses", "nested tags", "last in first out"],
+          "decides": "Whether you only need yes or no, or the structure the brackets describe.",
+          "picks": [
+            { "topic": "linear/stack", "when": "The usual answer: push each opening bracket, and at each closing one take the top and compare. One pass, with room for the deepest nesting." },
+            { "topic": "strings/recursive-descent-parsing", "when": "When you need what the brackets mean and not just whether they match: one function for each rule, and the nesting becomes a tree." },
+            { "topic": "recursion/balanced-parentheses", "when": "When you must list every valid arrangement of n pairs, not check one: it adds a bracket only where the string can still be completed." }
+          ],
+          "avoid": "Counting opening and closing brackets when there is more than one kind: \"([)]\" has the right counts and the wrong order."
         },
         {
           "id": "document-search",
@@ -551,7 +563,7 @@
           "also": ["heuristic search", "informed search", "best-first search", "15 puzzle", "rubik's cube"],
           "decides": "Whether the route must be the cheapest, and whether there is memory for every place visited.",
           "picks": [
-            { "topic": "graphs/a-star", "when": "When the route must be the cheapest: it is, as long as the guess is never too high." },
+            { "topic": "graphs/a-star", "when": "When the route must be the cheapest: it is, as long as the guess is never too high and never falls by more than the cost of the step just taken. Straight-line distance, and the distance across an open grid, are such guesses." },
             { "topic": "graphs/greedy-best-first-search", "when": "When any reasonable route will do and speed matters more: it follows the guess alone, and the route can be much longer." },
             { "topic": "graphs/ida-star", "when": "When there are too many states to store, as in sliding puzzles: a cheapest route with only the current one in memory. On a grid it visits the same cells again and again." }
           ],
@@ -680,9 +692,9 @@
           "also": ["knapsack", "budget allocation", "project selection", "pack a bag", "limited weight"],
           "decides": "Whether items can be split or taken more than once, and how large the budget is as a number.",
           "picks": [
-            { "topic": "dynamic-programming/knapsack-01", "when": "When each item is taken whole or left, and the budget W is not huge: the exact best in O(n · W)." },
+            { "topic": "dynamic-programming/knapsack-01", "when": "When each item is taken whole or left, the weights are whole numbers and the budget W is not huge: the exact best in O(n · W)." },
             { "topic": "dynamic-programming/fractional-knapsack", "when": "When items can be cut: take them in order of value for each unit of weight. O(n log n), and exact." },
-            { "topic": "dynamic-programming/unbounded-knapsack", "when": "When every item may be taken any number of times: O(n · W) with a single row." },
+            { "topic": "dynamic-programming/unbounded-knapsack", "when": "When every item may be taken any number of times: O(n · W) with a single row, for weights that are whole numbers." },
             { "topic": "optimization/branch-and-bound", "when": "When W is too large for a table: it skips every choice that cannot beat the best so far. Exact, but exponential in the worst case." }
           ],
           "avoid": "Taking whole items in order of value for each unit of weight: that is only right when they can be cut."
@@ -727,7 +739,7 @@
           "also": ["assignment problem", "task allocation", "drivers to orders", "shifts", "one job each"],
           "decides": "Whether each worker takes exactly one job, and whether there are costs at all.",
           "picks": [
-            { "topic": "graphs/hungarian-algorithm", "when": "When each worker takes one job and you have the cost of every pair: the exact best, O(n³)." },
+            { "topic": "graphs/hungarian-algorithm", "when": "When each worker takes one job and you have the cost of every pair: the exact best, in O(n³) as it is usually written; the version here is plainer and slower." },
             { "topic": "graphs/min-cost-max-flow", "when": "When a worker may take several jobs, or many pairs are impossible: the same problem as a network with prices." },
             { "topic": "graphs/hopcroft-karp-matching", "when": "When there are no costs, only who can do what, and as many jobs as possible should be covered." }
           ],
@@ -742,7 +754,7 @@
             { "topic": "dynamic-programming/held-karp-tsp", "when": "When there are at most about twenty places: the exact shortest trip, in O(n² · 2ⁿ)." },
             { "topic": "graphs/nearest-neighbour-tsp", "when": "When you need a fair route at once: always go to the nearest place left, about a quarter too long on typical maps, then tidy it up." },
             { "topic": "optimization/two-opt", "when": "When you have a route and want a better one: it undoes crossings, and usually ends about five per cent above the shortest." },
-            { "topic": "graphs/approximation-algorithms", "when": "When you must promise something: the Christofides route is never more than one and a half times the shortest, if no detour is shorter than going direct." }
+            { "topic": "graphs/approximation-algorithms", "when": "When you must promise something: the Christofides route is never more than one and a half times the shortest, if no detour is shorter than going direct. Its matching step tries every pairing here, which suits only a handful of places." }
           ],
           "avoid": "Trying every order: twelve places already have about forty million."
         },
@@ -927,6 +939,18 @@
           "avoid": "LRU when the same items are read round and round in a loop slightly longer than the cache: each is thrown out just before it is needed again."
         },
         {
+          "id": "repeated-subproblems",
+          "need": "Stop working out the same answer again and again",
+          "also": ["memoization", "memoize", "cache the results of a function", "overlapping subproblems", "top-down or bottom-up", "dynamic programming"],
+          "decides": "Whether the same questions really come back, and whether there is room to keep every answer.",
+          "picks": [
+            { "topic": "dynamic-programming/fibonacci", "when": "The pattern in its smallest form: plain recursion, recursion with a memo and a filled table, side by side. Remembering answers turns exponential work into linear work." },
+            { "topic": "hashing/hash-map", "when": "The memo itself, when the questions are not small whole numbers: keep each answer under its arguments, at constant time on average for a lookup." },
+            { "topic": "linear/lru-cache", "when": "When there are too many different questions to keep every answer: it holds the most recently used and drops the rest." }
+          ],
+          "avoid": "A memo on a function whose answer depends on more than its arguments, such as the time or a shared variable: it gives back answers that are no longer true."
+        },
+        {
           "id": "fixed-buffer",
           "need": "Pass items along in order with a fixed amount of memory",
           "also": ["ring buffer", "circular buffer", "bounded queue", "producer and consumer", "last n readings", "FIFO"],
@@ -1076,7 +1100,7 @@
         {
           "id": "nearest-point",
           "need": "Find the point nearest to a given one",
-          "also": ["nearest neighbour", "closest point", "closest pair of points", "nearest shop", "k nearest"],
+          "also": ["nearest neighbour", "closest point", "closest pair of points", "nearest shop", "who is near me on a map", "k nearest"],
           "decides": "How many coordinates a point has, how often you ask, and whether the points move.",
           "picks": [
             { "topic": "trees/kd-tree", "when": "When the points have two or three coordinates and rarely change: usually about log n points are measured, though there is no guarantee." },

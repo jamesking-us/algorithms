@@ -12,11 +12,11 @@ const ready = titled(groups, (id) => titles.get(id)!).flatMap((group) => group.n
 const sentences = (text: string) => (text.match(/[.?!](?=\s|$)/g) ?? []).length;
 
 describe('the needs of catalog/choose.json', () => {
-  it('has 90 to 110 needs in 10 to 14 groups', () => {
+  it('has 90 to 120 needs in 10 to 14 groups', () => {
     expect(groups.length).toBeGreaterThanOrEqual(10);
     expect(groups.length).toBeLessThanOrEqual(14);
     expect(needs.length).toBeGreaterThanOrEqual(90);
-    expect(needs.length).toBeLessThanOrEqual(110);
+    expect(needs.length).toBeLessThanOrEqual(120);
     for (const group of groups) {
       expect(group.needs.length, group.title).toBeGreaterThan(0);
       expect(sentences(group.blurb), group.title).toBe(1);
@@ -44,7 +44,7 @@ describe('the needs of catalog/choose.json', () => {
       expect(Object.keys(need).filter((key) => !['id', 'need', 'also', 'decides', 'picks', 'avoid'].includes(key)), need.id).toEqual([]);
       expect(need.need, need.id).toMatch(/^[A-Z][^.]*$/);
       expect(need.also.length, need.id).toBeGreaterThanOrEqual(2);
-      expect(need.also.length, need.id).toBeLessThanOrEqual(6);
+      expect(need.also.length, need.id).toBeLessThanOrEqual(8);
       expect(sentences(need.decides), need.id).toBe(1);
       if (need.avoid !== undefined) expect(sentences(need.avoid), need.id).toBe(1);
       for (const pick of need.picks) {

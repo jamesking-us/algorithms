@@ -2,7 +2,7 @@
 // is what a language model reads best. Nothing here writes anything anywhere.
 
 import { z } from 'zod';
-import { search } from '../../web/site/src/lib/choose.ts';
+import { search, words } from '../../web/site/src/lib/choose.ts';
 import { rank, topicFields } from './find.js';
 
 export const LANGS = ['python', 'cpp', 'csharp', 'java', 'typescript', 'go', 'rust', 'c'];
@@ -63,6 +63,10 @@ export function register(server, data) {
     }),
     annotations: { ...READ_ONLY, title: 'Recommend for a problem' },
   }, guarded(async ({ problem, limit = 3 }) => {
+    // A problem with no word that says anything matches nothing; the search by itself would give every need.
+    if (words(problem).length === 0) {
+      return text(`"${problem}" does not say what the problem is. Describe the need: what goes in, what must come out, what changes over time, and what must be fast.`);
+    }
     const [needs, topics] = await Promise.all([data.needs(), data.topics()]);
     const byId = new Map(topics.map((topic) => [topic.id, topic]));
     const matched = search(needs, problem).slice(0, limit);

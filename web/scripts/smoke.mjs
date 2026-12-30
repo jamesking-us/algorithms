@@ -1367,6 +1367,52 @@ await check('choose: the page fits 320 pixels', async (page) => {
   }
 }, { ...PHONE, viewport: { width: 320, height: 660 } });
 
+await check('agents: the page gives the address and the tools, and every file it names is there and whole', async (page) => {
+  await page.goto(`${origin}/agents/`);
+  const address = (await page.textContent('.agents-address code')).trim();
+  expect(address === 'https://mcp.visualalgorithms.org/mcp', `the address given is ${address}`);
+  const tools = await page.$$eval('.agents-tools dt', (terms) => terms.map((term) => term.textContent.trim()));
+  expect(tools.join(' ') === 'recommend search_topics get_topic compare_topics', `the tools named are ${tools.join(', ')}`);
+  expect((await page.textContent('.agents')).includes(`claude mcp add --transport http visual-algorithms ${address}`), 'the command for Claude Code is not there');
+
+  // Every link of the page into the site leads somewhere.
+  const links = await page.$$eval('.agents a[href^="/"]', (all) => [...new Set(all.map((link) => link.getAttribute('href')))]);
+  expect(links.length >= 5, `the page links to ${links.length} places of the site`);
+  for (const link of links) {
+    const status = (await page.request.get(`${origin}${link}`)).status();
+    expect(status === 200, `${link} answers ${status}`);
+  }
+
+  const read = async (path) => (await page.request.get(`${origin}${path}`)).text();
+  const llms = await read('/llms.txt');
+  const { topics } = JSON.parse(await read('/agents/topics.json'));
+  expect(topics.length > 600 && llms.startsWith(`# Visual Algorithms\n\n> ${topics.length} algorithms and data structures`), `llms.txt begins "${llms.slice(0, 80)}" and the index has ${topics.length} topics`);
+  expect(llms.includes(address) && llms.includes('/agents/topics.json') && llms.includes('/choose.json'), 'llms.txt does not say where the tools and the files are');
+  const dijkstra = topics.find((topic) => topic.id === 'graphs/dijkstra');
+  expect(dijkstra.url === 'https://visualalgorithms.org/topics/graphs/dijkstra/' && dijkstra.data === 'https://visualalgorithms.org/agents/topics/graphs/dijkstra.json', `the index sends to ${dijkstra.url} and ${dijkstra.data}`);
+
+  const one = JSON.parse(await read('/agents/topics/graphs/dijkstra.json'));
+  expect(Object.keys(one.code).join(' ') === 'python cpp csharp java typescript go rust c', `it has code in: ${Object.keys(one.code).join(' ')}`);
+  expect(one.code.python.text.includes('def ') && one.lesson.length > 500 && one.usedIn.length > 0 && one.codeNote.length > 50, 'the lesson, the code or where it is used is missing');
+
+  // The needs name topics by the same ids, so that a program can go from one file to the other.
+  const { groups } = JSON.parse(await read('/choose.json'));
+  const ids = new Set(topics.map((topic) => topic.id));
+  const lost = groups.flatMap((group) => group.needs.flatMap((need) => need.picks.map((pick) => pick.topic))).filter((id) => !ids.has(id));
+  expect(lost.length === 0, `choose.json names topics the index has not: ${lost.slice(0, 3).join(', ')}`);
+});
+
+await check('agents: the page fits 320 pixels, and the footer of every page leads to it', async (page) => {
+  await page.goto(`${origin}/`);
+  await page.click('.site-footer a[href$="/agents/"]');
+  await page.waitForSelector('.agents-address');
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(over <= 0, `the page is ${over} pixels wider than the phone`);
+  // A long command scrolls inside its own box.
+  const boxes = await page.$$eval('.agents pre', (all) => all.map((box) => box.getBoundingClientRect().right <= innerWidth));
+  expect(boxes.length >= 3 && boxes.every(Boolean), 'a box of code is wider than the phone');
+}, { ...PHONE, viewport: { width: 320, height: 660 } });
+
 await check('challenge: the five of the week are on the home page, and passing the last of them finishes it', async (page) => {
   await page.goto(`${origin}/`);
   await page.waitForSelector('.challenge:not([hidden])');
