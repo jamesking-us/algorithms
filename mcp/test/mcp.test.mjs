@@ -95,6 +95,7 @@ test('mistakes are answered in words the agent can act on', async () => {
 
   assert.match(said(await call(client, 'search_topics', { query: 'zzqx' })), /No topic matches/);
   assert.match(said(await call(client, 'recommend', { problem: 'zzqx wvvk' })), /Nothing in the catalog matches/);
+  assert.match(said(await call(client, 'recommend', { problem: 'how should I do it' })), /does not say what the problem is/);
 
   // An id that is no id at all is not looked for on the site.
   const odd = await call(client, 'get_topic', { id: '../../etc/passwd' });
