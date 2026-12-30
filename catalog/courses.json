@@ -210,6 +210,163 @@
       ]
     },
     {
+      "id": "interview-patterns",
+      "title": "Coding interview patterns",
+      "audience": "Software engineers preparing for technical interviews, and students about to sit their first.",
+      "summary": "The patterns that interview questions are built from, one unit each: learn to see which pattern a question is asking for, and the question is half answered.",
+      "units": [
+        {
+          "title": "Arrays and hashing",
+          "topics": [
+            ["linear/dynamic-array", "Where every array question starts: what indexing, appending and inserting cost."],
+            ["hashing/hash-map", "Trade memory for time. \"Have I seen this before?\" in one step turns many quadratic answers linear."],
+            ["hashing/hash-set", "Duplicates, membership and the longest run of consecutive values."],
+            ["searching/prefix-sums", "Any question about the sum of a range, or a subarray that adds up to a target."],
+            ["dynamic-programming/kadane", "The largest sum of a contiguous run. Know why the running sum is dropped when it goes negative."],
+            ["searching/boyer-moore-majority-vote", "The majority element in one pass and no extra memory."]
+          ]
+        },
+        {
+          "title": "Two pointers and sliding windows",
+          "topics": [
+            ["searching/two-pointers", "Sorted input and a pair to find: move in from both ends. Say aloud why no pair is skipped."],
+            ["searching/sliding-window", "The longest or shortest run that meets a condition. Grow on the right, shrink on the left."],
+            ["searching/dutch-national-flag", "Partition into three groups in place, in one pass."],
+            ["searching/floyd-cycle-finding", "A slow and a fast pointer: a cycle in a linked list, and where it begins."]
+          ]
+        },
+        {
+          "title": "Stacks and queues",
+          "topics": [
+            ["linear/stack", "Last in, first out. Reach for it when the newest unfinished thing is the one that matters."],
+            ["recursion/balanced-parentheses", "The first stack question most people are asked."],
+            ["linear/monotonic-stack", "The next greater element, and the largest rectangle in a histogram."],
+            ["linear/queue", "First in, first out: the structure under every breadth-first search."],
+            ["linear/deque", "Both ends at once."],
+            ["linear/monotonic-queue", "The maximum of every window in linear time."]
+          ]
+        },
+        {
+          "title": "Binary search",
+          "topics": [
+            ["searching/binary-search", "Write it without an off-by-one error, and be able to say what the range means at every step."],
+            ["searching/lower-and-upper-bound", "The first position that is not less than a value: the form most questions really need."],
+            ["searching/rotated-array-search", "One half is always in order. Decide which, then decide where the target can be."],
+            ["searching/peak-finding", "Binary search with no sorted input: all it needs is a direction that cannot be wrong."],
+            ["searching/binary-search-the-answer", "When asked for the smallest value that works, search over the answers and test each."],
+            ["searching/kth-of-two-sorted-arrays", "The median of two sorted arrays, the hard question of this unit."]
+          ]
+        },
+        {
+          "title": "Linked lists",
+          "topics": [
+            ["linear/singly-linked-list", "Reversal, the middle node and merging two lists. Draw the pointers before moving any."],
+            ["linear/doubly-linked-list", "Removal in one step, given the node. The half of an LRU cache that keeps the order."],
+            ["linear/lru-cache", "A hash map and a doubly linked list together. Asked often enough to be worth knowing cold."],
+            ["linear/lfu-cache", "The harder follow-up question."]
+          ]
+        },
+        {
+          "title": "Trees",
+          "topics": [
+            ["trees/binary-tree-traversals", "In-order, pre-order, post-order and by level. Most tree questions are one of these with a little work at each node."],
+            ["trees/binary-search-tree", "The ordering rule, and what follows from it: validate a tree, find the k-th smallest."],
+            ["trees/lowest-common-ancestor", "A classic recursion: what each subtree reports back to its parent."],
+            ["graphs/tree-diameter", "The longest path through a tree, which need not pass through the root."],
+            ["trees/trie", "Prefix questions: autocomplete, a word dictionary, and a board searched for many words at once."]
+          ]
+        },
+        {
+          "title": "Heaps and the k largest",
+          "topics": [
+            ["trees/binary-heap", "The smallest or largest item at hand at all times, for a logarithm per change."],
+            ["trees/priority-queue", "What the heap is for. The k largest, the k closest and merging k sorted lists all use it."],
+            ["searching/quickselect", "The k-th largest without sorting everything: linear on average."],
+            ["sorting/heapsort", "Sorting in place with a guaranteed worst case."]
+          ]
+        },
+        {
+          "title": "Sorting and intervals",
+          "topics": [
+            ["sorting/merge-sort", "Stable, and n log n whatever the input. Its merge step is a question in its own right."],
+            ["sorting/quicksort", "The partition step is worth knowing by heart. Be ready to say when it goes quadratic."],
+            ["sorting/counting-sort", "When the keys are small integers, comparing them is not needed."],
+            ["recursion/counting-inversions", "Merge sort with one extra line: the model for \"count the pairs that are out of order\"."],
+            ["dynamic-programming/activity-selection", "Sort by finishing time, then take what fits. The base of interval questions."],
+            ["dynamic-programming/interval-partitioning", "How many meeting rooms are needed."]
+          ]
+        },
+        {
+          "title": "Backtracking",
+          "topics": [
+            ["recursion/permutations-and-subsets", "Choose, explore, undo. Every backtracking answer has this shape."],
+            ["recursion/combinations", "Combinations that sum to a target, with and without reuse."],
+            ["recursion/word-search", "Backtracking on a grid: mark the cell, try four ways, unmark it."],
+            ["recursion/n-queens", "Pruning: give up on a branch at the first broken rule."],
+            ["recursion/sudoku-solver", "The same idea with more rules."]
+          ]
+        },
+        {
+          "title": "Graphs",
+          "topics": [
+            ["graphs/graph-representations", "Adjacency list or matrix. Most questions hand over an edge list or a grid and expect the choice to be made."],
+            ["graphs/breadth-first-search", "The fewest steps in an unweighted graph or a grid."],
+            ["graphs/depth-first-search", "Reachability, components and anything that must go all the way down a path first."],
+            ["recursion/flood-fill", "Counting islands: a search started from every unvisited cell."],
+            ["graphs/connected-components", "How many groups there are."],
+            ["hashing/union-find", "Groups that merge as edges arrive. Often shorter to write than the search it replaces."],
+            ["graphs/cycle-detection", "Whether a set of dependencies can be satisfied at all."],
+            ["graphs/topological-sort", "An order that respects every dependency: the course schedule question."],
+            ["graphs/bipartite-check", "Whether a graph can be coloured with two colours."],
+            ["graphs/dijkstra", "The cheapest path when edges have weights that are not negative. Know why a negative edge breaks it."]
+          ]
+        },
+        {
+          "title": "Dynamic programming: one sequence",
+          "topics": [
+            ["dynamic-programming/fibonacci", "Overlapping subproblems at their smallest. Climbing stairs is this with another story."],
+            ["dynamic-programming/coin-change", "The fewest coins, and the number of ways. Say the state and the recurrence before writing any code."],
+            ["dynamic-programming/longest-increasing-subsequence", "Quadratic first, then n log n with a binary search."],
+            ["dynamic-programming/word-break", "Can the string be split into dictionary words: a prefix either works or it does not."],
+            ["dynamic-programming/rod-cutting", "The unbounded choice: each piece can be used again."]
+          ]
+        },
+        {
+          "title": "Dynamic programming: two dimensions",
+          "topics": [
+            ["dynamic-programming/knapsack-01", "Take it or leave it. The table every later problem is compared with."],
+            ["dynamic-programming/subset-sum", "Knapsack with nothing but weights."],
+            ["dynamic-programming/partition-problem", "Split into two equal halves: subset sum for half the total."],
+            ["dynamic-programming/longest-common-subsequence", "Two strings, one table. Read the answer back from the corner."],
+            ["dynamic-programming/edit-distance", "Insert, delete or replace. The most asked two-string question."],
+            ["dynamic-programming/minimum-path-sum", "Paths through a grid, moving only right and down."],
+            ["dynamic-programming/maximal-square", "A cell's answer from its three neighbours."],
+            ["dynamic-programming/longest-palindromic-subsequence", "A table over intervals, filled by length."]
+          ]
+        },
+        {
+          "title": "Strings",
+          "topics": [
+            ["strings/naive-pattern-matching", "The answer to give first, and its cost."],
+            ["strings/knuth-morris-pratt", "Never re-read the text. The failure table is the part to understand."],
+            ["strings/rabin-karp", "A rolling hash, also good for repeated substrings."],
+            ["strings/manacher", "The longest palindromic substring in linear time. Knowing the expand-from-the-centre answer is usually enough."]
+          ]
+        },
+        {
+          "title": "Numbers, bits and randomness",
+          "topics": [
+            ["mathematics/euclid-gcd", "Asked as a warm-up, and needed inside harder questions."],
+            ["mathematics/fast-exponentiation", "A power in a logarithmic number of multiplications."],
+            ["mathematics/sieve-of-eratosthenes", "Every prime below n."],
+            ["linear/bitset", "A set of small integers in one word: the single number, counting bits, subsets by mask."],
+            ["mathematics/fisher-yates-shuffle", "A fair shuffle, and why the obvious version is not fair."],
+            ["mathematics/reservoir-sampling", "A fair sample from a stream whose length is not known."]
+          ]
+        }
+      ]
+    },
+    {
       "id": "artificial-intelligence",
       "title": "Artificial intelligence",
       "audience": "An introductory AI course: search, games, constraints, planning under uncertainty and learning.",
