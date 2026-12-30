@@ -16,6 +16,7 @@ in must produce the same trace for the same input, which is checked in CI.
 - `docs/lang-<language>.md`: each newer language's tracer library and porting notes, such as
   [docs/lang-typescript.md](docs/lang-typescript.md)
 - [spec/trace-v1.md](spec/trace-v1.md): the trace format
+- [mcp/README.md](mcp/README.md): the catalog as tools for AI agents, at `https://mcp.visualalgorithms.org/mcp`
 
 ## Layout
 
@@ -25,6 +26,8 @@ catalog/     One folder per topic: metadata, inputs, golden traces, lesson
 impl/        One project per language: tracer library, topics, tests
 web/player/  The player: state model, Three.js stage and scenes
 web/site/    The Astro site, generated from catalog/
+live/        The service of live lectures, accounts and leaderboards (a Cloudflare Worker)
+mcp/         The catalog as tools for AI agents (an MCP server, another Worker)
 tools/       Record, check, fuzz and export traces
 ```
 
@@ -53,6 +56,7 @@ npm run build && npm run cards                                  # the site in di
 npm run smoke                                                   # the built site in a real browser: editing, lectures, handouts, video
 npm run checks plan                                             # which of those checks a build would run for the last commit
 (cd ../live && npm ci && npm test)                              # the service of live lectures, accounts and leaderboards, on this machine
+(cd ../mcp && npm ci && npm test)                               # the tools for AI agents, as three kinds of client see them
 npm run audit                                                   # every animation on three screens; report in web/.cache/audit/report.html
 ```
 
