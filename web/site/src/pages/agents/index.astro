@@ -1,0 +1,104 @@
+---
+// For people who work with AI agents: the address of the tools, how to add them, and the files behind them.
+import Base from '../../layouts/Base.astro';
+import { MCP_URL, TOOLS } from '../../lib/agents';
+import { LANGS, base, topics } from '../../lib/catalog';
+
+const total = topics().length;
+const project = JSON.stringify({ mcpServers: { 'visual-algorithms': { type: 'http', url: MCP_URL } } }, null, 2);
+---
+
+<Base
+  title="For AI agents · Visual Algorithms"
+  description={`Give a coding agent the catalog: an MCP server that suggests algorithms and data structures for a problem and hands over tested code in ${LANGS.length} languages.`}
+>
+  <article class="prose agents">
+    <h1>For AI agents</h1>
+    <p>
+      A coding agent can use this site the way you do. Give it the address below and it can ask which algorithm or
+      data structure fits a problem, read a topic's lesson, and take code that has been tested, in any of {LANGS.length}{' '}
+      languages. Each answer comes with a link to the page where the algorithm runs step by step, so you can check
+      the agent's choice with your own eyes.
+    </p>
+    <p class="agents-address"><code>{MCP_URL}</code></p>
+    <p>
+      It is a <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) server. It only reads, it
+      asks nobody to sign in, and it is free.
+    </p>
+
+    <h2>What the agent gets</h2>
+    <dl class="agents-tools">
+      {TOOLS.map((tool) => (
+        <>
+          <dt><code>{tool.name}</code></dt>
+          <dd>{tool.does}</dd>
+        </>
+      ))}
+    </dl>
+    <p>
+      There is no language model behind these. <code>recommend</code> looks the problem up among the needs of{' '}
+      <a href={`${base()}choose/`}>Which one should I use?</a> and among the names of all {total} topics, and
+      gives back the candidates with what decides between them. The reasoning is the agent's, and the last word is
+      yours.
+    </p>
+
+    <h2>Adding it</h2>
+    <h3>Claude Code</h3>
+    <pre><code>claude mcp add --transport http visual-algorithms {MCP_URL}</code></pre>
+    <h3>Claude, in the apps</h3>
+    <p>
+      On the connectors page choose <strong>+ Add</strong>, then <strong>Add custom connector</strong>. Give the
+      address above and choose <strong>No sign-in</strong>.
+    </p>
+    <h3>Codex</h3>
+    <p>In <code>~/.codex/config.toml</code>:</p>
+    <pre><code>{`[mcp_servers.visual_algorithms]\nurl = "${MCP_URL}"`}</code></pre>
+    <h3>A project file</h3>
+    <p>
+      Claude Code and VS Code both read <code>.mcp.json</code> at the root of a repository, so that everyone who
+      works on it has the tools:
+    </p>
+    <pre><code>{project}</code></pre>
+    <p>Any other client that takes the address of a Streamable HTTP server takes this one.</p>
+
+    <h2>Things to ask once it is added</h2>
+    <ul>
+      <li>“I have a stream of prices and need the median at any moment. What should I use?”</li>
+      <li>“Show me a tested Rust implementation of a trie, and explain the part that inserts.”</li>
+      <li>“Compare a skip list with a red-black tree for an ordered map that is mostly read.”</li>
+      <li>“This function finds duplicates with two loops. Is there a structure in the catalog that does better?”</li>
+    </ul>
+
+    <h2>Without MCP</h2>
+    <p>The same catalog is published as plain files, for a program or an agent that only fetches:</p>
+    <ul>
+      <li><a href={`${base()}llms.txt`}><code>/llms.txt</code></a>: the site in a page of text.</li>
+      <li><a href={`${base()}agents/topics.json`}><code>/agents/topics.json</code></a>: every topic, with its summary, its costs and its addresses.</li>
+      <li><a href={`${base()}agents/topics/graphs/dijkstra.json`}><code>/agents/topics/&lt;id&gt;.json</code></a>: one topic with its lesson and its code in every language.</li>
+      <li><a href={`${base()}choose.json`}><code>/choose.json</code></a>: common problems, with the candidates for each.</li>
+    </ul>
+    <p>
+      The code in these files is the code the animations were recorded from, so it carries the calls that do the
+      recording. Each file says so, and says how to read past them.
+    </p>
+
+    <h2>Terms</h2>
+    <p>
+      The code is under the MIT License, and the lessons under CC BY-NC 4.0, as everywhere on this site. The server
+      keeps no record of who asks or what is asked, beyond the counting Cloudflare does for every site it serves.
+      One address may make 120 calls a minute. The server's own code is in the{' '}
+      <a href="https://github.com/jamesking-us/algorithms/tree/main/mcp">repository</a>, and anyone may run a copy.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .agents-address { margin: 1.2em 0; }
+  .agents-address code { display: block; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); font-size: 1rem; overflow-wrap: anywhere; }
+  .agents h3 { margin: 1.4em 0 0.3em; font-size: 1.02rem; }
+  .agents pre { margin: 0.5em 0 1em; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); overflow-x: auto; }
+  .agents pre code { padding: 0; background: none; font-size: 0.88rem; }
+  .agents-tools { margin: 0.8em 0; }
+  .agents-tools dt { margin-top: 0.9em; }
+  .agents-tools dd { margin: 0.2em 0 0; color: var(--muted); }
+</style>

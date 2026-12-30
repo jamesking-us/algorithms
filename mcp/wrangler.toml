@@ -1,0 +1,23 @@
+# Visual Algorithms as tools for AI agents, for Cloudflare Workers (the free plan is enough).
+# See README.md for how to put it on your own Cloudflare account.
+name = "visualalgorithms-mcp"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# The site whose files this reads.
+[vars]
+SITE = "https://visualalgorithms.org"
+
+# At most this many calls a minute from one address, counted at each Cloudflare location.
+[[ratelimits]]
+name = "CALLS"
+namespace_id = "2701"
+
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+
+# The address agents are given. The domain must be on the same Cloudflare account.
+[[routes]]
+pattern = "mcp.visualalgorithms.org"
+custom_domain = true
