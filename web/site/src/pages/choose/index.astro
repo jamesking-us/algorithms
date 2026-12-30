@@ -1,0 +1,182 @@
+---
+// "Which one should I use?": the problems people arrive with, each with the topics that solve it and what
+// decides between them. The words are in catalog/choose.json, the search in lib/choose.ts.
+import Base from '../../layouts/Base.astro';
+import { anchor, base, choices, topics } from '../../lib/catalog';
+import { titled } from '../../lib/choose';
+
+const ready = new Map(topics().map((topic) => [topic.id, topic]));
+const groups = titled(choices(), (id) => ready.get(id)?.title ?? id);
+const total = groups.reduce((sum, group) => sum + group.needs.length, 0);
+/** The costs to choose by, as on the topic page; a topic that has none shows none. */
+const costs = (id: string) =>
+  (['average', 'worst'] as const).flatMap((name) => {
+    const value = ready.get(id)?.complexity?.[name];
+    return value ? [[name, value]] : [];
+  });
+// The search needs only the words. "<" is escaped so that no text can end the script it stands in.
+const data = JSON.stringify(groups.flatMap((group) => group.needs)).replace(/</g, '\\u003c');
+---
+
+<Base
+  title="Which one should I use? · Visual Algorithms"
+  description={`${total} common problems, each with the algorithms and data structures that solve it and what decides between them.`}
+>
+  <section class="compare-head choose-head">
+    <h1>Which one should I use?</h1>
+    <p>
+      Start from the problem: {total} common ones, each with the algorithms and data structures that solve it and
+      what decides between them.
+    </p>
+    <div class="choose-find" hidden>
+      <label for="need">What do you need to do?</label>
+      <div class="search">
+        <input id="need" type="search" placeholder="top 10 of a stream, autocomplete…" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+    <p id="choose-found" class="choose-found" role="status"></p>
+  </section>
+
+  <ol id="choose-matches" class="choose-needs" aria-label="Matches" hidden></ol>
+
+  <div id="choose-groups">
+    <nav class="jump" aria-label="Groups">
+      {groups.map((group) => <a href={`#${anchor(group.title)}`}>{group.title}</a>)}
+    </nav>
+    {
+      groups.map((group) => (
+        <section class="course" id={anchor(group.title)}>
+          <h2>{group.title}</h2>
+          <p>{group.blurb}</p>
+          <div class="choose-needs">
+            {group.needs.map((need) => (
+              <article class="choose-need" id={need.id} data-need={need.id}>
+                <h3><a href={`#${need.id}`}>{need.need}</a></h3>
+                <p class="choose-decides"><strong>What decides:</strong> {need.decides}</p>
+                <ul class="choose-picks">
+                  {need.picks.map((pick) => (
+                    <li>
+                      <a class="choose-topic" href={`${base()}topics/${pick.topic}/`}>{pick.title}</a>
+                      {costs(pick.topic).length > 0 && (
+                        <dl class="choose-costs">
+                          {costs(pick.topic).map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+                        </dl>
+                      )}
+                      <p>{pick.when}</p>
+                    </li>
+                  ))}
+                </ul>
+                {need.avoid && <p class="choose-avoid"><strong>Avoid:</strong> {need.avoid}</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <script type="application/json" id="choose-data" is:inline set:html={data} />
+</Base>
+
+<script>
+  import { search, words, type Need } from '../../lib/choose';
+
+  const needs: Need[] = JSON.parse(document.getElementById('choose-data')!.textContent!);
+  const input = document.getElementById('need') as HTMLInputElement;
+  const found = document.getElementById('choose-found')!;
+  const matches = document.getElementById('choose-matches')!;
+  const groups = document.getElementById('choose-groups')!;
+
+  /** The need as it stands in its group, to be shown a second time in the list of matches. */
+  const copy = (need: Need) => {
+    const item = document.createElement('li');
+    const card = groups.querySelector(`[data-need="${need.id}"]`)!.cloneNode(true) as HTMLElement;
+    card.removeAttribute('id');
+    item.append(card);
+    return item;
+  };
+
+  const show = () => {
+    const asked = words(input.value).length > 0;
+    const hits = asked ? search(needs, input.value) : [];
+    matches.replaceChildren(...hits.map(copy));
+    matches.hidden = hits.length === 0;
+    groups.hidden = hits.length > 0;
+    found.textContent = !asked ? '' : hits.length === 0
+      ? 'Nothing matches. Try other words, or browse the groups below.'
+      : hits.length === 1 ? '1 match' : `${hits.length} matches, best first`;
+  };
+
+  /** The address follows what is typed, so that a search can be linked to. */
+  const follow = () => {
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+    else url.searchParams.delete('q');
+    url.hash = '';
+    history.replaceState(history.state, '', url);
+  };
+
+  const clear = () => {
+    input.value = '';
+    show();
+    follow();
+  };
+
+  input.addEventListener('input', () => {
+    show();
+    follow();
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      clear();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === '/' && document.activeElement !== input) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+  // The heading of a match is a link to the need in its group, which is hidden while a search is on.
+  matches.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('h3 a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    clear();
+    location.hash = link.hash;
+  });
+
+  (document.querySelector('.choose-find') as HTMLElement).hidden = false;
+  // An address with a place on the page leads to that place, whatever was asked before.
+  input.value = location.hash ? '' : (new URLSearchParams(location.search).get('q') ?? '');
+  show();
+</script>
+
+<style is:global>
+  .choose-head { padding-bottom: 14px; }
+  .choose-find label { display: block; font-weight: 650; }
+  .choose-find .search { margin-top: 6px; max-width: 620px; }
+  .choose-find[hidden], #choose-groups[hidden], .choose-needs[hidden] { display: none; }
+  .choose-found { min-height: 1.55em; margin: 10px 0 0 !important; font-size: 0.88rem; }
+  .choose-needs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); align-items: start; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .choose-needs > li { min-width: 0; }
+  .choose-need { min-width: 0; padding: 16px 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); overflow-wrap: break-word; scroll-margin-top: 20px; }
+  .choose-need:target { border-color: var(--accent); }
+  .choose-need h3 { margin: 0 0 6px; font-size: 1.06rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .choose-need h3 a { color: inherit; }
+  .choose-need p { margin: 0; font-size: 0.9rem; }
+  .choose-need .choose-decides { color: var(--muted); }
+  .choose-decides strong { color: var(--text); font-weight: 600; }
+  .choose-picks { margin: 12px 0 0; padding: 0; list-style: none; }
+  .choose-picks li { padding: 10px 0; border-top: 1px solid var(--border); }
+  .choose-topic { font-weight: 650; }
+  .choose-costs { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 1px 0 4px; font-size: 0.78rem; }
+  .choose-costs div { min-width: 0; }
+  .choose-costs dt { display: inline; margin-right: 5px; color: var(--muted); }
+  .choose-costs dd { display: inline; margin: 0; font-family: var(--font-code); }
+  .choose-need .choose-avoid { padding: 9px 12px; border-left: 3px solid #d55e00; border-radius: 0 8px 8px 0; background: var(--chip); }
+  @media (max-width: 480px) {
+    .choose-need { padding: 14px 16px; }
+  }
+</style>

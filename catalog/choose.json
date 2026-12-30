@@ -1,0 +1,1413 @@
+{
+  "groups": [
+    {
+      "title": "Finding things",
+      "blurb": "Is it there, where is it, and what is near it.",
+      "needs": [
+        {
+          "id": "membership",
+          "need": "Check whether something has been seen before",
+          "also": ["membership", "dedupe", "remove duplicates", "have I seen this before", "contains", "set of unique items"],
+          "decides": "What the items are, how many there are, and whether a rare wrong answer is acceptable.",
+          "picks": [
+            { "topic": "hashing/hash-set", "when": "The usual answer, and always exact, because the items themselves are kept. Each item takes constant time on average, so n of them take O(n)." },
+            { "topic": "linear/bitset", "when": "When the items are small whole numbers: one bit for each possible value, and two sets are combined a machine word at a time." },
+            { "topic": "hashing/bloom-filter", "when": "When there are too many items to keep. It takes a few bits for each and never misses one that was added, but sometimes says \"probably\" for one that was not." },
+            { "topic": "hashing/ordered-set", "when": "When you also need the items in order or the nearest one to a value. Each step is O(log n) in a balanced tree; the tree in this topic is not balanced, so items that arrive in order make it slow." }
+          ],
+          "avoid": "Searching a plain list for every new item: n different items then cost about n²/2 comparisons."
+        },
+        {
+          "id": "lookup-by-key",
+          "need": "Look up a value by its key",
+          "also": ["dictionary", "map", "associative array", "key-value store in memory", "count occurrences", "index records by id"],
+          "decides": "Whether the keys must also come back in order, and whether the set of keys ever changes.",
+          "picks": [
+            { "topic": "hashing/hash-map", "when": "The usual answer: getting and storing take constant time on average. Counting how often each word occurs is the same structure." },
+            { "topic": "trees/red-black-tree", "when": "When you also need the keys in order, or the next one after a given key: O(log n) for each operation, in the worst case too." },
+            { "topic": "hashing/perfect-hashing", "when": "When all the keys are known in advance and never change: once the table is built, two reads answer any lookup, in the worst case too." },
+            { "topic": "searching/linear-search", "when": "When there are only a handful of entries: reading them one after another is often the fastest of all." }
+          ]
+        },
+        {
+          "id": "find-in-sorted",
+          "need": "Find a value in a sorted array",
+          "also": ["search a sorted list", "bisect", "first and last position", "insert position", "log n search"],
+          "decides": "Where the value is likely to be, how evenly the values are spread, and whether equal values matter.",
+          "picks": [
+            { "topic": "searching/binary-search", "when": "The usual answer: at most about log₂ n probes, which is 20 for a million values." },
+            { "topic": "searching/lower-and-upper-bound", "when": "When values repeat, or when you need the place where a missing value would go: it finds where a run of equal values starts and ends." },
+            { "topic": "searching/exponential-search", "when": "When the value is probably near the front, or the length is not known: about 2 log₂ i probes for a value at position i." },
+            { "topic": "searching/interpolation-search", "when": "When the values are evenly spread and each probe is slow, such as a disk read: about log₂ log₂ n probes on average, but up to n when they are unevenly spread." }
+          ],
+          "avoid": "Sorting an array only to search it once: one pass over the unsorted values costs less."
+        },
+        {
+          "id": "nearest-value",
+          "need": "Find the nearest value above or below a given one",
+          "also": ["floor and ceiling", "predecessor", "successor", "closest value", "next free time slot"],
+          "decides": "Whether the values change, and whether they are whole numbers from a limited range.",
+          "picks": [
+            { "topic": "searching/lower-and-upper-bound", "when": "When the values sit in a sorted array that rarely changes: about log₂ n probes, and the neighbours are on either side of the place found." },
+            { "topic": "hashing/ordered-set", "when": "When values are added as you go: floor and ceiling each follow one path down a search tree. That is O(log n) if the tree is balanced, which the one in this topic is not." },
+            { "topic": "trees/van-emde-boas-tree", "when": "When there are very many values and all are whole numbers below a known limit u: O(log log u). It takes much memory and its constants are high, so it is rarely the practical choice." }
+          ],
+          "avoid": "A hash table: hashing scatters neighbouring keys, so it cannot say which ones are close."
+        },
+        {
+          "id": "approximate-membership",
+          "need": "Test membership in very little memory, allowing some false alarms",
+          "also": ["probabilistic set", "approximate membership", "skip needless disk reads", "maybe seen", "false positive rate"],
+          "decides": "Whether keys are ever removed, how low the false alarm rate must be, and whether the filter itself fits in memory.",
+          "picks": [
+            { "topic": "hashing/bloom-filter", "when": "When keys are only ever added: with 10 bits for each key a little under 1% of the answers for absent keys are wrong." },
+            { "topic": "hashing/cuckoo-filter", "when": "When keys must also be removed, or the false alarm rate must be below about 3%, where it is the smaller of the two. Adding fails once it is nearly full." },
+            { "topic": "hashing/quotient-filter", "when": "When the filter is too big for memory or two filters must be merged: a lookup reads one short stretch, where the probes of a Bloom filter land anywhere." }
+          ],
+          "avoid": "Removing a key from a plain Bloom filter by clearing its bits: other keys may share them, and would then be denied."
+        },
+        {
+          "id": "kth-largest",
+          "need": "Find the k-th largest value, or the median, of a list",
+          "also": ["k-th largest", "k-th smallest", "kth largest element", "median of an array", "selection", "nth element"],
+          "decides": "Whether you ask once or again and again, and whether a slow worst case would hurt.",
+          "picks": [
+            { "topic": "searching/quickselect", "when": "When you ask once and the list is in memory: linear time on average, though an unlucky run of pivots costs n²/2 comparisons." },
+            { "topic": "searching/median-of-medians", "when": "When linear time must hold for every input, even one made to cause trouble. On ordinary data it does about three times the work of quickselect." },
+            { "topic": "trees/order-statistic-tree", "when": "When values keep being added and you ask again and again: one walk down the tree for each question, O(log n) if the tree is kept balanced. The one in this topic is not." }
+          ],
+          "avoid": "Sorting the whole list to read one position: it works and is one line, but costs O(n log n) where O(n) is enough."
+        },
+        {
+          "id": "smallest-that-works",
+          "need": "Find the smallest limit that still works",
+          "also": ["minimise the maximum", "capacity to ship packages", "koko eating bananas", "binary search on the answer", "split array largest sum"],
+          "decides": "Whether \"does this limit work?\" is easy to check and, once true, stays true for every larger limit.",
+          "picks": [
+            { "topic": "searching/binary-search-the-answer", "when": "When a check says yes or no, and the answer turns from no to yes only once: each check halves the range of possible limits." },
+            { "topic": "optimization/golden-section-search", "when": "When there is no yes or no but a cost that falls and then rises: it closes in on the lowest point with one new evaluation for each step." }
+          ],
+          "avoid": "Trying every limit from the bottom up: the number of checks grows with the size of the answer, not with its number of digits."
+        },
+        {
+          "id": "pair-with-sum",
+          "need": "Find two numbers that add up to a target",
+          "also": ["two sum", "pair with a given sum", "three sum", "3sum", "complement"],
+          "decides": "Whether the list is sorted, and whether you can spare memory for the values.",
+          "picks": [
+            { "topic": "searching/two-pointers", "when": "When the list is sorted, or may be: one pass from both ends with no extra memory. For three numbers, put it inside one loop: O(n²)." },
+            { "topic": "hashing/hash-set", "when": "When the list is not sorted: keep the values seen so far and look for the partner of each new one. O(n) on average, with room for every value." },
+            { "topic": "dynamic-programming/subset-sum", "when": "When any number of the values may be added, not just two: a table of O(n · T) for a target T, for whole numbers that are not negative." }
+          ],
+          "avoid": "Trying every pair: n(n − 1)/2 sums."
+        }
+      ]
+    },
+    {
+      "title": "Keeping things in order",
+      "blurb": "Order that has to survive new arrivals.",
+      "needs": [
+        {
+          "id": "ordered-collection",
+          "need": "Keep items in sorted order while they are added and removed",
+          "also": ["sorted set", "ordered map", "sorted list that changes", "balanced tree", "range of keys"],
+          "decides": "How often it changes, whether many threads share it, and whether it lives on disk.",
+          "picks": [
+            { "topic": "trees/red-black-tree", "when": "The usual answer in memory: O(log n) for each operation in the worst case, with at most a few rotations for a change." },
+            { "topic": "linear/skip-list", "when": "The same costs on average with simpler code, and easier to share between threads. Its worst case is O(n), though it is very unlikely." },
+            { "topic": "trees/b-tree", "when": "When the data is on disk or much larger than the cache: few, wide nodes mean few reads." },
+            { "topic": "trees/avl-tree", "when": "When searches far outnumber changes: it is kept more strictly balanced than a red-black tree, so a search visits slightly fewer nodes." }
+          ],
+          "avoid": "A sorted array, if items are added often: an insertion moves half of it on average."
+        },
+        {
+          "id": "priority",
+          "need": "Always take the most urgent item next",
+          "also": ["priority queue", "heap", "scheduler", "event queue", "smallest first", "task priority"],
+          "decides": "How often priorities change while items wait, and whether whole queues are merged.",
+          "picks": [
+            { "topic": "trees/binary-heap", "when": "The usual answer: adding and taking are O(log n), looking at the first item is O(1), and it all sits in one array." },
+            { "topic": "trees/priority-queue", "when": "When the priority of a waiting item can change: this one records where each item is in the heap, so it can move it in O(log n)." },
+            { "topic": "trees/d-ary-heap", "when": "When items are added or moved up far more often than they are taken: the tree is shallower, which makes those steps cheaper and taking the first one dearer." },
+            { "topic": "trees/pairing-heap", "when": "When two queues must be merged, or priorities are lowered very often: merging is one comparison, and taking the first item is O(log n) averaged over a run." }
+          ],
+          "avoid": "Choosing a Fibonacci heap for its bounds alone: on real graphs a binary heap or a pairing heap is usually faster."
+        },
+        {
+          "id": "top-k",
+          "need": "Keep the k largest values of a stream",
+          "also": ["top k largest", "top 10", "k largest elements", "best n so far", "highest scores"],
+          "decides": "Whether the values arrive one at a time, and whether \"top\" means the largest or the most frequent.",
+          "picks": [
+            { "topic": "trees/binary-heap", "when": "When values keep arriving: hold a min-heap of k values and replace its root whenever a larger one comes. O(log k) for each value and room for only k." },
+            { "topic": "searching/quickselect", "when": "When all the values are already in memory: it gathers the k you want at one end in linear time on average, in no particular order." },
+            { "topic": "hashing/heavy-hitters", "when": "When \"top\" means the most frequent items and not the largest values: it finds the candidates with a fixed number of counters." }
+          ],
+          "avoid": "Keeping and sorting every value: it needs room for all of them and puts in order the ones you throw away."
+        },
+        {
+          "id": "sliding-maximum",
+          "need": "Track the maximum of the last k values",
+          "also": ["sliding window maximum", "rolling maximum", "moving minimum", "max in window", "highest price in the last days"],
+          "decides": "Whether the window has one fixed size, and whether values change after they arrive.",
+          "picks": [
+            { "topic": "linear/monotonic-queue", "when": "The usual answer: one pass, O(n) in all however large the window is, with room for at most k values." },
+            { "topic": "trees/sparse-table", "when": "When all the values are known and you ask about windows of many sizes: O(1) for each question after an O(n log n) build. This topic keeps minimums; maximums work the same way." },
+            { "topic": "trees/segment-tree", "when": "When old values can still change: O(log n) for a change and for a question. This topic keeps sums; keep the larger of two children instead." }
+          ],
+          "avoid": "Updating the maximum the way a moving sum is updated: when the maximum leaves the window, nothing says which value comes next."
+        },
+        {
+          "id": "running-median",
+          "need": "Keep the median of values as they arrive",
+          "also": ["median of a stream", "median from a data stream", "moving median", "middle value so far"],
+          "decides": "Whether every value can be kept, and whether values also leave.",
+          "picks": [
+            { "topic": "trees/binary-heap", "when": "When values only arrive: use two heaps, the smaller half with its largest on top and the larger half with its smallest on top. O(log n) for each value, and the median is at the tops." },
+            { "topic": "trees/order-statistic-tree", "when": "When you want other ranks as well, or values also leave: O(log n) for each step in a balanced tree. The one in this topic is not balanced and only adds." },
+            { "topic": "hashing/streaming-quantiles", "when": "When there are too many values to keep: an estimate of the median, or of any percentile, from a small sample chosen as the stream passes." }
+          ],
+          "avoid": "Sorting everything again after each arrival."
+        },
+        {
+          "id": "rank",
+          "need": "Find the rank of an item, or the item at a given rank",
+          "also": ["leaderboard", "rank of a score", "how many are below", "position in a ranking", "k-th item of a changing set"],
+          "decides": "Whether the set changes, and whether the possible values are known in advance.",
+          "picks": [
+            { "topic": "trees/order-statistic-tree", "when": "When any key may arrive: each node keeps the size of its subtree, so both questions are one walk down. O(log n) if the tree is kept balanced; the one in this topic is not." },
+            { "topic": "trees/fenwick-tree", "when": "When the possible scores are known in advance: count how often each occurs, and a rank is a sum of counts. O(log n) with one array and a few lines of code." },
+            { "topic": "searching/lower-and-upper-bound", "when": "When nothing changes: in a sorted array the position is the rank." }
+          ],
+          "avoid": "A library's ordinary sorted set: it usually keeps no counts, so finding a rank means walking past every smaller item."
+        },
+        {
+          "id": "next-greater",
+          "need": "Find the next larger value after each position",
+          "also": ["next greater element", "daily temperatures", "stock span", "largest rectangle in a histogram", "trapping rain water"],
+          "decides": "Whether you want this for every position once, or a structure to ask about ranges later.",
+          "picks": [
+            { "topic": "linear/monotonic-stack", "when": "For every position at once: one pass, O(n), because each position is pushed once and popped at most once." },
+            { "topic": "trees/cartesian-tree", "when": "When you will also ask for the minimum of ranges later: the same kind of stack builds this tree in O(n)." }
+          ],
+          "avoid": "Looking ahead from every position: when the values mostly fall, that is O(n²)."
+        }
+      ]
+    },
+    {
+      "title": "Ranges and intervals",
+      "blurb": "Questions about a stretch of values or of time.",
+      "needs": [
+        {
+          "id": "range-sum",
+          "need": "Add up any range of an array",
+          "also": ["range sum query", "subarray sum", "cumulative total", "running total", "sum between two dates"],
+          "decides": "Whether the values change between questions, and whether the operation can be undone as subtraction undoes addition.",
+          "picks": [
+            { "topic": "searching/prefix-sums", "when": "When the values do not change: one subtraction for each question after one pass to prepare. A single change costs O(n)." },
+            { "topic": "trees/fenwick-tree", "when": "When single values change between questions: O(log n) for both, in an array no bigger than the data." },
+            { "topic": "trees/segment-tree", "when": "When you want something that cannot be subtracted, such as a minimum, and values change: O(log n) for both, with two to four times the memory." },
+            { "topic": "trees/sqrt-decomposition", "when": "When the summaries are awkward to combine in a tree, or the code must be short: a question costs O(√n) and a change to a sum O(1)." }
+          ]
+        },
+        {
+          "id": "range-minimum",
+          "need": "Find the smallest value in any range",
+          "also": ["range minimum query", "RMQ", "range maximum", "lowest price between two days"],
+          "decides": "Whether the values change, and how much memory you can give to the preparation.",
+          "picks": [
+            { "topic": "trees/sparse-table", "when": "When the values never change: O(1) for each question, after a build of O(n log n) time and memory." },
+            { "topic": "trees/segment-tree", "when": "When values change: O(log n) for a change and for a question. This topic keeps sums; keep the smaller of two children instead." },
+            { "topic": "trees/cartesian-tree", "when": "When the values never change and the bigger table is too much: it is built in O(n). Walking down to the answer, as here, can take O(n); with an index of common ancestors it takes O(1)." }
+          ],
+          "avoid": "Prefix minimums used like prefix sums, or a plain Fenwick tree: both rely on subtraction, and a minimum cannot be subtracted."
+        },
+        {
+          "id": "range-update",
+          "need": "Change a whole range of values at once",
+          "also": ["range update", "add to a range", "difference array", "bulk change", "corporate flight bookings"],
+          "decides": "Whether changes and questions are mixed, and whether you read single values or whole ranges.",
+          "picks": [
+            { "topic": "searching/prefix-sums", "when": "When all the changes come first and the values are read afterwards: a difference array takes two writes for each change and one pass at the end." },
+            { "topic": "trees/lazy-segment-tree", "when": "When changes and questions about ranges are mixed: O(log n) for each, by leaving a note high in the tree until something below it is read." },
+            { "topic": "trees/fenwick-tree", "when": "When you only ever read single values between the changes: keep the differences in it, and both take O(log n)." }
+          ],
+          "avoid": "Writing to every position of the range each time: that costs the length of the range for every change."
+        },
+        {
+          "id": "overlapping-intervals",
+          "need": "Find the intervals that overlap a given one",
+          "also": ["calendar clash", "booking conflict", "which events are on at this time", "interval overlap", "meeting conflicts"],
+          "decides": "Whether you ask about one interval at a time or about all of them together, and whether they lie on a line or on a map.",
+          "picks": [
+            { "topic": "trees/interval-tree", "when": "When you ask again and again while intervals are added: finding one clash follows a single path down the tree, O(log n) if it is balanced. The one in this topic is not." },
+            { "topic": "dynamic-programming/interval-partitioning", "when": "When the question is how many overlap at the busiest moment: sort by start and keep a heap of finish times, O(n log n)." },
+            { "topic": "trees/r-tree", "when": "When they are boxes on a map and not stretches of a line: it opens only the groups whose bounding box meets the query." }
+          ],
+          "avoid": "A sorted list of start times alone: something that began long ago may still be going on, and its start does not say so."
+        },
+        {
+          "id": "best-stretch",
+          "need": "Find the best contiguous stretch of a series",
+          "also": ["maximum subarray", "best time to buy and sell stock", "moving average", "largest sum in a row", "sliding window sum"],
+          "decides": "Whether the length of the stretch is fixed.",
+          "picks": [
+            { "topic": "dynamic-programming/kadane", "when": "When the stretch may have any length: the largest sum in one pass and constant memory." },
+            { "topic": "searching/sliding-window", "when": "When the length is fixed, as in a moving average: add the value that enters and subtract the one that leaves. O(n) whatever the length." },
+            { "topic": "searching/prefix-sums", "when": "When you want the totals of many particular stretches: one subtraction for each." }
+          ],
+          "avoid": "Adding up every stretch from scratch."
+        }
+      ]
+    },
+    {
+      "title": "Text and sequences",
+      "blurb": "Searching, comparing, reading and shrinking text.",
+      "needs": [
+        {
+          "id": "substring-search",
+          "need": "Find where a piece of text occurs in a longer one",
+          "also": ["substring search", "find in page", "needle in a haystack", "strstr", "indexOf", "string matching"],
+          "decides": "How long the pattern is, whether the text can be read twice, and how many patterns you will look for in the same text.",
+          "picks": [
+            { "topic": "strings/boyer-moore-horspool", "when": "For a pattern of several letters in ordinary text: it skips most of the text. On repetitive input it can fall back to n · m comparisons." },
+            { "topic": "strings/knuth-morris-pratt", "when": "When linear time must be guaranteed, or the text arrives as a stream: it never goes back in the text." },
+            { "topic": "strings/naive-pattern-matching", "when": "For a short pattern in ordinary text: there is nothing to prepare, and most attempts fail within a letter or two." },
+            { "topic": "strings/suffix-array", "when": "When the text stays the same and the patterns keep coming: prepare the text once, and each search for m letters then takes O(m log n) plus the hits." }
+          ]
+        },
+        {
+          "id": "many-patterns",
+          "need": "Search a text for many words at once",
+          "also": ["multiple pattern search", "word filter", "blocklist", "virus signatures", "profanity filter", "keyword matching"],
+          "decides": "Whether the words have the same length, and whether it is the words or the text that stays fixed.",
+          "picks": [
+            { "topic": "strings/aho-corasick", "when": "The usual answer: the text is read once however many words there are, and every occurrence is reported." },
+            { "topic": "strings/rabin-karp", "when": "When all the patterns have the same length: keep their hashes in a set and slide one window along the text. This topic shows it for a single pattern." },
+            { "topic": "strings/suffix-array", "when": "When the text is fixed and the words keep changing: prepare the text instead of the words." }
+          ],
+          "avoid": "One search for each word: the whole text is read again every time."
+        },
+        {
+          "id": "prefix-search",
+          "need": "Find every word that starts with what has been typed",
+          "also": ["autocomplete", "typeahead", "prefix search", "search suggestions", "words starting with", "longest prefix match"],
+          "decides": "Whether the list of words changes, how long the words are, and how many letters the alphabet has.",
+          "picks": [
+            { "topic": "trees/trie", "when": "The plain way: follow one link for each letter typed, however many words are stored, then list what hangs below." },
+            { "topic": "trees/radix-tree", "when": "When the words are long or share long beginnings, such as addresses and paths: at most two nodes for each word, whatever its length." },
+            { "topic": "trees/ternary-search-tree", "when": "When the alphabet is large and a table of links in every node would waste memory. Add the words in random order: sorted words make it deep." },
+            { "topic": "searching/lower-and-upper-bound", "when": "When the list of words does not change: in a sorted array, words with the same beginning are neighbours, and two binary searches find where they start and end." }
+          ],
+          "avoid": "A hash table: it can look up whole words only."
+        },
+        {
+          "id": "longest-common-part",
+          "need": "Find the longest part that two texts share",
+          "also": ["longest common substring", "longest common subsequence", "LCS", "common part", "copied passage"],
+          "decides": "Whether the shared letters must stand next to each other, and how long the texts are.",
+          "picks": [
+            { "topic": "dynamic-programming/longest-common-substring", "when": "When they must stand together and the texts are short: a table of O(n · m)." },
+            { "topic": "strings/suffix-automaton", "when": "When they must stand together and the texts are long: build it from one text and read the other through it, linear in the two lengths for a fixed alphabet. It takes much memory for each letter." },
+            { "topic": "dynamic-programming/longest-common-subsequence", "when": "When they must only be in the same order, with gaps allowed: a table of O(n · m)." }
+          ]
+        },
+        {
+          "id": "edit-distance",
+          "need": "Measure how alike two strings or sequences are",
+          "also": ["edit distance", "levenshtein", "fuzzy match", "spelling correction", "did you mean", "align DNA"],
+          "decides": "Whether the whole of both must match or only a part, and whether time may run faster in one of them.",
+          "picks": [
+            { "topic": "dynamic-programming/edit-distance", "when": "The usual answer for words and typing errors: the fewest insertions, deletions and replacements, in O(n · m)." },
+            { "topic": "dynamic-programming/needleman-wunsch", "when": "When you want the two lined up from end to end, with your own scores for matches, mismatches and gaps, as for proteins." },
+            { "topic": "dynamic-programming/smith-waterman", "when": "When only a stretch of each is alike: it finds the pair of stretches that match best." },
+            { "topic": "dynamic-programming/dynamic-time-warping", "when": "When they are measurements over time and one runs faster or slower in places, such as two recordings of a word." }
+          ],
+          "avoid": "Comparing position by position: one missing letter near the start makes everything after it differ."
+        },
+        {
+          "id": "palindromes",
+          "need": "Find text that reads the same both ways",
+          "also": ["palindrome", "longest palindromic substring", "palindromic subsequence", "palindrome partitioning"],
+          "decides": "Whether the letters must stand together, or whether you want to cut the whole text into palindromes.",
+          "picks": [
+            { "topic": "strings/manacher", "when": "For the longest palindrome of letters that stand together: O(n), and it describes every palindrome in the text on the way." },
+            { "topic": "dynamic-programming/longest-palindromic-subsequence", "when": "When letters may be left out in between: O(n²)." },
+            { "topic": "dynamic-programming/palindrome-partitioning", "when": "When the whole text must be cut into as few palindromes as possible: O(n²)." }
+          ]
+        },
+        {
+          "id": "diff",
+          "need": "Show what changed between two versions",
+          "also": ["diff of two files", "compare versions", "what changed", "patch", "code review"],
+          "decides": "Whether you compare lines, the structure of code, or whole folders.",
+          "picks": [
+            { "topic": "strings/myers-diff", "when": "The usual answer for two versions of a file: a shortest list of insertions and deletions, close to linear when the versions are nearly the same." },
+            { "topic": "developer-tools/syntax-tree-diff", "when": "When code was moved or reformatted: it compares the programs as trees, so a move is shown as a move. It is a heuristic, and slower." },
+            { "topic": "developer-tools/merkle-tree-sync", "when": "When the question is which of many files differ: compare hashes from the top down and skip every folder whose hash is equal." }
+          ]
+        },
+        {
+          "id": "compression",
+          "need": "Make a text or a file smaller without losing anything",
+          "also": ["compression", "zip", "gzip", "lossless", "encode in fewer bits", "shorter codes for frequent symbols"],
+          "decides": "What makes the data predictable: repeated passages, a few very common symbols, or long runs of the same one.",
+          "picks": [
+            { "topic": "strings/lz77-compression", "when": "When passages repeat: each repeat becomes a pointer back to the last one. Most general-purpose compressors start this way, and it is quick to undo." },
+            { "topic": "dynamic-programming/huffman-coding", "when": "When some symbols are far more common than others: common ones get short codes. It often follows LZ77 as a second stage." },
+            { "topic": "strings/asymmetric-numeral-systems", "when": "When one symbol is so common that a whole bit for it is too much: it comes very close to the theoretical limit and is quick to undo." },
+            { "topic": "strings/burrows-wheeler-transform", "when": "As a preparation for text: it saves nothing by itself, but gathers equal letters so that the stages after it do better." },
+            { "topic": "strings/run-length-encoding", "when": "When the data is mostly long runs of one value, such as simple images. Data without runs can double in size." }
+          ]
+        },
+        {
+          "id": "pattern-matching",
+          "need": "Match text against a pattern with wildcards or alternatives",
+          "also": ["regex", "regular expression", "glob", "wildcard", "LIKE query", "file name pattern"],
+          "decides": "How rich the patterns are, and whether they or the text come from strangers.",
+          "picks": [
+            { "topic": "strings/wildcard-matching", "when": "When the pattern has only ? and *: one pass with constant memory is enough, and close to linear on real patterns." },
+            { "topic": "strings/thompson-nfa", "when": "When the time must be bounded whatever the expression and the text: O(m · n), because no path is tried twice." },
+            { "topic": "strings/backtracking-regex", "when": "When you need features such as back-references, which need more than a finite automaton. Some expressions make it take exponential time." },
+            { "topic": "strings/subset-construction", "when": "When one expression will read a great deal of text: it is turned into a machine with one step for each letter. In rare cases that machine is exponentially large." }
+          ],
+          "avoid": "A backtracking matcher on expressions or text from strangers: a chosen input can stall it."
+        },
+        {
+          "id": "parsing",
+          "need": "Read an expression, a data format or a small language",
+          "also": ["parser", "evaluate an expression", "basic calculator", "parse JSON", "grammar", "syntax tree"],
+          "decides": "Whether you write the parser by hand, and how awkward the grammar is.",
+          "picks": [
+            { "topic": "strings/recursive-descent-parsing", "when": "The usual parser written by hand: one function for each rule, linear time, and good error messages. A rule must not begin with itself." },
+            { "topic": "strings/pratt-parsing", "when": "For expressions with many operators: precedence is a number in a table instead of a rule and a function for each level." },
+            { "topic": "strings/lr-parsing", "when": "When a tool builds the parser from a grammar: linear time, and rules that begin with themselves are no trouble." },
+            { "topic": "strings/earley-parser", "when": "When the grammar is ambiguous or written by someone else: it accepts any context-free grammar, at up to O(n³)." }
+          ],
+          "avoid": "Pure regular expressions for nested input: a finite automaton cannot keep count of open brackets."
+        },
+        {
+          "id": "document-search",
+          "need": "Find the documents that match some words",
+          "also": ["full-text search", "search engine", "inverted index", "keyword search", "code search", "grep a large repository"],
+          "decides": "Whether you search for whole words, for any piece of text, or for a meaning.",
+          "picks": [
+            { "topic": "language-models/bm25", "when": "When the best matches must come first: it scores by how often the words occur, how rare they are and how long the document is." },
+            { "topic": "searching/compressed-posting-lists", "when": "When you build the index underneath: for each word the documents that hold it, stored small and quick to intersect." },
+            { "topic": "developer-tools/trigram-code-search", "when": "When any piece of text may be searched for, not just whole words, as in source code: only files that hold all its three-letter pieces are read." },
+            { "topic": "language-models/embedding-search", "when": "When the documents may say the same in other words: it compares meanings, and can miss exact names and identifiers." }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sorting",
+      "blurb": "Putting a list in order, once.",
+      "needs": [
+        {
+          "id": "sort-in-memory",
+          "need": "Sort a list in memory",
+          "also": ["sort", "sorting algorithm", "order a list", "fastest sort", "sort an array"],
+          "decides": "Whether equal items must keep their order, and how much extra memory there is.",
+          "picks": [
+            { "topic": "sorting/introsort", "when": "For numbers, or whenever ties do not matter: as fast as quicksort, with heapsort as a safety net, so O(n log n) in the worst case and almost no extra memory." },
+            { "topic": "sorting/timsort", "when": "For records and objects: it is stable and gains from any order that is already there. O(n log n) at worst, with O(n) extra memory." },
+            { "topic": "sorting/merge-sort", "when": "When you write a stable sort yourself or sort a linked list: always O(n log n), with a second array of n values for an array." },
+            { "topic": "sorting/heapsort", "when": "When there is no memory to spare and the worst case matters: O(n log n) in place. It is not stable and is usually slower than a good quicksort." }
+          ],
+          "avoid": "Plain quicksort with the last value as the pivot: a list that is already sorted then costs n(n − 1)/2 comparisons."
+        },
+        {
+          "id": "nearly-sorted",
+          "need": "Sort a list that is already almost in order",
+          "also": ["nearly sorted", "almost sorted", "mostly ordered", "keep sorted after small changes"],
+          "decides": "How far from its place each item can be.",
+          "picks": [
+            { "topic": "sorting/insertion-sort", "when": "When every item is only a few places from home, or the list is short: the time grows with n plus the number of pairs out of order." },
+            { "topic": "sorting/timsort", "when": "When the list is made of sorted stretches, or you do not know how far from sorted it is: linear if it is sorted, O(n log n) at worst." }
+          ],
+          "avoid": "Heapsort or plain merge sort: they do nearly the same work whether the list is in order or not."
+        },
+        {
+          "id": "sort-integers",
+          "need": "Sort whole numbers or other small keys",
+          "also": ["counting sort", "sort without comparing", "sort by age or grade", "sort colours", "linear time sort", "radix sort"],
+          "decides": "How wide the range of values is compared with how many there are.",
+          "picks": [
+            { "topic": "sorting/counting-sort", "when": "When the range k is not much larger than the number of values n: O(n + k) time and memory." },
+            { "topic": "sorting/radix-sort", "when": "When the numbers are larger but have a fixed, small number of digits: one pass for each digit." },
+            { "topic": "searching/dutch-national-flag", "when": "When there are only three kinds of value: one pass, in place. It does not keep equal records in order." },
+            { "topic": "sorting/bucket-sort", "when": "When the values are spread evenly over a known range, fractions included: linear on average, but O(n²) if they crowd into one bucket." }
+          ],
+          "avoid": "Counting sort for a few values from a wide range: most of the time goes on empty counters."
+        },
+        {
+          "id": "external-sort",
+          "need": "Sort more data than fits in memory",
+          "also": ["external sort", "sort a huge file", "sort on disk", "too big for memory", "sort a terabyte"],
+          "decides": "How many sorted pieces there are to merge, and whether one machine does the work.",
+          "picks": [
+            { "topic": "sorting/external-merge-sort", "when": "The usual answer: sort one memory-load at a time, write each to disk, then merge many at once. Two passes over the data are nearly always enough." },
+            { "topic": "trees/tournament-tree", "when": "For the merging step when there are many pieces: about log₂ k comparisons for each value instead of k − 1." },
+            { "topic": "sorting/bucket-sort", "when": "When many machines share the work: cut the range of keys at points taken from a sample, and let each machine sort one part." }
+          ],
+          "avoid": "Merging only two pieces at a time: every extra pass reads and writes all the data again."
+        },
+        {
+          "id": "stable-sort",
+          "need": "Sort by one field and keep the earlier order among ties",
+          "also": ["stable sort", "sort by several columns", "sort by name then date", "secondary key"],
+          "decides": "How many items there are, and whether the field is a small number.",
+          "picks": [
+            { "topic": "sorting/timsort", "when": "For records of any kind: stable, and fast on data that is partly in order." },
+            { "topic": "sorting/merge-sort", "when": "When you write it yourself: the simplest stable sort with a guaranteed O(n log n)." },
+            { "topic": "sorting/counting-sort", "when": "When the field is a small whole number: O(n + k), and equal keys keep their order when it is written as it is here." },
+            { "topic": "sorting/insertion-sort", "when": "When there are only a few items: short, in place and stable." }
+          ],
+          "avoid": "Quicksort or heapsort: both carry items past their equals."
+        },
+        {
+          "id": "k-smallest",
+          "need": "Get only the k smallest items of a list",
+          "also": ["k smallest", "partial sort", "first page of sorted results", "k closest points", "cheapest few"],
+          "decides": "Whether you need them in order, and whether k is known in advance.",
+          "picks": [
+            { "topic": "searching/quickselect", "when": "When their order does not matter, or k is small enough to sort afterwards: linear time on average to gather them at the front." },
+            { "topic": "trees/binary-heap", "when": "When you want them in order and may stop at any moment: O(n) to build the heap, then O(log n) for each item taken." }
+          ],
+          "avoid": "Sorting the whole list when k is small: most of the work goes into items you never look at."
+        },
+        {
+          "id": "merge-sorted-lists",
+          "need": "Merge several sorted lists into one",
+          "also": ["merge k sorted lists", "k-way merge", "combine sorted files", "merge two sorted arrays"],
+          "decides": "How many lists there are.",
+          "picks": [
+            { "topic": "sorting/merge-sort", "when": "For two lists: its merging step takes the smaller of the two fronts each time, in one pass." },
+            { "topic": "trees/priority-queue", "when": "For several lists: a heap holds the front of each, so n items from k lists take O(n log k)." },
+            { "topic": "trees/tournament-tree", "when": "For many lists, or when comparing is slow: one comparison for each level, where a heap makes two." }
+          ],
+          "avoid": "Comparing the fronts of all k lists for every item: O(n · k)."
+        }
+      ]
+    },
+    {
+      "title": "Graphs and networks",
+      "blurb": "Routes, dependencies, groups and flows.",
+      "needs": [
+        {
+          "id": "fewest-steps",
+          "need": "Get from one place to another in the fewest steps",
+          "also": ["shortest path without weights", "unweighted graph", "word ladder", "degrees of separation", "minimum number of moves", "solve a maze"],
+          "decides": "How large the graph is around the two ends, and whether you can store every place visited.",
+          "picks": [
+            { "topic": "graphs/breadth-first-search", "when": "The usual answer when every step counts the same: O(V + E), and it finds the fewest steps to every other place as well." },
+            { "topic": "graphs/bidirectional-search", "when": "When both ends are known and each place has many neighbours: two small searches that meet replace one large one." },
+            { "topic": "graphs/iterative-deepening-dfs", "when": "When there are too many places to remember, as in puzzles made up on the fly: it repeats some work but remembers only the current route." }
+          ],
+          "avoid": "Depth-first search: it finds a route, not the shortest one."
+        },
+        {
+          "id": "cheapest-path",
+          "need": "Find the cheapest route when steps have different costs",
+          "also": ["shortest path", "weighted graph", "dijkstra", "route planning", "least cost path", "network delay time"],
+          "decides": "Whether there is one goal, what kind of numbers the costs are, and whether the graph has cycles.",
+          "picks": [
+            { "topic": "graphs/dijkstra", "when": "The usual answer when no cost is negative: O((V + E) log V) for the cheapest routes from one place to all others." },
+            { "topic": "graphs/a-star", "when": "When there is a single goal and you can estimate the distance left without ever overstating it: it looks at fewer places than Dijkstra's algorithm." },
+            { "topic": "graphs/dials-algorithm", "when": "When the costs are small whole numbers, at most C: buckets replace the heap, for O(E + V · C)." },
+            { "topic": "graphs/dag-shortest-paths", "when": "When the graph has no cycles, such as steps in time: O(V + E), and negative costs are fine too." }
+          ],
+          "avoid": "Breadth-first search: it counts steps, and the route with the fewest steps may be the dearer one."
+        },
+        {
+          "id": "negative-weights",
+          "need": "Find the cheapest route when some costs are negative",
+          "also": ["shortest path negative weights", "negative edges", "negative cycle", "currency arbitrage", "gains and losses"],
+          "decides": "Whether the graph has cycles, and whether you need one starting point or all of them.",
+          "picks": [
+            { "topic": "graphs/bellman-ford", "when": "The usual answer: O(V · E), and it reports a cycle that would make the route cheaper for ever." },
+            { "topic": "graphs/spfa", "when": "The same idea with a queue of places that have just improved: often much faster, but no better in the worst case." },
+            { "topic": "graphs/dag-shortest-paths", "when": "When the graph has no cycles: O(V + E), far faster than the others." },
+            { "topic": "graphs/johnson-all-pairs", "when": "When you want the distances between all pairs of a sparse graph: one Bellman-Ford run makes the costs non-negative, and Dijkstra's algorithm does the rest." }
+          ],
+          "avoid": "Dijkstra's algorithm: it settles a place for good before a negative step has had the chance to make it cheaper."
+        },
+        {
+          "id": "all-pairs",
+          "need": "Find the shortest distance between every pair of places",
+          "also": ["all pairs shortest path", "distance table", "distance matrix", "every city to every other"],
+          "decides": "How many links there are compared with places, and whether any cost is negative.",
+          "picks": [
+            { "topic": "graphs/floyd-warshall", "when": "When there are at most a few hundred places or many links: three plain loops, O(V³) whatever the links, negative costs included." },
+            { "topic": "graphs/dijkstra", "when": "When links are few and no cost is negative: run it once from every place." },
+            { "topic": "graphs/johnson-all-pairs", "when": "When links are few and some costs are negative: O(V · E log V)." },
+            { "topic": "graphs/breadth-first-search", "when": "When every step counts the same: run it once from every place, O(V · (V + E))." }
+          ]
+        },
+        {
+          "id": "goal-estimate",
+          "need": "Find a route faster by guessing the distance left",
+          "also": ["heuristic search", "informed search", "best-first search", "15 puzzle", "rubik's cube"],
+          "decides": "Whether the route must be the cheapest, and whether there is memory for every place visited.",
+          "picks": [
+            { "topic": "graphs/a-star", "when": "When the route must be the cheapest: it is, as long as the guess is never too high." },
+            { "topic": "graphs/greedy-best-first-search", "when": "When any reasonable route will do and speed matters more: it follows the guess alone, and the route can be much longer." },
+            { "topic": "graphs/ida-star", "when": "When there are too many states to store, as in sliding puzzles: a cheapest route with only the current one in memory. On a grid it visits the same cells again and again." }
+          ],
+          "avoid": "A guess that can be too high when you need the cheapest route: A* may then return a longer one."
+        },
+        {
+          "id": "grid-path",
+          "need": "Find a path across a grid or a game map",
+          "also": ["pathfinding", "tile map", "robot navigation", "avoid obstacles", "game character movement"],
+          "decides": "Whether every cell costs the same, whether paths may run at any angle, and whether the map changes.",
+          "picks": [
+            { "topic": "graphs/a-star", "when": "The usual answer: it copes with cells of different cost and is simple to change." },
+            { "topic": "graphs/jump-point-search", "when": "When every cell costs the same and the map is open: the same shortest paths as A* over eight directions, with far fewer cells in the queue." },
+            { "topic": "graphs/theta-star", "when": "When paths should not be tied to the directions of the grid: usually shorter and straighter than those of A*, though not always the shortest there is." },
+            { "topic": "graphs/d-star-lite", "when": "When obstacles turn up while a robot is on its way: it repairs the plan. That pays when the changes are near the robot; near the goal a new search is as good." }
+          ]
+        },
+        {
+          "id": "dependency-order",
+          "need": "Put tasks in an order that respects their dependencies",
+          "also": ["topological sort", "course schedule", "build order", "prerequisites", "what to install first", "project plan"],
+          "decides": "Whether the tasks take time, and whether the dependencies may contain a circle.",
+          "picks": [
+            { "topic": "graphs/topological-sort", "when": "When you need any valid order: O(V + E), and if tasks are left over at the end there is a circle." },
+            { "topic": "graphs/critical-path-method", "when": "When each task takes a known time: it also gives the earliest finish and says which tasks cannot be late." },
+            { "topic": "graphs/strongly-connected-components", "when": "When there are circles you must live with: it finds the groups that depend on each other, and the groups themselves can be put in order." }
+          ]
+        },
+        {
+          "id": "find-cycle",
+          "need": "Find a cycle",
+          "also": ["circular dependency", "loop detection", "deadlock", "linked list cycle", "does the graph have a cycle"],
+          "decides": "Whether the links have a direction, whether they arrive one at a time, and whether each item has only one next item.",
+          "picks": [
+            { "topic": "graphs/cycle-detection", "when": "When links have a direction: one depth-first search, O(V + E), which can hand back the cycle itself." },
+            { "topic": "hashing/union-find", "when": "When links have no direction and arrive one at a time: a link between two things already connected closes a cycle." },
+            { "topic": "searching/floyd-cycle-finding", "when": "When every item leads to just one next item, as in a linked list: two pointers and constant memory." },
+            { "topic": "graphs/strongly-connected-components", "when": "When you want every group of nodes that lie on cycles together, not just one cycle." }
+          ]
+        },
+        {
+          "id": "connectivity",
+          "need": "Tell which things are connected, directly or through others",
+          "also": ["connected components", "number of islands", "friend circles", "merge accounts", "disjoint sets", "are these two linked"],
+          "decides": "Whether links keep being added, and whether they have a direction.",
+          "picks": [
+            { "topic": "hashing/union-find", "when": "When links are added one at a time and you keep asking: each step takes practically constant time, averaged over the run." },
+            { "topic": "graphs/connected-components", "when": "When the links are all known: one sweep of O(V + E) numbers every group." },
+            { "topic": "graphs/strongly-connected-components", "when": "When links have a direction and two things belong together only if each can reach the other." }
+          ],
+          "avoid": "Union-find when links are also taken away: it can join groups but not split them."
+        },
+        {
+          "id": "cheapest-network",
+          "need": "Connect everything at the least total cost",
+          "also": ["minimum spanning tree", "MST", "lay cable", "connect all points", "cheapest wiring"],
+          "decides": "How many possible links there are, whether they are already sorted by cost, and whether they have a direction.",
+          "picks": [
+            { "topic": "graphs/kruskal", "when": "When there are few possible links, or they are already sorted: take the cheapest that does not close a cycle. O(E log E)." },
+            { "topic": "graphs/prim", "when": "When there are many possible links: grow one network from a start. O((V + E) log V) as here, or O(V²) with a plain array." },
+            { "topic": "graphs/boruvka", "when": "When the work is to be shared between processors: in each round every piece picks its cheapest link on its own." },
+            { "topic": "graphs/chu-liu-edmonds", "when": "When links have a direction and everything must be reached from one root." }
+          ],
+          "avoid": "The tree of shortest routes from one place: each route is as short as it can be, but the total is often higher."
+        },
+        {
+          "id": "pairing",
+          "need": "Pair things up, as many as possible",
+          "also": ["bipartite matching", "maximum matching", "reviewers to papers", "stable marriage", "kidney exchange", "who goes with whom"],
+          "decides": "Whether there are two sides, and whether the pairs have preferences.",
+          "picks": [
+            { "topic": "graphs/hopcroft-karp-matching", "when": "When there are two sides and a pair is either allowed or not: O(E · √V)." },
+            { "topic": "graphs/edmonds-blossom", "when": "When there are no two sides and anyone may be paired with anyone: O(V³)." },
+            { "topic": "graphs/stable-matching", "when": "When both sides rank each other: no two will prefer each other to the partners they got. The side that proposes does better." },
+            { "topic": "graphs/hungarian-algorithm", "when": "When every pair has a cost and the total must be as small as possible." }
+          ],
+          "avoid": "Giving each one the first free partner: an early choice can leave others with nobody, where an exchange would have helped."
+        },
+        {
+          "id": "maximum-flow",
+          "need": "Send as much as possible through a network",
+          "also": ["maximum flow", "minimum cut", "bottleneck", "network capacity", "fewest links to cut"],
+          "decides": "How large and dense the network is, whether sending has a price, and whether there is a source and a sink.",
+          "picks": [
+            { "topic": "graphs/dinic-max-flow", "when": "The usual one to write yourself: short, and in practice much faster than its bound of O(V² · E)." },
+            { "topic": "graphs/push-relabel-max-flow", "when": "When the network is large and dense: usually the fastest there." },
+            { "topic": "graphs/edmonds-karp-max-flow", "when": "When the network is small, or to understand the idea: the simplest, O(V · E²)." },
+            { "topic": "graphs/min-cost-max-flow", "when": "When every link also has a price: the largest flow at the least total cost." },
+            { "topic": "graphs/stoer-wagner-min-cut", "when": "When there is no source or sink and you want the cheapest way to split an undirected network in two." }
+          ]
+        },
+        {
+          "id": "important-nodes",
+          "need": "Find the most important nodes of a network",
+          "also": ["centrality", "pagerank", "influencers", "single point of failure", "critical connections", "ranking by links"],
+          "decides": "What important means: well linked, on many routes, impossible to do without, or deep inside a group.",
+          "picks": [
+            { "topic": "graphs/pagerank", "when": "When a link from an important node should count for more: it suits very large networks, with time in proportion to the links in each round." },
+            { "topic": "graphs/betweenness-centrality", "when": "When important means lying on many shortest routes: O(V · E), so sample the starting points in a large network." },
+            { "topic": "graphs/bridges-and-articulation-points", "when": "When important means that the network falls apart without it: one search, O(V + E), names every such link and node." },
+            { "topic": "graphs/k-core-decomposition", "when": "When important means deep inside a tightly knit part: cheap even on large networks." }
+          ],
+          "avoid": "Counting links alone when any node can add links to itself at no cost."
+        },
+        {
+          "id": "communities",
+          "need": "Find the communities in a network",
+          "also": ["community detection", "clusters in a graph", "social groups", "modularity", "who belongs together"],
+          "decides": "How large the network is, and how much the quality of the groups matters.",
+          "picks": [
+            { "topic": "graphs/label-propagation", "when": "When the network is very large: a handful of rounds over the links. Two runs can give different groups, so compare several." },
+            { "topic": "graphs/girvan-newman", "when": "When there are at most a few thousand nodes and you want to see groups within groups: O(E² · V)." },
+            { "topic": "machine-learning/spectral-clustering", "when": "When you have points instead of links, or want one good cut in two: it links near neighbours and splits by the structure of that graph." }
+          ],
+          "avoid": "Connected components: a single stray link joins two communities into one."
+        }
+      ]
+    },
+    {
+      "title": "Choices and plans",
+      "blurb": "Picking, scheduling and searching for the best answer.",
+      "needs": [
+        {
+          "id": "fill-a-budget",
+          "need": "Pick the most valuable items that fit a budget",
+          "also": ["knapsack", "budget allocation", "project selection", "pack a bag", "limited weight"],
+          "decides": "Whether items can be split or taken more than once, and how large the budget is as a number.",
+          "picks": [
+            { "topic": "dynamic-programming/knapsack-01", "when": "When each item is taken whole or left, and the budget W is not huge: the exact best in O(n · W)." },
+            { "topic": "dynamic-programming/fractional-knapsack", "when": "When items can be cut: take them in order of value for each unit of weight. O(n log n), and exact." },
+            { "topic": "dynamic-programming/unbounded-knapsack", "when": "When every item may be taken any number of times: O(n · W) with a single row." },
+            { "topic": "optimization/branch-and-bound", "when": "When W is too large for a table: it skips every choice that cannot beat the best so far. Exact, but exponential in the worst case." }
+          ],
+          "avoid": "Taking whole items in order of value for each unit of weight: that is only right when they can be cut."
+        },
+        {
+          "id": "exact-total",
+          "need": "Make an exact total from given numbers",
+          "also": ["coin change", "make change", "fewest coins", "subset sum", "which invoices make up this payment", "split into two equal halves"],
+          "decides": "Whether a number may be used again, how many numbers there are, and how large the total is.",
+          "picks": [
+            { "topic": "dynamic-programming/coin-change", "when": "When every number may be used again and you want as few as possible: O(n · k) for the total n and k kinds of coin." },
+            { "topic": "dynamic-programming/subset-sum", "when": "When each number may be used once and the total T is not huge: O(n · T). For two equal halves, aim for half the sum." },
+            { "topic": "searching/meet-in-the-middle", "when": "When the total is huge but there are only about forty numbers: list the sums of each half and match them up." }
+          ],
+          "avoid": "Always taking the largest coin that fits: with coins 1, 3 and 4 it makes 6 from three coins instead of two."
+        },
+        {
+          "id": "most-meetings",
+          "need": "Choose among meetings or jobs that clash",
+          "also": ["activity selection", "interval scheduling", "non-overlapping intervals", "weighted jobs", "jobs with deadlines"],
+          "decides": "Whether all of them are worth the same, and whether their times are fixed.",
+          "picks": [
+            { "topic": "dynamic-programming/activity-selection", "when": "When you want as many as possible: always take the one that ends first. O(n log n)." },
+            { "topic": "dynamic-programming/weighted-interval-scheduling", "when": "When they have different values and you want the highest total: O(n log n)." },
+            { "topic": "dynamic-programming/job-sequencing", "when": "When each job takes one slot of the same length and only has to be done before its deadline." }
+          ],
+          "avoid": "Taking the one that starts first, or the shortest: both can lead to fewer meetings than there could be."
+        },
+        {
+          "id": "meeting-rooms",
+          "need": "Give every meeting a room, with as few rooms as possible",
+          "also": ["meeting rooms", "minimum platforms", "airport gates", "jobs on identical machines", "timetable without clashes"],
+          "decides": "Whether the clashes come from times on one line or from any rule at all.",
+          "picks": [
+            { "topic": "dynamic-programming/interval-partitioning", "when": "When two meetings clash only because their times overlap: take them by start time and reuse the room that is free first. O(n log n), and always the fewest." },
+            { "topic": "graphs/graph-colouring", "when": "When things clash for any reason, such as exams with students in common: a room is a colour. The greedy pass is quick, but may use more than the fewest." }
+          ]
+        },
+        {
+          "id": "assign-workers",
+          "need": "Assign workers to jobs at the least total cost",
+          "also": ["assignment problem", "task allocation", "drivers to orders", "shifts", "one job each"],
+          "decides": "Whether each worker takes exactly one job, and whether there are costs at all.",
+          "picks": [
+            { "topic": "graphs/hungarian-algorithm", "when": "When each worker takes one job and you have the cost of every pair: the exact best, O(n³)." },
+            { "topic": "graphs/min-cost-max-flow", "when": "When a worker may take several jobs, or many pairs are impossible: the same problem as a network with prices." },
+            { "topic": "graphs/hopcroft-karp-matching", "when": "When there are no costs, only who can do what, and as many jobs as possible should be covered." }
+          ],
+          "avoid": "Giving each worker the cheapest job still free: the last workers can end up with very dear ones."
+        },
+        {
+          "id": "round-trip",
+          "need": "Plan a round trip through many places",
+          "also": ["travelling salesman", "TSP", "delivery route", "vehicle routing", "visit every city once"],
+          "decides": "How many places there are, and whether you need a proof of how good the route is.",
+          "picks": [
+            { "topic": "dynamic-programming/held-karp-tsp", "when": "When there are at most about twenty places: the exact shortest trip, in O(n² · 2ⁿ)." },
+            { "topic": "graphs/nearest-neighbour-tsp", "when": "When you need a fair route at once: always go to the nearest place left, about a quarter too long on typical maps, then tidy it up." },
+            { "topic": "optimization/two-opt", "when": "When you have a route and want a better one: it undoes crossings, and usually ends about five per cent above the shortest." },
+            { "topic": "graphs/approximation-algorithms", "when": "When you must promise something: the Christofides route is never more than one and a half times the shortest, if no detour is shorter than going direct." }
+          ],
+          "avoid": "Trying every order: twelve places already have about forty million."
+        },
+        {
+          "id": "pack-boxes",
+          "need": "Pack items into as few containers as possible",
+          "also": ["bin packing", "load trucks", "containers on servers", "cutting stock", "fit files on disks"],
+          "decides": "Whether everything must be packed, and whether the items are all known at the start.",
+          "picks": [
+            { "topic": "optimization/bin-packing", "when": "When everything must go in: put the largest items first, each into the first container with room. It is quick and close to the best, but not always the best." },
+            { "topic": "dynamic-programming/knapsack-01", "when": "When there is one container and you choose what to leave out." }
+          ]
+        },
+        {
+          "id": "puzzle-with-rules",
+          "need": "Solve a puzzle or a timetable with many rules",
+          "also": ["constraint satisfaction", "sudoku", "timetabling", "rota", "logic puzzle", "SAT solver"],
+          "decides": "What form the rules have: limits between pairs, every place filled exactly once, or statements that are true or false.",
+          "picks": [
+            { "topic": "game-search/constraint-satisfaction", "when": "When there are things to fill in, each with a list of choices: choose, cross off what no longer fits, and go back as soon as a list is empty." },
+            { "topic": "recursion/dancing-links", "when": "When every place must be covered exactly once, as in a sudoku or a tiling: undoing a choice is very cheap." },
+            { "topic": "game-search/cdcl-sat-solver", "when": "When the rules can be written as statements that are true or false and there are many: it learns from every dead end." }
+          ],
+          "avoid": "Listing every complete answer and checking each: rules should cut a branch off as soon as it breaks one."
+        },
+        {
+          "id": "good-enough",
+          "need": "Find a good answer when the best one takes too long",
+          "also": ["heuristic", "metaheuristic", "NP-hard", "local search", "approximation", "optimise a schedule"],
+          "decides": "Whether a small change to an answer is easy to score, and whether you need a promise about the result.",
+          "picks": [
+            { "topic": "optimization/simulated-annealing", "when": "When an answer can be changed a little at a time: it sometimes accepts a worse one early on, so it can leave a dead end. Very little code and memory." },
+            { "topic": "optimization/tabu-search", "when": "When you can score all the small changes quickly: take the best one each time and forbid undoing it for a while." },
+            { "topic": "optimization/genetic-algorithm", "when": "When two good answers can be combined into a new one, and many can be scored side by side." },
+            { "topic": "optimization/hill-climbing", "when": "When you want something simple first: it stops at the first answer that no small change improves, so start it from several places." },
+            { "topic": "graphs/approximation-algorithms", "when": "When you must be able to say how far from the best you can be: for some problems a fast method comes with a proof." }
+          ],
+          "avoid": "Expecting the first four to say how good their answer is: they give no such bound."
+        },
+        {
+          "id": "minimise-with-slope",
+          "need": "Minimise a function when you can compute its slope",
+          "also": ["gradient descent", "optimiser", "fit parameters", "train a model", "learning rate", "least squares fit"],
+          "decides": "How many parameters there are, and whether the slope is exact or measured on a sample of the data.",
+          "picks": [
+            { "topic": "optimization/bfgs", "when": "When the function is smooth, the slope exact and there are up to a few thousand parameters: it learns the curvature as it goes and needs far fewer steps." },
+            { "topic": "optimization/momentum-and-adam", "when": "When you train a neural network, or slopes are noisy: it smooths the steps and, with Adam, gives every parameter its own step length." },
+            { "topic": "optimization/stochastic-gradient-descent", "when": "When the data is too large to read for every step: each step uses a few examples." },
+            { "topic": "optimization/newton-optimization", "when": "When there are few parameters and the second derivatives are known: a handful of steps near the answer, each costing O(d³). Far from it, it needs damping." },
+            { "topic": "optimization/gradient-descent", "when": "When you want the simplest thing that works: cheap steps, but many of them in a long narrow valley." }
+          ]
+        },
+        {
+          "id": "minimise-by-trying",
+          "need": "Minimise a function you can only try out",
+          "also": ["black box optimisation", "derivative-free", "hyperparameter tuning", "tune settings", "calibrate a simulation"],
+          "decides": "How dear one trial is, how many settings there are, and whether there may be several valleys.",
+          "picks": [
+            { "topic": "optimization/bayesian-optimization", "when": "When each trial takes minutes or money: it chooses the next one from all the results so far. Best with a few settings." },
+            { "topic": "optimization/nelder-mead", "when": "When trials are cheap enough for some hundreds and there are few settings: simple, but it can stop in the nearest valley." },
+            { "topic": "optimization/differential-evolution", "when": "When there may be several valleys and thousands of trials are affordable." },
+            { "topic": "optimization/golden-section-search", "when": "When there is a single setting and a single valley: one trial for each step." }
+          ]
+        },
+        {
+          "id": "game-move",
+          "need": "Choose the best move in a game",
+          "also": ["game AI", "chess engine", "minimax", "two-player game", "board game", "dice game"],
+          "decides": "Whether chance plays a part, whether you can judge an unfinished position, and how many moves there are.",
+          "picks": [
+            { "topic": "game-search/alpha-beta-pruning", "when": "When there is no chance in it and you can score a position, as in chess: the same answer as minimax for a fraction of the work." },
+            { "topic": "game-search/monte-carlo-tree-search", "when": "When there are many moves or no good way to score a position, as in Go: it judges by playing games to the end, and can be stopped at any time." },
+            { "topic": "game-search/expectimax", "when": "When dice or cards decide in between: a chance node is worth the average of its outcomes." },
+            { "topic": "game-search/retrograde-analysis", "when": "When all positions fit in memory: work back from the ends and know the exact result of every one." }
+          ]
+        },
+        {
+          "id": "best-option-live",
+          "need": "Find the best of several options while using them",
+          "also": ["A/B test", "multi-armed bandit", "which headline works", "explore or exploit", "online experiment"],
+          "decides": "Whether a bad option costs you something while you are still finding out.",
+          "picks": [
+            { "topic": "game-search/thompson-sampling", "when": "The usual choice when each try is a success or a failure: it shows an option as often as it is likely to be the best, with nothing to tune." },
+            { "topic": "game-search/multi-armed-bandit", "when": "When you want a simpler rule: explore at a fixed rate, or add a bonus for options seldom tried." }
+          ],
+          "avoid": "Splitting the visitors evenly until the end when a poor option is costly: it goes on being shown at the same rate."
+        }
+      ]
+    },
+    {
+      "title": "Counting at scale",
+      "blurb": "Answers about streams that are too long to keep.",
+      "needs": [
+        {
+          "id": "count-distinct",
+          "need": "Count how many different items there are",
+          "also": ["distinct count", "unique visitors", "count distinct", "cardinality", "how many different"],
+          "decides": "Whether the count must be exact, and whether partial counts have to be combined.",
+          "picks": [
+            { "topic": "hashing/hash-set", "when": "When the different items fit in memory, or the count must be exact: keep each one once." },
+            { "topic": "hashing/hyperloglog", "when": "When they do not fit: a few kilobytes give the count to within about 1%, and the counts of many days or machines can be merged." },
+            { "topic": "linear/bitset", "when": "When the items are whole numbers from a known range: one bit for each possible value, and exact." }
+          ],
+          "avoid": "Adding up the distinct counts of separate days: whoever came twice is counted twice."
+        },
+        {
+          "id": "frequent-items",
+          "need": "Find the items that occur most often in a stream",
+          "also": ["heavy hitters", "most frequent elements", "trending", "top talkers", "majority element", "word frequency"],
+          "decides": "Whether every count can be kept, and whether you need the names of the items or only their counts.",
+          "picks": [
+            { "topic": "hashing/hash-map", "when": "When the different items fit in memory: count each one exactly." },
+            { "topic": "hashing/heavy-hitters", "when": "When they do not and you want the names: with k counters, every item above 1/(k + 1) of the stream is sure to be kept. Some of the others kept may be rare." },
+            { "topic": "hashing/count-min-sketch", "when": "When you ask about items you already know: a small table estimates how often each occurred, never too low." },
+            { "topic": "searching/boyer-moore-majority-vote", "when": "When you only want the item that fills more than half: one candidate and one counter, with a second pass to check it." }
+          ]
+        },
+        {
+          "id": "percentiles",
+          "need": "Find the percentiles of many measurements",
+          "also": ["p99 latency", "percentile", "quantiles", "95th percentile", "response time distribution"],
+          "decides": "Whether the measurements can all be kept, and whether an estimate is good enough.",
+          "picks": [
+            { "topic": "hashing/streaming-quantiles", "when": "When they pass by and cannot all be kept: an estimate whose error is a small share of the ranks, and two of them can be merged." },
+            { "topic": "searching/quickselect", "when": "When they are all in memory and you want one percentile, exactly, once." },
+            { "topic": "trees/order-statistic-tree", "when": "When you want exact percentiles while new measurements keep coming, and can keep them all: O(log n) each in a balanced tree. The one in this topic is not balanced." }
+          ],
+          "avoid": "Averaging the percentiles of several machines: the result is not the percentile of all of them."
+        },
+        {
+          "id": "similar-documents",
+          "need": "Find documents or sets that are nearly the same",
+          "also": ["near duplicates", "set similarity", "jaccard similarity", "plagiarism", "copied pages", "deduplicate a text collection"],
+          "decides": "Whether a document is a set of pieces or a weighted list of features, and how much room each may take.",
+          "picks": [
+            { "topic": "hashing/minhash", "when": "When what counts is the share of pieces two documents have in common: the short signatures of both estimate it, more closely the longer they are." },
+            { "topic": "hashing/simhash", "when": "When features have weights and there are very many documents: one short fingerprint for each, and similar ones differ in few bits." },
+            { "topic": "developer-tools/content-defined-chunking", "when": "When files share long stretches byte for byte, as backups do: store each stretch once." },
+            { "topic": "language-models/embedding-search", "when": "When they say the same thing in other words." }
+          ],
+          "avoid": "An ordinary hash of the whole document: one changed letter gives a completely different value."
+        },
+        {
+          "id": "sample-a-stream",
+          "need": "Draw a fair sample from a stream of unknown length",
+          "also": ["reservoir sampling", "random sample", "random line from a file", "pick k at random", "sampling from a stream"],
+          "decides": "Whether the length is known before you start.",
+          "picks": [
+            { "topic": "mathematics/reservoir-sampling", "when": "When the length is not known, or the items pass only once: k places of memory, and every item has the same chance." },
+            { "topic": "mathematics/fisher-yates-shuffle", "when": "When all the items are in an array: stop the shuffle after k steps, and those k are a fair sample." }
+          ],
+          "avoid": "Taking the first k, or every tenth item, if the order is not random."
+        },
+        {
+          "id": "shuffle",
+          "need": "Put a list in random order",
+          "also": ["shuffle", "random order", "random permutation", "shuffle a deck of cards", "randomise"],
+          "decides": "Whether you need the whole list or only a few items from it.",
+          "picks": [
+            { "topic": "mathematics/fisher-yates-shuffle", "when": "The usual answer: n − 1 swaps in place, and every order is equally likely if the random numbers are fair." },
+            { "topic": "mathematics/reservoir-sampling", "when": "When you only need a few random items from a list you cannot hold." }
+          ],
+          "avoid": "Swapping every position with any position at random: some orders then come up more often than others."
+        }
+      ]
+    },
+    {
+      "title": "Memory, caches and editing",
+      "blurb": "What to keep, what to drop and how to change it cheaply.",
+      "needs": [
+        {
+          "id": "cache-eviction",
+          "need": "Decide what to throw out of a full cache",
+          "also": ["LRU", "LFU", "cache eviction", "page replacement", "limited memory cache", "memoise with a limit"],
+          "decides": "Whether recent use or frequent use says more about what comes next, and what a hit may cost.",
+          "picks": [
+            { "topic": "linear/lru-cache", "when": "The usual first choice: throw out what has gone longest without use. Every step is constant time on average." },
+            { "topic": "linear/lfu-cache", "when": "When some items stay popular for a long time: throw out what was used least often. Counts must fade in real use, or old favourites never leave." },
+            { "topic": "systems/arc-cache", "when": "When the pattern changes, or a long scan would flush everything: it shifts room between items seen once and items seen again." },
+            { "topic": "systems/clock-page-replacement", "when": "When a hit must cost almost nothing, as for pages of memory: it comes close to LRU with one bit for each page." }
+          ],
+          "avoid": "LRU when the same items are read round and round in a loop slightly longer than the cache: each is thrown out just before it is needed again."
+        },
+        {
+          "id": "fixed-buffer",
+          "need": "Pass items along in order with a fixed amount of memory",
+          "also": ["ring buffer", "circular buffer", "bounded queue", "producer and consumer", "last n readings", "FIFO"],
+          "decides": "Whether the memory may grow, and whether items come and go at both ends.",
+          "picks": [
+            { "topic": "linear/circular-buffer", "when": "When the size is fixed: nothing is moved or allocated, and each step is O(1). Decide what happens when it is full." },
+            { "topic": "linear/deque", "when": "When items are added or taken at both ends." },
+            { "topic": "linear/queue", "when": "When there is no limit to how many may wait: it grows, at the price of a link for each item." }
+          ],
+          "avoid": "Removing the first item of an ordinary array: everything behind it moves up."
+        },
+        {
+          "id": "text-being-edited",
+          "need": "Hold a text while it is being edited",
+          "also": ["text editor", "insert into a long string", "gap buffer", "rope", "edit a large file"],
+          "decides": "Where the edits fall, how large the text is, and whether undo must be cheap.",
+          "picks": [
+            { "topic": "linear/gap-buffer", "when": "When edits come in bursts at one place, as typing does: O(1) at the cursor, but a far jump moves every letter in between." },
+            { "topic": "linear/piece-table", "when": "When the file is large or undo must be cheap: the original is never changed. As written here, finding a place takes time in proportion to the number of edits." },
+            { "topic": "linear/rope", "when": "When edits fall anywhere in a very long text, or long texts are joined and cut: O(log n) while the tree is balanced." }
+          ],
+          "avoid": "One plain string: every letter typed in the middle moves everything after it."
+        },
+        {
+          "id": "undo-and-versions",
+          "need": "Keep old versions while the data changes",
+          "also": ["undo", "version history", "snapshots", "immutable data", "persistent data structure", "time travel"],
+          "decides": "Whether you only step back, or need any old version, and what shape the data has.",
+          "picks": [
+            { "topic": "linear/stack", "when": "When you only ever undo the last step: push how to reverse each one." },
+            { "topic": "hashing/hash-array-mapped-trie", "when": "When the data is a map: each change makes a new map that shares nearly everything with the old one." },
+            { "topic": "linear/persistent-list", "when": "When the data is a list that changes near its front: only the nodes before the change are copied." },
+            { "topic": "trees/persistent-segment-tree", "when": "When you ask about ranges of an array as it was at any version: O(log n) time and memory for each change." },
+            { "topic": "developer-tools/git-object-store", "when": "When the data is a folder of files: everything is kept under the hash of its content, so what did not change is stored once." }
+          ],
+          "avoid": "A full copy for every version, when each changes only a little."
+        },
+        {
+          "id": "insert-in-the-middle",
+          "need": "Insert and remove in the middle of a sequence",
+          "also": ["linked list or array", "which list", "insert in the middle", "remove while iterating", "list data structure"],
+          "decides": "Whether you already hold the place, and how long the sequence is.",
+          "picks": [
+            { "topic": "linear/dynamic-array", "when": "For most sequences, even with some insertions: the items lie side by side, so reading and even moving them is fast." },
+            { "topic": "linear/doubly-linked-list", "when": "When you already hold the node, as an LRU cache does: O(1) to unlink it. Finding a place still takes O(n)." },
+            { "topic": "linear/unrolled-linked-list", "when": "When the sequence is long and changes throughout: small arrays linked together, so few items move and few links are followed." }
+          ],
+          "avoid": "A linked list just because insertion is O(1): walking to the place is O(n), and slower for each item than in an array."
+        }
+      ]
+    },
+    {
+      "title": "Numbers and equations",
+      "blurb": "Exact arithmetic, chance and solving for an unknown.",
+      "needs": [
+        {
+          "id": "find-primes",
+          "need": "List the prime numbers in a range",
+          "also": ["prime numbers", "sieve", "primes below n", "smallest prime factor", "count primes"],
+          "decides": "Where the range starts, how much memory there is, and whether you need factors as well.",
+          "picks": [
+            { "topic": "mathematics/sieve-of-eratosthenes", "when": "When you want every prime up to n and n flags fit in memory: O(n log log n)." },
+            { "topic": "mathematics/segmented-sieve", "when": "When the range starts high or is too long for memory: it works block by block and needs only the primes up to the square root." },
+            { "topic": "mathematics/linear-sieve", "when": "When you also want the smallest prime factor of every number, so that any of them can be factorised at once." }
+          ],
+          "avoid": "Testing every number by division when you want all of them."
+        },
+        {
+          "id": "prime-or-factors",
+          "need": "Tell whether a large number is prime, or split it into factors",
+          "also": ["is prime", "primality test", "factorise", "prime factors", "integer factorisation"],
+          "decides": "Whether you need a yes or no or the factors, and how large the number is.",
+          "picks": [
+            { "topic": "mathematics/miller-rabin", "when": "When you need a yes or no: about log n multiplications for each base. It is exact for 64-bit numbers with the right fixed bases, and very nearly certain beyond with random ones." },
+            { "topic": "mathematics/pollard-rho", "when": "When you need the factors of a number too large for trial division: about √p steps for its smallest prime factor p." },
+            { "topic": "mathematics/linear-sieve", "when": "When you will factorise many numbers that are all below some millions: look each up in one table." }
+          ],
+          "avoid": "Dividing by everything up to the square root of a large number: that is about 46 000 divisions near 2³¹ and grows with the root."
+        },
+        {
+          "id": "large-powers",
+          "need": "Raise something to a very large power",
+          "also": ["fast power", "modular exponentiation", "pow mod", "nth fibonacci number", "linear recurrence"],
+          "decides": "Whether you raise a number or repeat a step that depends on several earlier values.",
+          "picks": [
+            { "topic": "mathematics/fast-exponentiation", "when": "For a number, usually modulo another: at most two multiplications for each bit of the exponent." },
+            { "topic": "mathematics/matrix-exponentiation", "when": "For a rule such as Fibonacci's, where each term is a fixed sum of earlier ones: term n in about 2 log₂ n matrix multiplications." }
+          ],
+          "avoid": "Multiplying once for each unit of the exponent."
+        },
+        {
+          "id": "common-divisor",
+          "need": "Work with common divisors and remainders",
+          "also": ["gcd", "greatest common divisor", "lcm", "simplify a fraction", "modular inverse", "divide modulo m"],
+          "decides": "Whether you need the divisor itself, an inverse, or a number with several known remainders.",
+          "picks": [
+            { "topic": "mathematics/euclid-gcd", "when": "When you need the greatest common divisor, or the least common multiple through it: O(log n) divisions." },
+            { "topic": "mathematics/extended-euclid", "when": "When you need to divide modulo m, or whole numbers x and y with a·x + b·y = gcd(a, b)." },
+            { "topic": "mathematics/chinese-remainder-theorem", "when": "When you know the remainders of one number by several divisors and want the number." }
+          ],
+          "avoid": "Factorising both numbers to find what they share: far more work than dividing."
+        },
+        {
+          "id": "weighted-choice",
+          "need": "Pick at random with given weights",
+          "also": ["weighted random", "random choice with probabilities", "loaded dice", "loot table", "sample from a distribution"],
+          "decides": "How many times you draw from the same weights, and whether the weights change.",
+          "picks": [
+            { "topic": "searching/prefix-sums", "when": "When you draw a few times: keep running totals, take a random point below the last one and find it by binary search. O(log n) for each draw." },
+            { "topic": "mathematics/alias-method", "when": "When you draw very often from weights that stay the same: O(1) for each draw after O(n) to prepare." },
+            { "topic": "trees/fenwick-tree", "when": "When weights change between draws: running totals that can be updated, O(log n) for a change and for a draw." }
+          ],
+          "avoid": "Putting each item into a list as often as its weight says: the list grows with the weights, and fractions do not fit."
+        },
+        {
+          "id": "linear-equations",
+          "need": "Solve a system of linear equations",
+          "also": ["linear system", "matrix equation", "solve Ax = b", "least squares", "simultaneous equations"],
+          "decides": "How large and how sparse the system is, whether you solve it again with other right-hand sides, and whether it has more equations than unknowns.",
+          "picks": [
+            { "topic": "mathematics/gaussian-elimination", "when": "When you solve it once and it is small enough to hold: O(n³), with row swaps to keep it accurate." },
+            { "topic": "mathematics/lu-decomposition", "when": "When the same matrix comes with many right-hand sides: O(n³) once, then O(n²) for each." },
+            { "topic": "mathematics/qr-decomposition", "when": "When there are more equations than unknowns and you want the best fit." },
+            { "topic": "optimization/conjugate-gradient", "when": "When it is huge, mostly zeros, symmetric and positive definite: it only multiplies by the matrix." },
+            { "topic": "mathematics/gauss-seidel", "when": "When it is large and mostly zeros, with large entries on the diagonal: simple sweeps that then converge." }
+          ],
+          "avoid": "Computing the inverse of the matrix in order to multiply by it: more work, and less accurate, than solving."
+        },
+        {
+          "id": "find-a-root",
+          "need": "Find where a function is zero",
+          "also": ["root finding", "solve f(x) = 0", "square root", "zero of a function", "break-even point", "interest rate"],
+          "decides": "Whether you know two points with opposite signs, and whether you can compute the slope.",
+          "picks": [
+            { "topic": "mathematics/bisection-method", "when": "When you have two points where the signs differ and the function has no jumps: it cannot fail, and gains a decimal digit about every 3.3 steps." },
+            { "topic": "mathematics/newtons-method", "when": "When you can compute the slope and start close: the correct digits about double at each step. From a poor start it may never arrive." },
+            { "topic": "mathematics/secant-method", "when": "When the slope is not at hand: nearly as fast as Newton's method, with one evaluation for each step and the same risk." }
+          ],
+          "avoid": "Newton's method or the secant method alone when an answer must be found every time: keep a bracket and fall back on bisection."
+        }
+      ]
+    },
+    {
+      "title": "Space and geometry",
+      "blurb": "Points, shapes and what lies near them.",
+      "needs": [
+        {
+          "id": "nearest-point",
+          "need": "Find the point nearest to a given one",
+          "also": ["nearest neighbour", "closest point", "closest pair of points", "nearest shop", "k nearest"],
+          "decides": "How many coordinates a point has, how often you ask, and whether the points move.",
+          "picks": [
+            { "topic": "trees/kd-tree", "when": "When the points have two or three coordinates and rarely change: usually about log n points are measured, though there is no guarantee." },
+            { "topic": "recursion/closest-pair-of-points", "when": "When you want the two points of one set that are nearest to each other: O(n log n)." },
+            { "topic": "language-models/hnsw", "when": "When the points have many coordinates, such as embeddings: fast, but it can miss the true nearest one." },
+            { "topic": "machine-learning/k-nearest-neighbours", "when": "When there are at most some thousands of points: measure them all. It is exact and needs no preparation." }
+          ],
+          "avoid": "A k-d tree for points with dozens of coordinates: it ends up measuring nearly all of them."
+        },
+        {
+          "id": "points-in-region",
+          "need": "Find everything inside a region of a map",
+          "also": ["range search", "spatial index", "bounding box query", "geohash", "what is on this screen", "within a rectangle"],
+          "decides": "Whether you store points or shapes with a size, whether they change, and what kind of storage you have.",
+          "picks": [
+            { "topic": "trees/quadtree", "when": "When points are added often and the area is known in advance: each square splits when it gets too full. Points very close together make it deep." },
+            { "topic": "trees/r-tree", "when": "When the things have a size, such as buildings and roads, or the index is on disk." },
+            { "topic": "trees/kd-tree", "when": "When the points are fixed: it splits at the median, so it copes with crowded areas." },
+            { "topic": "geometry/space-filling-curves", "when": "When all you have is an ordinary sorted index: give each cell one number, and a region becomes a few ranges of numbers." }
+          ],
+          "avoid": "Two separate indexes on x and on y: each returns a whole strip of the map."
+        },
+        {
+          "id": "outline-of-points",
+          "need": "Draw the tightest convex outline around points",
+          "also": ["convex hull", "rubber band around points", "enclosing polygon", "outer boundary", "fence around trees"],
+          "decides": "How many of the points are corners, and whether you need three dimensions.",
+          "picks": [
+            { "topic": "geometry/monotone-chain", "when": "The usual one to write yourself in the plane: sort by x, then two passes. O(n log n) always." },
+            { "topic": "geometry/quickhull", "when": "When most points lie well inside, or you need three dimensions: usually very fast, but O(n²) for bad inputs." },
+            { "topic": "geometry/jarvis-march", "when": "When you know that only a few points h are corners: O(n · h), and the simplest to understand." },
+            { "topic": "geometry/graham-scan", "when": "The same cost as the monotone chain, sorting by direction round one point instead of by x." }
+          ]
+        },
+        {
+          "id": "collisions",
+          "need": "Detect which shapes touch or cross",
+          "also": ["collision detection", "hit test", "do two shapes overlap", "line intersection", "physics engine", "ray casting"],
+          "decides": "How many shapes there are, and whether they are polygons, lines or rays.",
+          "picks": [
+            { "topic": "geometry/collision-detection", "when": "For one pair of convex shapes: it says whether they overlap, and by how much to push them apart." },
+            { "topic": "trees/quadtree", "when": "When there are many shapes: use it first to find the pairs that are near each other, then test only those. This topic stores points." },
+            { "topic": "geometry/segment-intersection-test", "when": "For two line segments: four cross products, constant time." },
+            { "topic": "geometry/sweep-line-intersections", "when": "For every crossing among n segments when there are few: O((n + k) log n) for k crossings with balanced structures. The plain lists used here are slower." },
+            { "topic": "geometry/ray-tracing-bvh", "when": "For the first thing a ray hits in a large scene: nested boxes let it skip most of the shapes." }
+          ],
+          "avoid": "Testing every pair of shapes exactly when there are thousands: compare simple boxes first."
+        },
+        {
+          "id": "inside-an-area",
+          "need": "Tell whether a point lies inside an area",
+          "also": ["point in polygon", "geofence", "which district is this address in", "did the click hit", "inside or outside"],
+          "decides": "How many areas there are, and whether they are simple rectangles.",
+          "picks": [
+            { "topic": "geometry/point-in-polygon", "when": "For one area of any shape: count the edges that a ray from the point crosses. O(n) for n edges." },
+            { "topic": "trees/r-tree", "when": "When there are many areas: find those whose bounding box holds the point, then test each of them exactly." }
+          ],
+          "avoid": "Checking only the bounding box: a point can be in the box and still outside the shape."
+        },
+        {
+          "id": "many-units",
+          "need": "Move many units across a map at once",
+          "also": ["crowd pathfinding", "strategy game units", "flow field", "swarm", "everyone to the same exit"],
+          "decides": "Whether they share a goal.",
+          "picks": [
+            { "topic": "graphs/flow-field-pathfinding", "when": "When many units go to the same place: one search from the goal gives every cell a direction, however many units follow it." },
+            { "topic": "graphs/a-star", "when": "When there are only a few units, or each has its own goal: one search for each." },
+            { "topic": "graphs/jump-point-search", "when": "When each has its own goal and every open cell costs the same: a faster search for each on open maps." }
+          ],
+          "avoid": "A separate search for each of hundreds of units with one goal: the same ground is searched again and again."
+        }
+      ]
+    },
+    {
+      "title": "Distributed systems and storage",
+      "blurb": "Several machines, unreliable networks and data that must last.",
+      "needs": [
+        {
+          "id": "spread-keys",
+          "need": "Spread keys over servers that come and go",
+          "also": ["sharding", "partitioning", "consistent hashing", "distributed cache", "which server holds this key"],
+          "decides": "How many servers there are, and how evenly the keys must be spread.",
+          "picks": [
+            { "topic": "hashing/consistent-hashing", "when": "When there are many servers: a binary search finds the owner, and a change moves only that server's share. Give each server many points on the ring for an even spread." },
+            { "topic": "systems/rendezvous-hashing", "when": "When there are up to some dozens of servers: score each one for the key and take the best. Even without tuning, and nothing to store." }
+          ],
+          "avoid": "The hash modulo the number of servers: when that number changes, nearly every key moves."
+        },
+        {
+          "id": "agree-on-a-value",
+          "need": "Make several machines agree, even if some fail",
+          "also": ["consensus", "leader election", "raft", "paxos", "byzantine", "who is in charge"],
+          "decides": "Whether machines may only crash or may also lie, and whether you need a leader or a single decision.",
+          "picks": [
+            { "topic": "systems/raft-leader-election", "when": "When you want one leader at a time that a majority accepts: the usual base of new systems, and easier to follow than Paxos. This topic shows the election only." },
+            { "topic": "systems/paxos", "when": "When one value must be chosen for good by a majority: 2f + 1 machines survive f crashes." },
+            { "topic": "systems/pbft", "when": "When some machines may lie: it takes 3f + 1 of them for f liars, and messages that grow with the square of their number." },
+            { "topic": "systems/bully-election", "when": "When the network is small and its delays are known: the highest number wins. If the network splits, there can be two leaders." }
+          ],
+          "avoid": "Two-phase commit for this: it needs every participant, and stops when the coordinator fails."
+        },
+        {
+          "id": "order-events",
+          "need": "Order events without relying on clocks",
+          "also": ["logical clock", "happened before", "causality", "lamport timestamp", "concurrent updates", "clock skew"],
+          "decides": "Whether you must be able to tell that two events happened independently.",
+          "picks": [
+            { "topic": "systems/lamport-clocks", "when": "When any order that respects cause and effect will do: one number for each process and message." },
+            { "topic": "systems/vector-clocks", "when": "When you must tell whether one event could have caused another or they are independent: one number for each process on every message." }
+          ],
+          "avoid": "The time of day on each machine: clocks drift, and a reply can seem older than its question."
+        },
+        {
+          "id": "find-differences",
+          "need": "Find what differs between two copies",
+          "also": ["sync two folders", "replica repair", "compare copies over a network", "data integrity", "detect changes"],
+          "decides": "How much of the data is likely to differ, and whether pieces move about inside files.",
+          "picks": [
+            { "topic": "trees/merkle-tree", "when": "When the data is a row of blocks: compare one hash first, then follow only the branches that differ. It can also prove that a block belongs." },
+            { "topic": "developer-tools/merkle-tree-sync", "when": "When the copies are folders of files: the same idea, ending in the list of files to send." },
+            { "topic": "developer-tools/content-defined-chunking", "when": "When bytes are inserted in the middle of large files: the cuts depend on the content, so only the pieces around the change are new." }
+          ],
+          "avoid": "Blocks of fixed size for files that grow in the middle: every block after the insertion looks changed."
+        },
+        {
+          "id": "write-heavy-storage",
+          "need": "Choose how a store keeps its data on disk",
+          "also": ["write-heavy storage", "database index", "LSM or B-tree", "key-value store on disk", "time series storage", "range scan"],
+          "decides": "Whether writes or reads come more often, and whether you read ranges of keys.",
+          "picks": [
+            { "topic": "systems/lsm-tree", "when": "When writes far outnumber reads: they are gathered in memory and written out in long runs. A read may have to look in several of them." },
+            { "topic": "trees/b-plus-tree", "when": "When reads and range scans matter most: one path down, then along the linked leaves. A write changes pages in place." },
+            { "topic": "hashing/extendible-hashing", "when": "When you only ever look up single keys and never a range: one page read for each, once the directory is in memory." }
+          ]
+        },
+        {
+          "id": "transactions",
+          "need": "Make several changes happen together or not at all",
+          "also": ["transaction", "atomic", "rollback", "two-phase commit", "consistency across services", "isolation"],
+          "decides": "Whether the changes are in one database or in several systems, and whether they may be visible halfway.",
+          "picks": [
+            { "topic": "systems/write-ahead-log", "when": "Within one store: write down each change before making it, so that after a crash finished work is redone and unfinished work undone." },
+            { "topic": "systems/mvcc", "when": "When readers and writers must not wait for each other: each transaction reads the versions that were current when it began. On its own it still allows some odd combinations of writes." },
+            { "topic": "systems/two-phase-commit", "when": "Across several systems that can all promise first: everyone commits or nobody does, but their locks are held while the coordinator is down." },
+            { "topic": "agents/saga-compensation", "when": "Across systems that cannot promise, or steps that take long: undo the finished steps when a later one fails. Others can see the halfway state." }
+          ]
+        },
+        {
+          "id": "concurrent-edits",
+          "need": "Merge edits that people make at the same time",
+          "also": ["collaborative editing", "google docs", "merge conflicts", "CRDT", "offline sync", "two people edit one file"],
+          "decides": "Whether edits meet while people type or after they have finished, and whether there is a central server.",
+          "picks": [
+            { "topic": "developer-tools/operational-transformation", "when": "When people type together and one server puts the edits in order: the text stays plain, and positions are shifted to allow for the others." },
+            { "topic": "developer-tools/text-crdt", "when": "When there is no server in charge, or people work offline: every copy ends the same whatever the order. It keeps data for every letter ever typed." },
+            { "topic": "developer-tools/three-way-merge", "when": "When finished versions are combined, as in version control: it needs the version both started from, and leaves real conflicts to you." }
+          ],
+          "avoid": "Letting the last save win: the other person's work is lost without a word."
+        },
+        {
+          "id": "balance-load",
+          "need": "Share work evenly between servers or workers",
+          "also": ["load balancing", "work queue", "which server next", "thread pool", "idle workers"],
+          "decides": "Whether you choose a place when the work arrives or move it afterwards, and how fresh your view of the load is.",
+          "picks": [
+            { "topic": "systems/power-of-two-choices", "when": "When requests arrive one at a time: look at two servers at random and take the less busy. Far more even than one random choice, and it copes with old figures." },
+            { "topic": "agents/work-stealing", "when": "When tasks create more tasks inside one program: each worker has its own queue, and an idle one takes from another." },
+            { "topic": "hashing/consistent-hashing", "when": "When the same key must always reach the same server, as with a cache: the load is then only as even as the keys." }
+          ],
+          "avoid": "Always the least busy server by figures that are out of date: everyone picks the same one at once."
+        },
+        {
+          "id": "rate-limit",
+          "need": "Limit how often something may happen",
+          "also": ["rate limiting", "throttling", "API quota", "requests per minute", "too many requests"],
+          "decides": "Whether short bursts are allowed, and whether you are the one limiting or the one being limited.",
+          "picks": [
+            { "topic": "systems/token-bucket", "when": "The usual answer on the server: a steady rate with room for bursts, two numbers for each client and O(1) for each request." },
+            { "topic": "searching/sliding-window", "when": "When the rule is \"so many in the last minute\": count what is in the window, adding what enters and taking off what leaves. For an exact count, remember when each request came." },
+            { "topic": "agents/retry-with-backoff", "when": "When you are the client that was turned away: wait longer after each refusal, and by a random amount." }
+          ],
+          "avoid": "A counter reset at each full minute: twice the limit can pass around the reset."
+        },
+        {
+          "id": "failing-calls",
+          "need": "Cope with calls that fail or hang",
+          "also": ["retry", "timeout", "circuit breaker", "idempotency", "flaky service", "slow requests"],
+          "decides": "Whether the failure passes quickly, whether repeating the call does harm, and whether the trouble is failure or slowness.",
+          "picks": [
+            { "topic": "agents/retry-with-backoff", "when": "When failures are short: try again after a wait that doubles and is partly random, so that clients do not all return together." },
+            { "topic": "agents/idempotency-keys", "when": "When a repeated call could do its work twice, such as a payment: send a key, and the server answers a repeat from its record." },
+            { "topic": "agents/circuit-breaker", "when": "When the other side is down for a while: stop calling, fail at once, and try one call after a pause." },
+            { "topic": "agents/hedged-requests", "when": "When most calls are quick and a few are very slow: after a delay, send a second copy and take the first answer. Only for calls that are safe to repeat." }
+          ],
+          "avoid": "Retrying at once, without a limit: it adds load exactly when the service is struggling."
+        }
+      ]
+    },
+    {
+      "title": "Learning from data",
+      "blurb": "Predicting, grouping and tidying up measurements.",
+      "needs": [
+        {
+          "id": "classify",
+          "need": "Sort examples into known classes",
+          "also": ["classification", "spam filter", "yes or no prediction", "label data", "classifier", "predict a category"],
+          "decides": "How much data there is, whether it is a table or text, and whether someone must be able to follow the decision.",
+          "picks": [
+            { "topic": "machine-learning/logistic-regression", "when": "The one to try first: quick, gives probabilities, and each weight can be read. It draws one straight boundary." },
+            { "topic": "machine-learning/random-forest", "when": "For tables with mixed columns and little time for tuning: many trees vote, and the features need no scaling." },
+            { "topic": "machine-learning/naive-bayes", "when": "For text, or when examples keep arriving: one pass to train, and each new example only adds to the counts. Its probabilities are less to be trusted." },
+            { "topic": "machine-learning/decision-tree", "when": "When a person must be able to read the rule. A single tree changes a lot with small changes in the data." },
+            { "topic": "machine-learning/k-nearest-neighbours", "when": "When there is no time to train and few examples: every answer reads all of them. Scale the features first." }
+          ],
+          "avoid": "Judging a classifier on the examples it learned from."
+        },
+        {
+          "id": "predict-a-number",
+          "need": "Predict a number from other measurements",
+          "also": ["regression", "forecast a price", "fit a line", "trend", "house prices", "estimate a value"],
+          "decides": "Whether the relation is close to a straight line, and how many features there are for the data you have.",
+          "picks": [
+            { "topic": "machine-learning/linear-regression", "when": "When a straight line is a fair description, or you want to explain the effect of each feature." },
+            { "topic": "machine-learning/ridge-regression", "when": "When there are many features, or they move together: large weights are held back. The lasso, in the same topic, drops features altogether." },
+            { "topic": "machine-learning/gradient-boosting", "when": "When accuracy on a table matters most: many small trees, each correcting the last. Hold back data to know when to stop." }
+          ],
+          "avoid": "A curve with as many parameters as points: it can fit the noise and predict badly."
+        },
+        {
+          "id": "cluster",
+          "need": "Group similar items without labels",
+          "also": ["clustering", "customer segments", "unsupervised learning", "find groups", "k-means"],
+          "decides": "Whether you know the number of groups, whether they are round, and whether some items belong nowhere.",
+          "picks": [
+            { "topic": "machine-learning/k-means", "when": "When you know how many groups you want and they are round and of similar size: fast, but run it from several starts." },
+            { "topic": "machine-learning/dbscan", "when": "When the number is not known, the shapes are odd, or some points are noise: it needs one distance that suits all the groups." },
+            { "topic": "machine-learning/hierarchical-clustering", "when": "When you want groups within groups: it gives a tree to cut where you like. O(n³) as written, so for small sets." },
+            { "topic": "machine-learning/gaussian-mixture-em", "when": "When groups overlap or have different widths and you want a probability for each: it still needs the number of groups." }
+          ],
+          "avoid": "Measuring features on different scales: the one with the largest numbers decides everything."
+        },
+        {
+          "id": "fewer-dimensions",
+          "need": "Reduce many measurements to a few",
+          "also": ["dimensionality reduction", "PCA", "visualise high-dimensional data", "feature compression", "plot in two dimensions"],
+          "decides": "Whether the result is for looking at or for further work, and whether you have labels.",
+          "picks": [
+            { "topic": "machine-learning/principal-component-analysis", "when": "The one to try first: quick, and new points can be added in the same way. It only finds straight directions." },
+            { "topic": "machine-learning/t-sne", "when": "For a picture that shows which points are near each other. Distances between the groups mean little, and a new point cannot be placed." },
+            { "topic": "machine-learning/linear-discriminant-analysis", "when": "When the points have labels and the few numbers should keep the classes apart." },
+            { "topic": "machine-learning/autoencoder", "when": "When the data bends and there is plenty of it: a network learns a short code, at the cost of training one." }
+          ],
+          "avoid": "Measuring or clustering on a t-SNE picture."
+        },
+        {
+          "id": "find-outliers",
+          "need": "Find the measurements that do not fit",
+          "also": ["anomaly detection", "outliers", "fraud detection", "faulty sensor", "unusual behaviour"],
+          "decides": "How much data there is, and whether normal points form groups.",
+          "picks": [
+            { "topic": "machine-learning/isolation-forest", "when": "When there are many rows and columns: odd points are cut off from the rest after few random cuts. It needs no distances." },
+            { "topic": "machine-learning/dbscan", "when": "When normal points form dense groups and you want those too: whatever belongs to no group is noise." },
+            { "topic": "machine-learning/k-nearest-neighbours", "when": "When the set is small: a large distance to the k-th neighbour marks an odd point. This topic uses the neighbours to vote." }
+          ]
+        },
+        {
+          "id": "track-noisy-signal",
+          "need": "Follow something through noisy measurements",
+          "also": ["tracking", "sensor fusion", "smooth GPS", "kalman filter", "where is the robot", "estimate position"],
+          "decides": "Whether the movement is close to linear and one best guess is enough, or several are possible at once.",
+          "picks": [
+            { "topic": "machine-learning/kalman-filter", "when": "When movement and measurement are close to linear and the noise is bell-shaped: exact, tiny and quick." },
+            { "topic": "machine-learning/particle-filter", "when": "When there may be several likely places at once, or the rules are far from linear: a cloud of guesses. It needs many when there is much to estimate." },
+            { "topic": "searching/sliding-window", "when": "When you only want a smoother line and have no model of the movement: a moving average. It lags behind." }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Language models and search by meaning",
+      "blurb": "Vectors, tokens and what to put in front of a model.",
+      "needs": [
+        {
+          "id": "similar-vectors",
+          "need": "Find the vectors most like a given one",
+          "also": ["vector search", "vector database", "embeddings", "semantic search", "similarity search", "approximate nearest neighbour"],
+          "decides": "How many vectors there are, how much memory you have, and whether a miss now and then is acceptable.",
+          "picks": [
+            { "topic": "language-models/embedding-search", "when": "When there are up to some thousands: compare with every one. Exact and simple." },
+            { "topic": "language-models/hnsw", "when": "When there are many more: typically about log n hops through a graph of neighbours. It can miss the true nearest and needs memory for the links." },
+            { "topic": "language-models/product-quantization", "when": "When the vectors themselves do not fit in memory: each shrinks to a short code. Check the best candidates again with the full vectors." }
+          ],
+          "avoid": "A k-d tree: with hundreds of dimensions it has to look nearly everywhere."
+        },
+        {
+          "id": "next-token",
+          "need": "Pick the next token of a generated text",
+          "also": ["temperature", "top-p", "top-k sampling", "JSON mode", "structured output", "sampling from a language model"],
+          "decides": "Whether you want variety or repeatable answers, and whether the output must follow a format.",
+          "picks": [
+            { "topic": "language-models/temperature-sampling", "when": "For ordinary text: a low temperature for answers that should repeat, a higher one for variety, and top-k or top-p to shut out unlikely tokens." },
+            { "topic": "language-models/constrained-decoding", "when": "When the output must be read by a program: every token that would break the format is ruled out. It keeps the form right, not the content." }
+          ],
+          "avoid": "Asking for a format in words alone when a program will read the answer."
+        },
+        {
+          "id": "retrieve-context",
+          "need": "Find the right passages for a model to answer from",
+          "also": ["RAG", "retrieval-augmented generation", "hybrid search", "chat with documents", "rerank results", "context for a prompt"],
+          "decides": "Whether questions use the exact words of the text, and whether the best passages repeat each other.",
+          "picks": [
+            { "topic": "language-models/retrieval-augmented-generation", "when": "For the whole path: find passages, fit them into the prompt, and answer from them." },
+            { "topic": "language-models/bm25", "when": "When questions contain names, codes or exact phrases." },
+            { "topic": "language-models/embedding-search", "when": "When questions use other words than the text does." },
+            { "topic": "language-models/reciprocal-rank-fusion", "when": "When you need both: it merges the two rankings by position, with no scores to compare." },
+            { "topic": "language-models/maximal-marginal-relevance", "when": "As a last step when the best passages say the same thing: it trades some relevance for variety." }
+          ],
+          "avoid": "Putting in as many passages as fit: each costs tokens and attention."
+        },
+        {
+          "id": "split-text",
+          "need": "Split text into tokens or passages",
+          "also": ["tokenizer", "tokeniser", "chunking", "split documents", "byte pair encoding", "count tokens"],
+          "decides": "Whether the pieces are for a model to read or for an index to find.",
+          "picks": [
+            { "topic": "language-models/byte-pair-encoding", "when": "For the units a model reads: common words stay whole and rare ones fall into parts, so no word is unknown if every single character is in the vocabulary." },
+            { "topic": "language-models/text-chunking", "when": "For passages to index and retrieve: cut at the ends of paragraphs and sentences up to a size limit, or at a fixed size with some overlap." }
+          ],
+          "avoid": "Splitting on spaces to count tokens: a model counts its own pieces, not words."
+        }
+      ]
+    }
+  ]
+}

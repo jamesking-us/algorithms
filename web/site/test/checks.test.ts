@@ -45,6 +45,9 @@ describe('which browser checks a change touches', () => {
     expect(touches('web/site/src/pages/me/index.astro')).toEqual(['me', 'share', 'account', 'challenge', 'phone']);
     expect(touches('web/site/src/pages/badge/[id].astro')).toEqual(['share']);
     expect(touches('web/site/src/components/Share.astro')).toContain('share');
+    for (const path of ['catalog/choose.json', 'web/site/src/lib/choose.ts', 'web/site/src/pages/choose/index.astro', 'web/site/src/pages/choose.json.ts']) {
+      expect(touches(path), path).toEqual(['choose']);
+    }
     expect(touches('web/site/src/lib/badges.ts')).toContain('me');
     expect(touches('web/scripts/smoke.mjs')).not.toContain('audit');
     expect(touches('web/site/src/styles/site.css')).not.toContain('film');

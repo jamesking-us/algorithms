@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** The groups of scripts/smoke.mjs, and `audit` for the look at a sample of the animations. */
 export const GROUPS = [
   'editor', 'lecture', 'compare', 'race', 'growth', 'phone', 'predict', 'handout', 'invariant',
-  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'share', 'account', 'today', 'challenge', 'live', 'audit',
+  'sound', 'voice', 'film', 'progress', 'map', 'review', 'me', 'share', 'account', 'today', 'challenge', 'choose', 'live', 'audit',
 ];
 
 /** Raise this to have every group run once more, whatever has been written down. */
@@ -95,7 +95,7 @@ export const RULES = [
   [/^web\/site\/src\/lib\/(progress|score)\.ts$/, [...KEPT, 'account']],
   [/^web\/site\/src\/lib\/(badges|notice)\.ts$/, KEPT],
   [/^web\/site\/src\/components\/(Place|Ticks|Due|Keep)\.astro$/, KEPT],
-  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'me', 'today', 'challenge', 'phone']],
+  [/^web\/site\/src\/pages\/index\.astro$/, ['progress', 'review', 'me', 'today', 'challenge', 'choose', 'phone']],
   // The week's challenge is on the home page and the progress page, and a topic page finishes it.
   [/^web\/site\/src\/(components\/Challenge\.astro|lib\/challenges?\.ts|pages\/challenge\/)/, ['challenge', 'progress', 'review', 'me', 'today', 'phone']],
   // The algorithm of the day is on the home page, which the checks of progress, of reviews and of points open too.
@@ -106,6 +106,8 @@ export const RULES = [
   [/^web\/site\/src\/pages\/join\//, ['live']],
   [/^web\/site\/src\/pages\/compare\//, ['compare']],
   [/^web\/site\/src\/pages\/handout\//, ['handout']],
+  // Which one should I use: the page, its search, and the same data for programs.
+  [/^web\/site\/src\/(lib\/choose\.ts|pages\/choose(\/|\.json\.ts$))/, ['choose']],
   // Pages no check opens. Their words are looked at by the unit tests.
   [/^web\/site\/src\/pages\/(about\.astro|404\.astro|robots\.txt\.ts|sitemap\.xml\.ts|lab\/|concepts\/|courses\/)/, NONE],
   // What every page wears. It can move things on a page, which the checks of sound and video do not look at.
@@ -121,6 +123,7 @@ export const RULES = [
   [/^catalog\/prerequisites\.json$/, ['map', 'progress', 'phone']],
   [/^catalog\/courses\.json$/, ['lecture', 'live', 'map', 'me', 'share', 'phone']],
   [/^catalog\/lab\.json$/, MEASURED],
+  [/^catalog\/choose\.json$/, ['choose']],
   [/^catalog\/experiments\.json$/, ['editor', 'phone']],
   // Everything else (the rest of the player and the site, the algorithms and their recordings): every group.
 ];

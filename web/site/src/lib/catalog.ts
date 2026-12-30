@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 
 import type { GroupSpec } from './arena';
 import type { Outline } from './badges';
+import type { NeedGroup } from './choose';
 import { graph, type Graph } from './map';
 
 /** Every language a topic can be implemented in, in the order of the source tabs. */
@@ -100,6 +101,11 @@ export interface ConceptGroup {
 /** The vocabulary of language models and agents, each term with the topics that show it. */
 export function concepts(): ConceptGroup[] {
   return JSON.parse(readFileSync(join(CATALOG, 'concepts.json'), 'utf-8')).groups;
+}
+
+/** The problems people arrive with, each with the topics that solve it: see lib/choose.ts. */
+export function choices(): NeedGroup[] {
+  return JSON.parse(readFileSync(join(CATALOG, 'choose.json'), 'utf-8')).groups;
 }
 
 /** The experiments of the complexity lab: groups of topics that take the same input. */

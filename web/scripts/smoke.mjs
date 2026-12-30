@@ -1,7 +1,7 @@
 // Tries, in a real browser on the built site, the things a reader does that no unit test reaches:
 // editing the Python or the TypeScript and running it, a lecture made from a course, a handout, a video of a run,
 // two runs side by side, a race, how a topic's work grows, the map and the reviews, sound, a live lecture,
-// the algorithm of the day, points and badges, sharing a badge,
+// the algorithm of the day, points and badges, sharing a badge, finding what to use for a problem,
 // and the player on a phone.
 // Each check prints a line; the script exits with 1 if any fails.
 //
@@ -1308,6 +1308,64 @@ await check('today: the home page plays the algorithm of the day, and the next d
     await phone.close();
   }
 });
+
+await check('choose: typing a need finds it first, and its link leads to the topic', async (page) => {
+  await page.goto(`${origin}/`);
+  await page.click('.hero .choose-line a');
+  await page.waitForSelector('#need');
+  await page.locator('#need').pressSequentially('top k largest');
+  await page.waitForSelector('#choose-matches > li');
+  expect((await page.getAttribute('#choose-matches > li:first-child article', 'data-need')) === 'top-k', `first came "${await page.textContent('#choose-matches > li:first-child h3')}"`);
+  expect(!(await page.isVisible('#choose-groups')), 'the groups are still shown beside the matches');
+  const said = await page.textContent('[role=status]#choose-found');
+  expect(new RegExp(`^${await page.locator('#choose-matches > li').count()} match`).test(said), `the page said: ${said}`);
+  expect(new URL(page.url()).searchParams.get('q') === 'top k largest', `the address is ${page.url()}`);
+  await page.click('#choose-matches > li:first-child .choose-topic');
+  await page.waitForURL('**/topics/trees/binary-heap/');
+  await loaded(page);
+  await page.goBack();
+  await page.waitForSelector('#choose-matches > li');
+  expect((await page.inputValue('#need')) === 'top k largest', 'the search was gone after coming back');
+  // The heading of a match shows the need in its group, and an emptied box shows every group again.
+  await page.click('#choose-matches > li:first-child h3 a');
+  await page.waitForSelector('#top-k:target');
+  expect(await page.isVisible('#top-k'), 'the need is not shown in its group');
+  expect((await page.inputValue('#need')) === '' && !page.url().includes('q='), 'the search was kept');
+});
+
+await check('choose: an address with a search is honoured, and nothing found says so', async (page) => {
+  await page.goto(`${origin}/choose/?q=shortest+path+negative+weights`);
+  await page.waitForSelector('#choose-matches > li');
+  expect((await page.inputValue('#need')) === 'shortest path negative weights', 'the box does not hold the search');
+  expect((await page.getAttribute('#choose-matches > li:first-child article', 'data-need')) === 'negative-weights', 'another need came first');
+  await page.fill('#need', 'zzzz');
+  expect((await page.textContent('#choose-found')) === 'Nothing matches. Try other words, or browse the groups below.', `the page said: ${await page.textContent('#choose-found')}`);
+  expect((await page.isVisible('#choose-groups')) && !(await page.isVisible('#choose-matches')), 'the groups are not there to browse');
+  await page.press('#need', 'Escape');
+  expect((await page.textContent('#choose-found')) === '' && (await page.isVisible('#choose-groups')), 'an empty box does not show the groups');
+  // The same data for programs.
+  const served = await page.evaluate(async () => (await fetch('/choose.json')).json());
+  const pick = served.groups[0].needs[0].picks[0];
+  expect(pick.title && pick.url === `https://visualalgorithms.org/topics/${pick.topic}/`, `the first pick is served as ${JSON.stringify(pick)}`);
+});
+
+await check('choose: without scripts every need is there and the box is not', async (page) => {
+  await page.goto(`${origin}/choose/`);
+  expect((await page.locator('.choose-need').count()) >= 90, 'needs are missing');
+  expect((await page.isVisible('.choose-need')) && !(await page.isVisible('#need')), 'the box is shown, or the needs are not');
+}, { javaScriptEnabled: false });
+
+await check('choose: the page fits 320 pixels', async (page) => {
+  for (const path of ['choose/', 'choose/?q=shortest']) {
+    await page.goto(`${origin}/${path}`);
+    await page.waitForSelector('#need');
+    await page.waitForTimeout(300);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over <= 0, `/${path} is ${over} pixels wider than the phone`);
+    const size = await page.$eval('#need', (field) => parseFloat(getComputedStyle(field).fontSize));
+    expect(size >= 16, `the box has letters of ${size} pixels, which zoom the page`);
+  }
+}, { ...PHONE, viewport: { width: 320, height: 660 } });
 
 await check('challenge: the five of the week are on the home page, and passing the last of them finishes it', async (page) => {
   await page.goto(`${origin}/`);
